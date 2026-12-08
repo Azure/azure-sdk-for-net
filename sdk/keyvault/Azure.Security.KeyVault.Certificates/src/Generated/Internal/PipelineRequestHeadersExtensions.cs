@@ -41,7 +41,7 @@ namespace Azure.Security.KeyVault.Certificates
         {
             foreach (var header in value)
             {
-                headers.Add(prefix + header.Key, header.Value);
+                headers.Add((prefix + header.Key), header.Value);
             }
         }
     }

@@ -9,7 +9,7 @@ using Azure.Core;
 
 namespace Azure.AI.Agents.Persistent
 {
-    internal partial class MultiPartFormDataRequestContent : RequestContent
+    internal partial class MultiPartFormDataRequestContent : Core.RequestContent
     {
     }
 }

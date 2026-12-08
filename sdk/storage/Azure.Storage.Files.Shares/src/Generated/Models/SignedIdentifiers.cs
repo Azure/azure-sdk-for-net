@@ -15,7 +15,7 @@ namespace Azure.Storage.Files.Shares.Models
     /// <summary> Represents an array of signed identifiers. </summary>
     internal partial class SignedIdentifiers
     {
-        /// <summary> Initializes a new instance of <see cref="SignedIdentifiers"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SignedIdentifiers"/>. </summary>
         /// <param name="items"> The array of signed identifiers. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="items"/> is null. </exception>
         public SignedIdentifiers(IEnumerable<ShareSignedIdentifier> items)
@@ -25,7 +25,7 @@ namespace Azure.Storage.Files.Shares.Models
             Items = items.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SignedIdentifiers"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SignedIdentifiers"/>. </summary>
         /// <param name="items"> The array of signed identifiers. </param>
         internal SignedIdentifiers(IList<ShareSignedIdentifier> items)
         {

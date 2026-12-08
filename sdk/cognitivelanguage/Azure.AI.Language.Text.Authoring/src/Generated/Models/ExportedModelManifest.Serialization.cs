@@ -16,7 +16,7 @@ namespace Azure.AI.Language.Text.Authoring
     /// <summary> Represents the properties for the exported model manifest. </summary>
     public partial class ExportedModelManifest : IJsonModel<ExportedModelManifest>
     {
-        /// <summary> Initializes a new instance of <see cref="ExportedModelManifest"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ExportedModelManifest"/> for deserialization. </summary>
         internal ExportedModelManifest()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ExportedModelManifest PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedModelManifest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedModelManifest>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeExportedModelManifest(document.RootElement, options);
+                        return Authoring.ExportedModelManifest.DeserializeExportedModelManifest(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ExportedModelManifest)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Authoring.ExportedModelManifest)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedModelManifest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedModelManifest>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAILanguageTextAuthoringContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ExportedModelManifest)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Authoring.ExportedModelManifest)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ExportedModelManifest>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ExportedModelManifest>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExportedModelManifest IPersistableModel<ExportedModelManifest>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ExportedModelManifest IPersistableModel<ExportedModelManifest>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ExportedModelManifest>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ExportedModelManifest"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Authoring.ExportedModelManifest"/> from. </param>
         public static explicit operator ExportedModelManifest(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeExportedModelManifest(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Authoring.ExportedModelManifest.DeserializeExportedModelManifest(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.AI.Language.Text.Authoring
         void IJsonModel<ExportedModelManifest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,19 +81,19 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedModelManifest>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedModelManifest>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ExportedModelManifest)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Authoring.ExportedModelManifest)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("modelFiles"u8);
             writer.WriteStartArray();
             foreach (TextAuthoringModelFile item in ModelFiles)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<TextAuthoringModelFile>(item, options);
             }
             writer.WriteEndArray();
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -112,26 +112,26 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExportedModelManifest IJsonModel<ExportedModelManifest>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ExportedModelManifest IJsonModel<ExportedModelManifest>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ExportedModelManifest JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedModelManifest>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedModelManifest>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ExportedModelManifest)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Authoring.ExportedModelManifest)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeExportedModelManifest(document.RootElement, options);
+            return Authoring.ExportedModelManifest.DeserializeExportedModelManifest(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ExportedModelManifest DeserializeExportedModelManifest(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -149,12 +149,12 @@ namespace Azure.AI.Language.Text.Authoring
                     modelFiles = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExportedModelManifest(modelFiles ?? new ChangeTrackingList<TextAuthoringModelFile>(), additionalBinaryDataProperties);
+            return new ExportedModelManifest((modelFiles ?? new ChangeTrackingList<TextAuthoringModelFile>()), additionalBinaryDataProperties);
         }
     }
 }

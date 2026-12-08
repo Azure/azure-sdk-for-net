@@ -17,13 +17,13 @@ namespace Azure.AI.Projects.Agents
     /// own storage credentials. For Foundry-managed storage `blob_uri` is absent and the bytes are streamed via the
     /// `/audio/content` route instead.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceRecording
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="VoiceRecording"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.VoiceRecording"/>. </summary>
         /// <param name="conversationId"> The id of the conversation this recording belongs to. </param>
         /// <param name="format"> The container format of the recording. </param>
         /// <param name="sampleRate"> The sample rate of the recording in Hz, e.g. 24000. </param>
@@ -40,7 +40,7 @@ namespace Azure.AI.Projects.Agents
             Duration = duration;
         }
 
-        /// <summary> Initializes a new instance of <see cref="VoiceRecording"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.VoiceRecording"/>. </summary>
         /// <param name="conversationId"> The id of the conversation this recording belongs to. </param>
         /// <param name="format"> The container format of the recording. </param>
         /// <param name="sampleRate"> The sample rate of the recording in Hz, e.g. 24000. </param>

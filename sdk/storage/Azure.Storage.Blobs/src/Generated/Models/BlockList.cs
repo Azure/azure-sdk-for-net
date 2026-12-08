@@ -13,14 +13,14 @@ namespace Azure.Storage.Blobs.Models
     /// <summary> Contains the committed and uncommitted blocks in a block blob. </summary>
     public partial class BlockList
     {
-        /// <summary> Initializes a new instance of <see cref="BlockList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BlockList"/>. </summary>
         internal BlockList()
         {
             CommittedBlocks = new ChangeTrackingList<BlobBlock>();
             UncommittedBlocks = new ChangeTrackingList<BlobBlock>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BlockList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BlockList"/>. </summary>
         /// <param name="committedBlocks"> The list of committed blocks. </param>
         /// <param name="uncommittedBlocks"> The list of uncommitted blocks. </param>
         internal BlockList(IEnumerable<BlobBlock> committedBlocks, IEnumerable<BlobBlock> uncommittedBlocks)

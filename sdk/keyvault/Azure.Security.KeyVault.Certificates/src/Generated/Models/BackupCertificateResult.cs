@@ -15,12 +15,12 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BackupCertificateResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BackupCertificateResult"/>. </summary>
         internal BackupCertificateResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="BackupCertificateResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BackupCertificateResult"/>. </summary>
         /// <param name="value"> The backup blob containing the backed up certificate. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal BackupCertificateResult(BinaryData value, IDictionary<string, BinaryData> additionalBinaryDataProperties)

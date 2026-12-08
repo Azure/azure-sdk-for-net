@@ -14,7 +14,7 @@ namespace Azure.AI.Projects
     /// <summary> The response data for a requested list of items. </summary>
     internal partial class AgentsPagedResultMemoryItem : IJsonModel<AgentsPagedResultMemoryItem>
     {
-        /// <summary> Initializes a new instance of <see cref="AgentsPagedResultMemoryItem"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AgentsPagedResultMemoryItem"/> for deserialization. </summary>
         internal AgentsPagedResultMemoryItem()
         {
         }
@@ -23,48 +23,48 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentsPagedResultMemoryItem PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentsPagedResultMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAgentsPagedResultMemoryItem(document.RootElement, options);
+                        return Projects.AgentsPagedResultMemoryItem.DeserializeAgentsPagedResultMemoryItem(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AgentsPagedResultMemoryItem)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Projects.AgentsPagedResultMemoryItem)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentsPagedResultMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AgentsPagedResultMemoryItem)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Projects.AgentsPagedResultMemoryItem)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AgentsPagedResultMemoryItem>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AgentsPagedResultMemoryItem>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentsPagedResultMemoryItem IPersistableModel<AgentsPagedResultMemoryItem>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AgentsPagedResultMemoryItem IPersistableModel<AgentsPagedResultMemoryItem>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AgentsPagedResultMemoryItem>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultMemoryItem"/> from. </param>
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="Projects.AgentsPagedResultMemoryItem"/> from. </param>
         public static explicit operator AgentsPagedResultMemoryItem(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAgentsPagedResultMemoryItem(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Projects.AgentsPagedResultMemoryItem.DeserializeAgentsPagedResultMemoryItem(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -72,7 +72,7 @@ namespace Azure.AI.Projects
         void IJsonModel<AgentsPagedResultMemoryItem>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -80,16 +80,16 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentsPagedResultMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AgentsPagedResultMemoryItem)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Projects.AgentsPagedResultMemoryItem)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("data"u8);
             writer.WriteStartArray();
             foreach (MemoryItem item in Data)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<MemoryItem>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(FirstId))
@@ -104,7 +104,7 @@ namespace Azure.AI.Projects
             }
             writer.WritePropertyName("has_more"u8);
             writer.WriteBooleanValue(HasMore);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -123,26 +123,26 @@ namespace Azure.AI.Projects
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentsPagedResultMemoryItem IJsonModel<AgentsPagedResultMemoryItem>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AgentsPagedResultMemoryItem IJsonModel<AgentsPagedResultMemoryItem>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentsPagedResultMemoryItem JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentsPagedResultMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AgentsPagedResultMemoryItem)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Projects.AgentsPagedResultMemoryItem)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAgentsPagedResultMemoryItem(document.RootElement, options);
+            return Projects.AgentsPagedResultMemoryItem.DeserializeAgentsPagedResultMemoryItem(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AgentsPagedResultMemoryItem DeserializeAgentsPagedResultMemoryItem(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -178,12 +178,12 @@ namespace Azure.AI.Projects
                     hasMore = prop.Value.GetBoolean();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AgentsPagedResultMemoryItem(data ?? new ChangeTrackingList<MemoryItem>(), firstId, lastId, hasMore, additionalBinaryDataProperties);
+            return new AgentsPagedResultMemoryItem((data ?? new ChangeTrackingList<MemoryItem>()), firstId, lastId, hasMore, additionalBinaryDataProperties);
         }
     }
 }

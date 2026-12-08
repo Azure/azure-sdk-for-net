@@ -20,7 +20,7 @@ namespace Azure.AI.Speech.Transcription
             uri.Reset(_endpoint);
             uri.AppendPath("/speechtotext", false);
             uri.AppendPath("/transcriptions:transcribe", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

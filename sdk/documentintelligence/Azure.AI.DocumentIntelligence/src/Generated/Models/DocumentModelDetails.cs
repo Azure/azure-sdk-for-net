@@ -16,7 +16,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DocumentModelDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DocumentIntelligence.DocumentModelDetails"/>. </summary>
         /// <param name="modelId"> Unique document model name. </param>
         internal DocumentModelDetails(string modelId)
         {
@@ -26,7 +26,7 @@ namespace Azure.AI.DocumentIntelligence
             Warnings = new ChangeTrackingList<DocumentIntelligenceWarning>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="DocumentModelDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DocumentIntelligence.DocumentModelDetails"/>. </summary>
         /// <param name="modelId"> Unique document model name. </param>
         /// <param name="description"> Document model description. </param>
         /// <param name="createdOn"> Date and time (UTC) when the document model was created. </param>

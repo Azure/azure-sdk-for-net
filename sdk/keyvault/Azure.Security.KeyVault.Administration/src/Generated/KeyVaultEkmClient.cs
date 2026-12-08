@@ -28,8 +28,8 @@ namespace Azure.Security.KeyVault.Administration
 
         /// <summary> Initializes a new instance of KeyVaultEkmClient from a <see cref="KeyVaultEkmClientSettings"/>. </summary>
         /// <param name="settings"> The settings for KeyVaultEkmClient. </param>
-        [Experimental("SCME0002")]
-        public KeyVaultEkmClient(KeyVaultEkmClientSettings settings) : this(null, settings?.VaultBaseUrl, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public KeyVaultEkmClient(KeyVaultEkmClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.VaultBaseUrl, settings?.Options)
         {
         }
 
@@ -56,7 +56,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetEkmConnectionRequest(context);
+                using HttpMessage message = this.CreateGetEkmConnectionRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -83,7 +83,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetEkmConnectionRequest(context);
+                using HttpMessage message = this.CreateGetEkmConnectionRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -110,7 +110,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetEkmCertificateRequest(context);
+                using HttpMessage message = this.CreateGetEkmCertificateRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -137,7 +137,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetEkmCertificateRequest(context);
+                using HttpMessage message = this.CreateGetEkmCertificateRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -164,7 +164,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCheckEkmConnectionRequest(context);
+                using HttpMessage message = this.CreateCheckEkmConnectionRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -191,7 +191,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCheckEkmConnectionRequest(context);
+                using HttpMessage message = this.CreateCheckEkmConnectionRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -219,7 +219,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateEkmConnectionRequest(content, context);
+                using HttpMessage message = this.CreateCreateEkmConnectionRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -247,7 +247,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateEkmConnectionRequest(content, context);
+                using HttpMessage message = this.CreateCreateEkmConnectionRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -275,7 +275,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateEkmConnectionRequest(content, context);
+                using HttpMessage message = this.CreateUpdateEkmConnectionRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -303,7 +303,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateEkmConnectionRequest(content, context);
+                using HttpMessage message = this.CreateUpdateEkmConnectionRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -330,7 +330,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteEkmConnectionRequest(context);
+                using HttpMessage message = this.CreateDeleteEkmConnectionRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -357,7 +357,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteEkmConnectionRequest(context);
+                using HttpMessage message = this.CreateDeleteEkmConnectionRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)

@@ -53,7 +53,7 @@ namespace Azure.AI.Language.Text.Authoring
             options ??= new TextAnalysisAuthoringClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -75,7 +75,7 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <summary> Initializes a new instance of TextAnalysisAuthoringClient from a <see cref="TextAnalysisAuthoringClientSettings"/>. </summary>
         /// <param name="settings"> The settings for TextAnalysisAuthoringClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public TextAnalysisAuthoringClient(TextAnalysisAuthoringClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -102,7 +102,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetProjects(int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetProjectsCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetProjectsCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -127,7 +127,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetProjectsAsync(int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetProjectsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetProjectsAsyncCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -144,7 +144,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<TextAuthoringProjectMetadata> GetProjects(int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetProjectsCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetProjectsCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -161,7 +161,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<TextAuthoringProjectMetadata> GetProjectsAsync(int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetProjectsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetProjectsAsyncCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -191,7 +191,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentsCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetDeploymentsCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -222,7 +222,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetDeploymentsAsyncCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -245,7 +245,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentsCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetDeploymentsCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -268,7 +268,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetDeploymentsAsyncCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -299,7 +299,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetExportedModelsCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetExportedModelsCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -330,7 +330,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetExportedModelsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetExportedModelsAsyncCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -353,7 +353,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetExportedModelsCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetExportedModelsCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -376,7 +376,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetExportedModelsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetExportedModelsAsyncCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -407,7 +407,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainedModelsCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainedModelsCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -438,7 +438,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainedModelsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainedModelsAsyncCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -461,7 +461,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainedModelsCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainedModelsCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -484,7 +484,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainedModelsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainedModelsAsyncCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -515,7 +515,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentResourcesCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetDeploymentResourcesCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -546,7 +546,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentResourcesAsyncCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetDeploymentResourcesAsyncCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -569,7 +569,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentResourcesCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetDeploymentResourcesCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -592,7 +592,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentResourcesAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetDeploymentResourcesAsyncCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -623,7 +623,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainingJobsCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainingJobsCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -654,7 +654,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainingJobsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainingJobsAsyncCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -677,7 +677,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainingJobsCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainingJobsCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -700,7 +700,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainingJobsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainingJobsAsyncCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -726,7 +726,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAssignedResourceDeployments(int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetAssignedResourceDeploymentsCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetAssignedResourceDeploymentsCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -751,7 +751,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAssignedResourceDeploymentsAsync(int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetAssignedResourceDeploymentsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetAssignedResourceDeploymentsAsyncCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -768,7 +768,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<TextAuthoringAssignedProjectDeploymentsMetadata> GetAssignedResourceDeployments(int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetAssignedResourceDeploymentsCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetAssignedResourceDeploymentsCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -785,7 +785,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<TextAuthoringAssignedProjectDeploymentsMetadata> GetAssignedResourceDeploymentsAsync(int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetAssignedResourceDeploymentsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetAssignedResourceDeploymentsAsyncCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -811,7 +811,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetSupportedLanguages(string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetSupportedLanguagesCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetSupportedLanguagesCollectionResult(
                 this,
                 projectKind,
                 maxCount,
@@ -838,7 +838,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetSupportedLanguagesAsync(string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetSupportedLanguagesAsyncCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetSupportedLanguagesAsyncCollectionResult(
                 this,
                 projectKind,
                 maxCount,
@@ -857,7 +857,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<TextAuthoringSupportedLanguage> GetSupportedLanguages(TextAuthoringProjectKind? projectKind = default, int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetSupportedLanguagesCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetSupportedLanguagesCollectionResultOfT(
                 this,
                 projectKind?.ToString(),
                 maxCount,
@@ -876,7 +876,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<TextAuthoringSupportedLanguage> GetSupportedLanguagesAsync(TextAuthoringProjectKind? projectKind = default, int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetSupportedLanguagesAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetSupportedLanguagesAsyncCollectionResultOfT(
                 this,
                 projectKind?.ToString(),
                 maxCount,
@@ -899,7 +899,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetSupportedPrebuiltEntities(RequestContext context)
         {
-            return new GetSupportedPrebuiltEntitiesCollectionResult(this, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetSupportedPrebuiltEntitiesCollectionResult(this, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
         }
 
         /// <summary>
@@ -915,7 +915,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetSupportedPrebuiltEntitiesAsync(RequestContext context)
         {
-            return new GetSupportedPrebuiltEntitiesAsyncCollectionResult(this, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetSupportedPrebuiltEntitiesAsyncCollectionResult(this, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
         }
 
         /// <summary> Lists the supported prebuilt entities that can be used while creating composed entities. </summary>
@@ -923,7 +923,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<TextAuthoringPrebuiltEntity> GetSupportedPrebuiltEntities(CancellationToken cancellationToken = default)
         {
-            return new GetSupportedPrebuiltEntitiesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetSupportedPrebuiltEntitiesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
         }
 
         /// <summary> Lists the supported prebuilt entities that can be used while creating composed entities. </summary>
@@ -931,7 +931,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<TextAuthoringPrebuiltEntity> GetSupportedPrebuiltEntitiesAsync(CancellationToken cancellationToken = default)
         {
-            return new GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
         }
 
         /// <summary>
@@ -951,7 +951,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetTrainingConfigVersions(string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetTrainingConfigVersionsCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainingConfigVersionsCollectionResult(
                 this,
                 projectKind,
                 maxCount,
@@ -978,7 +978,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetTrainingConfigVersionsAsync(string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetTrainingConfigVersionsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainingConfigVersionsAsyncCollectionResult(
                 this,
                 projectKind,
                 maxCount,
@@ -997,7 +997,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<TextAuthoringTrainingConfigVersion> GetTrainingConfigVersions(TextAuthoringProjectKind? projectKind = default, int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetTrainingConfigVersionsCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainingConfigVersionsCollectionResultOfT(
                 this,
                 projectKind?.ToString(),
                 maxCount,
@@ -1016,7 +1016,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<TextAuthoringTrainingConfigVersion> GetTrainingConfigVersionsAsync(TextAuthoringProjectKind? projectKind = default, int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetTrainingConfigVersionsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Text.Authoring.TextAnalysisAuthoringClient.GetTrainingConfigVersionsAsyncCollectionResultOfT(
                 this,
                 projectKind?.ToString(),
                 maxCount,

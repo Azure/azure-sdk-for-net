@@ -12,14 +12,14 @@ namespace Azure.Storage.Files.Shares.Models
 {
     internal partial class ShareFileRangeList
     {
-        /// <summary> Initializes a new instance of <see cref="ShareFileRangeList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ShareFileRangeList"/>. </summary>
         internal ShareFileRangeList()
         {
             Ranges = new ChangeTrackingList<FileRange>();
             ClearRanges = new ChangeTrackingList<ClearRange>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ShareFileRangeList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ShareFileRangeList"/>. </summary>
         /// <param name="ranges"> The file ranges. </param>
         /// <param name="clearRanges"> The clear ranges. </param>
         internal ShareFileRangeList(IList<FileRange> ranges, IList<ClearRange> clearRanges)

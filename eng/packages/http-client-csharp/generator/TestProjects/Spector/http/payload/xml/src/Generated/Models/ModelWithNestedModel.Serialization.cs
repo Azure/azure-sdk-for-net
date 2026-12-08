@@ -27,8 +27,8 @@ namespace Payload.Xml
 
         string IPersistableModel<ModelWithNestedModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelWithNestedModel"> The <see cref="ModelWithNestedModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelWithNestedModel modelWithNestedModel) => throw null;
+        /// <param name="modelWithNestedModel"> The <see cref="Xml.ModelWithNestedModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelWithNestedModel modelWithNestedModel) => throw null;
 
         public static explicit operator ModelWithNestedModel(Response response) => throw null;
 

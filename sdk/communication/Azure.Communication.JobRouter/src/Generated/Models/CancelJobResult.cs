@@ -15,12 +15,12 @@ namespace Azure.Communication.JobRouter
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="CancelJobResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.CancelJobResult"/>. </summary>
         internal CancelJobResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="CancelJobResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.CancelJobResult"/>. </summary>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal CancelJobResult(IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {

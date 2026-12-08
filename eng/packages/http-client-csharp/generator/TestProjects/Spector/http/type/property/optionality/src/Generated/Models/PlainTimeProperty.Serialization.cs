@@ -25,8 +25,8 @@ namespace _Type.Property.Optional
 
         string IPersistableModel<PlainTimeProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="plainTimeProperty"> The <see cref="PlainTimeProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(PlainTimeProperty plainTimeProperty) => throw null;
+        /// <param name="plainTimeProperty"> The <see cref="Optional.PlainTimeProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(PlainTimeProperty plainTimeProperty) => throw null;
 
         public static explicit operator PlainTimeProperty(Response response) => throw null;
 

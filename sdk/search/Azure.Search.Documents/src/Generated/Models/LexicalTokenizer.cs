@@ -13,7 +13,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Base type for tokenizers.
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="ClassicTokenizer"/>, <see cref="EdgeNGramTokenizer"/>, <see cref="KeywordTokenizer"/>, <see cref="LuceneStandardTokenizer"/>, <see cref="MicrosoftLanguageStemmingTokenizer"/>, <see cref="MicrosoftLanguageTokenizer"/>, <see cref="NGramTokenizer"/>, <see cref="PathHierarchyTokenizer"/>, <see cref="PatternTokenizer"/>, and <see cref="UaxUrlEmailTokenizer"/>.
+    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.ClassicTokenizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.EdgeNGramTokenizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.KeywordTokenizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.LuceneStandardTokenizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.MicrosoftLanguageStemmingTokenizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.MicrosoftLanguageTokenizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.NGramTokenizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.PathHierarchyTokenizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.PatternTokenizer"/>, and <see cref="Azure.Search.Documents.Indexes.Models.UaxUrlEmailTokenizer"/>.
     /// </summary>
     public partial class LexicalTokenizer
     {

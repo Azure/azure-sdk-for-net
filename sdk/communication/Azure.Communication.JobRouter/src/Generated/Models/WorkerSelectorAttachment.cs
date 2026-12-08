@@ -12,7 +12,7 @@ namespace Azure.Communication.JobRouter
 {
     /// <summary>
     /// An attachment which attaches worker selectors to a job.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ConditionalWorkerSelectorAttachment"/>, <see cref="PassThroughWorkerSelectorAttachment"/>, <see cref="RuleEngineWorkerSelectorAttachment"/>, <see cref="StaticWorkerSelectorAttachment"/>, and <see cref="WeightedAllocationWorkerSelectorAttachment"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.ConditionalWorkerSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.PassThroughWorkerSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.RuleEngineWorkerSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.StaticWorkerSelectorAttachment"/>, and <see cref="Azure.Communication.JobRouter.WeightedAllocationWorkerSelectorAttachment"/>.
     /// </summary>
     public abstract partial class WorkerSelectorAttachment
     {

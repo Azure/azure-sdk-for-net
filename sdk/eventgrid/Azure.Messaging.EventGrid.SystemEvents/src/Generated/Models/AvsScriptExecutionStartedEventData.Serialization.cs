@@ -14,7 +14,7 @@ using System.Text.Json.Serialization;
 namespace Azure.Messaging.EventGrid.SystemEvents
 {
     /// <summary> Schema of the Data property of an EventGridEvent for a Microsoft.AVS.ScriptExecutionStarted event. </summary>
-    [JsonConverter(typeof(AvsScriptExecutionStartedEventDataConverter))]
+    [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Azure.Messaging.EventGrid.SystemEvents.AvsScriptExecutionStartedEventData.AvsScriptExecutionStartedEventDataConverter))]
     public partial class AvsScriptExecutionStartedEventData : AvsScriptExecutionEventData, IJsonModel<AvsScriptExecutionStartedEventData>
     {
         /// <summary> Initializes a new instance of <see cref="AvsScriptExecutionStartedEventData"/> for deserialization. </summary>
@@ -26,13 +26,13 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override AvsScriptExecutionEventData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AvsScriptExecutionStartedEventData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AvsScriptExecutionStartedEventData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAvsScriptExecutionStartedEventData(document.RootElement, options);
+                        return AvsScriptExecutionStartedEventData.DeserializeAvsScriptExecutionStartedEventData(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AvsScriptExecutionStartedEventData)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AvsScriptExecutionStartedEventData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AvsScriptExecutionStartedEventData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -53,11 +53,11 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AvsScriptExecutionStartedEventData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AvsScriptExecutionStartedEventData>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AvsScriptExecutionStartedEventData IPersistableModel<AvsScriptExecutionStartedEventData>.Create(BinaryData data, ModelReaderWriterOptions options) => (AvsScriptExecutionStartedEventData)PersistableModelCreateCore(data, options);
+        AvsScriptExecutionStartedEventData IPersistableModel<AvsScriptExecutionStartedEventData>.Create(BinaryData data, ModelReaderWriterOptions options) => ((AvsScriptExecutionStartedEventData)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AvsScriptExecutionStartedEventData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -67,7 +67,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         void IJsonModel<AvsScriptExecutionStartedEventData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -75,8 +75,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AvsScriptExecutionStartedEventData>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AvsScriptExecutionStartedEventData>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AvsScriptExecutionStartedEventData)} does not support writing '{format}' format.");
             }
@@ -85,26 +85,26 @@ namespace Azure.Messaging.EventGrid.SystemEvents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AvsScriptExecutionStartedEventData IJsonModel<AvsScriptExecutionStartedEventData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (AvsScriptExecutionStartedEventData)JsonModelCreateCore(ref reader, options);
+        AvsScriptExecutionStartedEventData IJsonModel<AvsScriptExecutionStartedEventData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((AvsScriptExecutionStartedEventData)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override AvsScriptExecutionEventData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AvsScriptExecutionStartedEventData>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AvsScriptExecutionStartedEventData>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AvsScriptExecutionStartedEventData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAvsScriptExecutionStartedEventData(document.RootElement, options);
+            return AvsScriptExecutionStartedEventData.DeserializeAvsScriptExecutionStartedEventData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AvsScriptExecutionStartedEventData DeserializeAvsScriptExecutionStartedEventData(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -126,14 +126,14 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("output"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -145,12 +145,12 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     output = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AvsScriptExecutionStartedEventData(operationId, cmdletId, output ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
+            return new AvsScriptExecutionStartedEventData(operationId, cmdletId, (output ?? new ChangeTrackingList<string>()), additionalBinaryDataProperties);
         }
 
         internal partial class AvsScriptExecutionStartedEventDataConverter : JsonConverter<AvsScriptExecutionStartedEventData>

@@ -26,7 +26,7 @@ namespace Azure.Communication.Messages
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/messages/notifications:send", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -48,7 +48,7 @@ namespace Azure.Communication.Messages
             uri.Reset(_endpoint);
             uri.AppendPath("/messages/streams/", false);
             uri.AppendPath(id, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -65,7 +65,7 @@ namespace Azure.Communication.Messages
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/messages/readreceipts:send", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

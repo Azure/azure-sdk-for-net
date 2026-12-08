@@ -25,8 +25,8 @@ namespace _Type.Model.Visibility
 
         string IPersistableModel<ReadOnlyModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="readOnlyModel"> The <see cref="ReadOnlyModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ReadOnlyModel readOnlyModel) => throw null;
+        /// <param name="readOnlyModel"> The <see cref="Visibility.ReadOnlyModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ReadOnlyModel readOnlyModel) => throw null;
 
         public static explicit operator ReadOnlyModel(Response response) => throw null;
 

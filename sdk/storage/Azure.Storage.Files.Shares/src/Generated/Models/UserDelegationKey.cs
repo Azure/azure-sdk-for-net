@@ -12,7 +12,7 @@ namespace Azure.Storage.Files.Shares.Models
     /// <summary> A user delegation key. </summary>
     public partial class UserDelegationKey
     {
-        /// <summary> Initializes a new instance of <see cref="UserDelegationKey"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.UserDelegationKey"/>. </summary>
         /// <param name="signedObjectId"> The Azure Active Directory object ID in GUID format. </param>
         /// <param name="signedTenantId"> The Azure Active Directory tenant ID in GUID format. </param>
         /// <param name="signedStartsOn"> The date-time the key is active. </param>
@@ -31,7 +31,7 @@ namespace Azure.Storage.Files.Shares.Models
             Value = value;
         }
 
-        /// <summary> Initializes a new instance of <see cref="UserDelegationKey"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.UserDelegationKey"/>. </summary>
         /// <param name="signedObjectId"> The Azure Active Directory object ID in GUID format. </param>
         /// <param name="signedTenantId"> The Azure Active Directory tenant ID in GUID format. </param>
         /// <param name="signedStartsOn"> The date-time the key is active. </param>

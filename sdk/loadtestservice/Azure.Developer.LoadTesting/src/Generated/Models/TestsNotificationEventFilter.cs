@@ -12,7 +12,7 @@ namespace Azure.Developer.LoadTesting
 {
     /// <summary>
     /// The notification event filter for Tests scope.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="TestRunEndedNotificationEventFilter"/>, <see cref="TestRunStartedNotificationEventFilter"/>, <see cref="TriggerCompletedNotificationEventFilter"/>, and <see cref="TriggerDisabledNotificationEventFilter"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.TestRunEndedNotificationEventFilter"/>, <see cref="Azure.Developer.LoadTesting.TestRunStartedNotificationEventFilter"/>, <see cref="Azure.Developer.LoadTesting.TriggerCompletedNotificationEventFilter"/>, and <see cref="Azure.Developer.LoadTesting.TriggerDisabledNotificationEventFilter"/>.
     /// </summary>
     public abstract partial class TestsNotificationEventFilter
     {

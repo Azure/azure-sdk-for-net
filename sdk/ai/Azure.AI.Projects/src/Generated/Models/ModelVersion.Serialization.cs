@@ -13,7 +13,7 @@ namespace Azure.AI.Projects
     /// <summary> Model Version Definition. </summary>
     public partial class ModelVersion : IJsonModel<ModelVersion>
     {
-        /// <summary> Initializes a new instance of <see cref="ModelVersion"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.ModelVersion"/> for deserialization. </summary>
         internal ModelVersion()
         {
         }
@@ -22,58 +22,58 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ModelVersion PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelVersion>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ModelVersion>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeModelVersion(document.RootElement, options);
+                        return Projects.ModelVersion.DeserializeModelVersion(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ModelVersion)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Projects.ModelVersion)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelVersion>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ModelVersion>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ModelVersion)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Projects.ModelVersion)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ModelVersion>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ModelVersion>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ModelVersion IPersistableModel<ModelVersion>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ModelVersion IPersistableModel<ModelVersion>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ModelVersion>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="modelVersion"> The <see cref="ModelVersion"/> to serialize into <see cref="BinaryContent"/>. </param>
-        public static implicit operator BinaryContent(ModelVersion modelVersion)
+        /// <param name="modelVersion"> The <see cref="Projects.ModelVersion"/> to serialize into <see cref="global::System.ClientModel.BinaryContent"/>. </param>
+        public static implicit operator global::System.ClientModel.BinaryContent(ModelVersion modelVersion)
         {
-            if (modelVersion == null)
+            if ((modelVersion == null))
             {
                 return null;
             }
-            return BinaryContent.Create(modelVersion, ModelSerializationExtensions.WireOptions);
+            return global::System.ClientModel.BinaryContent.Create(modelVersion, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ModelVersion"/> from. </param>
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="Projects.ModelVersion"/> from. </param>
         public static explicit operator ModelVersion(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeModelVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Projects.ModelVersion.DeserializeModelVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -81,7 +81,7 @@ namespace Azure.AI.Projects
         void IJsonModel<ModelVersion>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -89,10 +89,10 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelVersion>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ModelVersion>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ModelVersion)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Projects.ModelVersion)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("blobUri"u8);
             writer.WriteStringValue(BlobUri.AbsoluteUri);
@@ -109,39 +109,39 @@ namespace Azure.AI.Projects
             if (Optional.IsDefined(Source))
             {
                 writer.WritePropertyName("source"u8);
-                writer.WriteObjectValue(Source, options);
+                writer.WriteObjectValue<ModelSourceData>(Source, options);
             }
             if (Optional.IsDefined(LoraConfig))
             {
                 writer.WritePropertyName("loraConfig"u8);
-                writer.WriteObjectValue(LoraConfig, options);
+                writer.WriteObjectValue<LoraConfig>(LoraConfig, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(ArtifactProfile))
+            if (((options.Format != "W") && Optional.IsDefined(ArtifactProfile)))
             {
                 writer.WritePropertyName("artifactProfile"u8);
-                writer.WriteObjectValue(ArtifactProfile, options);
+                writer.WriteObjectValue<ArtifactProfile>(ArtifactProfile, options);
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(Warnings))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(Warnings)))
             {
                 writer.WritePropertyName("warnings"u8);
                 writer.WriteStartArray();
                 foreach (FoundryModelWarning item in Warnings)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<FoundryModelWarning>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(Id))
+            if (((options.Format != "W") && Optional.IsDefined(Id)))
             {
                 writer.WritePropertyName("id"u8);
                 writer.WriteStringValue(Id);
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("name"u8);
                 writer.WriteStringValue(Name);
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("version"u8);
                 writer.WriteStringValue(Version);
@@ -158,7 +158,7 @@ namespace Azure.AI.Projects
                 foreach (var item in Tags)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -167,7 +167,7 @@ namespace Azure.AI.Projects
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -186,26 +186,26 @@ namespace Azure.AI.Projects
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ModelVersion IJsonModel<ModelVersion>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ModelVersion IJsonModel<ModelVersion>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ModelVersion JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelVersion>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ModelVersion>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ModelVersion)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Projects.ModelVersion)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeModelVersion(document.RootElement, options);
+            return Projects.ModelVersion.DeserializeModelVersion(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ModelVersion DeserializeModelVersion(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -231,7 +231,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("weightType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -245,7 +245,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("source"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -254,7 +254,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("loraConfig"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -263,7 +263,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("artifactProfile"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -272,7 +272,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("warnings"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -306,14 +306,14 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("tags"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -325,7 +325,7 @@ namespace Azure.AI.Projects
                     tags = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -337,12 +337,12 @@ namespace Azure.AI.Projects
                 source,
                 loraConfig,
                 artifactProfile,
-                warnings ?? new ChangeTrackingList<FoundryModelWarning>(),
+                (warnings ?? new ChangeTrackingList<FoundryModelWarning>()),
                 id,
                 name,
                 version,
                 description,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
+                (tags ?? new ChangeTrackingDictionary<string, string>()),
                 additionalBinaryDataProperties);
         }
     }

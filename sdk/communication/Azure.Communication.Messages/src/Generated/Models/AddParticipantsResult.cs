@@ -17,14 +17,14 @@ namespace Azure.Communication.Messages
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AddParticipantsResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Messages.AddParticipantsResult"/>. </summary>
         /// <param name="invalidParticipants"> List of Ids with Errors if failed to be added. </param>
         internal AddParticipantsResult(IEnumerable<UpdateParticipantsResult> invalidParticipants)
         {
             InvalidParticipants = invalidParticipants.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AddParticipantsResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Messages.AddParticipantsResult"/>. </summary>
         /// <param name="invalidParticipants"> List of Ids with Errors if failed to be added. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal AddParticipantsResult(IList<UpdateParticipantsResult> invalidParticipants, IDictionary<string, BinaryData> additionalBinaryDataProperties)

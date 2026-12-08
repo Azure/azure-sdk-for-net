@@ -19,13 +19,13 @@ namespace Azure.Search.Documents.Indexes.Models
         private string _errorMessage;
         private bool _errorMessageIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeSourceFile"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.KnowledgeSourceFile"/>. </summary>
         internal KnowledgeSourceFile()
         {
             Metadata = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeSourceFile"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.KnowledgeSourceFile"/>. </summary>
         /// <param name="fileId"> The unique identifier for the file. </param>
         /// <param name="fileName"> The original file name. </param>
         /// <param name="fileSizeBytes"> The file size in bytes. </param>

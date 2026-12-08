@@ -61,7 +61,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCreateOrUpdateRequest(routineName, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCreateOrUpdateRequest(routineName, content, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -91,7 +91,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCreateOrUpdateRequest(routineName, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCreateOrUpdateRequest(routineName, content, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -116,12 +116,12 @@ namespace Azure.AI.Projects
             CreateOrUpdateRoutineRequest spreadModel = new CreateOrUpdateRoutineRequest(
                 description,
                 enabled,
-                triggers ?? new ChangeTrackingDictionary<string, RoutineTrigger>(),
+                (triggers ?? new ChangeTrackingDictionary<string, RoutineTrigger>()),
                 action,
                 authorization,
                 default);
-            ClientResult result = CreateOrUpdate(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            ClientResult result = this.CreateOrUpdate(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ProjectsRoutine)result), result.GetRawResponse());
         }
 
         /// <summary> Creates a new routine or replaces an existing routine with the supplied definition. </summary>
@@ -139,12 +139,12 @@ namespace Azure.AI.Projects
             CreateOrUpdateRoutineRequest spreadModel = new CreateOrUpdateRoutineRequest(
                 description,
                 enabled,
-                triggers ?? new ChangeTrackingDictionary<string, RoutineTrigger>(),
+                (triggers ?? new ChangeTrackingDictionary<string, RoutineTrigger>()),
                 action,
                 authorization,
                 default);
-            ClientResult result = await CreateOrUpdateAsync(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            ClientResult result = await this.CreateOrUpdateAsync(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ProjectsRoutine)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -166,7 +166,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetRequest(routineName, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetRequest(routineName, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -195,7 +195,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetRequest(routineName, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetRequest(routineName, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -212,8 +212,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<ProjectsRoutine> Get(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = Get(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            ClientResult result = this.Get(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ProjectsRoutine)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified routine and its current configuration. </summary>
@@ -223,8 +223,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<ProjectsRoutine>> GetAsync(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await GetAsync(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            ClientResult result = await this.GetAsync(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ProjectsRoutine)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -246,7 +246,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateEnableRequest(routineName, foundryFeatures, options);
+                using PipelineMessage message = this.CreateEnableRequest(routineName, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -275,7 +275,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateEnableRequest(routineName, foundryFeatures, options);
+                using PipelineMessage message = this.CreateEnableRequest(routineName, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -292,8 +292,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<ProjectsRoutine> Enable(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = Enable(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            ClientResult result = this.Enable(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ProjectsRoutine)result), result.GetRawResponse());
         }
 
         /// <summary> Enables the specified routine so it can be dispatched. </summary>
@@ -303,8 +303,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<ProjectsRoutine>> EnableAsync(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await EnableAsync(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            ClientResult result = await this.EnableAsync(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ProjectsRoutine)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -326,7 +326,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDisableRequest(routineName, foundryFeatures, options);
+                using PipelineMessage message = this.CreateDisableRequest(routineName, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -355,7 +355,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDisableRequest(routineName, foundryFeatures, options);
+                using PipelineMessage message = this.CreateDisableRequest(routineName, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -372,8 +372,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<ProjectsRoutine> Disable(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = Disable(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            ClientResult result = this.Disable(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ProjectsRoutine)result), result.GetRawResponse());
         }
 
         /// <summary> Disables the specified routine so it no longer runs. </summary>
@@ -383,8 +383,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<ProjectsRoutine>> DisableAsync(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await DisableAsync(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            ClientResult result = await this.DisableAsync(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ProjectsRoutine)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -411,7 +411,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetRoutinesCollectionResult(
+                return new global::Azure.AI.Projects.AIProjectRoutines.GetRoutinesCollectionResult(
                     this,
                     foundryFeatures,
                     limit,
@@ -450,7 +450,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetRoutinesAsyncCollectionResult(
+                return new global::Azure.AI.Projects.AIProjectRoutines.GetRoutinesAsyncCollectionResult(
                     this,
                     foundryFeatures,
                     limit,
@@ -484,7 +484,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDeleteRequest(routineName, foundryFeatures, options);
+                using PipelineMessage message = this.CreateDeleteRequest(routineName, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -513,7 +513,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDeleteRequest(routineName, foundryFeatures, options);
+                using PipelineMessage message = this.CreateDeleteRequest(routineName, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -530,7 +530,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult Delete(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            return Delete(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return this.Delete(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Deletes the specified routine. </summary>
@@ -540,7 +540,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult> DeleteAsync(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteAsync(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteAsync(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -569,7 +569,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetRoutineRunsCollectionResult(
+                return new global::Azure.AI.Projects.AIProjectRoutines.GetRoutineRunsCollectionResult(
                     this,
                     routineName,
                     foundryFeatures,
@@ -612,7 +612,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetRoutineRunsAsyncCollectionResult(
+                return new global::Azure.AI.Projects.AIProjectRoutines.GetRoutineRunsAsyncCollectionResult(
                     this,
                     routineName,
                     foundryFeatures,
@@ -649,7 +649,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDispatchRequest(routineName, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateDispatchRequest(routineName, content, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -679,7 +679,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDispatchRequest(routineName, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateDispatchRequest(routineName, content, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -698,8 +698,8 @@ namespace Azure.AI.Projects
         internal virtual ClientResult<DispatchRoutineResult> Dispatch(string routineName, RoutineDispatchPayload payload = default, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             DispatchRoutineAsyncRequest spreadModel = new DispatchRoutineAsyncRequest(payload, default);
-            ClientResult result = Dispatch(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((DispatchRoutineResult)result, result.GetRawResponse());
+            ClientResult result = this.Dispatch(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((DispatchRoutineResult)result), result.GetRawResponse());
         }
 
         /// <summary> Queues an asynchronous dispatch for the specified routine. </summary>
@@ -711,8 +711,8 @@ namespace Azure.AI.Projects
         internal virtual async Task<ClientResult<DispatchRoutineResult>> DispatchAsync(string routineName, RoutineDispatchPayload payload = default, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             DispatchRoutineAsyncRequest spreadModel = new DispatchRoutineAsyncRequest(payload, default);
-            ClientResult result = await DispatchAsync(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((DispatchRoutineResult)result, result.GetRawResponse());
+            ClientResult result = await this.DispatchAsync(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((DispatchRoutineResult)result), result.GetRawResponse());
         }
     }
 }

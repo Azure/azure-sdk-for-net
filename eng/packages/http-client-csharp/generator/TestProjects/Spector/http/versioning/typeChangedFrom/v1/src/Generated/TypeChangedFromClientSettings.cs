@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Versioning.TypeChangedFrom
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class TypeChangedFromClientSettings : ClientSettings
     {
         public Uri Endpoint

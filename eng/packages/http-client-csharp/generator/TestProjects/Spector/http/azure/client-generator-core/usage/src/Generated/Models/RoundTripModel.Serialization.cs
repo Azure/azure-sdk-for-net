@@ -25,8 +25,8 @@ namespace Specs.Azure.ClientGenerator.Core.Usage._ModelInOperation
 
         string IPersistableModel<RoundTripModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="roundTripModel"> The <see cref="RoundTripModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(RoundTripModel roundTripModel) => throw null;
+        /// <param name="roundTripModel"> The <see cref="_ModelInOperation.RoundTripModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(RoundTripModel roundTripModel) => throw null;
 
         public static explicit operator RoundTripModel(Response response) => throw null;
 

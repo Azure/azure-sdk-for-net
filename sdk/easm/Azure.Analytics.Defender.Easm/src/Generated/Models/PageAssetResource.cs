@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Analytics.Defender.Easm
 {
     /// <summary> The PageAssetResource. </summary>
-    public partial class PageAssetResource : AssetResource
+    public partial class PageAssetResource : Easm.AssetResource
     {
         /// <summary> Initializes a new instance of <see cref="PageAssetResource"/>. </summary>
         /// <param name="asset"> asset. </param>

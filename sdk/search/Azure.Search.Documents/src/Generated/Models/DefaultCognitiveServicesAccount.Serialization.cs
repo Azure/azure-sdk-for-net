@@ -20,13 +20,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override CognitiveServicesAccount PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefaultCognitiveServicesAccount>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DefaultCognitiveServicesAccount>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDefaultCognitiveServicesAccount(document.RootElement, options);
+                        return DefaultCognitiveServicesAccount.DeserializeDefaultCognitiveServicesAccount(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(DefaultCognitiveServicesAccount)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefaultCognitiveServicesAccount>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DefaultCognitiveServicesAccount>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DefaultCognitiveServicesAccount>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DefaultCognitiveServicesAccount>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DefaultCognitiveServicesAccount IPersistableModel<DefaultCognitiveServicesAccount>.Create(BinaryData data, ModelReaderWriterOptions options) => (DefaultCognitiveServicesAccount)PersistableModelCreateCore(data, options);
+        DefaultCognitiveServicesAccount IPersistableModel<DefaultCognitiveServicesAccount>.Create(BinaryData data, ModelReaderWriterOptions options) => ((DefaultCognitiveServicesAccount)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DefaultCognitiveServicesAccount>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<DefaultCognitiveServicesAccount>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,8 +69,8 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefaultCognitiveServicesAccount>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DefaultCognitiveServicesAccount>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DefaultCognitiveServicesAccount)} does not support writing '{format}' format.");
             }
@@ -79,26 +79,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DefaultCognitiveServicesAccount IJsonModel<DefaultCognitiveServicesAccount>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (DefaultCognitiveServicesAccount)JsonModelCreateCore(ref reader, options);
+        DefaultCognitiveServicesAccount IJsonModel<DefaultCognitiveServicesAccount>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((DefaultCognitiveServicesAccount)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override CognitiveServicesAccount JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefaultCognitiveServicesAccount>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DefaultCognitiveServicesAccount>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DefaultCognitiveServicesAccount)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDefaultCognitiveServicesAccount(document.RootElement, options);
+            return DefaultCognitiveServicesAccount.DeserializeDefaultCognitiveServicesAccount(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static DefaultCognitiveServicesAccount DeserializeDefaultCognitiveServicesAccount(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -117,7 +117,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     description = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

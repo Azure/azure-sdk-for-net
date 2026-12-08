@@ -13,7 +13,7 @@ using System.Text.Json;
 namespace Azure.Analytics.Defender.Easm
 {
     /// <summary> The LogAnalyticsDataConnection. </summary>
-    public partial class LogAnalyticsDataConnection : DataConnection, IJsonModel<LogAnalyticsDataConnection>
+    public partial class LogAnalyticsDataConnection : Easm.DataConnection, IJsonModel<LogAnalyticsDataConnection>
     {
         /// <summary> Initializes a new instance of <see cref="LogAnalyticsDataConnection"/> for deserialization. </summary>
         internal LogAnalyticsDataConnection()
@@ -24,13 +24,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override DataConnection PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogAnalyticsDataConnection>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<LogAnalyticsDataConnection>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeLogAnalyticsDataConnection(document.RootElement, options);
+                        return LogAnalyticsDataConnection.DeserializeLogAnalyticsDataConnection(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(LogAnalyticsDataConnection)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogAnalyticsDataConnection>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<LogAnalyticsDataConnection>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,11 +51,11 @@ namespace Azure.Analytics.Defender.Easm
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<LogAnalyticsDataConnection>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<LogAnalyticsDataConnection>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LogAnalyticsDataConnection IPersistableModel<LogAnalyticsDataConnection>.Create(BinaryData data, ModelReaderWriterOptions options) => (LogAnalyticsDataConnection)PersistableModelCreateCore(data, options);
+        LogAnalyticsDataConnection IPersistableModel<LogAnalyticsDataConnection>.Create(BinaryData data, ModelReaderWriterOptions options) => ((LogAnalyticsDataConnection)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<LogAnalyticsDataConnection>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.Analytics.Defender.Easm
         void IJsonModel<LogAnalyticsDataConnection>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,38 +73,38 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogAnalyticsDataConnection>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<LogAnalyticsDataConnection>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(LogAnalyticsDataConnection)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("properties"u8);
-            writer.WriteObjectValue(Properties, options);
+            writer.WriteObjectValue<LogAnalyticsDataConnectionProperties>(Properties, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LogAnalyticsDataConnection IJsonModel<LogAnalyticsDataConnection>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (LogAnalyticsDataConnection)JsonModelCreateCore(ref reader, options);
+        LogAnalyticsDataConnection IJsonModel<LogAnalyticsDataConnection>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((LogAnalyticsDataConnection)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override DataConnection JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogAnalyticsDataConnection>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<LogAnalyticsDataConnection>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(LogAnalyticsDataConnection)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeLogAnalyticsDataConnection(document.RootElement, options);
+            return LogAnalyticsDataConnection.DeserializeLogAnalyticsDataConnection(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static LogAnalyticsDataConnection DeserializeLogAnalyticsDataConnection(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -146,7 +146,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("content"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -155,7 +155,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("createdDate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -164,7 +164,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("frequency"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -173,7 +173,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("frequencyOffset"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -182,7 +182,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("updatedDate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -191,7 +191,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("userUpdatedAt"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -200,7 +200,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("active"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -217,7 +217,7 @@ namespace Azure.Analytics.Defender.Easm
                     properties = LogAnalyticsDataConnectionProperties.DeserializeLogAnalyticsDataConnectionProperties(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

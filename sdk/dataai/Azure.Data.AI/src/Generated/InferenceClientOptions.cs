@@ -15,36 +15,36 @@ namespace Azure.Data.AI
     /// <summary> Client options for <see cref="InferenceClient"/>. </summary>
     public partial class InferenceClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2026_11_01_Preview;
+        private const global::Azure.Data.AI.InferenceClientOptions.ServiceVersion LatestVersion = global::Azure.Data.AI.InferenceClientOptions.ServiceVersion.V2026_11_01_Preview;
 
         /// <summary> Initializes a new instance of InferenceClientOptions. </summary>
         /// <param name="version"> The service version. </param>
-        public InferenceClientOptions(ServiceVersion version = LatestVersion)
+        public InferenceClientOptions(global::Azure.Data.AI.InferenceClientOptions.ServiceVersion version = LatestVersion)
         {
             Version = version switch
             {
-                ServiceVersion.V2026_10_30 => "2026-10-30",
-                ServiceVersion.V2026_11_01_Preview => "2026-11-01-preview",
+                global::Azure.Data.AI.InferenceClientOptions.ServiceVersion.V2026_10_30 => "2026-10-30",
+                global::Azure.Data.AI.InferenceClientOptions.ServiceVersion.V2026_11_01_Preview => "2026-11-01-preview",
                 _ => throw new NotSupportedException()
             };
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Initializes a new instance of InferenceClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal InferenceClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2026-11-01-preview";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Gets the Version. </summary>

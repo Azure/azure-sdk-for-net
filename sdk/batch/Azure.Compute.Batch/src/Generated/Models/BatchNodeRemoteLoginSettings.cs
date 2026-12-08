@@ -17,7 +17,7 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchNodeRemoteLoginSettings"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchNodeRemoteLoginSettings"/>. </summary>
         /// <param name="remoteLoginIpAddress"> The IP address used for remote login to the Compute Node. </param>
         /// <param name="remoteLoginPort"> The port used for remote login to the Compute Node. </param>
         internal BatchNodeRemoteLoginSettings(IPAddress remoteLoginIpAddress, int remoteLoginPort)
@@ -26,7 +26,7 @@ namespace Azure.Compute.Batch
             RemoteLoginPort = remoteLoginPort;
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchNodeRemoteLoginSettings"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchNodeRemoteLoginSettings"/>. </summary>
         /// <param name="ipv6RemoteLoginIpAddress"> The IPv6 address used for remote login to the Compute Node. </param>
         /// <param name="ipv6RemoteLoginPort"> The port used for remote login to the Compute Node. </param>
         /// <param name="remoteLoginIpAddress"> The IP address used for remote login to the Compute Node. </param>

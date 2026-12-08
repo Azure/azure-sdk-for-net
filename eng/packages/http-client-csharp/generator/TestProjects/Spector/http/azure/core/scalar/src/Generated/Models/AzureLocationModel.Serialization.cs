@@ -27,8 +27,8 @@ namespace Specs.Azure.Core.Scalar
 
         string IPersistableModel<AzureLocationModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="azureLocationModel"> The <see cref="AzureLocationModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(AzureLocationModel azureLocationModel) => throw null;
+        /// <param name="azureLocationModel"> The <see cref="Scalar.AzureLocationModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(AzureLocationModel azureLocationModel) => throw null;
 
         public static explicit operator AzureLocationModel(Response response) => throw null;
 

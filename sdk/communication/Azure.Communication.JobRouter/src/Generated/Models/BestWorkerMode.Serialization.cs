@@ -19,13 +19,13 @@ namespace Azure.Communication.JobRouter
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override DistributionMode PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BestWorkerMode>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BestWorkerMode>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeBestWorkerMode(document.RootElement, options);
+                        return BestWorkerMode.DeserializeBestWorkerMode(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(BestWorkerMode)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Communication.JobRouter
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BestWorkerMode>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BestWorkerMode>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Communication.JobRouter
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BestWorkerMode>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BestWorkerMode>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BestWorkerMode IPersistableModel<BestWorkerMode>.Create(BinaryData data, ModelReaderWriterOptions options) => (BestWorkerMode)PersistableModelCreateCore(data, options);
+        BestWorkerMode IPersistableModel<BestWorkerMode>.Create(BinaryData data, ModelReaderWriterOptions options) => ((BestWorkerMode)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<BestWorkerMode>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Communication.JobRouter
         void IJsonModel<BestWorkerMode>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.Communication.JobRouter
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BestWorkerMode>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<BestWorkerMode>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(BestWorkerMode)} does not support writing '{format}' format.");
             }
@@ -77,37 +77,37 @@ namespace Azure.Communication.JobRouter
             if (Optional.IsDefined(ScoringRule))
             {
                 writer.WritePropertyName("scoringRule"u8);
-                writer.WriteObjectValue(ScoringRule, options);
+                writer.WriteObjectValue<RouterRule>(ScoringRule, options);
             }
             if (Optional.IsDefined(ScoringRuleOptions))
             {
                 writer.WritePropertyName("scoringRuleOptions"u8);
-                writer.WriteObjectValue(ScoringRuleOptions, options);
+                writer.WriteObjectValue<ScoringRuleOptions>(ScoringRuleOptions, options);
             }
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BestWorkerMode IJsonModel<BestWorkerMode>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (BestWorkerMode)JsonModelCreateCore(ref reader, options);
+        BestWorkerMode IJsonModel<BestWorkerMode>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((BestWorkerMode)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override DistributionMode JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BestWorkerMode>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<BestWorkerMode>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(BestWorkerMode)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeBestWorkerMode(document.RootElement, options);
+            return BestWorkerMode.DeserializeBestWorkerMode(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static BestWorkerMode DeserializeBestWorkerMode(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -122,7 +122,7 @@ namespace Azure.Communication.JobRouter
             {
                 if (prop.NameEquals("minConcurrentOffers"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -131,7 +131,7 @@ namespace Azure.Communication.JobRouter
                 }
                 if (prop.NameEquals("maxConcurrentOffers"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -140,7 +140,7 @@ namespace Azure.Communication.JobRouter
                 }
                 if (prop.NameEquals("bypassSelectors"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -154,7 +154,7 @@ namespace Azure.Communication.JobRouter
                 }
                 if (prop.NameEquals("scoringRule"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -163,14 +163,14 @@ namespace Azure.Communication.JobRouter
                 }
                 if (prop.NameEquals("scoringRuleOptions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     scoringRuleOptions = ScoringRuleOptions.DeserializeScoringRuleOptions(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

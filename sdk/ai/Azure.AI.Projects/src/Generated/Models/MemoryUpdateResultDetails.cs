@@ -10,13 +10,13 @@ using System.Linq;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> Memory update result. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MemoryUpdateResultDetails
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MemoryUpdateResultDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Memory.MemoryUpdateResultDetails"/>. </summary>
         /// <param name="memoryOperations"> A list of individual memory operations that were performed during the update. </param>
         /// <param name="usage"> Usage statistics associated with the memory update operation. </param>
         internal MemoryUpdateResultDetails(IEnumerable<MemoryOperation> memoryOperations, MemoryStoreOperationUsage usage)
@@ -25,7 +25,7 @@ namespace Azure.AI.Projects.Memory
             Usage = usage;
         }
 
-        /// <summary> Initializes a new instance of <see cref="MemoryUpdateResultDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Memory.MemoryUpdateResultDetails"/>. </summary>
         /// <param name="memoryOperations"> A list of individual memory operations that were performed during the update. </param>
         /// <param name="usage"> Usage statistics associated with the memory update operation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

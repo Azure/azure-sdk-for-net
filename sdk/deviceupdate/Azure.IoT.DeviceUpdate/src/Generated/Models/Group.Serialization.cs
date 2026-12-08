@@ -16,7 +16,7 @@ namespace Azure.IoT.DeviceUpdate
     /// <summary> Group details. </summary>
     internal partial class Group : IJsonModel<Group>
     {
-        /// <summary> Initializes a new instance of <see cref="Group"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.Group"/> for deserialization. </summary>
         internal Group()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.IoT.DeviceUpdate
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual Group PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<Group>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<Group>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeGroup(document.RootElement, options);
+                        return DeviceUpdate.Group.DeserializeGroup(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(Group)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DeviceUpdate.Group)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<Group>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<Group>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureIoTDeviceUpdateContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(Group)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DeviceUpdate.Group)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<Group>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<Group>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        Group IPersistableModel<Group>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        Group IPersistableModel<Group>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<Group>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Group"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeviceUpdate.Group"/> from. </param>
         public static explicit operator Group(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeGroup(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeviceUpdate.Group.DeserializeGroup(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.IoT.DeviceUpdate
         void IJsonModel<Group>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,10 +81,10 @@ namespace Azure.IoT.DeviceUpdate
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<Group>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<Group>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(Group)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(DeviceUpdate.Group)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("groupId"u8);
             writer.WriteStringValue(GroupId);
@@ -118,7 +118,7 @@ namespace Azure.IoT.DeviceUpdate
                 writer.WriteStartArray();
                 foreach (string item in Deployments)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -127,7 +127,7 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -146,26 +146,26 @@ namespace Azure.IoT.DeviceUpdate
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        Group IJsonModel<Group>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        Group IJsonModel<Group>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual Group JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<Group>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<Group>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(Group)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(DeviceUpdate.Group)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeGroup(document.RootElement, options);
+            return DeviceUpdate.Group.DeserializeGroup(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static Group DeserializeGroup(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -197,7 +197,7 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 if (prop.NameEquals("deviceCount"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -206,7 +206,7 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 if (prop.NameEquals("subgroupsWithNewUpdatesAvailableCount"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -215,7 +215,7 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 if (prop.NameEquals("subgroupsWithUpdatesInProgressCount"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -224,7 +224,7 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 if (prop.NameEquals("subgroupsWithOnLatestUpdateCount"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -233,14 +233,14 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 if (prop.NameEquals("deployments"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -252,7 +252,7 @@ namespace Azure.IoT.DeviceUpdate
                     deployments = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -265,7 +265,7 @@ namespace Azure.IoT.DeviceUpdate
                 subgroupsWithNewUpdatesAvailableCount,
                 subgroupsWithUpdatesInProgressCount,
                 subgroupsWithOnLatestUpdateCount,
-                deployments ?? new ChangeTrackingList<string>(),
+                (deployments ?? new ChangeTrackingList<string>()),
                 additionalBinaryDataProperties);
         }
     }

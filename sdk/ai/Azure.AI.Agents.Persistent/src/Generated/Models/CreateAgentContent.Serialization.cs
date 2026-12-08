@@ -25,13 +25,13 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CreateAgentContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateAgentContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateAgentContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCreateAgentContent(document.RootElement, options);
+                        return CreateAgentContent.DeserializeCreateAgentContent(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(CreateAgentContent)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateAgentContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateAgentContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,23 +52,23 @@ namespace Azure.AI.Agents.Persistent
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CreateAgentContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CreateAgentContent>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CreateAgentContent IPersistableModel<CreateAgentContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        CreateAgentContent IPersistableModel<CreateAgentContent>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CreateAgentContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="createAgentContent"> The <see cref="CreateAgentContent"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(CreateAgentContent createAgentContent)
+        /// <param name="createAgentContent"> The <see cref="CreateAgentContent"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(CreateAgentContent createAgentContent)
         {
-            if (createAgentContent == null)
+            if ((createAgentContent == null))
             {
                 return null;
             }
-            return RequestContent.Create(createAgentContent, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(createAgentContent, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -76,7 +76,7 @@ namespace Azure.AI.Agents.Persistent
         void IJsonModel<CreateAgentContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -84,8 +84,8 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateAgentContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateAgentContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CreateAgentContent)} does not support writing '{format}' format.");
             }
@@ -93,7 +93,7 @@ namespace Azure.AI.Agents.Persistent
             writer.WriteStringValue(Model);
             if (Optional.IsDefined(Name, _nameIsDefined))
             {
-                if (Name != null)
+                if ((Name != null))
                 {
                     writer.WritePropertyName("name"u8);
                     writer.WriteStringValue(Name);
@@ -105,7 +105,7 @@ namespace Azure.AI.Agents.Persistent
             }
             if (Optional.IsDefined(Description, _descriptionIsDefined))
             {
-                if (Description != null)
+                if ((Description != null))
                 {
                     writer.WritePropertyName("description"u8);
                     writer.WriteStringValue(Description);
@@ -117,7 +117,7 @@ namespace Azure.AI.Agents.Persistent
             }
             if (Optional.IsDefined(Instructions, _instructionsIsDefined))
             {
-                if (Instructions != null)
+                if ((Instructions != null))
                 {
                     writer.WritePropertyName("instructions"u8);
                     writer.WriteStringValue(Instructions);
@@ -133,16 +133,16 @@ namespace Azure.AI.Agents.Persistent
                 writer.WriteStartArray();
                 foreach (ToolDefinition item in Tools)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ToolDefinition>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(ToolResources, _toolResourcesIsDefined))
             {
-                if (ToolResources != null)
+                if ((ToolResources != null))
                 {
                     writer.WritePropertyName("tool_resources"u8);
-                    writer.WriteObjectValue(ToolResources, options);
+                    writer.WriteObjectValue<ToolResources>(ToolResources, options);
                 }
                 else
                 {
@@ -151,7 +151,7 @@ namespace Azure.AI.Agents.Persistent
             }
             if (Optional.IsDefined(Temperature, _temperatureIsDefined))
             {
-                if (Temperature != null)
+                if ((Temperature != null))
                 {
                     writer.WritePropertyName("temperature"u8);
                     writer.WriteNumberValue(Temperature.Value);
@@ -163,7 +163,7 @@ namespace Azure.AI.Agents.Persistent
             }
             if (Optional.IsDefined(TopP, _topPIsDefined))
             {
-                if (TopP != null)
+                if ((TopP != null))
                 {
                     writer.WritePropertyName("top_p"u8);
                     writer.WriteNumberValue(TopP.Value);
@@ -175,7 +175,7 @@ namespace Azure.AI.Agents.Persistent
             }
             if (Optional.IsDefined(ResponseFormat, _responseFormatIsDefined))
             {
-                if (ResponseFormat != null)
+                if ((ResponseFormat != null))
                 {
                     writer.WritePropertyName("response_format"u8);
 #if NET6_0_OR_GREATER
@@ -194,14 +194,14 @@ namespace Azure.AI.Agents.Persistent
             }
             if (Optional.IsCollectionDefined(Metadata))
             {
-                if (Metadata != null)
+                if ((Metadata != null))
                 {
                     writer.WritePropertyName("metadata"u8);
                     writer.WriteStartObject();
                     foreach (var item in Metadata)
                     {
                         writer.WritePropertyName(item.Key);
-                        if (item.Value == null)
+                        if ((item.Value == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -215,7 +215,7 @@ namespace Azure.AI.Agents.Persistent
                     writer.WriteNull("metadata"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -234,26 +234,26 @@ namespace Azure.AI.Agents.Persistent
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CreateAgentContent IJsonModel<CreateAgentContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        CreateAgentContent IJsonModel<CreateAgentContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CreateAgentContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateAgentContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateAgentContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CreateAgentContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCreateAgentContent(document.RootElement, options);
+            return CreateAgentContent.DeserializeCreateAgentContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static CreateAgentContent DeserializeCreateAgentContent(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -285,7 +285,7 @@ namespace Azure.AI.Agents.Persistent
                 if (prop.NameEquals("name"u8))
                 {
                     nameIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         name = null;
                         continue;
@@ -296,7 +296,7 @@ namespace Azure.AI.Agents.Persistent
                 if (prop.NameEquals("description"u8))
                 {
                     descriptionIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         description = null;
                         continue;
@@ -307,7 +307,7 @@ namespace Azure.AI.Agents.Persistent
                 if (prop.NameEquals("instructions"u8))
                 {
                     instructionsIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         instructions = null;
                         continue;
@@ -317,7 +317,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("tools"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -332,7 +332,7 @@ namespace Azure.AI.Agents.Persistent
                 if (prop.NameEquals("tool_resources"u8))
                 {
                     toolResourcesIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         toolResources = null;
                         continue;
@@ -343,7 +343,7 @@ namespace Azure.AI.Agents.Persistent
                 if (prop.NameEquals("temperature"u8))
                 {
                     temperatureIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         temperature = null;
                         continue;
@@ -354,7 +354,7 @@ namespace Azure.AI.Agents.Persistent
                 if (prop.NameEquals("top_p"u8))
                 {
                     topPIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         topP = null;
                         continue;
@@ -365,7 +365,7 @@ namespace Azure.AI.Agents.Persistent
                 if (prop.NameEquals("response_format"u8))
                 {
                     responseFormatIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         responseFormat = null;
                         continue;
@@ -375,7 +375,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("metadata"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         metadata = null;
                         continue;
@@ -383,7 +383,7 @@ namespace Azure.AI.Agents.Persistent
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -395,7 +395,7 @@ namespace Azure.AI.Agents.Persistent
                     metadata = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -405,7 +405,7 @@ namespace Azure.AI.Agents.Persistent
                 name,
                 description,
                 instructions,
-                tools ?? new ChangeTrackingList<ToolDefinition>(),
+                (tools ?? new ChangeTrackingList<ToolDefinition>()),
                 toolResources,
                 temperature,
                 topP,

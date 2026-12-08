@@ -16,7 +16,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ConversationAuthoringEvalSummary"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ConversationAuthoringEvalSummary"/>. </summary>
         /// <param name="entitiesEvaluation"> Contains the data related to entities evaluation. </param>
         /// <param name="intentsEvaluation"> Contains the data related to intents evaluation. </param>
         internal ConversationAuthoringEvalSummary(EntitiesEvaluationSummary entitiesEvaluation, IntentsEvaluationSummary intentsEvaluation)
@@ -25,7 +25,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             IntentsEvaluation = intentsEvaluation;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ConversationAuthoringEvalSummary"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ConversationAuthoringEvalSummary"/>. </summary>
         /// <param name="entitiesEvaluation"> Contains the data related to entities evaluation. </param>
         /// <param name="intentsEvaluation"> Contains the data related to intents evaluation. </param>
         /// <param name="evaluationOptions"> The options that were used while running the evaluation. </param>

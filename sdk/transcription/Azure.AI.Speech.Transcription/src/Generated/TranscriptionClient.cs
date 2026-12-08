@@ -61,7 +61,7 @@ namespace Azure.AI.Speech.Transcription
             options ??= new TranscriptionClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(TranscriptionClient).Assembly), authenticationPolicy }, Array.Empty<PipelinePolicy>());
             }
@@ -93,7 +93,7 @@ namespace Azure.AI.Speech.Transcription
 
         /// <summary> Initializes a new instance of TranscriptionClient from a <see cref="TranscriptionClientSettings"/>. </summary>
         /// <param name="settings"> The settings for TranscriptionClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public TranscriptionClient(TranscriptionClientSettings settings) : this(AuthenticationPolicy.Create(settings), settings?.Endpoint, settings?.Options)
         {
         }
@@ -123,7 +123,7 @@ namespace Azure.AI.Speech.Transcription
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateTranscribeRequest(content, contentType, options);
+                using PipelineMessage message = this.CreateTranscribeRequest(content, contentType, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -152,7 +152,7 @@ namespace Azure.AI.Speech.Transcription
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateTranscribeRequest(content, contentType, options);
+                using PipelineMessage message = this.CreateTranscribeRequest(content, contentType, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -166,24 +166,24 @@ namespace Azure.AI.Speech.Transcription
         /// <param name="body"> The body of the multipart request. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         internal virtual ClientResult<TranscriptionResult> Transcribe(TranscriptionContent body, CancellationToken cancellationToken = default)
         {
             using MultiPartFormContent content = body.ToMultipartFormContent();
-            ClientResult result = Transcribe(content, content.MediaType, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TranscriptionResult)result, result.GetRawResponse());
+            ClientResult result = this.Transcribe(content, content.MediaType, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((TranscriptionResult)result), result.GetRawResponse());
         }
 
         /// <summary> Transcribes the provided audio stream. </summary>
         /// <param name="body"> The body of the multipart request. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         internal virtual async Task<ClientResult<TranscriptionResult>> TranscribeAsync(TranscriptionContent body, CancellationToken cancellationToken = default)
         {
             using MultiPartFormContent content = body.ToMultipartFormContent();
-            ClientResult result = await TranscribeAsync(content, content.MediaType, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TranscriptionResult)result, result.GetRawResponse());
+            ClientResult result = await this.TranscribeAsync(content, content.MediaType, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((TranscriptionResult)result), result.GetRawResponse());
         }
     }
 }

@@ -17,7 +17,7 @@ namespace Azure.AI.Translation.Document
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TranslationStatusResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Document.TranslationStatusResult"/>. </summary>
         /// <param name="id"> Id of the translation operation. </param>
         /// <param name="createdOn"> Operation created date time. </param>
         /// <param name="lastModified"> Date time in which the operation's status has been updated. </param>
@@ -32,7 +32,7 @@ namespace Azure.AI.Translation.Document
             Summary = summary;
         }
 
-        /// <summary> Initializes a new instance of <see cref="TranslationStatusResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Document.TranslationStatusResult"/>. </summary>
         /// <param name="id"> Id of the translation operation. </param>
         /// <param name="createdOn"> Operation created date time. </param>
         /// <param name="lastModified"> Date time in which the operation's status has been updated. </param>

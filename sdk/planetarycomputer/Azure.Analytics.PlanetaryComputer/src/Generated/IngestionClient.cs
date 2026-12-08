@@ -62,7 +62,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCancelOperationRequest(operationId, context);
+                using HttpMessage message = this.CreateCancelOperationRequest(operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -90,7 +90,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCancelOperationRequest(operationId, context);
+                using HttpMessage message = this.CreateCancelOperationRequest(operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -106,7 +106,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response CancelOperation(Guid operationId, CancellationToken cancellationToken = default)
         {
-            return CancelOperation(operationId, cancellationToken.ToRequestContext());
+            return this.CancelOperation(operationId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Cancel a running operation of a geo-catalog collection. </summary>
@@ -115,7 +115,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CancelOperationAsync(Guid operationId, CancellationToken cancellationToken = default)
         {
-            return await CancelOperationAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CancelOperationAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -135,7 +135,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCancelAllOperationsRequest(context);
+                using HttpMessage message = this.CreateCancelAllOperationsRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -162,7 +162,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCancelAllOperationsRequest(context);
+                using HttpMessage message = this.CreateCancelAllOperationsRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -177,7 +177,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response CancelAllOperations(CancellationToken cancellationToken = default)
         {
-            return CancelAllOperations(cancellationToken.ToRequestContext());
+            return this.CancelAllOperations(cancellationToken.ToRequestContext());
         }
 
         /// <summary> Cancel all pending and running operations across the entire GeoCatalog instance. This is a catalog-wide operation and is not scoped to a specific collection. </summary>
@@ -185,7 +185,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CancelAllOperationsAsync(CancellationToken cancellationToken = default)
         {
-            return await CancelAllOperationsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CancelAllOperationsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetOperationRequest(operationId, context);
+                using HttpMessage message = this.CreateGetOperationRequest(operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -234,7 +234,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetOperationRequest(operationId, context);
+                using HttpMessage message = this.CreateGetOperationRequest(operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -250,8 +250,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<PlanetaryComputerOperation> GetOperation(Guid operationId, CancellationToken cancellationToken = default)
         {
-            Response result = GetOperation(operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PlanetaryComputerOperation)result, result);
+            Response result = this.GetOperation(operationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PlanetaryComputerOperation)result), result);
         }
 
         /// <summary> Get an operation of a geo-catalog collection. </summary>
@@ -260,8 +260,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<PlanetaryComputerOperation>> GetOperationAsync(Guid operationId, CancellationToken cancellationToken = default)
         {
-            Response result = await GetOperationAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PlanetaryComputerOperation)result, result);
+            Response result = await this.GetOperationAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PlanetaryComputerOperation)result), result);
         }
 
         /// <summary>
@@ -281,7 +281,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetOperations(int? maxCount, int? skip, string collectionId, string status, RequestContext context)
         {
-            return new GetOperationsCollectionResult(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetOperationsCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -308,7 +308,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetOperationsAsync(int? maxCount, int? skip, string collectionId, string status, RequestContext context)
         {
-            return new GetOperationsAsyncCollectionResult(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetOperationsAsyncCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -327,7 +327,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<PlanetaryComputerOperation> GetOperations(int? maxCount = default, int? skip = default, string collectionId = default, PlanetaryComputerOperationStatus? status = default, CancellationToken cancellationToken = default)
         {
-            return new GetOperationsCollectionResultOfT(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetOperationsCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -346,7 +346,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<PlanetaryComputerOperation> GetOperationsAsync(int? maxCount = default, int? skip = default, string collectionId = default, PlanetaryComputerOperationStatus? status = default, CancellationToken cancellationToken = default)
         {
-            return new GetOperationsAsyncCollectionResultOfT(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetOperationsAsyncCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -379,7 +379,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateCreateRunRequest(collectionId, ingestionId, context);
+                using HttpMessage message = this.CreateCreateRunRequest(collectionId, ingestionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -412,7 +412,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateCreateRunRequest(collectionId, ingestionId, context);
+                using HttpMessage message = this.CreateCreateRunRequest(collectionId, ingestionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -433,8 +433,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = CreateRun(collectionId, ingestionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionRun)result, result);
+            Response result = this.CreateRun(collectionId, ingestionId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((IngestionRun)result), result);
         }
 
         /// <summary> Create a new run of an ingestion. </summary>
@@ -448,8 +448,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await CreateRunAsync(collectionId, ingestionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionRun)result, result);
+            Response result = await this.CreateRunAsync(collectionId, ingestionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((IngestionRun)result), result);
         }
 
         /// <summary>
@@ -476,7 +476,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetRunRequest(collectionId, ingestionId, runId, context);
+                using HttpMessage message = this.CreateGetRunRequest(collectionId, ingestionId, runId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -510,7 +510,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetRunRequest(collectionId, ingestionId, runId, context);
+                using HttpMessage message = this.CreateGetRunRequest(collectionId, ingestionId, runId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -532,8 +532,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = GetRun(collectionId, ingestionId, runId, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionRun)result, result);
+            Response result = this.GetRun(collectionId, ingestionId, runId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((IngestionRun)result), result);
         }
 
         /// <summary> Get a run of an ingestion. </summary>
@@ -548,8 +548,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await GetRunAsync(collectionId, ingestionId, runId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionRun)result, result);
+            Response result = await this.GetRunAsync(collectionId, ingestionId, runId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((IngestionRun)result), result);
         }
 
         /// <summary>
@@ -573,7 +573,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return new GetRunsCollectionResult(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetRunsCollectionResult(
                 this,
                 collectionId,
                 ingestionId,
@@ -604,7 +604,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return new GetRunsAsyncCollectionResult(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetRunsAsyncCollectionResult(
                 this,
                 collectionId,
                 ingestionId,
@@ -627,7 +627,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return new GetRunsCollectionResultOfT(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetRunsCollectionResultOfT(
                 this,
                 collectionId,
                 ingestionId,
@@ -650,7 +650,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return new GetRunsAsyncCollectionResultOfT(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetRunsAsyncCollectionResultOfT(
                 this,
                 collectionId,
                 ingestionId,
@@ -684,7 +684,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateCreateRequest(collectionId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -718,7 +718,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateCreateRequest(collectionId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -740,8 +740,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Create(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionInformation)result, result);
+            Response result = this.Create(collectionId, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((IngestionInformation)result), result);
         }
 
         /// <summary> Create a new ingestion. </summary>
@@ -756,8 +756,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionInformation)result, result);
+            Response result = await this.CreateAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((IngestionInformation)result), result);
         }
 
         /// <summary> Delete an ingestion from a catalog. All runs of the ingestion will be deleted. Ingestion must not have any runs in progress or queued. </summary>
@@ -776,7 +776,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateDeleteRequest(collectionId, ingestionId, context);
+                using HttpMessage message = this.CreateDeleteRequest(collectionId, ingestionId, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "IngestionClient.Delete", OperationFinalStateVia.Location, context, waitUntil);
             }
             catch (Exception e)
@@ -802,7 +802,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateDeleteRequest(collectionId, ingestionId, context);
+                using HttpMessage message = this.CreateDeleteRequest(collectionId, ingestionId, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "IngestionClient.Delete", OperationFinalStateVia.Location, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -823,7 +823,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return Delete(waitUntil, collectionId, ingestionId, cancellationToken.ToRequestContext());
+            return this.Delete(waitUntil, collectionId, ingestionId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete an ingestion from a catalog. All runs of the ingestion will be deleted. Ingestion must not have any runs in progress or queued. </summary>
@@ -837,7 +837,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return await DeleteAsync(waitUntil, collectionId, ingestionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(waitUntil, collectionId, ingestionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -863,7 +863,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetRequest(collectionId, ingestionId, context);
+                using HttpMessage message = this.CreateGetRequest(collectionId, ingestionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -896,7 +896,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetRequest(collectionId, ingestionId, context);
+                using HttpMessage message = this.CreateGetRequest(collectionId, ingestionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -917,8 +917,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = Get(collectionId, ingestionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionInformation)result, result);
+            Response result = this.Get(collectionId, ingestionId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((IngestionInformation)result), result);
         }
 
         /// <summary> Get the definition of an ingestion. </summary>
@@ -932,8 +932,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await GetAsync(collectionId, ingestionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionInformation)result, result);
+            Response result = await this.GetAsync(collectionId, ingestionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((IngestionInformation)result), result);
         }
 
         /// <summary>
@@ -956,7 +956,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return new GetAllCollectionResult(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetAllCollectionResult(
                 this,
                 collectionId,
                 maxCount,
@@ -985,7 +985,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return new GetAllAsyncCollectionResult(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetAllAsyncCollectionResult(
                 this,
                 collectionId,
                 maxCount,
@@ -1006,7 +1006,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return new GetAllCollectionResultOfT(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetAllCollectionResultOfT(
                 this,
                 collectionId,
                 maxCount,
@@ -1027,7 +1027,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return new GetAllAsyncCollectionResultOfT(
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetAllAsyncCollectionResultOfT(
                 this,
                 collectionId,
                 maxCount,
@@ -1061,7 +1061,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateRequest(collectionId, ingestionId, content, context);
+                using HttpMessage message = this.CreateUpdateRequest(collectionId, ingestionId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1096,7 +1096,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateRequest(collectionId, ingestionId, content, context);
+                using HttpMessage message = this.CreateUpdateRequest(collectionId, ingestionId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1127,7 +1127,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateSourceRequest(content, context);
+                using HttpMessage message = this.CreateCreateSourceRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1158,7 +1158,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateSourceRequest(content, context);
+                using HttpMessage message = this.CreateCreateSourceRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1177,8 +1177,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateSource(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionSource)result, result);
+            Response result = this.CreateSource(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((IngestionSource)result), result);
         }
 
         /// <summary> Create a new ingestion source in a geo-catalog. </summary>
@@ -1190,8 +1190,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateSourceAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionSource)result, result);
+            Response result = await this.CreateSourceAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((IngestionSource)result), result);
         }
 
         /// <summary>
@@ -1216,7 +1216,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceSourceRequest(sourceId, content, context);
+                using HttpMessage message = this.CreateReplaceSourceRequest(sourceId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1248,7 +1248,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceSourceRequest(sourceId, content, context);
+                using HttpMessage message = this.CreateReplaceSourceRequest(sourceId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1268,8 +1268,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceSource(sourceId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionSource)result, result);
+            Response result = this.ReplaceSource(sourceId, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((IngestionSource)result), result);
         }
 
         /// <summary> Update an existing ingestion source in a geo-catalog. </summary>
@@ -1282,8 +1282,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceSourceAsync(sourceId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionSource)result, result);
+            Response result = await this.ReplaceSourceAsync(sourceId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((IngestionSource)result), result);
         }
 
         /// <summary>
@@ -1304,7 +1304,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteSourceRequest(sourceId, context);
+                using HttpMessage message = this.CreateDeleteSourceRequest(sourceId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1332,7 +1332,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteSourceRequest(sourceId, context);
+                using HttpMessage message = this.CreateDeleteSourceRequest(sourceId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1348,7 +1348,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response DeleteSource(Guid sourceId, CancellationToken cancellationToken = default)
         {
-            return DeleteSource(sourceId, cancellationToken.ToRequestContext());
+            return this.DeleteSource(sourceId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete an ingestion source from a geo-catalog. </summary>
@@ -1357,7 +1357,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> DeleteSourceAsync(Guid sourceId, CancellationToken cancellationToken = default)
         {
-            return await DeleteSourceAsync(sourceId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteSourceAsync(sourceId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1378,7 +1378,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSourceRequest(sourceId, context);
+                using HttpMessage message = this.CreateGetSourceRequest(sourceId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1406,7 +1406,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSourceRequest(sourceId, context);
+                using HttpMessage message = this.CreateGetSourceRequest(sourceId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1422,8 +1422,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<IngestionSource> GetSource(Guid sourceId, CancellationToken cancellationToken = default)
         {
-            Response result = GetSource(sourceId, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionSource)result, result);
+            Response result = this.GetSource(sourceId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((IngestionSource)result), result);
         }
 
         /// <summary> Get an ingestion source in a geo-catalog. </summary>
@@ -1432,8 +1432,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<IngestionSource>> GetSourceAsync(Guid sourceId, CancellationToken cancellationToken = default)
         {
-            Response result = await GetSourceAsync(sourceId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionSource)result, result);
+            Response result = await this.GetSourceAsync(sourceId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((IngestionSource)result), result);
         }
 
         /// <summary>
@@ -1451,7 +1451,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetSources(int? maxCount, int? skip, RequestContext context)
         {
-            return new GetSourcesCollectionResult(this, maxCount, skip, context, "IngestionClient.GetSources");
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetSourcesCollectionResult(this, maxCount, skip, context, "IngestionClient.GetSources");
         }
 
         /// <summary>
@@ -1469,7 +1469,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetSourcesAsync(int? maxCount, int? skip, RequestContext context)
         {
-            return new GetSourcesAsyncCollectionResult(this, maxCount, skip, context, "IngestionClient.GetSources");
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetSourcesAsyncCollectionResult(this, maxCount, skip, context, "IngestionClient.GetSources");
         }
 
         /// <summary> Get ingestion sources in a geo-catalog. </summary>
@@ -1479,7 +1479,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<IngestionSourceSummary> GetSources(int? maxCount = default, int? skip = default, CancellationToken cancellationToken = default)
         {
-            return new GetSourcesCollectionResultOfT(this, maxCount, skip, cancellationToken.ToRequestContext(), "IngestionClient.GetSources");
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetSourcesCollectionResultOfT(this, maxCount, skip, cancellationToken.ToRequestContext(), "IngestionClient.GetSources");
         }
 
         /// <summary> Get ingestion sources in a geo-catalog. </summary>
@@ -1489,7 +1489,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<IngestionSourceSummary> GetSourcesAsync(int? maxCount = default, int? skip = default, CancellationToken cancellationToken = default)
         {
-            return new GetSourcesAsyncCollectionResultOfT(this, maxCount, skip, cancellationToken.ToRequestContext(), "IngestionClient.GetSources");
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetSourcesAsyncCollectionResultOfT(this, maxCount, skip, cancellationToken.ToRequestContext(), "IngestionClient.GetSources");
         }
 
         /// <summary>
@@ -1505,7 +1505,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetManagedIdentities(RequestContext context)
         {
-            return new GetManagedIdentitiesCollectionResult(this, context, "IngestionClient.GetManagedIdentities");
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetManagedIdentitiesCollectionResult(this, context, "IngestionClient.GetManagedIdentities");
         }
 
         /// <summary>
@@ -1521,7 +1521,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetManagedIdentitiesAsync(RequestContext context)
         {
-            return new GetManagedIdentitiesAsyncCollectionResult(this, context, "IngestionClient.GetManagedIdentities");
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetManagedIdentitiesAsyncCollectionResult(this, context, "IngestionClient.GetManagedIdentities");
         }
 
         /// <summary> Get all managed identities with access to storage accounts configured for a geo-catalog. </summary>
@@ -1529,7 +1529,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ManagedIdentityMetadata> GetManagedIdentities(CancellationToken cancellationToken = default)
         {
-            return new GetManagedIdentitiesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "IngestionClient.GetManagedIdentities");
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetManagedIdentitiesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "IngestionClient.GetManagedIdentities");
         }
 
         /// <summary> Get all managed identities with access to storage accounts configured for a geo-catalog. </summary>
@@ -1537,7 +1537,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ManagedIdentityMetadata> GetManagedIdentitiesAsync(CancellationToken cancellationToken = default)
         {
-            return new GetManagedIdentitiesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "IngestionClient.GetManagedIdentities");
+            return new global::Azure.Analytics.PlanetaryComputer.IngestionClient.GetManagedIdentitiesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "IngestionClient.GetManagedIdentities");
         }
     }
 }

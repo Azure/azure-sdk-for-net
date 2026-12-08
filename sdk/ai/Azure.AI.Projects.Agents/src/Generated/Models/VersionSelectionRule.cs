@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// The VersionSelectionRule.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="FixedRatioVersionSelectionRule"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.FixedRatioVersionSelectionRule"/>.
     /// </summary>
     public abstract partial class VersionSelectionRule
     {

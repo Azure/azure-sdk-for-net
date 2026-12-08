@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> The results of a Conversation task. </summary>
-    public partial class ConversationActionResult : AnalyzeConversationActionResult
+    public partial class ConversationActionResult : Models.AnalyzeConversationActionResult
     {
         /// <summary> Initializes a new instance of <see cref="ConversationActionResult"/>. </summary>
         /// <param name="result"> Represents a conversation analysis response. </param>

@@ -16,13 +16,13 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="CertificateIssuerListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.CertificateIssuerListResult"/>. </summary>
         internal CertificateIssuerListResult()
         {
             Value = new ChangeTrackingList<CertificateIssuerItem>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="CertificateIssuerListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.CertificateIssuerListResult"/>. </summary>
         /// <param name="value"> A response message containing a list of certificate issuers in the key vault along with a link to the next page of certificate issuers. </param>
         /// <param name="nextLink"> The URL to get the next set of certificate issuers. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

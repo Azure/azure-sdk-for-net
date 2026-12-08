@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// Voice configuration used to convert text to speech for evaluation through the Voice Live endpoint.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="EvaluationAzureStandardVoiceModelConfiguration"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.EvaluationAzureStandardVoiceModelConfiguration"/>.
     /// </summary>
     public abstract partial class EvaluationVoiceModelConfiguration
     {

@@ -22,13 +22,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ToolboxTool PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<A2AToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<A2AToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeA2AToolboxTool(document.RootElement, options);
+                        return A2AToolboxTool.DeserializeA2AToolboxTool(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(A2AToolboxTool)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<A2AToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<A2AToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -49,11 +49,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<A2AToolboxTool>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<A2AToolboxTool>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        A2AToolboxTool IPersistableModel<A2AToolboxTool>.Create(BinaryData data, ModelReaderWriterOptions options) => (A2AToolboxTool)PersistableModelCreateCore(data, options);
+        A2AToolboxTool IPersistableModel<A2AToolboxTool>.Create(BinaryData data, ModelReaderWriterOptions options) => ((A2AToolboxTool)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<A2AToolboxTool>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<A2AToolboxTool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -71,8 +71,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<A2AToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<A2AToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(A2AToolboxTool)} does not support writing '{format}' format.");
             }
@@ -103,26 +103,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        A2AToolboxTool IJsonModel<A2AToolboxTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (A2AToolboxTool)JsonModelCreateCore(ref reader, options);
+        A2AToolboxTool IJsonModel<A2AToolboxTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((A2AToolboxTool)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ToolboxTool JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<A2AToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<A2AToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(A2AToolboxTool)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeA2AToolboxTool(document.RootElement, options);
+            return A2AToolboxTool.DeserializeA2AToolboxTool(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static A2AToolboxTool DeserializeA2AToolboxTool(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -155,14 +155,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("tool_configs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, ToolConfig> dictionary = new Dictionary<string, ToolConfig>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -176,7 +176,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("base_url"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -195,7 +195,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("send_credentials_for_agent_card"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -207,7 +207,7 @@ namespace Azure.AI.Projects.Agents
                     a2aVersion = new A2AProtocolVersion(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -216,7 +216,7 @@ namespace Azure.AI.Projects.Agents
                 @type,
                 name,
                 description,
-                toolConfigs ?? new ChangeTrackingDictionary<string, ToolConfig>(),
+                (toolConfigs ?? new ChangeTrackingDictionary<string, ToolConfig>()),
                 additionalBinaryDataProperties,
                 baseUri,
                 agentCardPath,

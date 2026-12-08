@@ -19,13 +19,13 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EntityOverlapPolicy PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AllowOverlapEntityPolicyType>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AllowOverlapEntityPolicyType>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAllowOverlapEntityPolicyType(document.RootElement, options);
+                        return AllowOverlapEntityPolicyType.DeserializeAllowOverlapEntityPolicyType(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AllowOverlapEntityPolicyType)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AllowOverlapEntityPolicyType>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AllowOverlapEntityPolicyType>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.AI.Language.Text
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AllowOverlapEntityPolicyType>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AllowOverlapEntityPolicyType>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AllowOverlapEntityPolicyType IPersistableModel<AllowOverlapEntityPolicyType>.Create(BinaryData data, ModelReaderWriterOptions options) => (AllowOverlapEntityPolicyType)PersistableModelCreateCore(data, options);
+        AllowOverlapEntityPolicyType IPersistableModel<AllowOverlapEntityPolicyType>.Create(BinaryData data, ModelReaderWriterOptions options) => ((AllowOverlapEntityPolicyType)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AllowOverlapEntityPolicyType>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.Language.Text
         void IJsonModel<AllowOverlapEntityPolicyType>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AllowOverlapEntityPolicyType>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AllowOverlapEntityPolicyType>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AllowOverlapEntityPolicyType)} does not support writing '{format}' format.");
             }
@@ -78,26 +78,26 @@ namespace Azure.AI.Language.Text
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AllowOverlapEntityPolicyType IJsonModel<AllowOverlapEntityPolicyType>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (AllowOverlapEntityPolicyType)JsonModelCreateCore(ref reader, options);
+        AllowOverlapEntityPolicyType IJsonModel<AllowOverlapEntityPolicyType>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((AllowOverlapEntityPolicyType)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EntityOverlapPolicy JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AllowOverlapEntityPolicyType>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AllowOverlapEntityPolicyType>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AllowOverlapEntityPolicyType)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAllowOverlapEntityPolicyType(document.RootElement, options);
+            return AllowOverlapEntityPolicyType.DeserializeAllowOverlapEntityPolicyType(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AllowOverlapEntityPolicyType DeserializeAllowOverlapEntityPolicyType(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -110,7 +110,7 @@ namespace Azure.AI.Language.Text
                     policyKind = new PolicyKind(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

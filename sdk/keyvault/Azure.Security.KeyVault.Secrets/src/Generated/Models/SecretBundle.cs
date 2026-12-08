@@ -16,13 +16,13 @@ namespace Azure.Security.KeyVault.Secrets.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SecretBundle"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SecretBundle"/>. </summary>
         internal SecretBundle()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SecretBundle"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SecretBundle"/>. </summary>
         /// <param name="value"> The secret value. </param>
         /// <param name="id"> The secret id. </param>
         /// <param name="contentType"> The content type of the secret. </param>

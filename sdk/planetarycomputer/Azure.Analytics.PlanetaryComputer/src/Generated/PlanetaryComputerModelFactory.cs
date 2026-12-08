@@ -149,7 +149,7 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary>
         /// Ingestion Source
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="PlanetaryComputer.ManagedIdentityIngestionSource"/> and <see cref="PlanetaryComputer.SharedAccessSignatureTokenIngestionSource"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.PlanetaryComputer.ManagedIdentityIngestionSource"/> and <see cref="Azure.Analytics.PlanetaryComputer.SharedAccessSignatureTokenIngestionSource"/>.
         /// </summary>
         /// <param name="id"> Ingestion source id. </param>
         /// <param name="createdOn"> Created time in UTC format. </param>
@@ -222,7 +222,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="data"> Asset metadata. </param>
         /// <param name="file"> Binary file content to be uploaded. </param>
         /// <returns> A new <see cref="PlanetaryComputer.StacAssetData"/> instance for mocking. </returns>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static StacAssetData StacAssetData(AssetMetadata data = default, FileBinaryContent @file = default)
         {
             return new StacAssetData(data, @file);
@@ -752,7 +752,7 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary>
         /// Base type for STAC items and collections with discriminator.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="PlanetaryComputer.StacItem"/> and <see cref="PlanetaryComputer.StacItemCollection"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.PlanetaryComputer.StacItem"/> and <see cref="Azure.Analytics.PlanetaryComputer.StacItemCollection"/>.
         /// </summary>
         /// <param name="kind"> Discriminator property for StacItemOrStacItemCollection. </param>
         /// <param name="stacVersion"> Stac Version. </param>
@@ -862,7 +862,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// Supported geometry types include:
         /// <list type="bullet"><item><description><b>Point</b>: A single geographic coordinate.</description></item><item><description><b>LineString</b>: A sequence of geographic coordinates forming a line.</description></item><item><description><b>Polygon</b>: A closed shape defined by linear rings.</description></item><item><description><b>MultiPoint</b>: A collection of Points.</description></item><item><description><b>MultiLineString</b>: A collection of LineStrings.</description></item><item><description><b>MultiPolygon</b>: A collection of Polygons.</description></item></list>
         /// Used for spatial filtering in STAC.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="PlanetaryComputer.LineString"/>, <see cref="PlanetaryComputer.MultiLineString"/>, <see cref="PlanetaryComputer.MultiPoint"/>, <see cref="PlanetaryComputer.MultiPolygon"/>, <see cref="PlanetaryComputer.PointGeometry"/>, and <see cref="PlanetaryComputer.PolygonGeometry"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.PlanetaryComputer.LineString"/>, <see cref="Azure.Analytics.PlanetaryComputer.MultiLineString"/>, <see cref="Azure.Analytics.PlanetaryComputer.MultiPoint"/>, <see cref="Azure.Analytics.PlanetaryComputer.MultiPolygon"/>, <see cref="Azure.Analytics.PlanetaryComputer.PointGeometry"/>, and <see cref="Azure.Analytics.PlanetaryComputer.PolygonGeometry"/>.
         /// </summary>
         /// <param name="type"> Discriminator property for GeoJsonGeometry. </param>
         /// <param name="boundingBox"> Optional bounding box of the geometry. </param>

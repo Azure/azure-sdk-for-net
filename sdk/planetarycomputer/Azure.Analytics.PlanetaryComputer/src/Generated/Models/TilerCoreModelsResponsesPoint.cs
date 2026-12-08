@@ -17,7 +17,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TilerCoreModelsResponsesPoint"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TilerCoreModelsResponsesPoint"/>. </summary>
         /// <param name="coordinates"> Geographic coordinates [longitude, latitude] of the queried point. </param>
         /// <param name="values"> Array of pixel values at the queried point for each band. </param>
         /// <param name="bandNames"> Names of each band in the raster data. </param>
@@ -28,7 +28,7 @@ namespace Azure.Analytics.PlanetaryComputer
             BandNames = bandNames.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TilerCoreModelsResponsesPoint"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TilerCoreModelsResponsesPoint"/>. </summary>
         /// <param name="coordinates"> Geographic coordinates [longitude, latitude] of the queried point. </param>
         /// <param name="values"> Array of pixel values at the queried point for each band. </param>
         /// <param name="bandNames"> Names of each band in the raster data. </param>

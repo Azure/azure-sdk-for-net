@@ -25,13 +25,13 @@ namespace Azure.Communication.Messages
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SendConversationMessageOptions PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SendConversationMessageOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SendConversationMessageOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSendConversationMessageOptions(document.RootElement, options);
+                        return SendConversationMessageOptions.DeserializeSendConversationMessageOptions(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SendConversationMessageOptions)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Communication.Messages
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SendConversationMessageOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SendConversationMessageOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,23 +52,23 @@ namespace Azure.Communication.Messages
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SendConversationMessageOptions>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SendConversationMessageOptions>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SendConversationMessageOptions IPersistableModel<SendConversationMessageOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SendConversationMessageOptions IPersistableModel<SendConversationMessageOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SendConversationMessageOptions>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="sendConversationMessageOptions"> The <see cref="SendConversationMessageOptions"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SendConversationMessageOptions sendConversationMessageOptions)
+        /// <param name="sendConversationMessageOptions"> The <see cref="SendConversationMessageOptions"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(SendConversationMessageOptions sendConversationMessageOptions)
         {
-            if (sendConversationMessageOptions == null)
+            if ((sendConversationMessageOptions == null))
             {
                 return null;
             }
-            return RequestContent.Create(sendConversationMessageOptions, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(sendConversationMessageOptions, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -76,7 +76,7 @@ namespace Azure.Communication.Messages
         void IJsonModel<SendConversationMessageOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -84,19 +84,19 @@ namespace Azure.Communication.Messages
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SendConversationMessageOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SendConversationMessageOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SendConversationMessageOptions)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("request"u8);
-            writer.WriteObjectValue(Request, options);
+            writer.WriteObjectValue<ConversationMessageContent>(Request, options);
             if (Optional.IsDefined(OutboundDeliveryStrategy))
             {
                 writer.WritePropertyName("outboundDeliveryStrategy"u8);
                 writer.WriteStringValue(OutboundDeliveryStrategy.Value.ToString());
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -115,26 +115,26 @@ namespace Azure.Communication.Messages
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SendConversationMessageOptions IJsonModel<SendConversationMessageOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SendConversationMessageOptions IJsonModel<SendConversationMessageOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SendConversationMessageOptions JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SendConversationMessageOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SendConversationMessageOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SendConversationMessageOptions)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSendConversationMessageOptions(document.RootElement, options);
+            return SendConversationMessageOptions.DeserializeSendConversationMessageOptions(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SendConversationMessageOptions DeserializeSendConversationMessageOptions(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -150,14 +150,14 @@ namespace Azure.Communication.Messages
                 }
                 if (prop.NameEquals("outboundDeliveryStrategy"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     outboundDeliveryStrategy = new OutboundDeliveryStrategyKind(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

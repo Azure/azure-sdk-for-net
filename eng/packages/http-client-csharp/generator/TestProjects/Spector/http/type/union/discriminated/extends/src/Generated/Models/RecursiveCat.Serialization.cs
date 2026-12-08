@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace _Type.Union.Discriminated.Extends._Recursive
 {
-    public partial class RecursiveCat : RecursivePet, IJsonModel<RecursiveCat>
+    public partial class RecursiveCat : _Recursive.RecursivePet, IJsonModel<RecursiveCat>
     {
         internal RecursiveCat() => throw null;
 

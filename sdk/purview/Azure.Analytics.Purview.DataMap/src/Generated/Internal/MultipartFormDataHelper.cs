@@ -26,12 +26,12 @@ namespace Azure.Analytics.Purview.DataMap
                     writer.WriteStartArray();
                     foreach (var item in enumerable)
                     {
-                        writer.WriteObjectValue(item, ModelSerializationExtensions.WireOptions);
+                        writer.WriteObjectValue<T>(item, ModelSerializationExtensions.WireOptions);
                     }
                     writer.WriteEndArray();
                 }
 
-                return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position), mediaType);
+                return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)), mediaType);
             }
         }
 
@@ -48,12 +48,12 @@ namespace Azure.Analytics.Purview.DataMap
                     foreach (var item in dictionary)
                     {
                         writer.WritePropertyName(item.Key);
-                        writer.WriteObjectValue(item.Value, ModelSerializationExtensions.WireOptions);
+                        writer.WriteObjectValue<TValue>(item.Value, ModelSerializationExtensions.WireOptions);
                     }
                     writer.WriteEndObject();
                 }
 
-                return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position), mediaType);
+                return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)), mediaType);
             }
         }
     }

@@ -13,7 +13,7 @@ namespace Azure.Communication.Messages
 {
     /// <summary>
     /// Details of the message to send.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AudioNotificationContent"/>, <see cref="DocumentNotificationContent"/>, <see cref="ImageNotificationContent"/>, <see cref="InteractiveNotificationContent"/>, <see cref="MediaNotificationContent"/>, <see cref="ReactionNotificationContent"/>, <see cref="StickerNotificationContent"/>, <see cref="TemplateNotificationContent"/>, <see cref="TextNotificationContent"/>, and <see cref="VideoNotificationContent"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.AudioNotificationContent"/>, <see cref="Azure.Communication.Messages.DocumentNotificationContent"/>, <see cref="Azure.Communication.Messages.ImageNotificationContent"/>, <see cref="Azure.Communication.Messages.InteractiveNotificationContent"/>, <see cref="Azure.Communication.Messages.MediaNotificationContent"/>, <see cref="Azure.Communication.Messages.ReactionNotificationContent"/>, <see cref="Azure.Communication.Messages.StickerNotificationContent"/>, <see cref="Azure.Communication.Messages.TemplateNotificationContent"/>, <see cref="Azure.Communication.Messages.TextNotificationContent"/>, and <see cref="Azure.Communication.Messages.VideoNotificationContent"/>.
     /// </summary>
     public abstract partial class NotificationContent
     {

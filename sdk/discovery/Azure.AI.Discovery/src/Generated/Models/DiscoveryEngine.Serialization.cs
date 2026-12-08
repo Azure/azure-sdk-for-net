@@ -16,7 +16,7 @@ namespace Azure.AI.Discovery
     /// <summary> Discovery engine instance. </summary>
     public partial class DiscoveryEngine : IJsonModel<DiscoveryEngine>
     {
-        /// <summary> Initializes a new instance of <see cref="DiscoveryEngine"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.DiscoveryEngine"/> for deserialization. </summary>
         internal DiscoveryEngine()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DiscoveryEngine PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DiscoveryEngine>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DiscoveryEngine>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDiscoveryEngine(document.RootElement, options);
+                        return Discovery.DiscoveryEngine.DeserializeDiscoveryEngine(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(DiscoveryEngine)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Discovery.DiscoveryEngine)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DiscoveryEngine>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DiscoveryEngine>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIDiscoveryContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(DiscoveryEngine)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Discovery.DiscoveryEngine)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DiscoveryEngine>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DiscoveryEngine>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DiscoveryEngine IPersistableModel<DiscoveryEngine>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DiscoveryEngine IPersistableModel<DiscoveryEngine>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DiscoveryEngine>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DiscoveryEngine"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Discovery.DiscoveryEngine"/> from. </param>
         public static explicit operator DiscoveryEngine(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDiscoveryEngine(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Discovery.DiscoveryEngine.DeserializeDiscoveryEngine(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.AI.Discovery
         void IJsonModel<DiscoveryEngine>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,10 +81,10 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DiscoveryEngine>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DiscoveryEngine>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(DiscoveryEngine)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Discovery.DiscoveryEngine)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("discoveryEngineStatus"u8);
             writer.WriteStringValue(DiscoveryEngineStatus.ToString());
@@ -100,7 +100,7 @@ namespace Azure.AI.Discovery
                 foreach (var item in Configuration)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -146,7 +146,7 @@ namespace Azure.AI.Discovery
                 writer.WritePropertyName("lastModifiedByType"u8);
                 writer.WriteStringValue(LastModifiedByType.Value.ToString());
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -165,26 +165,26 @@ namespace Azure.AI.Discovery
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DiscoveryEngine IJsonModel<DiscoveryEngine>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        DiscoveryEngine IJsonModel<DiscoveryEngine>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DiscoveryEngine JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DiscoveryEngine>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DiscoveryEngine>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(DiscoveryEngine)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Discovery.DiscoveryEngine)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDiscoveryEngine(document.RootElement, options);
+            return Discovery.DiscoveryEngine.DeserializeDiscoveryEngine(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static DiscoveryEngine DeserializeDiscoveryEngine(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -212,14 +212,14 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("configuration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -233,7 +233,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("createdAt"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -247,7 +247,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("createdByType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -256,7 +256,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("lastModifiedAt"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -270,14 +270,14 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("lastModifiedByType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     lastModifiedByType = new DiscoveryActorType(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -285,7 +285,7 @@ namespace Azure.AI.Discovery
             return new DiscoveryEngine(
                 discoveryEngineStatus,
                 systemPrompt,
-                configuration ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                (configuration ?? new ChangeTrackingDictionary<string, BinaryData>()),
                 createdOn,
                 createdBy,
                 createdByType,

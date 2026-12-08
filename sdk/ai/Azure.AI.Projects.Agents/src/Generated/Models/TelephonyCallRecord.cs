@@ -10,13 +10,13 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Detailed diagnostics for a durable inbound call to a voice agent. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class TelephonyCallRecord
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TelephonyCallRecord"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.TelephonyCallRecord"/>. </summary>
         /// <param name="id"> The service-generated call identifier. </param>
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="status"> The lifecycle status of the call. </param>
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
             EventsTruncated = eventsTruncated;
         }
 
-        /// <summary> Initializes a new instance of <see cref="TelephonyCallRecord"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.TelephonyCallRecord"/>. </summary>
         /// <param name="id"> The service-generated call identifier. </param>
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="providerCallId"> The provider-assigned call identifier, when available. </param>

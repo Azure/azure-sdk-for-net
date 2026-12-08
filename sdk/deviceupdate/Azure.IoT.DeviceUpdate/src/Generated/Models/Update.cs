@@ -17,7 +17,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="Update"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.Update"/>. </summary>
         /// <param name="updateId"> Update identity. </param>
         /// <param name="compatibility"> List of update compatibility information. </param>
         /// <param name="manifestVersion"> Schema version of manifest used to import the update. </param>
@@ -33,7 +33,7 @@ namespace Azure.IoT.DeviceUpdate
             CreatedOn = createdOn;
         }
 
-        /// <summary> Initializes a new instance of <see cref="Update"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.Update"/>. </summary>
         /// <param name="updateId"> Update identity. </param>
         /// <param name="description"> Update description specified by creator. </param>
         /// <param name="friendlyName"> Friendly update name specified by importer. </param>

@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// A telemetry export endpoint configuration.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="OtlpTelemetryEndpoint"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.OtlpTelemetryEndpoint"/>.
     /// </summary>
     public abstract partial class TelemetryEndpoint
     {

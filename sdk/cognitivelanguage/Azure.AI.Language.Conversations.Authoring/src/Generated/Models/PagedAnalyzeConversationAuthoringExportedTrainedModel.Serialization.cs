@@ -16,7 +16,7 @@ namespace Azure.AI.Language.Conversations.Authoring
     /// <summary> Paged collection of AnalyzeConversationAuthoringExportedTrainedModel items. </summary>
     internal partial class PagedAnalyzeConversationAuthoringExportedTrainedModel : IJsonModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeConversationAuthoringExportedTrainedModel"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.PagedAnalyzeConversationAuthoringExportedTrainedModel"/> for deserialization. </summary>
         internal PagedAnalyzeConversationAuthoringExportedTrainedModel()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual PagedAnalyzeConversationAuthoringExportedTrainedModel PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedAnalyzeConversationAuthoringExportedTrainedModel(document.RootElement, options);
+                        return Authoring.PagedAnalyzeConversationAuthoringExportedTrainedModel.DeserializePagedAnalyzeConversationAuthoringExportedTrainedModel(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedAnalyzeConversationAuthoringExportedTrainedModel)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Authoring.PagedAnalyzeConversationAuthoringExportedTrainedModel)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAILanguageConversationsAuthoringContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedAnalyzeConversationAuthoringExportedTrainedModel)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Authoring.PagedAnalyzeConversationAuthoringExportedTrainedModel)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedAnalyzeConversationAuthoringExportedTrainedModel IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedAnalyzeConversationAuthoringExportedTrainedModel IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedAnalyzeConversationAuthoringExportedTrainedModel"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Authoring.PagedAnalyzeConversationAuthoringExportedTrainedModel"/> from. </param>
         public static explicit operator PagedAnalyzeConversationAuthoringExportedTrainedModel(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedAnalyzeConversationAuthoringExportedTrainedModel(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Authoring.PagedAnalyzeConversationAuthoringExportedTrainedModel.DeserializePagedAnalyzeConversationAuthoringExportedTrainedModel(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         void IJsonModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,16 +81,16 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(PagedAnalyzeConversationAuthoringExportedTrainedModel)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Authoring.PagedAnalyzeConversationAuthoringExportedTrainedModel)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
             foreach (ConversationAuthoringExportedTrainedModel item in Value)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<ConversationAuthoringExportedTrainedModel>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(NextLink))
@@ -98,7 +98,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 writer.WritePropertyName("nextLink"u8);
                 writer.WriteStringValue(NextLink.AbsoluteUri);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -117,26 +117,26 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedAnalyzeConversationAuthoringExportedTrainedModel IJsonModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedAnalyzeConversationAuthoringExportedTrainedModel IJsonModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual PagedAnalyzeConversationAuthoringExportedTrainedModel JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedAnalyzeConversationAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(PagedAnalyzeConversationAuthoringExportedTrainedModel)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Authoring.PagedAnalyzeConversationAuthoringExportedTrainedModel)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedAnalyzeConversationAuthoringExportedTrainedModel(document.RootElement, options);
+            return Authoring.PagedAnalyzeConversationAuthoringExportedTrainedModel.DeserializePagedAnalyzeConversationAuthoringExportedTrainedModel(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static PagedAnalyzeConversationAuthoringExportedTrainedModel DeserializePagedAnalyzeConversationAuthoringExportedTrainedModel(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -157,19 +157,19 @@ namespace Azure.AI.Language.Conversations.Authoring
                 }
                 if (prop.NameEquals("nextLink"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     nextLink = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedAnalyzeConversationAuthoringExportedTrainedModel(value ?? new ChangeTrackingList<ConversationAuthoringExportedTrainedModel>(), nextLink, additionalBinaryDataProperties);
+            return new PagedAnalyzeConversationAuthoringExportedTrainedModel((value ?? new ChangeTrackingList<ConversationAuthoringExportedTrainedModel>()), nextLink, additionalBinaryDataProperties);
         }
     }
 }

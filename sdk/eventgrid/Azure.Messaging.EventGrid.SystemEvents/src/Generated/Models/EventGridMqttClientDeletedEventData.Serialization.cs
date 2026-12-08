@@ -14,7 +14,7 @@ using System.Text.Json.Serialization;
 namespace Azure.Messaging.EventGrid.SystemEvents
 {
     /// <summary> Event data for Microsoft.EventGrid.MQTTClientDeleted event. </summary>
-    [JsonConverter(typeof(EventGridMqttClientDeletedEventDataConverter))]
+    [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Azure.Messaging.EventGrid.SystemEvents.EventGridMqttClientDeletedEventData.EventGridMqttClientDeletedEventDataConverter))]
     public partial class EventGridMqttClientDeletedEventData : EventGridMqttClientEventData, IJsonModel<EventGridMqttClientDeletedEventData>
     {
         /// <summary> Initializes a new instance of <see cref="EventGridMqttClientDeletedEventData"/> for deserialization. </summary>
@@ -26,13 +26,13 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EventGridMqttClientEventData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EventGridMqttClientDeletedEventData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EventGridMqttClientDeletedEventData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeEventGridMqttClientDeletedEventData(document.RootElement, options);
+                        return EventGridMqttClientDeletedEventData.DeserializeEventGridMqttClientDeletedEventData(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(EventGridMqttClientDeletedEventData)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EventGridMqttClientDeletedEventData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EventGridMqttClientDeletedEventData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -53,11 +53,11 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<EventGridMqttClientDeletedEventData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<EventGridMqttClientDeletedEventData>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EventGridMqttClientDeletedEventData IPersistableModel<EventGridMqttClientDeletedEventData>.Create(BinaryData data, ModelReaderWriterOptions options) => (EventGridMqttClientDeletedEventData)PersistableModelCreateCore(data, options);
+        EventGridMqttClientDeletedEventData IPersistableModel<EventGridMqttClientDeletedEventData>.Create(BinaryData data, ModelReaderWriterOptions options) => ((EventGridMqttClientDeletedEventData)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<EventGridMqttClientDeletedEventData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -67,7 +67,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         void IJsonModel<EventGridMqttClientDeletedEventData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -75,8 +75,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EventGridMqttClientDeletedEventData>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EventGridMqttClientDeletedEventData>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(EventGridMqttClientDeletedEventData)} does not support writing '{format}' format.");
             }
@@ -85,26 +85,26 @@ namespace Azure.Messaging.EventGrid.SystemEvents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EventGridMqttClientDeletedEventData IJsonModel<EventGridMqttClientDeletedEventData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (EventGridMqttClientDeletedEventData)JsonModelCreateCore(ref reader, options);
+        EventGridMqttClientDeletedEventData IJsonModel<EventGridMqttClientDeletedEventData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((EventGridMqttClientDeletedEventData)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EventGridMqttClientEventData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EventGridMqttClientDeletedEventData>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EventGridMqttClientDeletedEventData>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(EventGridMqttClientDeletedEventData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeEventGridMqttClientDeletedEventData(document.RootElement, options);
+            return EventGridMqttClientDeletedEventData.DeserializeEventGridMqttClientDeletedEventData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static EventGridMqttClientDeletedEventData DeserializeEventGridMqttClientDeletedEventData(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -129,7 +129,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     namespaceName = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

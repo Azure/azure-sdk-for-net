@@ -16,12 +16,12 @@ namespace Azure.AI.ContentSafety
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TextBlocklist"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentSafety.TextBlocklist"/>. </summary>
         internal TextBlocklist()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="TextBlocklist"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentSafety.TextBlocklist"/>. </summary>
         /// <param name="name"> Text blocklist name. </param>
         /// <param name="description"> Text blocklist description. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

@@ -11,9 +11,9 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// Caller-supplied inputs for a data generation job.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="EvaluationDataGenerationJobInputs"/>, <see cref="ReinforcementFineTuningDataGenerationJobInputs"/>, and <see cref="SupervisedFineTuningDataGenerationJobInputs"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.EvaluationDataGenerationJobInputs"/>, <see cref="Azure.AI.Projects.ReinforcementFineTuningDataGenerationJobInputs"/>, and <see cref="Azure.AI.Projects.SupervisedFineTuningDataGenerationJobInputs"/>.
     /// </summary>
-    [PersistableModelProxy(typeof(UnknownDataGenerationJobInputs))]
+    [PersistableModelProxyAttribute(typeof(UnknownDataGenerationJobInputs))]
     public abstract partial class DataGenerationJobInputs : IJsonModel<DataGenerationJobInputs>
     {
         /// <summary> Initializes a new instance of <see cref="DataGenerationJobInputs"/> for deserialization. </summary>
@@ -25,13 +25,13 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DataGenerationJobInputs PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataGenerationJobInputs>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DataGenerationJobInputs>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDataGenerationJobInputs(document.RootElement, options);
+                        return DataGenerationJobInputs.DeserializeDataGenerationJobInputs(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(DataGenerationJobInputs)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataGenerationJobInputs>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DataGenerationJobInputs>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,23 +52,23 @@ namespace Azure.AI.Projects
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DataGenerationJobInputs>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DataGenerationJobInputs>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DataGenerationJobInputs IPersistableModel<DataGenerationJobInputs>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DataGenerationJobInputs IPersistableModel<DataGenerationJobInputs>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DataGenerationJobInputs>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="dataGenerationJobInputs"> The <see cref="DataGenerationJobInputs"/> to serialize into <see cref="BinaryContent"/>. </param>
-        public static implicit operator BinaryContent(DataGenerationJobInputs dataGenerationJobInputs)
+        /// <param name="dataGenerationJobInputs"> The <see cref="DataGenerationJobInputs"/> to serialize into <see cref="global::System.ClientModel.BinaryContent"/>. </param>
+        public static implicit operator global::System.ClientModel.BinaryContent(DataGenerationJobInputs dataGenerationJobInputs)
         {
-            if (dataGenerationJobInputs == null)
+            if ((dataGenerationJobInputs == null))
             {
                 return null;
             }
-            return BinaryContent.Create(dataGenerationJobInputs, ModelSerializationExtensions.WireOptions);
+            return global::System.ClientModel.BinaryContent.Create(dataGenerationJobInputs, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -76,7 +76,7 @@ namespace Azure.AI.Projects
         void IJsonModel<DataGenerationJobInputs>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -84,8 +84,8 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataGenerationJobInputs>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DataGenerationJobInputs>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DataGenerationJobInputs)} does not support writing '{format}' format.");
             }
@@ -95,14 +95,14 @@ namespace Azure.AI.Projects
             writer.WriteStartArray();
             foreach (DataGenerationJobSource item in Sources)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<DataGenerationJobSource>(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("generation_configuration"u8);
-            writer.WriteObjectValue(GenerationConfiguration, options);
+            writer.WriteObjectValue<DataGenerationJobConfiguration>(GenerationConfiguration, options);
             writer.WritePropertyName("scenario"u8);
             writer.WriteStringValue(Scenario.ToString());
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -121,26 +121,26 @@ namespace Azure.AI.Projects
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DataGenerationJobInputs IJsonModel<DataGenerationJobInputs>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        DataGenerationJobInputs IJsonModel<DataGenerationJobInputs>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DataGenerationJobInputs JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataGenerationJobInputs>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DataGenerationJobInputs>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DataGenerationJobInputs)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDataGenerationJobInputs(document.RootElement, options);
+            return DataGenerationJobInputs.DeserializeDataGenerationJobInputs(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static DataGenerationJobInputs DeserializeDataGenerationJobInputs(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }

@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 {
     /// <summary>
     /// Represents the assets of an exported project.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ConversationExportedProjectAsset"/> and <see cref="OrchestrationExportedProjectAsset"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Authoring.ConversationExportedProjectAsset"/> and <see cref="Azure.AI.Language.Conversations.Authoring.OrchestrationExportedProjectAsset"/>.
     /// </summary>
     public abstract partial class ConversationAuthoringExportedProjectAsset
     {

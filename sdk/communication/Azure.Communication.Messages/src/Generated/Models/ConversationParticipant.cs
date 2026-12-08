@@ -12,7 +12,7 @@ namespace Azure.Communication.Messages
 {
     /// <summary>
     /// Advanced Messaging conversation participant.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ExternalConversationParticipant"/> and <see cref="InternalConversationParticipant"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.ExternalConversationParticipant"/> and <see cref="Azure.Communication.Messages.InternalConversationParticipant"/>.
     /// </summary>
     public abstract partial class ConversationParticipant
     {

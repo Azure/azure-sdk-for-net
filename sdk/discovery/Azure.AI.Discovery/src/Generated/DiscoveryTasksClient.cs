@@ -70,7 +70,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-                using HttpMessage message = CreateGetRequest(projectName, investigationName, taskName, context);
+                using HttpMessage message = this.CreateGetRequest(projectName, investigationName, taskName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -106,7 +106,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-                using HttpMessage message = CreateGetRequest(projectName, investigationName, taskName, context);
+                using HttpMessage message = this.CreateGetRequest(projectName, investigationName, taskName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -130,8 +130,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            Response result = Get(projectName, investigationName, taskName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = this.Get(projectName, investigationName, taskName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DiscoveryTask)result), result);
         }
 
         /// <summary> Get a task by ID. </summary>
@@ -148,8 +148,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            Response result = await GetAsync(projectName, investigationName, taskName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = await this.GetAsync(projectName, investigationName, taskName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DiscoveryTask)result), result);
         }
 
         /// <summary>
@@ -173,7 +173,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
-            return new GetAllCollectionResult(
+            return new global::Azure.AI.Discovery.DiscoveryTasksClient.GetAllCollectionResult(
                 this,
                 projectName,
                 investigationName,
@@ -203,7 +203,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
-            return new GetAllAsyncCollectionResult(
+            return new global::Azure.AI.Discovery.DiscoveryTasksClient.GetAllAsyncCollectionResult(
                 this,
                 projectName,
                 investigationName,
@@ -225,7 +225,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
-            return new GetAllCollectionResultOfT(
+            return new global::Azure.AI.Discovery.DiscoveryTasksClient.GetAllCollectionResultOfT(
                 this,
                 projectName,
                 investigationName,
@@ -247,7 +247,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
-            return new GetAllAsyncCollectionResultOfT(
+            return new global::Azure.AI.Discovery.DiscoveryTasksClient.GetAllAsyncCollectionResultOfT(
                 this,
                 projectName,
                 investigationName,
@@ -282,7 +282,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRequest(projectName, investigationName, content, context);
+                using HttpMessage message = this.CreateCreateRequest(projectName, investigationName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -318,7 +318,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRequest(projectName, investigationName, content, context);
+                using HttpMessage message = this.CreateCreateRequest(projectName, investigationName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -342,8 +342,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Create(projectName, investigationName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = this.Create(projectName, investigationName, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DiscoveryTask)result), result);
         }
 
         /// <summary> Create a new task. </summary>
@@ -360,8 +360,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateAsync(projectName, investigationName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = await this.CreateAsync(projectName, investigationName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DiscoveryTask)result), result);
         }
 
         /// <summary>
@@ -392,7 +392,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStableUpdateRequest(projectName, investigationName, taskName, content, context);
+                using HttpMessage message = this.CreateStableUpdateRequest(projectName, investigationName, taskName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -430,7 +430,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStableUpdateRequest(projectName, investigationName, taskName, content, context);
+                using HttpMessage message = this.CreateStableUpdateRequest(projectName, investigationName, taskName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -466,7 +466,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-                using HttpMessage message = CreateDeleteRequest(projectName, investigationName, taskName, context);
+                using HttpMessage message = this.CreateDeleteRequest(projectName, investigationName, taskName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -502,7 +502,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-                using HttpMessage message = CreateDeleteRequest(projectName, investigationName, taskName, context);
+                using HttpMessage message = this.CreateDeleteRequest(projectName, investigationName, taskName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -526,7 +526,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            return Delete(projectName, investigationName, taskName, cancellationToken.ToRequestContext());
+            return this.Delete(projectName, investigationName, taskName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a task by ID. </summary>
@@ -543,7 +543,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            return await DeleteAsync(projectName, investigationName, taskName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(projectName, investigationName, taskName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -573,7 +573,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-                using HttpMessage message = CreateStartRequest(projectName, investigationName, taskName, content, context);
+                using HttpMessage message = this.CreateStartRequest(projectName, investigationName, taskName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -610,7 +610,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-                using HttpMessage message = CreateStartRequest(projectName, investigationName, taskName, content, context);
+                using HttpMessage message = this.CreateStartRequest(projectName, investigationName, taskName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -635,8 +635,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            Response result = Start(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = this.Start(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DiscoveryTask)result), result);
         }
 
         /// <summary> Start execution of a task. </summary>
@@ -654,8 +654,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            Response result = await StartAsync(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = await this.StartAsync(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DiscoveryTask)result), result);
         }
 
         /// <summary>
@@ -686,7 +686,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddCommentRequest(projectName, investigationName, taskName, content, context);
+                using HttpMessage message = this.CreateAddCommentRequest(projectName, investigationName, taskName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -724,7 +724,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddCommentRequest(projectName, investigationName, taskName, content, context);
+                using HttpMessage message = this.CreateAddCommentRequest(projectName, investigationName, taskName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -750,8 +750,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = AddComment(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = this.AddComment(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DiscoveryTask)result), result);
         }
 
         /// <summary> Add a comment to a task. </summary>
@@ -770,8 +770,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await AddCommentAsync(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = await this.AddCommentAsync(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DiscoveryTask)result), result);
         }
 
         /// <summary>
@@ -802,7 +802,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddExecutionHistoryRequest(projectName, investigationName, taskName, content, context);
+                using HttpMessage message = this.CreateAddExecutionHistoryRequest(projectName, investigationName, taskName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -840,7 +840,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddExecutionHistoryRequest(projectName, investigationName, taskName, content, context);
+                using HttpMessage message = this.CreateAddExecutionHistoryRequest(projectName, investigationName, taskName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -866,8 +866,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = AddExecutionHistory(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = this.AddExecutionHistory(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DiscoveryTask)result), result);
         }
 
         /// <summary> Add an execution history entry to a task. </summary>
@@ -886,8 +886,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await AddExecutionHistoryAsync(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = await this.AddExecutionHistoryAsync(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DiscoveryTask)result), result);
         }
     }
 }

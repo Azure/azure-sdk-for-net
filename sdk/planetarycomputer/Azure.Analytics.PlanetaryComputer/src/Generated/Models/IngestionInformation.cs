@@ -16,12 +16,12 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="IngestionInformation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.IngestionInformation"/>. </summary>
         public IngestionInformation()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="IngestionInformation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.IngestionInformation"/>. </summary>
         /// <param name="id"> Ingestion id. </param>
         /// <param name="importKind"> Ingestion type. </param>
         /// <param name="displayName"> Ingestion name. </param>
@@ -46,7 +46,7 @@ namespace Azure.Analytics.PlanetaryComputer
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="IngestionInformation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.IngestionInformation"/>. </summary>
         /// <param name="importKind"> Ingestion type. </param>
         public IngestionInformation(IngestionKind importKind) : this()
         {

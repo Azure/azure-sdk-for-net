@@ -9,13 +9,13 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A deleted skill version. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class SkillVersionDeletionResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SkillVersionDeletionResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.SkillVersionDeletionResult"/>. </summary>
         /// <param name="id"> The unique identifier of the deleted skill version. </param>
         /// <param name="name"> The name of the skill. </param>
         /// <param name="deleted"> Whether the skill version was successfully deleted. </param>
@@ -28,7 +28,7 @@ namespace Azure.AI.Projects.Agents
             Version = version;
         }
 
-        /// <summary> Initializes a new instance of <see cref="SkillVersionDeletionResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.SkillVersionDeletionResult"/>. </summary>
         /// <param name="id"> The unique identifier of the deleted skill version. </param>
         /// <param name="name"> The name of the skill. </param>
         /// <param name="deleted"> Whether the skill version was successfully deleted. </param>

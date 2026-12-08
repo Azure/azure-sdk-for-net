@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace _Type.Union.Discriminated.Extends._CustomDiscriminator
 {
-    internal partial class UnknownCustomPet : CustomPet, IJsonModel<CustomPet>
+    internal partial class UnknownCustomPet : _CustomDiscriminator.CustomPet, IJsonModel<CustomPet>
     {
         internal UnknownCustomPet() => throw null;
 

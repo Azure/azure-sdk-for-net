@@ -51,7 +51,7 @@ namespace Azure.IoT.DeviceUpdate
 
             _endpoint = endpoint;
             _instanceId = instanceId;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -76,7 +76,7 @@ namespace Azure.IoT.DeviceUpdate
 
         /// <summary> Initializes a new instance of DeviceUpdateClient from a <see cref="DeviceUpdateClientSettings"/>. </summary>
         /// <param name="settings"> The settings for DeviceUpdateClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public DeviceUpdateClient(DeviceUpdateClientSettings settings) : this(settings?.Endpoint, settings?.InstanceId, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -102,7 +102,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetUpdates(string search = default, string filter = default, RequestContext context = null)
         {
-            return new GetUpdatesCollectionResult(this, search, filter, context, "DeviceUpdateClient.GetUpdates");
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetUpdatesCollectionResult(this, search, filter, context, "DeviceUpdateClient.GetUpdates");
         }
 
         /// <summary>
@@ -120,7 +120,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetUpdatesAsync(string search = default, string filter = default, RequestContext context = null)
         {
-            return new GetUpdatesAsyncCollectionResult(this, search, filter, context, "DeviceUpdateClient.GetUpdates");
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetUpdatesAsyncCollectionResult(this, search, filter, context, "DeviceUpdateClient.GetUpdates");
         }
 
         /// <summary>
@@ -140,7 +140,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStartImportUpdateRequest(content, context);
+                using HttpMessage message = this.CreateStartImportUpdateRequest(content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DeviceUpdateClient.StartImportUpdate", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -167,7 +167,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStartImportUpdateRequest(content, context);
+                using HttpMessage message = this.CreateStartImportUpdateRequest(content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DeviceUpdateClient.StartImportUpdate", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -207,7 +207,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using HttpMessage message = CreateGetUpdateRequest(provider, name, version, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetUpdateRequest(provider, name, version, ifNoneMatch, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -247,7 +247,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using HttpMessage message = CreateGetUpdateRequest(provider, name, version, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetUpdateRequest(provider, name, version, ifNoneMatch, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -279,7 +279,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using HttpMessage message = CreateDeleteUpdateRequest(provider, name, version, context);
+                using HttpMessage message = this.CreateDeleteUpdateRequest(provider, name, version, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DeviceUpdateClient.DeleteUpdate", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -311,7 +311,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using HttpMessage message = CreateDeleteUpdateRequest(provider, name, version, context);
+                using HttpMessage message = this.CreateDeleteUpdateRequest(provider, name, version, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DeviceUpdateClient.DeleteUpdate", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -335,7 +335,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetProviders(RequestContext context = null)
         {
-            return new GetProvidersCollectionResult(this, context, "DeviceUpdateClient.GetProviders");
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetProvidersCollectionResult(this, context, "DeviceUpdateClient.GetProviders");
         }
 
         /// <summary>
@@ -352,7 +352,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetProvidersAsync(RequestContext context = null)
         {
-            return new GetProvidersAsyncCollectionResult(this, context, "DeviceUpdateClient.GetProviders");
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetProvidersAsyncCollectionResult(this, context, "DeviceUpdateClient.GetProviders");
         }
 
         /// <summary>
@@ -373,7 +373,7 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(provider, nameof(provider));
 
-            return new GetNamesCollectionResult(this, provider, context, "DeviceUpdateClient.GetNames");
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetNamesCollectionResult(this, provider, context, "DeviceUpdateClient.GetNames");
         }
 
         /// <summary>
@@ -394,7 +394,7 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(provider, nameof(provider));
 
-            return new GetNamesAsyncCollectionResult(this, provider, context, "DeviceUpdateClient.GetNames");
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetNamesAsyncCollectionResult(this, provider, context, "DeviceUpdateClient.GetNames");
         }
 
         /// <summary>
@@ -418,7 +418,7 @@ namespace Azure.IoT.DeviceUpdate
             Argument.AssertNotNullOrEmpty(provider, nameof(provider));
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetVersionsCollectionResult(
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetVersionsCollectionResult(
                 this,
                 provider,
                 name,
@@ -448,7 +448,7 @@ namespace Azure.IoT.DeviceUpdate
             Argument.AssertNotNullOrEmpty(provider, nameof(provider));
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetVersionsAsyncCollectionResult(
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetVersionsAsyncCollectionResult(
                 this,
                 provider,
                 name,
@@ -479,7 +479,7 @@ namespace Azure.IoT.DeviceUpdate
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            return new GetFilesCollectionResult(
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetFilesCollectionResult(
                 this,
                 provider,
                 name,
@@ -510,7 +510,7 @@ namespace Azure.IoT.DeviceUpdate
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            return new GetFilesAsyncCollectionResult(
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetFilesAsyncCollectionResult(
                 this,
                 provider,
                 name,
@@ -551,7 +551,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-                using HttpMessage message = CreateGetFileRequest(provider, name, version, fileId, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetFileRequest(provider, name, version, fileId, ifNoneMatch, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -593,7 +593,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-                using HttpMessage message = CreateGetFileRequest(provider, name, version, fileId, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetFileRequest(provider, name, version, fileId, ifNoneMatch, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -627,7 +627,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetOperationStatuses(string filter = default, int? top = default, RequestContext context = null)
         {
-            return new GetOperationStatusesCollectionResult(this, filter, top, context, "DeviceUpdateClient.GetOperationStatuses");
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetOperationStatusesCollectionResult(this, filter, top, context, "DeviceUpdateClient.GetOperationStatuses");
         }
 
         /// <summary>
@@ -654,7 +654,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetOperationStatusesAsync(string filter = default, int? top = default, RequestContext context = null)
         {
-            return new GetOperationStatusesAsyncCollectionResult(this, filter, top, context, "DeviceUpdateClient.GetOperationStatuses");
+            return new global::Azure.IoT.DeviceUpdate.DeviceUpdateClient.GetOperationStatusesAsyncCollectionResult(this, filter, top, context, "DeviceUpdateClient.GetOperationStatuses");
         }
 
         /// <summary>
@@ -683,7 +683,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationStatusRequest(operationId, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(operationId, ifNoneMatch, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -719,7 +719,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationStatusRequest(operationId, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(operationId, ifNoneMatch, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)

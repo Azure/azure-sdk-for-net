@@ -16,7 +16,7 @@ namespace Azure.AI.Vision.ImageAnalysis
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ImageAnalysisResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ImageAnalysis.ImageAnalysisResult"/>. </summary>
         /// <param name="metadata"> Metadata associated with the analyzed image. </param>
         /// <param name="modelVersion"> The cloud AI model used for the analysis. </param>
         internal ImageAnalysisResult(ImageMetadata metadata, string modelVersion)
@@ -25,7 +25,7 @@ namespace Azure.AI.Vision.ImageAnalysis
             ModelVersion = modelVersion;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ImageAnalysisResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ImageAnalysis.ImageAnalysisResult"/>. </summary>
         /// <param name="caption"> The generated phrase that describes the content of the analyzed image. </param>
         /// <param name="denseCaptions">
         /// The up to 10 generated phrases, the first describing the content of the whole image,

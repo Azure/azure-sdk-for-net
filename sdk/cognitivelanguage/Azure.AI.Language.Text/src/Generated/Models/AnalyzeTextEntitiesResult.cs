@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Language.Text
 {
     /// <summary> Contains the entity task. </summary>
-    public partial class AnalyzeTextEntitiesResult : AnalyzeTextResult
+    public partial class AnalyzeTextEntitiesResult : Text.AnalyzeTextResult
     {
         /// <summary> Initializes a new instance of <see cref="AnalyzeTextEntitiesResult"/>. </summary>
         /// <param name="results"> Results for entity recognition. </param>

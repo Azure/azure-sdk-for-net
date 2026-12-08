@@ -10,7 +10,7 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Configuration for sibling Foundry text agents that a voice agent may consult. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentSubagentConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

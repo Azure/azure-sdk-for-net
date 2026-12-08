@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Property.AdditionalProperties
 {
-    public partial class DifferentSpreadModelDerived : DifferentSpreadModelRecord, IJsonModel<DifferentSpreadModelDerived>
+    public partial class DifferentSpreadModelDerived : global::_Type.Property.AdditionalProperties.DifferentSpreadModelRecord, IJsonModel<DifferentSpreadModelDerived>
     {
         internal DifferentSpreadModelDerived() => throw null;
 
@@ -27,8 +27,8 @@ namespace _Type.Property.AdditionalProperties
 
         string IPersistableModel<DifferentSpreadModelDerived>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="differentSpreadModelDerived"> The <see cref="DifferentSpreadModelDerived"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(DifferentSpreadModelDerived differentSpreadModelDerived) => throw null;
+        /// <param name="differentSpreadModelDerived"> The <see cref="global::_Type.Property.AdditionalProperties.DifferentSpreadModelDerived"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(DifferentSpreadModelDerived differentSpreadModelDerived) => throw null;
 
         public static explicit operator DifferentSpreadModelDerived(Response response) => throw null;
 

@@ -17,13 +17,13 @@ namespace Azure.Analytics.OnlineExperimentation
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ExperimentMetric"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="OnlineExperimentation.ExperimentMetric"/>. </summary>
         public ExperimentMetric()
         {
             Categories = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ExperimentMetric"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="OnlineExperimentation.ExperimentMetric"/>. </summary>
         /// <param name="id"> Identifier for this experiment metric. Must start with a lowercase letter and contain only lowercase letters, numbers, and underscores. </param>
         /// <param name="lifecycle"> Determines whether it is included in experiment analysis. </param>
         /// <param name="displayName"> A user-friendly display name for the experiment metric shown in reports and dashboards. </param>

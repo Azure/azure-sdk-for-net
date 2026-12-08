@@ -13,7 +13,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> Configuration for File knowledge source that supports direct file upload and indexing. </summary>
-    public partial class FileKnowledgeSource : KnowledgeSource
+    public partial class FileKnowledgeSource : Models.KnowledgeSource
     {
         /// <summary> Initializes a new instance of <see cref="FileKnowledgeSource"/>. </summary>
         /// <param name="name"> The name of the knowledge source. </param>

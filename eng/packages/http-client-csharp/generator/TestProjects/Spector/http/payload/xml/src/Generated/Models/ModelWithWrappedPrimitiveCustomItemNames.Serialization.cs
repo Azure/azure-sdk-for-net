@@ -27,8 +27,8 @@ namespace Payload.Xml
 
         string IPersistableModel<ModelWithWrappedPrimitiveCustomItemNames>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelWithWrappedPrimitiveCustomItemNames"> The <see cref="ModelWithWrappedPrimitiveCustomItemNames"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelWithWrappedPrimitiveCustomItemNames modelWithWrappedPrimitiveCustomItemNames) => throw null;
+        /// <param name="modelWithWrappedPrimitiveCustomItemNames"> The <see cref="Xml.ModelWithWrappedPrimitiveCustomItemNames"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelWithWrappedPrimitiveCustomItemNames modelWithWrappedPrimitiveCustomItemNames) => throw null;
 
         public static explicit operator ModelWithWrappedPrimitiveCustomItemNames(Response response) => throw null;
 

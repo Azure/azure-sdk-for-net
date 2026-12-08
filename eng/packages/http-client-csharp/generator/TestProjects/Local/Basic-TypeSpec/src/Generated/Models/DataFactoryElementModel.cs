@@ -17,7 +17,7 @@ namespace BasicTypeSpec
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DataFactoryElementModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.DataFactoryElementModel"/>. </summary>
         /// <param name="stringProperty"> String property with DFE pattern. </param>
         /// <param name="intProperty"> Int property with DFE pattern. </param>
         /// <param name="boolProperty"> Bool property with DFE pattern. </param>
@@ -36,7 +36,7 @@ namespace BasicTypeSpec
             StringArrayProperty = stringArrayProperty;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DataFactoryElementModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.DataFactoryElementModel"/>. </summary>
         /// <param name="stringProperty"> String property with DFE pattern. </param>
         /// <param name="intProperty"> Int property with DFE pattern. </param>
         /// <param name="boolProperty"> Bool property with DFE pattern. </param>

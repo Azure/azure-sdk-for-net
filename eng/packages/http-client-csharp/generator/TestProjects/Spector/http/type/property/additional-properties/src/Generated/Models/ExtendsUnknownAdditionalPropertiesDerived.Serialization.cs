@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Property.AdditionalProperties
 {
-    public partial class ExtendsUnknownAdditionalPropertiesDerived : ExtendsUnknownAdditionalProperties, IJsonModel<ExtendsUnknownAdditionalPropertiesDerived>
+    public partial class ExtendsUnknownAdditionalPropertiesDerived : global::_Type.Property.AdditionalProperties.ExtendsUnknownAdditionalProperties, IJsonModel<ExtendsUnknownAdditionalPropertiesDerived>
     {
         internal ExtendsUnknownAdditionalPropertiesDerived() => throw null;
 
@@ -27,8 +27,8 @@ namespace _Type.Property.AdditionalProperties
 
         string IPersistableModel<ExtendsUnknownAdditionalPropertiesDerived>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="extendsUnknownAdditionalPropertiesDerived"> The <see cref="ExtendsUnknownAdditionalPropertiesDerived"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ExtendsUnknownAdditionalPropertiesDerived extendsUnknownAdditionalPropertiesDerived) => throw null;
+        /// <param name="extendsUnknownAdditionalPropertiesDerived"> The <see cref="global::_Type.Property.AdditionalProperties.ExtendsUnknownAdditionalPropertiesDerived"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ExtendsUnknownAdditionalPropertiesDerived extendsUnknownAdditionalPropertiesDerived) => throw null;
 
         public static explicit operator ExtendsUnknownAdditionalPropertiesDerived(Response response) => throw null;
 

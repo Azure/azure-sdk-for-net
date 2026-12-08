@@ -12,21 +12,21 @@ namespace Azure.Developer.LoadTesting
 {
     /// <summary>
     /// Trigger model.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ScheduleTestsTrigger"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.ScheduleTestsTrigger"/>.
     /// </summary>
     public abstract partial class LoadTestingTrigger
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LoadTestingTrigger"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.LoadTestingTrigger"/>. </summary>
         /// <param name="kind"> The type of the trigger. </param>
         private protected LoadTestingTrigger(TriggerType kind)
         {
             Kind = kind;
         }
 
-        /// <summary> Initializes a new instance of <see cref="LoadTestingTrigger"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.LoadTestingTrigger"/>. </summary>
         /// <param name="triggerId"> The unique identifier of the trigger. </param>
         /// <param name="displayName"> The name of the trigger. </param>
         /// <param name="description"> The description of the trigger. </param>

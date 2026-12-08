@@ -17,13 +17,13 @@ namespace Azure.Monitor.Query.Metrics.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MetricsQueryResourcesResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.MetricsQueryResourcesResult"/>. </summary>
         internal MetricsQueryResourcesResult()
         {
             Values = new ChangeTrackingList<MetricsQueryResult>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="MetricsQueryResourcesResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.MetricsQueryResourcesResult"/>. </summary>
         /// <param name="values"> The collection of metric data responses per resource, per metric. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal MetricsQueryResourcesResult(IList<MetricsQueryResult> values, IDictionary<string, BinaryData> additionalBinaryDataProperties)

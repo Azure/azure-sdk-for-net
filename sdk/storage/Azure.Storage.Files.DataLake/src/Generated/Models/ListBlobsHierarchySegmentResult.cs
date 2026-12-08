@@ -10,7 +10,7 @@ namespace Azure.Storage.Files.DataLake.Models
     /// <summary> An enumeration of blobs. </summary>
     internal partial class ListBlobsHierarchySegmentResult
     {
-        /// <summary> Initializes a new instance of <see cref="ListBlobsHierarchySegmentResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListBlobsHierarchySegmentResult"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="containerName"> The container name. </param>
         /// <param name="segment"> The blob segment. </param>
@@ -21,7 +21,7 @@ namespace Azure.Storage.Files.DataLake.Models
             Segment = segment;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListBlobsHierarchySegmentResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListBlobsHierarchySegmentResult"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="containerName"> The container name. </param>
         /// <param name="prefix"> The prefix filter. </param>

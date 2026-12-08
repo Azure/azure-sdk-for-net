@@ -26,8 +26,8 @@ namespace SpecialWords._ModelProperties
 
         string IPersistableModel<SameAsModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="sameAsModel"> The <see cref="SameAsModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SameAsModel sameAsModel) => throw null;
+        /// <param name="sameAsModel"> The <see cref="SameAsModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(SameAsModel sameAsModel) => throw null;
 
         void IJsonModel<SameAsModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

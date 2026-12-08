@@ -41,7 +41,7 @@ namespace Azure.Communication.JobRouter
             options ??= new JobRouterClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -55,8 +55,8 @@ namespace Azure.Communication.JobRouter
 
         /// <summary> Initializes a new instance of JobRouterAdministrationClient from a <see cref="JobRouterAdministrationClientSettings"/>. </summary>
         /// <param name="settings"> The settings for JobRouterAdministrationClient. </param>
-        [Experimental("SCME0002")]
-        public JobRouterAdministrationClient(JobRouterAdministrationClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public JobRouterAdministrationClient(JobRouterAdministrationClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -86,16 +86,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertDistributionPolicyRequest(distributionPolicyId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertDistributionPolicyRequest(distributionPolicyId, content, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -125,16 +125,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertDistributionPolicyRequest(distributionPolicyId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertDistributionPolicyRequest(distributionPolicyId, content, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -166,7 +166,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(distributionPolicyId, nameof(distributionPolicyId));
 
-                using HttpMessage message = CreateGetDistributionPolicyRequest(distributionPolicyId, context);
+                using HttpMessage message = this.CreateGetDistributionPolicyRequest(distributionPolicyId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -198,7 +198,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(distributionPolicyId, nameof(distributionPolicyId));
 
-                using HttpMessage message = CreateGetDistributionPolicyRequest(distributionPolicyId, context);
+                using HttpMessage message = this.CreateGetDistributionPolicyRequest(distributionPolicyId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -218,8 +218,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(distributionPolicyId, nameof(distributionPolicyId));
 
-            Response result = GetDistributionPolicy(distributionPolicyId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DistributionPolicy)result, result);
+            Response result = this.GetDistributionPolicy(distributionPolicyId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DistributionPolicy)result), result);
         }
 
         /// <summary> Retrieves an existing distribution policy by Id. </summary>
@@ -232,8 +232,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(distributionPolicyId, nameof(distributionPolicyId));
 
-            Response result = await GetDistributionPolicyAsync(distributionPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DistributionPolicy)result, result);
+            Response result = await this.GetDistributionPolicyAsync(distributionPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DistributionPolicy)result), result);
         }
 
         /// <summary>
@@ -250,7 +250,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetDistributionPolicies(int? maxpagesize, RequestContext context)
         {
-            return new GetDistributionPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetDistributionPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetDistributionPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetDistributionPolicies");
         }
 
         /// <summary>
@@ -267,7 +267,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetDistributionPoliciesAsync(int? maxpagesize, RequestContext context)
         {
-            return new GetDistributionPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetDistributionPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetDistributionPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetDistributionPolicies");
         }
 
         /// <summary> Retrieves existing distribution policies. </summary>
@@ -276,7 +276,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<DistributionPolicy> GetDistributionPolicies(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDistributionPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetDistributionPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetDistributionPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetDistributionPolicies");
         }
 
         /// <summary> Retrieves existing distribution policies. </summary>
@@ -285,7 +285,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<DistributionPolicy> GetDistributionPoliciesAsync(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDistributionPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetDistributionPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetDistributionPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetDistributionPolicies");
         }
 
         /// <summary>
@@ -310,7 +310,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(distributionPolicyId, nameof(distributionPolicyId));
 
-                using HttpMessage message = CreateDeleteDistributionPolicyRequest(distributionPolicyId, context);
+                using HttpMessage message = this.CreateDeleteDistributionPolicyRequest(distributionPolicyId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -342,7 +342,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(distributionPolicyId, nameof(distributionPolicyId));
 
-                using HttpMessage message = CreateDeleteDistributionPolicyRequest(distributionPolicyId, context);
+                using HttpMessage message = this.CreateDeleteDistributionPolicyRequest(distributionPolicyId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -362,7 +362,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(distributionPolicyId, nameof(distributionPolicyId));
 
-            return DeleteDistributionPolicy(distributionPolicyId, cancellationToken.ToRequestContext());
+            return this.DeleteDistributionPolicy(distributionPolicyId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a distribution policy by Id. </summary>
@@ -375,7 +375,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(distributionPolicyId, nameof(distributionPolicyId));
 
-            return await DeleteDistributionPolicyAsync(distributionPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteDistributionPolicyAsync(distributionPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -398,16 +398,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertClassificationPolicyRequest(classificationPolicyId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertClassificationPolicyRequest(classificationPolicyId, content, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -437,16 +437,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertClassificationPolicyRequest(classificationPolicyId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertClassificationPolicyRequest(classificationPolicyId, content, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -478,7 +478,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(classificationPolicyId, nameof(classificationPolicyId));
 
-                using HttpMessage message = CreateGetClassificationPolicyRequest(classificationPolicyId, context);
+                using HttpMessage message = this.CreateGetClassificationPolicyRequest(classificationPolicyId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -510,7 +510,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(classificationPolicyId, nameof(classificationPolicyId));
 
-                using HttpMessage message = CreateGetClassificationPolicyRequest(classificationPolicyId, context);
+                using HttpMessage message = this.CreateGetClassificationPolicyRequest(classificationPolicyId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -530,8 +530,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(classificationPolicyId, nameof(classificationPolicyId));
 
-            Response result = GetClassificationPolicy(classificationPolicyId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ClassificationPolicy)result, result);
+            Response result = this.GetClassificationPolicy(classificationPolicyId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ClassificationPolicy)result), result);
         }
 
         /// <summary> Retrieves an existing classification policy by Id. </summary>
@@ -544,8 +544,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(classificationPolicyId, nameof(classificationPolicyId));
 
-            Response result = await GetClassificationPolicyAsync(classificationPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ClassificationPolicy)result, result);
+            Response result = await this.GetClassificationPolicyAsync(classificationPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ClassificationPolicy)result), result);
         }
 
         /// <summary>
@@ -562,7 +562,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetClassificationPolicies(int? maxpagesize, RequestContext context)
         {
-            return new GetClassificationPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetClassificationPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetClassificationPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetClassificationPolicies");
         }
 
         /// <summary>
@@ -579,7 +579,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetClassificationPoliciesAsync(int? maxpagesize, RequestContext context)
         {
-            return new GetClassificationPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetClassificationPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetClassificationPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetClassificationPolicies");
         }
 
         /// <summary> Retrieves existing classification policies. </summary>
@@ -588,7 +588,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<ClassificationPolicy> GetClassificationPolicies(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetClassificationPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetClassificationPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetClassificationPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetClassificationPolicies");
         }
 
         /// <summary> Retrieves existing classification policies. </summary>
@@ -597,7 +597,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<ClassificationPolicy> GetClassificationPoliciesAsync(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetClassificationPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetClassificationPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetClassificationPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetClassificationPolicies");
         }
 
         /// <summary>
@@ -622,7 +622,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(classificationPolicyId, nameof(classificationPolicyId));
 
-                using HttpMessage message = CreateDeleteClassificationPolicyRequest(classificationPolicyId, context);
+                using HttpMessage message = this.CreateDeleteClassificationPolicyRequest(classificationPolicyId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -654,7 +654,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(classificationPolicyId, nameof(classificationPolicyId));
 
-                using HttpMessage message = CreateDeleteClassificationPolicyRequest(classificationPolicyId, context);
+                using HttpMessage message = this.CreateDeleteClassificationPolicyRequest(classificationPolicyId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -674,7 +674,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(classificationPolicyId, nameof(classificationPolicyId));
 
-            return DeleteClassificationPolicy(classificationPolicyId, cancellationToken.ToRequestContext());
+            return this.DeleteClassificationPolicy(classificationPolicyId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a classification policy by Id. </summary>
@@ -687,7 +687,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(classificationPolicyId, nameof(classificationPolicyId));
 
-            return await DeleteClassificationPolicyAsync(classificationPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteClassificationPolicyAsync(classificationPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -710,16 +710,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertExceptionPolicyRequest(exceptionPolicyId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertExceptionPolicyRequest(exceptionPolicyId, content, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -749,16 +749,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertExceptionPolicyRequest(exceptionPolicyId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertExceptionPolicyRequest(exceptionPolicyId, content, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -790,7 +790,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(exceptionPolicyId, nameof(exceptionPolicyId));
 
-                using HttpMessage message = CreateGetExceptionPolicyRequest(exceptionPolicyId, context);
+                using HttpMessage message = this.CreateGetExceptionPolicyRequest(exceptionPolicyId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -822,7 +822,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(exceptionPolicyId, nameof(exceptionPolicyId));
 
-                using HttpMessage message = CreateGetExceptionPolicyRequest(exceptionPolicyId, context);
+                using HttpMessage message = this.CreateGetExceptionPolicyRequest(exceptionPolicyId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -842,8 +842,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(exceptionPolicyId, nameof(exceptionPolicyId));
 
-            Response result = GetExceptionPolicy(exceptionPolicyId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ExceptionPolicy)result, result);
+            Response result = this.GetExceptionPolicy(exceptionPolicyId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ExceptionPolicy)result), result);
         }
 
         /// <summary> Retrieves an existing exception policy by Id. </summary>
@@ -856,8 +856,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(exceptionPolicyId, nameof(exceptionPolicyId));
 
-            Response result = await GetExceptionPolicyAsync(exceptionPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ExceptionPolicy)result, result);
+            Response result = await this.GetExceptionPolicyAsync(exceptionPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ExceptionPolicy)result), result);
         }
 
         /// <summary>
@@ -874,7 +874,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetExceptionPolicies(int? maxpagesize, RequestContext context)
         {
-            return new GetExceptionPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetExceptionPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetExceptionPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetExceptionPolicies");
         }
 
         /// <summary>
@@ -891,7 +891,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetExceptionPoliciesAsync(int? maxpagesize, RequestContext context)
         {
-            return new GetExceptionPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetExceptionPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetExceptionPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetExceptionPolicies");
         }
 
         /// <summary> Retrieves existing exception policies. </summary>
@@ -900,7 +900,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<ExceptionPolicy> GetExceptionPolicies(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetExceptionPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetExceptionPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetExceptionPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetExceptionPolicies");
         }
 
         /// <summary> Retrieves existing exception policies. </summary>
@@ -909,7 +909,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<ExceptionPolicy> GetExceptionPoliciesAsync(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetExceptionPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetExceptionPolicies");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetExceptionPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetExceptionPolicies");
         }
 
         /// <summary>
@@ -934,7 +934,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(exceptionPolicyId, nameof(exceptionPolicyId));
 
-                using HttpMessage message = CreateDeleteExceptionPolicyRequest(exceptionPolicyId, context);
+                using HttpMessage message = this.CreateDeleteExceptionPolicyRequest(exceptionPolicyId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -966,7 +966,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(exceptionPolicyId, nameof(exceptionPolicyId));
 
-                using HttpMessage message = CreateDeleteExceptionPolicyRequest(exceptionPolicyId, context);
+                using HttpMessage message = this.CreateDeleteExceptionPolicyRequest(exceptionPolicyId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -986,7 +986,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(exceptionPolicyId, nameof(exceptionPolicyId));
 
-            return DeleteExceptionPolicy(exceptionPolicyId, cancellationToken.ToRequestContext());
+            return this.DeleteExceptionPolicy(exceptionPolicyId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a exception policy by Id. </summary>
@@ -999,7 +999,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(exceptionPolicyId, nameof(exceptionPolicyId));
 
-            return await DeleteExceptionPolicyAsync(exceptionPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteExceptionPolicyAsync(exceptionPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1022,16 +1022,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertQueueRequest(queueId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertQueueRequest(queueId, content, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1061,16 +1061,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertQueueRequest(queueId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertQueueRequest(queueId, content, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1102,7 +1102,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-                using HttpMessage message = CreateGetQueueRequest(queueId, context);
+                using HttpMessage message = this.CreateGetQueueRequest(queueId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1134,7 +1134,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-                using HttpMessage message = CreateGetQueueRequest(queueId, context);
+                using HttpMessage message = this.CreateGetQueueRequest(queueId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1154,8 +1154,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-            Response result = GetQueue(queueId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RouterQueue)result, result);
+            Response result = this.GetQueue(queueId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RouterQueue)result), result);
         }
 
         /// <summary> Retrieves an existing queue by Id. </summary>
@@ -1168,8 +1168,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-            Response result = await GetQueueAsync(queueId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RouterQueue)result, result);
+            Response result = await this.GetQueueAsync(queueId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RouterQueue)result), result);
         }
 
         /// <summary>
@@ -1186,7 +1186,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetQueues(int? maxpagesize, RequestContext context)
         {
-            return new GetQueuesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetQueues");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetQueuesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetQueues");
         }
 
         /// <summary>
@@ -1203,7 +1203,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetQueuesAsync(int? maxpagesize, RequestContext context)
         {
-            return new GetQueuesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetQueues");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetQueuesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetQueues");
         }
 
         /// <summary> Retrieves existing queues. </summary>
@@ -1212,7 +1212,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<RouterQueue> GetQueues(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetQueuesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetQueues");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetQueuesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetQueues");
         }
 
         /// <summary> Retrieves existing queues. </summary>
@@ -1221,7 +1221,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<RouterQueue> GetQueuesAsync(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetQueuesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetQueues");
+            return new global::Azure.Communication.JobRouter.JobRouterAdministrationClient.GetQueuesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetQueues");
         }
 
         /// <summary>
@@ -1246,7 +1246,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-                using HttpMessage message = CreateDeleteQueueRequest(queueId, context);
+                using HttpMessage message = this.CreateDeleteQueueRequest(queueId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1278,7 +1278,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-                using HttpMessage message = CreateDeleteQueueRequest(queueId, context);
+                using HttpMessage message = this.CreateDeleteQueueRequest(queueId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1298,7 +1298,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-            return DeleteQueue(queueId, cancellationToken.ToRequestContext());
+            return this.DeleteQueue(queueId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a queue by Id. </summary>
@@ -1311,7 +1311,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-            return await DeleteQueueAsync(queueId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteQueueAsync(queueId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

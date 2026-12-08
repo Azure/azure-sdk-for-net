@@ -16,7 +16,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TilerMosaicSearchRegistrationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TilerMosaicSearchRegistrationResult"/>. </summary>
         /// <param name="searchId"> Unique identifier for the registered search. </param>
         internal TilerMosaicSearchRegistrationResult(string searchId)
         {
@@ -24,7 +24,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Links = new ChangeTrackingList<StacLink>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TilerMosaicSearchRegistrationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TilerMosaicSearchRegistrationResult"/>. </summary>
         /// <param name="searchId"> Unique identifier for the registered search. </param>
         /// <param name="links"> Related links for the registered mosaic. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

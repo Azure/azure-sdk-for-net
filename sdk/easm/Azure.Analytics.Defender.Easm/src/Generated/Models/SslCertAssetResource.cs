@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Analytics.Defender.Easm
 {
     /// <summary> The SslCertAssetResource. </summary>
-    public partial class SslCertAssetResource : AssetResource
+    public partial class SslCertAssetResource : Easm.AssetResource
     {
         /// <summary> Initializes a new instance of <see cref="SslCertAssetResource"/>. </summary>
         /// <param name="asset"> asset. </param>

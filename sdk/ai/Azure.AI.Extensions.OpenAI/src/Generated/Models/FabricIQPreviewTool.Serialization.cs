@@ -17,13 +17,13 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ResponseTool PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FabricIQPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<FabricIQPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeFabricIQPreviewTool(document.RootElement, options);
+                        return FabricIQPreviewTool.DeserializeFabricIQPreviewTool(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(FabricIQPreviewTool)} does not support reading '{options.Format}' format.");
@@ -33,7 +33,7 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FabricIQPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<FabricIQPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -44,11 +44,11 @@ namespace Azure.AI.Extensions.OpenAI
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<FabricIQPreviewTool>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<FabricIQPreviewTool>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FabricIQPreviewTool IPersistableModel<FabricIQPreviewTool>.Create(BinaryData data, ModelReaderWriterOptions options) => (FabricIQPreviewTool)PersistableModelCreateCore(data, options);
+        FabricIQPreviewTool IPersistableModel<FabricIQPreviewTool>.Create(BinaryData data, ModelReaderWriterOptions options) => ((FabricIQPreviewTool)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<FabricIQPreviewTool>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -58,7 +58,7 @@ namespace Azure.AI.Extensions.OpenAI
         void IJsonModel<FabricIQPreviewTool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -66,8 +66,8 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FabricIQPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<FabricIQPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(FabricIQPreviewTool)} does not support writing '{format}' format.");
             }
@@ -87,9 +87,9 @@ namespace Azure.AI.Extensions.OpenAI
             if (Optional.IsDefined(RequireApproval))
             {
                 writer.WritePropertyName("require_approval"u8);
-                writer.WriteObjectValue(RequireApproval, options);
+                writer.WriteObjectValue<FabricIQPreviewToolRequireApprovalChoice>(RequireApproval, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -108,26 +108,26 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FabricIQPreviewTool IJsonModel<FabricIQPreviewTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (FabricIQPreviewTool)JsonModelCreateCore(ref reader, options);
+        FabricIQPreviewTool IJsonModel<FabricIQPreviewTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((FabricIQPreviewTool)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ResponseTool JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FabricIQPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<FabricIQPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(FabricIQPreviewTool)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeFabricIQPreviewTool(document.RootElement, options);
+            return FabricIQPreviewTool.DeserializeFabricIQPreviewTool(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static FabricIQPreviewTool DeserializeFabricIQPreviewTool(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -156,7 +156,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("server_url"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -165,7 +165,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("require_approval"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         requireApproval = null;
                         continue;
@@ -173,7 +173,7 @@ namespace Azure.AI.Extensions.OpenAI
                     requireApproval = FabricIQPreviewToolRequireApprovalChoice.DeserializeFabricIQPreviewToolRequireApprovalChoice(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

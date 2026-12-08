@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.Lro.Metadata
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class MetadataClientHostExtensions
     {
         public static IClientBuilder AddMetadataClient(this IHostApplicationBuilder host, string sectionName) => throw null;

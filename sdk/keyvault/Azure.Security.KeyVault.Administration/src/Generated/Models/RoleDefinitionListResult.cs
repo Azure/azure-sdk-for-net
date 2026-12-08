@@ -16,13 +16,13 @@ namespace Azure.Security.KeyVault.Administration.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="RoleDefinitionListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.RoleDefinitionListResult"/>. </summary>
         internal RoleDefinitionListResult()
         {
             Value = new ChangeTrackingList<KeyVaultRoleDefinition>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="RoleDefinitionListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.RoleDefinitionListResult"/>. </summary>
         /// <param name="value"> Role definition list. </param>
         /// <param name="nextLink"> The URL to use for getting the next set of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

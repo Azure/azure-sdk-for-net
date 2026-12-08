@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
     /// <summary> The telephony transfer targets configured for one voice agent. </summary>
     public partial class TelephonyTransferTargets : IJsonModel<TelephonyTransferTargets>
     {
-        /// <summary> Initializes a new instance of <see cref="TelephonyTransferTargets"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.TelephonyTransferTargets"/> for deserialization. </summary>
         internal TelephonyTransferTargets()
         {
         }
@@ -22,48 +22,48 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TelephonyTransferTargets PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyTransferTargets>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyTransferTargets>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTelephonyTransferTargets(document.RootElement, options);
+                        return Agents.TelephonyTransferTargets.DeserializeTelephonyTransferTargets(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(TelephonyTransferTargets)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Agents.TelephonyTransferTargets)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyTransferTargets>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyTransferTargets>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsAgentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(TelephonyTransferTargets)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Agents.TelephonyTransferTargets)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TelephonyTransferTargets>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TelephonyTransferTargets>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TelephonyTransferTargets IPersistableModel<TelephonyTransferTargets>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        TelephonyTransferTargets IPersistableModel<TelephonyTransferTargets>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TelephonyTransferTargets>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="TelephonyTransferTargets"/> from. </param>
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="Agents.TelephonyTransferTargets"/> from. </param>
         public static explicit operator TelephonyTransferTargets(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeTelephonyTransferTargets(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Agents.TelephonyTransferTargets.DeserializeTelephonyTransferTargets(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -71,7 +71,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<TelephonyTransferTargets>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -79,19 +79,19 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyTransferTargets>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyTransferTargets>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(TelephonyTransferTargets)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Agents.TelephonyTransferTargets)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("transfer_targets"u8);
             writer.WriteStartArray();
             foreach (TelephonyTransferTarget item in TransferTargets)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<TelephonyTransferTarget>(item, options);
             }
             writer.WriteEndArray();
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -110,26 +110,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TelephonyTransferTargets IJsonModel<TelephonyTransferTargets>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        TelephonyTransferTargets IJsonModel<TelephonyTransferTargets>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TelephonyTransferTargets JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyTransferTargets>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyTransferTargets>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(TelephonyTransferTargets)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Agents.TelephonyTransferTargets)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTelephonyTransferTargets(document.RootElement, options);
+            return Agents.TelephonyTransferTargets.DeserializeTelephonyTransferTargets(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TelephonyTransferTargets DeserializeTelephonyTransferTargets(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -147,12 +147,12 @@ namespace Azure.AI.Projects.Agents
                     transferTargets = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TelephonyTransferTargets(transferTargets ?? new ChangeTrackingList<TelephonyTransferTarget>(), additionalBinaryDataProperties);
+            return new TelephonyTransferTargets((transferTargets ?? new ChangeTrackingList<TelephonyTransferTarget>()), additionalBinaryDataProperties);
         }
     }
 }

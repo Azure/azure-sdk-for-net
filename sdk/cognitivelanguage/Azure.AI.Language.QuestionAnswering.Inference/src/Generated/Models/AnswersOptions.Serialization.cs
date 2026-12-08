@@ -20,13 +20,13 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnswersOptions PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnswersOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnswersOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAnswersOptions(document.RootElement, options);
+                        return AnswersOptions.DeserializeAnswersOptions(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AnswersOptions)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnswersOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnswersOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,23 +47,23 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AnswersOptions>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AnswersOptions>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnswersOptions IPersistableModel<AnswersOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AnswersOptions IPersistableModel<AnswersOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AnswersOptions>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="answersOptions"> The <see cref="AnswersOptions"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(AnswersOptions answersOptions)
+        /// <param name="answersOptions"> The <see cref="AnswersOptions"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(AnswersOptions answersOptions)
         {
-            if (answersOptions == null)
+            if ((answersOptions == null))
             {
                 return null;
             }
-            return RequestContent.Create(answersOptions, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(answersOptions, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -71,7 +71,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         void IJsonModel<AnswersOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -79,8 +79,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnswersOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnswersOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnswersOptions)} does not support writing '{format}' format.");
             }
@@ -112,7 +112,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             if (Optional.IsDefined(AnswerContext))
             {
                 writer.WritePropertyName("context"u8);
-                writer.WriteObjectValue(AnswerContext, options);
+                writer.WriteObjectValue<KnowledgeBaseAnswerContext>(AnswerContext, options);
             }
             if (Optional.IsDefined(RankerKind))
             {
@@ -122,12 +122,12 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             if (Optional.IsDefined(Filters))
             {
                 writer.WritePropertyName("filters"u8);
-                writer.WriteObjectValue(Filters, options);
+                writer.WriteObjectValue<QueryFilters>(Filters, options);
             }
             if (Optional.IsDefined(ShortAnswerOptions))
             {
                 writer.WritePropertyName("answerSpanRequest"u8);
-                writer.WriteObjectValue(ShortAnswerOptions, options);
+                writer.WriteObjectValue<ShortAnswerOptions>(ShortAnswerOptions, options);
             }
             if (Optional.IsDefined(IncludeUnstructuredSources))
             {
@@ -137,9 +137,9 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             if (Optional.IsDefined(QueryPreferences))
             {
                 writer.WritePropertyName("queryPreferences"u8);
-                writer.WriteObjectValue(QueryPreferences, options);
+                writer.WriteObjectValue<QueryPreferences>(QueryPreferences, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -158,26 +158,26 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnswersOptions IJsonModel<AnswersOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AnswersOptions IJsonModel<AnswersOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnswersOptions JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnswersOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnswersOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnswersOptions)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAnswersOptions(document.RootElement, options);
+            return AnswersOptions.DeserializeAnswersOptions(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AnswersOptions DeserializeAnswersOptions(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -197,7 +197,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             {
                 if (prop.NameEquals("qnaId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -211,7 +211,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 }
                 if (prop.NameEquals("top"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -225,7 +225,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 }
                 if (prop.NameEquals("confidenceScoreThreshold"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -234,7 +234,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 }
                 if (prop.NameEquals("context"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -243,7 +243,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 }
                 if (prop.NameEquals("rankerType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -252,7 +252,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 }
                 if (prop.NameEquals("filters"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -261,7 +261,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 }
                 if (prop.NameEquals("answerSpanRequest"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -270,7 +270,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 }
                 if (prop.NameEquals("includeUnstructuredSources"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -279,14 +279,14 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 }
                 if (prop.NameEquals("queryPreferences"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     queryPreferences = QueryPreferences.DeserializeQueryPreferences(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

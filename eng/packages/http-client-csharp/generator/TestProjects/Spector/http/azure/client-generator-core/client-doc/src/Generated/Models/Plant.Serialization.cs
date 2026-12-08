@@ -27,8 +27,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientDoc._Documentation
 
         string IPersistableModel<Plant>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="plant"> The <see cref="Plant"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Plant plant) => throw null;
+        /// <param name="plant"> The <see cref="_Documentation.Plant"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Plant plant) => throw null;
 
         public static explicit operator Plant(Response response) => throw null;
 

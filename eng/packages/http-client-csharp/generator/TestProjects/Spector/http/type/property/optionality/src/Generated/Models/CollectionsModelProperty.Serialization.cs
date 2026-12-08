@@ -25,8 +25,8 @@ namespace _Type.Property.Optional
 
         string IPersistableModel<CollectionsModelProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="collectionsModelProperty"> The <see cref="CollectionsModelProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(CollectionsModelProperty collectionsModelProperty) => throw null;
+        /// <param name="collectionsModelProperty"> The <see cref="Optional.CollectionsModelProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(CollectionsModelProperty collectionsModelProperty) => throw null;
 
         public static explicit operator CollectionsModelProperty(Response response) => throw null;
 

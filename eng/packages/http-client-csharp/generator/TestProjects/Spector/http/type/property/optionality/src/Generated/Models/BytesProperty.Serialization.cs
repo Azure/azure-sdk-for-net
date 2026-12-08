@@ -25,8 +25,8 @@ namespace _Type.Property.Optional
 
         string IPersistableModel<BytesProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="bytesProperty"> The <see cref="BytesProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(BytesProperty bytesProperty) => throw null;
+        /// <param name="bytesProperty"> The <see cref="Optional.BytesProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(BytesProperty bytesProperty) => throw null;
 
         public static explicit operator BytesProperty(Response response) => throw null;
 

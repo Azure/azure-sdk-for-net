@@ -27,8 +27,8 @@ namespace Payload.Xml
 
         string IPersistableModel<ModelWithDatetime>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelWithDatetime"> The <see cref="ModelWithDatetime"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelWithDatetime modelWithDatetime) => throw null;
+        /// <param name="modelWithDatetime"> The <see cref="Xml.ModelWithDatetime"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelWithDatetime modelWithDatetime) => throw null;
 
         public static explicit operator ModelWithDatetime(Response response) => throw null;
 

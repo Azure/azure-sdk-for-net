@@ -66,7 +66,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateVersionRequest(name, content, options);
+                using PipelineMessage message = this.CreateCreateVersionRequest(name, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -100,7 +100,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateVersionRequest(name, content, options);
+                using PipelineMessage message = this.CreateCreateVersionRequest(name, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -128,13 +128,13 @@ namespace Azure.AI.Projects.Agents
 
             CreateToolboxVersionContent spreadModel = new CreateToolboxVersionContent(
                 description,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
-                tools?.ToList() as IList<ToolboxTool> ?? new ChangeTrackingList<ToolboxTool>(),
-                skills?.ToList() as IList<ToolboxSkill> ?? new ChangeTrackingList<ToolboxSkill>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
+                (tools?.ToList() as IList<ToolboxTool> ?? new ChangeTrackingList<ToolboxTool>()),
+                (skills?.ToList() as IList<ToolboxSkill> ?? new ChangeTrackingList<ToolboxSkill>()),
                 policies,
                 default);
-            ClientResult result = CreateVersion(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ToolboxVersion)result, result.GetRawResponse());
+            ClientResult result = this.CreateVersion(name, spreadModel, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ToolboxVersion)result), result.GetRawResponse());
         }
 
         /// <summary> Creates a new toolbox version, provisioning the toolbox itself if it does not already exist. </summary>
@@ -155,13 +155,13 @@ namespace Azure.AI.Projects.Agents
 
             CreateToolboxVersionContent spreadModel = new CreateToolboxVersionContent(
                 description,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
-                tools?.ToList() as IList<ToolboxTool> ?? new ChangeTrackingList<ToolboxTool>(),
-                skills?.ToList() as IList<ToolboxSkill> ?? new ChangeTrackingList<ToolboxSkill>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
+                (tools?.ToList() as IList<ToolboxTool> ?? new ChangeTrackingList<ToolboxTool>()),
+                (skills?.ToList() as IList<ToolboxSkill> ?? new ChangeTrackingList<ToolboxSkill>()),
                 policies,
                 default);
-            ClientResult result = await CreateVersionAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ToolboxVersion)result, result.GetRawResponse());
+            ClientResult result = await this.CreateVersionAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ToolboxVersion)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -186,7 +186,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetRequest(name, options);
+                using PipelineMessage message = this.CreateGetRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -218,7 +218,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetRequest(name, options);
+                using PipelineMessage message = this.CreateGetRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -238,8 +238,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = Get(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ToolboxRecord)result, result.GetRawResponse());
+            ClientResult result = this.Get(name, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ToolboxRecord)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified toolbox and its current configuration. </summary>
@@ -252,8 +252,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = await GetAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ToolboxRecord)result, result.GetRawResponse());
+            ClientResult result = await this.GetAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ToolboxRecord)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -291,7 +291,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                return new GetAllCollectionResult(
+                return new global::Azure.AI.Projects.Agents.AgentToolboxes.GetAllCollectionResult(
                     this,
                     limit,
                     order,
@@ -341,7 +341,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                return new GetAllAsyncCollectionResult(
+                return new global::Azure.AI.Projects.Agents.AgentToolboxes.GetAllAsyncCollectionResult(
                     this,
                     limit,
                     order,
@@ -396,7 +396,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetVersionsCollectionResult(
+                return new global::Azure.AI.Projects.Agents.AgentToolboxes.GetVersionsCollectionResult(
                     this,
                     name,
                     limit,
@@ -452,7 +452,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetVersionsAsyncCollectionResult(
+                return new global::Azure.AI.Projects.Agents.AgentToolboxes.GetVersionsAsyncCollectionResult(
                     this,
                     name,
                     limit,
@@ -492,7 +492,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetVersionRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -526,7 +526,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetVersionRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -548,8 +548,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = GetVersion(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ToolboxVersion)result, result.GetRawResponse());
+            ClientResult result = this.GetVersion(name, version, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ToolboxVersion)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified version of a toolbox by name and version identifier. </summary>
@@ -564,8 +564,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = await GetVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ToolboxVersion)result, result.GetRawResponse());
+            ClientResult result = await this.GetVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ToolboxVersion)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -594,7 +594,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using PipelineMessage message = CreateInvokeLatestToolboxMcpRequest(name, content, contentType, options);
+                using PipelineMessage message = this.CreateInvokeLatestToolboxMcpRequest(name, content, contentType, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -630,7 +630,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using PipelineMessage message = CreateInvokeLatestToolboxMcpRequest(name, content, contentType, options);
+                using PipelineMessage message = this.CreateInvokeLatestToolboxMcpRequest(name, content, contentType, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -655,7 +655,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
             using BinaryContent content = BinaryContentHelper.FromDictionary(request);
-            ClientResult result = InvokeLatestToolboxMcp(name, content, contentType, cancellationToken.ToRequestOptions());
+            ClientResult result = this.InvokeLatestToolboxMcp(name, content, contentType, cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -674,7 +674,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
             using BinaryContent content = BinaryContentHelper.FromDictionary(request);
-            ClientResult result = await InvokeLatestToolboxMcpAsync(name, content, contentType, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await this.InvokeLatestToolboxMcpAsync(name, content, contentType, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -702,7 +702,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateDefaultVersionRequest(name, content, options);
+                using PipelineMessage message = this.CreateUpdateDefaultVersionRequest(name, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -736,7 +736,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateDefaultVersionRequest(name, content, options);
+                using PipelineMessage message = this.CreateUpdateDefaultVersionRequest(name, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -768,7 +768,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateDeleteRequest(name, options);
+                using PipelineMessage message = this.CreateDeleteRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -800,7 +800,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateDeleteRequest(name, options);
+                using PipelineMessage message = this.CreateDeleteRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -820,7 +820,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return Delete(name, cancellationToken.ToRequestOptions());
+            return this.Delete(name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Removes the specified toolbox along with all of its versions. </summary>
@@ -833,7 +833,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return await DeleteAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -860,7 +860,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateDeleteVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateDeleteVersionRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -894,7 +894,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateDeleteVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateDeleteVersionRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -916,7 +916,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            return DeleteVersion(name, version, cancellationToken.ToRequestOptions());
+            return this.DeleteVersion(name, version, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Removes the specified version of a toolbox. </summary>
@@ -931,7 +931,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            return await DeleteVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
     }
 }

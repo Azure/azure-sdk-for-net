@@ -17,7 +17,7 @@ namespace Azure.Communication.JobRouter
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="RouterWorker"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.RouterWorker"/>. </summary>
         internal RouterWorker()
         {
             Queues = new ChangeTrackingList<string>();
@@ -28,7 +28,7 @@ namespace Azure.Communication.JobRouter
             AssignedJobs = new ChangeTrackingList<RouterWorkerAssignment>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="RouterWorker"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.RouterWorker"/>. </summary>
         /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="id"> Id of a worker. </param>
         /// <param name="state"> Current state of a worker. </param>

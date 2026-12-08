@@ -16,7 +16,7 @@ namespace Azure.IoT.DeviceUpdate
     /// <summary> Device metadata. </summary>
     internal partial class Device : IJsonModel<Device>
     {
-        /// <summary> Initializes a new instance of <see cref="Device"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.Device"/> for deserialization. </summary>
         internal Device()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.IoT.DeviceUpdate
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual Device PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<Device>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<Device>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDevice(document.RootElement, options);
+                        return DeviceUpdate.Device.DeserializeDevice(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(Device)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DeviceUpdate.Device)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<Device>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<Device>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureIoTDeviceUpdateContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(Device)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DeviceUpdate.Device)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<Device>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<Device>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        Device IPersistableModel<Device>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        Device IPersistableModel<Device>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<Device>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Device"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeviceUpdate.Device"/> from. </param>
         public static explicit operator Device(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDevice(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeviceUpdate.Device.DeserializeDevice(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.IoT.DeviceUpdate
         void IJsonModel<Device>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,10 +81,10 @@ namespace Azure.IoT.DeviceUpdate
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<Device>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<Device>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(Device)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(DeviceUpdate.Device)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("deviceId"u8);
             writer.WriteStringValue(DeviceId);
@@ -103,7 +103,7 @@ namespace Azure.IoT.DeviceUpdate
             if (Optional.IsDefined(LastAttemptedUpdate))
             {
                 writer.WritePropertyName("lastAttemptedUpdate"u8);
-                writer.WriteObjectValue(LastAttemptedUpdate, options);
+                writer.WriteObjectValue<UpdateInfo>(LastAttemptedUpdate, options);
             }
             if (Optional.IsDefined(DeploymentStatus))
             {
@@ -113,7 +113,7 @@ namespace Azure.IoT.DeviceUpdate
             if (Optional.IsDefined(InstalledUpdate))
             {
                 writer.WritePropertyName("installedUpdate"u8);
-                writer.WriteObjectValue(InstalledUpdate, options);
+                writer.WriteObjectValue<UpdateInfo>(InstalledUpdate, options);
             }
             writer.WritePropertyName("onLatestUpdate"u8);
             writer.WriteBooleanValue(OnLatestUpdate);
@@ -125,9 +125,9 @@ namespace Azure.IoT.DeviceUpdate
             if (Optional.IsDefined(LastInstallResult))
             {
                 writer.WritePropertyName("lastInstallResult"u8);
-                writer.WriteObjectValue(LastInstallResult, options);
+                writer.WriteObjectValue<InstallResult>(LastInstallResult, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -146,26 +146,26 @@ namespace Azure.IoT.DeviceUpdate
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        Device IJsonModel<Device>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        Device IJsonModel<Device>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual Device JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<Device>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<Device>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(Device)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(DeviceUpdate.Device)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDevice(document.RootElement, options);
+            return DeviceUpdate.Device.DeserializeDevice(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static Device DeserializeDevice(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -204,7 +204,7 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 if (prop.NameEquals("lastAttemptedUpdate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -213,7 +213,7 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 if (prop.NameEquals("deploymentStatus"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -222,7 +222,7 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 if (prop.NameEquals("installedUpdate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -241,14 +241,14 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 if (prop.NameEquals("lastInstallResult"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     lastInstallResult = InstallResult.DeserializeInstallResult(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

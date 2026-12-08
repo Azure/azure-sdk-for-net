@@ -16,7 +16,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TileSettings"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TileSettings"/>. </summary>
         /// <param name="minZoom">
         /// The minimum zoom level that can be requested for this collection. Provides a
         /// hard limit for the tile servers to ensure they don't get requests for low zoom
@@ -30,7 +30,7 @@ namespace Azure.Analytics.PlanetaryComputer
             MaxItemsPerTile = maxItemsPerTile;
         }
 
-        /// <summary> Initializes a new instance of <see cref="TileSettings"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TileSettings"/>. </summary>
         /// <param name="minZoom">
         /// The minimum zoom level that can be requested for this collection. Provides a
         /// hard limit for the tile servers to ensure they don't get requests for low zoom

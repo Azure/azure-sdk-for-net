@@ -43,7 +43,7 @@ namespace Azure.Communication.Messages
             options ??= new CommunicationMessagesClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -66,7 +66,7 @@ namespace Azure.Communication.Messages
 
         /// <summary> Initializes a new instance of ConversationThreadClient from a <see cref="ConversationThreadClientSettings"/>. </summary>
         /// <param name="settings"> The settings for ConversationThreadClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public ConversationThreadClient(ConversationThreadClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -101,7 +101,7 @@ namespace Azure.Communication.Messages
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddParticipantsRequest(conversationId, content, context);
+                using HttpMessage message = this.CreateAddParticipantsRequest(conversationId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -135,7 +135,7 @@ namespace Azure.Communication.Messages
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddParticipantsRequest(conversationId, content, context);
+                using HttpMessage message = this.CreateAddParticipantsRequest(conversationId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -157,8 +157,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = AddParticipants(conversationId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((AddParticipantsResult)result, result);
+            Response result = this.AddParticipants(conversationId, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AddParticipantsResult)result), result);
         }
 
         /// <summary> Adds participants to a specific conversation. </summary>
@@ -173,8 +173,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await AddParticipantsAsync(conversationId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AddParticipantsResult)result, result);
+            Response result = await this.AddParticipantsAsync(conversationId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AddParticipantsResult)result), result);
         }
 
         /// <summary>
@@ -201,7 +201,7 @@ namespace Azure.Communication.Messages
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRemoveParticipantsRequest(conversationId, content, context);
+                using HttpMessage message = this.CreateRemoveParticipantsRequest(conversationId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -235,7 +235,7 @@ namespace Azure.Communication.Messages
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRemoveParticipantsRequest(conversationId, content, context);
+                using HttpMessage message = this.CreateRemoveParticipantsRequest(conversationId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -257,8 +257,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = RemoveParticipants(conversationId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((RemoveParticipantsResult)result, result);
+            Response result = this.RemoveParticipants(conversationId, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RemoveParticipantsResult)result), result);
         }
 
         /// <summary> remove a participant from a conversation. </summary>
@@ -273,8 +273,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await RemoveParticipantsAsync(conversationId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RemoveParticipantsResult)result, result);
+            Response result = await this.RemoveParticipantsAsync(conversationId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RemoveParticipantsResult)result), result);
         }
 
         /// <summary>
@@ -293,7 +293,7 @@ namespace Azure.Communication.Messages
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetConversations(int? maxPageSize, string participantId, Guid? channelId, RequestContext context)
         {
-            return new GetConversationsCollectionResult(
+            return new global::Azure.Communication.Messages.ConversationThreadClient.GetConversationsCollectionResult(
                 this,
                 maxPageSize,
                 participantId,
@@ -318,7 +318,7 @@ namespace Azure.Communication.Messages
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetConversationsAsync(int? maxPageSize, string participantId, Guid? channelId, RequestContext context)
         {
-            return new GetConversationsAsyncCollectionResult(
+            return new global::Azure.Communication.Messages.ConversationThreadClient.GetConversationsAsyncCollectionResult(
                 this,
                 maxPageSize,
                 participantId,
@@ -335,7 +335,7 @@ namespace Azure.Communication.Messages
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<CommunicationConversation> GetConversations(int? maxPageSize = default, string participantId = default, Guid? channelId = default, CancellationToken cancellationToken = default)
         {
-            return new GetConversationsCollectionResultOfT(
+            return new global::Azure.Communication.Messages.ConversationThreadClient.GetConversationsCollectionResultOfT(
                 this,
                 maxPageSize,
                 participantId,
@@ -352,7 +352,7 @@ namespace Azure.Communication.Messages
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<CommunicationConversation> GetConversationsAsync(int? maxPageSize = default, string participantId = default, Guid? channelId = default, CancellationToken cancellationToken = default)
         {
-            return new GetConversationsAsyncCollectionResultOfT(
+            return new global::Azure.Communication.Messages.ConversationThreadClient.GetConversationsAsyncCollectionResultOfT(
                 this,
                 maxPageSize,
                 participantId,
@@ -381,7 +381,7 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new GetMessagesCollectionResult(
+            return new global::Azure.Communication.Messages.ConversationThreadClient.GetMessagesCollectionResult(
                 this,
                 conversationId,
                 maxPageSize,
@@ -410,7 +410,7 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new GetMessagesAsyncCollectionResult(
+            return new global::Azure.Communication.Messages.ConversationThreadClient.GetMessagesAsyncCollectionResult(
                 this,
                 conversationId,
                 maxPageSize,
@@ -431,7 +431,7 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new GetMessagesCollectionResultOfT(
+            return new global::Azure.Communication.Messages.ConversationThreadClient.GetMessagesCollectionResultOfT(
                 this,
                 conversationId,
                 maxPageSize,
@@ -452,7 +452,7 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new GetMessagesAsyncCollectionResultOfT(
+            return new global::Azure.Communication.Messages.ConversationThreadClient.GetMessagesAsyncCollectionResultOfT(
                 this,
                 conversationId,
                 maxPageSize,
@@ -485,7 +485,7 @@ namespace Azure.Communication.Messages
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSendMessageRequest(conversationId, content, context);
+                using HttpMessage message = this.CreateSendMessageRequest(conversationId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -519,7 +519,7 @@ namespace Azure.Communication.Messages
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSendMessageRequest(conversationId, content, context);
+                using HttpMessage message = this.CreateSendMessageRequest(conversationId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -541,8 +541,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = SendMessage(conversationId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((SendConversationMessageResult)result, result);
+            Response result = this.SendMessage(conversationId, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SendConversationMessageResult)result), result);
         }
 
         /// <summary> Sends a conversation message from Business to User. </summary>
@@ -557,8 +557,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await SendMessageAsync(conversationId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SendConversationMessageResult)result, result);
+            Response result = await this.SendMessageAsync(conversationId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SendConversationMessageResult)result), result);
         }
 
         /// <summary>
@@ -583,7 +583,7 @@ namespace Azure.Communication.Messages
             {
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using HttpMessage message = CreateAnalyzeConversationRequest(conversationId, context);
+                using HttpMessage message = this.CreateAnalyzeConversationRequest(conversationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -615,7 +615,7 @@ namespace Azure.Communication.Messages
             {
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using HttpMessage message = CreateAnalyzeConversationRequest(conversationId, context);
+                using HttpMessage message = this.CreateAnalyzeConversationRequest(conversationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -635,8 +635,8 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            Response result = AnalyzeConversation(conversationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((GetConversationThreadAnalysisResult)result, result);
+            Response result = this.AnalyzeConversation(conversationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((GetConversationThreadAnalysisResult)result), result);
         }
 
         /// <summary> Get AI Analysis of a conversation. </summary>
@@ -649,8 +649,8 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            Response result = await AnalyzeConversationAsync(conversationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((GetConversationThreadAnalysisResult)result, result);
+            Response result = await this.AnalyzeConversationAsync(conversationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((GetConversationThreadAnalysisResult)result), result);
         }
     }
 }

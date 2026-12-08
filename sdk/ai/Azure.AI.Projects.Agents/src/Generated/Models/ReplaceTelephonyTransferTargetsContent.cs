@@ -10,7 +10,7 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The ReplaceTelephonyTransferTargetsContent. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class ReplaceTelephonyTransferTargetsContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

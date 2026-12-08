@@ -13,7 +13,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> Configuration for remote SharePoint knowledge source. </summary>
-    public partial class RemoteSharePointKnowledgeSource : KnowledgeSource
+    public partial class RemoteSharePointKnowledgeSource : Models.KnowledgeSource
     {
         /// <summary> Initializes a new instance of <see cref="RemoteSharePointKnowledgeSource"/>. </summary>
         /// <param name="name"> The name of the knowledge source. </param>

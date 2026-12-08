@@ -127,18 +127,18 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
 
         /// <summary> Converts a string to a <see cref="KnowledgeBaseActivityRecordType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator KnowledgeBaseActivityRecordType?(string value) => value == null ? (KnowledgeBaseActivityRecordType?)null : new KnowledgeBaseActivityRecordType(value);
+        public static implicit operator KnowledgeBaseActivityRecordType?(string value) => (value == null) ? ((KnowledgeBaseActivityRecordType?)null) : new KnowledgeBaseActivityRecordType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is KnowledgeBaseActivityRecordType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is KnowledgeBaseActivityRecordType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(KnowledgeBaseActivityRecordType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

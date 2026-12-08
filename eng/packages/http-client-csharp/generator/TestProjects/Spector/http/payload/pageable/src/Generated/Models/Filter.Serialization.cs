@@ -26,8 +26,8 @@ namespace Payload.Pageable._ServerDrivenPagination.AlternateInitialVerb
 
         string IPersistableModel<Filter>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="filter"> The <see cref="Filter"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Filter filter) => throw null;
+        /// <param name="filter"> The <see cref="Filter"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Filter filter) => throw null;
 
         void IJsonModel<Filter>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.Core.ApiVersionOverride
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ApiVersionOverrideClientHostExtensions
     {
         public static IClientBuilder AddApiVersionOverrideClient(this IHostApplicationBuilder host, string sectionName) => throw null;

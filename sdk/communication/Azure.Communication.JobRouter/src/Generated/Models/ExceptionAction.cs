@@ -12,7 +12,7 @@ namespace Azure.Communication.JobRouter
 {
     /// <summary>
     /// The action to take when the exception is triggered.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CancelExceptionAction"/>, <see cref="ManualReclassifyExceptionAction"/>, and <see cref="ReclassifyExceptionAction"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.CancelExceptionAction"/>, <see cref="Azure.Communication.JobRouter.ManualReclassifyExceptionAction"/>, and <see cref="Azure.Communication.JobRouter.ReclassifyExceptionAction"/>.
     /// </summary>
     public abstract partial class ExceptionAction
     {

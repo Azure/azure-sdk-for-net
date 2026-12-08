@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Parameters.Spread
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class SpreadClientSettings : ClientSettings
     {
         public Uri Endpoint

@@ -21,7 +21,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StacCollection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacCollection"/>. </summary>
         /// <param name="id"> Unique identifier for the collection. </param>
         /// <param name="description"> Detailed description of the collection. </param>
         /// <param name="links"> Links to related resources and endpoints. </param>
@@ -50,7 +50,7 @@ namespace Azure.Analytics.PlanetaryComputer
             _additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="StacCollection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacCollection"/>. </summary>
         /// <param name="createdOn"> MSFT Created. </param>
         /// <param name="updatedOn"> MSFT Updated. </param>
         /// <param name="shortDescription"> MSFT Short Description. </param>

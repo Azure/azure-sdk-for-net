@@ -17,13 +17,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TaskResource"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.TaskResource"/>. </summary>
         internal TaskResource()
         {
             Metadata = new ChangeTrackingDictionary<string, BinaryData>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TaskResource"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.TaskResource"/>. </summary>
         /// <param name="id"> The unique identifier of the task. </param>
         /// <param name="startedOn"> The time the task started. </param>
         /// <param name="completedOn"> The time the task completed. </param>

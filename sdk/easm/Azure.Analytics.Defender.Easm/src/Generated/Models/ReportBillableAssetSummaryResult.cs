@@ -16,13 +16,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ReportBillableAssetSummaryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.ReportBillableAssetSummaryResult"/>. </summary>
         internal ReportBillableAssetSummaryResult()
         {
             AssetSummaries = new ChangeTrackingList<ReportBillableAssetSnapshotResult>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ReportBillableAssetSummaryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.ReportBillableAssetSummaryResult"/>. </summary>
         /// <param name="assetSummaries"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal ReportBillableAssetSummaryResult(IList<ReportBillableAssetSnapshotResult> assetSummaries, IDictionary<string, BinaryData> additionalBinaryDataProperties)

@@ -16,7 +16,7 @@ namespace Azure.Analytics.PlanetaryComputer
     /// <summary> User-specific collection settings for visualization. </summary>
     public partial class UserCollectionSettings : IJsonModel<UserCollectionSettings>
     {
-        /// <summary> Initializes a new instance of <see cref="UserCollectionSettings"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.UserCollectionSettings"/> for deserialization. </summary>
         internal UserCollectionSettings()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual UserCollectionSettings PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserCollectionSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<UserCollectionSettings>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeUserCollectionSettings(document.RootElement, options);
+                        return PlanetaryComputer.UserCollectionSettings.DeserializeUserCollectionSettings(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(UserCollectionSettings)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlanetaryComputer.UserCollectionSettings)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserCollectionSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<UserCollectionSettings>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsPlanetaryComputerContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(UserCollectionSettings)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlanetaryComputer.UserCollectionSettings)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<UserCollectionSettings>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<UserCollectionSettings>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UserCollectionSettings IPersistableModel<UserCollectionSettings>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        UserCollectionSettings IPersistableModel<UserCollectionSettings>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<UserCollectionSettings>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UserCollectionSettings"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PlanetaryComputer.UserCollectionSettings"/> from. </param>
         public static explicit operator UserCollectionSettings(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeUserCollectionSettings(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return PlanetaryComputer.UserCollectionSettings.DeserializeUserCollectionSettings(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.Analytics.PlanetaryComputer
         void IJsonModel<UserCollectionSettings>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,16 +81,16 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserCollectionSettings>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<UserCollectionSettings>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(UserCollectionSettings)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PlanetaryComputer.UserCollectionSettings)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("tileSettings"u8);
-            writer.WriteObjectValue(TileSettings, options);
+            writer.WriteObjectValue<TileSettings>(TileSettings, options);
             writer.WritePropertyName("mosaicInfo"u8);
-            writer.WriteObjectValue(MosaicConfiguration, options);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            writer.WriteObjectValue<StacMosaicConfiguration>(MosaicConfiguration, options);
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -109,26 +109,26 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UserCollectionSettings IJsonModel<UserCollectionSettings>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        UserCollectionSettings IJsonModel<UserCollectionSettings>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual UserCollectionSettings JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserCollectionSettings>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<UserCollectionSettings>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(UserCollectionSettings)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PlanetaryComputer.UserCollectionSettings)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeUserCollectionSettings(document.RootElement, options);
+            return PlanetaryComputer.UserCollectionSettings.DeserializeUserCollectionSettings(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static UserCollectionSettings DeserializeUserCollectionSettings(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -147,7 +147,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     mosaicConfiguration = StacMosaicConfiguration.DeserializeStacMosaicConfiguration(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

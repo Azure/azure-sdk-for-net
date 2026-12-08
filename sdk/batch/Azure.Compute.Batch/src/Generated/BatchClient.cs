@@ -47,7 +47,7 @@ namespace Azure.Compute.Batch
             options ??= new BatchClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -61,8 +61,8 @@ namespace Azure.Compute.Batch
 
         /// <summary> Initializes a new instance of BatchClient from a <see cref="BatchClientSettings"/>. </summary>
         /// <param name="settings"> The settings for BatchClient. </param>
-        [Experimental("SCME0002")]
-        public BatchClient(BatchClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public BatchClient(BatchClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -99,7 +99,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetApplications(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, RequestContext context)
         {
-            return new GetApplicationsCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetApplicationsCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -135,7 +135,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetApplicationsAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, RequestContext context)
         {
-            return new GetApplicationsAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetApplicationsAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -165,7 +165,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchApplication> GetApplications(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, CancellationToken cancellationToken = default)
         {
-            return new GetApplicationsCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetApplicationsCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -195,7 +195,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchApplication> GetApplicationsAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, CancellationToken cancellationToken = default)
         {
-            return new GetApplicationsAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetApplicationsAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -236,7 +236,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(applicationId, nameof(applicationId));
 
-                using HttpMessage message = CreateGetApplicationRequest(applicationId, timeout, requestDate, context);
+                using HttpMessage message = this.CreateGetApplicationRequest(applicationId, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -278,7 +278,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(applicationId, nameof(applicationId));
 
-                using HttpMessage message = CreateGetApplicationRequest(applicationId, timeout, requestDate, context);
+                using HttpMessage message = this.CreateGetApplicationRequest(applicationId, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -310,8 +310,8 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(applicationId, nameof(applicationId));
 
-            Response result = GetApplication(applicationId, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchApplication)result, result);
+            Response result = this.GetApplication(applicationId, timeout, requestDate, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BatchApplication)result), result);
         }
 
         /// <summary>
@@ -336,8 +336,8 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(applicationId, nameof(applicationId));
 
-            Response result = await GetApplicationAsync(applicationId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchApplication)result, result);
+            Response result = await this.GetApplicationAsync(applicationId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BatchApplication)result), result);
         }
 
         /// <summary>
@@ -369,7 +369,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreatePoolRequest(content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreatePoolRequest(content, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -408,7 +408,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreatePoolRequest(content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreatePoolRequest(content, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -437,7 +437,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(pool, nameof(pool));
 
-            return CreatePool(pool, timeout, requestDate, cancellationToken.ToRequestContext());
+            return this.CreatePool(pool, timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -459,7 +459,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(pool, nameof(pool));
 
-            return await CreatePoolAsync(pool, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreatePoolAsync(pool, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -491,7 +491,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetPools(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new GetPoolsCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetPoolsCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -532,7 +532,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetPoolsAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new GetPoolsAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetPoolsAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -565,7 +565,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchPool> GetPools(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new GetPoolsCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetPoolsCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -598,7 +598,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchPool> GetPoolsAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new GetPoolsAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetPoolsAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -646,7 +646,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeletePoolInternalRequest(poolId, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateDeletePoolInternalRequest(poolId, timeout, requestOn, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -692,7 +692,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeletePoolInternalRequest(poolId, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateDeletePoolInternalRequest(poolId, timeout, requestOn, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -728,7 +728,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response DeletePoolInternal(string poolId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return DeletePoolInternal(poolId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
+            return this.DeletePoolInternal(poolId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -757,7 +757,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> DeletePoolInternalAsync(string poolId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await DeletePoolInternalAsync(poolId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeletePoolInternalAsync(poolId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -785,7 +785,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePoolExistsInternalRequest(poolId, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreatePoolExistsInternalRequest(poolId, timeout, requestOn, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -820,7 +820,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePoolExistsInternalRequest(poolId, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreatePoolExistsInternalRequest(poolId, timeout, requestOn, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -861,7 +861,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-                using HttpMessage message = CreateGetPoolRequest(poolId, timeout, requestDate, requestConditions, @select, expand, context);
+                using HttpMessage message = this.CreateGetPoolRequest(poolId, timeout, requestDate, requestConditions, @select, expand, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -902,7 +902,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-                using HttpMessage message = CreateGetPoolRequest(poolId, timeout, requestDate, requestConditions, @select, expand, context);
+                using HttpMessage message = this.CreateGetPoolRequest(poolId, timeout, requestDate, requestConditions, @select, expand, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -931,8 +931,8 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            Response result = GetPool(poolId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchPool)result, result);
+            Response result = this.GetPool(poolId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BatchPool)result), result);
         }
 
         /// <summary> Gets information about the specified Pool. </summary>
@@ -954,8 +954,8 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            Response result = await GetPoolAsync(poolId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchPool)result, result);
+            Response result = await this.GetPoolAsync(poolId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BatchPool)result), result);
         }
 
         /// <summary>
@@ -991,7 +991,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdatePoolRequest(poolId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateUpdatePoolRequest(poolId, content, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1034,7 +1034,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdatePoolRequest(poolId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateUpdatePoolRequest(poolId, content, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1072,7 +1072,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-                using HttpMessage message = CreateDisablePoolAutoScaleRequest(poolId, timeout, requestDate, context);
+                using HttpMessage message = this.CreateDisablePoolAutoScaleRequest(poolId, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1110,7 +1110,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-                using HttpMessage message = CreateDisablePoolAutoScaleRequest(poolId, timeout, requestDate, context);
+                using HttpMessage message = this.CreateDisablePoolAutoScaleRequest(poolId, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1136,7 +1136,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            return DisablePoolAutoScale(poolId, timeout, requestDate, cancellationToken.ToRequestContext());
+            return this.DisablePoolAutoScale(poolId, timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Disables automatic scaling for a Pool. </summary>
@@ -1155,7 +1155,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            return await DisablePoolAutoScaleAsync(poolId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DisablePoolAutoScaleAsync(poolId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1194,7 +1194,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateEnablePoolAutoScaleRequest(poolId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateEnablePoolAutoScaleRequest(poolId, content, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1240,7 +1240,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateEnablePoolAutoScaleRequest(poolId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateEnablePoolAutoScaleRequest(poolId, content, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1276,7 +1276,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(enableAutoScaleOptions, nameof(enableAutoScaleOptions));
 
-            return EnablePoolAutoScale(poolId, enableAutoScaleOptions, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return this.EnablePoolAutoScale(poolId, enableAutoScaleOptions, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1305,7 +1305,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(enableAutoScaleOptions, nameof(enableAutoScaleOptions));
 
-            return await EnablePoolAutoScaleAsync(poolId, enableAutoScaleOptions, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.EnablePoolAutoScaleAsync(poolId, enableAutoScaleOptions, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1340,7 +1340,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateEvaluatePoolAutoScaleRequest(poolId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateEvaluatePoolAutoScaleRequest(poolId, content, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1382,7 +1382,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateEvaluatePoolAutoScaleRequest(poolId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateEvaluatePoolAutoScaleRequest(poolId, content, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1414,8 +1414,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(evaluateAutoScaleOptions, nameof(evaluateAutoScaleOptions));
 
-            Response result = EvaluatePoolAutoScale(poolId, evaluateAutoScaleOptions, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((AutoScaleRun)result, result);
+            Response result = this.EvaluatePoolAutoScale(poolId, evaluateAutoScaleOptions, timeout, requestDate, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AutoScaleRun)result), result);
         }
 
         /// <summary>
@@ -1440,8 +1440,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(evaluateAutoScaleOptions, nameof(evaluateAutoScaleOptions));
 
-            Response result = await EvaluatePoolAutoScaleAsync(poolId, evaluateAutoScaleOptions, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AutoScaleRun)result, result);
+            Response result = await this.EvaluatePoolAutoScaleAsync(poolId, evaluateAutoScaleOptions, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AutoScaleRun)result), result);
         }
 
         /// <summary>
@@ -1476,7 +1476,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateResizePoolInternalRequest(poolId, content, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateResizePoolInternalRequest(poolId, content, timeout, requestOn, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1518,7 +1518,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateResizePoolInternalRequest(poolId, content, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateResizePoolInternalRequest(poolId, content, timeout, requestOn, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1550,7 +1550,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response ResizePoolInternal(string poolId, BatchPoolResizeOptions resizeOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return ResizePoolInternal(poolId, resizeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
+            return this.ResizePoolInternal(poolId, resizeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1575,7 +1575,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> ResizePoolInternalAsync(string poolId, BatchPoolResizeOptions resizeOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await ResizePoolInternalAsync(poolId, resizeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ResizePoolInternalAsync(poolId, resizeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1609,7 +1609,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateStopPoolResizeInternalRequest(poolId, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateStopPoolResizeInternalRequest(poolId, timeout, requestOn, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1650,7 +1650,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateStopPoolResizeInternalRequest(poolId, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateStopPoolResizeInternalRequest(poolId, timeout, requestOn, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1681,7 +1681,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response StopPoolResizeInternal(string poolId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return StopPoolResizeInternal(poolId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
+            return this.StopPoolResizeInternal(poolId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1705,7 +1705,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> StopPoolResizeInternalAsync(string poolId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await StopPoolResizeInternalAsync(poolId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.StopPoolResizeInternalAsync(poolId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1740,7 +1740,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplacePoolPropertiesRequest(poolId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateReplacePoolPropertiesRequest(poolId, content, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1782,7 +1782,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplacePoolPropertiesRequest(poolId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateReplacePoolPropertiesRequest(poolId, content, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1814,7 +1814,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(pool, nameof(pool));
 
-            return ReplacePoolProperties(poolId, pool, timeout, requestDate, cancellationToken.ToRequestContext());
+            return this.ReplacePoolProperties(poolId, pool, timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1839,7 +1839,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(pool, nameof(pool));
 
-            return await ReplacePoolPropertiesAsync(poolId, pool, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReplacePoolPropertiesAsync(poolId, pool, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1870,7 +1870,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRemoveNodesInternalRequest(poolId, content, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateRemoveNodesInternalRequest(poolId, content, timeout, requestOn, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1908,7 +1908,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRemoveNodesInternalRequest(poolId, content, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateRemoveNodesInternalRequest(poolId, content, timeout, requestOn, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1936,7 +1936,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response RemoveNodesInternal(string poolId, BatchNodeRemoveOptions removeOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return RemoveNodesInternal(poolId, removeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
+            return this.RemoveNodesInternal(poolId, removeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1957,7 +1957,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> RemoveNodesInternalAsync(string poolId, BatchNodeRemoveOptions removeOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await RemoveNodesInternalAsync(poolId, removeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RemoveNodesInternalAsync(poolId, removeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1987,7 +1987,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetSupportedImages(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, RequestContext context)
         {
-            return new GetSupportedImagesCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetSupportedImagesCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -2024,7 +2024,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetSupportedImagesAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, RequestContext context)
         {
-            return new GetSupportedImagesAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetSupportedImagesAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -2053,7 +2053,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchSupportedImage> GetSupportedImages(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new GetSupportedImagesCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetSupportedImagesCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -2082,7 +2082,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchSupportedImage> GetSupportedImagesAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new GetSupportedImagesAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetSupportedImagesAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -2121,7 +2121,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetPoolNodeCounts(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, RequestContext context)
         {
-            return new GetPoolNodeCountsCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetPoolNodeCountsCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -2160,7 +2160,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetPoolNodeCountsAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, RequestContext context)
         {
-            return new GetPoolNodeCountsAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetPoolNodeCountsAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -2193,7 +2193,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchPoolNodeCounts> GetPoolNodeCounts(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new GetPoolNodeCountsCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetPoolNodeCountsCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -2226,7 +2226,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchPoolNodeCounts> GetPoolNodeCountsAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new GetPoolNodeCountsAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetPoolNodeCountsAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -2269,7 +2269,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteJobInternalRequest(jobId, timeout, requestOn, requestConditions, force, context);
+                using HttpMessage message = this.CreateDeleteJobInternalRequest(jobId, timeout, requestOn, requestConditions, force, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2312,7 +2312,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteJobInternalRequest(jobId, timeout, requestOn, requestConditions, force, context);
+                using HttpMessage message = this.CreateDeleteJobInternalRequest(jobId, timeout, requestOn, requestConditions, force, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2345,7 +2345,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response DeleteJobInternal(string jobId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, bool? force = default, CancellationToken cancellationToken = default)
         {
-            return DeleteJobInternal(jobId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext());
+            return this.DeleteJobInternal(jobId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -2371,7 +2371,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> DeleteJobInternalAsync(string jobId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, bool? force = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteJobInternalAsync(jobId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteJobInternalAsync(jobId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2405,7 +2405,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetJobRequest(jobId, timeout, requestDate, requestConditions, @select, expand, context);
+                using HttpMessage message = this.CreateGetJobRequest(jobId, timeout, requestDate, requestConditions, @select, expand, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2446,7 +2446,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetJobRequest(jobId, timeout, requestDate, requestConditions, @select, expand, context);
+                using HttpMessage message = this.CreateGetJobRequest(jobId, timeout, requestDate, requestConditions, @select, expand, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2475,8 +2475,8 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetJob(jobId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchJob)result, result);
+            Response result = this.GetJob(jobId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BatchJob)result), result);
         }
 
         /// <summary> Gets information about the specified Job. </summary>
@@ -2498,8 +2498,8 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetJobAsync(jobId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchJob)result, result);
+            Response result = await this.GetJobAsync(jobId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BatchJob)result), result);
         }
 
         /// <summary>
@@ -2535,7 +2535,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateJobRequest(jobId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateUpdateJobRequest(jobId, content, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2578,7 +2578,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateJobRequest(jobId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateUpdateJobRequest(jobId, content, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2621,7 +2621,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceJobRequest(jobId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateReplaceJobRequest(jobId, content, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2664,7 +2664,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceJobRequest(jobId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateReplaceJobRequest(jobId, content, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2697,7 +2697,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(job, nameof(job));
 
-            return ReplaceJob(jobId, job, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return this.ReplaceJob(jobId, job, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -2723,7 +2723,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(job, nameof(job));
 
-            return await ReplaceJobAsync(jobId, job, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReplaceJobAsync(jobId, job, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2759,7 +2759,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDisableJobInternalRequest(jobId, content, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateDisableJobInternalRequest(jobId, content, timeout, requestOn, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2802,7 +2802,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDisableJobInternalRequest(jobId, content, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateDisableJobInternalRequest(jobId, content, timeout, requestOn, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2835,7 +2835,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response DisableJobInternal(string jobId, BatchJobDisableOptions disableOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return DisableJobInternal(jobId, disableOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
+            return this.DisableJobInternal(jobId, disableOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -2861,7 +2861,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> DisableJobInternalAsync(string jobId, BatchJobDisableOptions disableOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await DisableJobInternalAsync(jobId, disableOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DisableJobInternalAsync(jobId, disableOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2894,7 +2894,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateEnableJobInternalRequest(jobId, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateEnableJobInternalRequest(jobId, timeout, requestOn, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2934,7 +2934,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateEnableJobInternalRequest(jobId, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateEnableJobInternalRequest(jobId, timeout, requestOn, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2964,7 +2964,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response EnableJobInternal(string jobId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return EnableJobInternal(jobId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
+            return this.EnableJobInternal(jobId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -2987,7 +2987,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> EnableJobInternalAsync(string jobId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await EnableJobInternalAsync(jobId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.EnableJobInternalAsync(jobId, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3022,7 +3022,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateTerminateJobInternalRequest(jobId, content, timeout, requestOn, requestConditions, force, context);
+                using HttpMessage message = this.CreateTerminateJobInternalRequest(jobId, content, timeout, requestOn, requestConditions, force, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3064,7 +3064,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateTerminateJobInternalRequest(jobId, content, timeout, requestOn, requestConditions, force, context);
+                using HttpMessage message = this.CreateTerminateJobInternalRequest(jobId, content, timeout, requestOn, requestConditions, force, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3096,7 +3096,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response TerminateJobInternal(string jobId, BatchJobTerminateOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, bool? force = default, CancellationToken cancellationToken = default)
         {
-            return TerminateJobInternal(jobId, options, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext());
+            return this.TerminateJobInternal(jobId, options, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -3121,7 +3121,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> TerminateJobInternalAsync(string jobId, BatchJobTerminateOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, bool? force = default, CancellationToken cancellationToken = default)
         {
-            return await TerminateJobInternalAsync(jobId, options, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.TerminateJobInternalAsync(jobId, options, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3159,7 +3159,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateJobRequest(content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreateJobRequest(content, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3204,7 +3204,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateJobRequest(content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreateJobRequest(content, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3239,7 +3239,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(job, nameof(job));
 
-            return CreateJob(job, timeout, requestDate, cancellationToken.ToRequestContext());
+            return this.CreateJob(job, timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -3267,7 +3267,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(job, nameof(job));
 
-            return await CreateJobAsync(job, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateJobAsync(job, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3299,7 +3299,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetJobs(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new GetJobsCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobsCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -3340,7 +3340,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetJobsAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new GetJobsAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobsAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -3373,7 +3373,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchJob> GetJobs(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new GetJobsCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobsCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -3406,7 +3406,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchJob> GetJobsAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new GetJobsAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobsAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -3452,7 +3452,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return new GetJobsFromScheduleCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobsFromScheduleCollectionResult(
                 this,
                 jobScheduleId,
                 timeout,
@@ -3499,7 +3499,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return new GetJobsFromScheduleAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobsFromScheduleAsyncCollectionResult(
                 this,
                 jobScheduleId,
                 timeout,
@@ -3538,7 +3538,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return new GetJobsFromScheduleCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobsFromScheduleCollectionResultOfT(
                 this,
                 jobScheduleId,
                 timeout,
@@ -3577,7 +3577,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return new GetJobsFromScheduleAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobsFromScheduleAsyncCollectionResultOfT(
                 this,
                 jobScheduleId,
                 timeout,
@@ -3628,7 +3628,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new GetJobPreparationAndReleaseTaskStatusesCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobPreparationAndReleaseTaskStatusesCollectionResult(
                 this,
                 jobId,
                 timeout,
@@ -3678,7 +3678,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResult(
                 this,
                 jobId,
                 timeout,
@@ -3722,7 +3722,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new GetJobPreparationAndReleaseTaskStatusesCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobPreparationAndReleaseTaskStatusesCollectionResultOfT(
                 this,
                 jobId,
                 timeout,
@@ -3766,7 +3766,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResultOfT(
                 this,
                 jobId,
                 timeout,
@@ -3809,7 +3809,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetJobTaskCountsRequest(jobId, timeout, requestDate, context);
+                using HttpMessage message = this.CreateGetJobTaskCountsRequest(jobId, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3850,7 +3850,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetJobTaskCountsRequest(jobId, timeout, requestDate, context);
+                using HttpMessage message = this.CreateGetJobTaskCountsRequest(jobId, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3881,8 +3881,8 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetJobTaskCounts(jobId, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchTaskCountsResult)result, result);
+            Response result = this.GetJobTaskCounts(jobId, timeout, requestDate, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BatchTaskCountsResult)result), result);
         }
 
         /// <summary>
@@ -3906,8 +3906,8 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetJobTaskCountsAsync(jobId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchTaskCountsResult)result, result);
+            Response result = await this.GetJobTaskCountsAsync(jobId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BatchTaskCountsResult)result), result);
         }
 
         /// <summary>
@@ -3935,7 +3935,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateJobScheduleExistsInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateJobScheduleExistsInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3970,7 +3970,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateJobScheduleExistsInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateJobScheduleExistsInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4010,7 +4010,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteJobScheduleInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, force, context);
+                using HttpMessage message = this.CreateDeleteJobScheduleInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, force, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4050,7 +4050,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteJobScheduleInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, force, context);
+                using HttpMessage message = this.CreateDeleteJobScheduleInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, force, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4080,7 +4080,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response DeleteJobScheduleInternal(string jobScheduleId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, bool? force = default, CancellationToken cancellationToken = default)
         {
-            return DeleteJobScheduleInternal(jobScheduleId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext());
+            return this.DeleteJobScheduleInternal(jobScheduleId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -4103,7 +4103,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> DeleteJobScheduleInternalAsync(string jobScheduleId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, bool? force = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteJobScheduleInternalAsync(jobScheduleId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteJobScheduleInternalAsync(jobScheduleId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -4137,7 +4137,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-                using HttpMessage message = CreateGetJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, @select, expand, context);
+                using HttpMessage message = this.CreateGetJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, @select, expand, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4178,7 +4178,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-                using HttpMessage message = CreateGetJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, @select, expand, context);
+                using HttpMessage message = this.CreateGetJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, @select, expand, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4207,8 +4207,8 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            Response result = GetJobSchedule(jobScheduleId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchJobSchedule)result, result);
+            Response result = this.GetJobSchedule(jobScheduleId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BatchJobSchedule)result), result);
         }
 
         /// <summary> Gets information about the specified Job Schedule. </summary>
@@ -4230,8 +4230,8 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            Response result = await GetJobScheduleAsync(jobScheduleId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchJobSchedule)result, result);
+            Response result = await this.GetJobScheduleAsync(jobScheduleId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BatchJobSchedule)result), result);
         }
 
         /// <summary>
@@ -4269,7 +4269,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateJobScheduleRequest(jobScheduleId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateUpdateJobScheduleRequest(jobScheduleId, content, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4314,7 +4314,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateJobScheduleRequest(jobScheduleId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateUpdateJobScheduleRequest(jobScheduleId, content, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4359,7 +4359,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceJobScheduleRequest(jobScheduleId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateReplaceJobScheduleRequest(jobScheduleId, content, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4404,7 +4404,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceJobScheduleRequest(jobScheduleId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateReplaceJobScheduleRequest(jobScheduleId, content, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4439,7 +4439,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
             Argument.AssertNotNull(jobSchedule, nameof(jobSchedule));
 
-            return ReplaceJobSchedule(jobScheduleId, jobSchedule, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return this.ReplaceJobSchedule(jobScheduleId, jobSchedule, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -4467,7 +4467,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
             Argument.AssertNotNull(jobSchedule, nameof(jobSchedule));
 
-            return await ReplaceJobScheduleAsync(jobScheduleId, jobSchedule, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReplaceJobScheduleAsync(jobScheduleId, jobSchedule, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -4499,7 +4499,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-                using HttpMessage message = CreateDisableJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateDisableJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4538,7 +4538,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-                using HttpMessage message = CreateDisableJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateDisableJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4565,7 +4565,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return DisableJobSchedule(jobScheduleId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return this.DisableJobSchedule(jobScheduleId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> No new Jobs will be created until the Job Schedule is enabled again. </summary>
@@ -4585,7 +4585,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return await DisableJobScheduleAsync(jobScheduleId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DisableJobScheduleAsync(jobScheduleId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -4617,7 +4617,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-                using HttpMessage message = CreateEnableJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateEnableJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4656,7 +4656,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-                using HttpMessage message = CreateEnableJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateEnableJobScheduleRequest(jobScheduleId, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4683,7 +4683,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return EnableJobSchedule(jobScheduleId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return this.EnableJobSchedule(jobScheduleId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Enables a Job Schedule. </summary>
@@ -4703,7 +4703,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return await EnableJobScheduleAsync(jobScheduleId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.EnableJobScheduleAsync(jobScheduleId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -4732,7 +4732,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateTerminateJobScheduleInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, force, context);
+                using HttpMessage message = this.CreateTerminateJobScheduleInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, force, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4768,7 +4768,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateTerminateJobScheduleInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, force, context);
+                using HttpMessage message = this.CreateTerminateJobScheduleInternalRequest(jobScheduleId, timeout, requestOn, requestConditions, force, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4792,7 +4792,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response TerminateJobScheduleInternal(string jobScheduleId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, bool? force = default, CancellationToken cancellationToken = default)
         {
-            return TerminateJobScheduleInternal(jobScheduleId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext());
+            return this.TerminateJobScheduleInternal(jobScheduleId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Terminates a Job Schedule. </summary>
@@ -4809,7 +4809,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> TerminateJobScheduleInternalAsync(string jobScheduleId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, bool? force = default, CancellationToken cancellationToken = default)
         {
-            return await TerminateJobScheduleInternalAsync(jobScheduleId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.TerminateJobScheduleInternalAsync(jobScheduleId, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -4839,7 +4839,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateJobScheduleRequest(content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreateJobScheduleRequest(content, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4876,7 +4876,7 @@ namespace Azure.Compute.Batch
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateJobScheduleRequest(content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreateJobScheduleRequest(content, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4901,7 +4901,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(jobSchedule, nameof(jobSchedule));
 
-            return CreateJobSchedule(jobSchedule, timeout, requestDate, cancellationToken.ToRequestContext());
+            return this.CreateJobSchedule(jobSchedule, timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Creates a Job Schedule to the specified Account. </summary>
@@ -4919,7 +4919,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(jobSchedule, nameof(jobSchedule));
 
-            return await CreateJobScheduleAsync(jobSchedule, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateJobScheduleAsync(jobSchedule, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -4951,7 +4951,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetJobSchedules(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new GetJobSchedulesCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobSchedulesCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -4992,7 +4992,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetJobSchedulesAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new GetJobSchedulesAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobSchedulesAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -5025,7 +5025,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchJobSchedule> GetJobSchedules(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new GetJobSchedulesCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobSchedulesCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -5058,7 +5058,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchJobSchedule> GetJobSchedulesAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new GetJobSchedulesAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetJobSchedulesAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -5102,7 +5102,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateTaskRequest(jobId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreateTaskRequest(jobId, content, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5144,7 +5144,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateTaskRequest(jobId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreateTaskRequest(jobId, content, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5176,7 +5176,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(task, nameof(task));
 
-            return CreateTask(jobId, task, timeout, requestDate, cancellationToken.ToRequestContext());
+            return this.CreateTask(jobId, task, timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -5201,7 +5201,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(task, nameof(task));
 
-            return await CreateTaskAsync(jobId, task, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateTaskAsync(jobId, task, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -5240,7 +5240,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new GetTasksCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetTasksCollectionResult(
                 this,
                 jobId,
                 timeout,
@@ -5289,7 +5289,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new GetTasksAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetTasksAsyncCollectionResult(
                 this,
                 jobId,
                 timeout,
@@ -5332,7 +5332,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new GetTasksCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetTasksCollectionResultOfT(
                 this,
                 jobId,
                 timeout,
@@ -5375,7 +5375,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new GetTasksAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetTasksAsyncCollectionResultOfT(
                 this,
                 jobId,
                 timeout,
@@ -5431,7 +5431,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateTaskCollectionRequest(jobId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreateTaskCollectionRequest(jobId, content, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5484,7 +5484,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateTaskCollectionRequest(jobId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreateTaskCollectionRequest(jobId, content, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5527,8 +5527,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(taskCollection, nameof(taskCollection));
 
-            Response result = CreateTaskCollection(jobId, taskCollection, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchCreateTaskCollectionResult)result, result);
+            Response result = this.CreateTaskCollection(jobId, taskCollection, timeout, requestDate, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BatchCreateTaskCollectionResult)result), result);
         }
 
         /// <summary>
@@ -5564,8 +5564,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(taskCollection, nameof(taskCollection));
 
-            Response result = await CreateTaskCollectionAsync(jobId, taskCollection, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchCreateTaskCollectionResult)result, result);
+            Response result = await this.CreateTaskCollectionAsync(jobId, taskCollection, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BatchCreateTaskCollectionResult)result), result);
         }
 
         /// <summary>
@@ -5603,7 +5603,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateDeleteTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateDeleteTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5648,7 +5648,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateDeleteTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateDeleteTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5683,7 +5683,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return DeleteTask(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return this.DeleteTask(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -5711,7 +5711,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return await DeleteTaskAsync(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteTaskAsync(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -5749,7 +5749,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateGetTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, @select, expand, context);
+                using HttpMessage message = this.CreateGetTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, @select, expand, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5794,7 +5794,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateGetTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, @select, expand, context);
+                using HttpMessage message = this.CreateGetTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, @select, expand, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5829,8 +5829,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            Response result = GetTask(jobId, taskId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchTask)result, result);
+            Response result = this.GetTask(jobId, taskId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BatchTask)result), result);
         }
 
         /// <summary>
@@ -5858,8 +5858,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            Response result = await GetTaskAsync(jobId, taskId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchTask)result, result);
+            Response result = await this.GetTaskAsync(jobId, taskId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BatchTask)result), result);
         }
 
         /// <summary>
@@ -5895,7 +5895,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceTaskRequest(jobId, taskId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateReplaceTaskRequest(jobId, taskId, content, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5938,7 +5938,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceTaskRequest(jobId, taskId, content, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateReplaceTaskRequest(jobId, taskId, content, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5969,7 +5969,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
             Argument.AssertNotNull(task, nameof(task));
 
-            return ReplaceTask(jobId, taskId, task, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return this.ReplaceTask(jobId, taskId, task, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Updates the properties of the specified Task. </summary>
@@ -5993,7 +5993,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
             Argument.AssertNotNull(task, nameof(task));
 
-            return await ReplaceTaskAsync(jobId, taskId, task, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReplaceTaskAsync(jobId, taskId, task, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -6023,7 +6023,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new GetSubTasksCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetSubTasksCollectionResult(
                 this,
                 jobId,
                 taskId,
@@ -6061,7 +6061,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new GetSubTasksAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetSubTasksAsyncCollectionResult(
                 this,
                 jobId,
                 taskId,
@@ -6091,7 +6091,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new GetSubTasksCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetSubTasksCollectionResultOfT(
                 this,
                 jobId,
                 taskId,
@@ -6121,7 +6121,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new GetSubTasksAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetSubTasksAsyncCollectionResultOfT(
                 this,
                 jobId,
                 taskId,
@@ -6165,7 +6165,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateTerminateTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateTerminateTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -6208,7 +6208,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateTerminateTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateTerminateTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -6241,7 +6241,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return TerminateTask(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return this.TerminateTask(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -6267,7 +6267,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return await TerminateTaskAsync(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.TerminateTaskAsync(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -6307,7 +6307,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateReactivateTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateReactivateTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -6354,7 +6354,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateReactivateTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
+                using HttpMessage message = this.CreateReactivateTaskRequest(jobId, taskId, timeout, requestDate, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -6391,7 +6391,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return ReactivateTask(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return this.ReactivateTask(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -6421,7 +6421,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return await ReactivateTaskAsync(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReactivateTaskAsync(jobId, taskId, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -6462,7 +6462,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
                 Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-                using HttpMessage message = CreateDeleteTaskFileRequest(jobId, taskId, filePath, timeout, requestDate, recursive, context);
+                using HttpMessage message = this.CreateDeleteTaskFileRequest(jobId, taskId, filePath, timeout, requestDate, recursive, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -6510,7 +6510,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
                 Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-                using HttpMessage message = CreateDeleteTaskFileRequest(jobId, taskId, filePath, timeout, requestDate, recursive, context);
+                using HttpMessage message = this.CreateDeleteTaskFileRequest(jobId, taskId, filePath, timeout, requestDate, recursive, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -6546,7 +6546,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
             Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-            return DeleteTaskFile(jobId, taskId, filePath, timeout, requestDate, recursive, cancellationToken.ToRequestContext());
+            return this.DeleteTaskFile(jobId, taskId, filePath, timeout, requestDate, recursive, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes the specified Task file from the Compute Node where the Task ran. </summary>
@@ -6575,7 +6575,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
             Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-            return await DeleteTaskFileAsync(jobId, taskId, filePath, timeout, requestDate, recursive, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteTaskFileAsync(jobId, taskId, filePath, timeout, requestDate, recursive, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -6611,11 +6611,11 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
@@ -6624,7 +6624,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
                 Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-                using HttpMessage message = CreateGetTaskFileRequest(jobId, taskId, filePath, timeout, requestDate, requestConditions, ocpRange, context);
+                using HttpMessage message = this.CreateGetTaskFileRequest(jobId, taskId, filePath, timeout, requestDate, requestConditions, ocpRange, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -6667,11 +6667,11 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
@@ -6680,7 +6680,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
                 Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-                using HttpMessage message = CreateGetTaskFileRequest(jobId, taskId, filePath, timeout, requestDate, requestConditions, ocpRange, context);
+                using HttpMessage message = this.CreateGetTaskFileRequest(jobId, taskId, filePath, timeout, requestDate, requestConditions, ocpRange, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -6715,7 +6715,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
             Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-            Response result = GetTaskFile(jobId, taskId, filePath, timeout, requestDate, requestConditions, ocpRange, cancellationToken.ToRequestContext());
+            Response result = this.GetTaskFile(jobId, taskId, filePath, timeout, requestDate, requestConditions, ocpRange, cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
@@ -6744,7 +6744,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
             Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-            Response result = await GetTaskFileAsync(jobId, taskId, filePath, timeout, requestDate, requestConditions, ocpRange, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetTaskFileAsync(jobId, taskId, filePath, timeout, requestDate, requestConditions, ocpRange, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
 
@@ -6775,16 +6775,16 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateGetTaskFilePropertiesInternalRequest(jobId, taskId, filePath, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateGetTaskFilePropertiesInternalRequest(jobId, taskId, filePath, timeout, requestOn, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -6821,16 +6821,16 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateGetTaskFilePropertiesInternalRequest(jobId, taskId, filePath, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateGetTaskFilePropertiesInternalRequest(jobId, taskId, filePath, timeout, requestOn, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -6855,7 +6855,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response GetTaskFilePropertiesInternal(string jobId, string taskId, string filePath, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return GetTaskFilePropertiesInternal(jobId, taskId, filePath, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
+            return this.GetTaskFilePropertiesInternal(jobId, taskId, filePath, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Gets the properties of the specified Task file. </summary>
@@ -6873,7 +6873,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> GetTaskFilePropertiesInternalAsync(string jobId, string taskId, string filePath, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await GetTaskFilePropertiesInternalAsync(jobId, taskId, filePath, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.GetTaskFilePropertiesInternalAsync(jobId, taskId, filePath, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -6914,7 +6914,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new GetTaskFilesCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetTaskFilesCollectionResult(
                 this,
                 jobId,
                 taskId,
@@ -6965,7 +6965,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new GetTaskFilesAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetTaskFilesAsyncCollectionResult(
                 this,
                 jobId,
                 taskId,
@@ -7008,7 +7008,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new GetTaskFilesCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetTaskFilesCollectionResultOfT(
                 this,
                 jobId,
                 taskId,
@@ -7051,7 +7051,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new GetTaskFilesAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetTaskFilesAsyncCollectionResultOfT(
                 this,
                 jobId,
                 taskId,
@@ -7097,7 +7097,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateNodeUserRequest(poolId, nodeId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreateNodeUserRequest(poolId, nodeId, content, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -7140,7 +7140,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateNodeUserRequest(poolId, nodeId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateCreateNodeUserRequest(poolId, nodeId, content, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -7173,7 +7173,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNull(user, nameof(user));
 
-            return CreateNodeUser(poolId, nodeId, user, timeout, requestDate, cancellationToken.ToRequestContext());
+            return this.CreateNodeUser(poolId, nodeId, user, timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -7199,7 +7199,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNull(user, nameof(user));
 
-            return await CreateNodeUserAsync(poolId, nodeId, user, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateNodeUserAsync(poolId, nodeId, user, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -7236,7 +7236,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNullOrEmpty(userName, nameof(userName));
 
-                using HttpMessage message = CreateDeleteNodeUserRequest(poolId, nodeId, userName, timeout, requestDate, context);
+                using HttpMessage message = this.CreateDeleteNodeUserRequest(poolId, nodeId, userName, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -7280,7 +7280,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNullOrEmpty(userName, nameof(userName));
 
-                using HttpMessage message = CreateDeleteNodeUserRequest(poolId, nodeId, userName, timeout, requestDate, context);
+                using HttpMessage message = this.CreateDeleteNodeUserRequest(poolId, nodeId, userName, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -7314,7 +7314,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNullOrEmpty(userName, nameof(userName));
 
-            return DeleteNodeUser(poolId, nodeId, userName, timeout, requestDate, cancellationToken.ToRequestContext());
+            return this.DeleteNodeUser(poolId, nodeId, userName, timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -7341,7 +7341,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNullOrEmpty(userName, nameof(userName));
 
-            return await DeleteNodeUserAsync(poolId, nodeId, userName, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteNodeUserAsync(poolId, nodeId, userName, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -7381,7 +7381,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(userName, nameof(userName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceNodeUserRequest(poolId, nodeId, userName, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateReplaceNodeUserRequest(poolId, nodeId, userName, content, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -7428,7 +7428,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(userName, nameof(userName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceNodeUserRequest(poolId, nodeId, userName, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateReplaceNodeUserRequest(poolId, nodeId, userName, content, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -7465,7 +7465,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(userName, nameof(userName));
             Argument.AssertNotNull(updateOptions, nameof(updateOptions));
 
-            return ReplaceNodeUser(poolId, nodeId, userName, updateOptions, timeout, requestDate, cancellationToken.ToRequestContext());
+            return this.ReplaceNodeUser(poolId, nodeId, userName, updateOptions, timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -7495,7 +7495,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(userName, nameof(userName));
             Argument.AssertNotNull(updateOptions, nameof(updateOptions));
 
-            return await ReplaceNodeUserAsync(poolId, nodeId, userName, updateOptions, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReplaceNodeUserAsync(poolId, nodeId, userName, updateOptions, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -7529,7 +7529,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-                using HttpMessage message = CreateGetNodeRequest(poolId, nodeId, timeout, requestDate, @select, context);
+                using HttpMessage message = this.CreateGetNodeRequest(poolId, nodeId, timeout, requestDate, @select, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -7570,7 +7570,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-                using HttpMessage message = CreateGetNodeRequest(poolId, nodeId, timeout, requestDate, @select, context);
+                using HttpMessage message = this.CreateGetNodeRequest(poolId, nodeId, timeout, requestDate, @select, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -7599,8 +7599,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            Response result = GetNode(poolId, nodeId, timeout, requestDate, @select, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchNode)result, result);
+            Response result = this.GetNode(poolId, nodeId, timeout, requestDate, @select, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BatchNode)result), result);
         }
 
         /// <summary> Gets information about the specified Compute Node. </summary>
@@ -7622,8 +7622,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            Response result = await GetNodeAsync(poolId, nodeId, timeout, requestDate, @select, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchNode)result, result);
+            Response result = await this.GetNodeAsync(poolId, nodeId, timeout, requestDate, @select, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BatchNode)result), result);
         }
 
         /// <summary>
@@ -7652,7 +7652,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRebootNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
+                using HttpMessage message = this.CreateRebootNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -7688,7 +7688,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRebootNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
+                using HttpMessage message = this.CreateRebootNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -7712,7 +7712,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response RebootNodeInternal(string poolId, string nodeId, BatchNodeRebootOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return RebootNodeInternal(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext());
+            return this.RebootNodeInternal(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext());
         }
 
         /// <summary> You can restart a Compute Node only if it is in an idle or running state. </summary>
@@ -7729,7 +7729,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> RebootNodeInternalAsync(string poolId, string nodeId, BatchNodeRebootOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return await RebootNodeInternalAsync(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RebootNodeInternalAsync(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -7757,7 +7757,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateStartNodeInternalRequest(poolId, nodeId, timeout, requestOn, context);
+                using HttpMessage message = this.CreateStartNodeInternalRequest(poolId, nodeId, timeout, requestOn, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -7792,7 +7792,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateStartNodeInternalRequest(poolId, nodeId, timeout, requestOn, context);
+                using HttpMessage message = this.CreateStartNodeInternalRequest(poolId, nodeId, timeout, requestOn, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -7815,7 +7815,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response StartNodeInternal(string poolId, string nodeId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return StartNodeInternal(poolId, nodeId, timeout, requestOn, cancellationToken.ToRequestContext());
+            return this.StartNodeInternal(poolId, nodeId, timeout, requestOn, cancellationToken.ToRequestContext());
         }
 
         /// <summary> You can start a Compute Node only if it has been deallocated. </summary>
@@ -7831,7 +7831,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> StartNodeInternalAsync(string poolId, string nodeId, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return await StartNodeInternalAsync(poolId, nodeId, timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.StartNodeInternalAsync(poolId, nodeId, timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -7862,7 +7862,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReimageNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
+                using HttpMessage message = this.CreateReimageNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -7900,7 +7900,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReimageNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
+                using HttpMessage message = this.CreateReimageNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -7928,7 +7928,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response ReimageNodeInternal(string poolId, string nodeId, BatchNodeReimageOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return ReimageNodeInternal(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext());
+            return this.ReimageNodeInternal(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -7949,7 +7949,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> ReimageNodeInternalAsync(string poolId, string nodeId, BatchNodeReimageOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return await ReimageNodeInternalAsync(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReimageNodeInternalAsync(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -7978,7 +7978,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeallocateNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
+                using HttpMessage message = this.CreateDeallocateNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -8014,7 +8014,7 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeallocateNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
+                using HttpMessage message = this.CreateDeallocateNodeInternalRequest(poolId, nodeId, content, timeout, requestOn, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -8038,7 +8038,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response DeallocateNodeInternal(string poolId, string nodeId, BatchNodeDeallocateOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return DeallocateNodeInternal(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext());
+            return this.DeallocateNodeInternal(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext());
         }
 
         /// <summary> You can deallocate a Compute Node only if it is in an idle or running state. </summary>
@@ -8055,7 +8055,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> DeallocateNodeInternalAsync(string poolId, string nodeId, BatchNodeDeallocateOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return await DeallocateNodeInternalAsync(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeallocateNodeInternalAsync(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -8090,7 +8090,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-                using HttpMessage message = CreateDisableNodeSchedulingRequest(poolId, nodeId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateDisableNodeSchedulingRequest(poolId, nodeId, content, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -8132,7 +8132,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-                using HttpMessage message = CreateDisableNodeSchedulingRequest(poolId, nodeId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateDisableNodeSchedulingRequest(poolId, nodeId, content, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -8164,7 +8164,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return DisableNodeScheduling(poolId, nodeId, options, timeout, requestDate, cancellationToken.ToRequestContext());
+            return this.DisableNodeScheduling(poolId, nodeId, options, timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -8189,7 +8189,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return await DisableNodeSchedulingAsync(poolId, nodeId, options, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DisableNodeSchedulingAsync(poolId, nodeId, options, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -8223,7 +8223,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-                using HttpMessage message = CreateEnableNodeSchedulingRequest(poolId, nodeId, timeout, requestDate, context);
+                using HttpMessage message = this.CreateEnableNodeSchedulingRequest(poolId, nodeId, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -8264,7 +8264,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-                using HttpMessage message = CreateEnableNodeSchedulingRequest(poolId, nodeId, timeout, requestDate, context);
+                using HttpMessage message = this.CreateEnableNodeSchedulingRequest(poolId, nodeId, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -8295,7 +8295,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return EnableNodeScheduling(poolId, nodeId, timeout, requestDate, cancellationToken.ToRequestContext());
+            return this.EnableNodeScheduling(poolId, nodeId, timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -8319,7 +8319,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return await EnableNodeSchedulingAsync(poolId, nodeId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.EnableNodeSchedulingAsync(poolId, nodeId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -8352,7 +8352,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-                using HttpMessage message = CreateGetNodeRemoteLoginSettingsRequest(poolId, nodeId, timeout, requestDate, context);
+                using HttpMessage message = this.CreateGetNodeRemoteLoginSettingsRequest(poolId, nodeId, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -8392,7 +8392,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-                using HttpMessage message = CreateGetNodeRemoteLoginSettingsRequest(poolId, nodeId, timeout, requestDate, context);
+                using HttpMessage message = this.CreateGetNodeRemoteLoginSettingsRequest(poolId, nodeId, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -8420,8 +8420,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            Response result = GetNodeRemoteLoginSettings(poolId, nodeId, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchNodeRemoteLoginSettings)result, result);
+            Response result = this.GetNodeRemoteLoginSettings(poolId, nodeId, timeout, requestDate, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BatchNodeRemoteLoginSettings)result), result);
         }
 
         /// <summary> Before you can remotely login to a Compute Node using the remote login settings, you must create a user Account on the Compute Node and configure access ports for SSH and RDP. For more information, see https://learn.microsoft.com/azure/batch/pool-endpoint-configuration. </summary>
@@ -8442,8 +8442,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            Response result = await GetNodeRemoteLoginSettingsAsync(poolId, nodeId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchNodeRemoteLoginSettings)result, result);
+            Response result = await this.GetNodeRemoteLoginSettingsAsync(poolId, nodeId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BatchNodeRemoteLoginSettings)result), result);
         }
 
         /// <summary>
@@ -8484,7 +8484,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUploadNodeLogsRequest(poolId, nodeId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateUploadNodeLogsRequest(poolId, nodeId, content, timeout, requestDate, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -8532,7 +8532,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUploadNodeLogsRequest(poolId, nodeId, content, timeout, requestDate, context);
+                using HttpMessage message = this.CreateUploadNodeLogsRequest(poolId, nodeId, content, timeout, requestDate, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -8570,8 +8570,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNull(uploadOptions, nameof(uploadOptions));
 
-            Response result = UploadNodeLogs(poolId, nodeId, uploadOptions, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((UploadBatchServiceLogsResult)result, result);
+            Response result = this.UploadNodeLogs(poolId, nodeId, uploadOptions, timeout, requestDate, cancellationToken.ToRequestContext());
+            return Response.FromValue(((UploadBatchServiceLogsResult)result), result);
         }
 
         /// <summary>
@@ -8602,8 +8602,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNull(uploadOptions, nameof(uploadOptions));
 
-            Response result = await UploadNodeLogsAsync(poolId, nodeId, uploadOptions, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UploadBatchServiceLogsResult)result, result);
+            Response result = await this.UploadNodeLogsAsync(poolId, nodeId, uploadOptions, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((UploadBatchServiceLogsResult)result), result);
         }
 
         /// <summary>
@@ -8639,7 +8639,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            return new GetNodesCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodesCollectionResult(
                 this,
                 poolId,
                 timeout,
@@ -8684,7 +8684,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            return new GetNodesAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodesAsyncCollectionResult(
                 this,
                 poolId,
                 timeout,
@@ -8721,7 +8721,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            return new GetNodesCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodesCollectionResultOfT(
                 this,
                 poolId,
                 timeout,
@@ -8758,7 +8758,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            return new GetNodesAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodesAsyncCollectionResultOfT(
                 this,
                 poolId,
                 timeout,
@@ -8803,7 +8803,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNullOrEmpty(extensionName, nameof(extensionName));
 
-                using HttpMessage message = CreateGetNodeExtensionRequest(poolId, nodeId, extensionName, timeout, requestDate, @select, context);
+                using HttpMessage message = this.CreateGetNodeExtensionRequest(poolId, nodeId, extensionName, timeout, requestDate, @select, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -8846,7 +8846,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNullOrEmpty(extensionName, nameof(extensionName));
 
-                using HttpMessage message = CreateGetNodeExtensionRequest(poolId, nodeId, extensionName, timeout, requestDate, @select, context);
+                using HttpMessage message = this.CreateGetNodeExtensionRequest(poolId, nodeId, extensionName, timeout, requestDate, @select, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -8877,8 +8877,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNullOrEmpty(extensionName, nameof(extensionName));
 
-            Response result = GetNodeExtension(poolId, nodeId, extensionName, timeout, requestDate, @select, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchNodeVMExtension)result, result);
+            Response result = this.GetNodeExtension(poolId, nodeId, extensionName, timeout, requestDate, @select, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BatchNodeVMExtension)result), result);
         }
 
         /// <summary> Gets information about the specified Compute Node Extension. </summary>
@@ -8902,8 +8902,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNullOrEmpty(extensionName, nameof(extensionName));
 
-            Response result = await GetNodeExtensionAsync(poolId, nodeId, extensionName, timeout, requestDate, @select, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchNodeVMExtension)result, result);
+            Response result = await this.GetNodeExtensionAsync(poolId, nodeId, extensionName, timeout, requestDate, @select, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BatchNodeVMExtension)result), result);
         }
 
         /// <summary>
@@ -8937,7 +8937,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new GetNodeExtensionsCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodeExtensionsCollectionResult(
                 this,
                 poolId,
                 nodeId,
@@ -8980,7 +8980,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new GetNodeExtensionsAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodeExtensionsAsyncCollectionResult(
                 this,
                 poolId,
                 nodeId,
@@ -9015,7 +9015,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new GetNodeExtensionsCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodeExtensionsCollectionResultOfT(
                 this,
                 poolId,
                 nodeId,
@@ -9050,7 +9050,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new GetNodeExtensionsAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodeExtensionsAsyncCollectionResultOfT(
                 this,
                 poolId,
                 nodeId,
@@ -9100,7 +9100,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-                using HttpMessage message = CreateDeleteNodeFileRequest(poolId, nodeId, filePath, timeout, requestDate, recursive, context);
+                using HttpMessage message = this.CreateDeleteNodeFileRequest(poolId, nodeId, filePath, timeout, requestDate, recursive, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -9148,7 +9148,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-                using HttpMessage message = CreateDeleteNodeFileRequest(poolId, nodeId, filePath, timeout, requestDate, recursive, context);
+                using HttpMessage message = this.CreateDeleteNodeFileRequest(poolId, nodeId, filePath, timeout, requestDate, recursive, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -9184,7 +9184,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-            return DeleteNodeFile(poolId, nodeId, filePath, timeout, requestDate, recursive, cancellationToken.ToRequestContext());
+            return this.DeleteNodeFile(poolId, nodeId, filePath, timeout, requestDate, recursive, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes the specified file from the Compute Node. </summary>
@@ -9213,7 +9213,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-            return await DeleteNodeFileAsync(poolId, nodeId, filePath, timeout, requestDate, recursive, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteNodeFileAsync(poolId, nodeId, filePath, timeout, requestDate, recursive, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -9249,11 +9249,11 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
@@ -9262,7 +9262,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-                using HttpMessage message = CreateGetNodeFileRequest(poolId, nodeId, filePath, timeout, requestDate, requestConditions, ocpRange, context);
+                using HttpMessage message = this.CreateGetNodeFileRequest(poolId, nodeId, filePath, timeout, requestDate, requestConditions, ocpRange, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -9305,11 +9305,11 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
@@ -9318,7 +9318,7 @@ namespace Azure.Compute.Batch
                 Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
                 Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-                using HttpMessage message = CreateGetNodeFileRequest(poolId, nodeId, filePath, timeout, requestDate, requestConditions, ocpRange, context);
+                using HttpMessage message = this.CreateGetNodeFileRequest(poolId, nodeId, filePath, timeout, requestDate, requestConditions, ocpRange, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -9353,7 +9353,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-            Response result = GetNodeFile(poolId, nodeId, filePath, timeout, requestDate, requestConditions, ocpRange, cancellationToken.ToRequestContext());
+            Response result = this.GetNodeFile(poolId, nodeId, filePath, timeout, requestDate, requestConditions, ocpRange, cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
@@ -9382,7 +9382,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
 
-            Response result = await GetNodeFileAsync(poolId, nodeId, filePath, timeout, requestDate, requestConditions, ocpRange, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetNodeFileAsync(poolId, nodeId, filePath, timeout, requestDate, requestConditions, ocpRange, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
 
@@ -9413,16 +9413,16 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateGetNodeFilePropertiesInternalRequest(poolId, nodeId, filePath, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateGetNodeFilePropertiesInternalRequest(poolId, nodeId, filePath, timeout, requestOn, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -9459,16 +9459,16 @@ namespace Azure.Compute.Batch
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateGetNodeFilePropertiesInternalRequest(poolId, nodeId, filePath, timeout, requestOn, requestConditions, context);
+                using HttpMessage message = this.CreateGetNodeFilePropertiesInternalRequest(poolId, nodeId, filePath, timeout, requestOn, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -9493,7 +9493,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response GetNodeFilePropertiesInternal(string poolId, string nodeId, string filePath, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return GetNodeFilePropertiesInternal(poolId, nodeId, filePath, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
+            return this.GetNodeFilePropertiesInternal(poolId, nodeId, filePath, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Gets the properties of the specified Compute Node file. </summary>
@@ -9511,7 +9511,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> GetNodeFilePropertiesInternalAsync(string poolId, string nodeId, string filePath, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await GetNodeFilePropertiesInternalAsync(poolId, nodeId, filePath, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.GetNodeFilePropertiesInternalAsync(poolId, nodeId, filePath, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -9549,7 +9549,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new GetNodeFilesCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodeFilesCollectionResult(
                 this,
                 poolId,
                 nodeId,
@@ -9597,7 +9597,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new GetNodeFilesAsyncCollectionResult(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodeFilesAsyncCollectionResult(
                 this,
                 poolId,
                 nodeId,
@@ -9637,7 +9637,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new GetNodeFilesCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodeFilesCollectionResultOfT(
                 this,
                 poolId,
                 nodeId,
@@ -9677,7 +9677,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new GetNodeFilesAsyncCollectionResultOfT(
+            return new global::Azure.Compute.Batch.BatchClient.GetNodeFilesAsyncCollectionResultOfT(
                 this,
                 poolId,
                 nodeId,

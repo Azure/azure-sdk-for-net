@@ -16,14 +16,14 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LedgerUser"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LedgerUser"/>. </summary>
         /// <param name="assignedRole"> Represents an assignable role. </param>
         public LedgerUser(ConfidentialLedgerUserRoleName assignedRole)
         {
             AssignedRole = assignedRole;
         }
 
-        /// <summary> Initializes a new instance of <see cref="LedgerUser"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LedgerUser"/>. </summary>
         /// <param name="assignedRole"> Represents an assignable role. </param>
         /// <param name="userId">
         /// Identifier for the user. This must either be an AAD object id or a certificate

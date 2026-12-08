@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Correlation from a durable telephony call record to its customer-facing Foundry trace. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class TelephonyCallTrace
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

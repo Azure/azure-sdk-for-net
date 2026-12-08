@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateGenerateRequest(content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGenerateRequest(content, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -95,7 +95,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateGenerateRequest(content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGenerateRequest(content, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -115,8 +115,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNull(insight, nameof(insight));
 
-            ClientResult result = Generate(insight, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsInsight)result, result.GetRawResponse());
+            ClientResult result = this.Generate(insight, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ProjectsInsight)result), result.GetRawResponse());
         }
 
         /// <summary> Generates an insights report from the provided evaluation configuration. </summary>
@@ -129,8 +129,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNull(insight, nameof(insight));
 
-            ClientResult result = await GenerateAsync(insight, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsInsight)result, result.GetRawResponse());
+            ClientResult result = await this.GenerateAsync(insight, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ProjectsInsight)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -157,7 +157,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                using PipelineMessage message = CreateGetRequest(id, foundryFeatures, includeCoordinates, options);
+                using PipelineMessage message = this.CreateGetRequest(id, foundryFeatures, includeCoordinates, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -191,7 +191,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                using PipelineMessage message = CreateGetRequest(id, foundryFeatures, includeCoordinates, options);
+                using PipelineMessage message = this.CreateGetRequest(id, foundryFeatures, includeCoordinates, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -213,8 +213,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            ClientResult result = Get(id, foundryFeatures?.ToSerialString(), includeCoordinates, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsInsight)result, result.GetRawResponse());
+            ClientResult result = this.Get(id, foundryFeatures?.ToSerialString(), includeCoordinates, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ProjectsInsight)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified insight report and its results. </summary>
@@ -229,8 +229,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            ClientResult result = await GetAsync(id, foundryFeatures?.ToSerialString(), includeCoordinates, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsInsight)result, result.GetRawResponse());
+            ClientResult result = await this.GetAsync(id, foundryFeatures?.ToSerialString(), includeCoordinates, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ProjectsInsight)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -256,7 +256,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetAllCollectionResult(
+                return new global::Azure.AI.Projects.Evaluation.ProjectInsights.GetAllCollectionResult(
                     this,
                     foundryFeatures,
                     @type,
@@ -296,7 +296,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetAllAsyncCollectionResult(
+                return new global::Azure.AI.Projects.Evaluation.ProjectInsights.GetAllAsyncCollectionResult(
                     this,
                     foundryFeatures,
                     @type,
@@ -324,7 +324,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<ProjectsInsight> GetAll(FoundryFeaturesOptInKeys? foundryFeatures = default, InsightType? @type = default, string evalId = default, string runId = default, string agentName = default, bool? includeCoordinates = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllCollectionResultOfT(
+            return new global::Azure.AI.Projects.Evaluation.ProjectInsights.GetAllCollectionResultOfT(
                 this,
                 foundryFeatures?.ToSerialString(),
                 @type?.ToString(),
@@ -346,7 +346,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<ProjectsInsight> GetAllAsync(FoundryFeaturesOptInKeys? foundryFeatures = default, InsightType? @type = default, string evalId = default, string runId = default, string agentName = default, bool? includeCoordinates = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllAsyncCollectionResultOfT(
+            return new global::Azure.AI.Projects.Evaluation.ProjectInsights.GetAllAsyncCollectionResultOfT(
                 this,
                 foundryFeatures?.ToSerialString(),
                 @type?.ToString(),

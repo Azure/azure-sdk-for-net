@@ -9,13 +9,13 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> Result statistics produced when an agent insight run succeeds. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class AgentInsightRunResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentInsightRunResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AgentInsightRunResult"/>. </summary>
         /// <param name="tracesInWindow"> The number of traces in the analyzed time window. </param>
         /// <param name="tracesAnalyzed"> The number of traces analyzed by the run. </param>
         /// <param name="insightsCreated"> The number of insights created by the run. </param>
@@ -32,7 +32,7 @@ namespace Azure.AI.Projects
             TokenUsage = tokenUsage;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AgentInsightRunResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AgentInsightRunResult"/>. </summary>
         /// <param name="tracesInWindow"> The number of traces in the analyzed time window. </param>
         /// <param name="tracesAnalyzed"> The number of traces analyzed by the run. </param>
         /// <param name="insightsCreated"> The number of insights created by the run. </param>

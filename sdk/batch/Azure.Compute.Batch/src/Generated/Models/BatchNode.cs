@@ -17,14 +17,14 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchNode"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchNode"/>. </summary>
         internal BatchNode()
         {
             RecentTasks = new ChangeTrackingList<BatchTaskInfo>();
             Errors = new ChangeTrackingList<BatchNodeError>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchNode"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchNode"/>. </summary>
         /// <param name="id"> The ID of the Compute Node. Every Compute Node that is added to a Pool is assigned a unique ID. Whenever a Compute Node is removed from a Pool, all of its local files are deleted, and the ID is reclaimed and could be reused for new Compute Nodes. </param>
         /// <param name="uri"> The URL of the Compute Node. </param>
         /// <param name="state"> The current state of the Compute Node. </param>

@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.IoT.DeviceUpdate
 {
     /// <summary> Extension methods to add <see cref="DeviceUpdateClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class DeviceUpdateClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="DeviceUpdateClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

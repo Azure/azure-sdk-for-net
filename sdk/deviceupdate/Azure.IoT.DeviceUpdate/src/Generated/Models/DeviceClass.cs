@@ -16,7 +16,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DeviceClass"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.DeviceClass"/>. </summary>
         /// <param name="deviceClassId">
         /// The device class identifier. This is generated from the model Id and the compat
         /// properties reported by the device update agent in the Device Update PnP
@@ -29,7 +29,7 @@ namespace Azure.IoT.DeviceUpdate
             DeviceClassProperties = deviceClassProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DeviceClass"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.DeviceClass"/>. </summary>
         /// <param name="deviceClassId">
         /// The device class identifier. This is generated from the model Id and the compat
         /// properties reported by the device update agent in the Device Update PnP

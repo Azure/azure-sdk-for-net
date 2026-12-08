@@ -27,8 +27,8 @@ namespace Specs.Azure.ClientGenerator.Core.AlternateType._ExternalType
 
         string IPersistableModel<Feature>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="feature"> The <see cref="Feature"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Feature feature) => throw null;
+        /// <param name="feature"> The <see cref="_ExternalType.Feature"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Feature feature) => throw null;
 
         public static explicit operator Feature(Response response) => throw null;
 

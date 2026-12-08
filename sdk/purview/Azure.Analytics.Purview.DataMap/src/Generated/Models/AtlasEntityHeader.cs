@@ -17,7 +17,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AtlasEntityHeader"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasEntityHeader"/>. </summary>
         public AtlasEntityHeader()
         {
             Attributes = new ChangeTrackingDictionary<string, BinaryData>();
@@ -28,7 +28,7 @@ namespace Azure.Analytics.Purview.DataMap
             Meanings = new ChangeTrackingList<AtlasTermAssignmentHeader>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AtlasEntityHeader"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasEntityHeader"/>. </summary>
         /// <param name="attributes"> The attributes of the struct. </param>
         /// <param name="typeName"> The name of the type. </param>
         /// <param name="lastModifiedTS"> ETag for concurrency control. </param>

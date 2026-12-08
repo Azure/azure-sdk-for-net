@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace _Type.Property.AdditionalProperties
 {
-    public partial class DifferentSpreadFloatDerived : DifferentSpreadFloatRecord
+    public partial class DifferentSpreadFloatDerived : global::_Type.Property.AdditionalProperties.DifferentSpreadFloatRecord
     {
         public DifferentSpreadFloatDerived(string name, float derivedProp) : base(name) => throw null;
 

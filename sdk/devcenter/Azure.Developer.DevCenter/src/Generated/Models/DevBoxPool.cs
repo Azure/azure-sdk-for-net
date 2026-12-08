@@ -17,7 +17,7 @@ namespace Azure.Developer.DevCenter.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DevBoxPool"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DevBoxPool"/>. </summary>
         /// <param name="location"> Azure region where Dev Boxes in the pool are located. </param>
         /// <param name="healthStatus">
         /// Overall health status of the Pool. Indicates whether or not the Pool is
@@ -29,7 +29,7 @@ namespace Azure.Developer.DevCenter.Models
             HealthStatus = healthStatus;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DevBoxPool"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DevBoxPool"/>. </summary>
         /// <param name="name"> Pool name. </param>
         /// <param name="location"> Azure region where Dev Boxes in the pool are located. </param>
         /// <param name="osType"> The operating system type of Dev Boxes in this pool. </param>

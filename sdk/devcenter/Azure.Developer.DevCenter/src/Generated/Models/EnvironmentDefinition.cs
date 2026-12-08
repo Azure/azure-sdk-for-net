@@ -17,7 +17,7 @@ namespace Azure.Developer.DevCenter.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="EnvironmentDefinition"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.EnvironmentDefinition"/>. </summary>
         /// <param name="id"> The ID of the environment definition. </param>
         /// <param name="catalogName"> Name of the catalog. </param>
         internal EnvironmentDefinition(string id, string catalogName)
@@ -27,7 +27,7 @@ namespace Azure.Developer.DevCenter.Models
             Parameters = new ChangeTrackingList<EnvironmentDefinitionParameter>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="EnvironmentDefinition"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.EnvironmentDefinition"/>. </summary>
         /// <param name="id"> The ID of the environment definition. </param>
         /// <param name="name"> Name of the environment definition. </param>
         /// <param name="catalogName"> Name of the catalog. </param>

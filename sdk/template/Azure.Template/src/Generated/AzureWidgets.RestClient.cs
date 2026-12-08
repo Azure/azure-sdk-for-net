@@ -30,7 +30,7 @@ namespace Azure.Template
             uri.Reset(_endpoint);
             uri.AppendPath("/widgets/", false);
             uri.AppendPath(widgetName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -50,7 +50,7 @@ namespace Azure.Template
             uri.AppendPath(widgetName, true);
             uri.AppendPath("/operations/", false);
             uri.AppendPath(operationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -68,7 +68,7 @@ namespace Azure.Template
             uri.Reset(_endpoint);
             uri.AppendPath("/widgets/", false);
             uri.AppendPath(widgetName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -88,7 +88,7 @@ namespace Azure.Template
             uri.Reset(_endpoint);
             uri.AppendPath("/widgets/", false);
             uri.AppendPath(widgetName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -105,7 +105,7 @@ namespace Azure.Template
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/widgets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -128,7 +128,7 @@ namespace Azure.Template
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }

@@ -27,8 +27,8 @@ namespace _Type.Property.ValueTypes
 
         string IPersistableModel<EnumProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="enumProperty"> The <see cref="EnumProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(EnumProperty enumProperty) => throw null;
+        /// <param name="enumProperty"> The <see cref="ValueTypes.EnumProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(EnumProperty enumProperty) => throw null;
 
         public static explicit operator EnumProperty(Response response) => throw null;
 

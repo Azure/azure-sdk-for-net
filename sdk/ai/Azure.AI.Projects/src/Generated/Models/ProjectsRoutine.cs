@@ -9,13 +9,13 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> A routine definition returned by the service. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class ProjectsRoutine
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ProjectsRoutine"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.ProjectsRoutine"/>. </summary>
         /// <param name="isEnabled"> Whether the routine is enabled. </param>
         internal ProjectsRoutine(bool isEnabled)
         {
@@ -23,7 +23,7 @@ namespace Azure.AI.Projects
             Triggers = new ChangeTrackingDictionary<string, RoutineTrigger>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ProjectsRoutine"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.ProjectsRoutine"/>. </summary>
         /// <param name="name"> The routine name. </param>
         /// <param name="description"> A human-readable description of the routine. </param>
         /// <param name="isEnabled"> Whether the routine is enabled. </param>

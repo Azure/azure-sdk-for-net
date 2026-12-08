@@ -27,8 +27,8 @@ namespace Encode._Array
 
         string IPersistableModel<PipeDelimitedExtensibleEnumArrayProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="pipeDelimitedExtensibleEnumArrayProperty"> The <see cref="PipeDelimitedExtensibleEnumArrayProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(PipeDelimitedExtensibleEnumArrayProperty pipeDelimitedExtensibleEnumArrayProperty) => throw null;
+        /// <param name="pipeDelimitedExtensibleEnumArrayProperty"> The <see cref="_Array.PipeDelimitedExtensibleEnumArrayProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(PipeDelimitedExtensibleEnumArrayProperty pipeDelimitedExtensibleEnumArrayProperty) => throw null;
 
         public static explicit operator PipeDelimitedExtensibleEnumArrayProperty(Response response) => throw null;
 

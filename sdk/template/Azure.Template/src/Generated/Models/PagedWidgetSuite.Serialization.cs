@@ -16,7 +16,7 @@ namespace Azure.Template
     /// <summary> Paged collection of WidgetSuite items. </summary>
     internal partial class PagedWidgetSuite : IJsonModel<PagedWidgetSuite>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedWidgetSuite"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Template.PagedWidgetSuite"/> for deserialization. </summary>
         internal PagedWidgetSuite()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.Template
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual PagedWidgetSuite PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedWidgetSuite>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedWidgetSuite>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedWidgetSuite(document.RootElement, options);
+                        return Template.PagedWidgetSuite.DeserializePagedWidgetSuite(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedWidgetSuite)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Template.PagedWidgetSuite)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedWidgetSuite>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedWidgetSuite>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureTemplateContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedWidgetSuite)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Template.PagedWidgetSuite)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedWidgetSuite>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedWidgetSuite>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedWidgetSuite IPersistableModel<PagedWidgetSuite>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedWidgetSuite IPersistableModel<PagedWidgetSuite>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<PagedWidgetSuite>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedWidgetSuite"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Template.PagedWidgetSuite"/> from. </param>
         public static explicit operator PagedWidgetSuite(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedWidgetSuite(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Template.PagedWidgetSuite.DeserializePagedWidgetSuite(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.Template
         void IJsonModel<PagedWidgetSuite>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,16 +81,16 @@ namespace Azure.Template
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedWidgetSuite>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedWidgetSuite>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(PagedWidgetSuite)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Template.PagedWidgetSuite)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
             foreach (WidgetSuite item in Value)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<WidgetSuite>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(NextLink))
@@ -98,7 +98,7 @@ namespace Azure.Template
                 writer.WritePropertyName("nextLink"u8);
                 writer.WriteStringValue(NextLink.AbsoluteUri);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -117,26 +117,26 @@ namespace Azure.Template
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedWidgetSuite IJsonModel<PagedWidgetSuite>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedWidgetSuite IJsonModel<PagedWidgetSuite>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual PagedWidgetSuite JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedWidgetSuite>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedWidgetSuite>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(PagedWidgetSuite)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Template.PagedWidgetSuite)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedWidgetSuite(document.RootElement, options);
+            return Template.PagedWidgetSuite.DeserializePagedWidgetSuite(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static PagedWidgetSuite DeserializePagedWidgetSuite(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -157,19 +157,19 @@ namespace Azure.Template
                 }
                 if (prop.NameEquals("nextLink"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     nextLink = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedWidgetSuite(value ?? new ChangeTrackingList<WidgetSuite>(), nextLink, additionalBinaryDataProperties);
+            return new PagedWidgetSuite((value ?? new ChangeTrackingList<WidgetSuite>()), nextLink, additionalBinaryDataProperties);
         }
     }
 }

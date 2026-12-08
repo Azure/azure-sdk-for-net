@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Tests Notification rule model. </summary>
-    public partial class TestsNotificationRule : NotificationRule
+    public partial class TestsNotificationRule : LoadTesting.NotificationRule
     {
         /// <summary> Initializes a new instance of <see cref="TestsNotificationRule"/>. </summary>
         public TestsNotificationRule() : base(NotificationScopeType.Tests)

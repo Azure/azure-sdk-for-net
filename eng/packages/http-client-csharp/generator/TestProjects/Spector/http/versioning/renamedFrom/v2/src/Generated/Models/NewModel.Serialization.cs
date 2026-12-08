@@ -27,8 +27,8 @@ namespace Versioning.RenamedFrom
 
         string IPersistableModel<NewModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="newModel"> The <see cref="NewModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(NewModel newModel) => throw null;
+        /// <param name="newModel"> The <see cref="RenamedFrom.NewModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(NewModel newModel) => throw null;
 
         public static explicit operator NewModel(Response response) => throw null;
 

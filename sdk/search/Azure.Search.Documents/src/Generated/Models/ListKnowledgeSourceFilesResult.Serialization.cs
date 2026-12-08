@@ -17,7 +17,7 @@ namespace Azure.Search.Documents.Indexes.Models
     /// <summary> Response from a List Files request. </summary>
     internal partial class ListKnowledgeSourceFilesResult : IJsonModel<ListKnowledgeSourceFilesResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ListKnowledgeSourceFilesResult"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListKnowledgeSourceFilesResult"/> for deserialization. </summary>
         internal ListKnowledgeSourceFilesResult()
         {
         }
@@ -26,47 +26,47 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ListKnowledgeSourceFilesResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListKnowledgeSourceFilesResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ListKnowledgeSourceFilesResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeListKnowledgeSourceFilesResult(document.RootElement, options);
+                        return Models.ListKnowledgeSourceFilesResult.DeserializeListKnowledgeSourceFilesResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ListKnowledgeSourceFilesResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.ListKnowledgeSourceFilesResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListKnowledgeSourceFilesResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ListKnowledgeSourceFilesResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureSearchDocumentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ListKnowledgeSourceFilesResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.ListKnowledgeSourceFilesResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ListKnowledgeSourceFilesResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ListKnowledgeSourceFilesResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ListKnowledgeSourceFilesResult IPersistableModel<ListKnowledgeSourceFilesResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ListKnowledgeSourceFilesResult IPersistableModel<ListKnowledgeSourceFilesResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ListKnowledgeSourceFilesResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListKnowledgeSourceFilesResult"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.ListKnowledgeSourceFilesResult"/> from. </param>
         public static explicit operator ListKnowledgeSourceFilesResult(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeListKnowledgeSourceFilesResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Models.ListKnowledgeSourceFilesResult.DeserializeListKnowledgeSourceFilesResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -74,7 +74,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<ListKnowledgeSourceFilesResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -82,24 +82,24 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListKnowledgeSourceFilesResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ListKnowledgeSourceFilesResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ListKnowledgeSourceFilesResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.ListKnowledgeSourceFilesResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
             foreach (KnowledgeSourceFile item in Value)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<KnowledgeSourceFile>(item, options);
             }
             writer.WriteEndArray();
-            if (options.Format != "W" && Optional.IsDefined(OdataNextLink))
+            if (((options.Format != "W") && Optional.IsDefined(OdataNextLink)))
             {
                 writer.WritePropertyName("@odata.nextLink"u8);
                 writer.WriteStringValue(OdataNextLink);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -118,26 +118,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ListKnowledgeSourceFilesResult IJsonModel<ListKnowledgeSourceFilesResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ListKnowledgeSourceFilesResult IJsonModel<ListKnowledgeSourceFilesResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ListKnowledgeSourceFilesResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListKnowledgeSourceFilesResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ListKnowledgeSourceFilesResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ListKnowledgeSourceFilesResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.ListKnowledgeSourceFilesResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeListKnowledgeSourceFilesResult(document.RootElement, options);
+            return Models.ListKnowledgeSourceFilesResult.DeserializeListKnowledgeSourceFilesResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ListKnowledgeSourceFilesResult DeserializeListKnowledgeSourceFilesResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -161,12 +161,12 @@ namespace Azure.Search.Documents.Indexes.Models
                     odataNextLink = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ListKnowledgeSourceFilesResult(value ?? new ChangeTrackingList<KnowledgeSourceFile>(), odataNextLink, additionalBinaryDataProperties);
+            return new ListKnowledgeSourceFilesResult((value ?? new ChangeTrackingList<KnowledgeSourceFile>()), odataNextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -15,7 +15,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> Knowledge Source targeting a search index. </summary>
-    public partial class SearchIndexKnowledgeSource : KnowledgeSource, IJsonModel<SearchIndexKnowledgeSource>
+    public partial class SearchIndexKnowledgeSource : Models.KnowledgeSource, IJsonModel<SearchIndexKnowledgeSource>
     {
         /// <summary> Initializes a new instance of <see cref="SearchIndexKnowledgeSource"/> for deserialization. </summary>
         internal SearchIndexKnowledgeSource()
@@ -26,13 +26,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override KnowledgeSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSearchIndexKnowledgeSource(document.RootElement, options);
+                        return SearchIndexKnowledgeSource.DeserializeSearchIndexKnowledgeSource(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SearchIndexKnowledgeSource)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -53,11 +53,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SearchIndexKnowledgeSource>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SearchIndexKnowledgeSource>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchIndexKnowledgeSource IPersistableModel<SearchIndexKnowledgeSource>.Create(BinaryData data, ModelReaderWriterOptions options) => (SearchIndexKnowledgeSource)PersistableModelCreateCore(data, options);
+        SearchIndexKnowledgeSource IPersistableModel<SearchIndexKnowledgeSource>.Create(BinaryData data, ModelReaderWriterOptions options) => ((SearchIndexKnowledgeSource)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SearchIndexKnowledgeSource>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -67,7 +67,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<SearchIndexKnowledgeSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -75,38 +75,38 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchIndexKnowledgeSource)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("searchIndexParameters"u8);
-            writer.WriteObjectValue(SearchIndexParameters, options);
+            writer.WriteObjectValue<SearchIndexKnowledgeSourceParameters>(SearchIndexParameters, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchIndexKnowledgeSource IJsonModel<SearchIndexKnowledgeSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (SearchIndexKnowledgeSource)JsonModelCreateCore(ref reader, options);
+        SearchIndexKnowledgeSource IJsonModel<SearchIndexKnowledgeSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((SearchIndexKnowledgeSource)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override KnowledgeSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchIndexKnowledgeSource)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSearchIndexKnowledgeSource(document.RootElement, options);
+            return SearchIndexKnowledgeSource.DeserializeSearchIndexKnowledgeSource(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SearchIndexKnowledgeSource DeserializeSearchIndexKnowledgeSource(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -138,7 +138,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("resultsProcessing"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -147,7 +147,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("@odata.etag"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -157,7 +157,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("encryptionKey"u8))
                 {
                     encryptionKeyIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         encryptionKey = null;
                         continue;
@@ -170,7 +170,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     searchIndexParameters = SearchIndexKnowledgeSourceParameters.DeserializeSearchIndexKnowledgeSourceParameters(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

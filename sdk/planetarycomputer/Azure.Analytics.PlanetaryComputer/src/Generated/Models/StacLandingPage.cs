@@ -20,7 +20,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StacLandingPage"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacLandingPage"/>. </summary>
         /// <param name="id"> Unique identifier for the STAC catalog. </param>
         /// <param name="description"> Detailed description of the STAC catalog. </param>
         /// <param name="conformsTo"> List of OGC API conformance classes implemented by this API. </param>
@@ -34,7 +34,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Links = links.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="StacLandingPage"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacLandingPage"/>. </summary>
         /// <param name="createdOn"> MSFT Created. </param>
         /// <param name="updatedOn"> MSFT Updated. </param>
         /// <param name="shortDescription"> MSFT Short Description. </param>

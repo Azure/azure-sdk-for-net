@@ -15,7 +15,7 @@ namespace Azure.Communication.Identity
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TeamsExtensionAssignmentResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Identity.TeamsExtensionAssignmentResponse"/>. </summary>
         /// <param name="objectId"> The object ID of the assignment. </param>
         /// <param name="tenantId"> The tenant ID of the assignment. </param>
         /// <param name="principalType"> The type of principal the assignment is for. </param>
@@ -27,7 +27,7 @@ namespace Azure.Communication.Identity
             ClientIds = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TeamsExtensionAssignmentResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Identity.TeamsExtensionAssignmentResponse"/>. </summary>
         /// <param name="objectId"> The object ID of the assignment. </param>
         /// <param name="tenantId"> The tenant ID of the assignment. </param>
         /// <param name="principalType"> The type of principal the assignment is for. </param>

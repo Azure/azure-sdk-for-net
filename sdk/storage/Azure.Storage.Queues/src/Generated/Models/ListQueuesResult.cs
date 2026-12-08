@@ -13,7 +13,7 @@ namespace Azure.Storage.Queues.Models
     /// <summary> The list queues response. </summary>
     internal partial class ListQueuesResult
     {
-        /// <summary> Initializes a new instance of <see cref="ListQueuesResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListQueuesResult"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="prefix"> The prefix of the queues. </param>
         /// <param name="maxResults"> The max results. </param>
@@ -27,7 +27,7 @@ namespace Azure.Storage.Queues.Models
             NextMarker = nextMarker;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListQueuesResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListQueuesResult"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="prefix"> The prefix of the queues. </param>
         /// <param name="marker"> Identifies the current position in the list queues operation. </param>

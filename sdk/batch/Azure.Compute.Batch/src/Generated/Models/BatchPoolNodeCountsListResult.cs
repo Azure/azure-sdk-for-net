@@ -16,13 +16,13 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchPoolNodeCountsListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchPoolNodeCountsListResult"/>. </summary>
         internal BatchPoolNodeCountsListResult()
         {
             Value = new ChangeTrackingList<BatchPoolNodeCounts>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchPoolNodeCountsListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchPoolNodeCountsListResult"/>. </summary>
         /// <param name="value"> A list of Compute Node counts by Pool. </param>
         /// <param name="odataNextLink"> The URL to get the next set of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

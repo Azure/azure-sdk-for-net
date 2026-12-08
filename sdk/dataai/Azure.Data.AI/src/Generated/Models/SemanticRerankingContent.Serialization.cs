@@ -25,13 +25,13 @@ namespace Azure.Data.AI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SemanticRerankingContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SemanticRerankingContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SemanticRerankingContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSemanticRerankingContent(document.RootElement, options);
+                        return SemanticRerankingContent.DeserializeSemanticRerankingContent(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SemanticRerankingContent)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Data.AI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SemanticRerankingContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SemanticRerankingContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,23 +52,23 @@ namespace Azure.Data.AI
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SemanticRerankingContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SemanticRerankingContent>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SemanticRerankingContent IPersistableModel<SemanticRerankingContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SemanticRerankingContent IPersistableModel<SemanticRerankingContent>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SemanticRerankingContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="semanticRerankingContent"> The <see cref="SemanticRerankingContent"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SemanticRerankingContent semanticRerankingContent)
+        /// <param name="semanticRerankingContent"> The <see cref="SemanticRerankingContent"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(SemanticRerankingContent semanticRerankingContent)
         {
-            if (semanticRerankingContent == null)
+            if ((semanticRerankingContent == null))
             {
                 return null;
             }
-            return RequestContent.Create(semanticRerankingContent, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(semanticRerankingContent, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -76,7 +76,7 @@ namespace Azure.Data.AI
         void IJsonModel<SemanticRerankingContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -84,8 +84,8 @@ namespace Azure.Data.AI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SemanticRerankingContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SemanticRerankingContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SemanticRerankingContent)} does not support writing '{format}' format.");
             }
@@ -95,7 +95,7 @@ namespace Azure.Data.AI
             writer.WriteStartArray();
             foreach (string item in Documents)
             {
-                if (item == null)
+                if ((item == null))
                 {
                     writer.WriteNullValue();
                     continue;
@@ -143,7 +143,7 @@ namespace Azure.Data.AI
                 writer.WritePropertyName("returnSentenceScore"u8);
                 writer.WriteBooleanValue(ReturnSentenceScore.Value);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -162,26 +162,26 @@ namespace Azure.Data.AI
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SemanticRerankingContent IJsonModel<SemanticRerankingContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SemanticRerankingContent IJsonModel<SemanticRerankingContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SemanticRerankingContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SemanticRerankingContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SemanticRerankingContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SemanticRerankingContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSemanticRerankingContent(document.RootElement, options);
+            return SemanticRerankingContent.DeserializeSemanticRerankingContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SemanticRerankingContent DeserializeSemanticRerankingContent(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -208,7 +208,7 @@ namespace Azure.Data.AI
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -222,7 +222,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("returnDocuments"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -231,7 +231,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("topK"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -240,7 +240,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("batchSize"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -249,7 +249,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("sort"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -258,7 +258,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("documentType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -267,7 +267,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("targetPaths"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -282,27 +282,27 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("returnSentenceScore"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     returnSentenceScore = prop.Value.GetBoolean();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new SemanticRerankingContent(
                 query,
-                documents ?? new ChangeTrackingList<string>(),
+                (documents ?? new ChangeTrackingList<string>()),
                 returnDocuments,
                 topK,
                 batchSize,
                 sort,
                 documentType,
-                targetPaths ?? new ChangeTrackingList<string>(),
+                (targetPaths ?? new ChangeTrackingList<string>()),
                 model,
                 returnSentenceScore,
                 additionalBinaryDataProperties);

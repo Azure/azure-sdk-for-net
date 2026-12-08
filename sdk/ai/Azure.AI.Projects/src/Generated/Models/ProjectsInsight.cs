@@ -10,13 +10,13 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> The response body for cluster insights. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class ProjectsInsight
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ProjectsInsight"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.ProjectsInsight"/>. </summary>
         /// <param name="displayName"> User friendly display name for the insight. </param>
         /// <param name="request"> Request for the insights analysis. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="displayName"/> or <paramref name="request"/> is null. </exception>
@@ -29,7 +29,7 @@ namespace Azure.AI.Projects.Evaluation
             Request = request;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ProjectsInsight"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.ProjectsInsight"/>. </summary>
         /// <param name="id"> The unique identifier for the insights report. </param>
         /// <param name="metadata"> Metadata about the insights report. </param>
         /// <param name="state"> The current state of the insights. </param>

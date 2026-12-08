@@ -10,9 +10,9 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// Turn-detection configuration for a voice agent.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentAzureSemanticVadEnTurnDetection"/>, <see cref="VoiceAgentAzureSemanticVadMultilingualTurnDetection"/>, <see cref="VoiceAgentAzureSemanticVadTurnDetection"/>, <see cref="VoiceAgentSemanticVadTurnDetection"/>, and <see cref="VoiceAgentServerVadTurnDetection"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.VoiceAgentAzureSemanticVadEnTurnDetection"/>, <see cref="Azure.AI.Projects.Agents.VoiceAgentAzureSemanticVadMultilingualTurnDetection"/>, <see cref="Azure.AI.Projects.Agents.VoiceAgentAzureSemanticVadTurnDetection"/>, <see cref="Azure.AI.Projects.Agents.VoiceAgentSemanticVadTurnDetection"/>, and <see cref="Azure.AI.Projects.Agents.VoiceAgentServerVadTurnDetection"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class VoiceAgentTurnDetectionConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

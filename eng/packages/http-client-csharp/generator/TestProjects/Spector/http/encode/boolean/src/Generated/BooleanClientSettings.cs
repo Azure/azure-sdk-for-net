@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Encode.Boolean
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class BooleanClientSettings : ClientSettings
     {
         public Uri Endpoint

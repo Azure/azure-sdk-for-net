@@ -18,7 +18,7 @@ namespace Azure.Security.ConfidentialLedger.Models
     /// <summary> An entry in the ledger. </summary>
     public partial class LedgerEntry : IJsonModel<LedgerEntry>
     {
-        /// <summary> Initializes a new instance of <see cref="LedgerEntry"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LedgerEntry"/> for deserialization. </summary>
         internal LedgerEntry()
         {
         }
@@ -27,57 +27,57 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual LedgerEntry PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LedgerEntry>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<LedgerEntry>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeLedgerEntry(document.RootElement, options);
+                        return Models.LedgerEntry.DeserializeLedgerEntry(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(LedgerEntry)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.LedgerEntry)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LedgerEntry>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<LedgerEntry>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureSecurityConfidentialLedgerContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(LedgerEntry)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.LedgerEntry)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<LedgerEntry>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<LedgerEntry>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LedgerEntry IPersistableModel<LedgerEntry>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        LedgerEntry IPersistableModel<LedgerEntry>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<LedgerEntry>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="ledgerEntry"> The <see cref="LedgerEntry"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(LedgerEntry ledgerEntry)
+        /// <param name="ledgerEntry"> The <see cref="Models.LedgerEntry"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(LedgerEntry ledgerEntry)
         {
-            if (ledgerEntry == null)
+            if ((ledgerEntry == null))
             {
                 return null;
             }
-            return RequestContent.Create(ledgerEntry, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(ledgerEntry, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LedgerEntry"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.LedgerEntry"/> from. </param>
         public static explicit operator LedgerEntry(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeLedgerEntry(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Models.LedgerEntry.DeserializeLedgerEntry(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -85,7 +85,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         void IJsonModel<LedgerEntry>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -93,19 +93,19 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LedgerEntry>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<LedgerEntry>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(LedgerEntry)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.LedgerEntry)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("contents"u8);
             writer.WriteStringValue(Contents);
-            if (options.Format != "W" && Optional.IsDefined(CollectionId))
+            if (((options.Format != "W") && Optional.IsDefined(CollectionId)))
             {
                 writer.WritePropertyName("collectionId"u8);
                 writer.WriteStringValue(CollectionId);
             }
-            if (options.Format != "W" && Optional.IsDefined(TransactionId))
+            if (((options.Format != "W") && Optional.IsDefined(TransactionId)))
             {
                 writer.WritePropertyName("transactionId"u8);
                 writer.WriteStringValue(TransactionId);
@@ -116,7 +116,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                 writer.WriteStartArray();
                 foreach (UserDefinedFunctionHook item in PreHooks)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<UserDefinedFunctionHook>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -126,11 +126,11 @@ namespace Azure.Security.ConfidentialLedger.Models
                 writer.WriteStartArray();
                 foreach (UserDefinedFunctionHook item in PostHooks)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<UserDefinedFunctionHook>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -149,26 +149,26 @@ namespace Azure.Security.ConfidentialLedger.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LedgerEntry IJsonModel<LedgerEntry>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        LedgerEntry IJsonModel<LedgerEntry>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual LedgerEntry JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LedgerEntry>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<LedgerEntry>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(LedgerEntry)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.LedgerEntry)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeLedgerEntry(document.RootElement, options);
+            return Models.LedgerEntry.DeserializeLedgerEntry(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static LedgerEntry DeserializeLedgerEntry(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -197,7 +197,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                 }
                 if (prop.NameEquals("preHooks"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -211,7 +211,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                 }
                 if (prop.NameEquals("postHooks"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -223,7 +223,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     postHooks = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -232,8 +232,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                 contents,
                 collectionId,
                 transactionId,
-                preHooks ?? new ChangeTrackingList<UserDefinedFunctionHook>(),
-                postHooks ?? new ChangeTrackingList<UserDefinedFunctionHook>(),
+                (preHooks ?? new ChangeTrackingList<UserDefinedFunctionHook>()),
+                (postHooks ?? new ChangeTrackingList<UserDefinedFunctionHook>()),
                 additionalBinaryDataProperties);
         }
     }

@@ -17,14 +17,14 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedUserDefinedFunctions"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PagedUserDefinedFunctions"/>. </summary>
         /// <param name="functions"> User-defined functions. </param>
         internal PagedUserDefinedFunctions(IEnumerable<UserDefinedFunction> functions)
         {
             Functions = functions.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedUserDefinedFunctions"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PagedUserDefinedFunctions"/>. </summary>
         /// <param name="functions"> User-defined functions. </param>
         /// <param name="nextLink"> Path from which to retrieve the next page of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

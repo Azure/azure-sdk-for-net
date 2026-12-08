@@ -26,8 +26,8 @@ namespace SpecialWords._Models
 
         string IPersistableModel<Del>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="del"> The <see cref="Del"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Del del) => throw null;
+        /// <param name="del"> The <see cref="Del"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Del del) => throw null;
 
         void IJsonModel<Del>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

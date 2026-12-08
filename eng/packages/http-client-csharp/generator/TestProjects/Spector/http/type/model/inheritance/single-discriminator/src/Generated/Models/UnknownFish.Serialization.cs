@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace _Type.Model.Inheritance.SingleDiscriminator
 {
-    internal partial class UnknownFish : Fish, IJsonModel<Fish>
+    internal partial class UnknownFish : SingleDiscriminator.Fish, IJsonModel<Fish>
     {
         internal UnknownFish() => throw null;
 

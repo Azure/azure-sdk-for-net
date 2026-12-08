@@ -19,7 +19,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ModelCopyAuthorization"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DocumentIntelligence.ModelCopyAuthorization"/>. </summary>
         /// <param name="targetResourceId"> ID of the target Azure resource where the document model should be copied to. </param>
         /// <param name="targetResourceRegion">
         /// Location of the target Azure resource where the document model should be copied
@@ -46,7 +46,7 @@ namespace Azure.AI.DocumentIntelligence
             ExpiresOn = expiresOn;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModelCopyAuthorization"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DocumentIntelligence.ModelCopyAuthorization"/>. </summary>
         /// <param name="targetResourceId"> ID of the target Azure resource where the document model should be copied to. </param>
         /// <param name="targetResourceRegion">
         /// Location of the target Azure resource where the document model should be copied

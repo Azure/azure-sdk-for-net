@@ -16,7 +16,7 @@ namespace Azure.AI.DocumentIntelligence
     /// <summary> Document classifier info. </summary>
     public partial class DocumentClassifierDetails : IJsonModel<DocumentClassifierDetails>
     {
-        /// <summary> Initializes a new instance of <see cref="DocumentClassifierDetails"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="DocumentIntelligence.DocumentClassifierDetails"/> for deserialization. </summary>
         internal DocumentClassifierDetails()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DocumentClassifierDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentClassifierDetails>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentClassifierDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDocumentClassifierDetails(document.RootElement, options);
+                        return DocumentIntelligence.DocumentClassifierDetails.DeserializeDocumentClassifierDetails(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(DocumentClassifierDetails)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DocumentIntelligence.DocumentClassifierDetails)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentClassifierDetails>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentClassifierDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIDocumentIntelligenceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(DocumentClassifierDetails)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DocumentIntelligence.DocumentClassifierDetails)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DocumentClassifierDetails>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DocumentClassifierDetails>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DocumentClassifierDetails IPersistableModel<DocumentClassifierDetails>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DocumentClassifierDetails IPersistableModel<DocumentClassifierDetails>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DocumentClassifierDetails>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DocumentClassifierDetails"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DocumentIntelligence.DocumentClassifierDetails"/> from. </param>
         public static explicit operator DocumentClassifierDetails(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDocumentClassifierDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DocumentIntelligence.DocumentClassifierDetails.DeserializeDocumentClassifierDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.AI.DocumentIntelligence
         void IJsonModel<DocumentClassifierDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,10 +81,10 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentClassifierDetails>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentClassifierDetails>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(DocumentClassifierDetails)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(DocumentIntelligence.DocumentClassifierDetails)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("classifierId"u8);
             writer.WriteStringValue(ClassifierId);
@@ -100,7 +100,7 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WritePropertyName("expirationDateTime"u8);
                 writer.WriteStringValue(ExpiresOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(ModifiedOn))
+            if (((options.Format != "W") && Optional.IsDefined(ModifiedOn)))
             {
                 writer.WritePropertyName("modifiedDateTime"u8);
                 writer.WriteStringValue(ModifiedOn.Value, "O");
@@ -117,7 +117,7 @@ namespace Azure.AI.DocumentIntelligence
             foreach (var item in DocumentTypes)
             {
                 writer.WritePropertyName(item.Key);
-                writer.WriteObjectValue(item.Value, options);
+                writer.WriteObjectValue<ClassifierDocumentTypeDetails>(item.Value, options);
             }
             writer.WriteEndObject();
             if (Optional.IsCollectionDefined(Warnings))
@@ -126,11 +126,11 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WriteStartArray();
                 foreach (DocumentIntelligenceWarning item in Warnings)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DocumentIntelligenceWarning>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -149,26 +149,26 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DocumentClassifierDetails IJsonModel<DocumentClassifierDetails>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        DocumentClassifierDetails IJsonModel<DocumentClassifierDetails>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DocumentClassifierDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentClassifierDetails>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentClassifierDetails>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(DocumentClassifierDetails)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(DocumentIntelligence.DocumentClassifierDetails)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDocumentClassifierDetails(document.RootElement, options);
+            return DocumentIntelligence.DocumentClassifierDetails.DeserializeDocumentClassifierDetails(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static DocumentClassifierDetails DeserializeDocumentClassifierDetails(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -201,7 +201,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("expirationDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -210,7 +210,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("modifiedDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -239,7 +239,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("warnings"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -251,7 +251,7 @@ namespace Azure.AI.DocumentIntelligence
                     warnings = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -264,8 +264,8 @@ namespace Azure.AI.DocumentIntelligence
                 modifiedOn,
                 apiVersion,
                 baseClassifierId,
-                documentTypes ?? new ChangeTrackingDictionary<string, ClassifierDocumentTypeDetails>(),
-                warnings ?? new ChangeTrackingList<DocumentIntelligenceWarning>(),
+                (documentTypes ?? new ChangeTrackingDictionary<string, ClassifierDocumentTypeDetails>()),
+                (warnings ?? new ChangeTrackingList<DocumentIntelligenceWarning>()),
                 additionalBinaryDataProperties);
         }
 
@@ -274,7 +274,7 @@ namespace Azure.AI.DocumentIntelligence
         internal static DocumentClassifierDetails FromLroResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDocumentClassifierDetails(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            return DocumentIntelligence.DocumentClassifierDetails.DeserializeDocumentClassifierDetails(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
         }
     }
 }

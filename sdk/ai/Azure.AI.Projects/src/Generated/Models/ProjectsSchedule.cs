@@ -10,13 +10,13 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Schedule model. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class ProjectsSchedule
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ProjectsSchedule"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.ProjectsSchedule"/>. </summary>
         /// <param name="enabled"> Enabled status of the schedule. </param>
         /// <param name="trigger"> Trigger for the schedule. </param>
         /// <param name="task"> Task for the schedule. </param>
@@ -34,7 +34,7 @@ namespace Azure.AI.Projects.Evaluation
             SystemData = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ProjectsSchedule"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.ProjectsSchedule"/>. </summary>
         /// <param name="id"> Identifier of the schedule. </param>
         /// <param name="displayName"> Name of the schedule. </param>
         /// <param name="description"> Description of the schedule. </param>

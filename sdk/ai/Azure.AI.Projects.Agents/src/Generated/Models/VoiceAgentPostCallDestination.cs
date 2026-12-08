@@ -10,9 +10,9 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// A post-call destination.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentEventGridPostCallDestination"/> and <see cref="VoiceAgentRoutinePostCallDestination"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.VoiceAgentEventGridPostCallDestination"/> and <see cref="Azure.AI.Projects.Agents.VoiceAgentRoutinePostCallDestination"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class VoiceAgentPostCallDestination
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

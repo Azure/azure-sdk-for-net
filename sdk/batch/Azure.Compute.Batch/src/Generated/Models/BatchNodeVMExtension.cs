@@ -16,12 +16,12 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchNodeVMExtension"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchNodeVMExtension"/>. </summary>
         internal BatchNodeVMExtension()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchNodeVMExtension"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchNodeVMExtension"/>. </summary>
         /// <param name="provisioningState"> The provisioning state of the virtual machine extension. </param>
         /// <param name="vmExtension"> The virtual machine extension. </param>
         /// <param name="instanceView"> The vm extension instance view. </param>

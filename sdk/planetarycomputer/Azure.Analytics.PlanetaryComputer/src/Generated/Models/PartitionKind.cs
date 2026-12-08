@@ -16,12 +16,12 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PartitionKind"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.PartitionKind"/>. </summary>
         public PartitionKind()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="PartitionKind"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.PartitionKind"/>. </summary>
         /// <param name="scheme"> Partitioning scheme to use for data organization. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal PartitionKind(PartitionKindScheme? scheme, IDictionary<string, BinaryData> additionalBinaryDataProperties)

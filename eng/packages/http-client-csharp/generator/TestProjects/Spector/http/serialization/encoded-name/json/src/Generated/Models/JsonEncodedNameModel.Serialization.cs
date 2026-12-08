@@ -27,8 +27,8 @@ namespace Serialization.EncodedName.Json._Property
 
         string IPersistableModel<JsonEncodedNameModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="jsonEncodedNameModel"> The <see cref="JsonEncodedNameModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(JsonEncodedNameModel jsonEncodedNameModel) => throw null;
+        /// <param name="jsonEncodedNameModel"> The <see cref="_Property.JsonEncodedNameModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(JsonEncodedNameModel jsonEncodedNameModel) => throw null;
 
         public static explicit operator JsonEncodedNameModel(Response response) => throw null;
 

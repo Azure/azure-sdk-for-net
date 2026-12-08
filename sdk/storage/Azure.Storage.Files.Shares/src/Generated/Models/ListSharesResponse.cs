@@ -12,7 +12,7 @@ namespace Azure.Storage.Files.Shares.Models
 {
     internal partial class ListSharesResponse
     {
-        /// <summary> Initializes a new instance of <see cref="ListSharesResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListSharesResponse"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="nextMarker"> The next marker. </param>
         internal ListSharesResponse(string serviceEndpoint, string nextMarker)
@@ -22,7 +22,7 @@ namespace Azure.Storage.Files.Shares.Models
             NextMarker = nextMarker;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListSharesResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListSharesResponse"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="prefix"> The prefix. </param>
         /// <param name="marker"> The marker. </param>

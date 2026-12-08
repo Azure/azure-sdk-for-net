@@ -17,7 +17,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedLedgerEntries"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PagedLedgerEntries"/>. </summary>
         /// <param name="state"> State of a ledger query. </param>
         /// <param name="entries"> Array of ledger entries. </param>
         internal PagedLedgerEntries(ConfidentialLedgerQueryState state, IEnumerable<LedgerEntry> entries)
@@ -26,7 +26,7 @@ namespace Azure.Security.ConfidentialLedger.Models
             Entries = entries.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedLedgerEntries"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PagedLedgerEntries"/>. </summary>
         /// <param name="state"> State of a ledger query. </param>
         /// <param name="nextLink"> Path from which to retrieve the next page of results. </param>
         /// <param name="entries"> Array of ledger entries. </param>

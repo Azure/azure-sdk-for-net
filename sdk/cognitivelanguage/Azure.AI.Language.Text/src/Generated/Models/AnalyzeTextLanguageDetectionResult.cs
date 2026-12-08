@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Language.Text
 {
     /// <summary> Contains the language detection task result for the request. </summary>
-    public partial class AnalyzeTextLanguageDetectionResult : AnalyzeTextResult
+    public partial class AnalyzeTextLanguageDetectionResult : Text.AnalyzeTextResult
     {
         /// <summary> Initializes a new instance of <see cref="AnalyzeTextLanguageDetectionResult"/>. </summary>
         /// <param name="results"> Contains the language detection results. </param>

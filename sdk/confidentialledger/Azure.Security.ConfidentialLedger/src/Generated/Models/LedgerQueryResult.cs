@@ -19,14 +19,14 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LedgerQueryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LedgerQueryResult"/>. </summary>
         /// <param name="state"> State of a ledger query. </param>
         internal LedgerQueryResult(ConfidentialLedgerQueryState state)
         {
             State = state;
         }
 
-        /// <summary> Initializes a new instance of <see cref="LedgerQueryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LedgerQueryResult"/>. </summary>
         /// <param name="state"> State of a ledger query. </param>
         /// <param name="entry">
         /// The ledger entry found as a result of the query. This is only available if the

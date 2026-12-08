@@ -16,13 +16,13 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchJobListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchJobListResult"/>. </summary>
         internal BatchJobListResult()
         {
             Value = new ChangeTrackingList<BatchJob>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchJobListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchJobListResult"/>. </summary>
         /// <param name="value"> The list of Jobs. </param>
         /// <param name="odataNextLink"> The URL to get the next set of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

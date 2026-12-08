@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Text
 {
     /// <summary>
     /// The long running task to be performed by the service on the input documents.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AbstractiveSummarizationOperationAction"/>, <see cref="CustomEntitiesOperationAction"/>, <see cref="CustomMultiLabelClassificationOperationAction"/>, <see cref="CustomSingleLabelClassificationOperationAction"/>, <see cref="EntitiesOperationAction"/>, <see cref="EntityLinkingOperationAction"/>, <see cref="ExtractiveSummarizationOperationAction"/>, <see cref="HealthcareOperationAction"/>, <see cref="KeyPhraseOperationAction"/>, <see cref="PiiOperationAction"/>, and <see cref="SentimentAnalysisOperationAction"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.AbstractiveSummarizationOperationAction"/>, <see cref="Azure.AI.Language.Text.CustomEntitiesOperationAction"/>, <see cref="Azure.AI.Language.Text.CustomMultiLabelClassificationOperationAction"/>, <see cref="Azure.AI.Language.Text.CustomSingleLabelClassificationOperationAction"/>, <see cref="Azure.AI.Language.Text.EntitiesOperationAction"/>, <see cref="Azure.AI.Language.Text.EntityLinkingOperationAction"/>, <see cref="Azure.AI.Language.Text.ExtractiveSummarizationOperationAction"/>, <see cref="Azure.AI.Language.Text.HealthcareOperationAction"/>, <see cref="Azure.AI.Language.Text.KeyPhraseOperationAction"/>, <see cref="Azure.AI.Language.Text.PiiOperationAction"/>, and <see cref="Azure.AI.Language.Text.SentimentAnalysisOperationAction"/>.
     /// </summary>
     public abstract partial class AnalyzeTextOperationAction
     {

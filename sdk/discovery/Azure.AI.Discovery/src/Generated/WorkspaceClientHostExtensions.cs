@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.Discovery
 {
     /// <summary> Extension methods to add <see cref="WorkspaceClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class WorkspaceClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="WorkspaceClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

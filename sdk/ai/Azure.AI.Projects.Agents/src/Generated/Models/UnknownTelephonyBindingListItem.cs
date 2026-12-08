@@ -8,7 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class UnknownTelephonyBindingListItem : TelephonyBindingListItem
     {
         /// <summary> Initializes a new instance of <see cref="UnknownTelephonyBindingListItem"/>. </summary>
@@ -20,7 +20,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="incomingCallUri"> The service-generated webhook URL to configure with the telephony provider. </param>
         /// <param name="etag"> The entity tag to send in the `If-Match` header when updating or deleting this binding. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownTelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, string label, TelephonyBindingStatus status, Uri incomingCallUri, string etag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, provider != default ? provider : "unknown", connectionName, label, status, incomingCallUri, etag, additionalBinaryDataProperties)
+        internal UnknownTelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, string label, TelephonyBindingStatus status, Uri incomingCallUri, string etag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, (provider != default) ? provider : "unknown", connectionName, label, status, incomingCallUri, etag, additionalBinaryDataProperties)
         {
         }
     }

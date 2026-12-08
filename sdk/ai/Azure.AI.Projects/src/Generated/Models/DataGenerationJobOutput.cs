@@ -9,7 +9,7 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// Output information for a data generation job.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DatasetDataGenerationJobOutput"/> and <see cref="FileDataGenerationJobOutput"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.DatasetDataGenerationJobOutput"/> and <see cref="Azure.AI.Projects.FileDataGenerationJobOutput"/>.
     /// </summary>
     public abstract partial class DataGenerationJobOutput
     {

@@ -16,14 +16,14 @@ namespace Azure.AI.DocumentIntelligence
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DocumentIntelligenceResourceDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DocumentIntelligence.DocumentIntelligenceResourceDetails"/>. </summary>
         /// <param name="customDocumentModels"> Details regarding custom document models. </param>
         internal DocumentIntelligenceResourceDetails(CustomDocumentModelsDetails customDocumentModels)
         {
             CustomDocumentModels = customDocumentModels;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DocumentIntelligenceResourceDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DocumentIntelligence.DocumentIntelligenceResourceDetails"/>. </summary>
         /// <param name="customDocumentModels"> Details regarding custom document models. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal DocumentIntelligenceResourceDetails(CustomDocumentModelsDetails customDocumentModels, IDictionary<string, BinaryData> additionalBinaryDataProperties)

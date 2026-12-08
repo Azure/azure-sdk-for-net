@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace _Type.Model.Inheritance.SingleDiscriminator
 {
-    public partial class SeaGull : Bird
+    public partial class SeaGull : SingleDiscriminator.Bird
     {
         public SeaGull(int wingspan) : base("seagull", wingspan) => throw null;
 

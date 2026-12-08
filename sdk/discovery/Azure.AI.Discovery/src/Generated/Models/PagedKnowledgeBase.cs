@@ -17,14 +17,14 @@ namespace Azure.AI.Discovery
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedKnowledgeBase"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.PagedKnowledgeBase"/>. </summary>
         /// <param name="value"> The KnowledgeBase items on this page. </param>
         internal PagedKnowledgeBase(IEnumerable<KnowledgeBase> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedKnowledgeBase"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.PagedKnowledgeBase"/>. </summary>
         /// <param name="value"> The KnowledgeBase items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

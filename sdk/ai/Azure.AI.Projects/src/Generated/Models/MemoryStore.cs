@@ -10,13 +10,13 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> A memory store that can store and retrieve user memories. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MemoryStore
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MemoryStore"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Memory.MemoryStore"/>. </summary>
         /// <param name="id"> The unique identifier of the memory store. </param>
         /// <param name="createdAt"> The Unix timestamp (seconds) when the memory store was created. </param>
         /// <param name="updatedAt"> The Unix timestamp (seconds) when the memory store was last updated. </param>
@@ -32,7 +32,7 @@ namespace Azure.AI.Projects.Memory
             Definition = definition;
         }
 
-        /// <summary> Initializes a new instance of <see cref="MemoryStore"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Memory.MemoryStore"/>. </summary>
         /// <param name="object"> The object type, which is always 'memory_store'. </param>
         /// <param name="id"> The unique identifier of the memory store. </param>
         /// <param name="createdAt"> The Unix timestamp (seconds) when the memory store was created. </param>
@@ -44,7 +44,7 @@ namespace Azure.AI.Projects.Memory
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal MemoryStore(string @object, string id, DateTimeOffset createdAt, DateTimeOffset updatedAt, string name, string description, IDictionary<string, string> metadata, MemoryStoreDefinition definition, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Object = @object;
+            this.Object = @object;
             Id = id;
             CreatedAt = createdAt;
             UpdatedAt = updatedAt;

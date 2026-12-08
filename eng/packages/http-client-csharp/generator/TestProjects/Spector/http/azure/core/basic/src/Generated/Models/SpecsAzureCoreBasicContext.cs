@@ -9,9 +9,9 @@ using System.ClientModel.Primitives;
 
 namespace Specs.Azure.Core.Basic
 {
-    [ModelReaderWriterBuildable(typeof(User))]
-    [ModelReaderWriterBuildable(typeof(UserList))]
-    [ModelReaderWriterBuildable(typeof(UserOrder))]
+    [ModelReaderWriterBuildableAttribute(typeof(User))]
+    [ModelReaderWriterBuildableAttribute(typeof(UserList))]
+    [ModelReaderWriterBuildableAttribute(typeof(UserOrder))]
     public partial class SpecsAzureCoreBasicContext : ModelReaderWriterContext
     {
     }

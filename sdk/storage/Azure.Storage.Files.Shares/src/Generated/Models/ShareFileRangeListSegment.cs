@@ -13,14 +13,14 @@ namespace Azure.Storage.Files.Shares.Models
     /// <summary> The paginated list of file ranges. </summary>
     internal partial class ShareFileRangeListSegment
     {
-        /// <summary> Initializes a new instance of <see cref="ShareFileRangeListSegment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ShareFileRangeListSegment"/>. </summary>
         internal ShareFileRangeListSegment()
         {
             Ranges = new ChangeTrackingList<FileRange>();
             ClearRanges = new ChangeTrackingList<ClearRange>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ShareFileRangeListSegment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ShareFileRangeListSegment"/>. </summary>
         /// <param name="ranges"> The file ranges. </param>
         /// <param name="clearRanges"> The clear ranges. </param>
         /// <param name="nextMarker"> The next marker. </param>

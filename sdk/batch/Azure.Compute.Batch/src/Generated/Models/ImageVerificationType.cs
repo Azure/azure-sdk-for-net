@@ -51,18 +51,18 @@ namespace Azure.Compute.Batch
 
         /// <summary> Converts a string to a <see cref="ImageVerificationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ImageVerificationType?(string value) => value == null ? (ImageVerificationType?)null : new ImageVerificationType(value);
+        public static implicit operator ImageVerificationType?(string value) => (value == null) ? ((ImageVerificationType?)null) : new ImageVerificationType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ImageVerificationType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ImageVerificationType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ImageVerificationType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

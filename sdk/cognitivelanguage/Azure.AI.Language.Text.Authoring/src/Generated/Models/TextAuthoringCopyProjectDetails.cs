@@ -16,7 +16,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TextAuthoringCopyProjectDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.TextAuthoringCopyProjectDetails"/>. </summary>
         /// <param name="projectKind"> Represents the project kind. </param>
         /// <param name="targetProjectName"> The project name to be copied-into. </param>
         /// <param name="accessToken"> The access token. </param>
@@ -39,7 +39,7 @@ namespace Azure.AI.Language.Text.Authoring
             TargetResourceRegion = targetResourceRegion;
         }
 
-        /// <summary> Initializes a new instance of <see cref="TextAuthoringCopyProjectDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.TextAuthoringCopyProjectDetails"/>. </summary>
         /// <param name="projectKind"> Represents the project kind. </param>
         /// <param name="targetProjectName"> The project name to be copied-into. </param>
         /// <param name="accessToken"> The access token. </param>

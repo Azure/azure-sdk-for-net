@@ -27,8 +27,8 @@ namespace _Type.Property.ValueTypes
 
         string IPersistableModel<UnknownIntProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="unknownIntProperty"> The <see cref="UnknownIntProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(UnknownIntProperty unknownIntProperty) => throw null;
+        /// <param name="unknownIntProperty"> The <see cref="ValueTypes.UnknownIntProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(UnknownIntProperty unknownIntProperty) => throw null;
 
         public static explicit operator UnknownIntProperty(Response response) => throw null;
 

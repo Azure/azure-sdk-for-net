@@ -20,7 +20,7 @@ namespace Azure.Storage.Blobs.Models
     /// <summary> The result of the Find Blobs by Tags API. </summary>
     internal partial class FilterBlobSegment : IPersistableModel<FilterBlobSegment>, IXmlSerializable
     {
-        /// <summary> Initializes a new instance of <see cref="FilterBlobSegment"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.FilterBlobSegment"/> for deserialization. </summary>
         internal FilterBlobSegment()
         {
         }
@@ -29,23 +29,23 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual FilterBlobSegment PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FilterBlobSegment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<FilterBlobSegment>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeFilterBlobSegment(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return Models.FilterBlobSegment.DeserializeFilterBlobSegment(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(FilterBlobSegment)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.FilterBlobSegment)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FilterBlobSegment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<FilterBlobSegment>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -53,42 +53,42 @@ namespace Azure.Storage.Blobs.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "EnumerationResults");
+                            this.WriteXml(writer, options, "EnumerationResults");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
-                    throw new FormatException($"The model {nameof(FilterBlobSegment)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.FilterBlobSegment)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<FilterBlobSegment>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<FilterBlobSegment>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FilterBlobSegment IPersistableModel<FilterBlobSegment>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        FilterBlobSegment IPersistableModel<FilterBlobSegment>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<FilterBlobSegment>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="FilterBlobSegment"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.FilterBlobSegment"/> from. </param>
         public static explicit operator FilterBlobSegment(Response response)
         {
             using Stream stream = response.ContentStream;
-            if (stream == null)
+            if ((stream == null))
             {
                 return default;
             }
 
-            return DeserializeFilterBlobSegment(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+            return Models.FilterBlobSegment.DeserializeFilterBlobSegment(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -96,14 +96,14 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -113,10 +113,10 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FilterBlobSegment>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<FilterBlobSegment>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
-                throw new FormatException($"The model {nameof(FilterBlobSegment)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.FilterBlobSegment)} does not support writing '{format}' format.");
             }
 
             writer.WriteStartAttribute("ServiceEndpoint");
@@ -129,7 +129,7 @@ namespace Azure.Storage.Blobs.Models
             foreach (FilterBlobItem item in BlobItems)
             {
                 writer.WriteStartElement("Blob");
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<FilterBlobItem>(item, options);
                 writer.WriteEndElement();
             }
             writer.WriteEndElement();
@@ -145,7 +145,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static FilterBlobSegment DeserializeFilterBlobSegment(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -158,9 +158,9 @@ namespace Azure.Storage.Blobs.Models
             foreach (var attr in element.Attributes())
             {
                 string localName = attr.Name.LocalName;
-                if (localName == "ServiceEndpoint")
+                if ((localName == "ServiceEndpoint"))
                 {
-                    serviceEndpoint = (string)attr;
+                    serviceEndpoint = ((string)attr);
                     continue;
                 }
             }
@@ -168,12 +168,12 @@ namespace Azure.Storage.Blobs.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "Where")
+                if ((localName == "Where"))
                 {
-                    @where = (string)child;
+                    @where = ((string)child);
                     continue;
                 }
-                if (localName == "Blobs")
+                if ((localName == "Blobs"))
                 {
                     List<FilterBlobItem> array = new List<FilterBlobItem>();
                     foreach (var e in child.Elements("Blob"))
@@ -183,17 +183,17 @@ namespace Azure.Storage.Blobs.Models
                     blobItems = array;
                     continue;
                 }
-                if (localName == "NextMarker")
+                if ((localName == "NextMarker"))
                 {
-                    nextMarker = (string)child;
+                    nextMarker = ((string)child);
                     continue;
                 }
             }
-            return new FilterBlobSegment(serviceEndpoint, @where, blobItems ?? new ChangeTrackingList<FilterBlobItem>(), nextMarker);
+            return new FilterBlobSegment(serviceEndpoint, @where, (blobItems ?? new ChangeTrackingList<FilterBlobItem>()), nextMarker);
         }
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

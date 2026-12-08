@@ -23,27 +23,27 @@ namespace Payload.Pageable._ServerDrivenPagination
 
         public virtual HttpPipeline Pipeline => throw null;
 
-        public virtual Pageable<BinaryData> Link(RequestContext context) => throw null;
+        public virtual global::Azure.Pageable<BinaryData> Link(RequestContext context) => throw null;
 
         public virtual AsyncPageable<BinaryData> LinkAsync(RequestContext context) => throw null;
 
-        public virtual Pageable<Pet> Link(CancellationToken cancellationToken = default) => throw null;
+        public virtual global::Azure.Pageable<Pet> Link(CancellationToken cancellationToken = default) => throw null;
 
         public virtual AsyncPageable<Pet> LinkAsync(CancellationToken cancellationToken = default) => throw null;
 
-        public virtual Pageable<BinaryData> LinkString(RequestContext context) => throw null;
+        public virtual global::Azure.Pageable<BinaryData> LinkString(RequestContext context) => throw null;
 
         public virtual AsyncPageable<BinaryData> LinkStringAsync(RequestContext context) => throw null;
 
-        public virtual Pageable<Pet> LinkString(CancellationToken cancellationToken = default) => throw null;
+        public virtual global::Azure.Pageable<Pet> LinkString(CancellationToken cancellationToken = default) => throw null;
 
         public virtual AsyncPageable<Pet> LinkStringAsync(CancellationToken cancellationToken = default) => throw null;
 
-        public virtual Pageable<BinaryData> NestedLink(RequestContext context) => throw null;
+        public virtual global::Azure.Pageable<BinaryData> NestedLink(RequestContext context) => throw null;
 
         public virtual AsyncPageable<BinaryData> NestedLinkAsync(RequestContext context) => throw null;
 
-        public virtual Pageable<Pet> NestedLink(CancellationToken cancellationToken = default) => throw null;
+        public virtual global::Azure.Pageable<Pet> NestedLink(CancellationToken cancellationToken = default) => throw null;
 
         public virtual AsyncPageable<Pet> NestedLinkAsync(CancellationToken cancellationToken = default) => throw null;
 

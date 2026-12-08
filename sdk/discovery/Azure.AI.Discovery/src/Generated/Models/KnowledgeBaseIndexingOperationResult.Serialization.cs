@@ -15,7 +15,7 @@ using Azure;
 namespace Azure.AI.Discovery
 {
     /// <summary> Response for indexing operations. </summary>
-    public partial class KnowledgeBaseIndexingOperationResult : KnowledgeBaseOperationResult, IJsonModel<KnowledgeBaseIndexingOperationResult>
+    public partial class KnowledgeBaseIndexingOperationResult : Discovery.KnowledgeBaseOperationResult, IJsonModel<KnowledgeBaseIndexingOperationResult>
     {
         /// <summary> Initializes a new instance of <see cref="KnowledgeBaseIndexingOperationResult"/> for deserialization. </summary>
         internal KnowledgeBaseIndexingOperationResult()
@@ -26,13 +26,13 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override KnowledgeBaseOperationResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeBaseIndexingOperationResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeBaseIndexingOperationResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeKnowledgeBaseIndexingOperationResult(document.RootElement, options);
+                        return KnowledgeBaseIndexingOperationResult.DeserializeKnowledgeBaseIndexingOperationResult(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(KnowledgeBaseIndexingOperationResult)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeBaseIndexingOperationResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeBaseIndexingOperationResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -53,11 +53,11 @@ namespace Azure.AI.Discovery
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<KnowledgeBaseIndexingOperationResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<KnowledgeBaseIndexingOperationResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        KnowledgeBaseIndexingOperationResult IPersistableModel<KnowledgeBaseIndexingOperationResult>.Create(BinaryData data, ModelReaderWriterOptions options) => (KnowledgeBaseIndexingOperationResult)PersistableModelCreateCore(data, options);
+        KnowledgeBaseIndexingOperationResult IPersistableModel<KnowledgeBaseIndexingOperationResult>.Create(BinaryData data, ModelReaderWriterOptions options) => ((KnowledgeBaseIndexingOperationResult)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<KnowledgeBaseIndexingOperationResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -67,7 +67,7 @@ namespace Azure.AI.Discovery
         void IJsonModel<KnowledgeBaseIndexingOperationResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -75,8 +75,8 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeBaseIndexingOperationResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeBaseIndexingOperationResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(KnowledgeBaseIndexingOperationResult)} does not support writing '{format}' format.");
             }
@@ -84,32 +84,32 @@ namespace Azure.AI.Discovery
             if (Optional.IsDefined(IndexingResult))
             {
                 writer.WritePropertyName("indexingResult"u8);
-                writer.WriteObjectValue(IndexingResult, options);
+                writer.WriteObjectValue<IndexingOperationResult>(IndexingResult, options);
             }
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        KnowledgeBaseIndexingOperationResult IJsonModel<KnowledgeBaseIndexingOperationResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (KnowledgeBaseIndexingOperationResult)JsonModelCreateCore(ref reader, options);
+        KnowledgeBaseIndexingOperationResult IJsonModel<KnowledgeBaseIndexingOperationResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((KnowledgeBaseIndexingOperationResult)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override KnowledgeBaseOperationResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeBaseIndexingOperationResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeBaseIndexingOperationResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(KnowledgeBaseIndexingOperationResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeKnowledgeBaseIndexingOperationResult(document.RootElement, options);
+            return KnowledgeBaseIndexingOperationResult.DeserializeKnowledgeBaseIndexingOperationResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static KnowledgeBaseIndexingOperationResult DeserializeKnowledgeBaseIndexingOperationResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -133,7 +133,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("error"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -147,14 +147,14 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("indexingResult"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     indexingResult = IndexingOperationResult.DeserializeIndexingOperationResult(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

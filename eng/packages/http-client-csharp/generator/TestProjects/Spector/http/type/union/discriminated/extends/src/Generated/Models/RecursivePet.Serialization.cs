@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Union.Discriminated.Extends._Recursive
 {
-    [PersistableModelProxy(typeof(UnknownRecursivePet))]
+    [PersistableModelProxyAttribute(typeof(UnknownRecursivePet))]
     public abstract partial class RecursivePet : IJsonModel<RecursivePet>
     {
         internal RecursivePet() => throw null;
@@ -28,8 +28,8 @@ namespace _Type.Union.Discriminated.Extends._Recursive
 
         string IPersistableModel<RecursivePet>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="recursivePet"> The <see cref="RecursivePet"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(RecursivePet recursivePet) => throw null;
+        /// <param name="recursivePet"> The <see cref="_Recursive.RecursivePet"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(RecursivePet recursivePet) => throw null;
 
         public static explicit operator RecursivePet(Response response) => throw null;
 

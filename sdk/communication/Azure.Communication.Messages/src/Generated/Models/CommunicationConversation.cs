@@ -16,14 +16,14 @@ namespace Azure.Communication.Messages
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="CommunicationConversation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Messages.CommunicationConversation"/>. </summary>
         public CommunicationConversation()
         {
             DeliveryChannelIds = new ChangeTrackingList<string>();
             Participants = new ChangeTrackingList<ConversationParticipant>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="CommunicationConversation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Messages.CommunicationConversation"/>. </summary>
         /// <param name="id"> The conversation ID. </param>
         /// <param name="topic"> The conversation topic. </param>
         /// <param name="deliveryChannelIds"> List of delivery channel IDs. </param>

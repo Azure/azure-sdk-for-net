@@ -17,12 +17,12 @@ namespace Azure.Security.KeyVault.Certificates.Models
         private KeyVaultErrorError _error;
         private bool _errorIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="CertificateOperationBundle"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.CertificateOperationBundle"/>. </summary>
         internal CertificateOperationBundle()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="CertificateOperationBundle"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.CertificateOperationBundle"/>. </summary>
         /// <param name="id"> The certificate id. </param>
         /// <param name="issuerParameters"> Parameters for the issuer of the X509 component of a certificate. </param>
         /// <param name="csr"> The certificate signing request (CSR) that is being used in the certificate operation. </param>

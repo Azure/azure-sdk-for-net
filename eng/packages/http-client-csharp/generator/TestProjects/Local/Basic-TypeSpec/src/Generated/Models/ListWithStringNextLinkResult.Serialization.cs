@@ -16,7 +16,7 @@ namespace BasicTypeSpec
     /// <summary> The ListWithStringNextLinkResult. </summary>
     internal partial class ListWithStringNextLinkResult : IJsonModel<ListWithStringNextLinkResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ListWithStringNextLinkResult"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.ListWithStringNextLinkResult"/> for deserialization. </summary>
         internal ListWithStringNextLinkResult()
         {
         }
@@ -25,47 +25,47 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ListWithStringNextLinkResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithStringNextLinkResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithStringNextLinkResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeListWithStringNextLinkResult(document.RootElement, options);
+                        return global::BasicTypeSpec.ListWithStringNextLinkResult.DeserializeListWithStringNextLinkResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ListWithStringNextLinkResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithStringNextLinkResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithStringNextLinkResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithStringNextLinkResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, BasicTypeSpecContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ListWithStringNextLinkResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithStringNextLinkResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ListWithStringNextLinkResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ListWithStringNextLinkResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ListWithStringNextLinkResult IPersistableModel<ListWithStringNextLinkResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ListWithStringNextLinkResult IPersistableModel<ListWithStringNextLinkResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ListWithStringNextLinkResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListWithStringNextLinkResult"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="global::BasicTypeSpec.ListWithStringNextLinkResult"/> from. </param>
         public static explicit operator ListWithStringNextLinkResult(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeListWithStringNextLinkResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return global::BasicTypeSpec.ListWithStringNextLinkResult.DeserializeListWithStringNextLinkResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace BasicTypeSpec
         void IJsonModel<ListWithStringNextLinkResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,16 +81,16 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithStringNextLinkResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithStringNextLinkResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ListWithStringNextLinkResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithStringNextLinkResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("things"u8);
             writer.WriteStartArray();
             foreach (ThingModel item in Things)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<ThingModel>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(Next))
@@ -98,7 +98,7 @@ namespace BasicTypeSpec
                 writer.WritePropertyName("next"u8);
                 writer.WriteStringValue(Next);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -117,26 +117,26 @@ namespace BasicTypeSpec
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ListWithStringNextLinkResult IJsonModel<ListWithStringNextLinkResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ListWithStringNextLinkResult IJsonModel<ListWithStringNextLinkResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ListWithStringNextLinkResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithStringNextLinkResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithStringNextLinkResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ListWithStringNextLinkResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithStringNextLinkResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeListWithStringNextLinkResult(document.RootElement, options);
+            return global::BasicTypeSpec.ListWithStringNextLinkResult.DeserializeListWithStringNextLinkResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ListWithStringNextLinkResult DeserializeListWithStringNextLinkResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -160,12 +160,12 @@ namespace BasicTypeSpec
                     next = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ListWithStringNextLinkResult(things ?? new ChangeTrackingList<ThingModel>(), next, additionalBinaryDataProperties);
+            return new ListWithStringNextLinkResult((things ?? new ChangeTrackingList<ThingModel>()), next, additionalBinaryDataProperties);
         }
     }
 }

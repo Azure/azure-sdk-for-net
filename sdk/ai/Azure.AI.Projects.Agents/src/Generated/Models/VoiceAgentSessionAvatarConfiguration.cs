@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Avatar settings accepted by the stable voice-agent WebSocket contract. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class VoiceAgentSessionAvatarConfiguration : VoiceAgentAvatarConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentSessionAvatarConfiguration"/>. </summary>

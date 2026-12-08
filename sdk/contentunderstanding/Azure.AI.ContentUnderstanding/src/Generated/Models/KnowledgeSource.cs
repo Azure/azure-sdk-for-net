@@ -12,7 +12,7 @@ namespace Azure.AI.ContentUnderstanding
 {
     /// <summary>
     /// Knowledge source.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="LabeledDataKnowledgeSource"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.ContentUnderstanding.LabeledDataKnowledgeSource"/>.
     /// </summary>
     public abstract partial class KnowledgeSource
     {

@@ -10,9 +10,9 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// Base model for a manual dispatch payload.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentInvocationsApiDispatchPayload"/> and <see cref="AgentResponsesApiDispatchPayload"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.AgentInvocationsApiDispatchPayload"/> and <see cref="Azure.AI.Projects.AgentResponsesApiDispatchPayload"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class RoutineDispatchPayload
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

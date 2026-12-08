@@ -13,7 +13,7 @@ namespace Azure.AI.Projects
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PendingUploadResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.PendingUploadResult"/>. </summary>
         /// <param name="blobReference"> Container-level read, write, list SAS. </param>
         /// <param name="pendingUploadId"> ID for this upload request. </param>
         internal PendingUploadResult(AIProjectBlobReference blobReference, string pendingUploadId)
@@ -22,7 +22,7 @@ namespace Azure.AI.Projects
             PendingUploadId = pendingUploadId;
         }
 
-        /// <summary> Initializes a new instance of <see cref="PendingUploadResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.PendingUploadResult"/>. </summary>
         /// <param name="blobReference"> Container-level read, write, list SAS. </param>
         /// <param name="pendingUploadId"> ID for this upload request. </param>
         /// <param name="version"> Version of asset to be created if user did not specify version when initially creating upload. </param>

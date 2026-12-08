@@ -21,7 +21,7 @@ namespace Azure.Search.Documents.Indexes.Models
         private SearchResourceEncryptionKey _encryptionKey;
         private bool _encryptionKeyIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="SearchIndexerSkillset"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchIndexerSkillset"/>. </summary>
         /// <param name="name"> The name of the skillset. </param>
         /// <param name="skills"> A list of skills in the skillset. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> or <paramref name="skills"/> is null. </exception>
@@ -34,7 +34,7 @@ namespace Azure.Search.Documents.Indexes.Models
             Skills = skills.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SearchIndexerSkillset"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchIndexerSkillset"/>. </summary>
         /// <param name="name"> The name of the skillset. </param>
         /// <param name="description"> The description of the skillset. </param>
         /// <param name="skills"> A list of skills in the skillset. </param>

@@ -16,7 +16,7 @@ namespace Azure.Analytics.PlanetaryComputer
     /// <summary> Geographic extent of a dataset expressed as a bounding box. </summary>
     public partial class StacItemBounds : IJsonModel<StacItemBounds>
     {
-        /// <summary> Initializes a new instance of <see cref="StacItemBounds"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacItemBounds"/> for deserialization. </summary>
         internal StacItemBounds()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual StacItemBounds PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacItemBounds>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<StacItemBounds>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeStacItemBounds(document.RootElement, options);
+                        return PlanetaryComputer.StacItemBounds.DeserializeStacItemBounds(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(StacItemBounds)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlanetaryComputer.StacItemBounds)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacItemBounds>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<StacItemBounds>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsPlanetaryComputerContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(StacItemBounds)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlanetaryComputer.StacItemBounds)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<StacItemBounds>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<StacItemBounds>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StacItemBounds IPersistableModel<StacItemBounds>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        StacItemBounds IPersistableModel<StacItemBounds>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<StacItemBounds>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="StacItemBounds"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PlanetaryComputer.StacItemBounds"/> from. </param>
         public static explicit operator StacItemBounds(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeStacItemBounds(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return PlanetaryComputer.StacItemBounds.DeserializeStacItemBounds(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.Analytics.PlanetaryComputer
         void IJsonModel<StacItemBounds>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,10 +81,10 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacItemBounds>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<StacItemBounds>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(StacItemBounds)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PlanetaryComputer.StacItemBounds)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("bounds"u8);
             writer.WriteStartArray();
@@ -93,7 +93,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 writer.WriteNumberValue(item);
             }
             writer.WriteEndArray();
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -112,26 +112,26 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StacItemBounds IJsonModel<StacItemBounds>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        StacItemBounds IJsonModel<StacItemBounds>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual StacItemBounds JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacItemBounds>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<StacItemBounds>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(StacItemBounds)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PlanetaryComputer.StacItemBounds)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeStacItemBounds(document.RootElement, options);
+            return PlanetaryComputer.StacItemBounds.DeserializeStacItemBounds(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static StacItemBounds DeserializeStacItemBounds(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -149,12 +149,12 @@ namespace Azure.Analytics.PlanetaryComputer
                     bounds = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new StacItemBounds(bounds ?? new ChangeTrackingList<float>(), additionalBinaryDataProperties);
+            return new StacItemBounds((bounds ?? new ChangeTrackingList<float>()), additionalBinaryDataProperties);
         }
     }
 }

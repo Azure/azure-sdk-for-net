@@ -27,8 +27,8 @@ namespace Encode._Array
 
         string IPersistableModel<CommaDelimitedArrayProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="commaDelimitedArrayProperty"> The <see cref="CommaDelimitedArrayProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(CommaDelimitedArrayProperty commaDelimitedArrayProperty) => throw null;
+        /// <param name="commaDelimitedArrayProperty"> The <see cref="_Array.CommaDelimitedArrayProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(CommaDelimitedArrayProperty commaDelimitedArrayProperty) => throw null;
 
         public static explicit operator CommaDelimitedArrayProperty(Response response) => throw null;
 

@@ -26,23 +26,23 @@ namespace Azure.Analytics.Purview.DataMap
             uri.Reset(_endpoint);
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/glossary", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (offset != null)
+            if ((offset != null))
             {
                 uri.AppendQuery("offset", TypeFormatters.ConvertToString(offset), true);
             }
-            if (sort != null)
+            if ((sort != null))
             {
                 uri.AppendQuery("sort", sort, true);
             }
-            if (ignoreTermsAndCategories != null)
+            if ((ignoreTermsAndCategories != null))
             {
                 uri.AppendQuery("ignoreTermsAndCategories", TypeFormatters.ConvertToString(ignoreTermsAndCategories), true);
             }
@@ -174,15 +174,15 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/glossary/category/", false);
             uri.AppendPath(categoryId, true);
             uri.AppendPath("/related", false);
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (offset != null)
+            if ((offset != null))
             {
                 uri.AppendQuery("offset", TypeFormatters.ConvertToString(offset), true);
             }
-            if (sort != null)
+            if ((sort != null))
             {
                 uri.AppendQuery("sort", sort, true);
             }
@@ -202,15 +202,15 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/glossary/category/", false);
             uri.AppendPath(categoryId, true);
             uri.AppendPath("/terms", false);
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (offset != null)
+            if ((offset != null))
             {
                 uri.AppendQuery("offset", TypeFormatters.ConvertToString(offset), true);
             }
-            if (sort != null)
+            if ((sort != null))
             {
                 uri.AppendQuery("sort", sort, true);
             }
@@ -228,7 +228,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.Reset(_endpoint);
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/glossary/term", false);
-            if (includeTermHierarchy != null)
+            if ((includeTermHierarchy != null))
             {
                 uri.AppendQuery("includeTermHierarchy", TypeFormatters.ConvertToString(includeTermHierarchy), true);
             }
@@ -249,7 +249,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/glossary/term/", false);
             uri.AppendPath(termId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -268,11 +268,11 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/glossary/term/", false);
             uri.AppendPath(termId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (includeTermHierarchy != null)
+            if ((includeTermHierarchy != null))
             {
                 uri.AppendQuery("includeTermHierarchy", TypeFormatters.ConvertToString(includeTermHierarchy), true);
             }
@@ -308,11 +308,11 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/glossary/term/", false);
             uri.AppendPath(termId, true);
             uri.AppendPath("/partial", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (includeTermHierarchy != null)
+            if ((includeTermHierarchy != null))
             {
                 uri.AppendQuery("includeTermHierarchy", TypeFormatters.ConvertToString(includeTermHierarchy), true);
             }
@@ -332,11 +332,11 @@ namespace Azure.Analytics.Purview.DataMap
             uri.Reset(_endpoint);
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/glossary/terms", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (includeTermHierarchy != null)
+            if ((includeTermHierarchy != null))
             {
                 uri.AppendQuery("includeTermHierarchy", TypeFormatters.ConvertToString(includeTermHierarchy), true);
             }
@@ -358,15 +358,15 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/glossary/terms/", false);
             uri.AppendPath(termId, true);
             uri.AppendPath("/assignedEntities", false);
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (offset != null)
+            if ((offset != null))
             {
                 uri.AppendQuery("offset", TypeFormatters.ConvertToString(offset), true);
             }
-            if (sort != null)
+            if ((sort != null))
             {
                 uri.AppendQuery("sort", sort, true);
             }
@@ -420,19 +420,19 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/glossary/terms/", false);
             uri.AppendPath(termId, true);
             uri.AppendPath("/related", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (offset != null)
+            if ((offset != null))
             {
                 uri.AppendQuery("offset", TypeFormatters.ConvertToString(offset), true);
             }
-            if (sort != null)
+            if ((sort != null))
             {
                 uri.AppendQuery("sort", sort, true);
             }
@@ -466,11 +466,11 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/glossary/", false);
             uri.AppendPath(glossaryId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (ignoreTermsAndCategories != null)
+            if ((ignoreTermsAndCategories != null))
             {
                 uri.AppendQuery("ignoreTermsAndCategories", TypeFormatters.ConvertToString(ignoreTermsAndCategories), true);
             }
@@ -506,15 +506,15 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/glossary/", false);
             uri.AppendPath(glossaryId, true);
             uri.AppendPath("/categories", false);
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (offset != null)
+            if ((offset != null))
             {
                 uri.AppendQuery("offset", TypeFormatters.ConvertToString(offset), true);
             }
-            if (sort != null)
+            if ((sort != null))
             {
                 uri.AppendQuery("sort", sort, true);
             }
@@ -534,15 +534,15 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/glossary/", false);
             uri.AppendPath(glossaryId, true);
             uri.AppendPath("/categories/headers", false);
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (offset != null)
+            if ((offset != null))
             {
                 uri.AppendQuery("offset", TypeFormatters.ConvertToString(offset), true);
             }
-            if (sort != null)
+            if ((sort != null))
             {
                 uri.AppendQuery("sort", sort, true);
             }
@@ -562,7 +562,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/glossary/", false);
             uri.AppendPath(glossaryId, true);
             uri.AppendPath("/detailed", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -582,11 +582,11 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/glossary/", false);
             uri.AppendPath(glossaryId, true);
             uri.AppendPath("/partial", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (ignoreTermsAndCategories != null)
+            if ((ignoreTermsAndCategories != null))
             {
                 uri.AppendQuery("ignoreTermsAndCategories", TypeFormatters.ConvertToString(ignoreTermsAndCategories), true);
             }
@@ -608,19 +608,19 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/glossary/", false);
             uri.AppendPath(glossaryId, true);
             uri.AppendPath("/terms", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (offset != null)
+            if ((offset != null))
             {
                 uri.AppendQuery("offset", TypeFormatters.ConvertToString(offset), true);
             }
-            if (sort != null)
+            if ((sort != null))
             {
                 uri.AppendQuery("sort", sort, true);
             }
@@ -640,15 +640,15 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/glossary/", false);
             uri.AppendPath(glossaryId, true);
             uri.AppendPath("/terms/headers", false);
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (offset != null)
+            if ((offset != null))
             {
                 uri.AppendQuery("offset", TypeFormatters.ConvertToString(offset), true);
             }
-            if (sort != null)
+            if ((sort != null))
             {
                 uri.AppendQuery("sort", sort, true);
             }

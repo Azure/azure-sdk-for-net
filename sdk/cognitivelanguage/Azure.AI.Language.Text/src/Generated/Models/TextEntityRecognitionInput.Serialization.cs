@@ -19,13 +19,13 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override AnalyzeTextInput PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TextEntityRecognitionInput>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TextEntityRecognitionInput>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTextEntityRecognitionInput(document.RootElement, options);
+                        return TextEntityRecognitionInput.DeserializeTextEntityRecognitionInput(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(TextEntityRecognitionInput)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TextEntityRecognitionInput>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TextEntityRecognitionInput>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.AI.Language.Text
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TextEntityRecognitionInput>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TextEntityRecognitionInput>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TextEntityRecognitionInput IPersistableModel<TextEntityRecognitionInput>.Create(BinaryData data, ModelReaderWriterOptions options) => (TextEntityRecognitionInput)PersistableModelCreateCore(data, options);
+        TextEntityRecognitionInput IPersistableModel<TextEntityRecognitionInput>.Create(BinaryData data, ModelReaderWriterOptions options) => ((TextEntityRecognitionInput)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TextEntityRecognitionInput>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.Language.Text
         void IJsonModel<TextEntityRecognitionInput>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TextEntityRecognitionInput>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TextEntityRecognitionInput>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TextEntityRecognitionInput)} does not support writing '{format}' format.");
             }
@@ -77,37 +77,37 @@ namespace Azure.AI.Language.Text
             if (Optional.IsDefined(TextInput))
             {
                 writer.WritePropertyName("analysisInput"u8);
-                writer.WriteObjectValue(TextInput, options);
+                writer.WriteObjectValue<MultiLanguageTextInput>(TextInput, options);
             }
             if (Optional.IsDefined(ActionContent))
             {
                 writer.WritePropertyName("parameters"u8);
-                writer.WriteObjectValue(ActionContent, options);
+                writer.WriteObjectValue<EntitiesActionContent>(ActionContent, options);
             }
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TextEntityRecognitionInput IJsonModel<TextEntityRecognitionInput>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (TextEntityRecognitionInput)JsonModelCreateCore(ref reader, options);
+        TextEntityRecognitionInput IJsonModel<TextEntityRecognitionInput>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((TextEntityRecognitionInput)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override AnalyzeTextInput JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TextEntityRecognitionInput>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TextEntityRecognitionInput>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TextEntityRecognitionInput)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTextEntityRecognitionInput(document.RootElement, options);
+            return TextEntityRecognitionInput.DeserializeTextEntityRecognitionInput(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TextEntityRecognitionInput DeserializeTextEntityRecognitionInput(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -124,7 +124,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("analysisInput"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -133,14 +133,14 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("parameters"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     actionContent = EntitiesActionContent.DeserializeEntitiesActionContent(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

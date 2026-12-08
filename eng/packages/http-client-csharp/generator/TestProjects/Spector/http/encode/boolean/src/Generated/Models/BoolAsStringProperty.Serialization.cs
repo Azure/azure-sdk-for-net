@@ -27,8 +27,8 @@ namespace Encode.Boolean._Property
 
         string IPersistableModel<BoolAsStringProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="boolAsStringProperty"> The <see cref="BoolAsStringProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(BoolAsStringProperty boolAsStringProperty) => throw null;
+        /// <param name="boolAsStringProperty"> The <see cref="_Property.BoolAsStringProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(BoolAsStringProperty boolAsStringProperty) => throw null;
 
         public static explicit operator BoolAsStringProperty(Response response) => throw null;
 

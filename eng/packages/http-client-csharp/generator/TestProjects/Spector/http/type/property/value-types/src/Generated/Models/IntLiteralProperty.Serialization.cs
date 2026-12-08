@@ -25,8 +25,8 @@ namespace _Type.Property.ValueTypes
 
         string IPersistableModel<IntLiteralProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="intLiteralProperty"> The <see cref="IntLiteralProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(IntLiteralProperty intLiteralProperty) => throw null;
+        /// <param name="intLiteralProperty"> The <see cref="ValueTypes.IntLiteralProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(IntLiteralProperty intLiteralProperty) => throw null;
 
         public static explicit operator IntLiteralProperty(Response response) => throw null;
 

@@ -27,8 +27,8 @@ namespace Encode.Bytes
 
         string IPersistableModel<Base64BytesProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="base64BytesProperty"> The <see cref="Base64BytesProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Base64BytesProperty base64BytesProperty) => throw null;
+        /// <param name="base64BytesProperty"> The <see cref="Bytes.Base64BytesProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Base64BytesProperty base64BytesProperty) => throw null;
 
         public static explicit operator Base64BytesProperty(Response response) => throw null;
 

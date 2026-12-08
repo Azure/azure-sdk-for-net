@@ -25,7 +25,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// The query parameters for vector and hybrid search queries.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.VectorizableImageBinaryQuery"/>, <see cref="Models.VectorizableImageUrlQuery"/>, <see cref="Models.VectorizableTextQuery"/>, and <see cref="Models.VectorizedQuery"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Models.VectorizableImageBinaryQuery"/>, <see cref="Azure.Search.Documents.Models.VectorizableImageUrlQuery"/>, <see cref="Azure.Search.Documents.Models.VectorizableTextQuery"/>, and <see cref="Azure.Search.Documents.Models.VectorizedQuery"/>.
         /// </summary>
         /// <param name="kNearestNeighborsCount"> Number of nearest neighbors to return as top hits. </param>
         /// <param name="fieldsRaw"> Vector Fields of type Collection(Edm.Single) to be included in the vector searched. </param>
@@ -56,7 +56,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// The threshold used for vector queries.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SearchScoreThreshold"/> and <see cref="Models.VectorSimilarityThreshold"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Models.SearchScoreThreshold"/> and <see cref="Azure.Search.Documents.Models.VectorSimilarityThreshold"/>.
         /// </summary>
         /// <param name="kind"> Type of threshold. </param>
         /// <returns> A new <see cref="Models.VectorThreshold"/> instance for mocking. </returns>
@@ -83,7 +83,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Base type for topic graph vector search options.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.BalancedVectorQueryTopicGraph"/>, <see cref="Models.DiverseVectorQueryTopicGraph"/>, and <see cref="Models.NoneVectorQueryTopicGraph"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Models.BalancedVectorQueryTopicGraph"/>, <see cref="Azure.Search.Documents.Models.DiverseVectorQueryTopicGraph"/>, and <see cref="Azure.Search.Documents.Models.NoneVectorQueryTopicGraph"/>.
         /// </summary>
         /// <param name="kind"> The kind of topic graph vector search to use. </param>
         /// <returns> A new <see cref="Models.VectorQueryTopicGraph"/> instance for mocking. </returns>
@@ -747,7 +747,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="synonymsList"> A series of synonym rules in the specified synonym map format. The rules must be separated by newlines. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your data when you want full assurance that no one, not even Microsoft, can decrypt your data. Once you have encrypted your data, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your data will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="etag"> The ETag of the synonym map. </param>
-        /// <returns> A new <see cref="Indexes.Models.SynonymMap"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SynonymMap"/> instance for mocking. </returns>
         public static SynonymMap SynonymMap(string name = default, IEnumerable<string> synonymsList = default, SearchResourceEncryptionKey encryptionKey = default, string etag = default)
         {
             synonymsList ??= new ChangeTrackingList<string>();
@@ -763,17 +763,17 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Abstract base type for data identities.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Indexes.Models.SearchIndexerDataNoneIdentity"/> and <see cref="Indexes.Models.SearchIndexerDataUserAssignedIdentity"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexerDataNoneIdentity"/> and <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexerDataUserAssignedIdentity"/>.
         /// </summary>
         /// <param name="odataType"> A URI fragment specifying the type of identity. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerDataIdentity"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerDataIdentity"/> instance for mocking. </returns>
         public static SearchIndexerDataIdentity SearchIndexerDataIdentity(string odataType = default)
         {
             return new UnknownSearchIndexerDataIdentity(odataType, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Clears the identity property of a datasource. </summary>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerDataNoneIdentity"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerDataNoneIdentity"/> instance for mocking. </returns>
         public static SearchIndexerDataNoneIdentity SearchIndexerDataNoneIdentity()
         {
             return new SearchIndexerDataNoneIdentity("#Microsoft.Azure.Search.DataNoneIdentity", additionalBinaryDataProperties: null);
@@ -782,7 +782,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Specifies the identity for a datasource to use. </summary>
         /// <param name="resourceId"> The fully qualified Azure resource Id of a user assigned managed identity typically in the form "/subscriptions/12345678-1234-1234-1234-1234567890ab/resourceGroups/rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId" that should have been assigned to the search service. </param>
         /// <param name="federatedIdentityClientId"> Multi-tenant User-Assigned Managed Identity Support: The client id of the multi-tentant App that has been configured to federate with the user-assigned managed identity. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerDataUserAssignedIdentity"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerDataUserAssignedIdentity"/> instance for mocking. </returns>
         public static SearchIndexerDataUserAssignedIdentity SearchIndexerDataUserAssignedIdentity(string resourceId = default, string federatedIdentityClientId = default)
         {
             return new SearchIndexerDataUserAssignedIdentity("#Microsoft.Azure.Search.DataUserAssignedIdentity", additionalBinaryDataProperties: null, resourceId, federatedIdentityClientId);
@@ -811,7 +811,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="oneLakeSecuritySource"> Identifies the Microsoft Fabric OneLake lakehouse that the index's documents originate from. Required when any field uses the 'oneLakeParentFolders' or 'oneLakeLakehouseId' permission filter. </param>
         /// <param name="fields"> The fields of the index. </param>
         /// <param name="etag"> The ETag of the index. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndex"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndex"/> instance for mocking. </returns>
         public static SearchIndex SearchIndex(string name, string description, GraphProfile graphProfile, IEnumerable<ScoringProfile> scoringProfiles, string defaultScoringProfile, CorsOptions corsOptions, IEnumerable<SearchSuggester> suggesters, IEnumerable<LexicalAnalyzer> analyzers, IEnumerable<LexicalTokenizer> tokenizers, IEnumerable<TokenFilter> tokenFilters, IEnumerable<CharFilter> charFilters, IEnumerable<LexicalNormalizer> normalizers, SearchResourceEncryptionKey encryptionKey, SimilarityAlgorithm similarity, SemanticSearch semanticSearch, VectorSearch vectorSearch, SearchIndexPermissionFilterOption? permissionFilterOption, bool? purviewEnabled, SharePointConnectorAppRegistration sharePointConnectorAppRegistration, OneLakeSecuritySource oneLakeSecuritySource = default, IEnumerable<SearchField> fields = default, string etag = default)
         {
             scoringProfiles ??= new ChangeTrackingList<ScoringProfile>();
@@ -875,7 +875,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="vectorEncodingFormat"> The encoding format to interpret the field contents. </param>
         /// <param name="synonymMapNames"> A list of the names of synonym maps to associate with this field. This option can be used only with searchable fields. Currently only one synonym map per field is supported. Assigning a synonym map to a field ensures that query terms targeting that field are expanded at query-time using the rules in the synonym map. This attribute can be changed on existing fields. Must be null or an empty collection for complex fields. </param>
         /// <param name="fields"> A list of sub-fields if this is a field of type Edm.ComplexType or Collection(Edm.ComplexType). Must be null or empty for simple fields. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchField"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchField"/> instance for mocking. </returns>
         public static SearchField SearchField(string name, SearchFieldDataType @type, bool? isKey, bool? isRetrievable, bool? isStored, bool? isSearchable, bool? isFilterable, bool? isSortable, bool? isFacetable, PermissionFilter? permissionFilter, bool? organizationAccessExpiration, bool? isSensitivityLabelId, bool? isSensitivityLabelName, bool? isSourceDocumentId, bool? sharepointSiteUrl, LexicalAnalyzerName? analyzerName, LexicalAnalyzerName? searchAnalyzerName, LexicalAnalyzerName? indexAnalyzerName, LexicalNormalizerName? normalizerName, int? vectorSearchDimensions, string vectorSearchProfileName, string topicGraphProfile, VectorEncodingFormat? vectorEncodingFormat = default, IEnumerable<string> synonymMapNames = default, IEnumerable<SearchField> fields = default)
         {
             synonymMapNames ??= new ChangeTrackingList<string>();
@@ -914,7 +914,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="kind"> Storage representation used by the graph index. </param>
         /// <param name="fields"> Logical graph roles mapped to physical, primitive, single-valued fields. All mapped fields must be retrievable, and mapped string fields must not use a normalizer. </param>
         /// <param name="provenanceIndexName"> Name of the source index from which graph provenance documents may be hydrated. Configured by the index administrator, not by query callers. </param>
-        /// <returns> A new <see cref="Indexes.Models.GraphProfile"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.GraphProfile"/> instance for mocking. </returns>
         public static GraphProfile GraphProfile(GraphProfileKind kind = default, GraphFieldMappings fields = default, string provenanceIndexName = default)
         {
             return new GraphProfile(kind, fields, provenanceIndexName, additionalBinaryDataProperties: null);
@@ -943,7 +943,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="graphNameField"> Graph-name string field qualifying canonical identities; must be filterable, facetable, and sortable. </param>
         /// <param name="subjectIdDisplayNameField"> Canonical subject display-name string field. </param>
         /// <param name="objectIdDisplayNameField"> Canonical object display-name string field. </param>
-        /// <returns> A new <see cref="Indexes.Models.GraphFieldMappings"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.GraphFieldMappings"/> instance for mocking. </returns>
         public static GraphFieldMappings GraphFieldMappings(string assertionIdField = default, string factIdField = default, string subjectField = default, string predicateField = default, string objectField = default, string objectStringField = default, string objectDoubleField = default, string objectBoolField = default, string objectDateTimeField = default, string subjectTypeField = default, string subjectIdField = default, string objectTypeField = default, string objectIdField = default, string confidenceField = default, string subjectConfidenceField = default, string predicateConfidenceField = default, string objectConfidenceField = default, string sourceChunkIdField = default, string sourceParentIdField = default, string graphNameField = default, string subjectIdDisplayNameField = default, string objectIdDisplayNameField = default)
         {
             return new GraphFieldMappings(
@@ -977,7 +977,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="textWeights"> Parameters that boost scoring based on text matches in certain index fields. </param>
         /// <param name="functions"> The collection of functions that influence the scoring of documents. </param>
         /// <param name="functionAggregation"> A value indicating how the results of individual scoring functions should be combined. Defaults to "Sum". Ignored if there are no scoring functions. </param>
-        /// <returns> A new <see cref="Indexes.Models.ScoringProfile"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ScoringProfile"/> instance for mocking. </returns>
         public static ScoringProfile ScoringProfile(string name = default, TextWeights textWeights = default, IEnumerable<ScoringFunction> functions = default, ScoringFunctionAggregation? functionAggregation = default)
         {
             functions ??= new ChangeTrackingList<ScoringFunction>();
@@ -987,7 +987,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Defines weights on index fields for which matches should boost scoring in search queries. </summary>
         /// <param name="weights"> The dictionary of per-field weights to boost document scoring. The keys are field names and the values are the weights for each field. </param>
-        /// <returns> A new <see cref="Indexes.Models.TextWeights"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.TextWeights"/> instance for mocking. </returns>
         public static TextWeights TextWeights(IDictionary<string, double> weights = default)
         {
             weights ??= new ChangeTrackingDictionary<string, double>();
@@ -1004,7 +1004,7 @@ namespace Azure.Search.Documents.Models
         /// </summary>
         /// <param name="interpolation"> A value indicating how boosting will be interpolated across document scores; defaults to "Linear". </param>
         /// <param name="parameters"> Optional parameters for seeded random scoring. Omit this property for request-scoped random ordering. </param>
-        /// <returns> A new <see cref="Indexes.Models.RandomScoringFunction"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.RandomScoringFunction"/> instance for mocking. </returns>
         public static RandomScoringFunction RandomScoringFunction(ScoringFunctionInterpolation? interpolation = default, RandomScoringParameters parameters = default)
         {
             return new RandomScoringFunction(interpolation, "random", additionalBinaryDataProperties: null, parameters);
@@ -1012,7 +1012,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Provides parameter values to a random scoring function. </summary>
         /// <param name="seedParameter"> The name of the scoring parameter that supplies a signed 64-bit seed at query time. </param>
-        /// <returns> A new <see cref="Indexes.Models.RandomScoringParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.RandomScoringParameters"/> instance for mocking. </returns>
         public static RandomScoringParameters RandomScoringParameters(string seedParameter = default)
         {
             return new RandomScoringParameters(seedParameter, additionalBinaryDataProperties: null);
@@ -1021,7 +1021,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Provides parameter values to a distance scoring function. </summary>
         /// <param name="referencePointParameter"> The name of the parameter passed in search queries to specify the reference location. </param>
         /// <param name="boostingDistance"> The distance in kilometers from the reference location where the boosting range ends. </param>
-        /// <returns> A new <see cref="Indexes.Models.DistanceScoringParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.DistanceScoringParameters"/> instance for mocking. </returns>
         public static DistanceScoringParameters DistanceScoringParameters(string referencePointParameter = default, double boostingDistance = default)
         {
             return new DistanceScoringParameters(referencePointParameter, boostingDistance, additionalBinaryDataProperties: null);
@@ -1029,7 +1029,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Provides parameter values to a freshness scoring function. </summary>
         /// <param name="boostingDuration"> The expiration period after which boosting will stop for a particular document. </param>
-        /// <returns> A new <see cref="Indexes.Models.FreshnessScoringParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.FreshnessScoringParameters"/> instance for mocking. </returns>
         public static FreshnessScoringParameters FreshnessScoringParameters(TimeSpan boostingDuration = default)
         {
             return new FreshnessScoringParameters(boostingDuration, additionalBinaryDataProperties: null);
@@ -1039,7 +1039,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="boostingRangeStart"> The field value at which boosting starts. </param>
         /// <param name="boostingRangeEnd"> The field value at which boosting ends. </param>
         /// <param name="shouldBoostBeyondRangeByConstant"> A value indicating whether to apply a constant boost for field values beyond the range end value; default is false. </param>
-        /// <returns> A new <see cref="Indexes.Models.MagnitudeScoringParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.MagnitudeScoringParameters"/> instance for mocking. </returns>
         public static MagnitudeScoringParameters MagnitudeScoringParameters(double boostingRangeStart = default, double boostingRangeEnd = default, bool? shouldBoostBeyondRangeByConstant = default)
         {
             return new MagnitudeScoringParameters(boostingRangeStart, boostingRangeEnd, shouldBoostBeyondRangeByConstant, additionalBinaryDataProperties: null);
@@ -1047,7 +1047,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Provides parameter values to a tag scoring function. </summary>
         /// <param name="tagsParameter"> The name of the parameter passed in search queries to specify the list of tags to compare against the target field. </param>
-        /// <returns> A new <see cref="Indexes.Models.TagScoringParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.TagScoringParameters"/> instance for mocking. </returns>
         public static TagScoringParameters TagScoringParameters(string tagsParameter = default)
         {
             return new TagScoringParameters(tagsParameter, additionalBinaryDataProperties: null);
@@ -1056,7 +1056,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Defines options to control Cross-Origin Resource Sharing (CORS) for an index. </summary>
         /// <param name="allowedOrigins"> The list of origins from which JavaScript code will be granted access to your index. Can contain a list of hosts of the form {protocol}://{fully-qualified-domain-name}[:{port#}], or a single '*' to allow all origins (not recommended). </param>
         /// <param name="maxAgeInSeconds"> The duration for which browsers should cache CORS preflight responses. Defaults to 5 minutes. </param>
-        /// <returns> A new <see cref="Indexes.Models.CorsOptions"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.CorsOptions"/> instance for mocking. </returns>
         public static CorsOptions CorsOptions(IEnumerable<string> allowedOrigins = default, long? maxAgeInSeconds = default)
         {
             allowedOrigins ??= new ChangeTrackingList<string>();
@@ -1067,7 +1067,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Defines how the Suggest API should apply to a group of fields in the index. </summary>
         /// <param name="name"> The name of the suggester. </param>
         /// <param name="sourceFields"> The list of field names to which the suggester applies. Each field must be searchable. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchSuggester"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchSuggester"/> instance for mocking. </returns>
         public static SearchSuggester SearchSuggester(string name = default, IEnumerable<string> sourceFields = default)
         {
             sourceFields ??= new ChangeTrackingList<string>();
@@ -1080,7 +1080,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="tokenizerName"> The name of the tokenizer to use to divide continuous text into a sequence of tokens, such as breaking a sentence into words. </param>
         /// <param name="tokenFilters"> A list of token filters used to filter out or modify the tokens generated by a tokenizer. For example, you can specify a lowercase filter that converts all characters to lowercase. The filters are run in the order in which they are listed. </param>
         /// <param name="charFilters"> A list of character filters used to prepare input text before it is processed by the tokenizer. For instance, they can replace certain characters or symbols. The filters are run in the order in which they are listed. </param>
-        /// <returns> A new <see cref="Indexes.Models.CustomAnalyzer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.CustomAnalyzer"/> instance for mocking. </returns>
         public static CustomAnalyzer CustomAnalyzer(string name = default, LexicalTokenizerName tokenizerName = default, IEnumerable<TokenFilterName> tokenFilters = default, IEnumerable<string> charFilters = default)
         {
             tokenFilters ??= new ChangeTrackingList<TokenFilterName>();
@@ -1101,7 +1101,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="pattern"> A regular expression pattern to match token separators. Default is an expression that matches one or more non-word characters. </param>
         /// <param name="flagsInternal"> Regular expression flags, specified as a '|' separated string of RegexFlags values. </param>
         /// <param name="stopwords"> A list of stopwords. </param>
-        /// <returns> A new <see cref="Indexes.Models.PatternAnalyzer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.PatternAnalyzer"/> instance for mocking. </returns>
         public static PatternAnalyzer PatternAnalyzer(string name = default, bool? lowerCaseTerms = default, string pattern = default, string flagsInternal = default, IEnumerable<string> stopwords = default)
         {
             stopwords ??= new ChangeTrackingList<string>();
@@ -1120,7 +1120,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the analyzer. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="maxTokenLength"> The maximum token length. Default is 255. Tokens longer than the maximum length are split. The maximum token length that can be used is 300 characters. </param>
         /// <param name="stopwords"> A list of stopwords. </param>
-        /// <returns> A new <see cref="Indexes.Models.LuceneStandardAnalyzer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.LuceneStandardAnalyzer"/> instance for mocking. </returns>
         public static LuceneStandardAnalyzer LuceneStandardAnalyzer(string name = default, int? maxTokenLength = default, IEnumerable<string> stopwords = default)
         {
             stopwords ??= new ChangeTrackingList<string>();
@@ -1131,7 +1131,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Divides text at non-letters; Applies the lowercase and stopword token filters. This analyzer is implemented using Apache Lucene. </summary>
         /// <param name="name"> The name of the analyzer. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="stopwords"> A list of stopwords. </param>
-        /// <returns> A new <see cref="Indexes.Models.StopAnalyzer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.StopAnalyzer"/> instance for mocking. </returns>
         public static StopAnalyzer StopAnalyzer(string name = default, IEnumerable<string> stopwords = default)
         {
             stopwords ??= new ChangeTrackingList<string>();
@@ -1142,7 +1142,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Grammar-based tokenizer that is suitable for processing most European-language documents. This tokenizer is implemented using Apache Lucene. </summary>
         /// <param name="name"> The name of the tokenizer. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="maxTokenLength"> The maximum token length. Default is 255. Tokens longer than the maximum length are split. The maximum token length that can be used is 300 characters. </param>
-        /// <returns> A new <see cref="Indexes.Models.ClassicTokenizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ClassicTokenizer"/> instance for mocking. </returns>
         public static ClassicTokenizer ClassicTokenizer(string name = default, int? maxTokenLength = default)
         {
             return new ClassicTokenizer("#Microsoft.Azure.Search.ClassicTokenizer", name, additionalBinaryDataProperties: null, maxTokenLength);
@@ -1153,7 +1153,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="minGram"> The minimum n-gram length. Default is 1. Maximum is 300. Must be less than the value of maxGram. </param>
         /// <param name="maxGram"> The maximum n-gram length. Default is 2. Maximum is 300. </param>
         /// <param name="tokenChars"> Character classes to keep in the tokens. </param>
-        /// <returns> A new <see cref="Indexes.Models.EdgeNGramTokenizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.EdgeNGramTokenizer"/> instance for mocking. </returns>
         public static EdgeNGramTokenizer EdgeNGramTokenizer(string name = default, int? minGram = default, int? maxGram = default, IEnumerable<TokenCharacterKind> tokenChars = default)
         {
             tokenChars ??= new ChangeTrackingList<TokenCharacterKind>();
@@ -1170,7 +1170,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Emits the entire input as a single token. This tokenizer is implemented using Apache Lucene. </summary>
         /// <param name="name"> The name of the tokenizer. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="bufferSize"> The read buffer size in bytes. Default is 256. </param>
-        /// <returns> A new <see cref="Indexes.Models.KeywordTokenizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KeywordTokenizer"/> instance for mocking. </returns>
         public static KeywordTokenizer KeywordTokenizer(string name = default, int? bufferSize = default)
         {
             return new KeywordTokenizer("#Microsoft.Azure.Search.KeywordTokenizer", name, additionalBinaryDataProperties: null, bufferSize);
@@ -1181,7 +1181,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="maxTokenLength"> The maximum token length. Tokens longer than the maximum length are split. Maximum token length that can be used is 300 characters. Tokens longer than 300 characters are first split into tokens of length 300 and then each of those tokens is split based on the max token length set. Default is 255. </param>
         /// <param name="isSearchTokenizer"> A value indicating how the tokenizer is used. Set to true if used as the search tokenizer, set to false if used as the indexing tokenizer. Default is false. </param>
         /// <param name="language"> The language to use. The default is English. </param>
-        /// <returns> A new <see cref="Indexes.Models.MicrosoftLanguageTokenizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.MicrosoftLanguageTokenizer"/> instance for mocking. </returns>
         public static MicrosoftLanguageTokenizer MicrosoftLanguageTokenizer(string name = default, int? maxTokenLength = default, bool? isSearchTokenizer = default, MicrosoftTokenizerLanguage? language = default)
         {
             return new MicrosoftLanguageTokenizer(
@@ -1198,7 +1198,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="maxTokenLength"> The maximum token length. Tokens longer than the maximum length are split. Maximum token length that can be used is 300 characters. Tokens longer than 300 characters are first split into tokens of length 300 and then each of those tokens is split based on the max token length set. Default is 255. </param>
         /// <param name="isSearchTokenizer"> A value indicating how the tokenizer is used. Set to true if used as the search tokenizer, set to false if used as the indexing tokenizer. Default is false. </param>
         /// <param name="language"> The language to use. The default is English. </param>
-        /// <returns> A new <see cref="Indexes.Models.MicrosoftLanguageStemmingTokenizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.MicrosoftLanguageStemmingTokenizer"/> instance for mocking. </returns>
         public static MicrosoftLanguageStemmingTokenizer MicrosoftLanguageStemmingTokenizer(string name = default, int? maxTokenLength = default, bool? isSearchTokenizer = default, MicrosoftStemmingTokenizerLanguage? language = default)
         {
             return new MicrosoftLanguageStemmingTokenizer(
@@ -1215,7 +1215,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="minGram"> The minimum n-gram length. Default is 1. Maximum is 300. Must be less than the value of maxGram. </param>
         /// <param name="maxGram"> The maximum n-gram length. Default is 2. Maximum is 300. </param>
         /// <param name="tokenChars"> Character classes to keep in the tokens. </param>
-        /// <returns> A new <see cref="Indexes.Models.NGramTokenizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.NGramTokenizer"/> instance for mocking. </returns>
         public static NGramTokenizer NGramTokenizer(string name = default, int? minGram = default, int? maxGram = default, IEnumerable<TokenCharacterKind> tokenChars = default)
         {
             tokenChars ??= new ChangeTrackingList<TokenCharacterKind>();
@@ -1236,7 +1236,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="maxTokenLength"> The maximum token length. Default and maximum is 300. </param>
         /// <param name="reverseTokenOrder"> A value indicating whether to generate tokens in reverse order. Default is false. </param>
         /// <param name="numberOfTokensToSkip"> The number of initial tokens to skip. Default is 0. </param>
-        /// <returns> A new <see cref="Indexes.Models.PathHierarchyTokenizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.PathHierarchyTokenizer"/> instance for mocking. </returns>
         public static PathHierarchyTokenizer PathHierarchyTokenizer(string name = default, char? delimiter = default, char? replacement = default, int? maxTokenLength = default, bool? reverseTokenOrder = default, int? numberOfTokensToSkip = default)
         {
             return new PathHierarchyTokenizer(
@@ -1255,7 +1255,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="pattern"> A regular expression pattern to match token separators. Default is an expression that matches one or more non-word characters. </param>
         /// <param name="flagsInternal"> Regular expression flags, specified as a '|' separated string of RegexFlags values. </param>
         /// <param name="group"> The zero-based ordinal of the matching group in the regular expression pattern to extract into tokens. Use -1 if you want to use the entire pattern to split the input into tokens, irrespective of matching groups. Default is -1. </param>
-        /// <returns> A new <see cref="Indexes.Models.PatternTokenizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.PatternTokenizer"/> instance for mocking. </returns>
         public static PatternTokenizer PatternTokenizer(string name = default, string pattern = default, string flagsInternal = default, int? @group = default)
         {
             return new PatternTokenizer(
@@ -1270,7 +1270,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Breaks text following the Unicode Text Segmentation rules. This tokenizer is implemented using Apache Lucene. </summary>
         /// <param name="name"> The name of the tokenizer. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="maxTokenLength"> The maximum token length. Default is 255. Tokens longer than the maximum length are split. The maximum token length that can be used is 300 characters. </param>
-        /// <returns> A new <see cref="Indexes.Models.LuceneStandardTokenizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.LuceneStandardTokenizer"/> instance for mocking. </returns>
         public static LuceneStandardTokenizer LuceneStandardTokenizer(string name = default, int? maxTokenLength = default)
         {
             return new LuceneStandardTokenizer("#Microsoft.Azure.Search.StandardTokenizerV2", name, additionalBinaryDataProperties: null, maxTokenLength);
@@ -1279,7 +1279,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Tokenizes urls and emails as one token. This tokenizer is implemented using Apache Lucene. </summary>
         /// <param name="name"> The name of the tokenizer. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="maxTokenLength"> The maximum token length. Default is 255. Tokens longer than the maximum length are split. The maximum token length that can be used is 300 characters. </param>
-        /// <returns> A new <see cref="Indexes.Models.UaxUrlEmailTokenizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.UaxUrlEmailTokenizer"/> instance for mocking. </returns>
         public static UaxUrlEmailTokenizer UaxUrlEmailTokenizer(string name = default, int? maxTokenLength = default)
         {
             return new UaxUrlEmailTokenizer("#Microsoft.Azure.Search.UaxUrlEmailTokenizer", name, additionalBinaryDataProperties: null, maxTokenLength);
@@ -1288,7 +1288,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Converts alphabetic, numeric, and symbolic Unicode characters which are not in the first 127 ASCII characters (the "Basic Latin" Unicode block) into their ASCII equivalents, if such equivalents exist. This token filter is implemented using Apache Lucene. </summary>
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="preserveOriginal"> A value indicating whether the original token will be kept. Default is false. </param>
-        /// <returns> A new <see cref="Indexes.Models.AsciiFoldingTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AsciiFoldingTokenFilter"/> instance for mocking. </returns>
         public static AsciiFoldingTokenFilter AsciiFoldingTokenFilter(string name = default, bool? preserveOriginal = default)
         {
             return new AsciiFoldingTokenFilter("#Microsoft.Azure.Search.AsciiFoldingTokenFilter", name, additionalBinaryDataProperties: null, preserveOriginal);
@@ -1298,7 +1298,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="ignoreScripts"> The scripts to ignore. </param>
         /// <param name="outputUnigrams"> A value indicating whether to output both unigrams and bigrams (if true), or just bigrams (if false). Default is false. </param>
-        /// <returns> A new <see cref="Indexes.Models.CjkBigramTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.CjkBigramTokenFilter"/> instance for mocking. </returns>
         public static CjkBigramTokenFilter CjkBigramTokenFilter(string name = default, IEnumerable<CjkBigramTokenFilterScripts> ignoreScripts = default, bool? outputUnigrams = default)
         {
             ignoreScripts ??= new ChangeTrackingList<CjkBigramTokenFilterScripts>();
@@ -1311,7 +1311,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="commonWords"> The set of common words. </param>
         /// <param name="ignoreCase"> A value indicating whether common words matching will be case insensitive. Default is false. </param>
         /// <param name="useQueryMode"> A value that indicates whether the token filter is in query mode. When in query mode, the token filter generates bigrams and then removes common words and single terms followed by a common word. Default is false. </param>
-        /// <returns> A new <see cref="Indexes.Models.CommonGramTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.CommonGramTokenFilter"/> instance for mocking. </returns>
         public static CommonGramTokenFilter CommonGramTokenFilter(string name = default, IEnumerable<string> commonWords = default, bool? ignoreCase = default, bool? useQueryMode = default)
         {
             commonWords ??= new ChangeTrackingList<string>();
@@ -1332,7 +1332,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="minSubwordSize"> The minimum subword size. Only subwords longer than this are outputted. Default is 2. Maximum is 300. </param>
         /// <param name="maxSubwordSize"> The maximum subword size. Only subwords shorter than this are outputted. Default is 15. Maximum is 300. </param>
         /// <param name="onlyLongestMatch"> A value indicating whether to add only the longest matching subword to the output. Default is false. </param>
-        /// <returns> A new <see cref="Indexes.Models.DictionaryDecompounderTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.DictionaryDecompounderTokenFilter"/> instance for mocking. </returns>
         public static DictionaryDecompounderTokenFilter DictionaryDecompounderTokenFilter(string name = default, IEnumerable<string> wordList = default, int? minWordSize = default, int? minSubwordSize = default, int? maxSubwordSize = default, bool? onlyLongestMatch = default)
         {
             wordList ??= new ChangeTrackingList<string>();
@@ -1351,7 +1351,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Removes elisions. For example, "l'avion" (the plane) will be converted to "avion" (plane). This token filter is implemented using Apache Lucene. </summary>
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="articles"> The set of articles to remove. </param>
-        /// <returns> A new <see cref="Indexes.Models.ElisionTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ElisionTokenFilter"/> instance for mocking. </returns>
         public static ElisionTokenFilter ElisionTokenFilter(string name = default, IEnumerable<string> articles = default)
         {
             articles ??= new ChangeTrackingList<string>();
@@ -1363,7 +1363,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="keepWords"> The list of words to keep. </param>
         /// <param name="lowerCaseKeepWords"> A value indicating whether to lower case all words first. Default is false. </param>
-        /// <returns> A new <see cref="Indexes.Models.KeepTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KeepTokenFilter"/> instance for mocking. </returns>
         public static KeepTokenFilter KeepTokenFilter(string name = default, IEnumerable<string> keepWords = default, bool? lowerCaseKeepWords = default)
         {
             keepWords ??= new ChangeTrackingList<string>();
@@ -1375,7 +1375,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="keywords"> A list of words to mark as keywords. </param>
         /// <param name="ignoreCase"> A value indicating whether to ignore case. If true, all words are converted to lower case first. Default is false. </param>
-        /// <returns> A new <see cref="Indexes.Models.KeywordMarkerTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KeywordMarkerTokenFilter"/> instance for mocking. </returns>
         public static KeywordMarkerTokenFilter KeywordMarkerTokenFilter(string name = default, IEnumerable<string> keywords = default, bool? ignoreCase = default)
         {
             keywords ??= new ChangeTrackingList<string>();
@@ -1387,7 +1387,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="minLength"> The minimum length in characters. Default is 0. Maximum is 300. Must be less than the value of max. </param>
         /// <param name="maxLength"> The maximum length in characters. Default and maximum is 300. </param>
-        /// <returns> A new <see cref="Indexes.Models.LengthTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.LengthTokenFilter"/> instance for mocking. </returns>
         public static LengthTokenFilter LengthTokenFilter(string name = default, int? minLength = default, int? maxLength = default)
         {
             return new LengthTokenFilter("#Microsoft.Azure.Search.LengthTokenFilter", name, additionalBinaryDataProperties: null, minLength, maxLength);
@@ -1397,7 +1397,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="maxTokenCount"> The maximum number of tokens to produce. Default is 1. </param>
         /// <param name="consumeAllTokens"> A value indicating whether all tokens from the input must be consumed even if maxTokenCount is reached. Default is false. </param>
-        /// <returns> A new <see cref="Indexes.Models.LimitTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.LimitTokenFilter"/> instance for mocking. </returns>
         public static LimitTokenFilter LimitTokenFilter(string name = default, int? maxTokenCount = default, bool? consumeAllTokens = default)
         {
             return new LimitTokenFilter("#Microsoft.Azure.Search.LimitTokenFilter", name, additionalBinaryDataProperties: null, maxTokenCount, consumeAllTokens);
@@ -1407,7 +1407,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="minGram"> The minimum n-gram length. Default is 1. Must be less than the value of maxGram. </param>
         /// <param name="maxGram"> The maximum n-gram length. Default is 2. </param>
-        /// <returns> A new <see cref="Indexes.Models.NGramTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.NGramTokenFilter"/> instance for mocking. </returns>
         public static NGramTokenFilter NGramTokenFilter(string name = default, int? minGram = default, int? maxGram = default)
         {
             return new NGramTokenFilter("#Microsoft.Azure.Search.NGramTokenFilter", name, additionalBinaryDataProperties: null, minGram, maxGram);
@@ -1417,7 +1417,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="patterns"> A list of patterns to match against each token. </param>
         /// <param name="preserveOriginal"> A value indicating whether to return the original token even if one of the patterns matches. Default is true. </param>
-        /// <returns> A new <see cref="Indexes.Models.PatternCaptureTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.PatternCaptureTokenFilter"/> instance for mocking. </returns>
         public static PatternCaptureTokenFilter PatternCaptureTokenFilter(string name = default, IEnumerable<string> patterns = default, bool? preserveOriginal = default)
         {
             patterns ??= new ChangeTrackingList<string>();
@@ -1429,7 +1429,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="pattern"> A regular expression pattern. </param>
         /// <param name="replacement"> The replacement text. </param>
-        /// <returns> A new <see cref="Indexes.Models.PatternReplaceTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.PatternReplaceTokenFilter"/> instance for mocking. </returns>
         public static PatternReplaceTokenFilter PatternReplaceTokenFilter(string name = default, string pattern = default, string replacement = default)
         {
             return new PatternReplaceTokenFilter("#Microsoft.Azure.Search.PatternReplaceTokenFilter", name, additionalBinaryDataProperties: null, pattern, replacement);
@@ -1439,7 +1439,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="encoder"> The phonetic encoder to use. Default is "metaphone". </param>
         /// <param name="replaceOriginalTokens"> A value indicating whether encoded tokens should replace original tokens. If false, encoded tokens are added as synonyms. Default is true. </param>
-        /// <returns> A new <see cref="Indexes.Models.PhoneticTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.PhoneticTokenFilter"/> instance for mocking. </returns>
         public static PhoneticTokenFilter PhoneticTokenFilter(string name = default, PhoneticEncoder? encoder = default, bool? replaceOriginalTokens = default)
         {
             return new PhoneticTokenFilter("#Microsoft.Azure.Search.PhoneticTokenFilter", name, additionalBinaryDataProperties: null, encoder, replaceOriginalTokens);
@@ -1453,7 +1453,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="outputUnigramsIfNoShingles"> A value indicating whether to output unigrams for those times when no shingles are available. This property takes precedence when outputUnigrams is set to false. Default is false. </param>
         /// <param name="tokenSeparator"> The string to use when joining adjacent tokens to form a shingle. Default is a single space (" "). </param>
         /// <param name="filterToken"> The string to insert for each position at which there is no token. Default is an underscore ("_"). </param>
-        /// <returns> A new <see cref="Indexes.Models.ShingleTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ShingleTokenFilter"/> instance for mocking. </returns>
         public static ShingleTokenFilter ShingleTokenFilter(string name = default, int? maxShingleSize = default, int? minShingleSize = default, bool? outputUnigrams = default, bool? outputUnigramsIfNoShingles = default, string tokenSeparator = default, string filterToken = default)
         {
             return new ShingleTokenFilter(
@@ -1471,7 +1471,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> A filter that stems words using a Snowball-generated stemmer. This token filter is implemented using Apache Lucene. </summary>
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="language"> The language to use. </param>
-        /// <returns> A new <see cref="Indexes.Models.SnowballTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SnowballTokenFilter"/> instance for mocking. </returns>
         public static SnowballTokenFilter SnowballTokenFilter(string name = default, SnowballTokenFilterLanguage language = default)
         {
             return new SnowballTokenFilter("#Microsoft.Azure.Search.SnowballTokenFilter", name, additionalBinaryDataProperties: null, language);
@@ -1480,7 +1480,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Language specific stemming filter. This token filter is implemented using Apache Lucene. See https://learn.microsoft.com/rest/api/searchservice/Custom-analyzers-in-Azure-Search#TokenFilters. </summary>
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="language"> The language to use. </param>
-        /// <returns> A new <see cref="Indexes.Models.StemmerTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.StemmerTokenFilter"/> instance for mocking. </returns>
         public static StemmerTokenFilter StemmerTokenFilter(string name = default, StemmerTokenFilterLanguage language = default)
         {
             return new StemmerTokenFilter("#Microsoft.Azure.Search.StemmerTokenFilter", name, additionalBinaryDataProperties: null, language);
@@ -1489,7 +1489,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Provides the ability to override other stemming filters with custom dictionary-based stemming. Any dictionary-stemmed terms will be marked as keywords so that they will not be stemmed with stemmers down the chain. Must be placed before any stemming filters. This token filter is implemented using Apache Lucene. See http://lucene.apache.org/core/4_10_3/analyzers-common/org/apache/lucene/analysis/miscellaneous/StemmerOverrideFilter.html. </summary>
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="rules"> A list of stemming rules in the following format: "word =&gt; stem", for example: "ran =&gt; run". </param>
-        /// <returns> A new <see cref="Indexes.Models.StemmerOverrideTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.StemmerOverrideTokenFilter"/> instance for mocking. </returns>
         public static StemmerOverrideTokenFilter StemmerOverrideTokenFilter(string name = default, IEnumerable<string> rules = default)
         {
             rules ??= new ChangeTrackingList<string>();
@@ -1503,7 +1503,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="stopwordsList"> A predefined list of stopwords to use. This property and the stopwords property cannot both be set. Default is English. </param>
         /// <param name="ignoreCase"> A value indicating whether to ignore case. If true, all words are converted to lower case first. Default is false. </param>
         /// <param name="removeTrailingStopWords"> A value indicating whether to ignore the last search term if it's a stop word. Default is true. </param>
-        /// <returns> A new <see cref="Indexes.Models.StopwordsTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.StopwordsTokenFilter"/> instance for mocking. </returns>
         public static StopwordsTokenFilter StopwordsTokenFilter(string name = default, IEnumerable<string> stopwords = default, StopwordsList? stopwordsList = default, bool? ignoreCase = default, bool? removeTrailingStopWords = default)
         {
             stopwords ??= new ChangeTrackingList<string>();
@@ -1523,7 +1523,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="synonyms"> A list of synonyms in following one of two formats: 1. incredible, unbelievable, fabulous =&gt; amazing - all terms on the left side of =&gt; symbol will be replaced with all terms on its right side; 2. incredible, unbelievable, fabulous, amazing - comma separated list of equivalent words. Set the expand option to change how this list is interpreted. </param>
         /// <param name="ignoreCase"> A value indicating whether to case-fold input for matching. Default is false. </param>
         /// <param name="expand"> A value indicating whether all words in the list of synonyms (if =&gt; notation is not used) will map to one another. If true, all words in the list of synonyms (if =&gt; notation is not used) will map to one another. The following list: incredible, unbelievable, fabulous, amazing is equivalent to: incredible, unbelievable, fabulous, amazing =&gt; incredible, unbelievable, fabulous, amazing. If false, the following list: incredible, unbelievable, fabulous, amazing will be equivalent to: incredible, unbelievable, fabulous, amazing =&gt; incredible. Default is true. </param>
-        /// <returns> A new <see cref="Indexes.Models.SynonymTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SynonymTokenFilter"/> instance for mocking. </returns>
         public static SynonymTokenFilter SynonymTokenFilter(string name = default, IEnumerable<string> synonyms = default, bool? ignoreCase = default, bool? expand = default)
         {
             synonyms ??= new ChangeTrackingList<string>();
@@ -1540,7 +1540,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Truncates the terms to a specific length. This token filter is implemented using Apache Lucene. </summary>
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="length"> The length at which terms will be truncated. Default and maximum is 300. </param>
-        /// <returns> A new <see cref="Indexes.Models.TruncateTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.TruncateTokenFilter"/> instance for mocking. </returns>
         public static TruncateTokenFilter TruncateTokenFilter(string name = default, int? length = default)
         {
             return new TruncateTokenFilter("#Microsoft.Azure.Search.TruncateTokenFilter", name, additionalBinaryDataProperties: null, length);
@@ -1549,7 +1549,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Filters out tokens with same text as the previous token. This token filter is implemented using Apache Lucene. </summary>
         /// <param name="name"> The name of the token filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="onlyOnSamePosition"> A value indicating whether to remove duplicates only at the same position. Default is false. </param>
-        /// <returns> A new <see cref="Indexes.Models.UniqueTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.UniqueTokenFilter"/> instance for mocking. </returns>
         public static UniqueTokenFilter UniqueTokenFilter(string name = default, bool? onlyOnSamePosition = default)
         {
             return new UniqueTokenFilter("#Microsoft.Azure.Search.UniqueTokenFilter", name, additionalBinaryDataProperties: null, onlyOnSamePosition);
@@ -1567,7 +1567,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="splitOnNumerics"> A value indicating whether to split on numbers. For example, if this is set to true, "Azure1Search" becomes "Azure" "1" "Search". Default is true. </param>
         /// <param name="stemEnglishPossessive"> A value indicating whether to remove trailing "'s" for each subword. Default is true. </param>
         /// <param name="protectedWords"> A list of tokens to protect from being delimited. </param>
-        /// <returns> A new <see cref="Indexes.Models.WordDelimiterTokenFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.WordDelimiterTokenFilter"/> instance for mocking. </returns>
         public static WordDelimiterTokenFilter WordDelimiterTokenFilter(string name = default, bool? generateWordParts = default, bool? generateNumberParts = default, bool? catenateWords = default, bool? catenateNumbers = default, bool? catenateAll = default, bool? splitOnCaseChange = default, bool? preserveOriginal = default, bool? splitOnNumerics = default, bool? stemEnglishPossessive = default, IEnumerable<string> protectedWords = default)
         {
             protectedWords ??= new ChangeTrackingList<string>();
@@ -1591,7 +1591,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> A character filter that applies mappings defined with the mappings option. Matching is greedy (longest pattern matching at a given point wins). Replacement is allowed to be the empty string. This character filter is implemented using Apache Lucene. </summary>
         /// <param name="name"> The name of the char filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="mappings"> A list of mappings of the following format: "a=&gt;b" (all occurrences of the character "a" will be replaced with character "b"). </param>
-        /// <returns> A new <see cref="Indexes.Models.MappingCharFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.MappingCharFilter"/> instance for mocking. </returns>
         public static MappingCharFilter MappingCharFilter(string name = default, IEnumerable<string> mappings = default)
         {
             mappings ??= new ChangeTrackingList<string>();
@@ -1603,7 +1603,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the char filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="pattern"> A regular expression pattern. </param>
         /// <param name="replacement"> The replacement text. </param>
-        /// <returns> A new <see cref="Indexes.Models.PatternReplaceCharFilter"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.PatternReplaceCharFilter"/> instance for mocking. </returns>
         public static PatternReplaceCharFilter PatternReplaceCharFilter(string name = default, string pattern = default, string replacement = default)
         {
             return new PatternReplaceCharFilter("#Microsoft.Azure.Search.PatternReplaceCharFilter", name, additionalBinaryDataProperties: null, pattern, replacement);
@@ -1611,11 +1611,11 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Base type for normalizers.
-        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Indexes.Models.CustomNormalizer"/>.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.CustomNormalizer"/>.
         /// </summary>
         /// <param name="odataType"> The discriminator for derived types. </param>
         /// <param name="name"> The name of the char filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
-        /// <returns> A new <see cref="Indexes.Models.LexicalNormalizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.LexicalNormalizer"/> instance for mocking. </returns>
         public static LexicalNormalizer LexicalNormalizer(string odataType = default, string name = default)
         {
             return new LexicalNormalizer(odataType, name, additionalBinaryDataProperties: null);
@@ -1625,7 +1625,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the char filter. It must only contain letters, digits, spaces, dashes or underscores, can only start and end with alphanumeric characters, and is limited to 128 characters. </param>
         /// <param name="tokenFilters"> A list of token filters used to filter out or modify the input token. For example, you can specify a lowercase filter that converts all characters to lowercase. The filters are run in the order in which they are listed. </param>
         /// <param name="charFilters"> A list of character filters used to prepare input text before it is processed. For instance, they can replace certain characters or symbols. The filters are run in the order in which they are listed. </param>
-        /// <returns> A new <see cref="Indexes.Models.CustomNormalizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.CustomNormalizer"/> instance for mocking. </returns>
         public static CustomNormalizer CustomNormalizer(string name = default, IEnumerable<TokenFilterName> tokenFilters = default, IEnumerable<CharFilterName> charFilters = default)
         {
             tokenFilters ??= new ChangeTrackingList<TokenFilterName>();
@@ -1635,7 +1635,7 @@ namespace Azure.Search.Documents.Models
         }
 
         /// <summary> Legacy similarity algorithm which uses the Lucene TFIDFSimilarity implementation of TF-IDF. This variation of TF-IDF introduces static document length normalization as well as coordinating factors that penalize documents that only partially match the searched queries. </summary>
-        /// <returns> A new <see cref="Indexes.Models.ClassicSimilarity"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ClassicSimilarity"/> instance for mocking. </returns>
         public static ClassicSimilarity ClassicSimilarity()
         {
             return new ClassicSimilarity("#Microsoft.Azure.Search.ClassicSimilarity", additionalBinaryDataProperties: null);
@@ -1644,7 +1644,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Ranking function based on the Okapi BM25 similarity algorithm. BM25 is a TF-IDF-like algorithm that includes length normalization (controlled by the 'b' parameter) as well as term frequency saturation (controlled by the 'k1' parameter). </summary>
         /// <param name="k1"> This property controls the scaling function between the term frequency of each matching terms and the final relevance score of a document-query pair. By default, a value of 1.2 is used. A value of 0.0 means the score does not scale with an increase in term frequency. </param>
         /// <param name="b"> This property controls how the length of a document affects the relevance score. By default, a value of 0.75 is used. A value of 0.0 means no length normalization is applied, while a value of 1.0 means the score is fully normalized by the length of the document. </param>
-        /// <returns> A new <see cref="Indexes.Models.BM25Similarity"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.BM25Similarity"/> instance for mocking. </returns>
         public static BM25Similarity BM25Similarity(double? k1 = default, double? b = default)
         {
             return new BM25Similarity("#Microsoft.Azure.Search.BM25Similarity", additionalBinaryDataProperties: null, k1, b);
@@ -1653,7 +1653,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Defines parameters for a search index that influence semantic capabilities. </summary>
         /// <param name="defaultConfigurationName"> Allows you to set the name of a default semantic configuration in your index, making it optional to pass it on as a query parameter every time. </param>
         /// <param name="configurations"> The semantic configurations for the index. </param>
-        /// <returns> A new <see cref="Indexes.Models.SemanticSearch"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SemanticSearch"/> instance for mocking. </returns>
         public static SemanticSearch SemanticSearch(string defaultConfigurationName = default, IEnumerable<SemanticConfiguration> configurations = default)
         {
             configurations ??= new ChangeTrackingList<SemanticConfiguration>();
@@ -1666,7 +1666,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="prioritizedFields"> Describes the title, content, and keyword fields to be used for semantic ranking, captions, highlights, and answers. At least one of the three sub properties (titleField, prioritizedKeywordsFields and prioritizedContentFields) need to be set. </param>
         /// <param name="rankingOrder"> Specifies the score type to be used for the sort order of the search results. </param>
         /// <param name="flightingOptIn"> Determines which semantic or query rewrite models to use during model flighting/upgrades. </param>
-        /// <returns> A new <see cref="Indexes.Models.SemanticConfiguration"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SemanticConfiguration"/> instance for mocking. </returns>
         public static SemanticConfiguration SemanticConfiguration(string name = default, SemanticPrioritizedFields prioritizedFields = default, RankingOrder? rankingOrder = default, bool? flightingOptIn = default)
         {
             return new SemanticConfiguration(name, prioritizedFields, rankingOrder, flightingOptIn, additionalBinaryDataProperties: null);
@@ -1676,7 +1676,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="titleField"> Defines the title field to be used for semantic ranking, captions, highlights, and answers. If you don't have a title field in your index, leave this blank. </param>
         /// <param name="contentFields"> Defines the content fields to be used for semantic ranking, captions, highlights, and answers. For the best result, the selected fields should contain text in natural language form. The order of the fields in the array represents their priority. Fields with lower priority may get truncated if the content is long. </param>
         /// <param name="keywordsFields"> Defines the keyword fields to be used for semantic ranking, captions, highlights, and answers. For the best result, the selected fields should contain a list of keywords. The order of the fields in the array represents their priority. Fields with lower priority may get truncated if the content is long. </param>
-        /// <returns> A new <see cref="Indexes.Models.SemanticPrioritizedFields"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SemanticPrioritizedFields"/> instance for mocking. </returns>
         public static SemanticPrioritizedFields SemanticPrioritizedFields(SemanticField titleField = default, IEnumerable<SemanticField> contentFields = default, IEnumerable<SemanticField> keywordsFields = default)
         {
             contentFields ??= new ChangeTrackingList<SemanticField>();
@@ -1687,7 +1687,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> A field that is used as part of the semantic configuration. </summary>
         /// <param name="fieldName"> File name. </param>
-        /// <returns> A new <see cref="Indexes.Models.SemanticField"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SemanticField"/> instance for mocking. </returns>
         public static SemanticField SemanticField(string fieldName = default)
         {
             return new SemanticField(fieldName, additionalBinaryDataProperties: null);
@@ -1699,7 +1699,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="vectorizers"> Contains configuration options on how to vectorize text vector queries. </param>
         /// <param name="compressions"> Contains configuration options specific to the compression method used during indexing or querying. </param>
         /// <param name="topicGraphProfiles"> Contains profiles for topic graph vector search. </param>
-        /// <returns> A new <see cref="Indexes.Models.VectorSearch"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.VectorSearch"/> instance for mocking. </returns>
         public static VectorSearch VectorSearch(IEnumerable<VectorSearchProfile> profiles = default, IEnumerable<VectorSearchAlgorithmConfiguration> algorithms = default, IEnumerable<VectorSearchVectorizer> vectorizers = default, IEnumerable<VectorSearchCompression> compressions = default, IEnumerable<VectorSearchTopicGraphProfile> topicGraphProfiles = default)
         {
             profiles ??= new ChangeTrackingList<VectorSearchProfile>();
@@ -1722,7 +1722,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="algorithmConfigurationName"> The name of the vector search algorithm configuration that specifies the algorithm and optional parameters. </param>
         /// <param name="vectorizerName"> The name of the vectorization being configured for use with vector search. </param>
         /// <param name="compressionName"> The name of the compression method configuration that specifies the compression method and optional parameters. </param>
-        /// <returns> A new <see cref="Indexes.Models.VectorSearchProfile"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.VectorSearchProfile"/> instance for mocking. </returns>
         public static VectorSearchProfile VectorSearchProfile(string name = default, string algorithmConfigurationName = default, string vectorizerName = default, string compressionName = default)
         {
             return new VectorSearchProfile(name, algorithmConfigurationName, vectorizerName, compressionName, additionalBinaryDataProperties: null);
@@ -1730,11 +1730,11 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Contains configuration options specific to the algorithm used during indexing or querying.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Indexes.Models.ExhaustiveKnnAlgorithmConfiguration"/> and <see cref="Indexes.Models.HnswAlgorithmConfiguration"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.ExhaustiveKnnAlgorithmConfiguration"/> and <see cref="Azure.Search.Documents.Indexes.Models.HnswAlgorithmConfiguration"/>.
         /// </summary>
         /// <param name="name"> The name to associate with this particular configuration. </param>
         /// <param name="kind"> Type of VectorSearchAlgorithmConfiguration. </param>
-        /// <returns> A new <see cref="Indexes.Models.VectorSearchAlgorithmConfiguration"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.VectorSearchAlgorithmConfiguration"/> instance for mocking. </returns>
         public static VectorSearchAlgorithmConfiguration VectorSearchAlgorithmConfiguration(string name = default, string kind = default)
         {
             return new UnknownVectorSearchAlgorithmConfiguration(name, new VectorSearchAlgorithmKind(kind), additionalBinaryDataProperties: null);
@@ -1743,7 +1743,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Contains configuration options specific to the HNSW approximate nearest neighbors algorithm used during indexing and querying. The HNSW algorithm offers a tunable trade-off between search speed and accuracy. </summary>
         /// <param name="name"> The name to associate with this particular configuration. </param>
         /// <param name="parameters"> Contains the parameters specific to HNSW algorithm. </param>
-        /// <returns> A new <see cref="Indexes.Models.HnswAlgorithmConfiguration"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.HnswAlgorithmConfiguration"/> instance for mocking. </returns>
         public static HnswAlgorithmConfiguration HnswAlgorithmConfiguration(string name = default, HnswParameters parameters = default)
         {
             return new HnswAlgorithmConfiguration(name, VectorSearchAlgorithmKind.Hnsw, additionalBinaryDataProperties: null, parameters);
@@ -1754,7 +1754,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="efConstruction"> The size of the dynamic list containing the nearest neighbors, which is used during index time. Increasing this parameter may improve index quality, at the expense of increased indexing time. At a certain point, increasing this parameter leads to diminishing returns. </param>
         /// <param name="efSearch"> The size of the dynamic list containing the nearest neighbors, which is used during search time. Increasing this parameter may improve search results, at the expense of slower search. At a certain point, increasing this parameter leads to diminishing returns. </param>
         /// <param name="metric"> The similarity metric to use for vector comparisons. </param>
-        /// <returns> A new <see cref="Indexes.Models.HnswParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.HnswParameters"/> instance for mocking. </returns>
         public static HnswParameters HnswParameters(int? m = default, int? efConstruction = default, int? efSearch = default, VectorSearchAlgorithmMetric? metric = default)
         {
             return new HnswParameters(m, efConstruction, efSearch, metric, additionalBinaryDataProperties: null);
@@ -1763,7 +1763,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Contains configuration options specific to the exhaustive KNN algorithm used during querying, which will perform brute-force search across the entire vector index. </summary>
         /// <param name="name"> The name to associate with this particular configuration. </param>
         /// <param name="parameters"> Contains the parameters specific to exhaustive KNN algorithm. </param>
-        /// <returns> A new <see cref="Indexes.Models.ExhaustiveKnnAlgorithmConfiguration"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ExhaustiveKnnAlgorithmConfiguration"/> instance for mocking. </returns>
         public static ExhaustiveKnnAlgorithmConfiguration ExhaustiveKnnAlgorithmConfiguration(string name = default, ExhaustiveKnnParameters parameters = default)
         {
             return new ExhaustiveKnnAlgorithmConfiguration(name, VectorSearchAlgorithmKind.ExhaustiveKnn, additionalBinaryDataProperties: null, parameters);
@@ -1771,7 +1771,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Contains the parameters specific to exhaustive KNN algorithm. </summary>
         /// <param name="metric"> The similarity metric to use for vector comparisons. </param>
-        /// <returns> A new <see cref="Indexes.Models.ExhaustiveKnnParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ExhaustiveKnnParameters"/> instance for mocking. </returns>
         public static ExhaustiveKnnParameters ExhaustiveKnnParameters(VectorSearchAlgorithmMetric? metric = default)
         {
             return new ExhaustiveKnnParameters(metric, additionalBinaryDataProperties: null);
@@ -1779,11 +1779,11 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Specifies the vectorization method to be used during query time.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Indexes.Models.AIServicesVisionVectorizer"/>, <see cref="Indexes.Models.AzureMachineLearningVectorizer"/>, <see cref="Indexes.Models.AzureOpenAIVectorizer"/>, <see cref="Indexes.Models.OpenAICompatibleVectorizer"/>, and <see cref="Indexes.Models.WebApiVectorizer"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.AIServicesVisionVectorizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.AzureMachineLearningVectorizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.AzureOpenAIVectorizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.OpenAICompatibleVectorizer"/>, and <see cref="Azure.Search.Documents.Indexes.Models.WebApiVectorizer"/>.
         /// </summary>
         /// <param name="vectorizerName"> The name to associate with this particular vectorization method. </param>
         /// <param name="kind"> Type of VectorSearchVectorizer. </param>
-        /// <returns> A new <see cref="Indexes.Models.VectorSearchVectorizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.VectorSearchVectorizer"/> instance for mocking. </returns>
         public static VectorSearchVectorizer VectorSearchVectorizer(string vectorizerName = default, string kind = default)
         {
             return new UnknownVectorSearchVectorizer(vectorizerName, new VectorSearchVectorizerKind(kind), additionalBinaryDataProperties: null);
@@ -1792,7 +1792,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Specifies the Azure OpenAI resource used to vectorize a query string. </summary>
         /// <param name="vectorizerName"> The name to associate with this particular vectorization method. </param>
         /// <param name="parameters"> Contains the parameters specific to Azure OpenAI embedding vectorization. </param>
-        /// <returns> A new <see cref="Indexes.Models.AzureOpenAIVectorizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AzureOpenAIVectorizer"/> instance for mocking. </returns>
         public static AzureOpenAIVectorizer AzureOpenAIVectorizer(string vectorizerName = default, AzureOpenAIVectorizerParameters parameters = default)
         {
             return new AzureOpenAIVectorizer(vectorizerName, VectorSearchVectorizerKind.AzureOpenAI, additionalBinaryDataProperties: null, parameters);
@@ -1804,7 +1804,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="apiKey"> API key of the designated Azure OpenAI resource. </param>
         /// <param name="authenticationIdentity"> The user-assigned managed identity used for outbound connections. </param>
         /// <param name="modelName"> The name of the embedding model that is deployed at the provided deploymentId path. </param>
-        /// <returns> A new <see cref="Indexes.Models.AzureOpenAIVectorizerParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AzureOpenAIVectorizerParameters"/> instance for mocking. </returns>
         public static AzureOpenAIVectorizerParameters AzureOpenAIVectorizerParameters(Uri resourceUri = default, string deploymentName = default, string apiKey = default, SearchIndexerDataIdentity authenticationIdentity = default, AzureOpenAIModelName? modelName = default)
         {
             return new AzureOpenAIVectorizerParameters(
@@ -1819,7 +1819,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Generates query embeddings directly using an OpenAI-compatible embeddings endpoint, rather than the custom Web API skill envelope. </summary>
         /// <param name="vectorizerName"> The name to associate with this particular vectorization method. </param>
         /// <param name="openAICompatibleParameters"> Connection, authentication, and embedding profile parameters. </param>
-        /// <returns> A new <see cref="Indexes.Models.OpenAICompatibleVectorizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.OpenAICompatibleVectorizer"/> instance for mocking. </returns>
         public static OpenAICompatibleVectorizer OpenAICompatibleVectorizer(string vectorizerName = default, OpenAICompatibleVectorizerParameters openAICompatibleParameters = default)
         {
             return new OpenAICompatibleVectorizer(vectorizerName, VectorSearchVectorizerKind.OpenAICompatible, additionalBinaryDataProperties: null, openAICompatibleParameters);
@@ -1832,7 +1832,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="headers"> Nonempty stored HTTP headers for endpoint authentication. Both names and values are secret and are never returned in responses. Empty maps are invalid. Mutually exclusive with managedIdentityAudience and authIdentity. On update, omitted headers are preserved only on the same resource and vectorizer binding when the exact endpoint, embedding profile including configured dimensions, and authentication identity are unchanged; otherwise, supply fresh credentials. </param>
         /// <param name="managedIdentityAudience"> The bare canonical application GUID of the customer's third-party Microsoft Entra application for managed identity authentication. Do not include an api:// prefix or /.default suffix. Mutually exclusive with headers. </param>
         /// <param name="authIdentity"> The user-assigned managed identity used to acquire a token for managedIdentityAudience. Omit to use the search service's system-assigned identity. Allowed only with managedIdentityAudience. </param>
-        /// <returns> A new <see cref="Indexes.Models.OpenAICompatibleVectorizerParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.OpenAICompatibleVectorizerParameters"/> instance for mocking. </returns>
         public static OpenAICompatibleVectorizerParameters OpenAICompatibleVectorizerParameters(Uri uri = default, AzureOpenAIModelName modelName = default, int? dimensions = default, IDictionary<string, string> headers = default, string managedIdentityAudience = default, SearchIndexerDataIdentity authIdentity = default)
         {
             headers ??= new ChangeTrackingDictionary<string, string>();
@@ -1850,7 +1850,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Specifies a user-defined vectorizer for generating the vector embedding of a query string. Integration of an external vectorizer is achieved using the custom Web API interface of a skillset. </summary>
         /// <param name="vectorizerName"> The name to associate with this particular vectorization method. </param>
         /// <param name="parameters"> Specifies the properties of the user-defined vectorizer. </param>
-        /// <returns> A new <see cref="Indexes.Models.WebApiVectorizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.WebApiVectorizer"/> instance for mocking. </returns>
         public static WebApiVectorizer WebApiVectorizer(string vectorizerName = default, WebApiVectorizerParameters parameters = default)
         {
             return new WebApiVectorizer(vectorizerName, VectorSearchVectorizerKind.CustomWebApi, additionalBinaryDataProperties: null, parameters);
@@ -1863,7 +1863,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="timeout"> The desired timeout for the request. Default is 30 seconds. </param>
         /// <param name="authResourceId"> Applies to custom endpoints that connect to external code in an Azure function or some other application that provides the transformations. This value should be the application ID created for the function or app when it was registered with Azure Active Directory. When specified, the vectorization connects to the function or app using a managed ID (either system or user-assigned) of the search service and the access token of the function or app, using this value as the resource id for creating the scope of the access token. </param>
         /// <param name="authIdentity"> The user-assigned managed identity used for outbound connections. If an authResourceId is provided and it's not specified, the system-assigned managed identity is used. On updates to the indexer, if the identity is unspecified, the value remains unchanged. If set to "none", the value of this property is cleared. </param>
-        /// <returns> A new <see cref="Indexes.Models.WebApiVectorizerParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.WebApiVectorizerParameters"/> instance for mocking. </returns>
         public static WebApiVectorizerParameters WebApiVectorizerParameters(Uri uri = default, IDictionary<string, string> httpHeaders = default, string httpMethod = default, TimeSpan? timeout = default, ResourceIdentifier authResourceId = default, SearchIndexerDataIdentity authIdentity = default)
         {
             httpHeaders ??= new ChangeTrackingDictionary<string, string>();
@@ -1881,7 +1881,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Clears the identity property of a datasource. </summary>
         /// <param name="vectorizerName"> The name to associate with this particular vectorization method. </param>
         /// <param name="aiServicesVisionParameters"> Contains the parameters specific to AI Services Vision embedding vectorization. </param>
-        /// <returns> A new <see cref="Indexes.Models.AIServicesVisionVectorizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AIServicesVisionVectorizer"/> instance for mocking. </returns>
         public static AIServicesVisionVectorizer AIServicesVisionVectorizer(string vectorizerName = default, AIServicesVisionParameters aiServicesVisionParameters = default)
         {
             return new AIServicesVisionVectorizer(vectorizerName, VectorSearchVectorizerKind.AIServicesVision, additionalBinaryDataProperties: null, aiServicesVisionParameters);
@@ -1892,7 +1892,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="resourceUri"> The resource URI of the AI Services resource. </param>
         /// <param name="apiKey"> API key of the designated AI Services resource. </param>
         /// <param name="authIdentity"> The user-assigned managed identity used for outbound connections. If an authResourceId is provided and it's not specified, the system-assigned managed identity is used. On updates to the index, if the identity is unspecified, the value remains unchanged. If set to "none", the value of this property is cleared. </param>
-        /// <returns> A new <see cref="Indexes.Models.AIServicesVisionParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AIServicesVisionParameters"/> instance for mocking. </returns>
         public static AIServicesVisionParameters AIServicesVisionParameters(string modelVersion = default, Uri resourceUri = default, string apiKey = default, SearchIndexerDataIdentity authIdentity = default)
         {
             return new AIServicesVisionParameters(modelVersion, resourceUri, apiKey, authIdentity, additionalBinaryDataProperties: null);
@@ -1900,13 +1900,13 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Contains configuration options specific to the compression method used during indexing or querying.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Indexes.Models.BinaryQuantizationCompression"/> and <see cref="Indexes.Models.ScalarQuantizationCompression"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.BinaryQuantizationCompression"/> and <see cref="Azure.Search.Documents.Indexes.Models.ScalarQuantizationCompression"/>.
         /// </summary>
         /// <param name="compressionName"> The name to associate with this particular configuration. </param>
         /// <param name="rescoringOptions"> Contains the options for rescoring. </param>
         /// <param name="truncationDimension"> The number of dimensions to truncate the vectors to. Truncating the vectors reduces the size of the vectors and the amount of data that needs to be transferred during search. This can save storage cost and improve search performance at the expense of recall. It should be only used for embeddings trained with Matryoshka Representation Learning (MRL) such as OpenAI text-embedding-3-large (small). The default value is null, which means no truncation. </param>
         /// <param name="kind"> Type of VectorSearchCompression. </param>
-        /// <returns> A new <see cref="Indexes.Models.VectorSearchCompression"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.VectorSearchCompression"/> instance for mocking. </returns>
         public static VectorSearchCompression VectorSearchCompression(string compressionName = default, RescoringOptions rescoringOptions = default, int? truncationDimension = default, string kind = default)
         {
             return new UnknownVectorSearchCompression(compressionName, rescoringOptions, truncationDimension, new VectorSearchCompressionKind(kind), additionalBinaryDataProperties: null);
@@ -1916,7 +1916,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="enableRescoring"> If set to true, after the initial search on the compressed vectors, the similarity scores are recalculated using the full-precision vectors. This will improve recall at the expense of latency. </param>
         /// <param name="defaultOversampling"> Default oversampling factor. Oversampling retrieves a greater set of potential documents to offset the resolution loss due to quantization. This increases the set of results that will be rescored on full-precision vectors. Minimum value is 1, meaning no oversampling (1x). This parameter can only be set when 'enableRescoring' is true. Higher values improve recall at the expense of latency. </param>
         /// <param name="rescoreStorageMethod"> Controls the storage method for original vectors. This setting is immutable. </param>
-        /// <returns> A new <see cref="Indexes.Models.RescoringOptions"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.RescoringOptions"/> instance for mocking. </returns>
         public static RescoringOptions RescoringOptions(bool? enableRescoring = default, double? defaultOversampling = default, VectorSearchCompressionRescoreStorageMethod? rescoreStorageMethod = default)
         {
             return new RescoringOptions(enableRescoring, defaultOversampling, rescoreStorageMethod, additionalBinaryDataProperties: null);
@@ -1927,7 +1927,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="rescoringOptions"> Contains the options for rescoring. </param>
         /// <param name="truncationDimension"> The number of dimensions to truncate the vectors to. Truncating the vectors reduces the size of the vectors and the amount of data that needs to be transferred during search. This can save storage cost and improve search performance at the expense of recall. It should be only used for embeddings trained with Matryoshka Representation Learning (MRL) such as OpenAI text-embedding-3-large (small). The default value is null, which means no truncation. </param>
         /// <param name="parameters"> Contains the parameters specific to Scalar Quantization. </param>
-        /// <returns> A new <see cref="Indexes.Models.ScalarQuantizationCompression"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ScalarQuantizationCompression"/> instance for mocking. </returns>
         public static ScalarQuantizationCompression ScalarQuantizationCompression(string compressionName = default, RescoringOptions rescoringOptions = default, int? truncationDimension = default, ScalarQuantizationParameters parameters = default)
         {
             return new ScalarQuantizationCompression(
@@ -1941,7 +1941,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Contains the parameters specific to Scalar Quantization. </summary>
         /// <param name="quantizedDataType"> The quantized data type of compressed vector values. </param>
-        /// <returns> A new <see cref="Indexes.Models.ScalarQuantizationParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ScalarQuantizationParameters"/> instance for mocking. </returns>
         public static ScalarQuantizationParameters ScalarQuantizationParameters(VectorSearchCompressionTarget? quantizedDataType = default)
         {
             return new ScalarQuantizationParameters(quantizedDataType, additionalBinaryDataProperties: null);
@@ -1951,7 +1951,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="compressionName"> The name to associate with this particular configuration. </param>
         /// <param name="rescoringOptions"> Contains the options for rescoring. </param>
         /// <param name="truncationDimension"> The number of dimensions to truncate the vectors to. Truncating the vectors reduces the size of the vectors and the amount of data that needs to be transferred during search. This can save storage cost and improve search performance at the expense of recall. It should be only used for embeddings trained with Matryoshka Representation Learning (MRL) such as OpenAI text-embedding-3-large (small). The default value is null, which means no truncation. </param>
-        /// <returns> A new <see cref="Indexes.Models.BinaryQuantizationCompression"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.BinaryQuantizationCompression"/> instance for mocking. </returns>
         public static BinaryQuantizationCompression BinaryQuantizationCompression(string compressionName = default, RescoringOptions rescoringOptions = default, int? truncationDimension = default)
         {
             return new BinaryQuantizationCompression(compressionName, rescoringOptions, truncationDimension, VectorSearchCompressionKind.BinaryQuantization, additionalBinaryDataProperties: null);
@@ -1963,7 +1963,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="defaultKind"> Default kind of topic graph vector search to use. </param>
         /// <param name="defaultDiversityFactor"> Default diversity factor for topic graph vector searches. This property can only be used when `defaultKind` is `diverse`. Default is 0.2. </param>
         /// <param name="defaultMinDiversityPoolSize"> Default minimum number of vector candidates to retrieve before topic graph sampling. This property can only be used when `defaultKind` is `diverse` or `balanced`. The default is 1,000. </param>
-        /// <returns> A new <see cref="Indexes.Models.VectorSearchTopicGraphProfile"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.VectorSearchTopicGraphProfile"/> instance for mocking. </returns>
         public static VectorSearchTopicGraphProfile VectorSearchTopicGraphProfile(string name = default, string indexName = default, VectorSearchTopicGraphKind defaultKind = default, float? defaultDiversityFactor = default, int? defaultMinDiversityPoolSize = default)
         {
             return new VectorSearchTopicGraphProfile(
@@ -1979,7 +1979,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="applicationId"> The application (client) ID of the app registration used to connect to SharePoint. </param>
         /// <param name="federatedCredentialId"> The federated credential ID configured on the app registration. </param>
         /// <param name="tenantId"> The tenant ID of the app registration. If not specified, the tenant of the search service is used. </param>
-        /// <returns> A new <see cref="Indexes.Models.SharePointConnectorAppRegistration"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SharePointConnectorAppRegistration"/> instance for mocking. </returns>
         public static SharePointConnectorAppRegistration SharePointConnectorAppRegistration(Guid applicationId = default, Guid federatedCredentialId = default, Guid? tenantId = default)
         {
             return new SharePointConnectorAppRegistration(applicationId, federatedCredentialId, tenantId, additionalBinaryDataProperties: null);
@@ -1988,7 +1988,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Identifies the Microsoft Fabric OneLake lakehouse that an index's documents originate from, enabling OneLake document-level permissions for the index. </summary>
         /// <param name="fabricWorkspaceId"> The ID of the Microsoft Fabric workspace that contains the lakehouse. </param>
         /// <param name="lakehouseId"> The ID of the OneLake lakehouse that the index's documents originate from. </param>
-        /// <returns> A new <see cref="Indexes.Models.OneLakeSecuritySource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.OneLakeSecuritySource"/> instance for mocking. </returns>
         public static OneLakeSecuritySource OneLakeSecuritySource(Guid fabricWorkspaceId = default, Guid lakehouseId = default)
         {
             return new OneLakeSecuritySource(fabricWorkspaceId, lakehouseId, additionalBinaryDataProperties: null);
@@ -2017,7 +2017,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="sharePointConnectorAppRegistration"> Configures a SharePoint connector app registration for the index, enabling document-level permissions from SharePoint. If provided, the applicationId and federatedCredentialId properties are required. </param>
         /// <param name="oneLakeSecuritySource"> Identifies the Microsoft Fabric OneLake lakehouse that the index's documents originate from. Required when any field uses the 'oneLakeParentFolders' or 'oneLakeLakehouseId' permission filter. </param>
         /// <param name="eTag"> The ETag of the index. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexResponse"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexResponse"/> instance for mocking. </returns>
         public static SearchIndexResponse SearchIndexResponse(string name, string description, IEnumerable<SearchField> fields, GraphProfile graphProfile, IEnumerable<ScoringProfile> scoringProfiles, string defaultScoringProfile, CorsOptions corsOptions, IEnumerable<SearchSuggester> suggesters, IEnumerable<LexicalAnalyzer> analyzers, IEnumerable<LexicalTokenizer> tokenizers, IEnumerable<TokenFilter> tokenFilters, IEnumerable<CharFilter> charFilters, IEnumerable<LexicalNormalizer> normalizers, SearchResourceEncryptionKey encryptionKey, SimilarityAlgorithm similarity, SemanticSearch semanticSearch, VectorSearch vectorSearch, SearchIndexPermissionFilterOption? permissionFilterOption, bool? purviewEnabled, SharePointConnectorAppRegistration sharePointConnectorAppRegistration, OneLakeSecuritySource oneLakeSecuritySource = default, ETag? eTag = default)
         {
             fields ??= new ChangeTrackingList<SearchField>();
@@ -2059,7 +2059,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="documentCount"> The number of documents in the index. </param>
         /// <param name="storageSize"> The amount of storage in bytes consumed by the index. </param>
         /// <param name="vectorIndexSize"> The amount of memory in bytes consumed by vectors in the index. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexStatistics"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexStatistics"/> instance for mocking. </returns>
         public static SearchIndexStatistics SearchIndexStatistics(long documentCount = default, long storageSize = default, long vectorIndexSize = default)
         {
             return new SearchIndexStatistics(documentCount, storageSize, vectorIndexSize, additionalBinaryDataProperties: null);
@@ -2072,7 +2072,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="normalizerName"> The name of the normalizer to use to normalize the given text. </param>
         /// <param name="tokenFilters"> An optional list of token filters to use when breaking the given text. This parameter can only be set when using the tokenizer parameter. </param>
         /// <param name="charFilters"> An optional list of character filters to use when breaking the given text. This parameter can only be set when using the tokenizer parameter. </param>
-        /// <returns> A new <see cref="Indexes.Models.AnalyzeTextOptions"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AnalyzeTextOptions"/> instance for mocking. </returns>
         public static AnalyzeTextOptions AnalyzeTextOptions(string text = default, LexicalAnalyzerName? analyzerName = default, LexicalTokenizerName? tokenizerName = default, LexicalNormalizerName? normalizerName = default, IEnumerable<TokenFilterName> tokenFilters = default, IEnumerable<string> charFilters = default)
         {
             tokenFilters ??= new ChangeTrackingList<TokenFilterName>();
@@ -2092,7 +2092,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the alias. </param>
         /// <param name="indexes"> The name of the index this alias maps to. Only one index name may be specified. </param>
         /// <param name="etag"> The ETag of the alias. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchAlias"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchAlias"/> instance for mocking. </returns>
         public static SearchAlias SearchAlias(string name = default, IEnumerable<string> indexes = default, string etag = default)
         {
             indexes ??= new ChangeTrackingList<string>();
@@ -2115,7 +2115,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="answerInstructions"> Instructions considered by the knowledge base when generating answers. </param>
         /// <param name="corsOptions"> Options to control Cross-Origin Resource Sharing (CORS) for the knowledge base. </param>
         /// <param name="retrieveDefaults"> Persisted request-wide retrieve defaults for this knowledge base. These values apply to retrieve requests that omit the corresponding fields; request-time values take precedence when present. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeBase"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeBase"/> instance for mocking. </returns>
         public static KnowledgeBase KnowledgeBase(string name, IEnumerable<KnowledgeSourceReference> knowledgeSources, IEnumerable<KnowledgeBaseTool> tools, IEnumerable<KnowledgeBaseModel> models, KnowledgeRetrievalReasoningEffort retrievalReasoningEffort, KnowledgeRetrievalOutputMode? outputMode, ETag? eTag, SearchResourceEncryptionKey encryptionKey, string description, IDictionary<string, string> tags, string retrievalInstructions, string answerInstructions, CorsOptions corsOptions = default, KnowledgeBaseRetrieveDefaults retrieveDefaults = default)
         {
             knowledgeSources ??= new ChangeTrackingList<KnowledgeSourceReference>();
@@ -2145,7 +2145,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the knowledge source. </param>
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source. When true, images extracted during ingestion are delivered to downstream models at query time. </param>
         /// <param name="enableFreshness"> Indicates whether freshness-aware retrieval should be enabled for this knowledge source. When true, a freshness scoring profile is applied during retrieval to bias results toward newer documents. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeSourceReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeSourceReference"/> instance for mocking. </returns>
         public static KnowledgeSourceReference KnowledgeSourceReference(string name = default, bool? enableImageServing = default, bool? enableFreshness = default)
         {
             return new KnowledgeSourceReference(name, enableImageServing, enableFreshness, additionalBinaryDataProperties: null);
@@ -2157,7 +2157,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="knowledgeSources"> A nonempty list of unique source references. Each source must belong to the knowledge base. Different tools may reference the same source. </param>
         /// <param name="retrievalReasoningEffort"> Overrides the knowledge base's reasoning effort for this tool. Explicit retrieve-request values take precedence. </param>
         /// <param name="retrieveDefaults"> Retrieve defaults that override the knowledge base's defaults for this tool. Explicit retrieve-request values take precedence. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeBaseTool"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeBaseTool"/> instance for mocking. </returns>
         public static KnowledgeBaseTool KnowledgeBaseTool(string name = default, string description = default, IEnumerable<KnowledgeBaseToolKnowledgeSourceReference> knowledgeSources = default, KnowledgeRetrievalReasoningEffort retrievalReasoningEffort = default, KnowledgeBaseRetrieveDefaults retrieveDefaults = default)
         {
             knowledgeSources ??= new ChangeTrackingList<KnowledgeBaseToolKnowledgeSourceReference>();
@@ -2178,7 +2178,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="filterAddOn"> An additional OData filter for search index sources. Rejected for unsupported source kinds when the knowledge base is saved. Combined with source and request filters using AND. </param>
         /// <param name="maxOutputDocuments"> The maximum number of documents retrieved from this source, between 50 and 200. </param>
         /// <param name="failOnError"> Whether retrieval should fail if this source encounters an error. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeBaseToolKnowledgeSourceReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeBaseToolKnowledgeSourceReference"/> instance for mocking. </returns>
         public static KnowledgeBaseToolKnowledgeSourceReference KnowledgeBaseToolKnowledgeSourceReference(string name = default, bool? alwaysQuerySource = default, float? rerankerThreshold = default, string filterAddOn = default, int? maxOutputDocuments = default, bool? failOnError = default)
         {
             return new KnowledgeBaseToolKnowledgeSourceReference(
@@ -2193,38 +2193,38 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Base type for reasoning effort.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeBases.Models.KnowledgeRetrievalAutoReasoningEffort"/>, <see cref="KnowledgeBases.Models.KnowledgeRetrievalLowReasoningEffort"/>, <see cref="KnowledgeBases.Models.KnowledgeRetrievalMediumReasoningEffort"/>, and <see cref="KnowledgeBases.Models.KnowledgeRetrievalMinimalReasoningEffort"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalAutoReasoningEffort"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalLowReasoningEffort"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalMediumReasoningEffort"/>, and <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalMinimalReasoningEffort"/>.
         /// </summary>
         /// <param name="kind"> The kind of reasoning effort. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeRetrievalReasoningEffort"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffort"/> instance for mocking. </returns>
         public static KnowledgeRetrievalReasoningEffort KnowledgeRetrievalReasoningEffort(string kind = default)
         {
             return new UnknownKnowledgeRetrievalReasoningEffort(new KnowledgeRetrievalReasoningEffortKind(kind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Run knowledge retrieval with minimal reasoning effort. </summary>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeRetrievalMinimalReasoningEffort"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalMinimalReasoningEffort"/> instance for mocking. </returns>
         public static KnowledgeRetrievalMinimalReasoningEffort KnowledgeRetrievalMinimalReasoningEffort()
         {
             return new KnowledgeRetrievalMinimalReasoningEffort(KnowledgeRetrievalReasoningEffortKind.Minimal, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Run knowledge retrieval with low reasoning effort. </summary>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeRetrievalLowReasoningEffort"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalLowReasoningEffort"/> instance for mocking. </returns>
         public static KnowledgeRetrievalLowReasoningEffort KnowledgeRetrievalLowReasoningEffort()
         {
             return new KnowledgeRetrievalLowReasoningEffort(KnowledgeRetrievalReasoningEffortKind.Low, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Run knowledge retrieval with medium reasoning effort. </summary>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeRetrievalMediumReasoningEffort"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalMediumReasoningEffort"/> instance for mocking. </returns>
         public static KnowledgeRetrievalMediumReasoningEffort KnowledgeRetrievalMediumReasoningEffort()
         {
             return new KnowledgeRetrievalMediumReasoningEffort(KnowledgeRetrievalReasoningEffortKind.Medium, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Automatically select the reasoning effort during retrieval. The service seeds every request at the cheapest tier and escalates only as far as needed, up to the service's maximum available tier. </summary>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeRetrievalAutoReasoningEffort"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalAutoReasoningEffort"/> instance for mocking. </returns>
         public static KnowledgeRetrievalAutoReasoningEffort KnowledgeRetrievalAutoReasoningEffort()
         {
             return new KnowledgeRetrievalAutoReasoningEffort(KnowledgeRetrievalReasoningEffortKind.Auto, additionalBinaryDataProperties: null);
@@ -2234,7 +2234,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="maxRuntimeInSeconds"> The default maximum runtime in seconds for a retrieve request. </param>
         /// <param name="maxOutputDocuments"> The default maximum number of documents in the retrieve output. </param>
         /// <param name="maxOutputSizeInTokens"> The default maximum size, in tokens, of the content in the retrieve output. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeBaseRetrieveDefaults"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeBaseRetrieveDefaults"/> instance for mocking. </returns>
         public static KnowledgeBaseRetrieveDefaults KnowledgeBaseRetrieveDefaults(int? maxRuntimeInSeconds = default, int? maxOutputDocuments = default, int? maxOutputSizeInTokens = default)
         {
             return new KnowledgeBaseRetrieveDefaults(maxRuntimeInSeconds, maxOutputDocuments, maxOutputSizeInTokens, additionalBinaryDataProperties: null);
@@ -2242,10 +2242,10 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Specifies the connection parameters for the model to use for query planning.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Indexes.Models.KnowledgeBaseAzureOpenAIModel"/>, <see cref="Indexes.Models.KnowledgeBaseMicrosoftRetriever1Model"/>, and <see cref="Indexes.Models.KnowledgeBaseOpenAICompatibleModel"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.KnowledgeBaseAzureOpenAIModel"/>, <see cref="Azure.Search.Documents.Indexes.Models.KnowledgeBaseMicrosoftRetriever1Model"/>, and <see cref="Azure.Search.Documents.Indexes.Models.KnowledgeBaseOpenAICompatibleModel"/>.
         /// </summary>
         /// <param name="kind"> The AI model to be used for query planning. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeBaseModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeBaseModel"/> instance for mocking. </returns>
         public static KnowledgeBaseModel KnowledgeBaseModel(string kind = default)
         {
             return new UnknownKnowledgeBaseModel(new KnowledgeBaseModelKind(kind), additionalBinaryDataProperties: null);
@@ -2253,7 +2253,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Specifies the Azure OpenAI resource used to do query planning. </summary>
         /// <param name="azureOpenAIParameters"> Azure OpenAI parameters. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeBaseAzureOpenAIModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeBaseAzureOpenAIModel"/> instance for mocking. </returns>
         public static KnowledgeBaseAzureOpenAIModel KnowledgeBaseAzureOpenAIModel(AzureOpenAIVectorizerParameters azureOpenAIParameters = default)
         {
             return new KnowledgeBaseAzureOpenAIModel(KnowledgeBaseModelKind.AzureOpenAI, additionalBinaryDataProperties: null, azureOpenAIParameters);
@@ -2261,7 +2261,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Specifies a customer-controlled OpenAI-compatible model for knowledge base retrieval or Minimal-mode knowledge source image verbalization. For retrieval, the model profile selects Chat Completions or Responses. Not supported for Standard/CU extraction or knowledge bases with Web knowledge sources. </summary>
         /// <param name="openAICompatibleParameters"> Connection and authentication parameters for the OpenAI-compatible endpoint. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeBaseOpenAICompatibleModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeBaseOpenAICompatibleModel"/> instance for mocking. </returns>
         public static KnowledgeBaseOpenAICompatibleModel KnowledgeBaseOpenAICompatibleModel(KnowledgeBaseOpenAICompatibleParameters openAICompatibleParameters = default)
         {
             return new KnowledgeBaseOpenAICompatibleModel(KnowledgeBaseModelKind.OpenAICompatible, additionalBinaryDataProperties: null, openAICompatibleParameters);
@@ -2273,7 +2273,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="headers"> Nonempty stored HTTP headers for endpoint authentication. Both names and values are secret and are never returned in responses. Empty maps are invalid. Mutually exclusive with managedIdentityAudience and authIdentity. On update, omitted headers are preserved only on the same resource and model binding when the exact endpoint, model profile, and authentication identity are unchanged; otherwise, supply fresh credentials. </param>
         /// <param name="managedIdentityAudience"> The bare canonical application GUID of the customer's third-party Microsoft Entra application for managed identity authentication. Do not include an api:// prefix or /.default suffix. Mutually exclusive with headers. </param>
         /// <param name="authIdentity"> The user-assigned managed identity used to acquire a token for managedIdentityAudience. Omit to use the search service's system-assigned identity. Allowed only with managedIdentityAudience. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeBaseOpenAICompatibleParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeBaseOpenAICompatibleParameters"/> instance for mocking. </returns>
         public static KnowledgeBaseOpenAICompatibleParameters KnowledgeBaseOpenAICompatibleParameters(Uri uri = default, AzureOpenAIModelName modelName = default, IDictionary<string, string> headers = default, string managedIdentityAudience = default, SearchIndexerDataIdentity authIdentity = default)
         {
             headers ??= new ChangeTrackingDictionary<string, string>();
@@ -2288,7 +2288,7 @@ namespace Azure.Search.Documents.Models
         }
 
         /// <summary> Specifies Microsoft Retriever 1 used for query planning and retrieval. </summary>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeBaseMicrosoftRetriever1Model"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeBaseMicrosoftRetriever1Model"/> instance for mocking. </returns>
         public static KnowledgeBaseMicrosoftRetriever1Model KnowledgeBaseMicrosoftRetriever1Model()
         {
             return new KnowledgeBaseMicrosoftRetriever1Model(KnowledgeBaseModelKind.MicrosoftRetriever1, additionalBinaryDataProperties: null);
@@ -2296,7 +2296,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Represents a knowledge source definition.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Indexes.Models.AzureBlobKnowledgeSource"/>, <see cref="Indexes.Models.FabricDataAgentKnowledgeSource"/>, <see cref="Indexes.Models.FabricOntologyKnowledgeSource"/>, <see cref="Indexes.Models.FileKnowledgeSource"/>, <see cref="Indexes.Models.IndexedOneLakeKnowledgeSource"/>, <see cref="Indexes.Models.IndexedSharePointKnowledgeSource"/>, <see cref="Indexes.Models.IndexedSqlKnowledgeSource"/>, <see cref="Indexes.Models.McpServerKnowledgeSource"/>, <see cref="Indexes.Models.RemoteSharePointKnowledgeSource"/>, <see cref="Indexes.Models.SearchIndexKnowledgeSource"/>, <see cref="Indexes.Models.WebKnowledgeSource"/>, and <see cref="Indexes.Models.WorkIQKnowledgeSource"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.AzureBlobKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.FabricDataAgentKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.FabricOntologyKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.FileKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.IndexedOneLakeKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.IndexedSharePointKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.IndexedSqlKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.McpServerKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.RemoteSharePointKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.WebKnowledgeSource"/>, and <see cref="Azure.Search.Documents.Indexes.Models.WorkIQKnowledgeSource"/>.
         /// </summary>
         /// <param name="name"> The name of the knowledge source. </param>
         /// <param name="description"> Optional user-defined description. </param>
@@ -2304,7 +2304,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="resultsProcessing"> Controls whether results from this knowledge source are reranked before they are included in the final result set. Defaults to 'rerank' when not specified. </param>
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeSource"/> instance for mocking. </returns>
         public static KnowledgeSource KnowledgeSource(string name, string description, string kind, KnowledgeSourceResultsProcessing? resultsProcessing, ETag? eTag, SearchResourceEncryptionKey encryptionKey)
         {
             return new UnknownKnowledgeSource(
@@ -2324,7 +2324,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="searchIndexParameters"> The parameters for the knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSource"/> instance for mocking. </returns>
         public static SearchIndexKnowledgeSource SearchIndexKnowledgeSource(string name, string description, KnowledgeSourceResultsProcessing? resultsProcessing, ETag? eTag, SearchResourceEncryptionKey encryptionKey, SearchIndexKnowledgeSourceParameters searchIndexParameters)
         {
             return new SearchIndexKnowledgeSource(
@@ -2346,7 +2346,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="baseFilter"> A default filter condition applied to the index at retrieval time (e.g., 'State eq VA'). Can be overridden at query time via knowledge source runtime parameters. </param>
         /// <param name="queryHints"> Default hints that guide query planning toward useful filters and boosts for this search index knowledge source. Request-time query hints replace these defaults as a complete object. </param>
         /// <param name="topicGraph"> Default topic graph vector search options for this search index knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static SearchIndexKnowledgeSourceParameters SearchIndexKnowledgeSourceParameters(string searchIndexName = default, IEnumerable<SearchIndexFieldReference> sourceDataFields = default, IEnumerable<SearchIndexFieldReference> searchFields = default, string semanticConfigurationName = default, string baseFilter = default, SearchIndexKnowledgeSourceQueryHints queryHints = default, VectorQueryTopicGraph topicGraph = default)
         {
             sourceDataFields ??= new ChangeTrackingList<SearchIndexFieldReference>();
@@ -2365,7 +2365,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Field reference for a search index. </summary>
         /// <param name="name"> The name of the field. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexFieldReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexFieldReference"/> instance for mocking. </returns>
         public static SearchIndexFieldReference SearchIndexFieldReference(string name = default)
         {
             return new SearchIndexFieldReference(name, additionalBinaryDataProperties: null);
@@ -2374,7 +2374,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Hints that guide query planning toward useful filters and boosts for a search index knowledge source. </summary>
         /// <param name="filters"> Filter hints that identify fields and representative values the query planner can use when constructing filters. </param>
         /// <param name="boosts"> Boost hints that identify conditions the query planner can use to influence document ranking. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexKnowledgeSourceQueryHints"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceQueryHints"/> instance for mocking. </returns>
         public static SearchIndexKnowledgeSourceQueryHints SearchIndexKnowledgeSourceQueryHints(IEnumerable<SearchIndexKnowledgeSourceFilterHint> filters = default, IEnumerable<SearchIndexKnowledgeSourceBoost> boosts = default)
         {
             filters ??= new ChangeTrackingList<SearchIndexKnowledgeSourceFilterHint>();
@@ -2388,7 +2388,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="fieldValues"> The exhaustive set of values for the field. At most 160 values, with a maximum of 128 characters per value and 2048 characters combined. In versions supporting `autoConfiguration`, required unless `autoConfiguration` is specified, and mutually exclusive with it. </param>
         /// <param name="autoConfiguration"> Configures the service to resolve grounding values from the field's facets. Its presence enables auto-configuration. The field must be filterable and facetable. Not supported when the target index has document-level permissions or Purview sensitivity labels enabled; this restriction is validated at knowledge source create/update and knowledge base retrieval time. Mutually exclusive with `fieldValues`. Supported only in a knowledge source's stored `queryHints`, not in request-time `queryHintOverrides`. </param>
         /// <param name="filterInstructions"> Natural-language instructions that explain when and how to filter on the field. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexKnowledgeSourceFilterHint"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint"/> instance for mocking. </returns>
         public static SearchIndexKnowledgeSourceFilterHint SearchIndexKnowledgeSourceFilterHint(string @field = default, IEnumerable<string> fieldValues = default, SearchIndexKnowledgeSourceFilterHintAutoConfiguration autoConfiguration = default, string filterInstructions = default)
         {
             fieldValues ??= new ChangeTrackingList<string>();
@@ -2399,7 +2399,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Configures automatic resolution of a filter hint's grounding values from the target index facets. </summary>
         /// <param name="cacheTimeToLiveInSeconds"> The number of seconds resolved facet values are cached. The allowed range is 60 through 3600 on dedicated services and 60 through 900 on serverless services. When omitted, defaults to 3600 seconds on dedicated services and 900 seconds on serverless services. </param>
         /// <param name="maxFacetValueCount"> The maximum number of facet values to use as grounding. Defaults to 64; allowed range is 1 through 64. Values are selected in descending facet-count order, subject to the same 2048-character combined-length limit and 128-character per-value limit as manually specified filter values. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexKnowledgeSourceFilterHintAutoConfiguration"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHintAutoConfiguration"/> instance for mocking. </returns>
         public static SearchIndexKnowledgeSourceFilterHintAutoConfiguration SearchIndexKnowledgeSourceFilterHintAutoConfiguration(int? cacheTimeToLiveInSeconds = default, int? maxFacetValueCount = default)
         {
             return new SearchIndexKnowledgeSourceFilterHintAutoConfiguration(cacheTimeToLiveInSeconds, maxFacetValueCount, additionalBinaryDataProperties: null);
@@ -2407,11 +2407,11 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// A hint that identifies a condition the query planner can use to influence document ranking.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Indexes.Models.SearchIndexKnowledgeSourceFieldValueBoost"/> and <see cref="Indexes.Models.SearchIndexKnowledgeSourceMultiWordExpressionBoost"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFieldValueBoost"/> and <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceMultiWordExpressionBoost"/>.
         /// </summary>
         /// <param name="kind"> The kind of boost hint. </param>
         /// <param name="boostInstructions"> Natural-language instructions that explain when and how to apply the boost. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexKnowledgeSourceBoost"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoost"/> instance for mocking. </returns>
         public static SearchIndexKnowledgeSourceBoost SearchIndexKnowledgeSourceBoost(string kind = default, string boostInstructions = default)
         {
             return new UnknownSearchIndexKnowledgeSourceBoost(new SearchIndexKnowledgeSourceBoostKind(kind), boostInstructions, additionalBinaryDataProperties: null);
@@ -2422,7 +2422,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="field"> The name of the search index field. </param>
         /// <param name="fieldValues"> Representative values for the field. </param>
         /// <param name="boost"> A multiplier for the document score. Must be a positive number not equal to 1.0. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexKnowledgeSourceFieldValueBoost"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFieldValueBoost"/> instance for mocking. </returns>
         public static SearchIndexKnowledgeSourceFieldValueBoost SearchIndexKnowledgeSourceFieldValueBoost(string boostInstructions = default, string @field = default, IEnumerable<string> fieldValues = default, double boost = default)
         {
             fieldValues ??= new ChangeTrackingList<string>();
@@ -2440,7 +2440,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="boostInstructions"> Natural-language instructions that explain when and how to apply the boost. </param>
         /// <param name="fieldValues"> Representative values for the boost. </param>
         /// <param name="boost"> A multiplier for the document score. Must be a positive number not equal to 1.0. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexKnowledgeSourceMultiWordExpressionBoost"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceMultiWordExpressionBoost"/> instance for mocking. </returns>
         public static SearchIndexKnowledgeSourceMultiWordExpressionBoost SearchIndexKnowledgeSourceMultiWordExpressionBoost(string boostInstructions = default, IEnumerable<string> fieldValues = default, double boost = default)
         {
             fieldValues ??= new ChangeTrackingList<string>();
@@ -2455,7 +2455,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="azureBlobParameters"> The type of the knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.AzureBlobKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AzureBlobKnowledgeSource"/> instance for mocking. </returns>
         public static AzureBlobKnowledgeSource AzureBlobKnowledgeSource(string name, string description, KnowledgeSourceResultsProcessing? resultsProcessing, ETag? eTag, SearchResourceEncryptionKey encryptionKey, AzureBlobKnowledgeSourceParameters azureBlobParameters)
         {
             return new AzureBlobKnowledgeSource(
@@ -2478,7 +2478,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="graphExtraction"> Graph extraction configuration for Azure Blob knowledge sources. Configure native Blob soft delete on the source before the first indexing run. ADLS Gen2, ACL ingestion, and sensitivity-label ingestion are not supported for this workflow. </param>
         /// <param name="topicGraph"> Default topic graph vector search options for this Azure Blob knowledge source. </param>
         /// <param name="createdResources"> Resources created by the knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.AzureBlobKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AzureBlobKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static AzureBlobKnowledgeSourceParameters AzureBlobKnowledgeSourceParameters(string connectionString = default, string containerName = default, string folderPath = default, bool? isADLSGen2 = default, KnowledgeSourceIngestionParameters ingestionParameters = default, KnowledgeSourceGraphExtractionParameters graphExtraction = default, VectorQueryTopicGraph topicGraph = default, CreatedResources createdResources = default)
         {
             return new AzureBlobKnowledgeSourceParameters(
@@ -2506,7 +2506,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="freshnessPolicy"> Optional freshness policy for biasing retrieval toward newer documents. </param>
         /// <param name="networkAccessMode"> Optional network access mode for ingestion. Set to 'private' to run ingestion in a private execution environment that can reach data sources and dependencies over a private network. Default is 'public'. This is a create-time setting and cannot be changed after the knowledge source is created. </param>
         /// <param name="cache"> Enrichment cache configuration for Azure Blob graph extraction. Requires a GPv2 storage account with Blob and Table endpoints and reprocessing enabled. Once configured, the cache cannot be removed or its storage binding or identity changed. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceIngestionParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceIngestionParameters"/> instance for mocking. </returns>
         public static KnowledgeSourceIngestionParameters KnowledgeSourceIngestionParameters(SearchIndexerDataIdentity identity = default, KnowledgeSourceVectorizer embeddingModel = default, KnowledgeBaseModel chatCompletionModel = default, bool? disableImageVerbalization = default, IndexingSchedule ingestionSchedule = default, IEnumerable<KnowledgeSourceIngestionPermissionOption> ingestionPermissionOptions = default, KnowledgeSourceContentExtractionMode? contentExtractionMode = default, AIServices aiServices = default, KnowledgeSourceAssetStore assetStore = default, KnowledgeSourceFreshnessPolicy freshnessPolicy = default, KnowledgeSourceNetworkAccessMode? networkAccessMode = default, KnowledgeSourceCache cache = default)
         {
             ingestionPermissionOptions ??= new ChangeTrackingList<KnowledgeSourceIngestionPermissionOption>();
@@ -2529,10 +2529,10 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Specifies the vectorization method to be used for knowledge source embedding model.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeBases.Models.KnowledgeSourceAzureOpenAIVectorizer"/> and <see cref="KnowledgeBases.Models.KnowledgeSourceOpenAICompatibleVectorizer"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceAzureOpenAIVectorizer"/> and <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceOpenAICompatibleVectorizer"/>.
         /// </summary>
         /// <param name="kind"> The name of the kind of vectorization method being configured for use with vector search. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceVectorizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceVectorizer"/> instance for mocking. </returns>
         public static KnowledgeSourceVectorizer KnowledgeSourceVectorizer(string kind = default)
         {
             return new UnknownKnowledgeSourceVectorizer(new VectorSearchVectorizerKind(kind), additionalBinaryDataProperties: null);
@@ -2540,7 +2540,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> An OpenAI-compatible embeddings endpoint used for managed knowledge source ingestion and generated query vectorization. Changing from a native embedding model requires recreating the knowledge source and indexing it again. The URI, modelName, and dimensions cannot be changed after creation. </summary>
         /// <param name="openAICompatibleParameters"> Connection, authentication, and embedding profile parameters. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceOpenAICompatibleVectorizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceOpenAICompatibleVectorizer"/> instance for mocking. </returns>
         public static KnowledgeSourceOpenAICompatibleVectorizer KnowledgeSourceOpenAICompatibleVectorizer(OpenAICompatibleVectorizerParameters openAICompatibleParameters = default)
         {
             return new KnowledgeSourceOpenAICompatibleVectorizer(VectorSearchVectorizerKind.OpenAICompatible, additionalBinaryDataProperties: null, openAICompatibleParameters);
@@ -2548,7 +2548,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Specifies the Azure OpenAI resource used to vectorize a query string. </summary>
         /// <param name="azureOpenAIParameters"> Contains the parameters specific to Azure OpenAI embedding vectorization. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceAzureOpenAIVectorizer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceAzureOpenAIVectorizer"/> instance for mocking. </returns>
         public static KnowledgeSourceAzureOpenAIVectorizer KnowledgeSourceAzureOpenAIVectorizer(AzureOpenAIVectorizerParameters azureOpenAIParameters = default)
         {
             return new KnowledgeSourceAzureOpenAIVectorizer(VectorSearchVectorizerKind.AzureOpenAI, additionalBinaryDataProperties: null, azureOpenAIParameters);
@@ -2557,7 +2557,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Represents a schedule for indexer execution. </summary>
         /// <param name="interval"> The interval of time between indexer executions. </param>
         /// <param name="startTime"> The time when an indexer should start running. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexingSchedule"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexingSchedule"/> instance for mocking. </returns>
         public static IndexingSchedule IndexingSchedule(TimeSpan interval = default, DateTimeOffset? startTime = default)
         {
             return new IndexingSchedule(interval, startTime, additionalBinaryDataProperties: null);
@@ -2566,7 +2566,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Parameters for AI Services. </summary>
         /// <param name="uri"> The URI of the AI Services endpoint. </param>
         /// <param name="apiKey"> The API key for accessing AI Services. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.AIServices"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.AIServices"/> instance for mocking. </returns>
         public static AIServices AIServices(Uri uri = default, string apiKey = default)
         {
             return new AIServices(uri, apiKey, additionalBinaryDataProperties: null);
@@ -2575,7 +2575,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Configuration for an asset store used to store extracted assets such as images. </summary>
         /// <param name="connectionString"> The connection string for the asset store. </param>
         /// <param name="containerName"> The name of the blob container within the asset store where extracted assets (for example, images) are stored. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceAssetStore"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceAssetStore"/> instance for mocking. </returns>
         public static KnowledgeSourceAssetStore KnowledgeSourceAssetStore(string connectionString = default, string containerName = default)
         {
             return new KnowledgeSourceAssetStore(connectionString, containerName, additionalBinaryDataProperties: null);
@@ -2583,7 +2583,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Configuration for freshness-aware retrieval. When set, newer documents receive a ranking boost during retrieval. </summary>
         /// <param name="boostingDuration"> ISO 8601 duration for the freshness boosting window (e.g. 'P90D' for 90 days). Documents newer than this duration receive a ranking boost during retrieval. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceFreshnessPolicy"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceFreshnessPolicy"/> instance for mocking. </returns>
         public static KnowledgeSourceFreshnessPolicy KnowledgeSourceFreshnessPolicy(string boostingDuration = default)
         {
             return new KnowledgeSourceFreshnessPolicy(boostingDuration, additionalBinaryDataProperties: null);
@@ -2593,7 +2593,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="storageConnectionString"> The connection string to the storage account where cached enrichment results are persisted. </param>
         /// <param name="enableReprocessing"> Whether cached enrichment results can be reprocessed when the enrichment configuration changes. Must be true for graph extraction cache replay. </param>
         /// <param name="identity"> The managed identity used to connect to the enrichment cache. If omitted for a ResourceId connection string, the system-assigned managed identity is used. The identity cannot be changed after the cache is configured. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceCache"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceCache"/> instance for mocking. </returns>
         public static KnowledgeSourceCache KnowledgeSourceCache(string storageConnectionString = default, bool? enableReprocessing = default, SearchIndexerDataIdentity identity = default)
         {
             return new KnowledgeSourceCache(storageConnectionString, enableReprocessing, identity, additionalBinaryDataProperties: null);
@@ -2604,7 +2604,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="ontology"> The ontology used to extract triples. If absent or null at creation, a configured enrichment cache allows ingestion to produce searchable chunks and cached enrichment without extracting triples. Once an ontology is attached, it cannot be removed. Distinct ontology changes must wait until no synchronization is active. </param>
         /// <param name="grounding"> Optional grounding source used to resolve extracted entities. </param>
         /// <param name="pageDegreeOfParallelism"> Maximum number of pages processed in parallel for graph extraction. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeSourceGraphExtractionParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeSourceGraphExtractionParameters"/> instance for mocking. </returns>
         public static KnowledgeSourceGraphExtractionParameters KnowledgeSourceGraphExtractionParameters(string graphName = default, KnowledgeSourceGraphOntology ontology = default, KnowledgeSourceGraphGrounding grounding = default, int? pageDegreeOfParallelism = default)
         {
             return new KnowledgeSourceGraphExtractionParameters(graphName, ontology, grounding, pageDegreeOfParallelism, additionalBinaryDataProperties: null);
@@ -2614,7 +2614,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="kind"> The source kind. Only "inline" is supported. </param>
         /// <param name="name"> An optional customer-supplied name for the ontology, echoed back on `graphStatistics.ontologyName`. </param>
         /// <param name="value"> A constrained JSON-LD 1.1 ontology document (flat classes and object/datatype properties), supplied as a JSON-encoded string. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeSourceGraphOntology"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeSourceGraphOntology"/> instance for mocking. </returns>
         public static KnowledgeSourceGraphOntology KnowledgeSourceGraphOntology(KnowledgeSourceGraphOntologySourceKind kind = default, string name = default, string value = default)
         {
             return new KnowledgeSourceGraphOntology(kind, name, value, additionalBinaryDataProperties: null);
@@ -2623,7 +2623,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> A grounding source for graph extraction. Only same-service search indexes are supported. </summary>
         /// <param name="kind"> The source kind. If omitted, searchIndex is assumed. Other kinds are rejected. </param>
         /// <param name="index"> The same-service search index used for grounding. Required for searchIndex sources. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeSourceGraphGrounding"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeSourceGraphGrounding"/> instance for mocking. </returns>
         public static KnowledgeSourceGraphGrounding KnowledgeSourceGraphGrounding(KnowledgeSourceGraphGroundingSourceKind? kind = default, KnowledgeSourceGraphGroundingIndex index = default)
         {
             return new KnowledgeSourceGraphGrounding(kind, index, additionalBinaryDataProperties: null);
@@ -2632,7 +2632,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Identifies a search index used to ground extracted entities. </summary>
         /// <param name="indexName"> The name of the grounding search index. </param>
         /// <param name="vectorFieldName"> The name of the vector field used for grounding, when vector lookup is configured. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeSourceGraphGroundingIndex"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeSourceGraphGroundingIndex"/> instance for mocking. </returns>
         public static KnowledgeSourceGraphGroundingIndex KnowledgeSourceGraphGroundingIndex(string indexName = default, string vectorFieldName = default)
         {
             return new KnowledgeSourceGraphGroundingIndex(indexName, vectorFieldName, additionalBinaryDataProperties: null);
@@ -2640,7 +2640,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Resources created by the knowledge source. Keys represent resource types (e.g., 'datasource', 'indexer', 'skillset', 'index') and values represent resource names. </summary>
         /// <param name="additionalProperties"></param>
-        /// <returns> A new <see cref="Indexes.Models.CreatedResources"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.CreatedResources"/> instance for mocking. </returns>
         public static CreatedResources CreatedResources(IReadOnlyDictionary<string, string> additionalProperties = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, string>();
@@ -2655,7 +2655,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="indexedSharePointParameters"> The parameters for the knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexedSharePointKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexedSharePointKnowledgeSource"/> instance for mocking. </returns>
         public static IndexedSharePointKnowledgeSource IndexedSharePointKnowledgeSource(string name, string description, KnowledgeSourceResultsProcessing? resultsProcessing, ETag? eTag, SearchResourceEncryptionKey encryptionKey, IndexedSharePointKnowledgeSourceParameters indexedSharePointParameters)
         {
             return new IndexedSharePointKnowledgeSource(
@@ -2675,7 +2675,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="query"> Optional query to filter SharePoint content. </param>
         /// <param name="ingestionParameters"> Consolidates all general ingestion settings. </param>
         /// <param name="createdResources"> Resources created by the knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexedSharePointKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexedSharePointKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static IndexedSharePointKnowledgeSourceParameters IndexedSharePointKnowledgeSourceParameters(string connectionString = default, IndexedSharePointContainerName containerName = default, string query = default, KnowledgeSourceIngestionParameters ingestionParameters = default, CreatedResources createdResources = default)
         {
             return new IndexedSharePointKnowledgeSourceParameters(
@@ -2694,7 +2694,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="indexedOneLakeParameters"> The parameters for the knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexedOneLakeKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexedOneLakeKnowledgeSource"/> instance for mocking. </returns>
         public static IndexedOneLakeKnowledgeSource IndexedOneLakeKnowledgeSource(string name, string description, KnowledgeSourceResultsProcessing? resultsProcessing, ETag? eTag, SearchResourceEncryptionKey encryptionKey, IndexedOneLakeKnowledgeSourceParameters indexedOneLakeParameters)
         {
             return new IndexedOneLakeKnowledgeSource(
@@ -2714,7 +2714,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="targetPath"> Optional OneLakehouse folder or shortcut to filter OneLake content. </param>
         /// <param name="ingestionParameters"> Consolidates all general ingestion settings. </param>
         /// <param name="createdResources"> Resources created by the knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexedOneLakeKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexedOneLakeKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static IndexedOneLakeKnowledgeSourceParameters IndexedOneLakeKnowledgeSourceParameters(string fabricWorkspaceId = default, string lakehouseId = default, string targetPath = default, KnowledgeSourceIngestionParameters ingestionParameters = default, CreatedResources createdResources = default)
         {
             return new IndexedOneLakeKnowledgeSourceParameters(
@@ -2733,7 +2733,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="indexedSqlParameters"> The parameters for the SQL knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexedSqlKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexedSqlKnowledgeSource"/> instance for mocking. </returns>
         public static IndexedSqlKnowledgeSource IndexedSqlKnowledgeSource(string name, string description, KnowledgeSourceResultsProcessing? resultsProcessing, ETag? eTag, SearchResourceEncryptionKey encryptionKey, IndexedSqlKnowledgeSourceParameters indexedSqlParameters)
         {
             return new IndexedSqlKnowledgeSource(
@@ -2755,7 +2755,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="embeddingColumns"> Optional column mappings for embedding vector fields. If omitted, no vector fields are created. </param>
         /// <param name="ingestionParameters"> Consolidates all general ingestion settings including embedding model, schedule, and identity. </param>
         /// <param name="createdResources"> Resources created by the knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexedSqlKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexedSqlKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static IndexedSqlKnowledgeSourceParameters IndexedSqlKnowledgeSourceParameters(string connectionString = default, string tableOrView = default, string highWaterMarkColumnName = default, IEnumerable<ContentColumnMapping> contentColumns = default, IEnumerable<EmbeddingColumnMapping> embeddingColumns = default, KnowledgeSourceIngestionParameters ingestionParameters = default, CreatedResources createdResources = default)
         {
             contentColumns ??= new ChangeTrackingList<ContentColumnMapping>();
@@ -2776,7 +2776,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> Target index field name. </param>
         /// <param name="sourceField"> SQL column name. </param>
         /// <param name="searchFieldType"> Azure AI Search field type (e.g., Edm.String, Edm.Int32). </param>
-        /// <returns> A new <see cref="Indexes.Models.ContentColumnMapping"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ContentColumnMapping"/> instance for mocking. </returns>
         public static ContentColumnMapping ContentColumnMapping(string name = default, string sourceField = default, string searchFieldType = default)
         {
             return new ContentColumnMapping(name, sourceField, searchFieldType, additionalBinaryDataProperties: null);
@@ -2785,7 +2785,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Maps a SQL column to a vector field for embedding. </summary>
         /// <param name="name"> Target vector field name in the search index. </param>
         /// <param name="sourceField"> SQL column used as input for embedding generation. </param>
-        /// <returns> A new <see cref="Indexes.Models.EmbeddingColumnMapping"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.EmbeddingColumnMapping"/> instance for mocking. </returns>
         public static EmbeddingColumnMapping EmbeddingColumnMapping(string name = default, string sourceField = default)
         {
             return new EmbeddingColumnMapping(name, sourceField, additionalBinaryDataProperties: null);
@@ -2799,7 +2799,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="fileParameters"> The parameters for the File knowledge source. </param>
         /// <param name="corsOptions"> Options to control Cross-Origin Resource Sharing (CORS) for the File knowledge source's file endpoints (upload, list, update, delete). </param>
-        /// <returns> A new <see cref="Indexes.Models.FileKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.FileKnowledgeSource"/> instance for mocking. </returns>
         public static FileKnowledgeSource FileKnowledgeSource(string name, string description, KnowledgeSourceResultsProcessing? resultsProcessing, ETag? eTag, SearchResourceEncryptionKey encryptionKey, FileKnowledgeSourceParameters fileParameters, CorsOptions corsOptions)
         {
             return new FileKnowledgeSource(
@@ -2817,7 +2817,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Parameters for File knowledge source. </summary>
         /// <param name="ingestionParameters"> Consolidates all general ingestion settings for the File knowledge source, including the content extraction mode and an optional embeddingModel. </param>
         /// <param name="createdResources"> Resources created by the file knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.FileKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.FileKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static FileKnowledgeSourceParameters FileKnowledgeSourceParameters(KnowledgeSourceIngestionParameters ingestionParameters = default, CreatedResources createdResources = default)
         {
             return new FileKnowledgeSourceParameters(ingestionParameters, createdResources, additionalBinaryDataProperties: null);
@@ -2830,7 +2830,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="webParameters"> The parameters for the web knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.WebKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.WebKnowledgeSource"/> instance for mocking. </returns>
         public static WebKnowledgeSource WebKnowledgeSource(string name, string description, KnowledgeSourceResultsProcessing? resultsProcessing, ETag? eTag, SearchResourceEncryptionKey encryptionKey, WebKnowledgeSourceParameters webParameters)
         {
             return new WebKnowledgeSource(
@@ -2850,7 +2850,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="market"> The default market for web results. Can be overridden at query time via knowledge source runtime parameters. </param>
         /// <param name="count"> The default number of web results to return. Can be overridden at query time via knowledge source runtime parameters. </param>
         /// <param name="freshness"> The default freshness filter for web results. Can be overridden at query time via knowledge source runtime parameters. </param>
-        /// <returns> A new <see cref="Indexes.Models.WebKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.WebKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static WebKnowledgeSourceParameters WebKnowledgeSourceParameters(WebKnowledgeSourceDomains domains = default, string language = default, string market = default, int? count = default, string freshness = default)
         {
             return new WebKnowledgeSourceParameters(
@@ -2865,7 +2865,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Domain allow/block configuration for web knowledge source. </summary>
         /// <param name="allowedDomains"> Domains that are allowed for web results. </param>
         /// <param name="blockedDomains"> Domains that are blocked from web results. </param>
-        /// <returns> A new <see cref="Indexes.Models.WebKnowledgeSourceDomains"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.WebKnowledgeSourceDomains"/> instance for mocking. </returns>
         public static WebKnowledgeSourceDomains WebKnowledgeSourceDomains(IEnumerable<WebKnowledgeSourceDomain> allowedDomains = default, IEnumerable<WebKnowledgeSourceDomain> blockedDomains = default)
         {
             allowedDomains ??= new ChangeTrackingList<WebKnowledgeSourceDomain>();
@@ -2877,7 +2877,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Configuration for web knowledge source domain. </summary>
         /// <param name="address"> The address of the domain. </param>
         /// <param name="includeSubpages"> Whether or not to include subpages from this domain. </param>
-        /// <returns> A new <see cref="Indexes.Models.WebKnowledgeSourceDomain"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.WebKnowledgeSourceDomain"/> instance for mocking. </returns>
         public static WebKnowledgeSourceDomain WebKnowledgeSourceDomain(string address = default, bool? includeSubpages = default)
         {
             return new WebKnowledgeSourceDomain(address, includeSubpages, additionalBinaryDataProperties: null);
@@ -2890,7 +2890,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="remoteSharePointParameters"> The parameters for the remote SharePoint knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.RemoteSharePointKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.RemoteSharePointKnowledgeSource"/> instance for mocking. </returns>
         public static RemoteSharePointKnowledgeSource RemoteSharePointKnowledgeSource(string name = default, string description = default, KnowledgeSourceResultsProcessing? resultsProcessing = default, ETag? eTag = default, SearchResourceEncryptionKey encryptionKey = default, RemoteSharePointKnowledgeSourceParameters remoteSharePointParameters = default)
         {
             return new RemoteSharePointKnowledgeSource(
@@ -2908,7 +2908,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="filterExpression"> Keyword Query Language (KQL) expression with queryable SharePoint properties and attributes to scope the retrieval before the query runs. </param>
         /// <param name="resourceMetadata"> A list of metadata fields to be returned for each item in the response. Only retrievable metadata properties can be included in this list. By default, no metadata is returned. </param>
         /// <param name="containerTypeId"> Container ID for SharePoint Embedded connection. When this is null, it will use SharePoint Online. </param>
-        /// <returns> A new <see cref="Indexes.Models.RemoteSharePointKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.RemoteSharePointKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static RemoteSharePointKnowledgeSourceParameters RemoteSharePointKnowledgeSourceParameters(string filterExpression = default, IEnumerable<string> resourceMetadata = default, string containerTypeId = default)
         {
             resourceMetadata ??= new ChangeTrackingList<string>();
@@ -2923,7 +2923,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="workIQParameters"> The parameters for the WorkIQ knowledge source, including the customer-owned Entra app configuration used for on-behalf-of authentication. </param>
-        /// <returns> A new <see cref="Indexes.Models.WorkIQKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.WorkIQKnowledgeSource"/> instance for mocking. </returns>
         public static WorkIQKnowledgeSource WorkIQKnowledgeSource(string name = default, string description = default, KnowledgeSourceResultsProcessing? resultsProcessing = default, ETag? eTag = default, SearchResourceEncryptionKey encryptionKey = default, WorkIQKnowledgeSourceParameters workIQParameters = default)
         {
             return new WorkIQKnowledgeSource(
@@ -2939,7 +2939,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Parameters for a WorkIQ knowledge source. </summary>
         /// <param name="entraAppAuthentication"> The customer-owned Microsoft Entra app registration configuration used for on-behalf-of authentication to the Work IQ API. The customer registers a tenant-owned Entra app, grants it the WorkIQAgent.Ask delegated permission, and configures a federated credential so Azure AI Search can authenticate as that app without a stored client secret. </param>
-        /// <returns> A new <see cref="Indexes.Models.WorkIQKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.WorkIQKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static WorkIQKnowledgeSourceParameters WorkIQKnowledgeSourceParameters(EntraAppAuthentication entraAppAuthentication = default)
         {
             return new WorkIQKnowledgeSourceParameters(entraAppAuthentication, additionalBinaryDataProperties: null);
@@ -2949,7 +2949,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="applicationId"> The application (client) ID of the customer-owned Entra app registration. </param>
         /// <param name="federatedCredentialId"> The federated credential ID configured on the app registration, enabling the search service to authenticate as the app without a stored client secret. </param>
         /// <param name="tenantId"> The tenant ID of the app registration. Required when the app registration is in a different tenant than the search service. If omitted, the search service's tenant is used. </param>
-        /// <returns> A new <see cref="Indexes.Models.EntraAppAuthentication"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.EntraAppAuthentication"/> instance for mocking. </returns>
         public static EntraAppAuthentication EntraAppAuthentication(Guid applicationId = default, Guid federatedCredentialId = default, Guid? tenantId = default)
         {
             return new EntraAppAuthentication(applicationId, federatedCredentialId, tenantId, additionalBinaryDataProperties: null);
@@ -2962,7 +2962,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="mcpServerParameters"> The parameters for the MCP server knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerKnowledgeSource"/> instance for mocking. </returns>
         public static McpServerKnowledgeSource McpServerKnowledgeSource(string name = default, string description = default, KnowledgeSourceResultsProcessing? resultsProcessing = default, ETag? eTag = default, SearchResourceEncryptionKey encryptionKey = default, McpServerKnowledgeSourceParameters mcpServerParameters = default)
         {
             return new McpServerKnowledgeSource(
@@ -2980,7 +2980,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="serverUri"> The URL of the MCP server endpoint. </param>
         /// <param name="authentication"> The authentication configuration for the MCP server. </param>
         /// <param name="tools"> The list of tools to invoke on the MCP server. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static McpServerKnowledgeSourceParameters McpServerKnowledgeSourceParameters(Uri serverUri = default, McpServerAuthentication authentication = default, IEnumerable<McpServerTool> tools = default)
         {
             tools ??= new ChangeTrackingList<McpServerTool>();
@@ -2990,10 +2990,10 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Authentication configuration for an MCP server knowledge source.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Indexes.Models.McpServerFoundryConnectionAuthentication"/> and <see cref="Indexes.Models.McpServerStoredHeadersAuthentication"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.McpServerFoundryConnectionAuthentication"/> and <see cref="Azure.Search.Documents.Indexes.Models.McpServerStoredHeadersAuthentication"/>.
         /// </summary>
         /// <param name="kind"> The kind of authentication to use. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerAuthentication"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerAuthentication"/> instance for mocking. </returns>
         public static McpServerAuthentication McpServerAuthentication(string kind = default)
         {
             return new UnknownMcpServerAuthentication(new McpServerAuthenticationKind(kind), additionalBinaryDataProperties: null);
@@ -3001,7 +3001,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Authentication using an Azure AI Foundry connection. </summary>
         /// <param name="foundryConnectionParameters"> Parameters for Foundry connection authentication. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerFoundryConnectionAuthentication"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerFoundryConnectionAuthentication"/> instance for mocking. </returns>
         public static McpServerFoundryConnectionAuthentication McpServerFoundryConnectionAuthentication(McpServerFoundryConnectionParameters foundryConnectionParameters = default)
         {
             return new McpServerFoundryConnectionAuthentication(McpServerAuthenticationKind.FoundryConnection, additionalBinaryDataProperties: null, foundryConnectionParameters);
@@ -3009,7 +3009,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Parameters for Foundry connection authentication. </summary>
         /// <param name="connectionId"> The Azure AI Foundry connection identifier. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerFoundryConnectionParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerFoundryConnectionParameters"/> instance for mocking. </returns>
         public static McpServerFoundryConnectionParameters McpServerFoundryConnectionParameters(string connectionId = default)
         {
             return new McpServerFoundryConnectionParameters(connectionId, additionalBinaryDataProperties: null);
@@ -3017,7 +3017,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Authentication using stored HTTP headers. </summary>
         /// <param name="storedHeadersParameters"> Parameters for stored headers authentication. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerStoredHeadersAuthentication"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerStoredHeadersAuthentication"/> instance for mocking. </returns>
         public static McpServerStoredHeadersAuthentication McpServerStoredHeadersAuthentication(McpServerStoredHeadersParameters storedHeadersParameters = default)
         {
             return new McpServerStoredHeadersAuthentication(McpServerAuthenticationKind.StoredHeaders, additionalBinaryDataProperties: null, storedHeadersParameters);
@@ -3025,7 +3025,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Parameters for stored headers authentication. </summary>
         /// <param name="headers"> The stored HTTP headers to include in MCP server requests. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerStoredHeadersParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerStoredHeadersParameters"/> instance for mocking. </returns>
         public static McpServerStoredHeadersParameters McpServerStoredHeadersParameters(McpServerHeaders headers = default)
         {
             return new McpServerStoredHeadersParameters(headers, additionalBinaryDataProperties: null);
@@ -3033,7 +3033,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> A dictionary of HTTP header names and values. </summary>
         /// <param name="additionalProperties"></param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerHeaders"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerHeaders"/> instance for mocking. </returns>
         public static McpServerHeaders McpServerHeaders(IDictionary<string, string> additionalProperties = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, string>();
@@ -3046,7 +3046,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="outputParsing"> Optional configuration for parsing the tool's output. </param>
         /// <param name="resultsProcessing"> Controls whether the parsed results from this tool are reranked. Defaults to 'rerank' when not specified. </param>
         /// <param name="maxOutputTokens"> Optional post-parsing token cap for this tool's output. Must be greater than 0 when specified. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerTool"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerTool"/> instance for mocking. </returns>
         public static McpServerTool McpServerTool(string name = default, McpServerOutputParsing outputParsing = default, KnowledgeSourceResultsProcessing? resultsProcessing = default, int? maxOutputTokens = default)
         {
             return new McpServerTool(name, outputParsing, resultsProcessing, maxOutputTokens, additionalBinaryDataProperties: null);
@@ -3054,17 +3054,17 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Output parsing configuration for an MCP server tool.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Indexes.Models.McpServerAutoOutputParsing"/>, <see cref="Indexes.Models.McpServerJsonOutputParsing"/>, <see cref="Indexes.Models.McpServerNoneOutputParsing"/>, and <see cref="Indexes.Models.McpServerSplitOutputParsing"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.McpServerAutoOutputParsing"/>, <see cref="Azure.Search.Documents.Indexes.Models.McpServerJsonOutputParsing"/>, <see cref="Azure.Search.Documents.Indexes.Models.McpServerNoneOutputParsing"/>, and <see cref="Azure.Search.Documents.Indexes.Models.McpServerSplitOutputParsing"/>.
         /// </summary>
         /// <param name="kind"> The kind of output parsing to apply. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerOutputParsing"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerOutputParsing"/> instance for mocking. </returns>
         public static McpServerOutputParsing McpServerOutputParsing(string kind = default)
         {
             return new UnknownMcpServerOutputParsing(new McpServerOutputParsingKind(kind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Automatically detect the output format and parse accordingly. </summary>
-        /// <returns> A new <see cref="Indexes.Models.McpServerAutoOutputParsing"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerAutoOutputParsing"/> instance for mocking. </returns>
         public static McpServerAutoOutputParsing McpServerAutoOutputParsing()
         {
             return new McpServerAutoOutputParsing(McpServerOutputParsingKind.Auto, additionalBinaryDataProperties: null);
@@ -3072,7 +3072,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Parse the output as a JSON document using the configured JSON parameters. </summary>
         /// <param name="jsonParameters"> Parameters for JSON output parsing. Required when kind is 'json'. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerJsonOutputParsing"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerJsonOutputParsing"/> instance for mocking. </returns>
         public static McpServerJsonOutputParsing McpServerJsonOutputParsing(McpServerOutputParsingJsonParameters jsonParameters = default)
         {
             return new McpServerJsonOutputParsing(McpServerOutputParsingKind.Json, additionalBinaryDataProperties: null, jsonParameters);
@@ -3081,7 +3081,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Parameters for JSON output parsing. </summary>
         /// <param name="documentsPath"> The JSON path to the array of documents in the tool output. </param>
         /// <param name="includeContext"> Whether to include surrounding context from the JSON output alongside extracted documents. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerOutputParsingJsonParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerOutputParsingJsonParameters"/> instance for mocking. </returns>
         public static McpServerOutputParsingJsonParameters McpServerOutputParsingJsonParameters(string documentsPath = default, bool? includeContext = default)
         {
             return new McpServerOutputParsingJsonParameters(documentsPath, includeContext, additionalBinaryDataProperties: null);
@@ -3089,7 +3089,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Split the output into pages using the configured split parameters. </summary>
         /// <param name="splitParameters"> Parameters for split output parsing. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerSplitOutputParsing"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerSplitOutputParsing"/> instance for mocking. </returns>
         public static McpServerSplitOutputParsing McpServerSplitOutputParsing(McpServerOutputParsingSplitParameters splitParameters = default)
         {
             return new McpServerSplitOutputParsing(McpServerOutputParsingKind.Split, additionalBinaryDataProperties: null, splitParameters);
@@ -3101,7 +3101,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="pageOverlapLength"> The number of characters to overlap between pages. </param>
         /// <param name="maximumPagesToTake"> The maximum number of pages to take from the output. </param>
         /// <param name="defaultLanguageCode"> A value indicating which language code to use. Default is `en`. </param>
-        /// <returns> A new <see cref="Indexes.Models.McpServerOutputParsingSplitParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerOutputParsingSplitParameters"/> instance for mocking. </returns>
         public static McpServerOutputParsingSplitParameters McpServerOutputParsingSplitParameters(TextSplitMode? textSplitMode = default, int? maximumPageLength = default, int? pageOverlapLength = default, int? maximumPagesToTake = default, SplitSkillLanguage? defaultLanguageCode = default)
         {
             return new McpServerOutputParsingSplitParameters(
@@ -3114,7 +3114,7 @@ namespace Azure.Search.Documents.Models
         }
 
         /// <summary> Treat the output as a single block without any parsing. </summary>
-        /// <returns> A new <see cref="Indexes.Models.McpServerNoneOutputParsing"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.McpServerNoneOutputParsing"/> instance for mocking. </returns>
         public static McpServerNoneOutputParsing McpServerNoneOutputParsing()
         {
             return new McpServerNoneOutputParsing(McpServerOutputParsingKind.None, additionalBinaryDataProperties: null);
@@ -3127,7 +3127,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="fabricDataAgentParameters"> The parameters for the Fabric Data Agent knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.FabricDataAgentKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.FabricDataAgentKnowledgeSource"/> instance for mocking. </returns>
         public static FabricDataAgentKnowledgeSource FabricDataAgentKnowledgeSource(string name = default, string description = default, KnowledgeSourceResultsProcessing? resultsProcessing = default, ETag? eTag = default, SearchResourceEncryptionKey encryptionKey = default, FabricDataAgentKnowledgeSourceParameters fabricDataAgentParameters = default)
         {
             return new FabricDataAgentKnowledgeSource(
@@ -3144,7 +3144,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Parameters for Fabric Data Agent knowledge source. </summary>
         /// <param name="workspaceId"> Fabric workspace ID. </param>
         /// <param name="dataAgentId"> Specifies which Fabric Data Agent to access. </param>
-        /// <returns> A new <see cref="Indexes.Models.FabricDataAgentKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.FabricDataAgentKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static FabricDataAgentKnowledgeSourceParameters FabricDataAgentKnowledgeSourceParameters(string workspaceId = default, string dataAgentId = default)
         {
             return new FabricDataAgentKnowledgeSourceParameters(workspaceId, dataAgentId, additionalBinaryDataProperties: null);
@@ -3157,7 +3157,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge source. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your knowledge source definition when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your knowledge source definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your knowledge source definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="fabricOntologyParameters"> The parameters for the Fabric Ontology knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.FabricOntologyKnowledgeSource"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.FabricOntologyKnowledgeSource"/> instance for mocking. </returns>
         public static FabricOntologyKnowledgeSource FabricOntologyKnowledgeSource(string name = default, string description = default, KnowledgeSourceResultsProcessing? resultsProcessing = default, ETag? eTag = default, SearchResourceEncryptionKey encryptionKey = default, FabricOntologyKnowledgeSourceParameters fabricOntologyParameters = default)
         {
             return new FabricOntologyKnowledgeSource(
@@ -3174,7 +3174,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Parameters for Fabric Ontology knowledge source. </summary>
         /// <param name="workspaceId"> The Fabric workspace ID containing the ontology. </param>
         /// <param name="ontologyId"> The ID of the ontology to use from the Fabric workspace. </param>
-        /// <returns> A new <see cref="Indexes.Models.FabricOntologyKnowledgeSourceParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.FabricOntologyKnowledgeSourceParameters"/> instance for mocking. </returns>
         public static FabricOntologyKnowledgeSourceParameters FabricOntologyKnowledgeSourceParameters(string workspaceId = default, string ontologyId = default)
         {
             return new FabricOntologyKnowledgeSourceParameters(workspaceId, ontologyId, additionalBinaryDataProperties: null);
@@ -3188,7 +3188,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="lastSynchronizationState"> Details of the last completed synchronization. Null on first sync. </param>
         /// <param name="statistics"> Statistical information about the knowledge source synchronization history. Null on first sync. </param>
         /// <param name="fileCapacity"> File upload capacity for a File knowledge source. Omitted for other knowledge source kinds. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceStatus"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceStatus"/> instance for mocking. </returns>
         public static KnowledgeSourceStatus KnowledgeSourceStatus(KnowledgeSourceKind? kind = default, KnowledgeSourceSynchronizationStatus synchronizationStatus = default, string synchronizationInterval = default, SynchronizationState currentSynchronizationState = default, CompletedSynchronizationState lastSynchronizationState = default, KnowledgeSourceStatistics statistics = default, KnowledgeSourceFileCapacity fileCapacity = default)
         {
             return new KnowledgeSourceStatus(
@@ -3209,7 +3209,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="itemsUpdatesFailed"> The number of item updates that failed in the current synchronization. </param>
         /// <param name="itemsSkipped"> The number of items skipped in the current synchronization. </param>
         /// <param name="errors"> Collection of document-level indexing errors encountered during the current synchronization run. Returned only when errors are present. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.SynchronizationState"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.SynchronizationState"/> instance for mocking. </returns>
         public static SynchronizationState SynchronizationState(KnowledgeSourceGraphStatistics graphStatistics, DateTimeOffset startTime = default, int itemsUpdatesProcessed = default, int itemsUpdatesFailed = default, int itemsSkipped = default, IEnumerable<KnowledgeSourceSynchronizationError> errors = default)
         {
             errors ??= new ChangeTrackingList<KnowledgeSourceSynchronizationError>();
@@ -3227,7 +3227,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Graph extraction statistics for a knowledge source synchronization. </summary>
         /// <param name="ontologyName"> The ontology name, when applicable. </param>
         /// <param name="triplesWritten"> The number of graph records successfully written during this synchronization, excluding repeated delivery of the same logical output. This is not the total graph index size. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceGraphStatistics"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceGraphStatistics"/> instance for mocking. </returns>
         public static KnowledgeSourceGraphStatistics KnowledgeSourceGraphStatistics(string ontologyName = default, long triplesWritten = default)
         {
             return new KnowledgeSourceGraphStatistics(ontologyName, triplesWritten, additionalBinaryDataProperties: null);
@@ -3240,7 +3240,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="errorMessage"> Human-readable, customer-visible error message. </param>
         /// <param name="details"> Additional contextual information about the failure. </param>
         /// <param name="documentationLink"> A link to relevant troubleshooting documentation. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceSynchronizationError"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceSynchronizationError"/> instance for mocking. </returns>
         public static KnowledgeSourceSynchronizationError KnowledgeSourceSynchronizationError(string docId = default, int? statusCode = default, string name = default, string errorMessage = default, string details = default, Uri documentationLink = default)
         {
             return new KnowledgeSourceSynchronizationError(
@@ -3260,7 +3260,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="itemsUpdatesProcessed"> The number of item updates successfully processed in the last synchronization. </param>
         /// <param name="itemsUpdatesFailed"> The number of item updates that failed in the last synchronization. </param>
         /// <param name="itemsSkipped"> The number of items skipped in the last synchronization. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.CompletedSynchronizationState"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.CompletedSynchronizationState"/> instance for mocking. </returns>
         public static CompletedSynchronizationState CompletedSynchronizationState(KnowledgeSourceGraphStatistics graphStatistics, DateTimeOffset startTime = default, DateTimeOffset endTime = default, int itemsUpdatesProcessed = default, int itemsUpdatesFailed = default, int itemsSkipped = default)
         {
             return new CompletedSynchronizationState(
@@ -3277,7 +3277,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="totalSynchronization"> Total number of synchronizations. </param>
         /// <param name="averageSynchronizationDuration"> Average synchronization duration in HH:MM:SS format. </param>
         /// <param name="averageItemsProcessedPerSynchronization"> Average items processed per synchronization. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceStatistics"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceStatistics"/> instance for mocking. </returns>
         public static KnowledgeSourceStatistics KnowledgeSourceStatistics(int totalSynchronization = default, string averageSynchronizationDuration = default, int averageItemsProcessedPerSynchronization = default)
         {
             return new KnowledgeSourceStatistics(totalSynchronization, averageSynchronizationDuration, averageItemsProcessedPerSynchronization, additionalBinaryDataProperties: null);
@@ -3287,7 +3287,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="maxFileCount"> The maximum number of files allowed in the knowledge source. </param>
         /// <param name="remainingFileCount"> The number of additional files that can be uploaded at the time of the request. </param>
         /// <param name="maxFileSizeBytes"> The maximum size in bytes of an individual uploaded file. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeSourceFileCapacity"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeSourceFileCapacity"/> instance for mocking. </returns>
         public static KnowledgeSourceFileCapacity KnowledgeSourceFileCapacity(int maxFileCount = default, int remainingFileCount = default, long maxFileSizeBytes = default)
         {
             return new KnowledgeSourceFileCapacity(maxFileCount, remainingFileCount, maxFileSizeBytes, additionalBinaryDataProperties: null);
@@ -3304,7 +3304,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="metadata"> Custom key/value metadata stored with the file. Returned but not searchable or filterable. </param>
         /// <param name="parsingMode"> The parsing mode applied to the file (auto-detected from the file). </param>
         /// <param name="extractionMode"> The extraction mode applied to the file. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeSourceFile"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeSourceFile"/> instance for mocking. </returns>
         public static KnowledgeSourceFile KnowledgeSourceFile(string fileId = default, string fileName = default, long? fileSizeBytes = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastUpdatedOn = default, string errorMessage = default, string prefix = default, IReadOnlyDictionary<string, string> metadata = default, BlobIndexerParsingMode? parsingMode = default, FileKnowledgeSourceExtractionMode? extractionMode = default)
         {
             metadata ??= new ChangeTrackingDictionary<string, string>();
@@ -3326,8 +3326,8 @@ namespace Azure.Search.Documents.Models
         /// <summary> Multipart request for uploading a file to a File knowledge source. </summary>
         /// <param name="metadata"> The JSON metadata describing the file. </param>
         /// <param name="content"> The raw file content. </param>
-        /// <returns> A new <see cref="Indexes.Models.UploadKnowledgeSourceFileMultipartContent"/> instance for mocking. </returns>
-        [Experimental("SCME0004")]
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.UploadKnowledgeSourceFileMultipartContent"/> instance for mocking. </returns>
+        [ExperimentalAttribute("SCME0004")]
         public static UploadKnowledgeSourceFileMultipartContent UploadKnowledgeSourceFileMultipartContent(FileUploadMetadata metadata = default, FileBinaryContent content = default)
         {
             return new UploadKnowledgeSourceFileMultipartContent(metadata, content);
@@ -3336,7 +3336,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> The JSON 'metadata' part of a multipart/form-data file upload: the full file name/path and custom key/value metadata. The parsing mode and extraction mode are both chosen by the service and are not supplied by the caller. </summary>
         /// <param name="fileName"> The full relative file name/path to store the file under (prefixes are derived from it). </param>
         /// <param name="metadata"> Custom key/value metadata to store with the file. </param>
-        /// <returns> A new <see cref="Indexes.Models.FileUploadMetadata"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.FileUploadMetadata"/> instance for mocking. </returns>
         public static FileUploadMetadata FileUploadMetadata(string fileName = default, IDictionary<string, string> metadata = default)
         {
             metadata ??= new ChangeTrackingDictionary<string, string>();
@@ -3349,7 +3349,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="status"> The current state. Poll until the operation succeeds or fails. </param>
         /// <param name="result"> The file metadata, present only when ingestion succeeds. </param>
         /// <param name="error"> The failure details, present only when ingestion fails. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeSourceFileIngestionInfo"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeSourceFileIngestionInfo"/> instance for mocking. </returns>
         public static KnowledgeSourceFileIngestionInfo KnowledgeSourceFileIngestionInfo(string id = default, KnowledgeSourceFileIngestionState status = default, KnowledgeSourceFile result = default, KnowledgeSourceFileIngestionError error = default)
         {
             return new KnowledgeSourceFileIngestionInfo(
@@ -3364,7 +3364,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> The error returned by a failed file ingestion operation. </summary>
         /// <param name="code"> A machine-readable error code. </param>
         /// <param name="message"> A description of the failure. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeSourceFileIngestionError"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeSourceFileIngestionError"/> instance for mocking. </returns>
         public static KnowledgeSourceFileIngestionError KnowledgeSourceFileIngestionError(string code = default, string message = default)
         {
             return new KnowledgeSourceFileIngestionError(code, message, additionalBinaryDataProperties: null);
@@ -3373,8 +3373,8 @@ namespace Azure.Search.Documents.Models
         /// <summary> Multipart request for updating a file in a File knowledge source. </summary>
         /// <param name="metadata"> The JSON metadata describing the file. </param>
         /// <param name="content"> The raw file content. </param>
-        /// <returns> A new <see cref="Indexes.Models.UpdateKnowledgeSourceFileContent"/> instance for mocking. </returns>
-        [Experimental("SCME0004")]
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.UpdateKnowledgeSourceFileContent"/> instance for mocking. </returns>
+        [ExperimentalAttribute("SCME0004")]
         public static UpdateKnowledgeSourceFileContent UpdateKnowledgeSourceFileContent(FileUploadMetadata metadata = default, FileBinaryContent content = default)
         {
             return new UpdateKnowledgeSourceFileContent(metadata, content);
@@ -3384,7 +3384,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="counters"> Service level resource counters. </param>
         /// <param name="limits"> Service level general limits. </param>
         /// <param name="indexersRuntime"> Service level indexer runtime consumption. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchServiceStatistics"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchServiceStatistics"/> instance for mocking. </returns>
         public static SearchServiceStatistics SearchServiceStatistics(SearchServiceCounters counters = default, SearchServiceLimits limits = default, ServiceIndexersRuntime indexersRuntime = default)
         {
             return new SearchServiceStatistics(counters, limits, indexersRuntime, additionalBinaryDataProperties: null);
@@ -3402,7 +3402,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="vectorIndexSizeCounter"> Total memory consumption of all vector indexes within the service, in bytes. </param>
         /// <param name="knowledgeBaseCounter"> Total number of knowledge bases. </param>
         /// <param name="knowledgeSourceCounter"> Total number of knowledge sources. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchServiceCounters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchServiceCounters"/> instance for mocking. </returns>
         public static SearchServiceCounters SearchServiceCounters(SearchResourceCounter aliasCounter, SearchResourceCounter documentCounter, SearchResourceCounter indexCounter, SearchResourceCounter indexerCounter, SearchResourceCounter dataSourceCounter, SearchResourceCounter storageSizeCounter, SearchResourceCounter synonymMapCounter, SearchResourceCounter skillsetCounter, SearchResourceCounter vectorIndexSizeCounter, SearchResourceCounter knowledgeBaseCounter, SearchResourceCounter knowledgeSourceCounter = default)
         {
             return new SearchServiceCounters(
@@ -3428,7 +3428,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="maxStoragePerIndexInBytes"> The maximum amount of storage in bytes allowed per index. </param>
         /// <param name="maxCumulativeIndexerRuntimeSeconds"> The maximum cumulative indexer runtime in seconds allowed for the service. </param>
         /// <param name="maxVectorIndexSizePerIndexInBytes"> The maximum vector index size (vector memory quota) allowed per index in bytes. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchServiceLimits"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchServiceLimits"/> instance for mocking. </returns>
         public static SearchServiceLimits SearchServiceLimits(int? maxFieldsPerIndex, int? maxFieldNestingDepthPerIndex, int? maxComplexCollectionFieldsPerIndex, int? maxComplexObjectsInCollectionsPerDocument, long? maxStoragePerIndexInBytes, long? maxCumulativeIndexerRuntimeSeconds, long? maxVectorIndexSizePerIndexInBytes)
         {
             return new SearchServiceLimits(
@@ -3447,7 +3447,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="remainingSeconds"> Cumulative runtime remaining for all indexers in the service from the beginningTime to endingTime, in seconds. </param>
         /// <param name="beginningOn"> Beginning UTC time of the 24-hour period considered for indexer runtime usage (inclusive). </param>
         /// <param name="endingOn"> End UTC time of the 24-hour period considered for indexer runtime usage (inclusive). </param>
-        /// <returns> A new <see cref="Indexes.Models.ServiceIndexersRuntime"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ServiceIndexersRuntime"/> instance for mocking. </returns>
         public static ServiceIndexersRuntime ServiceIndexersRuntime(long usedSeconds = default, long? remainingSeconds = default, DateTimeOffset beginningOn = default, DateTimeOffset endingOn = default)
         {
             return new ServiceIndexersRuntime(usedSeconds, remainingSeconds, beginningOn, endingOn, additionalBinaryDataProperties: null);
@@ -3458,7 +3458,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="documentCount"> The number of documents in the index. </param>
         /// <param name="storageSize"> The amount of storage in bytes consumed by the index. </param>
         /// <param name="vectorIndexSize"> The amount of memory in bytes consumed by vectors in the index. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexStatisticsSummary"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexStatisticsSummary"/> instance for mocking. </returns>
         public static IndexStatisticsSummary IndexStatisticsSummary(string name = default, long documentCount = default, long storageSize = default, long vectorIndexSize = default)
         {
             return new IndexStatisticsSummary(name, documentCount, storageSize, vectorIndexSize, additionalBinaryDataProperties: null);
@@ -3467,7 +3467,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Represents information about the entity (such as Azure SQL table or CosmosDB collection) that will be indexed. </summary>
         /// <param name="name"> The name of the table or view (for Azure SQL data source) or collection (for CosmosDB data source) that will be indexed. </param>
         /// <param name="query"> A query that is applied to this data container. The syntax and meaning of this parameter is datasource-specific. Not supported by Azure SQL datasources. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerDataContainer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerDataContainer"/> instance for mocking. </returns>
         public static SearchIndexerDataContainer SearchIndexerDataContainer(string name = default, string query = default)
         {
             return new SearchIndexerDataContainer(name, query, additionalBinaryDataProperties: null);
@@ -3475,14 +3475,14 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Defines a data change detection policy that captures changes based on the value of a high water mark column. </summary>
         /// <param name="highWaterMarkColumnName"> The name of the high water mark column. </param>
-        /// <returns> A new <see cref="Indexes.Models.HighWaterMarkChangeDetectionPolicy"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.HighWaterMarkChangeDetectionPolicy"/> instance for mocking. </returns>
         public static HighWaterMarkChangeDetectionPolicy HighWaterMarkChangeDetectionPolicy(string highWaterMarkColumnName = default)
         {
             return new HighWaterMarkChangeDetectionPolicy("#Microsoft.Azure.Search.HighWaterMarkChangeDetectionPolicy", additionalBinaryDataProperties: null, highWaterMarkColumnName);
         }
 
         /// <summary> Defines a data change detection policy that captures changes using the Integrated Change Tracking feature of Azure SQL Database. </summary>
-        /// <returns> A new <see cref="Indexes.Models.SqlIntegratedChangeTrackingPolicy"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SqlIntegratedChangeTrackingPolicy"/> instance for mocking. </returns>
         public static SqlIntegratedChangeTrackingPolicy SqlIntegratedChangeTrackingPolicy()
         {
             return new SqlIntegratedChangeTrackingPolicy("#Microsoft.Azure.Search.SqlIntegratedChangeTrackingPolicy", additionalBinaryDataProperties: null);
@@ -3491,14 +3491,14 @@ namespace Azure.Search.Documents.Models
         /// <summary> Defines a data deletion detection policy that implements a soft-deletion strategy. It determines whether an item should be deleted based on the value of a designated 'soft delete' column. </summary>
         /// <param name="softDeleteColumnName"> The name of the column to use for soft-deletion detection. </param>
         /// <param name="softDeleteMarkerValue"> The marker value that identifies an item as deleted. </param>
-        /// <returns> A new <see cref="Indexes.Models.SoftDeleteColumnDeletionDetectionPolicy"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SoftDeleteColumnDeletionDetectionPolicy"/> instance for mocking. </returns>
         public static SoftDeleteColumnDeletionDetectionPolicy SoftDeleteColumnDeletionDetectionPolicy(string softDeleteColumnName = default, string softDeleteMarkerValue = default)
         {
             return new SoftDeleteColumnDeletionDetectionPolicy("#Microsoft.Azure.Search.SoftDeleteColumnDeletionDetectionPolicy", additionalBinaryDataProperties: null, softDeleteColumnName, softDeleteMarkerValue);
         }
 
         /// <summary> Defines a data deletion detection policy utilizing Azure Blob Storage's native soft delete feature for deletion detection. </summary>
-        /// <returns> A new <see cref="Indexes.Models.NativeBlobSoftDeleteDeletionDetectionPolicy"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.NativeBlobSoftDeleteDeletionDetectionPolicy"/> instance for mocking. </returns>
         public static NativeBlobSoftDeleteDeletionDetectionPolicy NativeBlobSoftDeleteDeletionDetectionPolicy()
         {
             return new NativeBlobSoftDeleteDeletionDetectionPolicy("#Microsoft.Azure.Search.NativeBlobSoftDeleteDeletionDetectionPolicy", additionalBinaryDataProperties: null);
@@ -3506,7 +3506,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Request body for resync indexer operation. </summary>
         /// <param name="options"> Re-sync options that have been pre-defined from data source. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexerResyncBody"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexerResyncBody"/> instance for mocking. </returns>
         public static IndexerResyncBody IndexerResyncBody(IEnumerable<IndexerResyncOption> options = default)
         {
             options ??= new ChangeTrackingList<IndexerResyncOption>();
@@ -3517,7 +3517,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> The type of the keysOrIds. </summary>
         /// <param name="documentKeys"> document keys to be reset. </param>
         /// <param name="dataSourceDocumentIds"> datasource document identifiers to be reset. </param>
-        /// <returns> A new <see cref="Indexes.Models.ResetDocumentOptions"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ResetDocumentOptions"/> instance for mocking. </returns>
         public static ResetDocumentOptions ResetDocumentOptions(IEnumerable<string> documentKeys = default, IEnumerable<string> dataSourceDocumentIds = default)
         {
             documentKeys ??= new ChangeTrackingList<string>();
@@ -3540,7 +3540,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the indexer. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your indexer definition (as well as indexer execution status) when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your indexer definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your indexer definition (and indexer execution status) will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="cache"> Adds caching to an enrichment pipeline to allow for incremental modification steps without having to rebuild the index every time. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexer"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexer"/> instance for mocking. </returns>
         public static SearchIndexer SearchIndexer(string name, string description, string dataSourceName, string skillsetName, string targetIndexName, IndexingSchedule schedule, IndexingParameters parameters, IEnumerable<FieldMapping> fieldMappings, IEnumerable<FieldMapping> outputFieldMappings, bool? isDisabled, ETag? eTag, SearchResourceEncryptionKey encryptionKey, SearchIndexerCache cache)
         {
             fieldMappings ??= new ChangeTrackingList<FieldMapping>();
@@ -3568,7 +3568,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="maxFailedItems"> The maximum number of items that can fail indexing for indexer execution to still be considered successful. -1 means no limit. Default is 0. </param>
         /// <param name="maxFailedItemsPerBatch"> The maximum number of items in a single batch that can fail indexing for the batch to still be considered successful. -1 means no limit. Default is 0. </param>
         /// <param name="indexingParametersConfiguration"> A dictionary of indexer-specific configuration properties. Each name is the name of a specific property. Each value must be of a primitive type. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexingParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexingParameters"/> instance for mocking. </returns>
         public static IndexingParameters IndexingParameters(int? batchSize = default, int? maxFailedItems = default, int? maxFailedItemsPerBatch = default, IndexingParametersConfiguration indexingParametersConfiguration = default)
         {
             return new IndexingParameters(batchSize, maxFailedItems, maxFailedItemsPerBatch, indexingParametersConfiguration, additionalBinaryDataProperties: null);
@@ -3595,7 +3595,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="refreshAllAcls"> For ADLS Gen2 data sources that ingest permissions, indicates whether the indexer refreshes the access control lists of documents whose content has not changed. Changing a file's permissions does not change its last-modified time, so without this the index keeps serving stale permissions. The refresh runs at most once every 24 hours, and only updates permission metadata: content and enriched fields are left as they are. Set to false to disable. </param>
         /// <param name="queryTimeout"> Increases the timeout beyond the 5-minute default for Azure SQL database data sources, specified in the format "hh:mm:ss". </param>
         /// <param name="additionalProperties"></param>
-        /// <returns> A new <see cref="Indexes.Models.IndexingParametersConfiguration"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexingParametersConfiguration"/> instance for mocking. </returns>
         public static IndexingParametersConfiguration IndexingParametersConfiguration(BlobIndexerParsingMode? parsingMode = default, string excludedFileNameExtensions = default, string indexedFileNameExtensions = default, bool? failOnUnsupportedContentType = default, bool? failOnUnprocessableDocument = default, bool? indexStorageMetadataOnlyForOversizedDocuments = default, string delimitedTextHeaders = default, string delimitedTextDelimiter = default, bool? firstLineContainsHeaders = default, MarkdownParsingSubmode? markdownParsingSubmode = default, MarkdownHeaderDepth? markdownHeaderDepth = default, string documentRoot = default, BlobIndexerDataToExtract? dataToExtract = default, BlobIndexerImageAction? imageAction = default, bool? allowSkillsetToReadFileData = default, BlobIndexerPdfTextRotationAlgorithm? pdfTextRotationAlgorithm = default, IndexerExecutionEnvironment? executionEnvironment = default, bool? refreshAllAcls = default, string queryTimeout = default, IDictionary<string, BinaryData> additionalProperties = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -3627,7 +3627,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceFieldName"> The name of the field in the data source. </param>
         /// <param name="targetFieldName"> The name of the target field in the index. Same as the source field name by default. </param>
         /// <param name="mappingFunction"> A function to apply to each source field value before indexing. </param>
-        /// <returns> A new <see cref="Indexes.Models.FieldMapping"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.FieldMapping"/> instance for mocking. </returns>
         public static FieldMapping FieldMapping(string sourceFieldName = default, string targetFieldName = default, FieldMappingFunction mappingFunction = default)
         {
             return new FieldMapping(sourceFieldName, targetFieldName, mappingFunction, additionalBinaryDataProperties: null);
@@ -3636,7 +3636,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Represents a function that transforms a value from a data source before indexing. </summary>
         /// <param name="name"> The name of the field mapping function. </param>
         /// <param name="parameters"> A dictionary of parameter name/value pairs to pass to the function. Each value must be of a primitive type. </param>
-        /// <returns> A new <see cref="Indexes.Models.FieldMappingFunction"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.FieldMappingFunction"/> instance for mocking. </returns>
         public static FieldMappingFunction FieldMappingFunction(string name = default, IDictionary<string, object> parameters = default)
         {
             parameters ??= new ChangeTrackingDictionary<string, object>();
@@ -3649,7 +3649,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="storageConnectionString"> The connection string to the storage account where the cache data will be persisted. </param>
         /// <param name="enableReprocessing"> Specifies whether incremental reprocessing is enabled. </param>
         /// <param name="identity"> The user-assigned managed identity used for connections to the enrichment cache.  If the connection string indicates an identity (ResourceId) and it's not specified, the system-assigned managed identity is used. On updates to the indexer, if the identity is unspecified, the value remains unchanged. If set to "none", the value of this property is cleared. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerCache"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerCache"/> instance for mocking. </returns>
         public static SearchIndexerCache SearchIndexerCache(string id = default, string storageConnectionString = default, bool? enableReprocessing = default, SearchIndexerDataIdentity identity = default)
         {
             return new SearchIndexerCache(id, storageConnectionString, enableReprocessing, identity, additionalBinaryDataProperties: null);
@@ -3663,7 +3663,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="executionHistory"> History of the recent indexer executions, sorted in reverse chronological order. </param>
         /// <param name="limits"> The execution limits for the indexer. </param>
         /// <param name="currentState"> All of the state that defines and dictates the indexer's current execution. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerStatus"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerStatus"/> instance for mocking. </returns>
         public static SearchIndexerStatus SearchIndexerStatus(string name, IndexerStatus status, IndexerRuntime runtime, IndexerExecutionResult lastResult, IEnumerable<IndexerExecutionResult> executionHistory, SearchIndexerLimits limits, IndexerState currentState = default)
         {
             executionHistory ??= new ChangeTrackingList<IndexerExecutionResult>();
@@ -3684,7 +3684,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="remainingSeconds"> Cumulative runtime remaining for all indexers in the service from the beginningTime to endingTime, in seconds. </param>
         /// <param name="beginningOn"> Beginning UTC time of the 24-hour period considered for indexer runtime usage (inclusive). </param>
         /// <param name="endingOn"> End UTC time of the 24-hour period considered for indexer runtime usage (inclusive). </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexerRuntime"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexerRuntime"/> instance for mocking. </returns>
         public static IndexerRuntime IndexerRuntime(long usedSeconds = default, long? remainingSeconds = default, DateTimeOffset beginningOn = default, DateTimeOffset endingOn = default)
         {
             return new IndexerRuntime(usedSeconds, remainingSeconds, beginningOn, endingOn, additionalBinaryDataProperties: null);
@@ -3703,7 +3703,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="failedItemCount"> The number of items that failed to be indexed during this indexer execution. </param>
         /// <param name="initialTrackingState"> Change tracking state with which an indexer execution started. </param>
         /// <param name="finalTrackingState"> Change tracking state with which an indexer execution finished. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexerExecutionResult"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexerExecutionResult"/> instance for mocking. </returns>
         public static IndexerExecutionResult IndexerExecutionResult(IndexerExecutionStatus status, IndexerExecutionStatusDetail? statusDetail, IndexingMode? mode, string errorMessage, DateTimeOffset? startTime, DateTimeOffset? endTime, IEnumerable<SearchIndexerError> errors, IEnumerable<SearchIndexerWarning> warnings = default, int itemCount = default, int failedItemCount = default, string initialTrackingState = default, string finalTrackingState = default)
         {
             errors ??= new ChangeTrackingList<SearchIndexerError>();
@@ -3735,7 +3735,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="resyncFinalTrackingState"> Change tracking state value when indexing finishes on selective options from the datasource. </param>
         /// <param name="resetDocumentKeys"> The list of document keys that have been reset. The document key is the document's unique identifier for the data in the search index. The indexer will prioritize selectively re-ingesting these keys. </param>
         /// <param name="resetDataSourceDocumentIds"> The list of datasource document ids that have been reset. The datasource document id is the unique identifier for the data in the datasource. The indexer will prioritize selectively re-ingesting these ids. </param>
-        /// <returns> A new <see cref="Indexes.Models.IndexerState"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.IndexerState"/> instance for mocking. </returns>
         public static IndexerState IndexerState(IndexingMode? mode = default, string allDocsInitialTrackingState = default, string allDocsFinalTrackingState = default, string resetDocsInitialTrackingState = default, string resetDocsFinalTrackingState = default, string resyncInitialTrackingState = default, string resyncFinalTrackingState = default, IEnumerable<string> resetDocumentKeys = default, IEnumerable<string> resetDataSourceDocumentIds = default)
         {
             resetDocumentKeys ??= new ChangeTrackingList<string>();
@@ -3763,7 +3763,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="indexProjection"> Definition of additional projections to secondary search index(es). </param>
         /// <param name="eTag"> The ETag of the skillset. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your skillset definition when you want full assurance that no one, not even Microsoft, can decrypt your skillset definition. Once you have encrypted your skillset definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your skillset definition will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerSkillset"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerSkillset"/> instance for mocking. </returns>
         public static SearchIndexerSkillset SearchIndexerSkillset(string name = default, string description = default, IEnumerable<SearchIndexerSkill> skills = default, CognitiveServicesAccount cognitiveServicesAccount = default, KnowledgeStore knowledgeStore = default, SearchIndexerIndexProjection indexProjection = default, ETag? eTag = default, SearchResourceEncryptionKey encryptionKey = default)
         {
             skills ??= new ChangeTrackingList<SearchIndexerSkill>();
@@ -3782,7 +3782,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Base type for skills.
-        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Indexes.Models.AzureMachineLearningSkill"/>, <see cref="Indexes.Models.AzureOpenAIEmbeddingSkill"/>, <see cref="Indexes.Models.ChatCompletionSkill"/>, <see cref="Indexes.Models.ConditionalSkill"/>, <see cref="Indexes.Models.ContentUnderstandingSkill"/>, <see cref="Indexes.Models.CustomEntityLookupSkill"/>, <see cref="Indexes.Models.DocumentExtractionSkill"/>, <see cref="Indexes.Models.DocumentIntelligenceLayoutSkill"/>, <see cref="Indexes.Models.EntityLinkingSkill"/>, <see cref="Indexes.Models.EntityRecognitionSkill"/>, <see cref="Indexes.Models.ImageAnalysisSkill"/>, <see cref="Indexes.Models.KeyPhraseExtractionSkill"/>, <see cref="Indexes.Models.LanguageDetectionSkill"/>, <see cref="Indexes.Models.MergeSkill"/>, <see cref="Indexes.Models.OcrSkill"/>, <see cref="Indexes.Models.PiiDetectionSkill"/>, <see cref="Indexes.Models.SentimentSkill"/>, <see cref="Indexes.Models.ShaperSkill"/>, <see cref="Indexes.Models.SplitSkill"/>, <see cref="Indexes.Models.TextTranslationSkill"/>, <see cref="Indexes.Models.VisionVectorizeSkill"/>, and <see cref="Indexes.Models.WebApiSkill"/>.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.AzureMachineLearningSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.AzureOpenAIEmbeddingSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.ChatCompletionSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.ConditionalSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.ContentUnderstandingSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.CustomEntityLookupSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.DocumentExtractionSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.DocumentIntelligenceLayoutSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.EntityLinkingSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.EntityRecognitionSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.ImageAnalysisSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.KeyPhraseExtractionSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.LanguageDetectionSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.MergeSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.OcrSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.PiiDetectionSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.SentimentSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.ShaperSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.SplitSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.TextTranslationSkill"/>, <see cref="Azure.Search.Documents.Indexes.Models.VisionVectorizeSkill"/>, and <see cref="Azure.Search.Documents.Indexes.Models.WebApiSkill"/>.
         /// </summary>
         /// <param name="odataType"> The discriminator for derived types. </param>
         /// <param name="name"> The name of the skill which uniquely identifies it within the skillset. A skill with no name defined will be given a default name of its 1-based index in the skills array, prefixed with the character '#'. </param>
@@ -3790,7 +3790,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="context"> Represents the level at which operations take place, such as the document root or document content (for example, /document or /document/content). The default is /document. </param>
         /// <param name="inputs"> Inputs of the skills could be a column in the source data set, or the output of an upstream skill. </param>
         /// <param name="outputs"> The output of a skill is either a field in a search index, or a value that can be consumed as an input by another skill. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerSkill"/> instance for mocking. </returns>
         public static SearchIndexerSkill SearchIndexerSkill(string odataType = default, string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -3811,7 +3811,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="source"> The source of the input. </param>
         /// <param name="sourceContext"> The source context used for selecting recursive inputs. </param>
         /// <param name="inputs"> The recursive inputs used when creating a complex type. </param>
-        /// <returns> A new <see cref="Indexes.Models.InputFieldMappingEntry"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.InputFieldMappingEntry"/> instance for mocking. </returns>
         public static InputFieldMappingEntry InputFieldMappingEntry(string name = default, string source = default, string sourceContext = default, IEnumerable<InputFieldMappingEntry> inputs = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -3822,7 +3822,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Output field mapping for a skill. </summary>
         /// <param name="name"> The name of the output defined by the skill. </param>
         /// <param name="targetName"> The target name of the output. It is optional and default to name. </param>
-        /// <returns> A new <see cref="Indexes.Models.OutputFieldMappingEntry"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.OutputFieldMappingEntry"/> instance for mocking. </returns>
         public static OutputFieldMappingEntry OutputFieldMappingEntry(string name = default, string targetName = default)
         {
             return new OutputFieldMappingEntry(name, targetName, additionalBinaryDataProperties: null);
@@ -3834,7 +3834,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="context"> Represents the level at which operations take place, such as the document root or document content (for example, /document or /document/content). The default is /document. </param>
         /// <param name="inputs"> Inputs of the skills could be a column in the source data set, or the output of an upstream skill. </param>
         /// <param name="outputs"> The output of a skill is either a field in a search index, or a value that can be consumed as an input by another skill. </param>
-        /// <returns> A new <see cref="Indexes.Models.ConditionalSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ConditionalSkill"/> instance for mocking. </returns>
         public static ConditionalSkill ConditionalSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -3859,7 +3859,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="defaultLanguageCode"> A value indicating which language code to use. Default is `en`. </param>
         /// <param name="maxKeyPhraseCount"> A number indicating how many key phrases to return. If absent, all identified key phrases will be returned. </param>
         /// <param name="modelVersion"> The version of the model to use when calling the Text Analytics service. It will default to the latest available when not specified. We recommend you do not specify this value unless absolutely necessary. </param>
-        /// <returns> A new <see cref="Indexes.Models.KeyPhraseExtractionSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KeyPhraseExtractionSkill"/> instance for mocking. </returns>
         public static KeyPhraseExtractionSkill KeyPhraseExtractionSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, KeyPhraseExtractionSkillLanguage? defaultLanguageCode = default, int? maxKeyPhraseCount = default, string modelVersion = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -3887,7 +3887,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="defaultLanguageCode"> A value indicating which language code to use. Default is `en`. </param>
         /// <param name="shouldDetectOrientation"> A value indicating to turn orientation detection on or not. Default is false. </param>
         /// <param name="lineEnding"> Defines the sequence of characters to use between the lines of text recognized by the OCR skill. The default value is "space". </param>
-        /// <returns> A new <see cref="Indexes.Models.OcrSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.OcrSkill"/> instance for mocking. </returns>
         public static OcrSkill OcrSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, OcrSkillLanguage? defaultLanguageCode = default, bool? shouldDetectOrientation = default, OcrLineEnding? lineEnding = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -3915,7 +3915,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="defaultLanguageCode"> A value indicating which language code to use. Default is `en`. </param>
         /// <param name="visualFeatures"> A list of visual features. </param>
         /// <param name="details"> A string indicating which domain-specific details to return. </param>
-        /// <returns> A new <see cref="Indexes.Models.ImageAnalysisSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ImageAnalysisSkill"/> instance for mocking. </returns>
         public static ImageAnalysisSkill ImageAnalysisSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, ImageAnalysisSkillLanguage? defaultLanguageCode = default, IEnumerable<VisualFeature> visualFeatures = default, IEnumerable<ImageDetail> details = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -3944,7 +3944,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="outputs"> The output of a skill is either a field in a search index, or a value that can be consumed as an input by another skill. </param>
         /// <param name="defaultCountryHint"> A country code to use as a hint to the language detection model if it cannot disambiguate the language. </param>
         /// <param name="modelVersion"> The version of the model to use when calling the Text Analytics service. It will default to the latest available when not specified. We recommend you do not specify this value unless absolutely necessary. </param>
-        /// <returns> A new <see cref="Indexes.Models.LanguageDetectionSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.LanguageDetectionSkill"/> instance for mocking. </returns>
         public static LanguageDetectionSkill LanguageDetectionSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, string defaultCountryHint = default, string modelVersion = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -3968,7 +3968,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="context"> Represents the level at which operations take place, such as the document root or document content (for example, /document or /document/content). The default is /document. </param>
         /// <param name="inputs"> Inputs of the skills could be a column in the source data set, or the output of an upstream skill. </param>
         /// <param name="outputs"> The output of a skill is either a field in a search index, or a value that can be consumed as an input by another skill. </param>
-        /// <returns> A new <see cref="Indexes.Models.ShaperSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ShaperSkill"/> instance for mocking. </returns>
         public static ShaperSkill ShaperSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -3992,7 +3992,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="outputs"> The output of a skill is either a field in a search index, or a value that can be consumed as an input by another skill. </param>
         /// <param name="insertPreTag"> The tag indicates the start of the merged text. By default, the tag is an empty space. </param>
         /// <param name="insertPostTag"> The tag indicates the end of the merged text. By default, the tag is an empty space. </param>
-        /// <returns> A new <see cref="Indexes.Models.MergeSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.MergeSkill"/> instance for mocking. </returns>
         public static MergeSkill MergeSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, string insertPreTag = default, string insertPostTag = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4019,7 +4019,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="defaultLanguageCode"> A value indicating which language code to use. Default is `en`. </param>
         /// <param name="includeOpinionMining"> If set to true, the skill output will include information from Text Analytics for opinion mining, namely targets (nouns or verbs) and their associated assessment (adjective) in the text. Default is false. </param>
         /// <param name="modelVersion"> The version of the model to use when calling the Text Analytics service. It will default to the latest available when not specified. We recommend you do not specify this value unless absolutely necessary. </param>
-        /// <returns> A new <see cref="Indexes.Models.SentimentSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SentimentSkill"/> instance for mocking. </returns>
         public static SentimentSkill SentimentSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, SentimentSkillLanguage? defaultLanguageCode = default, bool? includeOpinionMining = default, string modelVersion = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4047,7 +4047,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="defaultLanguageCode"> A value indicating which language code to use. Default is `en`. </param>
         /// <param name="minimumPrecision"> A value between 0 and 1 that be used to only include entities whose confidence score is greater than the value specified. If not set (default), or if explicitly set to null, all entities will be included. </param>
         /// <param name="modelVersion"> The version of the model to use when calling the Text Analytics service. It will default to the latest available when not specified. We recommend you do not specify this value unless absolutely necessary. </param>
-        /// <returns> A new <see cref="Indexes.Models.EntityLinkingSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.EntityLinkingSkill"/> instance for mocking. </returns>
         public static EntityLinkingSkill EntityLinkingSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, string defaultLanguageCode = default, double? minimumPrecision = default, string modelVersion = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4076,7 +4076,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="defaultLanguageCode"> A value indicating which language code to use. Default is `en`. </param>
         /// <param name="minimumPrecision"> A value between 0 and 1 that be used to only include entities whose confidence score is greater than the value specified. If not set (default), or if explicitly set to null, all entities will be included. </param>
         /// <param name="modelVersion"> The version of the model to use when calling the Text Analytics API. It will default to the latest available when not specified. We recommend you do not specify this value unless absolutely necessary. </param>
-        /// <returns> A new <see cref="Indexes.Models.EntityRecognitionSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.EntityRecognitionSkill"/> instance for mocking. </returns>
         public static EntityRecognitionSkill EntityRecognitionSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, IEnumerable<EntityCategory> categories = default, EntityRecognitionSkillLanguage? defaultLanguageCode = default, double? minimumPrecision = default, string modelVersion = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4110,7 +4110,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="modelVersion"> The version of the model to use when calling the Text Analytics service. It will default to the latest available when not specified. We recommend you do not specify this value unless absolutely necessary. </param>
         /// <param name="piiCategories"> A list of PII entity categories that should be extracted and masked. </param>
         /// <param name="domain"> If specified, will set the PII domain to include only a subset of the entity categories. Possible values include: 'phi', 'none'. Default is 'none'. </param>
-        /// <returns> A new <see cref="Indexes.Models.PiiDetectionSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.PiiDetectionSkill"/> instance for mocking. </returns>
         public static PiiDetectionSkill PiiDetectionSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, string defaultLanguageCode = default, double? minPrecision = default, PiiDetectionSkillMaskingMode? maskingMode = default, string mask = default, string modelVersion = default, IEnumerable<string> piiCategories = default, string domain = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4147,7 +4147,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="maximumPagesToTake"> Only applicable when textSplitMode is set to 'pages'. If specified, the SplitSkill will discontinue splitting after processing the first 'maximumPagesToTake' pages, in order to improve performance when only a few initial pages are needed from each document. </param>
         /// <param name="unit"> Only applies if textSplitMode is set to pages. There are two possible values. The choice of the values will decide the length (maximumPageLength and pageOverlapLength) measurement. The default is 'characters', which means the length will be measured by character. </param>
         /// <param name="azureOpenAITokenizerParameters"> Only applies if the unit is set to azureOpenAITokens. If specified, the splitSkill will use these parameters when performing the tokenization. The parameters are a valid 'encoderModelName' and an optional 'allowedSpecialTokens' property. </param>
-        /// <returns> A new <see cref="Indexes.Models.SplitSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SplitSkill"/> instance for mocking. </returns>
         public static SplitSkill SplitSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, SplitSkillLanguage? defaultLanguageCode = default, TextSplitMode? textSplitMode = default, int? maximumPageLength = default, int? pageOverlapLength = default, int? maximumPagesToTake = default, SplitSkillUnit? unit = default, AzureOpenAITokenizerParameters azureOpenAITokenizerParameters = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4173,7 +4173,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Azure OpenAI Tokenizer parameters. </summary>
         /// <param name="encoderModelName"> Only applies if the unit is set to azureOpenAITokens. Options include 'R50k_base', 'P50k_base', 'P50k_edit' and 'CL100k_base'. The default value is 'CL100k_base'. </param>
         /// <param name="allowedSpecialTokens"> (Optional) Only applies if the unit is set to azureOpenAITokens. This parameter defines a collection of special tokens that are permitted within the tokenization process. </param>
-        /// <returns> A new <see cref="Indexes.Models.AzureOpenAITokenizerParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AzureOpenAITokenizerParameters"/> instance for mocking. </returns>
         public static AzureOpenAITokenizerParameters AzureOpenAITokenizerParameters(SplitSkillEncoderModelName? encoderModelName = default, IEnumerable<string> allowedSpecialTokens = default)
         {
             allowedSpecialTokens ??= new ChangeTrackingList<string>();
@@ -4193,7 +4193,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="globalDefaultCaseSensitive"> A global flag for CaseSensitive. If CaseSensitive is not set in CustomEntity, this value will be the default value. </param>
         /// <param name="globalDefaultAccentSensitive"> A global flag for AccentSensitive. If AccentSensitive is not set in CustomEntity, this value will be the default value. </param>
         /// <param name="globalDefaultFuzzyEditDistance"> A global flag for FuzzyEditDistance. If FuzzyEditDistance is not set in CustomEntity, this value will be the default value. </param>
-        /// <returns> A new <see cref="Indexes.Models.CustomEntityLookupSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.CustomEntityLookupSkill"/> instance for mocking. </returns>
         public static CustomEntityLookupSkill CustomEntityLookupSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, CustomEntityLookupSkillLanguage? defaultLanguageCode = default, Uri entitiesDefinitionUri = default, IEnumerable<CustomEntity> inlineEntitiesDefinition = default, bool? globalDefaultCaseSensitive = default, bool? globalDefaultAccentSensitive = default, int? globalDefaultFuzzyEditDistance = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4229,7 +4229,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="defaultAccentSensitive"> Changes the default accent sensitivity value for this entity. It be used to change the default value of all aliases accentSensitive values. </param>
         /// <param name="defaultFuzzyEditDistance"> Changes the default fuzzy edit distance value for this entity. It can be used to change the default value of all aliases fuzzyEditDistance values. </param>
         /// <param name="aliases"> An array of complex objects that can be used to specify alternative spellings or synonyms to the root entity name. </param>
-        /// <returns> A new <see cref="Indexes.Models.CustomEntity"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.CustomEntity"/> instance for mocking. </returns>
         public static CustomEntity CustomEntity(string name = default, string description = default, string @type = default, string subtype = default, string id = default, bool? caseSensitive = default, bool? accentSensitive = default, int? fuzzyEditDistance = default, bool? defaultCaseSensitive = default, bool? defaultAccentSensitive = default, int? defaultFuzzyEditDistance = default, IEnumerable<CustomEntityAlias> aliases = default)
         {
             aliases ??= new ChangeTrackingList<CustomEntityAlias>();
@@ -4255,7 +4255,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="caseSensitive"> Determine if the alias is case sensitive. </param>
         /// <param name="accentSensitive"> Determine if the alias is accent sensitive. </param>
         /// <param name="fuzzyEditDistance"> Determine the fuzzy edit distance of the alias. </param>
-        /// <returns> A new <see cref="Indexes.Models.CustomEntityAlias"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.CustomEntityAlias"/> instance for mocking. </returns>
         public static CustomEntityAlias CustomEntityAlias(string text = default, bool? caseSensitive = default, bool? accentSensitive = default, int? fuzzyEditDistance = default)
         {
             return new CustomEntityAlias(text, caseSensitive, accentSensitive, fuzzyEditDistance, additionalBinaryDataProperties: null);
@@ -4270,7 +4270,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="defaultToLanguageCode"> The language code to translate documents into for documents that don't specify the to language explicitly. </param>
         /// <param name="defaultFromLanguageCode"> The language code to translate documents from for documents that don't specify the from language explicitly. </param>
         /// <param name="suggestedFrom"> The language code to translate documents from when neither the fromLanguageCode input nor the defaultFromLanguageCode parameter are provided, and the automatic language detection is unsuccessful. Default is `en`. </param>
-        /// <returns> A new <see cref="Indexes.Models.TextTranslationSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.TextTranslationSkill"/> instance for mocking. </returns>
         public static TextTranslationSkill TextTranslationSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, TextTranslationSkillLanguage defaultToLanguageCode = default, TextTranslationSkillLanguage? defaultFromLanguageCode = default, TextTranslationSkillLanguage? suggestedFrom = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4298,7 +4298,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="parsingMode"> The parsingMode for the skill. Will be set to 'default' if not defined. </param>
         /// <param name="dataToExtract"> The type of data to be extracted for the skill. Will be set to 'contentAndMetadata' if not defined. </param>
         /// <param name="configuration"> A dictionary of configurations for the skill. </param>
-        /// <returns> A new <see cref="Indexes.Models.DocumentExtractionSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.DocumentExtractionSkill"/> instance for mocking. </returns>
         public static DocumentExtractionSkill DocumentExtractionSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, BlobIndexerParsingMode? parsingMode = default, BlobIndexerDataToExtract? dataToExtract = default, IDictionary<string, object> configuration = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4329,7 +4329,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="markdownHeaderDepth"> The depth of headers in the markdown output. Default is h6. </param>
         /// <param name="extractionOptions"> Controls the cardinality of the content extracted from the document by the skill. </param>
         /// <param name="chunkingProperties"> Controls the cardinality for chunking the content. </param>
-        /// <returns> A new <see cref="Indexes.Models.DocumentIntelligenceLayoutSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.DocumentIntelligenceLayoutSkill"/> instance for mocking. </returns>
         public static DocumentIntelligenceLayoutSkill DocumentIntelligenceLayoutSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, DocumentIntelligenceLayoutSkillOutputFormat? outputFormat = default, DocumentIntelligenceLayoutSkillOutputMode? outputMode = default, DocumentIntelligenceLayoutSkillMarkdownHeaderDepth? markdownHeaderDepth = default, IEnumerable<DocumentIntelligenceLayoutSkillExtractionOptions> extractionOptions = default, DocumentIntelligenceLayoutSkillChunkingProperties chunkingProperties = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4355,7 +4355,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="unit"> The unit of the chunk. </param>
         /// <param name="maximumLength"> The maximum chunk length in characters. Default is 500. </param>
         /// <param name="overlapLength"> The length of overlap provided between two text chunks. Default is 0. </param>
-        /// <returns> A new <see cref="Indexes.Models.DocumentIntelligenceLayoutSkillChunkingProperties"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.DocumentIntelligenceLayoutSkillChunkingProperties"/> instance for mocking. </returns>
         public static DocumentIntelligenceLayoutSkillChunkingProperties DocumentIntelligenceLayoutSkillChunkingProperties(DocumentIntelligenceLayoutSkillChunkingUnit? unit = default, int? maximumLength = default, int? overlapLength = default)
         {
             return new DocumentIntelligenceLayoutSkillChunkingProperties(unit, maximumLength, overlapLength, additionalBinaryDataProperties: null);
@@ -4375,7 +4375,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="degreeOfParallelism"> If set, the number of parallel calls that can be made to the Web API. </param>
         /// <param name="authResourceId"> Applies to custom skills that connect to external code in an Azure function or some other application that provides the transformations. This value should be the application ID created for the function or app when it was registered with Azure Active Directory. When specified, the custom skill connects to the function or app using a managed ID (either system or user-assigned) of the search service and the access token of the function or app, using this value as the resource id for creating the scope of the access token. </param>
         /// <param name="authIdentity"> The user-assigned managed identity used for outbound connections. If an authResourceId is provided and it's not specified, the system-assigned managed identity is used. On updates to the indexer, if the identity is unspecified, the value remains unchanged. If set to "none", the value of this property is cleared. </param>
-        /// <returns> A new <see cref="Indexes.Models.WebApiSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.WebApiSkill"/> instance for mocking. </returns>
         public static WebApiSkill WebApiSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, string uri = default, IDictionary<string, string> httpHeaders = default, string httpMethod = default, TimeSpan? timeout = default, int? batchSize = default, int? degreeOfParallelism = default, ResourceIdentifier authResourceId = default, SearchIndexerDataIdentity authIdentity = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4412,7 +4412,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="timeout"> (Optional) When specified, indicates the timeout for the http client making the API call. </param>
         /// <param name="location"> (Optional for token authentication). The region the AML service is deployed in. </param>
         /// <param name="degreeOfParallelism"> (Optional) When specified, indicates the number of calls the indexer will make in parallel to the endpoint you have provided. You can decrease this value if your endpoint is failing under too high of a request load, or raise it if your endpoint is able to accept more requests and you would like an increase in the performance of the indexer. If not set, a default value of 5 is used. The degreeOfParallelism can be set to a maximum of 10 and a minimum of 1. </param>
-        /// <returns> A new <see cref="Indexes.Models.AzureMachineLearningSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AzureMachineLearningSkill"/> instance for mocking. </returns>
         public static AzureMachineLearningSkill AzureMachineLearningSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, Uri scoringUri = default, string authenticationKey = default, ResourceIdentifier resourceId = default, TimeSpan? timeout = default, AzureLocation? location = default, int? degreeOfParallelism = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4446,7 +4446,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="authenticationIdentity"> The user-assigned managed identity used for outbound connections. </param>
         /// <param name="modelName"> The name of the embedding model that is deployed at the provided deploymentId path. </param>
         /// <param name="dimensions"> The number of dimensions the resulting output embeddings should have. Only supported in text-embedding-3 and later models. </param>
-        /// <returns> A new <see cref="Indexes.Models.AzureOpenAIEmbeddingSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AzureOpenAIEmbeddingSkill"/> instance for mocking. </returns>
         public static AzureOpenAIEmbeddingSkill AzureOpenAIEmbeddingSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, Uri resourceUri = default, string deploymentName = default, string apiKey = default, SearchIndexerDataIdentity authenticationIdentity = default, AzureOpenAIModelName? modelName = default, int? dimensions = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4475,7 +4475,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="inputs"> Inputs of the skills could be a column in the source data set, or the output of an upstream skill. </param>
         /// <param name="outputs"> The output of a skill is either a field in a search index, or a value that can be consumed as an input by another skill. </param>
         /// <param name="modelVersion"> The version of the model to use when calling the AI Services Vision service. It will default to the latest available when not specified. </param>
-        /// <returns> A new <see cref="Indexes.Models.VisionVectorizeSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.VisionVectorizeSkill"/> instance for mocking. </returns>
         public static VisionVectorizeSkill VisionVectorizeSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, string modelVersion = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4502,7 +4502,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="chunkingProperties"> Controls the cardinality for chunking the content. </param>
         /// <param name="modelName"> The name of the chat-completion model used for image description. Must be provided together with modelDeployment. </param>
         /// <param name="modelDeployment"> The deployment name of the chat-completion model used for image description. Must be provided together with modelName. </param>
-        /// <returns> A new <see cref="Indexes.Models.ContentUnderstandingSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ContentUnderstandingSkill"/> instance for mocking. </returns>
         public static ContentUnderstandingSkill ContentUnderstandingSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, IEnumerable<ContentUnderstandingSkillExtractionOptions> extractionOptions = default, ContentUnderstandingSkillChunkingProperties chunkingProperties = default, string modelName = default, string modelDeployment = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4528,7 +4528,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="unit"> The unit of the chunk. </param>
         /// <param name="maximumLength"> The maximum chunk length in characters. Default is 500. </param>
         /// <param name="overlapLength"> The length of overlap provided between two text chunks. Default is 0. </param>
-        /// <returns> A new <see cref="Indexes.Models.ContentUnderstandingSkillChunkingProperties"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ContentUnderstandingSkillChunkingProperties"/> instance for mocking. </returns>
         public static ContentUnderstandingSkillChunkingProperties ContentUnderstandingSkillChunkingProperties(ContentUnderstandingSkillChunkingMethod? @method = default, ContentUnderstandingSkillChunkingUnit? unit = default, int? maximumLength = default, int? overlapLength = default)
         {
             return new ContentUnderstandingSkillChunkingProperties(@method, unit, maximumLength, overlapLength, additionalBinaryDataProperties: null);
@@ -4547,7 +4547,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="extraParameters"> Open-type dictionary for model-specific parameters that should be appended to the chat completions call. Follows Azure AI Foundry's extensibility pattern. </param>
         /// <param name="extraParametersBehavior"> How extra parameters are handled by Azure AI Foundry. Default is 'error'. </param>
         /// <param name="responseFormat"> Determines how the LLM should format its response. Defaults to 'text' response type. </param>
-        /// <returns> A new <see cref="Indexes.Models.ChatCompletionSkill"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ChatCompletionSkill"/> instance for mocking. </returns>
         public static ChatCompletionSkill ChatCompletionSkill(string name = default, string description = default, string context = default, IEnumerable<InputFieldMappingEntry> inputs = default, IEnumerable<OutputFieldMappingEntry> outputs = default, Uri uri = default, SearchIndexerDataIdentity authIdentity = default, string apiKey = default, ChatCompletionCommonModelParameters commonModelParameters = default, IDictionary<string, BinaryData> extraParameters = default, ChatCompletionExtraParametersBehavior? extraParametersBehavior = default, ChatCompletionResponseFormat responseFormat = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4579,7 +4579,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="temperature"> Sampling temperature. Default is 0.7. </param>
         /// <param name="seed"> Random seed for controlling deterministic outputs. If omitted, randomization is used. </param>
         /// <param name="stop"> List of stop sequences that will cut off text generation. Default is none. </param>
-        /// <returns> A new <see cref="Indexes.Models.ChatCompletionCommonModelParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ChatCompletionCommonModelParameters"/> instance for mocking. </returns>
         public static ChatCompletionCommonModelParameters ChatCompletionCommonModelParameters(string modelName = default, double? frequencyPenalty = default, double? presencePenalty = default, int? maxTokens = default, double? temperature = default, int? seed = default, IEnumerable<string> stop = default)
         {
             stop ??= new ChangeTrackingList<string>();
@@ -4598,7 +4598,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Determines how the language model's response should be serialized. Defaults to 'text'. </summary>
         /// <param name="type"> Specifies how the LLM should format the response. </param>
         /// <param name="jsonSchemaProperties"> An open dictionary for extended properties. Required if 'type' == 'json_schema'. </param>
-        /// <returns> A new <see cref="Indexes.Models.ChatCompletionResponseFormat"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ChatCompletionResponseFormat"/> instance for mocking. </returns>
         public static ChatCompletionResponseFormat ChatCompletionResponseFormat(ChatCompletionResponseFormatType? @type = default, ChatCompletionSchemaProperties jsonSchemaProperties = default)
         {
             return new ChatCompletionResponseFormat(@type, jsonSchemaProperties, additionalBinaryDataProperties: null);
@@ -4609,7 +4609,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="description"> Description of the json schema the model will adhere to. </param>
         /// <param name="isStrict"> Whether or not the model's response should use structured outputs. Default is true. </param>
         /// <param name="schema"> The schema definition. </param>
-        /// <returns> A new <see cref="Indexes.Models.ChatCompletionSchemaProperties"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ChatCompletionSchemaProperties"/> instance for mocking. </returns>
         public static ChatCompletionSchemaProperties ChatCompletionSchemaProperties(string name = default, string description = default, bool? isStrict = default, ChatCompletionSchema schema = default)
         {
             return new ChatCompletionSchemaProperties(name, description, isStrict, schema, additionalBinaryDataProperties: null);
@@ -4620,7 +4620,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="properties"> A JSON-formatted string that defines the output schema's properties and constraints for the model. </param>
         /// <param name="required"> An array of the property names that are required to be part of the model's response. All properties must be included for structured outputs. </param>
         /// <param name="additionalProperties"> Controls whether it is allowable for an object to contain additional keys / values that were not defined in the JSON Schema. Default is false. </param>
-        /// <returns> A new <see cref="Indexes.Models.ChatCompletionSchema"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ChatCompletionSchema"/> instance for mocking. </returns>
         public static ChatCompletionSchema ChatCompletionSchema(string @type = default, string properties = default, IEnumerable<string> @required = default, bool? additionalProperties = default)
         {
             @required ??= new ChangeTrackingList<string>();
@@ -4630,7 +4630,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> An empty object that represents the default Azure AI service resource for a skillset. </summary>
         /// <param name="description"> Description of the Azure AI service resource attached to a skillset. </param>
-        /// <returns> A new <see cref="Indexes.Models.DefaultCognitiveServicesAccount"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.DefaultCognitiveServicesAccount"/> instance for mocking. </returns>
         public static DefaultCognitiveServicesAccount DefaultCognitiveServicesAccount(string description = default)
         {
             return new DefaultCognitiveServicesAccount("#Microsoft.Azure.Search.DefaultCognitiveServices", description, additionalBinaryDataProperties: null);
@@ -4639,7 +4639,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> The multi-region account key of an Azure AI service resource that's attached to a skillset. </summary>
         /// <param name="description"> Description of the Azure AI service resource attached to a skillset. </param>
         /// <param name="key"> The key used to provision the Azure AI service resource attached to a skillset. </param>
-        /// <returns> A new <see cref="Indexes.Models.CognitiveServicesAccountKey"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.CognitiveServicesAccountKey"/> instance for mocking. </returns>
         public static CognitiveServicesAccountKey CognitiveServicesAccountKey(string description = default, string key = default)
         {
             return new CognitiveServicesAccountKey("#Microsoft.Azure.Search.CognitiveServicesByKey", description, additionalBinaryDataProperties: null, key);
@@ -4649,7 +4649,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="description"> Description of the Azure AI service resource attached to a skillset. </param>
         /// <param name="key"> The key used to provision the Azure AI service resource attached to a skillset. </param>
         /// <param name="subdomainUrl"> The subdomain/Azure AI Services endpoint url for the corresponding AI Service. </param>
-        /// <returns> A new <see cref="Indexes.Models.AIServicesAccountKey"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AIServicesAccountKey"/> instance for mocking. </returns>
         public static AIServicesAccountKey AIServicesAccountKey(string description = default, string key = default, string subdomainUrl = default)
         {
             return new AIServicesAccountKey("#Microsoft.Azure.Search.AIServicesByKey", description, additionalBinaryDataProperties: null, key, subdomainUrl);
@@ -4659,7 +4659,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="description"> Description of the Azure AI service resource attached to a skillset. </param>
         /// <param name="identity"> The user-assigned managed identity used for connections to AI Service. If not specified, the system-assigned managed identity is used. On updates to the skillset, if the identity is unspecified, the value remains unchanged. If set to "none", the value of this property is cleared. </param>
         /// <param name="subdomainUri"> The subdomain/Azure AI Services endpoint url for the corresponding AI Service. </param>
-        /// <returns> A new <see cref="Indexes.Models.AIServicesAccountIdentity"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.AIServicesAccountIdentity"/> instance for mocking. </returns>
         public static AIServicesAccountIdentity AIServicesAccountIdentity(string description = default, SearchIndexerDataIdentity identity = default, Uri subdomainUri = default)
         {
             return new AIServicesAccountIdentity("#Microsoft.Azure.Search.AIServicesByIdentity", description, additionalBinaryDataProperties: null, identity, subdomainUri);
@@ -4670,7 +4670,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="projections"> A list of additional projections to perform during indexing. </param>
         /// <param name="identity"> The user-assigned managed identity used for connections to Azure Storage when writing knowledge store projections. If the connection string indicates an identity (ResourceId) and it's not specified, the system-assigned managed identity is used. On updates to the indexer, if the identity is unspecified, the value remains unchanged. If set to "none", the value of this property is cleared. </param>
         /// <param name="parameters"> A dictionary of knowledge store-specific configuration properties. Each name is the name of a specific property. Each value must be of a primitive type. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeStore"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeStore"/> instance for mocking. </returns>
         public static KnowledgeStore KnowledgeStore(string storageConnectionString = default, IEnumerable<KnowledgeStoreProjection> projections = default, SearchIndexerDataIdentity identity = default, SearchIndexerKnowledgeStoreParameters parameters = default)
         {
             projections ??= new ChangeTrackingList<KnowledgeStoreProjection>();
@@ -4682,7 +4682,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="tables"> Projections to Azure Table storage. </param>
         /// <param name="objects"> Projections to Azure Blob storage. </param>
         /// <param name="files"> Projections to Azure File storage. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeStoreProjection"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeStoreProjection"/> instance for mocking. </returns>
         public static KnowledgeStoreProjection KnowledgeStoreProjection(IEnumerable<KnowledgeStoreTableProjectionSelector> tables = default, IEnumerable<KnowledgeStoreObjectProjectionSelector> objects = default, IEnumerable<KnowledgeStoreFileProjectionSelector> files = default)
         {
             tables ??= new ChangeTrackingList<KnowledgeStoreTableProjectionSelector>();
@@ -4699,7 +4699,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceContext"> Source context for complex projections. </param>
         /// <param name="inputs"> Nested inputs for complex projections. </param>
         /// <param name="tableName"> Name of the Azure table to store projected data in. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeStoreTableProjectionSelector"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeStoreTableProjectionSelector"/> instance for mocking. </returns>
         public static KnowledgeStoreTableProjectionSelector KnowledgeStoreTableProjectionSelector(string referenceKeyName = default, string generatedKeyName = default, string source = default, string sourceContext = default, IEnumerable<InputFieldMappingEntry> inputs = default, string tableName = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4720,7 +4720,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="source"> Source data to project. </param>
         /// <param name="sourceContext"> Source context for complex projections. </param>
         /// <param name="inputs"> Nested inputs for complex projections. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeStoreProjectionSelector"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeStoreProjectionSelector"/> instance for mocking. </returns>
         public static KnowledgeStoreProjectionSelector KnowledgeStoreProjectionSelector(string referenceKeyName = default, string generatedKeyName = default, string source = default, string sourceContext = default, IEnumerable<InputFieldMappingEntry> inputs = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4741,7 +4741,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceContext"> Source context for complex projections. </param>
         /// <param name="inputs"> Nested inputs for complex projections. </param>
         /// <param name="storageContainer"> Blob container to store projections in. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeStoreObjectProjectionSelector"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeStoreObjectProjectionSelector"/> instance for mocking. </returns>
         public static KnowledgeStoreObjectProjectionSelector KnowledgeStoreObjectProjectionSelector(string referenceKeyName = default, string generatedKeyName = default, string source = default, string sourceContext = default, IEnumerable<InputFieldMappingEntry> inputs = default, string storageContainer = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4763,7 +4763,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceContext"> Source context for complex projections. </param>
         /// <param name="inputs"> Nested inputs for complex projections. </param>
         /// <param name="storageContainer"> Blob container to store projections in. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeStoreStorageProjectionSelector"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeStoreStorageProjectionSelector"/> instance for mocking. </returns>
         public static KnowledgeStoreStorageProjectionSelector KnowledgeStoreStorageProjectionSelector(string referenceKeyName = default, string generatedKeyName = default, string source = default, string sourceContext = default, IEnumerable<InputFieldMappingEntry> inputs = default, string storageContainer = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4785,7 +4785,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceContext"> Source context for complex projections. </param>
         /// <param name="inputs"> Nested inputs for complex projections. </param>
         /// <param name="storageContainer"> Blob container to store projections in. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeStoreFileProjectionSelector"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeStoreFileProjectionSelector"/> instance for mocking. </returns>
         public static KnowledgeStoreFileProjectionSelector KnowledgeStoreFileProjectionSelector(string referenceKeyName = default, string generatedKeyName = default, string source = default, string sourceContext = default, IEnumerable<InputFieldMappingEntry> inputs = default, string storageContainer = default)
         {
             inputs ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4803,7 +4803,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> A dictionary of knowledge store-specific configuration properties. Each name is the name of a specific property. Each value must be of a primitive type. </summary>
         /// <param name="synthesizeGeneratedKeyName"> Whether or not projections should synthesize a generated key name if one isn't already present. </param>
         /// <param name="additionalProperties"></param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerKnowledgeStoreParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerKnowledgeStoreParameters"/> instance for mocking. </returns>
         public static SearchIndexerKnowledgeStoreParameters SearchIndexerKnowledgeStoreParameters(bool? synthesizeGeneratedKeyName = default, IDictionary<string, BinaryData> additionalProperties = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -4814,7 +4814,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Definition of additional projections to secondary search indexes. </summary>
         /// <param name="selectors"> A list of projections to be performed to secondary search indexes. </param>
         /// <param name="parameters"> A dictionary of index projection-specific configuration properties. Each name is the name of a specific property. Each value must be of a primitive type. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerIndexProjection"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerIndexProjection"/> instance for mocking. </returns>
         public static SearchIndexerIndexProjection SearchIndexerIndexProjection(IEnumerable<SearchIndexerIndexProjectionSelector> selectors = default, SearchIndexerIndexProjectionsParameters parameters = default)
         {
             selectors ??= new ChangeTrackingList<SearchIndexerIndexProjectionSelector>();
@@ -4827,7 +4827,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="parentKeyFieldName"> Name of the field in the search index to map the parent document's key value to. Must be a string field that is filterable and not the key field. </param>
         /// <param name="sourceContext"> Source context for the projections. Represents the cardinality at which the document will be split into multiple sub documents. </param>
         /// <param name="mappings"> Mappings for the projection, or which source should be mapped to which field in the target index. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerIndexProjectionSelector"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerIndexProjectionSelector"/> instance for mocking. </returns>
         public static SearchIndexerIndexProjectionSelector SearchIndexerIndexProjectionSelector(string targetIndexName = default, string parentKeyFieldName = default, string sourceContext = default, IEnumerable<InputFieldMappingEntry> mappings = default)
         {
             mappings ??= new ChangeTrackingList<InputFieldMappingEntry>();
@@ -4838,7 +4838,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> A dictionary of index projection-specific configuration properties. Each name is the name of a specific property. Each value must be of a primitive type. </summary>
         /// <param name="projectionMode"> Defines behavior of the index projections in relation to the rest of the indexer. </param>
         /// <param name="additionalProperties"></param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerIndexProjectionsParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.SearchIndexerIndexProjectionsParameters"/> instance for mocking. </returns>
         public static SearchIndexerIndexProjectionsParameters SearchIndexerIndexProjectionsParameters(IndexProjectionMode? projectionMode = default, IDictionary<string, object> additionalProperties = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, object>();
@@ -4848,7 +4848,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> The type of the skill names. </summary>
         /// <param name="skillNameList"> the names of skills to be reset. </param>
-        /// <returns> A new <see cref="Indexes.Models.ResetSkillsOptions"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.Indexes.Models.ResetSkillsOptions"/> instance for mocking. </returns>
         public static ResetSkillsOptions ResetSkillsOptions(IEnumerable<string> skillNameList = default)
         {
             skillNameList ??= new ChangeTrackingList<string>();
@@ -4868,7 +4868,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="outputMode"> The output configuration for this retrieval. </param>
         /// <param name="knowledgeSourceParams"> A list of runtime parameters for the knowledge sources. </param>
         /// <param name="toolName"> The tool to select. Omit for KB-wide retrieval. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseRetrievalRequest"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRetrievalRequest"/> instance for mocking. </returns>
         public static KnowledgeBaseRetrievalRequest KnowledgeBaseRetrievalRequest(IEnumerable<KnowledgeBaseMessage> messages, IEnumerable<KnowledgeRetrievalIntent> intents, int? maxRuntimeInSeconds, int? maxOutputSize, int? maxOutputDocuments, int? maxOutputSizeInTokens, KnowledgeRetrievalReasoningEffort retrievalReasoningEffort, bool? includeActivity, KnowledgeRetrievalOutputMode? outputMode, IEnumerable<KnowledgeSourceParams> knowledgeSourceParams, string toolName = default)
         {
             messages ??= new ChangeTrackingList<KnowledgeBaseMessage>();
@@ -4893,7 +4893,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> The natural language message style object. </summary>
         /// <param name="role"> The role of the tool response. </param>
         /// <param name="content"> The content of the message. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseMessage"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessage"/> instance for mocking. </returns>
         public static KnowledgeBaseMessage KnowledgeBaseMessage(string role = default, IEnumerable<KnowledgeBaseMessageContent> content = default)
         {
             content ??= new ChangeTrackingList<KnowledgeBaseMessageContent>();
@@ -4903,10 +4903,10 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Specifies the type of the message content.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeBases.Models.KnowledgeBaseMessageImageContent"/> and <see cref="KnowledgeBases.Models.KnowledgeBaseMessageTextContent"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageImageContent"/> and <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageTextContent"/>.
         /// </summary>
         /// <param name="type"> The type of the message. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseMessageContent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContent"/> instance for mocking. </returns>
         public static KnowledgeBaseMessageContent KnowledgeBaseMessageContent(string @type = default)
         {
             return new UnknownKnowledgeBaseMessageContent(new KnowledgeBaseMessageContentType(@type), additionalBinaryDataProperties: null);
@@ -4914,7 +4914,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Text message type. </summary>
         /// <param name="text"> The text content. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseMessageTextContent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageTextContent"/> instance for mocking. </returns>
         public static KnowledgeBaseMessageTextContent KnowledgeBaseMessageTextContent(string text = default)
         {
             return new KnowledgeBaseMessageTextContent(KnowledgeBaseMessageContentType.Text, additionalBinaryDataProperties: null, text);
@@ -4922,7 +4922,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Image message type. </summary>
         /// <param name="image"> The image content. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseMessageImageContent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageImageContent"/> instance for mocking. </returns>
         public static KnowledgeBaseMessageImageContent KnowledgeBaseMessageImageContent(KnowledgeBaseImageContent image = default)
         {
             return new KnowledgeBaseMessageImageContent(KnowledgeBaseMessageContentType.Image, additionalBinaryDataProperties: null, image);
@@ -4930,7 +4930,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Image content. </summary>
         /// <param name="url"> The url of the image. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseImageContent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseImageContent"/> instance for mocking. </returns>
         public static KnowledgeBaseImageContent KnowledgeBaseImageContent(Uri url = default)
         {
             return new KnowledgeBaseImageContent(url, additionalBinaryDataProperties: null);
@@ -4938,10 +4938,10 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// An intended query to execute without model query planning.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeBases.Models.KnowledgeRetrievalSemanticIntent"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalSemanticIntent"/>.
         /// </summary>
         /// <param name="type"> The type of the intent. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeRetrievalIntent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalIntent"/> instance for mocking. </returns>
         public static KnowledgeRetrievalIntent KnowledgeRetrievalIntent(string @type = default)
         {
             return new UnknownKnowledgeRetrievalIntent(new KnowledgeRetrievalIntentType(@type), additionalBinaryDataProperties: null);
@@ -4949,7 +4949,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> A semantic query intent. </summary>
         /// <param name="search"> The semantic query to execute. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeRetrievalSemanticIntent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalSemanticIntent"/> instance for mocking. </returns>
         public static KnowledgeRetrievalSemanticIntent KnowledgeRetrievalSemanticIntent(string search = default)
         {
             return new KnowledgeRetrievalSemanticIntent(KnowledgeRetrievalIntentType.Semantic, additionalBinaryDataProperties: null, search);
@@ -4957,7 +4957,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Base type for knowledge source runtime parameters.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeBases.Models.AzureBlobKnowledgeSourceParams"/>, <see cref="KnowledgeBases.Models.FabricDataAgentKnowledgeSourceParams"/>, <see cref="KnowledgeBases.Models.FabricOntologyKnowledgeSourceParams"/>, <see cref="KnowledgeBases.Models.FileKnowledgeSourceParams"/>, <see cref="KnowledgeBases.Models.IndexedOneLakeKnowledgeSourceParams"/>, <see cref="KnowledgeBases.Models.IndexedSharePointKnowledgeSourceParams"/>, <see cref="KnowledgeBases.Models.IndexedSqlKnowledgeSourceParams"/>, <see cref="KnowledgeBases.Models.McpServerKnowledgeSourceParams"/>, <see cref="KnowledgeBases.Models.RemoteSharePointKnowledgeSourceParams"/>, <see cref="KnowledgeBases.Models.SearchIndexKnowledgeSourceParams"/>, <see cref="KnowledgeBases.Models.WebKnowledgeSourceParams"/>, and <see cref="KnowledgeBases.Models.WorkIQKnowledgeSourceParams"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.KnowledgeBases.Models.AzureBlobKnowledgeSourceParams"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.FabricDataAgentKnowledgeSourceParams"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.FabricOntologyKnowledgeSourceParams"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.FileKnowledgeSourceParams"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.IndexedOneLakeKnowledgeSourceParams"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.IndexedSharePointKnowledgeSourceParams"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.IndexedSqlKnowledgeSourceParams"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.McpServerKnowledgeSourceParams"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.RemoteSharePointKnowledgeSourceParams"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.SearchIndexKnowledgeSourceParams"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.WebKnowledgeSourceParams"/>, and <see cref="Azure.Search.Documents.KnowledgeBases.Models.WorkIQKnowledgeSourceParams"/>.
         /// </summary>
         /// <param name="knowledgeSourceName"> The name of the index the params apply to. </param>
         /// <param name="includeReferences"> Indicates whether references should be included for data retrieved from this source. </param>
@@ -4970,7 +4970,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="maxOutputDocuments"> Limits the maximum number of documents returned from this knowledge source. </param>
         /// <param name="kind"> The type of the knowledge source. </param>
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source at retrieval time. When true, images extracted during ingestion are delivered to downstream models. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceParams"/> instance for mocking. </returns>
         public static KnowledgeSourceParams KnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, bool? alwaysQuerySource, bool? neverQuerySource, bool? failOnError, float? rerankerThreshold, KnowledgeSourceResultsProcessing? resultsProcessing, int? maxOutputDocuments, string kind = default, bool? enableImageServing = default)
         {
             return new UnknownKnowledgeSourceParams(
@@ -5002,7 +5002,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="filterAddOn"> A filter condition applied to the index (e.g., 'State eq VA'). </param>
         /// <param name="queryHintOverrides"> Hints that guide query planning toward useful filters and boosts. If specified, this object replaces the complete set of query hints configured on the knowledge source. </param>
         /// <param name="topicGraph"> Overrides the knowledge source's stored topicGraph for this retrieval. When omitted, the stored knowledge source value applies. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.SearchIndexKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.SearchIndexKnowledgeSourceParams"/> instance for mocking. </returns>
         public static SearchIndexKnowledgeSourceParams SearchIndexKnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, bool? alwaysQuerySource, bool? neverQuerySource, bool? failOnError, float? rerankerThreshold, KnowledgeSourceResultsProcessing? resultsProcessing, int? maxOutputDocuments, bool? enableImageServing = default, string filterAddOn = default, SearchIndexKnowledgeSourceQueryHints queryHintOverrides = default, VectorQueryTopicGraph topicGraph = default)
         {
             return new SearchIndexKnowledgeSourceParams(
@@ -5036,7 +5036,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source at retrieval time. When true, images extracted during ingestion are delivered to downstream models. </param>
         /// <param name="graphParameters"> Graph-query visibility and source-document hydration options for a graph-enabled source. </param>
         /// <param name="topicGraph"> Overrides the knowledge source's stored topicGraph for this retrieval. When omitted, the stored knowledge source value applies. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.AzureBlobKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.AzureBlobKnowledgeSourceParams"/> instance for mocking. </returns>
         public static AzureBlobKnowledgeSourceParams AzureBlobKnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, bool? alwaysQuerySource, bool? neverQuerySource, bool? failOnError, float? rerankerThreshold, KnowledgeSourceResultsProcessing? resultsProcessing, int? maxOutputDocuments = default, bool? enableImageServing = default, KnowledgeSourceGraphParams graphParameters = default, VectorQueryTopicGraph topicGraph = default)
         {
             return new AzureBlobKnowledgeSourceParams(
@@ -5059,7 +5059,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Graph-specific overrides for a graph-enabled Azure Blob knowledge source during retrieval. </summary>
         /// <param name="provenance"> Controls whether source documents supporting graph results are also returned. </param>
         /// <param name="includeQuery"> Include generated GQL in graphSearchArguments.gql. Omitted or false does not expose generated query text. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceGraphParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceGraphParams"/> instance for mocking. </returns>
         public static KnowledgeSourceGraphParams KnowledgeSourceGraphParams(KnowledgeSourceGraphProvenanceParams provenance = default, bool? includeQuery = default)
         {
             return new KnowledgeSourceGraphParams(provenance, includeQuery, additionalBinaryDataProperties: null);
@@ -5068,7 +5068,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Source-document hydration policy for knowledge retrieval graph results. </summary>
         /// <param name="kind"> Whether graph retrieval returns graph rows only or also hydrates source documents. </param>
         /// <param name="hydrateDocuments"> Source-document options; only valid when kind is hydrate. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceGraphProvenanceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceGraphProvenanceParams"/> instance for mocking. </returns>
         public static KnowledgeSourceGraphProvenanceParams KnowledgeSourceGraphProvenanceParams(KnowledgeSourceGraphProvenanceKind? kind = default, KnowledgeSourceGraphHydrateDocumentsParams hydrateDocuments = default)
         {
             return new KnowledgeSourceGraphProvenanceParams(kind, hydrateDocuments, additionalBinaryDataProperties: null);
@@ -5077,7 +5077,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Selection and count limits for hydrated source documents returned by knowledge retrieval. </summary>
         /// <param name="select"> Comma-separated retrievable source fields to include. </param>
         /// <param name="top"> Maximum hydrated documents to return. Defaults to 50; this is independent of graph-row count. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceGraphHydrateDocumentsParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceGraphHydrateDocumentsParams"/> instance for mocking. </returns>
         public static KnowledgeSourceGraphHydrateDocumentsParams KnowledgeSourceGraphHydrateDocumentsParams(string @select = default, int? top = default)
         {
             return new KnowledgeSourceGraphHydrateDocumentsParams(@select, top, additionalBinaryDataProperties: null);
@@ -5094,7 +5094,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="resultsProcessing"> Overrides the knowledge source's stored resultsProcessing for this retrieve call only. When omitted, the stored knowledge source value applies. </param>
         /// <param name="maxOutputDocuments"> Limits the maximum number of documents returned from this knowledge source. </param>
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source at retrieval time. When true, images extracted during ingestion are delivered to downstream models. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.IndexedSharePointKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.IndexedSharePointKnowledgeSourceParams"/> instance for mocking. </returns>
         public static IndexedSharePointKnowledgeSourceParams IndexedSharePointKnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, bool? alwaysQuerySource, bool? neverQuerySource, bool? failOnError, float? rerankerThreshold, KnowledgeSourceResultsProcessing? resultsProcessing, int? maxOutputDocuments = default, bool? enableImageServing = default)
         {
             return new IndexedSharePointKnowledgeSourceParams(
@@ -5123,7 +5123,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="resultsProcessing"> Overrides the knowledge source's stored resultsProcessing for this retrieve call only. When omitted, the stored knowledge source value applies. </param>
         /// <param name="maxOutputDocuments"> Limits the maximum number of documents returned from this knowledge source. </param>
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source at retrieval time. When true, images extracted during ingestion are delivered to downstream models. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.IndexedOneLakeKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.IndexedOneLakeKnowledgeSourceParams"/> instance for mocking. </returns>
         public static IndexedOneLakeKnowledgeSourceParams IndexedOneLakeKnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, bool? alwaysQuerySource, bool? neverQuerySource, bool? failOnError, float? rerankerThreshold, KnowledgeSourceResultsProcessing? resultsProcessing, int? maxOutputDocuments = default, bool? enableImageServing = default)
         {
             return new IndexedOneLakeKnowledgeSourceParams(
@@ -5156,7 +5156,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="market"> The market of the web results. </param>
         /// <param name="count"> The number of web results to return. </param>
         /// <param name="freshness"> The freshness of web results. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.WebKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.WebKnowledgeSourceParams"/> instance for mocking. </returns>
         public static WebKnowledgeSourceParams WebKnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, bool? alwaysQuerySource, bool? neverQuerySource, bool? failOnError, float? rerankerThreshold, KnowledgeSourceResultsProcessing? resultsProcessing, int? maxOutputDocuments, bool? enableImageServing, string language, string market, int? count = default, string freshness = default)
         {
             return new WebKnowledgeSourceParams(
@@ -5190,7 +5190,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="maxOutputDocuments"> Limits the maximum number of documents returned from this knowledge source. </param>
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source at retrieval time. When true, images extracted during ingestion are delivered to downstream models. </param>
         /// <param name="filterExpressionAddOn"> A filter condition applied to the SharePoint data source. It must be specified in the Keyword Query Language syntax. It will be combined as a conjunction with the filter expression specified in the knowledge source definition. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.RemoteSharePointKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.RemoteSharePointKnowledgeSourceParams"/> instance for mocking. </returns>
         public static RemoteSharePointKnowledgeSourceParams RemoteSharePointKnowledgeSourceParams(string knowledgeSourceName = default, bool? includeReferences = default, bool? includeReferenceSourceData = default, bool? alwaysQuerySource = default, bool? neverQuerySource = default, bool? failOnError = default, float? rerankerThreshold = default, KnowledgeSourceResultsProcessing? resultsProcessing = default, int? maxOutputDocuments = default, bool? enableImageServing = default, string filterExpressionAddOn = default)
         {
             return new RemoteSharePointKnowledgeSourceParams(
@@ -5220,7 +5220,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="resultsProcessing"> Overrides the knowledge source's stored resultsProcessing for this retrieve call only. When omitted, the stored knowledge source value applies. </param>
         /// <param name="maxOutputDocuments"> Limits the maximum number of documents returned from this knowledge source. </param>
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source at retrieval time. When true, images extracted during ingestion are delivered to downstream models. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.WorkIQKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.WorkIQKnowledgeSourceParams"/> instance for mocking. </returns>
         public static WorkIQKnowledgeSourceParams WorkIQKnowledgeSourceParams(string knowledgeSourceName = default, bool? includeReferences = default, bool? includeReferenceSourceData = default, bool? alwaysQuerySource = default, bool? neverQuerySource = default, bool? failOnError = default, float? rerankerThreshold = default, KnowledgeSourceResultsProcessing? resultsProcessing = default, int? maxOutputDocuments = default, bool? enableImageServing = default)
         {
             return new WorkIQKnowledgeSourceParams(
@@ -5249,7 +5249,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="resultsProcessing"> Overrides the knowledge source's stored resultsProcessing for this retrieve call only. When omitted, the stored knowledge source value applies. </param>
         /// <param name="maxOutputDocuments"> Limits the maximum number of documents returned from this knowledge source. </param>
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source at retrieval time. When true, images extracted during ingestion are delivered to downstream models. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.FabricDataAgentKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.FabricDataAgentKnowledgeSourceParams"/> instance for mocking. </returns>
         public static FabricDataAgentKnowledgeSourceParams FabricDataAgentKnowledgeSourceParams(string knowledgeSourceName = default, bool? includeReferences = default, bool? includeReferenceSourceData = default, bool? alwaysQuerySource = default, bool? neverQuerySource = default, bool? failOnError = default, float? rerankerThreshold = default, KnowledgeSourceResultsProcessing? resultsProcessing = default, int? maxOutputDocuments = default, bool? enableImageServing = default)
         {
             return new FabricDataAgentKnowledgeSourceParams(
@@ -5278,7 +5278,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="resultsProcessing"> Overrides the knowledge source's stored resultsProcessing for this retrieve call only. When omitted, the stored knowledge source value applies. </param>
         /// <param name="maxOutputDocuments"> Limits the maximum number of documents returned from this knowledge source. </param>
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source at retrieval time. When true, images extracted during ingestion are delivered to downstream models. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.FabricOntologyKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.FabricOntologyKnowledgeSourceParams"/> instance for mocking. </returns>
         public static FabricOntologyKnowledgeSourceParams FabricOntologyKnowledgeSourceParams(string knowledgeSourceName = default, bool? includeReferences = default, bool? includeReferenceSourceData = default, bool? alwaysQuerySource = default, bool? neverQuerySource = default, bool? failOnError = default, float? rerankerThreshold = default, KnowledgeSourceResultsProcessing? resultsProcessing = default, int? maxOutputDocuments = default, bool? enableImageServing = default)
         {
             return new FabricOntologyKnowledgeSourceParams(
@@ -5307,7 +5307,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="resultsProcessing"> Overrides the knowledge source's stored resultsProcessing for this retrieve call only. When omitted, the stored knowledge source value applies. </param>
         /// <param name="maxOutputDocuments"> Limits the maximum number of documents returned from this knowledge source. </param>
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source at retrieval time. When true, images extracted during ingestion are delivered to downstream models. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.McpServerKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.McpServerKnowledgeSourceParams"/> instance for mocking. </returns>
         public static McpServerKnowledgeSourceParams McpServerKnowledgeSourceParams(string knowledgeSourceName = default, bool? includeReferences = default, bool? includeReferenceSourceData = default, bool? alwaysQuerySource = default, bool? neverQuerySource = default, bool? failOnError = default, float? rerankerThreshold = default, KnowledgeSourceResultsProcessing? resultsProcessing = default, int? maxOutputDocuments = default, bool? enableImageServing = default)
         {
             return new McpServerKnowledgeSourceParams(
@@ -5336,7 +5336,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="resultsProcessing"> Overrides the knowledge source's stored resultsProcessing for this retrieve call only. When omitted, the stored knowledge source value applies. </param>
         /// <param name="maxOutputDocuments"> Limits the maximum number of documents returned from this knowledge source. </param>
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source at retrieval time. When true, images extracted during ingestion are delivered to downstream models. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.FileKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.FileKnowledgeSourceParams"/> instance for mocking. </returns>
         public static FileKnowledgeSourceParams FileKnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, bool? alwaysQuerySource, bool? neverQuerySource, bool? failOnError, float? rerankerThreshold, KnowledgeSourceResultsProcessing? resultsProcessing, int? maxOutputDocuments = default, bool? enableImageServing = default)
         {
             return new FileKnowledgeSourceParams(
@@ -5365,7 +5365,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="resultsProcessing"> Overrides the knowledge source's stored resultsProcessing for this retrieve call only. When omitted, the stored knowledge source value applies. </param>
         /// <param name="maxOutputDocuments"> Limits the maximum number of documents returned from this knowledge source. </param>
         /// <param name="enableImageServing"> Indicates whether image serving should be enabled for this knowledge source at retrieval time. When true, images extracted during ingestion are delivered to downstream models. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.IndexedSqlKnowledgeSourceParams"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.IndexedSqlKnowledgeSourceParams"/> instance for mocking. </returns>
         public static IndexedSqlKnowledgeSourceParams IndexedSqlKnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, bool? alwaysQuerySource, bool? neverQuerySource, bool? failOnError, float? rerankerThreshold, KnowledgeSourceResultsProcessing? resultsProcessing, int? maxOutputDocuments = default, bool? enableImageServing = default)
         {
             return new IndexedSqlKnowledgeSourceParams(
@@ -5388,7 +5388,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="activity"> The activity records for tracking progress and billing implications. </param>
         /// <param name="references"> The references for the retrieval data used in the response. </param>
         /// <param name="responseSensitivityLabelInfo"> The sensitivity label information for the overall response. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseRetrievalResponse"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRetrievalResponse"/> instance for mocking. </returns>
         public static KnowledgeBaseRetrievalResponse KnowledgeBaseRetrievalResponse(IEnumerable<KnowledgeBaseMessage> response = default, IEnumerable<KnowledgeBaseActivityRecord> activity = default, IEnumerable<KnowledgeBaseReference> references = default, PurviewSensitivityLabelInfo responseSensitivityLabelInfo = default)
         {
             response ??= new ChangeTrackingList<KnowledgeBaseMessage>();
@@ -5400,7 +5400,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Base type for activity records. Tracks execution details, timing, and errors for knowledge base operations.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeBases.Models.KnowledgeBaseAgenticReasoningActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseAzureBlobActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseFabricDataAgentActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseFabricOntologyActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseFileActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseGraphSearchActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSharePointActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSqlActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseMcpServerActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseModelAnswerSynthesisActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseModelQueryPlanningActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseModelWebSummarizationActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseRemoteSharePointActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseSearchIndexActivityRecord"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseWebActivityRecord"/>, and <see cref="KnowledgeBases.Models.KnowledgeBaseWorkIQActivityRecord"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAgenticReasoningActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAzureBlobActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFabricDataAgentActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFabricOntologyActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFileActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseGraphSearchActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSharePointActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSqlActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMcpServerActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseModelAnswerSynthesisActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseModelQueryPlanningActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseModelWebSummarizationActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRemoteSharePointActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseSearchIndexActivityRecord"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseWebActivityRecord"/>, and <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseWorkIQActivityRecord"/>.
         /// </summary>
         /// <param name="id"> The ID of the activity record. </param>
         /// <param name="type"> The type of the activity record. </param>
@@ -5409,7 +5409,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="elapsedMs"> The elapsed time in milliseconds for the retrieval activity. </param>
         /// <param name="error"> The error detail explaining why the operation failed. This property is only included when the activity does not succeed. </param>
         /// <param name="warning"> A warning message surfacing potential configuration issues observed during the activity, such as documents dropped due to score thresholding, token limit truncation, or timeout conditions. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseActivityRecord KnowledgeBaseActivityRecord(int id = default, string @type = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default)
         {
             return new UnknownKnowledgeBaseActivityRecord(
@@ -5429,7 +5429,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="target"> The error target. </param>
         /// <param name="details"> The error details. </param>
         /// <param name="additionalInfo"> The error additional info. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseErrorDetail"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseErrorDetail"/> instance for mocking. </returns>
         public static KnowledgeBaseErrorDetail KnowledgeBaseErrorDetail(string code = default, string message = default, string target = default, IEnumerable<KnowledgeBaseErrorDetail> details = default, IEnumerable<KnowledgeBaseErrorAdditionalInfo> additionalInfo = default)
         {
             details ??= new ChangeTrackingList<KnowledgeBaseErrorDetail>();
@@ -5447,7 +5447,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> The resource management error additional info. </summary>
         /// <param name="type"> The additional info type. </param>
         /// <param name="info"> The additional info. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseErrorAdditionalInfo"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseErrorAdditionalInfo"/> instance for mocking. </returns>
         public static KnowledgeBaseErrorAdditionalInfo KnowledgeBaseErrorAdditionalInfo(string @type = default, IReadOnlyDictionary<string, BinaryData> info = default)
         {
             info ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -5467,7 +5467,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="graphSearchArguments"> Graph query generation and execution details for this activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseGraphSearchActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseGraphSearchActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseGraphSearchActivityRecord KnowledgeBaseGraphSearchActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseGraphSearchActivityArguments graphSearchArguments = default)
         {
             return new KnowledgeBaseGraphSearchActivityRecord(
@@ -5492,7 +5492,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="totalImageSizeBytes"> The total size in bytes of images sent to the model. </param>
         /// <param name="verbalizationUsed"> Indicates whether image verbalization was used instead of direct image serving. </param>
         /// <param name="servedImages"> The set of images the model selected to be served to the downstream model for this retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.ImageServingStatistics"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.ImageServingStatistics"/> instance for mocking. </returns>
         public static ImageServingStatistics ImageServingStatistics(int? imagesRetrieved = default, int? imagesSentToModel = default, long? totalImageSizeBytes = default, bool? verbalizationUsed = default, IEnumerable<ServedImage> servedImages = default)
         {
             servedImages ??= new ChangeTrackingList<ServedImage>();
@@ -5510,7 +5510,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="imageId"> The image label extracted from the source document by Content Understanding enrichment. Corresponds to the figure numbering in the original document. </param>
         /// <param name="imagePath"> The relative path to the image within the asset store. </param>
         /// <param name="sizeBytes"> The size in bytes of this image as sent to the model. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.ServedImage"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.ServedImage"/> instance for mocking. </returns>
         public static ServedImage ServedImage(string imageId = default, string imagePath = default, long sizeBytes = default)
         {
             return new ServedImage(imageId, imagePath, sizeBytes, additionalBinaryDataProperties: null);
@@ -5526,7 +5526,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="outputTokens"> Output tokens consumed by graph query generation. </param>
         /// <param name="modelElapsedMs"> Elapsed graph model-call time in milliseconds. </param>
         /// <param name="modelName"> Model name reported for graph query generation. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseGraphSearchActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseGraphSearchActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseGraphSearchActivityArguments KnowledgeBaseGraphSearchActivityArguments(string naturalLanguageQuery = default, string graphIndexName = default, string gql = default, string outcome = default, int? attempts = default, int? inputTokens = default, int? outputTokens = default, long? modelElapsedMs = default, string modelName = default)
         {
             return new KnowledgeBaseGraphSearchActivityArguments(
@@ -5555,7 +5555,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="searchIndexArguments"> The search index arguments for the retrieval activity. </param>
         /// <param name="queryHintProcessing"> Details about the expressions generated from query hints for this activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseSearchIndexActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseSearchIndexActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseSearchIndexActivityRecord KnowledgeBaseSearchIndexActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseSearchIndexActivityArguments searchIndexArguments = default, KnowledgeBaseQueryHintProcessing queryHintProcessing = default)
         {
             return new KnowledgeBaseSearchIndexActivityRecord(
@@ -5582,7 +5582,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="searchFields"> What fields were searched against. </param>
         /// <param name="semanticConfigurationName"> What semantic configuration was used from the search index. </param>
         /// <param name="queryType"> The query syntax used to execute the search. Query hints can cause semantic queries to use full query syntax. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseSearchIndexActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseSearchIndexActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseSearchIndexActivityArguments KnowledgeBaseSearchIndexActivityArguments(string search = default, string filter = default, IEnumerable<SearchIndexFieldReference> sourceDataFields = default, IEnumerable<SearchIndexFieldReference> searchFields = default, string semanticConfigurationName = default, SearchQueryType? queryType = default)
         {
             sourceDataFields ??= new ChangeTrackingList<SearchIndexFieldReference>();
@@ -5601,7 +5601,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Details about the expressions generated from query hints for a retrieval activity. </summary>
         /// <param name="generatedBoost"> The search clause generated from boost hints for this activity. </param>
         /// <param name="generatedFilter"> The filter expression generated from filter hints for this activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseQueryHintProcessing"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseQueryHintProcessing"/> instance for mocking. </returns>
         public static KnowledgeBaseQueryHintProcessing KnowledgeBaseQueryHintProcessing(string generatedBoost = default, string generatedFilter = default)
         {
             return new KnowledgeBaseQueryHintProcessing(generatedBoost, generatedFilter, additionalBinaryDataProperties: null);
@@ -5619,7 +5619,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="azureBlobArguments"> The azure blob arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseAzureBlobActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAzureBlobActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseAzureBlobActivityRecord KnowledgeBaseAzureBlobActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseAzureBlobActivityArguments azureBlobArguments = default)
         {
             return new KnowledgeBaseAzureBlobActivityRecord(
@@ -5640,7 +5640,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Represents the arguments the azure blob retrieval activity was run with. </summary>
         /// <param name="search"> The search string used to query blob contents. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseAzureBlobActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAzureBlobActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseAzureBlobActivityArguments KnowledgeBaseAzureBlobActivityArguments(string search = default)
         {
             return new KnowledgeBaseAzureBlobActivityArguments(search, additionalBinaryDataProperties: null);
@@ -5658,7 +5658,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="indexedSharePointArguments"> The indexed SharePoint arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSharePointActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSharePointActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseIndexedSharePointActivityRecord KnowledgeBaseIndexedSharePointActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseIndexedSharePointActivityArguments indexedSharePointArguments = default)
         {
             return new KnowledgeBaseIndexedSharePointActivityRecord(
@@ -5679,7 +5679,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Represents the arguments the indexed SharePoint retrieval activity was run with. </summary>
         /// <param name="search"> The search string used to query indexed SharePoint contents. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSharePointActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSharePointActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseIndexedSharePointActivityArguments KnowledgeBaseIndexedSharePointActivityArguments(string search = default)
         {
             return new KnowledgeBaseIndexedSharePointActivityArguments(search, additionalBinaryDataProperties: null);
@@ -5697,7 +5697,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="indexedOneLakeArguments"> The indexed OneLake arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseIndexedOneLakeActivityRecord KnowledgeBaseIndexedOneLakeActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseIndexedOneLakeActivityArguments indexedOneLakeArguments = default)
         {
             return new KnowledgeBaseIndexedOneLakeActivityRecord(
@@ -5718,7 +5718,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Represents the arguments the indexed OneLake retrieval activity was run with. </summary>
         /// <param name="search"> The search string used to query indexed OneLake contents. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseIndexedOneLakeActivityArguments KnowledgeBaseIndexedOneLakeActivityArguments(string search = default)
         {
             return new KnowledgeBaseIndexedOneLakeActivityArguments(search, additionalBinaryDataProperties: null);
@@ -5736,7 +5736,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="webArguments"> The web arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseWebActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseWebActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseWebActivityRecord KnowledgeBaseWebActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseWebActivityArguments webArguments = default)
         {
             return new KnowledgeBaseWebActivityRecord(
@@ -5761,7 +5761,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="market"> The market for the retrieval activity. </param>
         /// <param name="count"> The number of web results returned. </param>
         /// <param name="freshness"> The freshness for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseWebActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseWebActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseWebActivityArguments KnowledgeBaseWebActivityArguments(string search = default, string language = default, string market = default, int? count = default, string freshness = default)
         {
             return new KnowledgeBaseWebActivityArguments(
@@ -5785,7 +5785,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="remoteSharePointArguments"> The remote SharePoint arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseRemoteSharePointActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRemoteSharePointActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseRemoteSharePointActivityRecord KnowledgeBaseRemoteSharePointActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseRemoteSharePointActivityArguments remoteSharePointArguments = default)
         {
             return new KnowledgeBaseRemoteSharePointActivityRecord(
@@ -5807,7 +5807,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Represents the arguments the remote SharePoint retrieval activity was run with. </summary>
         /// <param name="search"> The search string used to query the remote SharePoint knowledge source. </param>
         /// <param name="filterExpressionAddOn"> The filter expression add-on for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseRemoteSharePointActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRemoteSharePointActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseRemoteSharePointActivityArguments KnowledgeBaseRemoteSharePointActivityArguments(string search = default, string filterExpressionAddOn = default)
         {
             return new KnowledgeBaseRemoteSharePointActivityArguments(search, filterExpressionAddOn, additionalBinaryDataProperties: null);
@@ -5825,7 +5825,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="workIQArguments"> The WorkIQ arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseWorkIQActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseWorkIQActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseWorkIQActivityRecord KnowledgeBaseWorkIQActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseWorkIQActivityArguments workIQArguments = default)
         {
             return new KnowledgeBaseWorkIQActivityRecord(
@@ -5846,7 +5846,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Represents the arguments the WorkIQ retrieval activity was run with. </summary>
         /// <param name="search"> The search string used to query the WorkIQ knowledge source. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseWorkIQActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseWorkIQActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseWorkIQActivityArguments KnowledgeBaseWorkIQActivityArguments(string search = default)
         {
             return new KnowledgeBaseWorkIQActivityArguments(search, additionalBinaryDataProperties: null);
@@ -5864,7 +5864,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="fabricDataAgentArguments"> The Fabric Data Agent arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseFabricDataAgentActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFabricDataAgentActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseFabricDataAgentActivityRecord KnowledgeBaseFabricDataAgentActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseFabricDataAgentActivityArguments fabricDataAgentArguments = default)
         {
             return new KnowledgeBaseFabricDataAgentActivityRecord(
@@ -5885,7 +5885,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Represents the arguments the Fabric Data Agent retrieval activity was run with. </summary>
         /// <param name="search"> The search string used to query the Fabric Data Agent knowledge source. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseFabricDataAgentActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFabricDataAgentActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseFabricDataAgentActivityArguments KnowledgeBaseFabricDataAgentActivityArguments(string search = default)
         {
             return new KnowledgeBaseFabricDataAgentActivityArguments(search, additionalBinaryDataProperties: null);
@@ -5903,7 +5903,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="fabricOntologyArguments"> The Fabric Ontology arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseFabricOntologyActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFabricOntologyActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseFabricOntologyActivityRecord KnowledgeBaseFabricOntologyActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseFabricOntologyActivityArguments fabricOntologyArguments = default)
         {
             return new KnowledgeBaseFabricOntologyActivityRecord(
@@ -5924,7 +5924,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Represents the arguments the Fabric Ontology retrieval activity was run with. </summary>
         /// <param name="search"> The search string used to query the Fabric Ontology knowledge source. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseFabricOntologyActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFabricOntologyActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseFabricOntologyActivityArguments KnowledgeBaseFabricOntologyActivityArguments(string search = default)
         {
             return new KnowledgeBaseFabricOntologyActivityArguments(search, additionalBinaryDataProperties: null);
@@ -5942,7 +5942,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="mcpServerArguments"> The MCP server arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseMcpServerActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMcpServerActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseMcpServerActivityRecord KnowledgeBaseMcpServerActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseMcpServerActivityArguments mcpServerArguments = default)
         {
             return new KnowledgeBaseMcpServerActivityRecord(
@@ -5964,7 +5964,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Represents the arguments the MCP server retrieval activity was run with. </summary>
         /// <param name="toolName"> The name of the MCP server tool used for the retrieval activity. </param>
         /// <param name="toolArguments"> The arguments passed to the MCP server tool. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseMcpServerActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMcpServerActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseMcpServerActivityArguments KnowledgeBaseMcpServerActivityArguments(string toolName = default, IDictionary<string, BinaryData> toolArguments = default)
         {
             toolArguments ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -5984,7 +5984,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="fileArguments"> The File arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseFileActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFileActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseFileActivityRecord KnowledgeBaseFileActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseFileActivityArguments fileArguments = default)
         {
             return new KnowledgeBaseFileActivityRecord(
@@ -6005,7 +6005,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Represents the arguments the File retrieval activity was run with. </summary>
         /// <param name="search"> The search string used to query file contents. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseFileActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFileActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseFileActivityArguments KnowledgeBaseFileActivityArguments(string search = default)
         {
             return new KnowledgeBaseFileActivityArguments(search, additionalBinaryDataProperties: null);
@@ -6023,7 +6023,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="imageServing"> Statistics about image serving for this retrieval activity. </param>
         /// <param name="indexedSqlArguments"> The indexed SQL arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSqlActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSqlActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseIndexedSqlActivityRecord KnowledgeBaseIndexedSqlActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, string knowledgeSourceName = default, DateTimeOffset? queryOn = default, int? count = default, ImageServingStatistics imageServing = default, KnowledgeBaseIndexedSqlActivityArguments indexedSqlArguments = default)
         {
             return new KnowledgeBaseIndexedSqlActivityRecord(
@@ -6044,7 +6044,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Represents the arguments the indexed SQL retrieval activity was run with. </summary>
         /// <param name="search"> The search string used to query indexed SQL contents. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSqlActivityArguments"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSqlActivityArguments"/> instance for mocking. </returns>
         public static KnowledgeBaseIndexedSqlActivityArguments KnowledgeBaseIndexedSqlActivityArguments(string search = default)
         {
             return new KnowledgeBaseIndexedSqlActivityArguments(search, additionalBinaryDataProperties: null);
@@ -6060,7 +6060,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="inputTokens"> The number of input tokens for the LLM query planning activity. </param>
         /// <param name="outputTokens"> The number of output tokens for the LLM query planning activity. </param>
         /// <param name="model"> The model used for the LLM query planning activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseModelQueryPlanningActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseModelQueryPlanningActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseModelQueryPlanningActivityRecord KnowledgeBaseModelQueryPlanningActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, int? inputTokens = default, int? outputTokens = default, KnowledgeBaseActivityRecordModel model = default)
         {
             return new KnowledgeBaseModelQueryPlanningActivityRecord(
@@ -6080,7 +6080,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Represents the model used for a knowledge base LLM activity, including its model name and deployment identifier. </summary>
         /// <param name="modelName"> The name of the model used for the activity. </param>
         /// <param name="deploymentId"> The deployment identifier of the model used for the activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseActivityRecordModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseActivityRecordModel"/> instance for mocking. </returns>
         public static KnowledgeBaseActivityRecordModel KnowledgeBaseActivityRecordModel(string modelName = default, string deploymentId = default)
         {
             return new KnowledgeBaseActivityRecordModel(modelName, deploymentId, additionalBinaryDataProperties: null);
@@ -6096,7 +6096,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="inputTokens"> The number of input tokens for the LLM answer synthesis activity. </param>
         /// <param name="outputTokens"> The number of output tokens for the LLM answer synthesis activity. </param>
         /// <param name="model"> The model used for the LLM answer synthesis activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseModelAnswerSynthesisActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseModelAnswerSynthesisActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseModelAnswerSynthesisActivityRecord KnowledgeBaseModelAnswerSynthesisActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, int? inputTokens = default, int? outputTokens = default, KnowledgeBaseActivityRecordModel model = default)
         {
             return new KnowledgeBaseModelAnswerSynthesisActivityRecord(
@@ -6123,7 +6123,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="inputTokensCount"> The number of input tokens for the LLM web summarization activity. </param>
         /// <param name="outputTokensCount"> The number of output tokens for the LLM web summarization activity. </param>
         /// <param name="model"> The model used for the LLM web summarization activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseModelWebSummarizationActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseModelWebSummarizationActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseModelWebSummarizationActivityRecord KnowledgeBaseModelWebSummarizationActivityRecord(int id = default, DateTimeOffset? startedOn = default, DateTimeOffset? completedOn = default, int? elapsedMs = default, KnowledgeBaseErrorDetail error = default, string warning = default, int? inputTokensCount = default, int? outputTokensCount = default, KnowledgeBaseActivityRecordModel model = default)
         {
             return new KnowledgeBaseModelWebSummarizationActivityRecord(
@@ -6150,7 +6150,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="reasoningTokens"> The number of input tokens for agentic reasoning. </param>
         /// <param name="retrievalReasoningEffort"> The retrieval reasoning effort configuration. </param>
         /// <param name="logicalReasoningEffort"> The logical reasoning effort requested by the customer. This is distinct from `retrievalReasoningEffort`, which reports the reasoning effort used for billing. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseAgenticReasoningActivityRecord"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAgenticReasoningActivityRecord"/> instance for mocking. </returns>
         public static KnowledgeBaseAgenticReasoningActivityRecord KnowledgeBaseAgenticReasoningActivityRecord(int id, DateTimeOffset? startedOn, DateTimeOffset? completedOn, int? elapsedMs, KnowledgeBaseErrorDetail error, string warning, int? reasoningTokens, KnowledgeRetrievalReasoningEffort retrievalReasoningEffort, KnowledgeRetrievalReasoningEffort logicalReasoningEffort = default)
         {
             return new KnowledgeBaseAgenticReasoningActivityRecord(
@@ -6169,14 +6169,14 @@ namespace Azure.Search.Documents.Models
 
         /// <summary>
         /// Base type for references.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeBases.Models.KnowledgeBaseAzureBlobReference"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseFabricDataAgentReference"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseFabricOntologyReference"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseFileReference"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseGraphSearchReference"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeReference"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSharePointReference"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSqlReference"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseMcpServerReference"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseRemoteSharePointReference"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseSearchIndexReference"/>, <see cref="KnowledgeBases.Models.KnowledgeBaseWebReference"/>, and <see cref="KnowledgeBases.Models.KnowledgeBaseWorkIQReference"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAzureBlobReference"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFabricDataAgentReference"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFabricOntologyReference"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFileReference"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseGraphSearchReference"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeReference"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSharePointReference"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSqlReference"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMcpServerReference"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRemoteSharePointReference"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseSearchIndexReference"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseWebReference"/>, and <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseWorkIQReference"/>.
         /// </summary>
         /// <param name="type"> The type of the reference. </param>
         /// <param name="id"> The ID of the reference. </param>
         /// <param name="activitySource"> The source activity ID for the reference. </param>
         /// <param name="sourceData"> The source data for the reference. </param>
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReference"/> instance for mocking. </returns>
         public static KnowledgeBaseReference KnowledgeBaseReference(string @type = default, string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6196,7 +6196,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceData"> The source data for the reference. </param>
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="graphIndexName"> Graph index that produced the result or source-document evidence. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseGraphSearchReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseGraphSearchReference"/> instance for mocking. </returns>
         public static KnowledgeBaseGraphSearchReference KnowledgeBaseGraphSearchReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, string graphIndexName = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6219,7 +6219,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="docKey"> The document key for the reference. </param>
         /// <param name="searchSensitivityLabelInfo"> The sensitivity label information for the reference. </param>
         /// <param name="citationUrl"> A Search-owned URL that points at the backing document for this reference, usable as a citation target. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseSearchIndexReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseSearchIndexReference"/> instance for mocking. </returns>
         public static KnowledgeBaseSearchIndexReference KnowledgeBaseSearchIndexReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, string docKey = default, PurviewSensitivityLabelInfo searchSensitivityLabelInfo = default, Uri citationUrl = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6243,7 +6243,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="priority"> The priority in which the sensitivity label is applied. </param>
         /// <param name="color"> The color that the UI should display for the label, if configured. </param>
         /// <param name="isEncrypted"> Indicates whether the sensitivity label enforces encryption. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.PurviewSensitivityLabelInfo"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.PurviewSensitivityLabelInfo"/> instance for mocking. </returns>
         public static PurviewSensitivityLabelInfo PurviewSensitivityLabelInfo(string displayName = default, string sensitivityLabelId = default, string toolTip = default, int? priority = default, string color = default, bool? isEncrypted = default)
         {
             return new PurviewSensitivityLabelInfo(
@@ -6264,7 +6264,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="blobUrl"> The blob URL for the reference. </param>
         /// <param name="searchSensitivityLabelInfo"> The sensitivity label information for the reference. </param>
         /// <param name="citationUrl"> A Search-owned URL that points at the backing document for this reference, usable as a citation target. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseAzureBlobReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAzureBlobReference"/> instance for mocking. </returns>
         public static KnowledgeBaseAzureBlobReference KnowledgeBaseAzureBlobReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, Uri blobUrl = default, PurviewSensitivityLabelInfo searchSensitivityLabelInfo = default, Uri citationUrl = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6289,7 +6289,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="docUrl"> The document URL for the reference. </param>
         /// <param name="searchSensitivityLabelInfo"> The sensitivity label information for the reference. </param>
         /// <param name="citationUrl"> A Search-owned URL that points at the backing document for this reference, usable as a citation target. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSharePointReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSharePointReference"/> instance for mocking. </returns>
         public static KnowledgeBaseIndexedSharePointReference KnowledgeBaseIndexedSharePointReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, string docUrl = default, PurviewSensitivityLabelInfo searchSensitivityLabelInfo = default, Uri citationUrl = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6314,7 +6314,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="docUrl"> The document URL for the reference. </param>
         /// <param name="searchSensitivityLabelInfo"> The sensitivity label information for the reference. </param>
         /// <param name="citationUrl"> A Search-owned URL that points at the backing document for this reference, usable as a citation target. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeReference"/> instance for mocking. </returns>
         public static KnowledgeBaseIndexedOneLakeReference KnowledgeBaseIndexedOneLakeReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, Uri docUrl = default, PurviewSensitivityLabelInfo searchSensitivityLabelInfo = default, Uri citationUrl = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6338,7 +6338,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="url"> The url the reference data originated from. </param>
         /// <param name="title"> The title of the web document. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseWebReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseWebReference"/> instance for mocking. </returns>
         public static KnowledgeBaseWebReference KnowledgeBaseWebReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, Uri url = default, string title = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6361,7 +6361,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="webUrl"> The url the reference data originated from. </param>
         /// <param name="searchSensitivityLabelInfo"> The sensitivity label information for the reference. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseRemoteSharePointReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRemoteSharePointReference"/> instance for mocking. </returns>
         public static KnowledgeBaseRemoteSharePointReference KnowledgeBaseRemoteSharePointReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, Uri webUrl = default, PurviewSensitivityLabelInfo searchSensitivityLabelInfo = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6383,7 +6383,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceData"> The source data for the reference. </param>
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="searchSensitivityLabelInfo"> The sensitivity label information for the reference. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseWorkIQReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseWorkIQReference"/> instance for mocking. </returns>
         public static KnowledgeBaseWorkIQReference KnowledgeBaseWorkIQReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, PurviewSensitivityLabelInfo searchSensitivityLabelInfo = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6405,7 +6405,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="workspaceId"> The Fabric workspace ID. </param>
         /// <param name="dataAgentId"> The Fabric Data Agent ID. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseFabricDataAgentReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFabricDataAgentReference"/> instance for mocking. </returns>
         public static KnowledgeBaseFabricDataAgentReference KnowledgeBaseFabricDataAgentReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, string workspaceId = default, string dataAgentId = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6428,7 +6428,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="workspaceId"> The Fabric workspace ID. </param>
         /// <param name="ontologyId"> The ontology ID within the workspace. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseFabricOntologyReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFabricOntologyReference"/> instance for mocking. </returns>
         public static KnowledgeBaseFabricOntologyReference KnowledgeBaseFabricOntologyReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, string workspaceId = default, string ontologyId = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6451,7 +6451,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="toolName"> The name of the MCP server tool that produced the reference. </param>
         /// <param name="title"> The title of the MCP server tool result. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseMcpServerReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMcpServerReference"/> instance for mocking. </returns>
         public static KnowledgeBaseMcpServerReference KnowledgeBaseMcpServerReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, string toolName = default, string title = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6474,7 +6474,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="docName"> The document name for the reference. </param>
         /// <param name="citationUrl"> A Search-owned URL that points at the backing document for this reference, usable as a citation target. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseFileReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFileReference"/> instance for mocking. </returns>
         public static KnowledgeBaseFileReference KnowledgeBaseFileReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, string docName = default, Uri citationUrl = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6497,7 +6497,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="docUrl"> The document URL for the reference. </param>
         /// <param name="citationUrl"> A Search-owned URL that points at the backing document for this reference, usable as a citation target. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSqlReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSqlReference"/> instance for mocking. </returns>
         public static KnowledgeBaseIndexedSqlReference KnowledgeBaseIndexedSqlReference(string id = default, int activitySource = default, IDictionary<string, BinaryData> sourceData = default, float? rerankerScore = default, string docUrl = default, Uri citationUrl = default)
         {
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -6515,7 +6515,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Emitted after retrieval preflight validation completes. </summary>
         /// <param name="value"> The retrieval-started payload. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseRetrievalStartedStreamEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRetrievalStartedStreamEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseRetrievalStartedStreamEvent KnowledgeBaseRetrievalStartedStreamEvent(KnowledgeBaseRetrievalStartedEvent value = default)
         {
             return new KnowledgeBaseRetrievalStartedStreamEvent(additionalBinaryDataProperties: null, value);
@@ -6526,14 +6526,14 @@ namespace Azure.Search.Documents.Models
         /// <param name="knowledgeBaseName"> The name of the knowledge base being queried. </param>
         /// <param name="outputMode"> The effective output mode for this retrieval. </param>
         /// <param name="reasoningEffort"> The effective reasoning effort for this retrieval. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseRetrievalStartedEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRetrievalStartedEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseRetrievalStartedEvent KnowledgeBaseRetrievalStartedEvent(string requestId = default, string knowledgeBaseName = default, KnowledgeRetrievalOutputMode outputMode = default, KnowledgeRetrievalReasoningEffort reasoningEffort = default)
         {
             return new KnowledgeBaseRetrievalStartedEvent(requestId, knowledgeBaseName, outputMode, reasoningEffort, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Common base for events emitted by a streaming knowledge base retrieval. </summary>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseRetrievalStreamEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRetrievalStreamEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseRetrievalStreamEvent KnowledgeBaseRetrievalStreamEvent()
         {
             return new KnowledgeBaseRetrievalStreamEvent(additionalBinaryDataProperties: null);
@@ -6541,7 +6541,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Emitted when an individual retrieval activity starts. </summary>
         /// <param name="value"> The activity-started payload. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseActivityStartedStreamEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseActivityStartedStreamEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseActivityStartedStreamEvent KnowledgeBaseActivityStartedStreamEvent(KnowledgeBaseActivityStartedEvent value = default)
         {
             return new KnowledgeBaseActivityStartedStreamEvent(additionalBinaryDataProperties: null, value);
@@ -6552,7 +6552,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="type"> The type of the activity that has started. </param>
         /// <param name="startedOn"> The time at which the activity started. </param>
         /// <param name="knowledgeSourceName"> The knowledge source used by the activity, when the activity targets a knowledge source. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseActivityStartedEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseActivityStartedEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseActivityStartedEvent KnowledgeBaseActivityStartedEvent(int id = default, KnowledgeBaseActivityRecordType @type = default, DateTimeOffset startedOn = default, string knowledgeSourceName = default)
         {
             return new KnowledgeBaseActivityStartedEvent(id, @type, startedOn, knowledgeSourceName, additionalBinaryDataProperties: null);
@@ -6560,7 +6560,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Emitted when an individual retrieval activity completes. </summary>
         /// <param name="value"> The completed activity record. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseActivityCompletedStreamEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseActivityCompletedStreamEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseActivityCompletedStreamEvent KnowledgeBaseActivityCompletedStreamEvent(KnowledgeBaseActivityRecord value = default)
         {
             return new KnowledgeBaseActivityCompletedStreamEvent(additionalBinaryDataProperties: null, value);
@@ -6568,7 +6568,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Emitted when an answer message is complete. </summary>
         /// <param name="value"> The completed answer payload. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseAnswerCompletedStreamEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAnswerCompletedStreamEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseAnswerCompletedStreamEvent KnowledgeBaseAnswerCompletedStreamEvent(KnowledgeBaseAnswerCompletedEvent value = default)
         {
             return new KnowledgeBaseAnswerCompletedStreamEvent(additionalBinaryDataProperties: null, value);
@@ -6577,7 +6577,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Emitted when a fully validated and post-processed synthesized answer is available. </summary>
         /// <param name="messageIndex"> The zero-based index of the completed message in the final response array. </param>
         /// <param name="message"> The completed answer message. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseAnswerCompletedEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAnswerCompletedEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseAnswerCompletedEvent KnowledgeBaseAnswerCompletedEvent(int messageIndex = default, KnowledgeBaseMessage message = default)
         {
             return new KnowledgeBaseAnswerCompletedEvent(messageIndex, message, additionalBinaryDataProperties: null);
@@ -6585,7 +6585,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Emitted when the references used by the response are available. </summary>
         /// <param name="value"> The references used to produce the response. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseReferencesCompletedStreamEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferencesCompletedStreamEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseReferencesCompletedStreamEvent KnowledgeBaseReferencesCompletedStreamEvent(IEnumerable<KnowledgeBaseReference> value = default)
         {
             value ??= new ChangeTrackingList<KnowledgeBaseReference>();
@@ -6595,7 +6595,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Emitted when retrieval fails after the stream starts. </summary>
         /// <param name="value"> The retrieval error payload. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseErrorStreamEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseErrorStreamEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseErrorStreamEvent KnowledgeBaseErrorStreamEvent(KnowledgeBaseStreamErrorEvent value = default)
         {
             return new KnowledgeBaseErrorStreamEvent(additionalBinaryDataProperties: null, value);
@@ -6604,7 +6604,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Emitted in place of `response.completed` if retrieval fails after the stream starts. </summary>
         /// <param name="error"> The error detail explaining why the retrieval stream failed. </param>
         /// <param name="activity"> Activity records that completed before the retrieval failed. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseStreamErrorEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseStreamErrorEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseStreamErrorEvent KnowledgeBaseStreamErrorEvent(KnowledgeBaseErrorDetail error = default, IEnumerable<KnowledgeBaseActivityRecord> activity = default)
         {
             activity ??= new ChangeTrackingList<KnowledgeBaseActivityRecord>();
@@ -6614,7 +6614,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Emitted when retrieval completes successfully or with partial results. </summary>
         /// <param name="value"> The authoritative completed retrieval payload. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseResponseCompletedStreamEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseResponseCompletedStreamEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseResponseCompletedStreamEvent KnowledgeBaseResponseCompletedStreamEvent(KnowledgeBaseResponseCompletedEvent value = default)
         {
             return new KnowledgeBaseResponseCompletedStreamEvent(additionalBinaryDataProperties: null, value);
@@ -6623,7 +6623,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Emitted after retrieval completes successfully. </summary>
         /// <param name="statusCode"> The semantic HTTP status of the completed retrieval. </param>
         /// <param name="response"> The authoritative completed retrieval response. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseResponseCompletedEvent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseResponseCompletedEvent"/> instance for mocking. </returns>
         public static KnowledgeBaseResponseCompletedEvent KnowledgeBaseResponseCompletedEvent(KnowledgeBaseRetrievalStatusCode statusCode = default, KnowledgeBaseRetrievalResponse response = default)
         {
             return new KnowledgeBaseResponseCompletedEvent(statusCode, response, additionalBinaryDataProperties: null);
@@ -6636,8 +6636,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="oversampling"> Oversampling factor. Minimum value is 1. It overrides the 'defaultOversampling' parameter configured in the index definition. It can be set only when 'rerankWithOriginalVectors' is true. This parameter is only permitted when a compression method is used on the underlying vector field. </param>
         /// <param name="weight"> Relative weight of the vector query when compared to other vector query and/or the text query within the same search request. This value is used when combining the results of multiple ranking lists produced by the different vector queries and/or the results retrieved through the text query. The higher the weight, the higher the documents that matched that query will be in the final ranking. Default is 1.0 and the value needs to be a positive number larger than zero. </param>
         /// <param name="vector"> The vector representation of a search query. </param>
-        /// <returns> A new <see cref="Models.VectorizedQuery"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Models.VectorizedQuery"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static VectorizedQuery VectorizedQuery(int? kNearestNeighborsCount, string fieldsRaw, bool? exhaustive, double? oversampling, float? weight, ReadOnlyMemory<float> vector)
         {
             return VectorizedQuery(kNearestNeighborsCount: kNearestNeighborsCount, fieldsRaw: fieldsRaw, exhaustive: exhaustive, oversampling: oversampling, weight: weight, threshold: default, filterOverride: default, perDocumentVectorLimit: default, topicGraph: default, vector: vector);
@@ -6650,8 +6650,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="oversampling"> Oversampling factor. Minimum value is 1. It overrides the 'defaultOversampling' parameter configured in the index definition. It can be set only when 'rerankWithOriginalVectors' is true. This parameter is only permitted when a compression method is used on the underlying vector field. </param>
         /// <param name="weight"> Relative weight of the vector query when compared to other vector query and/or the text query within the same search request. This value is used when combining the results of multiple ranking lists produced by the different vector queries and/or the results retrieved through the text query. The higher the weight, the higher the documents that matched that query will be in the final ranking. Default is 1.0 and the value needs to be a positive number larger than zero. </param>
         /// <param name="text"> The text to be vectorized to perform a vector search query. </param>
-        /// <returns> A new <see cref="Models.VectorizableTextQuery"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Models.VectorizableTextQuery"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static VectorizableTextQuery VectorizableTextQuery(int? kNearestNeighborsCount, string fieldsRaw, bool? exhaustive, double? oversampling, float? weight, string text)
         {
             return VectorizableTextQuery(kNearestNeighborsCount: kNearestNeighborsCount, fieldsRaw: fieldsRaw, exhaustive: exhaustive, oversampling: oversampling, weight: weight, threshold: default, filterOverride: default, perDocumentVectorLimit: default, topicGraph: default, text: text, queryRewritesRaw: default);
@@ -6677,8 +6677,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="sharePointConnectorAppRegistration"> Configures a SharePoint connector app registration for the index, enabling document-level permissions from SharePoint. If provided, the applicationId and federatedCredentialId properties are required. </param>
         /// <param name="fields"> The fields of the index. </param>
         /// <param name="etag"> The ETag of the index. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndex"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.SearchIndex"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SearchIndex SearchIndex(string name, string description, IEnumerable<ScoringProfile> scoringProfiles, string defaultScoringProfile, CorsOptions corsOptions, IEnumerable<SearchSuggester> suggesters, IEnumerable<LexicalAnalyzer> analyzers, IEnumerable<LexicalTokenizer> tokenizers, IEnumerable<TokenFilter> tokenFilters, IEnumerable<CharFilter> charFilters, IEnumerable<LexicalNormalizer> normalizers, SearchResourceEncryptionKey encryptionKey, SimilarityAlgorithm similarity, SemanticSearch semanticSearch, VectorSearch vectorSearch, SearchIndexPermissionFilterOption? permissionFilterOption, SharePointConnectorAppRegistration sharePointConnectorAppRegistration, IEnumerable<SearchField> fields, string etag)
         {
             return SearchIndex(name: name, description: description, graphProfile: default, scoringProfiles: scoringProfiles, defaultScoringProfile: defaultScoringProfile, corsOptions: corsOptions, suggesters: suggesters, analyzers: analyzers, tokenizers: tokenizers, tokenFilters: tokenFilters, charFilters: charFilters, normalizers: normalizers, encryptionKey: encryptionKey, similarity: similarity, semanticSearch: semanticSearch, vectorSearch: vectorSearch, permissionFilterOption: permissionFilterOption, purviewEnabled: default, sharePointConnectorAppRegistration: sharePointConnectorAppRegistration, oneLakeSecuritySource: default, fields: fields, etag: etag);
@@ -6689,7 +6689,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="boost"> A multiplier for the raw score. Must be a positive number not equal to 1.0. </param>
         /// <param name="interpolation"> A value indicating how boosting will be interpolated across document scores; defaults to "Linear". </param>
         /// <param name="parameters"> Parameter values for the distance scoring function. </param>
-        /// <returns> A new <see cref="Indexes.Models.DistanceScoringFunction"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.DistanceScoringFunction"/> instance for mocking. </returns>
         public static DistanceScoringFunction DistanceScoringFunction(string fieldName = default, double boost = 0, ScoringFunctionInterpolation? interpolation = default, DistanceScoringParameters parameters = default)
         {
             return new DistanceScoringFunction(
@@ -6706,7 +6706,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="boost"> A multiplier for the raw score. Must be a positive number not equal to 1.0. </param>
         /// <param name="interpolation"> A value indicating how boosting will be interpolated across document scores; defaults to "Linear". </param>
         /// <param name="parameters"> Parameter values for the freshness scoring function. </param>
-        /// <returns> A new <see cref="Indexes.Models.FreshnessScoringFunction"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.FreshnessScoringFunction"/> instance for mocking. </returns>
         public static FreshnessScoringFunction FreshnessScoringFunction(string fieldName = default, double boost = 0, ScoringFunctionInterpolation? interpolation = default, FreshnessScoringParameters parameters = default)
         {
             return new FreshnessScoringFunction(
@@ -6723,7 +6723,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="boost"> A multiplier for the raw score. Must be a positive number not equal to 1.0. </param>
         /// <param name="interpolation"> A value indicating how boosting will be interpolated across document scores; defaults to "Linear". </param>
         /// <param name="parameters"> Parameter values for the magnitude scoring function. </param>
-        /// <returns> A new <see cref="Indexes.Models.MagnitudeScoringFunction"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.MagnitudeScoringFunction"/> instance for mocking. </returns>
         public static MagnitudeScoringFunction MagnitudeScoringFunction(string fieldName = default, double boost = 0, ScoringFunctionInterpolation? interpolation = default, MagnitudeScoringParameters parameters = default)
         {
             return new MagnitudeScoringFunction(
@@ -6740,7 +6740,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="boost"> A multiplier for the raw score. Must be a positive number not equal to 1.0. </param>
         /// <param name="interpolation"> A value indicating how boosting will be interpolated across document scores; defaults to "Linear". </param>
         /// <param name="parameters"> Parameter values for the tag scoring function. </param>
-        /// <returns> A new <see cref="Indexes.Models.TagScoringFunction"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.TagScoringFunction"/> instance for mocking. </returns>
         public static TagScoringFunction TagScoringFunction(string fieldName = default, double boost = 0, ScoringFunctionInterpolation? interpolation = default, TagScoringParameters parameters = default)
         {
             return new TagScoringFunction(
@@ -6756,8 +6756,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="name"> The name of the semantic configuration. </param>
         /// <param name="prioritizedFields"> Describes the title, content, and keyword fields to be used for semantic ranking, captions, highlights, and answers. At least one of the three sub properties (titleField, prioritizedKeywordsFields and prioritizedContentFields) need to be set. </param>
         /// <param name="rankingOrder"> Specifies the score type to be used for the sort order of the search results. </param>
-        /// <returns> A new <see cref="Indexes.Models.SemanticConfiguration"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.SemanticConfiguration"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SemanticConfiguration SemanticConfiguration(string name, SemanticPrioritizedFields prioritizedFields, RankingOrder? rankingOrder)
         {
             return SemanticConfiguration(name: name, prioritizedFields: prioritizedFields, rankingOrder: rankingOrder, flightingOptIn: default);
@@ -6768,8 +6768,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="algorithms"> Contains configuration options specific to the algorithm used during indexing or querying. </param>
         /// <param name="vectorizers"> Contains configuration options on how to vectorize text vector queries. </param>
         /// <param name="compressions"> Contains configuration options specific to the compression method used during indexing or querying. </param>
-        /// <returns> A new <see cref="Indexes.Models.VectorSearch"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.VectorSearch"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static VectorSearch VectorSearch(IEnumerable<VectorSearchProfile> profiles, IEnumerable<VectorSearchAlgorithmConfiguration> algorithms, IEnumerable<VectorSearchVectorizer> vectorizers, IEnumerable<VectorSearchCompression> compressions)
         {
             return VectorSearch(profiles: profiles, algorithms: algorithms, vectorizers: vectorizers, compressions: compressions, topicGraphProfiles: default);
@@ -6777,8 +6777,8 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Reference to a knowledge source. </summary>
         /// <param name="name"> The name of the knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeSourceReference"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.KnowledgeSourceReference"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeSourceReference KnowledgeSourceReference(string name)
         {
             return KnowledgeSourceReference(name: name, enableImageServing: default, enableFreshness: default);
@@ -6790,8 +6790,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="searchFields"> Used to restrict which fields to search on the search index. </param>
         /// <param name="semanticConfigurationName"> Used to specify a different semantic configuration on the target search index other than the default one. </param>
         /// <param name="baseFilter"> A default filter condition applied to the index at retrieval time (e.g., 'State eq VA'). Can be overridden at query time via knowledge source runtime parameters. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexKnowledgeSourceParameters"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceParameters"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SearchIndexKnowledgeSourceParameters SearchIndexKnowledgeSourceParameters(string searchIndexName, IEnumerable<SearchIndexFieldReference> sourceDataFields, IEnumerable<SearchIndexFieldReference> searchFields, string semanticConfigurationName, string baseFilter)
         {
             return SearchIndexKnowledgeSourceParameters(searchIndexName: searchIndexName, sourceDataFields: sourceDataFields, searchFields: searchFields, semanticConfigurationName: semanticConfigurationName, baseFilter: baseFilter, queryHints: default, topicGraph: default);
@@ -6804,8 +6804,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="isADLSGen2"> Set to true if connecting to an ADLS Gen2 storage account. Default is false. </param>
         /// <param name="ingestionParameters"> Consolidates all general ingestion settings. </param>
         /// <param name="createdResources"> Resources created by the knowledge source. </param>
-        /// <returns> A new <see cref="Indexes.Models.AzureBlobKnowledgeSourceParameters"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.AzureBlobKnowledgeSourceParameters"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AzureBlobKnowledgeSourceParameters AzureBlobKnowledgeSourceParameters(string connectionString, string containerName, string folderPath, bool? isADLSGen2, KnowledgeSourceIngestionParameters ingestionParameters, CreatedResources createdResources)
         {
             return AzureBlobKnowledgeSourceParameters(connectionString: connectionString, containerName: containerName, folderPath: folderPath, isADLSGen2: isADLSGen2, ingestionParameters: ingestionParameters, graphExtraction: default, topicGraph: default, createdResources: createdResources);
@@ -6821,8 +6821,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="contentExtractionMode"> Optional content extraction mode. Default is 'minimal'. </param>
         /// <param name="aiServices"> Optional AI Services configuration for content processing. </param>
         /// <param name="networkAccessMode"> Optional network access mode for ingestion. Set to 'private' to run ingestion in a private execution environment that can reach data sources and dependencies over a private network. Default is 'public'. This is a create-time setting and cannot be changed after the knowledge source is created. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceIngestionParameters"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceIngestionParameters"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeSourceIngestionParameters KnowledgeSourceIngestionParameters(SearchIndexerDataIdentity identity, KnowledgeSourceVectorizer embeddingModel, KnowledgeBaseModel chatCompletionModel, bool? disableImageVerbalization, IndexingSchedule ingestionSchedule, IEnumerable<KnowledgeSourceIngestionPermissionOption> ingestionPermissionOptions, KnowledgeSourceContentExtractionMode? contentExtractionMode, AIServices aiServices, KnowledgeSourceNetworkAccessMode? networkAccessMode)
         {
             return KnowledgeSourceIngestionParameters(identity: identity, embeddingModel: embeddingModel, chatCompletionModel: chatCompletionModel, disableImageVerbalization: disableImageVerbalization, ingestionSchedule: ingestionSchedule, ingestionPermissionOptions: ingestionPermissionOptions, contentExtractionMode: contentExtractionMode, aiServices: aiServices, assetStore: default, freshnessPolicy: default, networkAccessMode: networkAccessMode, cache: default);
@@ -6835,8 +6835,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="lastResult"> The result of the most recent or an in-progress indexer execution. </param>
         /// <param name="executionHistory"> History of the recent indexer executions, sorted in reverse chronological order. </param>
         /// <param name="limits"> The execution limits for the indexer. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerStatus"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexerStatus"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SearchIndexerStatus SearchIndexerStatus(string name, IndexerStatus status, IndexerRuntime runtime, IndexerExecutionResult lastResult, IEnumerable<IndexerExecutionResult> executionHistory, SearchIndexerLimits limits)
         {
             return SearchIndexerStatus(name: name, status: status, runtime: runtime, lastResult: lastResult, executionHistory: executionHistory, limits: limits, currentState: default);
@@ -6853,8 +6853,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="maximumPageLength"> The desired maximum page length. Default is 10000. </param>
         /// <param name="pageOverlapLength"> Only applicable when textSplitMode is set to 'pages'. If specified, n+1th chunk will start with this number of characters/tokens from the end of the nth chunk. </param>
         /// <param name="maximumPagesToTake"> Only applicable when textSplitMode is set to 'pages'. If specified, the SplitSkill will discontinue splitting after processing the first 'maximumPagesToTake' pages, in order to improve performance when only a few initial pages are needed from each document. </param>
-        /// <returns> A new <see cref="Indexes.Models.SplitSkill"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.SplitSkill"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SplitSkill SplitSkill(string name, string description, string context, IEnumerable<InputFieldMappingEntry> inputs, IEnumerable<OutputFieldMappingEntry> outputs, SplitSkillLanguage? defaultLanguageCode, TextSplitMode? textSplitMode, int? maximumPageLength, int? pageOverlapLength, int? maximumPagesToTake)
         {
             return SplitSkill(name: name, description: description, context: context, inputs: inputs, outputs: outputs, defaultLanguageCode: defaultLanguageCode, textSplitMode: textSplitMode, maximumPageLength: maximumPageLength, pageOverlapLength: pageOverlapLength, maximumPagesToTake: maximumPagesToTake, unit: default, azureOpenAITokenizerParameters: default);
@@ -6864,8 +6864,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="storageConnectionString"> The connection string to the storage account projections will be stored in. </param>
         /// <param name="projections"> A list of additional projections to perform during indexing. </param>
         /// <param name="identity"> The user-assigned managed identity used for connections to Azure Storage when writing knowledge store projections. If the connection string indicates an identity (ResourceId) and it's not specified, the system-assigned managed identity is used. On updates to the indexer, if the identity is unspecified, the value remains unchanged. If set to "none", the value of this property is cleared. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeStore"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.KnowledgeStore"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeStore KnowledgeStore(string storageConnectionString, IEnumerable<KnowledgeStoreProjection> projections, SearchIndexerDataIdentity identity)
         {
             return KnowledgeStore(storageConnectionString: storageConnectionString, projections: projections, identity: identity, parameters: default);
@@ -6875,8 +6875,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="response"> The response messages. </param>
         /// <param name="activity"> The activity records for tracking progress and billing implications. </param>
         /// <param name="references"> The references for the retrieval data used in the response. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseRetrievalResponse"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRetrievalResponse"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseRetrievalResponse KnowledgeBaseRetrievalResponse(IEnumerable<KnowledgeBaseMessage> response, IEnumerable<KnowledgeBaseActivityRecord> activity, IEnumerable<KnowledgeBaseReference> references)
         {
             return KnowledgeBaseRetrievalResponse(response: response, activity: activity, references: references, responseSensitivityLabelInfo: default);
@@ -6893,8 +6893,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="queryOn"> The query time for this retrieval activity. </param>
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="searchIndexArguments"> The search index arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseSearchIndexActivityRecord"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseSearchIndexActivityRecord"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseSearchIndexActivityRecord KnowledgeBaseSearchIndexActivityRecord(int id, DateTimeOffset? startedOn, DateTimeOffset? completedOn, int? elapsedMs, KnowledgeBaseErrorDetail error, string warning, string knowledgeSourceName, DateTimeOffset? queryOn, int? count, KnowledgeBaseSearchIndexActivityArguments searchIndexArguments)
         {
             return KnowledgeBaseSearchIndexActivityRecord(id: id, startedOn: startedOn, completedOn: completedOn, elapsedMs: elapsedMs, error: error, warning: warning, knowledgeSourceName: knowledgeSourceName, queryOn: queryOn, count: count, imageServing: default, searchIndexArguments: searchIndexArguments, queryHintProcessing: default);
@@ -6906,8 +6906,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceDataFields"> What fields were selected for search. </param>
         /// <param name="searchFields"> What fields were searched against. </param>
         /// <param name="semanticConfigurationName"> What semantic configuration was used from the search index. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseSearchIndexActivityArguments"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseSearchIndexActivityArguments"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseSearchIndexActivityArguments KnowledgeBaseSearchIndexActivityArguments(string search, string filter, IEnumerable<SearchIndexFieldReference> sourceDataFields, IEnumerable<SearchIndexFieldReference> searchFields, string semanticConfigurationName)
         {
             return KnowledgeBaseSearchIndexActivityArguments(search: search, filter: filter, sourceDataFields: sourceDataFields, searchFields: searchFields, semanticConfigurationName: semanticConfigurationName, queryType: default);
@@ -6924,8 +6924,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="queryOn"> The query time for this retrieval activity. </param>
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="azureBlobArguments"> The azure blob arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseAzureBlobActivityRecord"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAzureBlobActivityRecord"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseAzureBlobActivityRecord KnowledgeBaseAzureBlobActivityRecord(int id, DateTimeOffset? startedOn, DateTimeOffset? completedOn, int? elapsedMs, KnowledgeBaseErrorDetail error, string warning, string knowledgeSourceName, DateTimeOffset? queryOn, int? count, KnowledgeBaseAzureBlobActivityArguments azureBlobArguments)
         {
             return KnowledgeBaseAzureBlobActivityRecord(id: id, startedOn: startedOn, completedOn: completedOn, elapsedMs: elapsedMs, error: error, warning: warning, knowledgeSourceName: knowledgeSourceName, queryOn: queryOn, count: count, imageServing: default, azureBlobArguments: azureBlobArguments);
@@ -6942,8 +6942,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="queryOn"> The query time for this retrieval activity. </param>
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="indexedSharePointArguments"> The indexed SharePoint arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSharePointActivityRecord"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSharePointActivityRecord"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseIndexedSharePointActivityRecord KnowledgeBaseIndexedSharePointActivityRecord(int id, DateTimeOffset? startedOn, DateTimeOffset? completedOn, int? elapsedMs, KnowledgeBaseErrorDetail error, string warning, string knowledgeSourceName, DateTimeOffset? queryOn, int? count, KnowledgeBaseIndexedSharePointActivityArguments indexedSharePointArguments)
         {
             return KnowledgeBaseIndexedSharePointActivityRecord(id: id, startedOn: startedOn, completedOn: completedOn, elapsedMs: elapsedMs, error: error, warning: warning, knowledgeSourceName: knowledgeSourceName, queryOn: queryOn, count: count, imageServing: default, indexedSharePointArguments: indexedSharePointArguments);
@@ -6960,8 +6960,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="queryOn"> The query time for this retrieval activity. </param>
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="indexedOneLakeArguments"> The indexed OneLake arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeActivityRecord"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeActivityRecord"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseIndexedOneLakeActivityRecord KnowledgeBaseIndexedOneLakeActivityRecord(int id, DateTimeOffset? startedOn, DateTimeOffset? completedOn, int? elapsedMs, KnowledgeBaseErrorDetail error, string warning, string knowledgeSourceName, DateTimeOffset? queryOn, int? count, KnowledgeBaseIndexedOneLakeActivityArguments indexedOneLakeArguments)
         {
             return KnowledgeBaseIndexedOneLakeActivityRecord(id: id, startedOn: startedOn, completedOn: completedOn, elapsedMs: elapsedMs, error: error, warning: warning, knowledgeSourceName: knowledgeSourceName, queryOn: queryOn, count: count, imageServing: default, indexedOneLakeArguments: indexedOneLakeArguments);
@@ -6978,8 +6978,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="queryOn"> The query time for this retrieval activity. </param>
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="webArguments"> The web arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseWebActivityRecord"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseWebActivityRecord"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseWebActivityRecord KnowledgeBaseWebActivityRecord(int id, DateTimeOffset? startedOn, DateTimeOffset? completedOn, int? elapsedMs, KnowledgeBaseErrorDetail error, string warning, string knowledgeSourceName, DateTimeOffset? queryOn, int? count, KnowledgeBaseWebActivityArguments webArguments)
         {
             return KnowledgeBaseWebActivityRecord(id: id, startedOn: startedOn, completedOn: completedOn, elapsedMs: elapsedMs, error: error, warning: warning, knowledgeSourceName: knowledgeSourceName, queryOn: queryOn, count: count, imageServing: default, webArguments: webArguments);
@@ -6996,8 +6996,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="queryOn"> The query time for this retrieval activity. </param>
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="fileArguments"> The File arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseFileActivityRecord"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseFileActivityRecord"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseFileActivityRecord KnowledgeBaseFileActivityRecord(int id, DateTimeOffset? startedOn, DateTimeOffset? completedOn, int? elapsedMs, KnowledgeBaseErrorDetail error, string warning, string knowledgeSourceName, DateTimeOffset? queryOn, int? count, KnowledgeBaseFileActivityArguments fileArguments)
         {
             return KnowledgeBaseFileActivityRecord(id: id, startedOn: startedOn, completedOn: completedOn, elapsedMs: elapsedMs, error: error, warning: warning, knowledgeSourceName: knowledgeSourceName, queryOn: queryOn, count: count, imageServing: default, fileArguments: fileArguments);
@@ -7014,8 +7014,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="queryOn"> The query time for this retrieval activity. </param>
         /// <param name="count"> The count of documents retrieved that were sufficiently relevant to pass the reranker threshold. </param>
         /// <param name="indexedSqlArguments"> The indexed SQL arguments for the retrieval activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSqlActivityRecord"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSqlActivityRecord"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseIndexedSqlActivityRecord KnowledgeBaseIndexedSqlActivityRecord(int id, DateTimeOffset? startedOn, DateTimeOffset? completedOn, int? elapsedMs, KnowledgeBaseErrorDetail error, string warning, string knowledgeSourceName, DateTimeOffset? queryOn, int? count, KnowledgeBaseIndexedSqlActivityArguments indexedSqlArguments)
         {
             return KnowledgeBaseIndexedSqlActivityRecord(id: id, startedOn: startedOn, completedOn: completedOn, elapsedMs: elapsedMs, error: error, warning: warning, knowledgeSourceName: knowledgeSourceName, queryOn: queryOn, count: count, imageServing: default, indexedSqlArguments: indexedSqlArguments);
@@ -7028,8 +7028,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="docKey"> The document key for the reference. </param>
         /// <param name="citationUrl"> A Search-owned URL that points at the backing document for this reference, usable as a citation target. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseSearchIndexReference"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseSearchIndexReference"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseSearchIndexReference KnowledgeBaseSearchIndexReference(string id, int activitySource, IDictionary<string, BinaryData> sourceData, float? rerankerScore, string docKey, Uri citationUrl)
         {
             return KnowledgeBaseSearchIndexReference(id: id, activitySource: activitySource, sourceData: sourceData, rerankerScore: rerankerScore, docKey: docKey, searchSensitivityLabelInfo: default, citationUrl: citationUrl);
@@ -7042,8 +7042,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="blobUrl"> The blob URL for the reference. </param>
         /// <param name="citationUrl"> A Search-owned URL that points at the backing document for this reference, usable as a citation target. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseAzureBlobReference"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAzureBlobReference"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseAzureBlobReference KnowledgeBaseAzureBlobReference(string id, int activitySource, IDictionary<string, BinaryData> sourceData, float? rerankerScore, Uri blobUrl, Uri citationUrl)
         {
             return KnowledgeBaseAzureBlobReference(id: id, activitySource: activitySource, sourceData: sourceData, rerankerScore: rerankerScore, blobUrl: blobUrl, searchSensitivityLabelInfo: default, citationUrl: citationUrl);
@@ -7056,8 +7056,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="docUrl"> The document URL for the reference. </param>
         /// <param name="citationUrl"> A Search-owned URL that points at the backing document for this reference, usable as a citation target. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedSharePointReference"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedSharePointReference"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseIndexedSharePointReference KnowledgeBaseIndexedSharePointReference(string id, int activitySource, IDictionary<string, BinaryData> sourceData, float? rerankerScore, string docUrl, Uri citationUrl)
         {
             return KnowledgeBaseIndexedSharePointReference(id: id, activitySource: activitySource, sourceData: sourceData, rerankerScore: rerankerScore, docUrl: docUrl, searchSensitivityLabelInfo: default, citationUrl: citationUrl);
@@ -7070,8 +7070,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="docUrl"> The document URL for the reference. </param>
         /// <param name="citationUrl"> A Search-owned URL that points at the backing document for this reference, usable as a citation target. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeReference"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeReference"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseIndexedOneLakeReference KnowledgeBaseIndexedOneLakeReference(string id, int activitySource, IDictionary<string, BinaryData> sourceData, float? rerankerScore, Uri docUrl, Uri citationUrl)
         {
             return KnowledgeBaseIndexedOneLakeReference(id: id, activitySource: activitySource, sourceData: sourceData, rerankerScore: rerankerScore, docUrl: docUrl, searchSensitivityLabelInfo: default, citationUrl: citationUrl);
@@ -7106,8 +7106,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="queryCaptionRaw"> A value that specifies whether captions should be returned as part of the search response. </param>
         /// <param name="vectorQueries"> The query parameters for vector and hybrid search queries. </param>
         /// <param name="filterMode"> Determines whether or not filters are applied before or after the vector search is performed. Default is 'preFilter' for new indexes. </param>
-        /// <returns> A new <see cref="Documents.SearchOptions"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.SearchOptions"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SearchOptions SearchOptions(bool? includeTotalCount, IEnumerable<string> facets, string filter, string highlightFieldsRaw, string highlightPostTag, string highlightPreTag, double? minimumCoverage, string orderByRaw, SearchQueryType? queryType, ScoringStatistics? scoringStatistics, string sessionId, IEnumerable<string> scoringParameters, string scoringProfile, QueryDebugMode? debug, string searchText, string searchFieldsRaw, SearchMode? searchMode, string selectRaw, int? skip, int? size, string semanticConfigurationName, SemanticErrorMode? semanticErrorMode, int? semanticMaxWaitInMilliseconds, string semanticQuery, string queryAnswerRaw, string queryCaptionRaw, IEnumerable<VectorQuery> vectorQueries, VectorFilterMode? filterMode)
         {
             return SearchOptions(includeTotalCount: includeTotalCount, facets: facets, filter: filter, highlightFieldsRaw: highlightFieldsRaw, highlightPostTag: highlightPostTag, highlightPreTag: highlightPreTag, minimumCoverage: minimumCoverage, moreLikeThis: default, orderByRaw: orderByRaw, queryType: queryType, agenticOptions: default, scoringStatistics: scoringStatistics, sessionId: sessionId, scoringParameters: scoringParameters, scoringProfile: scoringProfile, debug: debug, searchText: searchText, searchFieldsRaw: searchFieldsRaw, searchMode: searchMode, queryLanguage: default, querySpeller: default, selectRaw: selectRaw, skip: skip, size: size, semanticConfigurationName: semanticConfigurationName, semanticErrorMode: semanticErrorMode, semanticMaxWaitInMilliseconds: semanticMaxWaitInMilliseconds, semanticQuery: semanticQuery, queryAnswerRaw: queryAnswerRaw, queryCaptionRaw: queryCaptionRaw, queryRewritesRaw: default, semanticFields: default, vectorQueries: vectorQueries, filterMode: filterMode, hybridSearch: default);
@@ -7115,8 +7115,8 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Specifies the identity for a datasource to use. </summary>
         /// <param name="resourceId"> The fully qualified Azure resource Id of a user assigned managed identity typically in the form "/subscriptions/12345678-1234-1234-1234-1234567890ab/resourceGroups/rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId" that should have been assigned to the search service. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexerDataUserAssignedIdentity"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexerDataUserAssignedIdentity"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SearchIndexerDataUserAssignedIdentity SearchIndexerDataUserAssignedIdentity(string resourceId)
         {
             return SearchIndexerDataUserAssignedIdentity(resourceId: resourceId, federatedIdentityClientId: default);
@@ -7141,8 +7141,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="vectorEncodingFormat"> The encoding format to interpret the field contents. </param>
         /// <param name="synonymMapNames"> A list of the names of synonym maps to associate with this field. This option can be used only with searchable fields. Currently only one synonym map per field is supported. Assigning a synonym map to a field ensures that query terms targeting that field are expanded at query-time using the rules in the synonym map. This attribute can be changed on existing fields. Must be null or an empty collection for complex fields. </param>
         /// <param name="fields"> A list of sub-fields if this is a field of type Edm.ComplexType or Collection(Edm.ComplexType). Must be null or empty for simple fields. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchField"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.SearchField"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SearchField SearchField(string name, SearchFieldDataType @type, bool? isKey, bool? isRetrievable, bool? isStored, bool? isSearchable, bool? isFilterable, bool? isSortable, bool? isFacetable, LexicalAnalyzerName? analyzerName, LexicalAnalyzerName? searchAnalyzerName, LexicalAnalyzerName? indexAnalyzerName, LexicalNormalizerName? normalizerName, int? vectorSearchDimensions, string vectorSearchProfileName, VectorEncodingFormat? vectorEncodingFormat, IEnumerable<string> synonymMapNames, IEnumerable<SearchField> fields)
         {
             return SearchField(name: name, @type: @type, isKey: isKey, isRetrievable: isRetrievable, isStored: isStored, isSearchable: isSearchable, isFilterable: isFilterable, isSortable: isSortable, isFacetable: isFacetable, permissionFilter: default, organizationAccessExpiration: default, isSensitivityLabelId: default, isSensitivityLabelName: default, isSourceDocumentId: default, sharepointSiteUrl: default, analyzerName: analyzerName, searchAnalyzerName: searchAnalyzerName, indexAnalyzerName: indexAnalyzerName, normalizerName: normalizerName, vectorSearchDimensions: vectorSearchDimensions, vectorSearchProfileName: vectorSearchProfileName, topicGraphProfile: default, vectorEncodingFormat: vectorEncodingFormat, synonymMapNames: synonymMapNames, fields: fields);
@@ -7166,8 +7166,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="semanticSearch"> Defines parameters for a search index that influence semantic capabilities. </param>
         /// <param name="vectorSearch"> Contains configuration options related to vector search. </param>
         /// <param name="eTag"> The ETag of the index. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexResponse"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexResponse"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SearchIndexResponse SearchIndexResponse(string name, string description, IEnumerable<SearchField> fields, IEnumerable<ScoringProfile> scoringProfiles, string defaultScoringProfile, CorsOptions corsOptions, IEnumerable<SearchSuggester> suggesters, IEnumerable<LexicalAnalyzer> analyzers, IEnumerable<LexicalTokenizer> tokenizers, IEnumerable<TokenFilter> tokenFilters, IEnumerable<CharFilter> charFilters, IEnumerable<LexicalNormalizer> normalizers, SearchResourceEncryptionKey encryptionKey, SimilarityAlgorithm similarity, SemanticSearch semanticSearch, VectorSearch vectorSearch, ETag? eTag)
         {
             return SearchIndexResponse(name: name, description: description, fields: fields, graphProfile: default, scoringProfiles: scoringProfiles, defaultScoringProfile: defaultScoringProfile, corsOptions: corsOptions, suggesters: suggesters, analyzers: analyzers, tokenizers: tokenizers, tokenFilters: tokenFilters, charFilters: charFilters, normalizers: normalizers, encryptionKey: encryptionKey, similarity: similarity, semanticSearch: semanticSearch, vectorSearch: vectorSearch, permissionFilterOption: default, purviewEnabled: default, sharePointConnectorAppRegistration: default, oneLakeSecuritySource: default, eTag: eTag);
@@ -7180,8 +7180,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="eTag"> The ETag of the knowledge base. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. </param>
         /// <param name="description"> The description of the knowledge base. </param>
-        /// <returns> A new <see cref="Indexes.Models.KnowledgeBase"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.KnowledgeBase"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBase KnowledgeBase(string name, IEnumerable<KnowledgeSourceReference> knowledgeSources, IEnumerable<KnowledgeBaseModel> models, ETag? eTag, SearchResourceEncryptionKey encryptionKey, string description)
         {
             return KnowledgeBase(name: name, knowledgeSources: knowledgeSources, tools: default, models: models, retrievalReasoningEffort: default, outputMode: default, eTag: eTag, encryptionKey: encryptionKey, description: description, tags: default, retrievalInstructions: default, answerInstructions: default, corsOptions: default, retrieveDefaults: default);
@@ -7192,8 +7192,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceDataFields"> Used to request additional fields for referenced source data. </param>
         /// <param name="searchFields"> Used to restrict which fields to search on the search index. </param>
         /// <param name="semanticConfigurationName"> Used to specify a different semantic configuration on the target search index other than the default one. </param>
-        /// <returns> A new <see cref="Indexes.Models.SearchIndexKnowledgeSourceParameters"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceParameters"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SearchIndexKnowledgeSourceParameters SearchIndexKnowledgeSourceParameters(string searchIndexName, IEnumerable<SearchIndexFieldReference> sourceDataFields, IEnumerable<SearchIndexFieldReference> searchFields, string semanticConfigurationName)
         {
             return SearchIndexKnowledgeSourceParameters(searchIndexName: searchIndexName, sourceDataFields: sourceDataFields, searchFields: searchFields, semanticConfigurationName: semanticConfigurationName, baseFilter: default, queryHints: default, topicGraph: default);
@@ -7207,8 +7207,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="ingestionSchedule"> Optional schedule for data ingestion. </param>
         /// <param name="contentExtractionMode"> Optional content extraction mode. Default is 'minimal'. </param>
         /// <param name="aiServices"> Optional AI Services configuration for content processing. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceIngestionParameters"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceIngestionParameters"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeSourceIngestionParameters KnowledgeSourceIngestionParameters(SearchIndexerDataIdentity identity, KnowledgeSourceVectorizer embeddingModel, KnowledgeBaseModel chatCompletionModel, bool? disableImageVerbalization, IndexingSchedule ingestionSchedule, KnowledgeSourceContentExtractionMode? contentExtractionMode, AIServices aiServices)
         {
             return KnowledgeSourceIngestionParameters(identity: identity, embeddingModel: embeddingModel, chatCompletionModel: chatCompletionModel, disableImageVerbalization: disableImageVerbalization, ingestionSchedule: ingestionSchedule, ingestionPermissionOptions: default, contentExtractionMode: contentExtractionMode, aiServices: aiServices, assetStore: default, freshnessPolicy: default, networkAccessMode: default, cache: default);
@@ -7216,8 +7216,8 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Parameters for web knowledge source. </summary>
         /// <param name="domains"> Domain allow/block configuration for web results. </param>
-        /// <returns> A new <see cref="Indexes.Models.WebKnowledgeSourceParameters"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.WebKnowledgeSourceParameters"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static WebKnowledgeSourceParameters WebKnowledgeSourceParameters(WebKnowledgeSourceDomains domains)
         {
             return WebKnowledgeSourceParameters(domains: domains, language: default, market: default, count: default, freshness: default);
@@ -7230,8 +7230,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="currentSynchronizationState"> Current synchronization state that spans multiple indexer runs. </param>
         /// <param name="lastSynchronizationState"> Details of the last completed synchronization. Null on first sync. </param>
         /// <param name="statistics"> Statistical information about the knowledge source synchronization history. Null on first sync. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceStatus"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceStatus"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeSourceStatus KnowledgeSourceStatus(KnowledgeSourceKind? kind, KnowledgeSourceSynchronizationStatus synchronizationStatus, string synchronizationInterval, SynchronizationState currentSynchronizationState, CompletedSynchronizationState lastSynchronizationState, KnowledgeSourceStatistics statistics)
         {
             return KnowledgeSourceStatus(kind: kind, synchronizationStatus: synchronizationStatus, synchronizationInterval: synchronizationInterval, currentSynchronizationState: currentSynchronizationState, lastSynchronizationState: lastSynchronizationState, statistics: statistics, fileCapacity: default);
@@ -7257,8 +7257,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="executionEnvironment"> Specifies the environment in which the indexer should execute. </param>
         /// <param name="queryTimeout"> Increases the timeout beyond the 5-minute default for Azure SQL database data sources, specified in the format "hh:mm:ss". </param>
         /// <param name="additionalProperties"></param>
-        /// <returns> A new <see cref="Indexes.Models.IndexingParametersConfiguration"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.IndexingParametersConfiguration"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static IndexingParametersConfiguration IndexingParametersConfiguration(BlobIndexerParsingMode? parsingMode, string excludedFileNameExtensions, string indexedFileNameExtensions, bool? failOnUnsupportedContentType, bool? failOnUnprocessableDocument, bool? indexStorageMetadataOnlyForOversizedDocuments, string delimitedTextHeaders, string delimitedTextDelimiter, bool? firstLineContainsHeaders, MarkdownParsingSubmode? markdownParsingSubmode, MarkdownHeaderDepth? markdownHeaderDepth, string documentRoot, BlobIndexerDataToExtract? dataToExtract, BlobIndexerImageAction? imageAction, bool? allowSkillsetToReadFileData, BlobIndexerPdfTextRotationAlgorithm? pdfTextRotationAlgorithm, IndexerExecutionEnvironment? executionEnvironment, string queryTimeout, IDictionary<string, BinaryData> additionalProperties)
         {
             return IndexingParametersConfiguration(parsingMode: parsingMode, excludedFileNameExtensions: excludedFileNameExtensions, indexedFileNameExtensions: indexedFileNameExtensions, failOnUnsupportedContentType: failOnUnsupportedContentType, failOnUnprocessableDocument: failOnUnprocessableDocument, indexStorageMetadataOnlyForOversizedDocuments: indexStorageMetadataOnlyForOversizedDocuments, delimitedTextHeaders: delimitedTextHeaders, delimitedTextDelimiter: delimitedTextDelimiter, firstLineContainsHeaders: firstLineContainsHeaders, markdownParsingSubmode: markdownParsingSubmode, markdownHeaderDepth: markdownHeaderDepth, documentRoot: documentRoot, dataToExtract: dataToExtract, imageAction: imageAction, allowSkillsetToReadFileData: allowSkillsetToReadFileData, pdfTextRotationAlgorithm: pdfTextRotationAlgorithm, executionEnvironment: executionEnvironment, refreshAllAcls: default, queryTimeout: queryTimeout, additionalProperties: additionalProperties);
@@ -7272,8 +7272,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="outputs"> The output of a skill is either a field in a search index, or a value that can be consumed as an input by another skill. </param>
         /// <param name="extractionOptions"> Controls the cardinality of the content extracted from the document by the skill. </param>
         /// <param name="chunkingProperties"> Controls the cardinality for chunking the content. </param>
-        /// <returns> A new <see cref="Indexes.Models.ContentUnderstandingSkill"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.ContentUnderstandingSkill"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static ContentUnderstandingSkill ContentUnderstandingSkill(string name, string description, string context, IEnumerable<InputFieldMappingEntry> inputs, IEnumerable<OutputFieldMappingEntry> outputs, IEnumerable<ContentUnderstandingSkillExtractionOptions> extractionOptions, ContentUnderstandingSkillChunkingProperties chunkingProperties)
         {
             return ContentUnderstandingSkill(name: name, description: description, context: context, inputs: inputs, outputs: outputs, extractionOptions: extractionOptions, chunkingProperties: chunkingProperties, modelName: default, modelDeployment: default);
@@ -7283,8 +7283,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="unit"> The unit of the chunk. </param>
         /// <param name="maximumLength"> The maximum chunk length in characters. Default is 500. </param>
         /// <param name="overlapLength"> The length of overlap provided between two text chunks. Default is 0. </param>
-        /// <returns> A new <see cref="Indexes.Models.ContentUnderstandingSkillChunkingProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.Indexes.Models.ContentUnderstandingSkillChunkingProperties"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static ContentUnderstandingSkillChunkingProperties ContentUnderstandingSkillChunkingProperties(ContentUnderstandingSkillChunkingUnit? unit, int? maximumLength, int? overlapLength)
         {
             return ContentUnderstandingSkillChunkingProperties(@method: default, unit: unit, maximumLength: maximumLength, overlapLength: overlapLength);
@@ -7296,8 +7296,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="maxOutputSizeInTokens"> Limits the maximum size of the content in the output. </param>
         /// <param name="includeActivity"> Indicates retrieval results should include activity information. </param>
         /// <param name="knowledgeSourceParams"> A list of runtime parameters for the knowledge sources. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseRetrievalRequest"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRetrievalRequest"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseRetrievalRequest KnowledgeBaseRetrievalRequest(IEnumerable<KnowledgeRetrievalIntent> intents, int? maxRuntimeInSeconds, int? maxOutputSizeInTokens, bool? includeActivity, IEnumerable<KnowledgeSourceParams> knowledgeSourceParams)
         {
             return KnowledgeBaseRetrievalRequest(messages: default, intents: intents, maxRuntimeInSeconds: maxRuntimeInSeconds, maxOutputSize: default, maxOutputDocuments: default, maxOutputSizeInTokens: maxOutputSizeInTokens, retrievalReasoningEffort: default, includeActivity: includeActivity, outputMode: default, knowledgeSourceParams: knowledgeSourceParams, toolName: default);
@@ -7309,8 +7309,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="includeReferenceSourceData"> Indicates whether references should include the structured data obtained during retrieval in their payload. </param>
         /// <param name="rerankerThreshold"> The reranker threshold all retrieved documents must meet to be included in the response. </param>
         /// <param name="filterAddOn"> A filter condition applied to the index (e.g., 'State eq VA'). </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.SearchIndexKnowledgeSourceParams"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.SearchIndexKnowledgeSourceParams"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SearchIndexKnowledgeSourceParams SearchIndexKnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, float? rerankerThreshold, string filterAddOn)
         {
             return SearchIndexKnowledgeSourceParams(knowledgeSourceName: knowledgeSourceName, includeReferences: includeReferences, includeReferenceSourceData: includeReferenceSourceData, alwaysQuerySource: default, neverQuerySource: default, failOnError: default, rerankerThreshold: rerankerThreshold, resultsProcessing: default, maxOutputDocuments: default, enableImageServing: default, filterAddOn: filterAddOn, queryHintOverrides: default, topicGraph: default);
@@ -7321,8 +7321,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="includeReferences"> Indicates whether references should be included for data retrieved from this source. </param>
         /// <param name="includeReferenceSourceData"> Indicates whether references should include the structured data obtained during retrieval in their payload. </param>
         /// <param name="rerankerThreshold"> The reranker threshold all retrieved documents must meet to be included in the response. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.AzureBlobKnowledgeSourceParams"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.AzureBlobKnowledgeSourceParams"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AzureBlobKnowledgeSourceParams AzureBlobKnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, float? rerankerThreshold)
         {
             return AzureBlobKnowledgeSourceParams(knowledgeSourceName: knowledgeSourceName, includeReferences: includeReferences, includeReferenceSourceData: includeReferenceSourceData, alwaysQuerySource: default, neverQuerySource: default, failOnError: default, rerankerThreshold: rerankerThreshold, resultsProcessing: default, maxOutputDocuments: default, enableImageServing: default, graphParameters: default, topicGraph: default);
@@ -7333,8 +7333,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="includeReferences"> Indicates whether references should be included for data retrieved from this source. </param>
         /// <param name="includeReferenceSourceData"> Indicates whether references should include the structured data obtained during retrieval in their payload. </param>
         /// <param name="rerankerThreshold"> The reranker threshold all retrieved documents must meet to be included in the response. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.IndexedOneLakeKnowledgeSourceParams"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.IndexedOneLakeKnowledgeSourceParams"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static IndexedOneLakeKnowledgeSourceParams IndexedOneLakeKnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, float? rerankerThreshold)
         {
             return IndexedOneLakeKnowledgeSourceParams(knowledgeSourceName: knowledgeSourceName, includeReferences: includeReferences, includeReferenceSourceData: includeReferenceSourceData, alwaysQuerySource: default, neverQuerySource: default, failOnError: default, rerankerThreshold: rerankerThreshold, resultsProcessing: default, maxOutputDocuments: default, enableImageServing: default);
@@ -7349,8 +7349,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="market"> The market of the web results. </param>
         /// <param name="count"> The number of web results to return. </param>
         /// <param name="freshness"> The freshness of web results. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.WebKnowledgeSourceParams"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.WebKnowledgeSourceParams"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static WebKnowledgeSourceParams WebKnowledgeSourceParams(string knowledgeSourceName, bool? includeReferences, bool? includeReferenceSourceData, float? rerankerThreshold, string language, string market, int? count, string freshness)
         {
             return WebKnowledgeSourceParams(knowledgeSourceName: knowledgeSourceName, includeReferences: includeReferences, includeReferenceSourceData: includeReferenceSourceData, alwaysQuerySource: default, neverQuerySource: default, failOnError: default, rerankerThreshold: rerankerThreshold, resultsProcessing: default, maxOutputDocuments: default, enableImageServing: default, language: language, market: market, count: count, freshness: freshness);
@@ -7362,8 +7362,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="error"> The error detail explaining why the operation failed. This property is only included when the activity does not succeed. </param>
         /// <param name="inputTokensCount"> The number of input tokens for the LLM web summarization activity. </param>
         /// <param name="outputTokensCount"> The number of output tokens for the LLM web summarization activity. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseModelWebSummarizationActivityRecord"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseModelWebSummarizationActivityRecord"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseModelWebSummarizationActivityRecord KnowledgeBaseModelWebSummarizationActivityRecord(int id, int? elapsedMs, KnowledgeBaseErrorDetail error, int? inputTokensCount, int? outputTokensCount)
         {
             return KnowledgeBaseModelWebSummarizationActivityRecord(id: id, startedOn: default, completedOn: default, elapsedMs: elapsedMs, error: error, warning: default, inputTokensCount: inputTokensCount, outputTokensCount: outputTokensCount, model: default);
@@ -7375,8 +7375,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceData"> The source data for the reference. </param>
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="docKey"> The document key for the reference. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseSearchIndexReference"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseSearchIndexReference"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseSearchIndexReference KnowledgeBaseSearchIndexReference(string id, int activitySource, IDictionary<string, BinaryData> sourceData, float? rerankerScore, string docKey)
         {
             return KnowledgeBaseSearchIndexReference(id: id, activitySource: activitySource, sourceData: sourceData, rerankerScore: rerankerScore, docKey: docKey, searchSensitivityLabelInfo: default, citationUrl: default);
@@ -7388,8 +7388,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceData"> The source data for the reference. </param>
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="blobUrl"> The blob URL for the reference. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseAzureBlobReference"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseAzureBlobReference"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseAzureBlobReference KnowledgeBaseAzureBlobReference(string id, int activitySource, IDictionary<string, BinaryData> sourceData, float? rerankerScore, Uri blobUrl)
         {
             return KnowledgeBaseAzureBlobReference(id: id, activitySource: activitySource, sourceData: sourceData, rerankerScore: rerankerScore, blobUrl: blobUrl, searchSensitivityLabelInfo: default, citationUrl: default);
@@ -7401,14 +7401,14 @@ namespace Azure.Search.Documents.Models
         /// <param name="sourceData"> The source data for the reference. </param>
         /// <param name="rerankerScore"> The reranker score for the document reference. </param>
         /// <param name="docUrl"> The document URL for the reference. </param>
-        /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeReference"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseIndexedOneLakeReference"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static KnowledgeBaseIndexedOneLakeReference KnowledgeBaseIndexedOneLakeReference(string id, int activitySource, IDictionary<string, BinaryData> sourceData, float? rerankerScore, Uri docUrl)
         {
             return KnowledgeBaseIndexedOneLakeReference(id: id, activitySource: activitySource, sourceData: sourceData, rerankerScore: rerankerScore, docUrl: docUrl, searchSensitivityLabelInfo: default, citationUrl: default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="SearchModelFactory.SearchIndexer(string,string,string,string,string,Indexes.Models.IndexingSchedule,Indexes.Models.IndexingParameters,IList{Indexes.Models.FieldMapping},IList{Indexes.Models.FieldMapping},bool?,string,SearchResourceEncryptionKey,IDictionary{string,BinaryData})"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Azure.Search.Documents.Models.SearchModelFactory.SearchIndexer(System.String,System.String,System.String,System.String,System.String,Azure.Search.Documents.Indexes.Models.IndexingSchedule,Azure.Search.Documents.Indexes.Models.IndexingParameters,System.Collections.Generic.IList{Azure.Search.Documents.Indexes.Models.FieldMapping},System.Collections.Generic.IList{Azure.Search.Documents.Indexes.Models.FieldMapping},System.Nullable{System.Boolean},System.String,Azure.Search.Documents.Indexes.Models.SearchResourceEncryptionKey,System.Collections.Generic.IDictionary{System.String,System.BinaryData})"/>. </summary>
         /// <param name="name"> The name of the indexer. </param>
         /// <param name="description"> The description of the indexer. </param>
         /// <param name="dataSourceName"> The name of the datasource from which this indexer reads data. </param>
@@ -7422,7 +7422,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="etag"> The ETag of the indexer. </param>
         /// <param name="encryptionKey"> A description of an encryption key that you create in Azure Key Vault. This key is used to provide an additional level of encryption-at-rest for your indexer definition (as well as indexer execution status) when you want full assurance that no one, not even Microsoft, can decrypt them. Once you have encrypted your indexer definition, it will always remain encrypted. The search service will ignore attempts to set this property to null. You can change this property as needed if you want to rotate your encryption key; Your indexer definition (and indexer execution status) will be unaffected. Encryption with customer-managed keys is not available for free search services, and is only available for paid services created on or after January 1, 2019. </param>
         /// <param name="serializedAdditionalRawData"> Keeps track of any properties unknown to the library. </param>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SearchIndexer SearchIndexer(string name, string description, string dataSourceName, string skillsetName, string targetIndexName, IndexingSchedule schedule, IndexingParameters parameters, IList<FieldMapping> fieldMappings, IList<FieldMapping> outputFieldMappings, bool? isDisabled, string etag, SearchResourceEncryptionKey encryptionKey, IDictionary<string, BinaryData> serializedAdditionalRawData)
         {
             fieldMappings ??= new ChangeTrackingList<FieldMapping>();

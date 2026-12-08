@@ -17,7 +17,7 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchJob"/>. </summary>
         /// <param name="poolInfo"> The Pool settings associated with the Job. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="poolInfo"/> is null. </exception>
         public BatchJob(BatchPoolInfo poolInfo)
@@ -29,7 +29,7 @@ namespace Azure.Compute.Batch
             Metadata = new ChangeTrackingList<BatchMetadataItem>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchJob"/>. </summary>
         /// <param name="id"> A string that uniquely identifies the Job within the Account. The ID is case-preserving and case-insensitive (that is, you may not have two IDs within an Account that differ only by case). </param>
         /// <param name="displayName"> The display name for the Job. </param>
         /// <param name="usesTaskDependencies"> Whether Tasks in the Job can define dependencies on each other. The default is false. </param>

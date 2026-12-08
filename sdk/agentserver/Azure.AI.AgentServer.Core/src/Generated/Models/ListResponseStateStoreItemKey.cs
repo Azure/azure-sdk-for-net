@@ -38,7 +38,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal ListResponseStateStoreItemKey(string @object, IList<StateStoreItemKey> data, string firstId, string lastId, bool hasMore, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Object = @object;
+            this.Object = @object;
             Data = data;
             FirstId = firstId;
             LastId = lastId;

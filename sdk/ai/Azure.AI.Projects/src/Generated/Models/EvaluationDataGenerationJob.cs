@@ -8,7 +8,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Projects
 {
     /// <summary> Evaluation data generation job resource. </summary>
-    public partial class EvaluationDataGenerationJob : DataGenerationJob
+    public partial class EvaluationDataGenerationJob : Projects.DataGenerationJob
     {
         /// <summary> Initializes a new instance of <see cref="EvaluationDataGenerationJob"/>. </summary>
         /// <param name="name"> The display name of the data generation job. </param>

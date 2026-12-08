@@ -39,7 +39,7 @@ namespace BasicTypeSpec
         /// <param name="intFixedEnumPart"></param>
         /// <exception cref="ArgumentNullException"> <paramref name="id"/>, <paramref name="dictionaryPart"/>, <paramref name="dictionaryModelPart"/>, <paramref name="listPart"/>, <paramref name="listModelPart"/>, <paramref name="multipleListPart"/> or <paramref name="profileImagePath"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="profileImagePath"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public Cat(string id, bool boolPart, int int32Part, long int64Part, float float32Part, double float64Part, decimal decimalPart, sbyte int8Part, byte uint8Part, IDictionary<string, string> dictionaryPart, IDictionary<string, ThingModel> dictionaryModelPart, IEnumerable<string> listPart, IEnumerable<ThingModel> listModelPart, IEnumerable<string> multipleListPart, string profileImagePath, StringExtensibleEnum extensibleEnumPart, StringFixedEnum fixedEnumPart, IntExtensibleEnum intExtensibleEnumPart, IntFixedEnum intFixedEnumPart)
         {
             Argument.AssertNotNull(id, nameof(id));
@@ -92,7 +92,7 @@ namespace BasicTypeSpec
         /// <param name="intExtensibleEnumPart"></param>
         /// <param name="intFixedEnumPart"></param>
         /// <exception cref="ArgumentNullException"> <paramref name="id"/>, <paramref name="dictionaryPart"/>, <paramref name="dictionaryModelPart"/>, <paramref name="listPart"/>, <paramref name="listModelPart"/>, <paramref name="multipleListPart"/> or <paramref name="profileImage"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public Cat(string id, bool boolPart, int int32Part, long int64Part, float float32Part, double float64Part, decimal decimalPart, sbyte int8Part, byte uint8Part, IDictionary<string, string> dictionaryPart, IDictionary<string, ThingModel> dictionaryModelPart, IEnumerable<string> listPart, IEnumerable<ThingModel> listModelPart, IEnumerable<string> multipleListPart, Stream profileImage, StringExtensibleEnum extensibleEnumPart, StringFixedEnum fixedEnumPart, IntExtensibleEnum intExtensibleEnumPart, IntFixedEnum intFixedEnumPart)
         {
             Argument.AssertNotNull(id, nameof(id));
@@ -145,7 +145,7 @@ namespace BasicTypeSpec
         /// <param name="intExtensibleEnumPart"></param>
         /// <param name="intFixedEnumPart"></param>
         /// <exception cref="ArgumentNullException"> <paramref name="id"/>, <paramref name="dictionaryPart"/>, <paramref name="dictionaryModelPart"/>, <paramref name="listPart"/>, <paramref name="listModelPart"/>, <paramref name="multipleListPart"/> or <paramref name="profileImage"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public Cat(string id, bool boolPart, int int32Part, long int64Part, float float32Part, double float64Part, decimal decimalPart, sbyte int8Part, byte uint8Part, IDictionary<string, string> dictionaryPart, IDictionary<string, ThingModel> dictionaryModelPart, IEnumerable<string> listPart, IEnumerable<ThingModel> listModelPart, IEnumerable<string> multipleListPart, BinaryData profileImage, StringExtensibleEnum extensibleEnumPart, StringFixedEnum fixedEnumPart, IntExtensibleEnum intExtensibleEnumPart, IntFixedEnum intFixedEnumPart)
         {
             Argument.AssertNotNull(id, nameof(id));
@@ -198,7 +198,7 @@ namespace BasicTypeSpec
         /// <param name="intExtensibleEnumPart"></param>
         /// <param name="intFixedEnumPart"></param>
         /// <exception cref="ArgumentNullException"> <paramref name="id"/>, <paramref name="dictionaryPart"/>, <paramref name="dictionaryModelPart"/>, <paramref name="listPart"/>, <paramref name="listModelPart"/>, <paramref name="multipleListPart"/> or <paramref name="profileImage"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public Cat(string id, bool boolPart, int int32Part, long int64Part, float float32Part, double float64Part, decimal decimalPart, sbyte int8Part, byte uint8Part, IDictionary<string, string> dictionaryPart, IDictionary<string, ThingModel> dictionaryModelPart, IEnumerable<string> listPart, IEnumerable<ThingModel> listModelPart, IEnumerable<string> multipleListPart, FileBinaryContent profileImage, StringExtensibleEnum extensibleEnumPart, StringFixedEnum fixedEnumPart, IntExtensibleEnum intExtensibleEnumPart, IntFixedEnum intFixedEnumPart)
         {
             Argument.AssertNotNull(id, nameof(id));
@@ -318,7 +318,7 @@ namespace BasicTypeSpec
         public IList<string> MultipleListPart { get; }
 
         /// <summary> Gets the ProfileImage. </summary>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent ProfileImage { get; }
 
         /// <summary> Gets the ExtensibleEnumPart. </summary>

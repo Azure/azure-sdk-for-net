@@ -19,7 +19,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LedgerWriteResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LedgerWriteResult"/>. </summary>
         /// <param name="transactionId"> The transaction id at which this write will become durable. </param>
         /// <param name="collectionId"> The collection identifier of the ledger entry. </param>
         internal LedgerWriteResult(string transactionId, string collectionId)
@@ -28,7 +28,7 @@ namespace Azure.Security.ConfidentialLedger.Models
             CollectionId = collectionId;
         }
 
-        /// <summary> Initializes a new instance of <see cref="LedgerWriteResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LedgerWriteResult"/>. </summary>
         /// <param name="transactionId"> The transaction id at which this write will become durable. </param>
         /// <param name="collectionId"> The collection identifier of the ledger entry. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

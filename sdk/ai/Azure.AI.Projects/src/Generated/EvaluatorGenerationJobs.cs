@@ -52,7 +52,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
         /// <returns> The response returned from the service. </returns>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         public virtual OperationResult Create(bool waitUntilCompleted, BinaryContent content, string operationId = default, RequestOptions options = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("EvaluatorGenerationJobs.Create");
@@ -61,7 +61,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateRequest(content, operationId, options);
+                using PipelineMessage message = this.CreateCreateRequest(content, operationId, options);
                 return OperationResultHelpers.ProcessMessage(Pipeline, message, options, OperationFinalStateVia.OperationLocation, waitUntilCompleted);
             }
             catch (Exception e)
@@ -81,7 +81,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
         /// <returns> The response returned from the service. </returns>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         public virtual async Task<OperationResult> CreateAsync(bool waitUntilCompleted, BinaryContent content, string operationId = default, RequestOptions options = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("EvaluatorGenerationJobs.Create");
@@ -90,7 +90,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateRequest(content, operationId, options);
+                using PipelineMessage message = this.CreateCreateRequest(content, operationId, options);
                 return await OperationResultHelpers.ProcessMessageAsync(Pipeline, message, options, OperationFinalStateVia.OperationLocation, waitUntilCompleted).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -109,12 +109,12 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="operationId"> Client-generated unique ID for idempotent retries. When absent, the server creates the job unconditionally. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="job"/> is null. </exception>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         public virtual OperationResult Create(bool waitUntilCompleted, EvaluatorGenerationInputs job, string operationId = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(job, nameof(job));
 
-            OperationResult result = Create(waitUntilCompleted, job, operationId, cancellationToken.ToRequestOptions());
+            OperationResult result = this.Create(waitUntilCompleted, job, operationId, cancellationToken.ToRequestOptions());
             return result;
         }
 
@@ -127,12 +127,12 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="operationId"> Client-generated unique ID for idempotent retries. When absent, the server creates the job unconditionally. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="job"/> is null. </exception>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         public virtual async Task<OperationResult> CreateAsync(bool waitUntilCompleted, EvaluatorGenerationInputs job, string operationId = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(job, nameof(job));
 
-            OperationResult result = await CreateAsync(waitUntilCompleted, job, operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            OperationResult result = await this.CreateAsync(waitUntilCompleted, job, operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return result;
         }
 
@@ -158,7 +158,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using PipelineMessage message = CreateGetRequest(jobId, options);
+                using PipelineMessage message = this.CreateGetRequest(jobId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -190,7 +190,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using PipelineMessage message = CreateGetRequest(jobId, options);
+                using PipelineMessage message = this.CreateGetRequest(jobId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -210,8 +210,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            ClientResult result = Get(jobId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluatorGenerationJob)result, result.GetRawResponse());
+            ClientResult result = this.Get(jobId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((EvaluatorGenerationJob)result), result.GetRawResponse());
         }
 
         /// <summary> Gets the details of an evaluator generation job by its ID. </summary>
@@ -224,8 +224,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            ClientResult result = await GetAsync(jobId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluatorGenerationJob)result, result.GetRawResponse());
+            ClientResult result = await this.GetAsync(jobId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((EvaluatorGenerationJob)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -250,7 +250,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using PipelineMessage message = CreateCancelRequest(jobId, options);
+                using PipelineMessage message = this.CreateCancelRequest(jobId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -282,7 +282,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using PipelineMessage message = CreateCancelRequest(jobId, options);
+                using PipelineMessage message = this.CreateCancelRequest(jobId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -302,8 +302,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            ClientResult result = Cancel(jobId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluatorGenerationJob)result, result.GetRawResponse());
+            ClientResult result = this.Cancel(jobId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((EvaluatorGenerationJob)result), result.GetRawResponse());
         }
 
         /// <summary> Cancels an evaluator generation job by its ID. </summary>
@@ -316,8 +316,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            ClientResult result = await CancelAsync(jobId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluatorGenerationJob)result, result.GetRawResponse());
+            ClientResult result = await this.CancelAsync(jobId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((EvaluatorGenerationJob)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -343,7 +343,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using PipelineMessage message = CreateDeleteRequest(jobId, options);
+                using PipelineMessage message = this.CreateDeleteRequest(jobId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -376,7 +376,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using PipelineMessage message = CreateDeleteRequest(jobId, options);
+                using PipelineMessage message = this.CreateDeleteRequest(jobId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -399,7 +399,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return Delete(jobId, cancellationToken.ToRequestOptions());
+            return this.Delete(jobId, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -415,7 +415,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return await DeleteAsync(jobId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteAsync(jobId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
     }
 }

@@ -10,20 +10,20 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The telephony transfer targets configured for one voice agent. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class TelephonyTransferTargets
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TelephonyTransferTargets"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.TelephonyTransferTargets"/>. </summary>
         /// <param name="transferTargets"> The complete set of destinations to which the voice agent may transfer calls. An empty array clears all targets when replacing the configuration. </param>
         internal TelephonyTransferTargets(IEnumerable<TelephonyTransferTarget> transferTargets)
         {
             TransferTargets = transferTargets.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TelephonyTransferTargets"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.TelephonyTransferTargets"/>. </summary>
         /// <param name="transferTargets"> The complete set of destinations to which the voice agent may transfer calls. An empty array clears all targets when replacing the configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal TelephonyTransferTargets(IList<TelephonyTransferTarget> transferTargets, IDictionary<string, BinaryData> additionalBinaryDataProperties)

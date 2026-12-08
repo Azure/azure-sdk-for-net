@@ -10,9 +10,9 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// The request to create a telephony binding.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CreateTeamsPhoneExtensibilityTelephonyBindingContent"/> and <see cref="CreateTwilioTelephonyBindingContent"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.CreateTeamsPhoneExtensibilityTelephonyBindingContent"/> and <see cref="Azure.AI.Projects.Agents.CreateTwilioTelephonyBindingContent"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class CreateTelephonyBindingContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

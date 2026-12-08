@@ -16,7 +16,7 @@ namespace BasicTypeSpec
     /// <summary> The ListWithContinuationTokenResult. </summary>
     internal partial class ListWithContinuationTokenResult : IJsonModel<ListWithContinuationTokenResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ListWithContinuationTokenResult"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.ListWithContinuationTokenResult"/> for deserialization. </summary>
         internal ListWithContinuationTokenResult()
         {
         }
@@ -25,47 +25,47 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ListWithContinuationTokenResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithContinuationTokenResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithContinuationTokenResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeListWithContinuationTokenResult(document.RootElement, options);
+                        return global::BasicTypeSpec.ListWithContinuationTokenResult.DeserializeListWithContinuationTokenResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ListWithContinuationTokenResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithContinuationTokenResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithContinuationTokenResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithContinuationTokenResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, BasicTypeSpecContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ListWithContinuationTokenResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithContinuationTokenResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ListWithContinuationTokenResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ListWithContinuationTokenResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ListWithContinuationTokenResult IPersistableModel<ListWithContinuationTokenResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ListWithContinuationTokenResult IPersistableModel<ListWithContinuationTokenResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ListWithContinuationTokenResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListWithContinuationTokenResult"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="global::BasicTypeSpec.ListWithContinuationTokenResult"/> from. </param>
         public static explicit operator ListWithContinuationTokenResult(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeListWithContinuationTokenResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return global::BasicTypeSpec.ListWithContinuationTokenResult.DeserializeListWithContinuationTokenResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace BasicTypeSpec
         void IJsonModel<ListWithContinuationTokenResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,16 +81,16 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithContinuationTokenResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithContinuationTokenResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ListWithContinuationTokenResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithContinuationTokenResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("things"u8);
             writer.WriteStartArray();
             foreach (ThingModel item in Things)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<ThingModel>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(NextToken))
@@ -98,7 +98,7 @@ namespace BasicTypeSpec
                 writer.WritePropertyName("nextToken"u8);
                 writer.WriteStringValue(NextToken);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -117,26 +117,26 @@ namespace BasicTypeSpec
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ListWithContinuationTokenResult IJsonModel<ListWithContinuationTokenResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ListWithContinuationTokenResult IJsonModel<ListWithContinuationTokenResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ListWithContinuationTokenResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithContinuationTokenResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithContinuationTokenResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ListWithContinuationTokenResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithContinuationTokenResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeListWithContinuationTokenResult(document.RootElement, options);
+            return global::BasicTypeSpec.ListWithContinuationTokenResult.DeserializeListWithContinuationTokenResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ListWithContinuationTokenResult DeserializeListWithContinuationTokenResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -160,12 +160,12 @@ namespace BasicTypeSpec
                     nextToken = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ListWithContinuationTokenResult(things ?? new ChangeTrackingList<ThingModel>(), nextToken, additionalBinaryDataProperties);
+            return new ListWithContinuationTokenResult((things ?? new ChangeTrackingList<ThingModel>()), nextToken, additionalBinaryDataProperties);
         }
     }
 }

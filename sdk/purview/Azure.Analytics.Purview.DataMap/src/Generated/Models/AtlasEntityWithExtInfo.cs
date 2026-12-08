@@ -19,13 +19,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AtlasEntityWithExtInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasEntityWithExtInfo"/>. </summary>
         public AtlasEntityWithExtInfo()
         {
             ReferredEntities = new ChangeTrackingDictionary<string, AtlasEntity>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AtlasEntityWithExtInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasEntityWithExtInfo"/>. </summary>
         /// <param name="referredEntities"> The referred entities. </param>
         /// <param name="entity"> An instance of an entity - like hive_table, hive_database. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

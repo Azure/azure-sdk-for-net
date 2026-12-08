@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
     /// <summary> The response data for a requested list of items. </summary>
     internal partial class AgentsPagedResultToolboxVersionObject : IJsonModel<AgentsPagedResultToolboxVersionObject>
     {
-        /// <summary> Initializes a new instance of <see cref="AgentsPagedResultToolboxVersionObject"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentsPagedResultToolboxVersionObject"/> for deserialization. </summary>
         internal AgentsPagedResultToolboxVersionObject()
         {
         }
@@ -22,48 +22,48 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentsPagedResultToolboxVersionObject PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultToolboxVersionObject>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentsPagedResultToolboxVersionObject>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAgentsPagedResultToolboxVersionObject(document.RootElement, options);
+                        return Agents.AgentsPagedResultToolboxVersionObject.DeserializeAgentsPagedResultToolboxVersionObject(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AgentsPagedResultToolboxVersionObject)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Agents.AgentsPagedResultToolboxVersionObject)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultToolboxVersionObject>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentsPagedResultToolboxVersionObject>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsAgentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AgentsPagedResultToolboxVersionObject)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Agents.AgentsPagedResultToolboxVersionObject)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AgentsPagedResultToolboxVersionObject>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AgentsPagedResultToolboxVersionObject>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentsPagedResultToolboxVersionObject IPersistableModel<AgentsPagedResultToolboxVersionObject>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AgentsPagedResultToolboxVersionObject IPersistableModel<AgentsPagedResultToolboxVersionObject>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AgentsPagedResultToolboxVersionObject>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultToolboxVersionObject"/> from. </param>
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="Agents.AgentsPagedResultToolboxVersionObject"/> from. </param>
         public static explicit operator AgentsPagedResultToolboxVersionObject(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAgentsPagedResultToolboxVersionObject(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Agents.AgentsPagedResultToolboxVersionObject.DeserializeAgentsPagedResultToolboxVersionObject(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -71,7 +71,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<AgentsPagedResultToolboxVersionObject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -79,16 +79,16 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultToolboxVersionObject>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentsPagedResultToolboxVersionObject>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AgentsPagedResultToolboxVersionObject)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Agents.AgentsPagedResultToolboxVersionObject)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("data"u8);
             writer.WriteStartArray();
             foreach (ToolboxVersion item in Data)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<ToolboxVersion>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(FirstId))
@@ -103,7 +103,7 @@ namespace Azure.AI.Projects.Agents
             }
             writer.WritePropertyName("has_more"u8);
             writer.WriteBooleanValue(HasMore);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -122,26 +122,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentsPagedResultToolboxVersionObject IJsonModel<AgentsPagedResultToolboxVersionObject>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AgentsPagedResultToolboxVersionObject IJsonModel<AgentsPagedResultToolboxVersionObject>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentsPagedResultToolboxVersionObject JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultToolboxVersionObject>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentsPagedResultToolboxVersionObject>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AgentsPagedResultToolboxVersionObject)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Agents.AgentsPagedResultToolboxVersionObject)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAgentsPagedResultToolboxVersionObject(document.RootElement, options);
+            return Agents.AgentsPagedResultToolboxVersionObject.DeserializeAgentsPagedResultToolboxVersionObject(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AgentsPagedResultToolboxVersionObject DeserializeAgentsPagedResultToolboxVersionObject(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -177,12 +177,12 @@ namespace Azure.AI.Projects.Agents
                     hasMore = prop.Value.GetBoolean();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AgentsPagedResultToolboxVersionObject(data ?? new ChangeTrackingList<ToolboxVersion>(), firstId, lastId, hasMore, additionalBinaryDataProperties);
+            return new AgentsPagedResultToolboxVersionObject((data ?? new ChangeTrackingList<ToolboxVersion>()), firstId, lastId, hasMore, additionalBinaryDataProperties);
         }
     }
 }

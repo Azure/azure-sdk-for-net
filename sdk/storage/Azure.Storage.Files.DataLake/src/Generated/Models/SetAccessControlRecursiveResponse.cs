@@ -16,13 +16,13 @@ namespace Azure.Storage.Files.DataLake.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SetAccessControlRecursiveResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SetAccessControlRecursiveResponse"/>. </summary>
         internal SetAccessControlRecursiveResponse()
         {
             FailedEntries = new ChangeTrackingList<AclFailedEntry>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SetAccessControlRecursiveResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SetAccessControlRecursiveResponse"/>. </summary>
         /// <param name="directoriesSuccessful"> The number of directories successfully processed. </param>
         /// <param name="filesSuccessful"> The number of files successfully processed. </param>
         /// <param name="failureCount"> The number of failures. </param>

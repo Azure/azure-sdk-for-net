@@ -16,7 +16,7 @@ namespace Azure.Communication.JobRouter
     /// <summary> Paged collection of DistributionPolicy items. </summary>
     internal partial class PagedDistributionPolicy : IJsonModel<PagedDistributionPolicy>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedDistributionPolicy"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.PagedDistributionPolicy"/> for deserialization. </summary>
         internal PagedDistributionPolicy()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.Communication.JobRouter
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual PagedDistributionPolicy PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDistributionPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedDistributionPolicy>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedDistributionPolicy(document.RootElement, options);
+                        return JobRouter.PagedDistributionPolicy.DeserializePagedDistributionPolicy(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedDistributionPolicy)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(JobRouter.PagedDistributionPolicy)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDistributionPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedDistributionPolicy>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureCommunicationJobRouterContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedDistributionPolicy)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(JobRouter.PagedDistributionPolicy)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedDistributionPolicy>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedDistributionPolicy>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedDistributionPolicy IPersistableModel<PagedDistributionPolicy>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedDistributionPolicy IPersistableModel<PagedDistributionPolicy>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<PagedDistributionPolicy>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDistributionPolicy"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="JobRouter.PagedDistributionPolicy"/> from. </param>
         public static explicit operator PagedDistributionPolicy(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedDistributionPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return JobRouter.PagedDistributionPolicy.DeserializePagedDistributionPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.Communication.JobRouter
         void IJsonModel<PagedDistributionPolicy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,16 +81,16 @@ namespace Azure.Communication.JobRouter
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDistributionPolicy>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedDistributionPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(PagedDistributionPolicy)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(JobRouter.PagedDistributionPolicy)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
             foreach (DistributionPolicy item in Value)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<DistributionPolicy>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(NextLink))
@@ -98,7 +98,7 @@ namespace Azure.Communication.JobRouter
                 writer.WritePropertyName("nextLink"u8);
                 writer.WriteStringValue(NextLink.AbsoluteUri);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -117,26 +117,26 @@ namespace Azure.Communication.JobRouter
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedDistributionPolicy IJsonModel<PagedDistributionPolicy>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedDistributionPolicy IJsonModel<PagedDistributionPolicy>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual PagedDistributionPolicy JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDistributionPolicy>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedDistributionPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(PagedDistributionPolicy)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(JobRouter.PagedDistributionPolicy)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedDistributionPolicy(document.RootElement, options);
+            return JobRouter.PagedDistributionPolicy.DeserializePagedDistributionPolicy(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static PagedDistributionPolicy DeserializePagedDistributionPolicy(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -157,19 +157,19 @@ namespace Azure.Communication.JobRouter
                 }
                 if (prop.NameEquals("nextLink"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     nextLink = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedDistributionPolicy(value ?? new ChangeTrackingList<DistributionPolicy>(), nextLink, additionalBinaryDataProperties);
+            return new PagedDistributionPolicy((value ?? new ChangeTrackingList<DistributionPolicy>()), nextLink, additionalBinaryDataProperties);
         }
     }
 }

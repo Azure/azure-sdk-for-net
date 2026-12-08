@@ -17,14 +17,14 @@ namespace BasicTypeSpec
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ListWithStringNextLinkResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.ListWithStringNextLinkResult"/>. </summary>
         /// <param name="things"></param>
         internal ListWithStringNextLinkResult(IEnumerable<ThingModel> things)
         {
             Things = things.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListWithStringNextLinkResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.ListWithStringNextLinkResult"/>. </summary>
         /// <param name="things"></param>
         /// <param name="next"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

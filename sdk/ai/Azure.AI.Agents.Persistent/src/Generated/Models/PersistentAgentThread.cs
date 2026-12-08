@@ -16,7 +16,7 @@ namespace Azure.AI.Agents.Persistent
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PersistentAgentThread"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.PersistentAgentThread"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="createdAt"> The Unix timestamp, in seconds, representing when this object was created. </param>
         /// <param name="toolResources">
@@ -33,7 +33,7 @@ namespace Azure.AI.Agents.Persistent
             Metadata = metadata;
         }
 
-        /// <summary> Initializes a new instance of <see cref="PersistentAgentThread"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.PersistentAgentThread"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="object"> The object type, which is always 'thread'. </param>
         /// <param name="createdAt"> The Unix timestamp, in seconds, representing when this object was created. </param>
@@ -47,7 +47,7 @@ namespace Azure.AI.Agents.Persistent
         internal PersistentAgentThread(string id, string @object, DateTimeOffset createdAt, ToolResources toolResources, IReadOnlyDictionary<string, string> metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             CreatedAt = createdAt;
             ToolResources = toolResources;
             Metadata = metadata;

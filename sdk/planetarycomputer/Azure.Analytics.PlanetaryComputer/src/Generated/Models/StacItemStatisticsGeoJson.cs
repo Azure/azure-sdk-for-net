@@ -16,7 +16,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StacItemStatisticsGeoJson"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacItemStatisticsGeoJson"/>. </summary>
         /// <param name="geometry"> Geometry object defining the feature's shape. </param>
         /// <param name="type"> GeoJSON type identifier for Feature. </param>
         internal StacItemStatisticsGeoJson(GeoJsonGeometry geometry, FeatureKind @type)
@@ -25,7 +25,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Type = @type;
         }
 
-        /// <summary> Initializes a new instance of <see cref="StacItemStatisticsGeoJson"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacItemStatisticsGeoJson"/>. </summary>
         /// <param name="geometry"> Geometry object defining the feature's shape. </param>
         /// <param name="type"> GeoJSON type identifier for Feature. </param>
         /// <param name="properties"> Feature properties. </param>

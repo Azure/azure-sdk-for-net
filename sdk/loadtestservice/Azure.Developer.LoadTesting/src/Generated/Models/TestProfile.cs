@@ -17,12 +17,12 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TestProfile"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.TestProfile"/>. </summary>
         public TestProfile()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="TestProfile"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.TestProfile"/>. </summary>
         /// <param name="testProfileId"> Unique identifier for the test profile, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
         /// <param name="displayName"> Display name of the test profile. </param>
         /// <param name="description"> Description for the test profile. </param>

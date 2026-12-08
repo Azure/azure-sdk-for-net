@@ -13,7 +13,7 @@ namespace BasicTypeSpec
     /// <summary> Tree is a specific type of plant. </summary>
     public partial class Tree : Plant
     {
-        /// <summary> Initializes a new instance of <see cref="Tree"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.Tree"/>. </summary>
         /// <param name="id"> The unique identifier of the plant. </param>
         /// <param name="height"> The height of the plant in centimeters. </param>
         /// <param name="age"> The age of the tree in years. </param>
@@ -25,7 +25,7 @@ namespace BasicTypeSpec
             Age = age;
         }
 
-        /// <summary> Initializes a new instance of <see cref="Tree"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.Tree"/>. </summary>
         /// <param name="species"> The species of plant. </param>
         /// <param name="id"> The unique identifier of the plant. </param>
         /// <param name="height"> The height of the plant in centimeters. </param>

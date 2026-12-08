@@ -56,18 +56,18 @@ namespace Azure.Compute.Batch
 
         /// <summary> Converts a string to a <see cref="BatchSubtaskState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BatchSubtaskState?(string value) => value == null ? (BatchSubtaskState?)null : new BatchSubtaskState(value);
+        public static implicit operator BatchSubtaskState?(string value) => (value == null) ? ((BatchSubtaskState?)null) : new BatchSubtaskState(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is BatchSubtaskState other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is BatchSubtaskState other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(BatchSubtaskState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Analytics.Defender.Easm
 {
     /// <summary> The LogAnalyticsDataConnection. </summary>
-    public partial class LogAnalyticsDataConnection : DataConnection
+    public partial class LogAnalyticsDataConnection : Easm.DataConnection
     {
         /// <summary> Initializes a new instance of <see cref="LogAnalyticsDataConnection"/>. </summary>
         /// <param name="properties"> properties. </param>

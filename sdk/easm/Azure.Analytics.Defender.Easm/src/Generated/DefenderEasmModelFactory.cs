@@ -18,7 +18,7 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <summary>
         /// The items in the current page of results.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Easm.AsAssetResource"/>, <see cref="Easm.ContactAssetResource"/>, <see cref="Easm.DomainAssetResource"/>, <see cref="Easm.HostAssetResource"/>, <see cref="Easm.IPAddressAssetResource"/>, <see cref="Easm.IPBlockAssetResource"/>, <see cref="Easm.PageAssetResource"/>, and <see cref="Easm.SslCertAssetResource"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.Defender.Easm.AsAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.ContactAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.DomainAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.HostAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.IPAddressAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.IPBlockAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.PageAssetResource"/>, and <see cref="Azure.Analytics.Defender.Easm.SslCertAssetResource"/>.
         /// </summary>
         /// <param name="kind"> Discriminator property for AssetResource. </param>
         /// <param name="id"> The system generated unique id for the resource. </param>
@@ -2190,7 +2190,7 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <summary>
         /// The DataConnection.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Easm.AzureDataExplorerDataConnection"/> and <see cref="Easm.LogAnalyticsDataConnection"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.Defender.Easm.AzureDataExplorerDataConnection"/> and <see cref="Azure.Analytics.Defender.Easm.LogAnalyticsDataConnection"/>.
         /// </summary>
         /// <param name="kind"> Discriminator property for DataConnection. </param>
         /// <param name="id"> This is typically the same as the name but might be different for different models. </param>
@@ -2317,7 +2317,7 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <summary>
         /// The DataConnectionPayload.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Easm.AzureDataExplorerDataConnectionPayload"/> and <see cref="Easm.LogAnalyticsDataConnectionPayload"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.Defender.Easm.AzureDataExplorerDataConnectionPayload"/> and <see cref="Azure.Analytics.Defender.Easm.LogAnalyticsDataConnectionPayload"/>.
         /// </summary>
         /// <param name="kind"> Discriminator property for DataConnectionData. </param>
         /// <param name="name"> The name of data connection. </param>

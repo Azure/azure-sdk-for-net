@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace _Type.Union.Discriminated.Extends._InjectedDiscriminator
 {
-    public partial class InjectedCat : InjectedPet
+    public partial class InjectedCat : _InjectedDiscriminator.InjectedPet
     {
         public InjectedCat(string name, bool meow) : base("cat", name) => throw null;
 

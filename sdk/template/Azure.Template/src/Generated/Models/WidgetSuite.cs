@@ -16,12 +16,12 @@ namespace Azure.Template
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="WidgetSuite"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Template.WidgetSuite"/>. </summary>
         public WidgetSuite()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="WidgetSuite"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Template.WidgetSuite"/>. </summary>
         /// <param name="name"> The widget name. </param>
         /// <param name="manufacturerId"> The ID of the widget's manufacturer. </param>
         /// <param name="sharedModel"> The faked shared model. </param>

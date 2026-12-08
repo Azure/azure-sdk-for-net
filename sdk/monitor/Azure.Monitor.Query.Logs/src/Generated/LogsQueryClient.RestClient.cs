@@ -30,7 +30,7 @@ namespace Azure.Monitor.Query.Logs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (prefer != null)
+            if ((prefer != null))
             {
                 request.Headers.SetValue("Prefer", prefer);
             }
@@ -53,7 +53,7 @@ namespace Azure.Monitor.Query.Logs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (prefer != null)
+            if ((prefer != null))
             {
                 request.Headers.SetValue("Prefer", prefer);
             }

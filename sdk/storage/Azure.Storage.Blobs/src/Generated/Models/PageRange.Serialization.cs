@@ -26,13 +26,13 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         private PageRange PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PageRange>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<PageRange>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializePageRange(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return PageRange.DeserializePageRange(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(PageRange)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         private BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PageRange>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<PageRange>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -50,15 +50,15 @@ namespace Azure.Storage.Blobs.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "PageRange");
+                            this.WriteXml(writer, options, "PageRange");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
@@ -67,11 +67,11 @@ namespace Azure.Storage.Blobs.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PageRange>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PageRange>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PageRange IPersistableModel<PageRange>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PageRange IPersistableModel<PageRange>.Create(BinaryData data, ModelReaderWriterOptions options) => ((PageRange)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<PageRange>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
@@ -91,14 +91,14 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -108,8 +108,8 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         private void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PageRange>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<PageRange>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
                 throw new FormatException($"The model {nameof(PageRange)} does not support writing '{format}' format.");
             }
@@ -126,7 +126,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static PageRange DeserializePageRange(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return default;
             }
@@ -137,14 +137,14 @@ namespace Azure.Storage.Blobs.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "Start")
+                if ((localName == "Start"))
                 {
-                    start = (long)child;
+                    start = ((long)child);
                     continue;
                 }
-                if (localName == "End")
+                if ((localName == "End"))
                 {
-                    end = (long)child;
+                    end = ((long)child);
                     continue;
                 }
             }
@@ -153,6 +153,6 @@ namespace Azure.Storage.Blobs.Models
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

@@ -13,7 +13,7 @@ namespace Azure.AI.Projects
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DataGenerationJobResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.DataGenerationJobResult"/>. </summary>
         /// <param name="generatedSamples"> The number of samples actually generated. </param>
         internal DataGenerationJobResult(int generatedSamples)
         {
@@ -21,7 +21,7 @@ namespace Azure.AI.Projects
             GeneratedSamples = generatedSamples;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DataGenerationJobResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.DataGenerationJobResult"/>. </summary>
         /// <param name="outputs"> The final job outputs: Azure OpenAI files for fine-tuning, or datasets for evaluation. </param>
         /// <param name="generatedSamples"> The number of samples actually generated. </param>
         /// <param name="tokenUsage"> The token usage information for the data generation job. </param>

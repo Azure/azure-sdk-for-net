@@ -17,14 +17,14 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="Consortium"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.Consortium"/>. </summary>
         /// <param name="members"> Members in the consortium. </param>
         internal Consortium(IEnumerable<ConsortiumMember> members)
         {
             Members = members.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="Consortium"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.Consortium"/>. </summary>
         /// <param name="members"> Members in the consortium. </param>
         /// <param name="nextLink"> Path from which to retrieve the next page of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

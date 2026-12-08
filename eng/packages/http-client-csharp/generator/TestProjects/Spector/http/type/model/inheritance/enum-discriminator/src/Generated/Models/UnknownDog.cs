@@ -10,8 +10,8 @@ using System.Collections.Generic;
 
 namespace _Type.Model.Inheritance.EnumDiscriminator
 {
-    internal partial class UnknownDog : Dog
+    internal partial class UnknownDog : EnumDiscriminator.Dog
     {
-        internal UnknownDog(DogKind kind, int weight, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", weight, additionalBinaryDataProperties) => throw null;
+        internal UnknownDog(DogKind kind, int weight, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", weight, additionalBinaryDataProperties) => throw null;
     }
 }

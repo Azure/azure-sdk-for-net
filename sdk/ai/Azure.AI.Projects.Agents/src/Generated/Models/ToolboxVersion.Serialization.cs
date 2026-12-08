@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
     /// <summary> A specific version of a toolbox. </summary>
     public partial class ToolboxVersion : IJsonModel<ToolboxVersion>
     {
-        /// <summary> Initializes a new instance of <see cref="ToolboxVersion"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.ToolboxVersion"/> for deserialization. </summary>
         internal ToolboxVersion()
         {
         }
@@ -22,48 +22,48 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ToolboxVersion PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxVersion>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxVersion>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeToolboxVersion(document.RootElement, options);
+                        return Agents.ToolboxVersion.DeserializeToolboxVersion(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ToolboxVersion)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Agents.ToolboxVersion)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxVersion>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxVersion>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsAgentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ToolboxVersion)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Agents.ToolboxVersion)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ToolboxVersion>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ToolboxVersion>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ToolboxVersion IPersistableModel<ToolboxVersion>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ToolboxVersion IPersistableModel<ToolboxVersion>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ToolboxVersion>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ToolboxVersion"/> from. </param>
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="Agents.ToolboxVersion"/> from. </param>
         public static explicit operator ToolboxVersion(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeToolboxVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Agents.ToolboxVersion.DeserializeToolboxVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -71,7 +71,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<ToolboxVersion>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -79,10 +79,10 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxVersion>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxVersion>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ToolboxVersion)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Agents.ToolboxVersion)} does not support writing '{format}' format.");
             }
             if (Optional.IsCollectionDefined(Metadata))
             {
@@ -91,7 +91,7 @@ namespace Azure.AI.Projects.Agents
                 foreach (var item in Metadata)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -121,7 +121,7 @@ namespace Azure.AI.Projects.Agents
             writer.WriteStartArray();
             foreach (ToolboxTool item in Tools)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<ToolboxTool>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsCollectionDefined(Skills))
@@ -130,16 +130,16 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (ToolboxSkill item in Skills)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ToolboxSkill>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(Policies))
             {
                 writer.WritePropertyName("policies"u8);
-                writer.WriteObjectValue(Policies, options);
+                writer.WriteObjectValue<ToolboxPolicies>(Policies, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -158,26 +158,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ToolboxVersion IJsonModel<ToolboxVersion>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ToolboxVersion IJsonModel<ToolboxVersion>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ToolboxVersion JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxVersion>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxVersion>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ToolboxVersion)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Agents.ToolboxVersion)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeToolboxVersion(document.RootElement, options);
+            return Agents.ToolboxVersion.DeserializeToolboxVersion(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ToolboxVersion DeserializeToolboxVersion(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -195,7 +195,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("metadata"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         metadata = new ChangeTrackingDictionary<string, string>();
                         continue;
@@ -203,7 +203,7 @@ namespace Azure.AI.Projects.Agents
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -252,7 +252,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("skills"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -266,14 +266,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("policies"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     policies = ToolboxPolicies.DeserializeToolboxPolicies(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -285,8 +285,8 @@ namespace Azure.AI.Projects.Agents
                 version,
                 description,
                 createdOn,
-                tools ?? new ChangeTrackingList<ToolboxTool>(),
-                skills ?? new ChangeTrackingList<ToolboxSkill>(),
+                (tools ?? new ChangeTrackingList<ToolboxTool>()),
+                (skills ?? new ChangeTrackingList<ToolboxSkill>()),
                 policies,
                 additionalBinaryDataProperties);
         }

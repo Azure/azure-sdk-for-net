@@ -16,14 +16,14 @@ namespace Azure.AI.AnomalyDetector
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MultivariateLastDetectionResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AnomalyDetector.MultivariateLastDetectionResult"/>. </summary>
         internal MultivariateLastDetectionResult()
         {
             VariableStates = new ChangeTrackingList<VariableState>();
             Results = new ChangeTrackingList<AnomalyState>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="MultivariateLastDetectionResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AnomalyDetector.MultivariateLastDetectionResult"/>. </summary>
         /// <param name="variableStates"> Variable status. </param>
         /// <param name="results"> Anomaly status and information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

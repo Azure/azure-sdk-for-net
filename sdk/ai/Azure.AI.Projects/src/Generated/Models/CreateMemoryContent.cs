@@ -10,7 +10,7 @@ using Azure.AI.Projects.Memory;
 namespace Azure.AI.Projects
 {
     /// <summary> The CreateMemoryContent. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class CreateMemoryContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

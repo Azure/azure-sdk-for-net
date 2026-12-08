@@ -12,7 +12,7 @@ namespace Azure.Analytics.PlanetaryComputer
 {
     /// <summary>
     /// Base type for STAC items and collections with discriminator.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="StacItem"/> and <see cref="StacItemCollection"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.PlanetaryComputer.StacItem"/> and <see cref="Azure.Analytics.PlanetaryComputer.StacItemCollection"/>.
     /// </summary>
     public abstract partial class StacItemOrStacItemCollection
     {

@@ -17,7 +17,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AtlasLineageInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasLineageInfo"/>. </summary>
         internal AtlasLineageInfo()
         {
             GuidEntityMap = new ChangeTrackingDictionary<string, AtlasEntityHeader>();
@@ -26,7 +26,7 @@ namespace Azure.Analytics.Purview.DataMap
             Relations = new ChangeTrackingList<LineageRelation>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AtlasLineageInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasLineageInfo"/>. </summary>
         /// <param name="baseEntityGuid"> The GUID of the base entity. </param>
         /// <param name="guidEntityMap"> The GUID entity map. </param>
         /// <param name="widthCounts"> The entity count in specific direction. </param>

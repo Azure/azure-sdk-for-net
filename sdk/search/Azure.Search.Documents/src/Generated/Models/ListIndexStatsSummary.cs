@@ -16,13 +16,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ListIndexStatsSummary"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListIndexStatsSummary"/>. </summary>
         internal ListIndexStatsSummary()
         {
             Value = new ChangeTrackingList<IndexStatisticsSummary>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListIndexStatsSummary"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListIndexStatsSummary"/>. </summary>
         /// <param name="count"> The total count of index statistics in the service, or null if the count was not requested. </param>
         /// <param name="value"> The Statistics summary of all indexes in the Search service. </param>
         /// <param name="nextLink"> The URL that can be used to fetch the next set of results. </param>

@@ -25,8 +25,8 @@ namespace _Type.Property.ValueTypes
 
         string IPersistableModel<UnionEnumValueProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="unionEnumValueProperty"> The <see cref="UnionEnumValueProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(UnionEnumValueProperty unionEnumValueProperty) => throw null;
+        /// <param name="unionEnumValueProperty"> The <see cref="ValueTypes.UnionEnumValueProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(UnionEnumValueProperty unionEnumValueProperty) => throw null;
 
         public static explicit operator UnionEnumValueProperty(Response response) => throw null;
 

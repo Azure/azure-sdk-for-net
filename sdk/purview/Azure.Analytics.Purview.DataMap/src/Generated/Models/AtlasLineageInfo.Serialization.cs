@@ -20,47 +20,47 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AtlasLineageInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasLineageInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasLineageInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAtlasLineageInfo(document.RootElement, options);
+                        return DataMap.AtlasLineageInfo.DeserializeAtlasLineageInfo(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AtlasLineageInfo)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DataMap.AtlasLineageInfo)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasLineageInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasLineageInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsPurviewDataMapContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AtlasLineageInfo)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DataMap.AtlasLineageInfo)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AtlasLineageInfo>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AtlasLineageInfo>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AtlasLineageInfo IPersistableModel<AtlasLineageInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AtlasLineageInfo IPersistableModel<AtlasLineageInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AtlasLineageInfo>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasLineageInfo"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DataMap.AtlasLineageInfo"/> from. </param>
         public static explicit operator AtlasLineageInfo(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAtlasLineageInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DataMap.AtlasLineageInfo.DeserializeAtlasLineageInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -68,7 +68,7 @@ namespace Azure.Analytics.Purview.DataMap
         void IJsonModel<AtlasLineageInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -76,10 +76,10 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasLineageInfo>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasLineageInfo>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AtlasLineageInfo)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(DataMap.AtlasLineageInfo)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(BaseEntityGuid))
             {
@@ -93,7 +93,7 @@ namespace Azure.Analytics.Purview.DataMap
                 foreach (var item in GuidEntityMap)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<AtlasEntityHeader>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
@@ -104,7 +104,7 @@ namespace Azure.Analytics.Purview.DataMap
                 foreach (var item in WidthCounts)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -113,7 +113,7 @@ namespace Azure.Analytics.Purview.DataMap
                     foreach (var item0 in item.Value)
                     {
                         writer.WritePropertyName(item0.Key);
-                        if (item0.Value == null)
+                        if ((item0.Value == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -157,7 +157,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (ParentRelation item in ParentRelations)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ParentRelation>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -167,11 +167,11 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (LineageRelation item in Relations)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<LineageRelation>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -190,26 +190,26 @@ namespace Azure.Analytics.Purview.DataMap
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AtlasLineageInfo IJsonModel<AtlasLineageInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AtlasLineageInfo IJsonModel<AtlasLineageInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AtlasLineageInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasLineageInfo>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasLineageInfo>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AtlasLineageInfo)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(DataMap.AtlasLineageInfo)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAtlasLineageInfo(document.RootElement, options);
+            return DataMap.AtlasLineageInfo.DeserializeAtlasLineageInfo(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AtlasLineageInfo DeserializeAtlasLineageInfo(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -232,7 +232,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("guidEntityMap"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -246,14 +246,14 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("widthCounts"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, IDictionary<string, BinaryData>> dictionary = new Dictionary<string, IDictionary<string, BinaryData>>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -262,7 +262,7 @@ namespace Azure.Analytics.Purview.DataMap
                             Dictionary<string, BinaryData> dictionary0 = new Dictionary<string, BinaryData>();
                             foreach (var prop1 in prop0.Value.EnumerateObject())
                             {
-                                if (prop1.Value.ValueKind == JsonValueKind.Null)
+                                if ((prop1.Value.ValueKind == JsonValueKind.Null))
                                 {
                                     dictionary0.Add(prop1.Name, null);
                                 }
@@ -279,7 +279,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("lineageDepth"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -288,7 +288,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("lineageWidth"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -297,7 +297,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("childrenCount"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -306,7 +306,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("lineageDirection"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -315,7 +315,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("parentRelations"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -329,7 +329,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("relations"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -341,21 +341,21 @@ namespace Azure.Analytics.Purview.DataMap
                     relations = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new AtlasLineageInfo(
                 baseEntityGuid,
-                guidEntityMap ?? new ChangeTrackingDictionary<string, AtlasEntityHeader>(),
-                widthCounts ?? new ChangeTrackingDictionary<string, IDictionary<string, BinaryData>>(),
+                (guidEntityMap ?? new ChangeTrackingDictionary<string, AtlasEntityHeader>()),
+                (widthCounts ?? new ChangeTrackingDictionary<string, IDictionary<string, BinaryData>>()),
                 lineageDepth,
                 lineageWidth,
                 childrenCount,
                 lineageDirection,
-                parentRelations ?? new ChangeTrackingList<ParentRelation>(),
-                relations ?? new ChangeTrackingList<LineageRelation>(),
+                (parentRelations ?? new ChangeTrackingList<ParentRelation>()),
+                (relations ?? new ChangeTrackingList<LineageRelation>()),
                 additionalBinaryDataProperties);
         }
     }

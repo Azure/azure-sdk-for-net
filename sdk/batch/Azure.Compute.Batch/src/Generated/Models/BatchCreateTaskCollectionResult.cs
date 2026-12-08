@@ -16,13 +16,13 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchCreateTaskCollectionResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchCreateTaskCollectionResult"/>. </summary>
         internal BatchCreateTaskCollectionResult()
         {
             Results = new ChangeTrackingList<BatchTaskCreateResult>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchCreateTaskCollectionResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchCreateTaskCollectionResult"/>. </summary>
         /// <param name="results"> The results of the create Task collection operation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal BatchCreateTaskCollectionResult(IList<BatchTaskCreateResult> results, IDictionary<string, BinaryData> additionalBinaryDataProperties)

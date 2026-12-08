@@ -24,8 +24,8 @@ namespace _Type.Model.Empty
 
         string IPersistableModel<EmptyInput>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="emptyInput"> The <see cref="EmptyInput"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(EmptyInput emptyInput) => throw null;
+        /// <param name="emptyInput"> The <see cref="EmptyInput"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(EmptyInput emptyInput) => throw null;
 
         void IJsonModel<EmptyInput>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

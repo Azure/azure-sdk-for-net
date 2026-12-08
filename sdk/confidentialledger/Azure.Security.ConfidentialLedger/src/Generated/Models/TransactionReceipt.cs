@@ -17,7 +17,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TransactionReceipt"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.TransactionReceipt"/>. </summary>
         /// <param name="state"> State of a ledger query. </param>
         /// <param name="transactionId">
         /// A unique identifier for the state of the ledger. If returned as part of a
@@ -30,7 +30,7 @@ namespace Azure.Security.ConfidentialLedger.Models
             TransactionId = transactionId;
         }
 
-        /// <summary> Initializes a new instance of <see cref="TransactionReceipt"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.TransactionReceipt"/>. </summary>
         /// <param name="applicationClaims"> List of application claims. </param>
         /// <param name="receipt"> The receipt contents for the transaction. </param>
         /// <param name="state"> State of a ledger query. </param>

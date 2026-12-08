@@ -16,12 +16,12 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Represents a knowledge source definition.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureBlobKnowledgeSource"/>, <see cref="FabricDataAgentKnowledgeSource"/>, <see cref="FabricOntologyKnowledgeSource"/>, <see cref="FileKnowledgeSource"/>, <see cref="IndexedOneLakeKnowledgeSource"/>, <see cref="IndexedSharePointKnowledgeSource"/>, <see cref="IndexedSqlKnowledgeSource"/>, <see cref="McpServerKnowledgeSource"/>, <see cref="RemoteSharePointKnowledgeSource"/>, <see cref="SearchIndexKnowledgeSource"/>, <see cref="WebKnowledgeSource"/>, and <see cref="WorkIQKnowledgeSource"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.AzureBlobKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.FabricDataAgentKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.FabricOntologyKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.FileKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.IndexedOneLakeKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.IndexedSharePointKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.IndexedSqlKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.McpServerKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.RemoteSharePointKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.WebKnowledgeSource"/>, and <see cref="Azure.Search.Documents.Indexes.Models.WorkIQKnowledgeSource"/>.
     /// </summary>
-    [PersistableModelProxy(typeof(UnknownKnowledgeSource))]
+    [PersistableModelProxyAttribute(typeof(UnknownKnowledgeSource))]
     public abstract partial class KnowledgeSource : IJsonModel<KnowledgeSource>
     {
-        /// <summary> Initializes a new instance of <see cref="KnowledgeSource"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.KnowledgeSource"/> for deserialization. </summary>
         internal KnowledgeSource()
         {
         }
@@ -30,57 +30,57 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual KnowledgeSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeKnowledgeSource(document.RootElement, options);
+                        return Models.KnowledgeSource.DeserializeKnowledgeSource(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(KnowledgeSource)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.KnowledgeSource)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureSearchDocumentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(KnowledgeSource)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.KnowledgeSource)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<KnowledgeSource>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<KnowledgeSource>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        KnowledgeSource IPersistableModel<KnowledgeSource>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        KnowledgeSource IPersistableModel<KnowledgeSource>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<KnowledgeSource>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="knowledgeSource"> The <see cref="KnowledgeSource"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(KnowledgeSource knowledgeSource)
+        /// <param name="knowledgeSource"> The <see cref="Models.KnowledgeSource"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(KnowledgeSource knowledgeSource)
         {
-            if (knowledgeSource == null)
+            if ((knowledgeSource == null))
             {
                 return null;
             }
-            return RequestContent.Create(knowledgeSource, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(knowledgeSource, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="KnowledgeSource"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.KnowledgeSource"/> from. </param>
         public static explicit operator KnowledgeSource(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeKnowledgeSource(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Models.KnowledgeSource.DeserializeKnowledgeSource(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -88,7 +88,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<KnowledgeSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -96,10 +96,10 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(KnowledgeSource)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.KnowledgeSource)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("name"u8);
             writer.WriteStringValue(Name);
@@ -122,17 +122,17 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(EncryptionKey, _encryptionKeyIsDefined))
             {
-                if (EncryptionKey != null)
+                if ((EncryptionKey != null))
                 {
                     writer.WritePropertyName("encryptionKey"u8);
-                    writer.WriteObjectValue(EncryptionKey, options);
+                    writer.WriteObjectValue<SearchResourceEncryptionKey>(EncryptionKey, options);
                 }
                 else
                 {
                     writer.WriteNull("encryptionKey"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -151,26 +151,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        KnowledgeSource IJsonModel<KnowledgeSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        KnowledgeSource IJsonModel<KnowledgeSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual KnowledgeSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(KnowledgeSource)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.KnowledgeSource)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeKnowledgeSource(document.RootElement, options);
+            return Models.KnowledgeSource.DeserializeKnowledgeSource(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static KnowledgeSource DeserializeKnowledgeSource(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }

@@ -28,7 +28,7 @@ namespace Azure.Search.Documents.Indexes.Models
         private bool? _purviewEnabled;
         private bool _purviewEnabledIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="SearchIndex"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchIndex"/>. </summary>
         /// <param name="name"> The name of the index. </param>
         /// <param name="description"> The description of the index. </param>
         /// <param name="graphProfile"> Maps edge-list graph roles to this index's fields. Required for search.graph; omitted on ordinary document indexes. </param>

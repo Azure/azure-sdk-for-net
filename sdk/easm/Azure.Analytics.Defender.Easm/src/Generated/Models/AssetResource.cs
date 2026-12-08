@@ -12,14 +12,14 @@ namespace Azure.Analytics.Defender.Easm
 {
     /// <summary>
     /// The items in the current page of results.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AsAssetResource"/>, <see cref="ContactAssetResource"/>, <see cref="DomainAssetResource"/>, <see cref="HostAssetResource"/>, <see cref="IPAddressAssetResource"/>, <see cref="IPBlockAssetResource"/>, <see cref="PageAssetResource"/>, and <see cref="SslCertAssetResource"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.Defender.Easm.AsAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.ContactAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.DomainAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.HostAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.IPAddressAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.IPBlockAssetResource"/>, <see cref="Azure.Analytics.Defender.Easm.PageAssetResource"/>, and <see cref="Azure.Analytics.Defender.Easm.SslCertAssetResource"/>.
     /// </summary>
     public abstract partial class AssetResource
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AssetResource"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.AssetResource"/>. </summary>
         /// <param name="kind"> Discriminator property for AssetResource. </param>
         private protected AssetResource(string kind)
         {
@@ -28,7 +28,7 @@ namespace Azure.Analytics.Defender.Easm
             AuditTrail = new ChangeTrackingList<AuditTrailItem>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AssetResource"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.AssetResource"/>. </summary>
         /// <param name="kind"> Discriminator property for AssetResource. </param>
         /// <param name="id"> The system generated unique id for the resource. </param>
         /// <param name="name"> The caller provided unique name for the resource. </param>

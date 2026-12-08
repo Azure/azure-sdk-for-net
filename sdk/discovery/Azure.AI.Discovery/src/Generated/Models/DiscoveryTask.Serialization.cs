@@ -21,57 +21,57 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DiscoveryTask PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDiscoveryTask(document.RootElement, options);
+                        return Discovery.DiscoveryTask.DeserializeDiscoveryTask(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(DiscoveryTask)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Discovery.DiscoveryTask)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIDiscoveryContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(DiscoveryTask)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Discovery.DiscoveryTask)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DiscoveryTask>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DiscoveryTask>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DiscoveryTask IPersistableModel<DiscoveryTask>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DiscoveryTask IPersistableModel<DiscoveryTask>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DiscoveryTask>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="discoveryTask"> The <see cref="DiscoveryTask"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(DiscoveryTask discoveryTask)
+        /// <param name="discoveryTask"> The <see cref="Discovery.DiscoveryTask"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(DiscoveryTask discoveryTask)
         {
-            if (discoveryTask == null)
+            if ((discoveryTask == null))
             {
                 return null;
             }
-            return RequestContent.Create(discoveryTask, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(discoveryTask, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DiscoveryTask"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Discovery.DiscoveryTask"/> from. </param>
         public static explicit operator DiscoveryTask(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDiscoveryTask(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Discovery.DiscoveryTask.DeserializeDiscoveryTask(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -79,7 +79,7 @@ namespace Azure.AI.Discovery
         void IJsonModel<DiscoveryTask>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -87,12 +87,12 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(DiscoveryTask)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Discovery.DiscoveryTask)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("name"u8);
                 writer.WriteStringValue(Name);
@@ -118,7 +118,7 @@ namespace Azure.AI.Discovery
                 writer.WriteStartArray();
                 foreach (string item in ValidationRequirements)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -138,7 +138,7 @@ namespace Azure.AI.Discovery
                 writer.WriteStartArray();
                 foreach (string item in DependsOn)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -153,7 +153,7 @@ namespace Azure.AI.Discovery
                 writer.WriteStartArray();
                 foreach (string item in RelatedTo)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -165,7 +165,7 @@ namespace Azure.AI.Discovery
             if (Optional.IsDefined(AssignedTo))
             {
                 writer.WritePropertyName("assignedTo"u8);
-                writer.WriteObjectValue(AssignedTo, options);
+                writer.WriteObjectValue<TaskAssignee>(AssignedTo, options);
             }
             if (Optional.IsCollectionDefined(Comments))
             {
@@ -173,7 +173,7 @@ namespace Azure.AI.Discovery
                 writer.WriteStartArray();
                 foreach (TaskComment item in Comments)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<TaskComment>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -182,12 +182,12 @@ namespace Azure.AI.Discovery
                 writer.WritePropertyName("status"u8);
                 writer.WriteStringValue(Status.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedOn))
+            if (((options.Format != "W") && Optional.IsDefined(CreatedOn)))
             {
                 writer.WritePropertyName("createdAt"u8);
                 writer.WriteStringValue(CreatedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedBy))
+            if (((options.Format != "W") && Optional.IsDefined(CreatedBy)))
             {
                 writer.WritePropertyName("createdBy"u8);
                 writer.WriteStringValue(CreatedBy);
@@ -197,28 +197,28 @@ namespace Azure.AI.Discovery
                 writer.WritePropertyName("createdByType"u8);
                 writer.WriteStringValue(CreatedByType.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(LastModifiedOn))
+            if (((options.Format != "W") && Optional.IsDefined(LastModifiedOn)))
             {
                 writer.WritePropertyName("lastModifiedAt"u8);
                 writer.WriteStringValue(LastModifiedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(LastModifiedBy))
+            if (((options.Format != "W") && Optional.IsDefined(LastModifiedBy)))
             {
                 writer.WritePropertyName("lastModifiedBy"u8);
                 writer.WriteStringValue(LastModifiedBy);
             }
-            if (options.Format != "W" && Optional.IsDefined(LastModifiedByType))
+            if (((options.Format != "W") && Optional.IsDefined(LastModifiedByType)))
             {
                 writer.WritePropertyName("lastModifiedByType"u8);
                 writer.WriteStringValue(LastModifiedByType.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(ExecutionHistory))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(ExecutionHistory)))
             {
                 writer.WritePropertyName("executionHistory"u8);
                 writer.WriteStartArray();
                 foreach (ExecutionHistoryEntry item in ExecutionHistory)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ExecutionHistoryEntry>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -230,7 +230,7 @@ namespace Azure.AI.Discovery
             if (Optional.IsDefined(TaskResult))
             {
                 writer.WritePropertyName("taskResult"u8);
-                writer.WriteObjectValue(TaskResult, options);
+                writer.WriteObjectValue<TaskResult>(TaskResult, options);
             }
             if (Optional.IsCollectionDefined(StorageAssetIds))
             {
@@ -238,7 +238,7 @@ namespace Azure.AI.Discovery
                 writer.WriteStartArray();
                 foreach (ResourceIdentifier item in StorageAssetIds)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -247,7 +247,7 @@ namespace Azure.AI.Discovery
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -266,26 +266,26 @@ namespace Azure.AI.Discovery
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DiscoveryTask IJsonModel<DiscoveryTask>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        DiscoveryTask IJsonModel<DiscoveryTask>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DiscoveryTask JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(DiscoveryTask)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Discovery.DiscoveryTask)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDiscoveryTask(document.RootElement, options);
+            return Discovery.DiscoveryTask.DeserializeDiscoveryTask(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static DiscoveryTask DeserializeDiscoveryTask(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -325,7 +325,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("priority"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -339,14 +339,14 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("validationRequirements"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -365,14 +365,14 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("dependsOn"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -386,14 +386,14 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("relatedTo"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -407,7 +407,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("assignedTo"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -416,7 +416,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("comments"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -430,7 +430,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("status"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -439,7 +439,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("createdAt"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -453,7 +453,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("createdByType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -462,7 +462,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("lastModifiedAt"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -476,7 +476,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("lastModifiedByType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -485,7 +485,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("executionHistory"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -504,7 +504,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("taskResult"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -513,14 +513,14 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("storageAssetIds"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<ResourceIdentifier> array = new List<ResourceIdentifier>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -532,7 +532,7 @@ namespace Azure.AI.Discovery
                     storageAssetIds = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -542,12 +542,12 @@ namespace Azure.AI.Discovery
                 title,
                 priority,
                 description,
-                validationRequirements ?? new ChangeTrackingList<string>(),
+                (validationRequirements ?? new ChangeTrackingList<string>()),
                 parentId,
-                dependsOn ?? new ChangeTrackingList<string>(),
-                relatedTo ?? new ChangeTrackingList<string>(),
+                (dependsOn ?? new ChangeTrackingList<string>()),
+                (relatedTo ?? new ChangeTrackingList<string>()),
                 assignedTo,
-                comments ?? new ChangeTrackingList<TaskComment>(),
+                (comments ?? new ChangeTrackingList<TaskComment>()),
                 status,
                 createdOn,
                 createdBy,
@@ -555,10 +555,10 @@ namespace Azure.AI.Discovery
                 lastModifiedOn,
                 lastModifiedBy,
                 lastModifiedByType,
-                executionHistory ?? new ChangeTrackingList<ExecutionHistoryEntry>(),
+                (executionHistory ?? new ChangeTrackingList<ExecutionHistoryEntry>()),
                 investigationId,
                 taskResult,
-                storageAssetIds ?? new ChangeTrackingList<ResourceIdentifier>(),
+                (storageAssetIds ?? new ChangeTrackingList<ResourceIdentifier>()),
                 additionalBinaryDataProperties);
         }
     }

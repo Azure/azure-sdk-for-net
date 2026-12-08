@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace _Type.Union.Discriminated.Extends._ExplicitDiscriminator
 {
-    public partial class Mammal : ExplicitPet, IJsonModel<Mammal>
+    public partial class Mammal : _ExplicitDiscriminator.ExplicitPet, IJsonModel<Mammal>
     {
         internal Mammal() => throw null;
 

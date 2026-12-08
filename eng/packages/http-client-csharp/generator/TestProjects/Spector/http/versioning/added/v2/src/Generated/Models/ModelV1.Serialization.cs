@@ -27,8 +27,8 @@ namespace Versioning.Added
 
         string IPersistableModel<ModelV1>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelV1"> The <see cref="ModelV1"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelV1 modelV1) => throw null;
+        /// <param name="modelV1"> The <see cref="Added.ModelV1"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelV1 modelV1) => throw null;
 
         public static explicit operator ModelV1(Response response) => throw null;
 

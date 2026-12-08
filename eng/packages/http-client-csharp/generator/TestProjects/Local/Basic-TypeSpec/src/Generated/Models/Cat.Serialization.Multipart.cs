@@ -37,11 +37,11 @@ namespace BasicTypeSpec
             content.Add("uint8Part", Uint8Part, "text/plain");
             BinaryData dictionaryPartData = MultipartFormDataHelper.FromDictionary(DictionaryPart, "application/json");
             content.Add("dictionaryPart", dictionaryPartData);
-            BinaryData dictionaryModelPartData = ModelReaderWriter.Write(DictionaryModelPart, ModelSerializationExtensions.WireOptions, BasicTypeSpecContext.Default).WithMediaType("application/json");
+            BinaryData dictionaryModelPartData = ModelReaderWriter.Write(((IDictionary<string, ThingModel>)DictionaryModelPart), ModelSerializationExtensions.WireOptions, BasicTypeSpecContext.Default).WithMediaType("application/json");
             content.Add("dictionaryModelPart", dictionaryModelPartData);
             BinaryData listPartData = MultipartFormDataHelper.FromEnumerable(ListPart, "application/json");
             content.Add("listPart", listPartData);
-            BinaryData listModelPartData = ModelReaderWriter.Write(ListModelPart, ModelSerializationExtensions.WireOptions, BasicTypeSpecContext.Default).WithMediaType("application/json");
+            BinaryData listModelPartData = ModelReaderWriter.Write(((IList<ThingModel>)ListModelPart), ModelSerializationExtensions.WireOptions, BasicTypeSpecContext.Default).WithMediaType("application/json");
             content.Add("listModelPart", listModelPartData);
             foreach (string item in MultipleListPart)
             {
@@ -51,7 +51,7 @@ namespace BasicTypeSpec
             content.Add("extensibleEnumPart", ExtensibleEnumPart.ToString());
             content.Add("fixedEnumPart", FixedEnumPart.ToSerialString());
             content.Add("intExtensibleEnumPart", IntExtensibleEnumPart.ToSerialInt32());
-            content.Add("intFixedEnumPart", (int)IntFixedEnumPart);
+            content.Add("intFixedEnumPart", ((int)IntFixedEnumPart));
 
             return content;
         }

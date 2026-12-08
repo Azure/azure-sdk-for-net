@@ -71,7 +71,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                return new GetCandidatesCollectionResult(
+                return new global::Azure.AI.Projects.Agents.AgentOptimizationJobCandidates.GetCandidatesCollectionResult(
                     this,
                     jobId,
                     expand,
@@ -118,7 +118,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                return new GetCandidatesAsyncCollectionResult(
+                return new global::Azure.AI.Projects.Agents.AgentOptimizationJobCandidates.GetCandidatesAsyncCollectionResult(
                     this,
                     jobId,
                     expand,
@@ -153,7 +153,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new GetCandidatesCollectionResultOfT(
+            return new global::Azure.AI.Projects.Agents.AgentOptimizationJobCandidates.GetCandidatesCollectionResultOfT(
                 this,
                 jobId,
                 expand,
@@ -182,7 +182,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new GetCandidatesAsyncCollectionResultOfT(
+            return new global::Azure.AI.Projects.Agents.AgentOptimizationJobCandidates.GetCandidatesAsyncCollectionResultOfT(
                 this,
                 jobId,
                 expand,
@@ -217,7 +217,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
-                using PipelineMessage message = CreateGetCandidateRequest(jobId, candidateId, options);
+                using PipelineMessage message = this.CreateGetCandidateRequest(jobId, candidateId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -251,7 +251,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
-                using PipelineMessage message = CreateGetCandidateRequest(jobId, candidateId, options);
+                using PipelineMessage message = this.CreateGetCandidateRequest(jobId, candidateId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -273,8 +273,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
-            ClientResult result = GetCandidate(jobId, candidateId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            ClientResult result = this.GetCandidate(jobId, candidateId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AgentOptimizationCandidate)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a single candidate. Mutation values are always included. </summary>
@@ -289,8 +289,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
-            ClientResult result = await GetCandidateAsync(jobId, candidateId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            ClientResult result = await this.GetCandidateAsync(jobId, candidateId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AgentOptimizationCandidate)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -317,7 +317,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
-                using PipelineMessage message = CreatePromoteCandidateRequest(jobId, candidateId, options);
+                using PipelineMessage message = this.CreatePromoteCandidateRequest(jobId, candidateId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -351,7 +351,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
                 Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
-                using PipelineMessage message = CreatePromoteCandidateRequest(jobId, candidateId, options);
+                using PipelineMessage message = this.CreatePromoteCandidateRequest(jobId, candidateId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -373,8 +373,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
-            ClientResult result = PromoteCandidate(jobId, candidateId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            ClientResult result = this.PromoteCandidate(jobId, candidateId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AgentOptimizationCandidate)result), result.GetRawResponse());
         }
 
         /// <summary> Promotes a candidate to the Foundry agent stored in the parent job's target configuration. Promotion is unavailable when the job omitted target_configuration. Prompt-agent promotion creates a new agent version. Hosted-agent promotion currently records promotion metadata without deploying a new hosted-agent version. </summary>
@@ -389,8 +389,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
-            ClientResult result = await PromoteCandidateAsync(jobId, candidateId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            ClientResult result = await this.PromoteCandidateAsync(jobId, candidateId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AgentOptimizationCandidate)result), result.GetRawResponse());
         }
     }
 }

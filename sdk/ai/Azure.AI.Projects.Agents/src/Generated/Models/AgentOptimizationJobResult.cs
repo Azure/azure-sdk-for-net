@@ -14,7 +14,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentOptimizationJobResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentOptimizationJobResult"/>. </summary>
         /// <param name="tokenUsage"> Aggregate token usage per stage and model. Always present; empty array when no calls were measured. </param>
         /// <param name="latencyMetrics"> Aggregate latency per stage and model. Always present; empty when no server-measured latency is available. </param>
         internal AgentOptimizationJobResult(IEnumerable<AgentOptimizationJobTokenUsage> tokenUsage, IEnumerable<AgentOptimizationJobLatency> latencyMetrics)
@@ -23,7 +23,7 @@ namespace Azure.AI.Projects.Agents
             LatencyMetrics = latencyMetrics.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AgentOptimizationJobResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentOptimizationJobResult"/>. </summary>
         /// <param name="candidateSummary"> Summary of candidates produced by the job. Omitted until candidate processing begins. </param>
         /// <param name="tokenUsage"> Aggregate token usage per stage and model. Always present; empty array when no calls were measured. </param>
         /// <param name="latencyMetrics"> Aggregate latency per stage and model. Always present; empty when no server-measured latency is available. </param>

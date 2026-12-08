@@ -16,7 +16,7 @@ namespace Azure.Data.AI
     /// <summary> The result of an embedding operation. </summary>
     public partial class EmbeddingResult : IJsonModel<EmbeddingResult>
     {
-        /// <summary> Initializes a new instance of <see cref="EmbeddingResult"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="AI.EmbeddingResult"/> for deserialization. </summary>
         internal EmbeddingResult()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.Data.AI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual EmbeddingResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EmbeddingResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EmbeddingResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeEmbeddingResult(document.RootElement, options);
+                        return AI.EmbeddingResult.DeserializeEmbeddingResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(EmbeddingResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AI.EmbeddingResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EmbeddingResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EmbeddingResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureDataAIContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(EmbeddingResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AI.EmbeddingResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<EmbeddingResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<EmbeddingResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EmbeddingResult IPersistableModel<EmbeddingResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        EmbeddingResult IPersistableModel<EmbeddingResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<EmbeddingResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="EmbeddingResult"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AI.EmbeddingResult"/> from. </param>
         public static explicit operator EmbeddingResult(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeEmbeddingResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return AI.EmbeddingResult.DeserializeEmbeddingResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.Data.AI
         void IJsonModel<EmbeddingResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,10 +81,10 @@ namespace Azure.Data.AI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EmbeddingResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EmbeddingResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(EmbeddingResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(AI.EmbeddingResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("model"u8);
             writer.WriteStringValue(Model);
@@ -94,27 +94,27 @@ namespace Azure.Data.AI
             writer.WriteStartArray();
             foreach (EmbeddingItem item in Data)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<EmbeddingItem>(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("usage"u8);
-            writer.WriteObjectValue(Usage, options);
+            writer.WriteObjectValue<EmbeddingUsage>(Usage, options);
             if (Optional.IsCollectionDefined(Warnings))
             {
                 writer.WritePropertyName("warnings"u8);
                 writer.WriteStartArray();
                 foreach (EmbeddingWarning item in Warnings)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<EmbeddingWarning>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(Output))
             {
                 writer.WritePropertyName("output"u8);
-                writer.WriteObjectValue(Output, options);
+                writer.WriteObjectValue<EmbeddingOutput>(Output, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -133,26 +133,26 @@ namespace Azure.Data.AI
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EmbeddingResult IJsonModel<EmbeddingResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        EmbeddingResult IJsonModel<EmbeddingResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual EmbeddingResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EmbeddingResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EmbeddingResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(EmbeddingResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(AI.EmbeddingResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeEmbeddingResult(document.RootElement, options);
+            return AI.EmbeddingResult.DeserializeEmbeddingResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static EmbeddingResult DeserializeEmbeddingResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -192,7 +192,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("warnings"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -206,14 +206,14 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("output"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     output = EmbeddingOutput.DeserializeEmbeddingOutput(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -221,9 +221,9 @@ namespace Azure.Data.AI
             return new EmbeddingResult(
                 model,
                 outputDataKind,
-                data ?? new ChangeTrackingList<EmbeddingItem>(),
+                (data ?? new ChangeTrackingList<EmbeddingItem>()),
                 usage,
-                warnings ?? new ChangeTrackingList<EmbeddingWarning>(),
+                (warnings ?? new ChangeTrackingList<EmbeddingWarning>()),
                 output,
                 additionalBinaryDataProperties);
         }

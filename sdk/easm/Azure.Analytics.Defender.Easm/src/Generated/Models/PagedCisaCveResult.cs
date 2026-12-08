@@ -17,14 +17,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedCisaCveResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.PagedCisaCveResult"/>. </summary>
         /// <param name="value"> The CisaCveResult items on this page. </param>
         internal PagedCisaCveResult(IEnumerable<CisaCveResult> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedCisaCveResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.PagedCisaCveResult"/>. </summary>
         /// <param name="value"> The CisaCveResult items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="totalElements"> The total number of items available in the full result set. </param>

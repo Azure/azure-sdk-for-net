@@ -17,7 +17,7 @@ namespace Azure.AI.Discovery
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DiscoveryEngine"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.DiscoveryEngine"/>. </summary>
         /// <param name="discoveryEngineStatus"> The Discovery Engine status. </param>
         internal DiscoveryEngine(DiscoveryEngineStatus discoveryEngineStatus)
         {
@@ -25,7 +25,7 @@ namespace Azure.AI.Discovery
             Configuration = new ChangeTrackingDictionary<string, BinaryData>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="DiscoveryEngine"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.DiscoveryEngine"/>. </summary>
         /// <param name="discoveryEngineStatus"> The Discovery Engine status. </param>
         /// <param name="systemPrompt"> The system prompt. </param>
         /// <param name="configuration"> The Discovery Engine configuration. </param>

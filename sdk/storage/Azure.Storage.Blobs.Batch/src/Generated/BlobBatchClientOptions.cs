@@ -14,40 +14,40 @@ namespace Azure.Storage.Blobs.Specialized
 {
     internal partial class BlobBatchClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2026_12_06;
+        private const global::Azure.Storage.Blobs.Specialized.BlobBatchClientOptions.ServiceVersion LatestVersion = global::Azure.Storage.Blobs.Specialized.BlobBatchClientOptions.ServiceVersion.V2026_12_06;
 
         /// <summary> Initializes a new instance of BlobBatchClientOptions. </summary>
         /// <param name="version"> The service version. </param>
-        public BlobBatchClientOptions(ServiceVersion version = LatestVersion)
+        public BlobBatchClientOptions(global::Azure.Storage.Blobs.Specialized.BlobBatchClientOptions.ServiceVersion version = LatestVersion)
         {
             Version = version switch
             {
-                ServiceVersion.V2025_11_05 => "2025-11-05",
-                ServiceVersion.V2026_02_06 => "2026-02-06",
-                ServiceVersion.V2026_04_06 => "2026-04-06",
-                ServiceVersion.V2026_06_06 => "2026-06-06",
-                ServiceVersion.V2026_10_06 => "2026-10-06",
-                ServiceVersion.V2026_12_06 => "2026-12-06",
+                global::Azure.Storage.Blobs.Specialized.BlobBatchClientOptions.ServiceVersion.V2025_11_05 => "2025-11-05",
+                global::Azure.Storage.Blobs.Specialized.BlobBatchClientOptions.ServiceVersion.V2026_02_06 => "2026-02-06",
+                global::Azure.Storage.Blobs.Specialized.BlobBatchClientOptions.ServiceVersion.V2026_04_06 => "2026-04-06",
+                global::Azure.Storage.Blobs.Specialized.BlobBatchClientOptions.ServiceVersion.V2026_06_06 => "2026-06-06",
+                global::Azure.Storage.Blobs.Specialized.BlobBatchClientOptions.ServiceVersion.V2026_10_06 => "2026-10-06",
+                global::Azure.Storage.Blobs.Specialized.BlobBatchClientOptions.ServiceVersion.V2026_12_06 => "2026-12-06",
                 _ => throw new NotSupportedException()
             };
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Initializes a new instance of BlobBatchClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal BlobBatchClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2026-12-06";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Gets the Version. </summary>

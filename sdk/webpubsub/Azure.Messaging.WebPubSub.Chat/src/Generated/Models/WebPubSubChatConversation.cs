@@ -17,14 +17,14 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatConversation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatConversation"/>. </summary>
         /// <param name="roomId"> Parent room identifier. </param>
         internal WebPubSubChatConversation(string roomId)
         {
             RoomId = roomId;
         }
 
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatConversation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatConversation"/>. </summary>
         /// <param name="id"> Conversation identifier. </param>
         /// <param name="roomId"> Parent room identifier. </param>
         /// <param name="etag"> The entity tag for this resource. </param>

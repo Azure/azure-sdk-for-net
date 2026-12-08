@@ -17,13 +17,13 @@ namespace Azure.Search.Documents.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AutocompleteResults"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.AutocompleteResults"/>. </summary>
         internal AutocompleteResults()
         {
             Results = new ChangeTrackingList<AutocompleteItem>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AutocompleteResults"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.AutocompleteResults"/>. </summary>
         /// <param name="coverage"> A value indicating the percentage of the index that was considered by the autocomplete request, or null if minimumCoverage was not specified in the request. </param>
         /// <param name="results"> The list of returned Autocompleted items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

@@ -26,8 +26,8 @@ namespace Specs.Azure.Core.Page
 
         string IPersistableModel<ListItemInputBody>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="listItemInputBody"> The <see cref="ListItemInputBody"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ListItemInputBody listItemInputBody) => throw null;
+        /// <param name="listItemInputBody"> The <see cref="ListItemInputBody"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ListItemInputBody listItemInputBody) => throw null;
 
         void IJsonModel<ListItemInputBody>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

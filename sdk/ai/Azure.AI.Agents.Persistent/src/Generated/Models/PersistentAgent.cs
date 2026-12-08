@@ -20,7 +20,7 @@ namespace Azure.AI.Agents.Persistent
         private BinaryData _responseFormat;
         private bool _responseFormatIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="PersistentAgent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.PersistentAgent"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="createdAt"> The Unix timestamp, in seconds, representing when this object was created. </param>
         /// <param name="name"> The name of the agent. </param>
@@ -57,7 +57,7 @@ namespace Azure.AI.Agents.Persistent
             Metadata = metadata;
         }
 
-        /// <summary> Initializes a new instance of <see cref="PersistentAgent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.PersistentAgent"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="object"> The object type, which is always assistant. </param>
         /// <param name="createdAt"> The Unix timestamp, in seconds, representing when this object was created. </param>
@@ -85,7 +85,7 @@ namespace Azure.AI.Agents.Persistent
         internal PersistentAgent(string id, string @object, DateTimeOffset createdAt, string name, string description, string model, string instructions, IReadOnlyList<ToolDefinition> tools, ToolResources toolResources, float? temperature, float? topP, BinaryData responseFormat, IReadOnlyDictionary<string, string> metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             CreatedAt = createdAt;
             Name = name;
             Description = description;

@@ -33,7 +33,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/conversations/", false);
             uri.AppendPath(conversationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -54,19 +54,19 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath("/chat/conversations/", false);
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/messages", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (latestMessageId != null)
+            if ((latestMessageId != null))
             {
                 uri.AppendQuery("latestMessageId", latestMessageId, true);
             }
-            if (earliestMessageId != null)
+            if ((earliestMessageId != null))
             {
                 uri.AppendQuery("earliestMessageId", earliestMessageId, true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
@@ -89,11 +89,11 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.UpdateQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize));
             }
@@ -115,7 +115,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/messages/", false);
             uri.AppendPath(messageId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -123,7 +123,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -140,7 +140,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/messages/", false);
             uri.AppendPath(messageId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -149,7 +149,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             request.Uri = uri;
             request.Method = RequestMethod.Patch;
             request.Headers.SetValue("Content-Type", "application/merge-patch+json");
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -165,15 +165,15 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath("/api/hubs/", false);
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/roles", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
-            if (continuationToken != null)
+            if ((continuationToken != null))
             {
                 uri.AppendQuery("continuationToken", continuationToken, true);
             }
@@ -196,11 +196,11 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.UpdateQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize));
             }
@@ -220,7 +220,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/roles/", false);
             uri.AppendPath(roleName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -240,7 +240,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/roles/", false);
             uri.AppendPath(roleName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -248,7 +248,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -266,7 +266,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/roles/", false);
             uri.AppendPath(roleName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -274,7 +274,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -288,15 +288,15 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath("/api/hubs/", false);
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/rooms", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
-            if (continuationToken != null)
+            if ((continuationToken != null))
             {
                 uri.AppendQuery("continuationToken", continuationToken, true);
             }
@@ -319,11 +319,11 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.UpdateQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize));
             }
@@ -343,7 +343,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/rooms/", false);
             uri.AppendPath(roomId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -351,7 +351,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -369,7 +369,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/rooms/", false);
             uri.AppendPath(roomId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -389,7 +389,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/rooms/", false);
             uri.AppendPath(roomId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -397,7 +397,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -413,15 +413,15 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath("/chat/rooms/", false);
             uri.AppendPath(roomId, true);
             uri.AppendPath("/topics", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
-            if (continuationToken != null)
+            if ((continuationToken != null))
             {
                 uri.AppendQuery("continuationToken", continuationToken, true);
             }
@@ -444,11 +444,11 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.UpdateQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize));
             }
@@ -470,7 +470,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(roomId, true);
             uri.AppendPath("/topics/", false);
             uri.AppendPath(topicId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -478,7 +478,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -498,7 +498,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(roomId, true);
             uri.AppendPath("/topics/", false);
             uri.AppendPath(topicId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -520,7 +520,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(roomId, true);
             uri.AppendPath("/topics/", false);
             uri.AppendPath(topicId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -529,7 +529,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             request.Uri = uri;
             request.Method = RequestMethod.Patch;
             request.Headers.SetValue("Content-Type", "application/merge-patch+json");
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -548,7 +548,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(roomId, true);
             uri.AppendPath("/topics/", false);
             uri.AppendPath(topicId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -556,7 +556,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -572,15 +572,15 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath("/chat/rooms/", false);
             uri.AppendPath(roomId, true);
             uri.AppendPath("/members", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
-            if (continuationToken != null)
+            if ((continuationToken != null))
             {
                 uri.AppendQuery("continuationToken", continuationToken, true);
             }
@@ -603,11 +603,11 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.UpdateQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize));
             }
@@ -629,7 +629,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(roomId, true);
             uri.AppendPath("/members/", false);
             uri.AppendPath(userId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -637,7 +637,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -657,7 +657,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(roomId, true);
             uri.AppendPath("/members/", false);
             uri.AppendPath(userId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -665,7 +665,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -679,15 +679,15 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath("/api/hubs/", false);
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/users", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
-            if (continuationToken != null)
+            if ((continuationToken != null))
             {
                 uri.AppendQuery("continuationToken", continuationToken, true);
             }
@@ -710,11 +710,11 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.UpdateQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize));
             }
@@ -734,7 +734,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/users/", false);
             uri.AppendPath(userId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -754,7 +754,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/users/", false);
             uri.AppendPath(userId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -762,7 +762,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -780,7 +780,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath(_hub, true);
             uri.AppendPath("/chat/users/", false);
             uri.AppendPath(userId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -788,7 +788,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -804,15 +804,15 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath("/chat/users/", false);
             uri.AppendPath(userId, true);
             uri.AppendPath("/rooms", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
-            if (continuationToken != null)
+            if ((continuationToken != null))
             {
                 uri.AppendQuery("continuationToken", continuationToken, true);
             }
@@ -835,11 +835,11 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.UpdateQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize));
             }
@@ -858,18 +858,18 @@ namespace Azure.Messaging.WebPubSub.Chat
             uri.AppendPath("/api/hubs/", false);
             uri.AppendPath(_hub, true);
             uri.AppendPath("/:generateToken", false);
-            if (userId != null)
+            if ((userId != null))
             {
                 uri.AppendQuery("userId", userId, true);
             }
-            if (role != null && !(role is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((role != null) && !((role is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in role)
                 {
                     uri.AppendQuery("role", @param, true);
                 }
             }
-            if (minutesToExpire != null)
+            if ((minutesToExpire != null))
             {
                 uri.AppendQuery("minutesToExpire", TypeFormatters.ConvertToString(minutesToExpire), true);
             }

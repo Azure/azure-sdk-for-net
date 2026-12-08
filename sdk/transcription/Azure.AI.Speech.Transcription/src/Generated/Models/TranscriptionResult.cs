@@ -14,7 +14,7 @@ namespace Azure.AI.Speech.Transcription
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TranscriptionResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Transcription.TranscriptionResult"/>. </summary>
         /// <param name="durationMilliseconds"> The duration of the audio in milliseconds. </param>
         /// <param name="combinedPhrases"> The full transcript for each channel. </param>
         /// <param name="phrases"> The transcription results segmented into phrases. </param>
@@ -25,7 +25,7 @@ namespace Azure.AI.Speech.Transcription
             Phrases = phrases.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TranscriptionResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Transcription.TranscriptionResult"/>. </summary>
         /// <param name="durationMilliseconds"> The duration of the audio in milliseconds. </param>
         /// <param name="combinedPhrases"> The full transcript for each channel. </param>
         /// <param name="phrases"> The transcription results segmented into phrases. </param>

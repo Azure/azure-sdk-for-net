@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace AzureExampleBasicClient
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class AzureExampleClientSettings : ClientSettings
     {
         public Uri Endpoint

@@ -27,8 +27,8 @@ namespace Encode.Bytes
 
         string IPersistableModel<DefaultBytesProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="defaultBytesProperty"> The <see cref="DefaultBytesProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(DefaultBytesProperty defaultBytesProperty) => throw null;
+        /// <param name="defaultBytesProperty"> The <see cref="Bytes.DefaultBytesProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(DefaultBytesProperty defaultBytesProperty) => throw null;
 
         public static explicit operator DefaultBytesProperty(Response response) => throw null;
 

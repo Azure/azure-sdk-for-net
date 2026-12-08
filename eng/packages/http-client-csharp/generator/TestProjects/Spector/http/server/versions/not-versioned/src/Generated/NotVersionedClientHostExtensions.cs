@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Server.Versions.NotVersioned
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class NotVersionedClientHostExtensions
     {
         public static IClientBuilder AddNotVersionedClient(this IHostApplicationBuilder host, string sectionName) => throw null;

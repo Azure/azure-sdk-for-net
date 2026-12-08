@@ -16,20 +16,20 @@ namespace Azure.AI.Agents.Persistent
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="InternalFileListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.InternalFileListResult"/>. </summary>
         /// <param name="data"> The files returned for the request. </param>
         internal InternalFileListResult(IEnumerable<PersistentAgentFileInfo> data)
         {
             Data = data.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="InternalFileListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.InternalFileListResult"/>. </summary>
         /// <param name="object"> The object type, which is always 'list'. </param>
         /// <param name="data"> The files returned for the request. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal InternalFileListResult(string @object, IList<PersistentAgentFileInfo> data, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Object = @object;
+            this.Object = @object;
             Data = data;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }

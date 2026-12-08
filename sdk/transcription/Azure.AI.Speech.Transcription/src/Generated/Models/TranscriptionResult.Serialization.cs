@@ -13,7 +13,7 @@ namespace Azure.AI.Speech.Transcription
     /// <summary> The result of the transcribe operation. </summary>
     public partial class TranscriptionResult : IJsonModel<TranscriptionResult>
     {
-        /// <summary> Initializes a new instance of <see cref="TranscriptionResult"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Transcription.TranscriptionResult"/> for deserialization. </summary>
         internal TranscriptionResult()
         {
         }
@@ -22,48 +22,48 @@ namespace Azure.AI.Speech.Transcription
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TranscriptionResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TranscriptionResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TranscriptionResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTranscriptionResult(document.RootElement, options);
+                        return Transcription.TranscriptionResult.DeserializeTranscriptionResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(TranscriptionResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Transcription.TranscriptionResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TranscriptionResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TranscriptionResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAISpeechTranscriptionContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(TranscriptionResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Transcription.TranscriptionResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TranscriptionResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TranscriptionResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TranscriptionResult IPersistableModel<TranscriptionResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        TranscriptionResult IPersistableModel<TranscriptionResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TranscriptionResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="TranscriptionResult"/> from. </param>
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="Transcription.TranscriptionResult"/> from. </param>
         public static explicit operator TranscriptionResult(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeTranscriptionResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Transcription.TranscriptionResult.DeserializeTranscriptionResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -71,7 +71,7 @@ namespace Azure.AI.Speech.Transcription
         void IJsonModel<TranscriptionResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -79,10 +79,10 @@ namespace Azure.AI.Speech.Transcription
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TranscriptionResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TranscriptionResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(TranscriptionResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Transcription.TranscriptionResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("durationMilliseconds"u8);
             writer.WriteNumberValue(DurationMilliseconds);
@@ -90,17 +90,17 @@ namespace Azure.AI.Speech.Transcription
             writer.WriteStartArray();
             foreach (ChannelCombinedPhrases item in CombinedPhrases)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<ChannelCombinedPhrases>(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("phrases"u8);
             writer.WriteStartArray();
             foreach (TranscribedPhrase item in Phrases)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<TranscribedPhrase>(item, options);
             }
             writer.WriteEndArray();
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -119,26 +119,26 @@ namespace Azure.AI.Speech.Transcription
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TranscriptionResult IJsonModel<TranscriptionResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        TranscriptionResult IJsonModel<TranscriptionResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TranscriptionResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TranscriptionResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TranscriptionResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(TranscriptionResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Transcription.TranscriptionResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTranscriptionResult(document.RootElement, options);
+            return Transcription.TranscriptionResult.DeserializeTranscriptionResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TranscriptionResult DeserializeTranscriptionResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -173,12 +173,12 @@ namespace Azure.AI.Speech.Transcription
                     phrases = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TranscriptionResult(durationMilliseconds, combinedPhrases ?? new ChangeTrackingList<ChannelCombinedPhrases>(), phrases ?? new ChangeTrackingList<TranscribedPhrase>(), additionalBinaryDataProperties);
+            return new TranscriptionResult(durationMilliseconds, (combinedPhrases ?? new ChangeTrackingList<ChannelCombinedPhrases>()), (phrases ?? new ChangeTrackingList<TranscribedPhrase>()), additionalBinaryDataProperties);
         }
     }
 }

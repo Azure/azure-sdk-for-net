@@ -19,12 +19,12 @@ namespace Azure.Security.KeyVault.Administration.Models
         private DateTimeOffset? _endsOn;
         private bool _endsOnIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="FullBackupDetailsInternal"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.FullBackupDetailsInternal"/>. </summary>
         internal FullBackupDetailsInternal()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="FullBackupDetailsInternal"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.FullBackupDetailsInternal"/>. </summary>
         /// <param name="status"> Status of the backup operation. </param>
         /// <param name="statusDetails"> The status details of backup operation. </param>
         /// <param name="error"> Error encountered, if any, during the full backup operation. </param>

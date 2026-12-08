@@ -16,13 +16,13 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="CertificatePolicyBundle"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.CertificatePolicyBundle"/>. </summary>
         public CertificatePolicyBundle()
         {
             LifetimeActions = new ChangeTrackingList<LifetimeActionBundle>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="CertificatePolicyBundle"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.CertificatePolicyBundle"/>. </summary>
         /// <param name="id"> The certificate id. </param>
         /// <param name="keyProperties"> Properties of the key backing a certificate. </param>
         /// <param name="secretProperties"> Properties of the secret backing a certificate. </param>

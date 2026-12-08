@@ -16,7 +16,7 @@ namespace Azure.Communication.JobRouter
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="RouterQueueStatistics"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.RouterQueueStatistics"/>. </summary>
         /// <param name="queueId"> Id of the queue these details are about. </param>
         /// <param name="length"> Length of the queue: total number of enqueued jobs. </param>
         internal RouterQueueStatistics(string queueId, int length)
@@ -26,7 +26,7 @@ namespace Azure.Communication.JobRouter
             EstimatedWaitTimes = new ChangeTrackingDictionary<int, TimeSpan>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="RouterQueueStatistics"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.RouterQueueStatistics"/>. </summary>
         /// <param name="queueId"> Id of the queue these details are about. </param>
         /// <param name="length"> Length of the queue: total number of enqueued jobs. </param>
         /// <param name="estimatedWaitTimes"> The estimated wait time of this queue rounded up to the nearest minute, grouped by job priority. </param>

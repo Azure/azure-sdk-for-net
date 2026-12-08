@@ -27,8 +27,8 @@ namespace _Type.Property.AdditionalProperties
 
         string IPersistableModel<IsFloatAdditionalProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="isFloatAdditionalProperties"> The <see cref="IsFloatAdditionalProperties"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(IsFloatAdditionalProperties isFloatAdditionalProperties) => throw null;
+        /// <param name="isFloatAdditionalProperties"> The <see cref="global::_Type.Property.AdditionalProperties.IsFloatAdditionalProperties"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(IsFloatAdditionalProperties isFloatAdditionalProperties) => throw null;
 
         public static explicit operator IsFloatAdditionalProperties(Response response) => throw null;
 

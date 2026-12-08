@@ -33,7 +33,7 @@ namespace Azure.Communication.Messages
             options ??= new CommunicationMessagesClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -47,8 +47,8 @@ namespace Azure.Communication.Messages
 
         /// <summary> Initializes a new instance of MessageTemplateClient from a <see cref="MessageTemplateClientSettings"/>. </summary>
         /// <param name="settings"> The settings for MessageTemplateClient. </param>
-        [Experimental("SCME0002")]
-        public MessageTemplateClient(MessageTemplateClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public MessageTemplateClient(MessageTemplateClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -73,7 +73,7 @@ namespace Azure.Communication.Messages
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetTemplates(Guid channelId, int? maxpagesize, RequestContext context)
         {
-            return new GetTemplatesCollectionResult(this, channelId, maxpagesize, context, "MessageTemplateClient.GetTemplates");
+            return new global::Azure.Communication.Messages.MessageTemplateClient.GetTemplatesCollectionResult(this, channelId, maxpagesize, context, "MessageTemplateClient.GetTemplates");
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.Communication.Messages
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetTemplatesAsync(Guid channelId, int? maxpagesize, RequestContext context)
         {
-            return new GetTemplatesAsyncCollectionResult(this, channelId, maxpagesize, context, "MessageTemplateClient.GetTemplates");
+            return new global::Azure.Communication.Messages.MessageTemplateClient.GetTemplatesAsyncCollectionResult(this, channelId, maxpagesize, context, "MessageTemplateClient.GetTemplates");
         }
 
         /// <summary> List all templates for given Azure Communication Services channel. </summary>
@@ -101,7 +101,7 @@ namespace Azure.Communication.Messages
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<MessageTemplateItem> GetTemplates(Guid channelId, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetTemplatesCollectionResultOfT(this, channelId, maxpagesize, cancellationToken.ToRequestContext(), "MessageTemplateClient.GetTemplates");
+            return new global::Azure.Communication.Messages.MessageTemplateClient.GetTemplatesCollectionResultOfT(this, channelId, maxpagesize, cancellationToken.ToRequestContext(), "MessageTemplateClient.GetTemplates");
         }
 
         /// <summary> List all templates for given Azure Communication Services channel. </summary>
@@ -111,7 +111,7 @@ namespace Azure.Communication.Messages
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<MessageTemplateItem> GetTemplatesAsync(Guid channelId, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetTemplatesAsyncCollectionResultOfT(this, channelId, maxpagesize, cancellationToken.ToRequestContext(), "MessageTemplateClient.GetTemplates");
+            return new global::Azure.Communication.Messages.MessageTemplateClient.GetTemplatesAsyncCollectionResultOfT(this, channelId, maxpagesize, cancellationToken.ToRequestContext(), "MessageTemplateClient.GetTemplates");
         }
     }
 }

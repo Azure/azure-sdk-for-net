@@ -20,47 +20,47 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CertificatePolicyBundle PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CertificatePolicyBundle>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CertificatePolicyBundle>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCertificatePolicyBundle(document.RootElement, options);
+                        return Models.CertificatePolicyBundle.DeserializeCertificatePolicyBundle(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(CertificatePolicyBundle)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.CertificatePolicyBundle)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CertificatePolicyBundle>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CertificatePolicyBundle>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureSecurityKeyVaultCertificatesContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(CertificatePolicyBundle)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.CertificatePolicyBundle)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CertificatePolicyBundle>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CertificatePolicyBundle>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CertificatePolicyBundle IPersistableModel<CertificatePolicyBundle>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        CertificatePolicyBundle IPersistableModel<CertificatePolicyBundle>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CertificatePolicyBundle>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CertificatePolicyBundle"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.CertificatePolicyBundle"/> from. </param>
         public static explicit operator CertificatePolicyBundle(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeCertificatePolicyBundle(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Models.CertificatePolicyBundle.DeserializeCertificatePolicyBundle(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -68,7 +68,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
         void IJsonModel<CertificatePolicyBundle>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -76,12 +76,12 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CertificatePolicyBundle>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CertificatePolicyBundle>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(CertificatePolicyBundle)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.CertificatePolicyBundle)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(Id))
+            if (((options.Format != "W") && Optional.IsDefined(Id)))
             {
                 writer.WritePropertyName("id"u8);
                 writer.WriteStringValue(Id);
@@ -89,17 +89,17 @@ namespace Azure.Security.KeyVault.Certificates.Models
             if (Optional.IsDefined(KeyProperties))
             {
                 writer.WritePropertyName("key_props"u8);
-                writer.WriteObjectValue(KeyProperties, options);
+                writer.WriteObjectValue<KeyProperties>(KeyProperties, options);
             }
             if (Optional.IsDefined(SecretProperties))
             {
                 writer.WritePropertyName("secret_props"u8);
-                writer.WriteObjectValue(SecretProperties, options);
+                writer.WriteObjectValue<SecretProperties>(SecretProperties, options);
             }
             if (Optional.IsDefined(X509CertificateProperties))
             {
                 writer.WritePropertyName("x509_props"u8);
-                writer.WriteObjectValue(X509CertificateProperties, options);
+                writer.WriteObjectValue<X509CertificateProperties>(X509CertificateProperties, options);
             }
             if (Optional.IsCollectionDefined(LifetimeActions))
             {
@@ -107,26 +107,26 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 writer.WriteStartArray();
                 foreach (LifetimeActionBundle item in LifetimeActions)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<LifetimeActionBundle>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(IssuerParameters))
             {
                 writer.WritePropertyName("issuer"u8);
-                writer.WriteObjectValue(IssuerParameters, options);
+                writer.WriteObjectValue<IssuerParametersBundle>(IssuerParameters, options);
             }
             if (Optional.IsDefined(Attributes))
             {
                 writer.WritePropertyName("attributes"u8);
-                writer.WriteObjectValue(Attributes, options);
+                writer.WriteObjectValue<CertificateAttributesBundle>(Attributes, options);
             }
             if (Optional.IsDefined(PlatformManaged))
             {
                 writer.WritePropertyName("platformManaged"u8);
-                writer.WriteObjectValue(PlatformManaged, options);
+                writer.WriteObjectValue<PlatformManaged>(PlatformManaged, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -145,26 +145,26 @@ namespace Azure.Security.KeyVault.Certificates.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CertificatePolicyBundle IJsonModel<CertificatePolicyBundle>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        CertificatePolicyBundle IJsonModel<CertificatePolicyBundle>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CertificatePolicyBundle JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CertificatePolicyBundle>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CertificatePolicyBundle>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(CertificatePolicyBundle)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.CertificatePolicyBundle)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCertificatePolicyBundle(document.RootElement, options);
+            return Models.CertificatePolicyBundle.DeserializeCertificatePolicyBundle(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static CertificatePolicyBundle DeserializeCertificatePolicyBundle(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -186,7 +186,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 if (prop.NameEquals("key_props"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -195,7 +195,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 if (prop.NameEquals("secret_props"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -204,7 +204,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 if (prop.NameEquals("x509_props"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -213,7 +213,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 if (prop.NameEquals("lifetime_actions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -227,7 +227,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 if (prop.NameEquals("issuer"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -236,7 +236,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 if (prop.NameEquals("attributes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -245,14 +245,14 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 if (prop.NameEquals("platformManaged"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     platformManaged = PlatformManaged.DeserializePlatformManaged(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -262,7 +262,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 keyProperties,
                 secretProperties,
                 x509CertificateProperties,
-                lifetimeActions ?? new ChangeTrackingList<LifetimeActionBundle>(),
+                (lifetimeActions ?? new ChangeTrackingList<LifetimeActionBundle>()),
                 issuerParameters,
                 attributes,
                 platformManaged,

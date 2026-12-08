@@ -17,7 +17,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeBaseRetrievalResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.KnowledgeBaseRetrievalResponse"/>. </summary>
         internal KnowledgeBaseRetrievalResponse()
         {
             Response = new ChangeTrackingList<KnowledgeBaseMessage>();
@@ -25,7 +25,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             References = new ChangeTrackingList<KnowledgeBaseReference>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeBaseRetrievalResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.KnowledgeBaseRetrievalResponse"/>. </summary>
         /// <param name="response"> The response messages. </param>
         /// <param name="activity"> The activity records for tracking progress and billing implications. </param>
         /// <param name="references"> The references for the retrieval data used in the response. </param>

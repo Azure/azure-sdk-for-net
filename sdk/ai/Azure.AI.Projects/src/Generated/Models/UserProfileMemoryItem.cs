@@ -9,8 +9,8 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> A memory item specifically containing user profile information extracted from conversations, such as preferences, interests, and personal details. </summary>
-    [Experimental("AAIP001")]
-    public partial class UserProfileMemoryItem : MemoryItem
+    [ExperimentalAttribute("AAIP001")]
+    public partial class UserProfileMemoryItem : Memory.MemoryItem
     {
         /// <summary> Initializes a new instance of <see cref="UserProfileMemoryItem"/>. </summary>
         /// <param name="memoryId"> The unique ID of the memory item. </param>

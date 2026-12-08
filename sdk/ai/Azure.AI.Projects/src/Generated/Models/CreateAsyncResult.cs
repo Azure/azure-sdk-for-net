@@ -15,12 +15,12 @@ namespace Azure.AI.Projects
         private Uri _operationResult;
         private bool _operationResultIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="CreateAsyncResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.CreateAsyncResult"/>. </summary>
         internal CreateAsyncResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="CreateAsyncResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.CreateAsyncResult"/>. </summary>
         /// <param name="location"> URL to poll for operation status. </param>
         /// <param name="operationResult"> URL to the operation result, or null if the operation is still in progress. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

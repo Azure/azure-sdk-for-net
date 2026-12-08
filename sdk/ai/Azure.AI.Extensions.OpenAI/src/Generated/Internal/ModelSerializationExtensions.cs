@@ -68,7 +68,7 @@ namespace Azure.AI.Extensions.OpenAI
 
         public static byte[] GetBytesFromBase64(this JsonElement element, string format)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -83,7 +83,7 @@ namespace Azure.AI.Extensions.OpenAI
 
         public static DateTimeOffset GetDateTimeOffset(this JsonElement element, string format) => format switch
         {
-            "U" when element.ValueKind == JsonValueKind.Number => DateTimeOffset.FromUnixTimeSeconds(element.GetInt64()),
+            "U" when (element.ValueKind == JsonValueKind.Number) => DateTimeOffset.FromUnixTimeSeconds(element.GetInt64()),
             _ => TypeFormatters.ParseDateTimeOffset(element.GetString(), format)
         };
 
@@ -91,10 +91,10 @@ namespace Azure.AI.Extensions.OpenAI
 
         public static char GetChar(this JsonElement element)
         {
-            if (element.ValueKind == JsonValueKind.String)
+            if ((element.ValueKind == JsonValueKind.String))
             {
                 string text = element.GetString();
-                if (text == null || text.Length != 1)
+                if (((text == null) || (text.Length != 1)))
                 {
                     throw new NotSupportedException($"Cannot convert \"{text}\" to a char");
                 }
@@ -106,7 +106,7 @@ namespace Azure.AI.Extensions.OpenAI
             }
         }
 
-        [Conditional("DEBUG")]
+        [ConditionalAttribute("DEBUG")]
         public static void ThrowNonNullablePropertyIsNull(this JsonProperty @property)
         {
             throw new JsonException($"A property '{@property.Name}' defined as non-nullable but received as null from the service. This exception only happens in DEBUG builds of the library and would be ignored in the release build");
@@ -115,7 +115,7 @@ namespace Azure.AI.Extensions.OpenAI
         public static string GetRequiredString(this JsonElement element)
         {
             string value = element.GetString();
-            if (value == null)
+            if ((value == null))
             {
                 throw new InvalidOperationException($"The requested operation requires an element of type 'String', but the target element has type '{element.ValueKind}'.");
             }
@@ -144,7 +144,7 @@ namespace Azure.AI.Extensions.OpenAI
 
         public static void WriteBase64StringValue(this Utf8JsonWriter writer, byte[] value, string format)
         {
-            if (value == null)
+            if ((value == null))
             {
                 writer.WriteNullValue();
                 return;
@@ -164,7 +164,7 @@ namespace Azure.AI.Extensions.OpenAI
 
         public static void WriteBase64StringValue(this Utf8JsonWriter writer, BinaryData value, string format)
         {
-            if (value == null)
+            if ((value == null))
             {
                 writer.WriteNullValue();
                 return;
@@ -186,25 +186,25 @@ namespace Azure.AI.Extensions.OpenAI
         {
             byte[] encoded = new byte[Base64.GetMaxEncodedToUtf8Length(source.Length)];
             OperationStatus status = Base64.EncodeToUtf8(source, encoded, out int bytesConsumed, out int bytesWritten);
-            if (status != OperationStatus.Done || bytesConsumed != source.Length)
+            if (((status != OperationStatus.Done) || (bytesConsumed != source.Length)))
             {
                 throw new InvalidOperationException("Base64Url encoding did not complete.");
             }
-            for (int index = 0; index < bytesWritten; index++)
+            for (int index = 0; (index < bytesWritten); index++)
             {
-                if (encoded[index] == (byte)'+')
+                if ((encoded[index] == ((byte)'+')))
                 {
-                    encoded[index] = (byte)'-';
+                    encoded[index] = ((byte)'-');
                 }
                 else
                 {
-                    if (encoded[index] == (byte)'/')
+                    if ((encoded[index] == ((byte)'/')))
                     {
-                        encoded[index] = (byte)'_';
+                        encoded[index] = ((byte)'_');
                     }
                     else
                     {
-                        if (encoded[index] == (byte)'=')
+                        if ((encoded[index] == ((byte)'=')))
                         {
                             bytesWritten = index;
                             break;
@@ -217,14 +217,14 @@ namespace Azure.AI.Extensions.OpenAI
 
         public static void WriteNumberValue(this Utf8JsonWriter writer, DateTimeOffset value, string format)
         {
-            if (format != "U")
+            if ((format != "U"))
             {
                 throw new ArgumentOutOfRangeException(nameof(format), "Only 'U' format is supported when writing a DateTimeOffset as a Number.");
             }
             writer.WriteNumberValue(value.ToUnixTimeSeconds());
         }
 
-        public static void WriteObjectValue<T>(this Utf8JsonWriter writer, T value, ModelReaderWriterOptions options = null)
+        public static void WriteObjectValue<T>(this Utf8JsonWriter writer, T value, ModelReaderWriterOptions options = ((ModelReaderWriterOptions)null))
         {
             switch (value)
             {
@@ -232,7 +232,7 @@ namespace Azure.AI.Extensions.OpenAI
                     writer.WriteNullValue();
                     break;
                 case IJsonModel<T> jsonModel:
-                    jsonModel.Write(writer, options ?? WireOptions);
+                    jsonModel.Write(writer, (options ?? ModelSerializationExtensions.WireOptions));
                     break;
                 case byte[] bytes:
                     writer.WriteBase64StringValue(bytes);
@@ -317,7 +317,7 @@ namespace Azure.AI.Extensions.OpenAI
             }
         }
 
-        public static void WriteObjectValue(this Utf8JsonWriter writer, object value, ModelReaderWriterOptions options = null)
+        public static void WriteObjectValue(this Utf8JsonWriter writer, object value, ModelReaderWriterOptions options = ((ModelReaderWriterOptions)null))
         {
             writer.WriteObjectValue<object>(value, options);
         }
@@ -334,36 +334,36 @@ namespace Azure.AI.Extensions.OpenAI
         public static ReadOnlySpan<byte> SliceToStartOfPropertyName(this ReadOnlySpan<byte> jsonPath)
         {
             ReadOnlySpan<byte> local = jsonPath;
-            if (local.Length < 3)
+            if ((local.Length < 3))
             {
                 return ReadOnlySpan<byte>.Empty;
             }
-            if (local[0] != '$')
+            if ((local[0] != '$'))
             {
                 return ReadOnlySpan<byte>.Empty;
             }
-            if (local[1] == '.')
+            if ((local[1] == '.'))
             {
                 return local.Slice(2);
             }
-            return local.Length >= 4 && local[1] == '[' && (local[2] == '\'' || local[2] == '"') ? local.Slice(3) : ReadOnlySpan<byte>.Empty;
+            return (((local.Length >= 4) && (local[1] == '[')) && ((local[2] == '\'') || (local[2] == '"'))) ? local.Slice(3) : ReadOnlySpan<byte>.Empty;
         }
 
         public static string GetFirstPropertyName(this ReadOnlySpan<byte> jsonPath, out int bytesConsumed)
         {
             ReadOnlySpan<byte> local = jsonPath;
-            for (bytesConsumed = 0; bytesConsumed < local.Length; bytesConsumed++)
+            for (bytesConsumed = 0; (bytesConsumed < local.Length); bytesConsumed++)
             {
                 byte current = local[bytesConsumed];
-                if (current == '.')
+                if ((current == '.'))
                 {
                     break;
                 }
                 else
                 {
-                    if (current == '\'' || current == '"')
+                    if (((current == '\'') || (current == '"')))
                     {
-                        if (bytesConsumed + 1 < local.Length && local[bytesConsumed + 1] == ']')
+                        if ((((bytesConsumed + 1) < local.Length) && (local[(bytesConsumed + 1)] == ']')))
                         {
                             break;
                         }
@@ -377,7 +377,7 @@ namespace Azure.AI.Extensions.OpenAI
 #else
             key = Encoding.UTF8.GetString(local.Slice(0, bytesConsumed).ToArray());
 #endif
-            bytesConsumed += jsonPath.Length - local.Length;
+            bytesConsumed += (jsonPath.Length - local.Length);
             return key;
         }
 
@@ -386,24 +386,24 @@ namespace Azure.AI.Extensions.OpenAI
             index = -1;
             bytesConsumed = 0;
 
-            if (indexSlice.IsEmpty || indexSlice[0] != '[')
+            if ((indexSlice.IsEmpty || (indexSlice[0] != '[')))
             {
                 return false;
             }
 
             indexSlice = indexSlice.Slice(1);
-            if (indexSlice.IsEmpty || indexSlice[0] == '-')
+            if ((indexSlice.IsEmpty || (indexSlice[0] == '-')))
             {
                 return false;
             }
 
-            int indexEnd = indexSlice.Slice(1).IndexOf((byte)']');
-            if (indexEnd < 0)
+            int indexEnd = indexSlice.Slice(1).IndexOf(((byte)']'));
+            if ((indexEnd < 0))
             {
                 return false;
             }
 
-            if (!Utf8Parser.TryParse(indexSlice.Slice(0, indexEnd + 1), out index, out bytesConsumed))
+            if (!Utf8Parser.TryParse(indexSlice.Slice(0, (indexEnd + 1)), out index, out bytesConsumed))
             {
                 return false;
             }
@@ -414,17 +414,17 @@ namespace Azure.AI.Extensions.OpenAI
 
         public static ReadOnlySpan<byte> GetRemainder(this ReadOnlySpan<byte> jsonPath, int index)
         {
-            return index >= jsonPath.Length ? ReadOnlySpan<byte>.Empty : jsonPath[index] == '.' ? jsonPath.Slice(index) : jsonPath.Slice(index + 2);
+            return (index >= jsonPath.Length) ? ReadOnlySpan<byte>.Empty : (jsonPath[index] == '.') ? jsonPath.Slice(index) : jsonPath.Slice((index + 2));
         }
 
         public static byte[] GetJsonPatchPath(this JsonProperty @property)
         {
             string name = @property.Name;
-            if (name.Length == 0 || name.IndexOf('[') >= 0 || name.IndexOf(']') >= 0)
+            if ((((name.Length == 0) || (name.IndexOf('[') >= 0)) || (name.IndexOf(']') >= 0)))
             {
                 return [.. "$."u8, .. Encoding.UTF8.GetBytes(name)];
             }
-            if (name[0] == '$' && name.IndexOf('.') < 0)
+            if (((name[0] == '$') && (name.IndexOf('.') < 0)))
             {
                 return [.. "$."u8, .. Encoding.UTF8.GetBytes(name)];
             }

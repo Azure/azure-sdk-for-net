@@ -16,14 +16,14 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AutoScaleRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.AutoScaleRun"/>. </summary>
         /// <param name="timestamp"> The time at which the autoscale formula was last evaluated. </param>
         internal AutoScaleRun(DateTimeOffset timestamp)
         {
             Timestamp = timestamp;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AutoScaleRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.AutoScaleRun"/>. </summary>
         /// <param name="timestamp"> The time at which the autoscale formula was last evaluated. </param>
         /// <param name="results"> The final values of all variables used in the evaluation of the autoscale formula. Each variable value is returned in the form $variable=value, and variables are separated by semicolons. </param>
         /// <param name="error"> Details of the error encountered evaluating the autoscale formula on the Pool, if the evaluation was unsuccessful. </param>

@@ -66,7 +66,7 @@ namespace Azure.Template
             {
                 Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
-                using HttpMessage message = CreateGetWidgetRequest(widgetName, context);
+                using HttpMessage message = this.CreateGetWidgetRequest(widgetName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -98,7 +98,7 @@ namespace Azure.Template
             {
                 Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
-                using HttpMessage message = CreateGetWidgetRequest(widgetName, context);
+                using HttpMessage message = this.CreateGetWidgetRequest(widgetName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -118,8 +118,8 @@ namespace Azure.Template
         {
             Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
-            Response result = GetWidget(widgetName, cancellationToken.ToRequestContext());
-            return Response.FromValue((WidgetSuite)result, result);
+            Response result = this.GetWidget(widgetName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((WidgetSuite)result), result);
         }
 
         /// <summary> Fetch a Widget by name. </summary>
@@ -132,8 +132,8 @@ namespace Azure.Template
         {
             Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
-            Response result = await GetWidgetAsync(widgetName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WidgetSuite)result, result);
+            Response result = await this.GetWidgetAsync(widgetName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((WidgetSuite)result), result);
         }
 
         /// <summary>
@@ -160,7 +160,7 @@ namespace Azure.Template
                 Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetWidgetOperationStatusRequest(widgetName, operationId, context);
+                using HttpMessage message = this.CreateGetWidgetOperationStatusRequest(widgetName, operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -194,7 +194,7 @@ namespace Azure.Template
                 Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetWidgetOperationStatusRequest(widgetName, operationId, context);
+                using HttpMessage message = this.CreateGetWidgetOperationStatusRequest(widgetName, operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -216,8 +216,8 @@ namespace Azure.Template
             Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = GetWidgetOperationStatus(widgetName, operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ResourceOperationStatusWidgetSuiteWidgetSuiteError)result, result);
+            Response result = this.GetWidgetOperationStatus(widgetName, operationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ResourceOperationStatusWidgetSuiteWidgetSuiteError)result), result);
         }
 
         /// <summary> Gets status of a Widget operation. </summary>
@@ -232,8 +232,8 @@ namespace Azure.Template
             Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = await GetWidgetOperationStatusAsync(widgetName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ResourceOperationStatusWidgetSuiteWidgetSuiteError)result, result);
+            Response result = await this.GetWidgetOperationStatusAsync(widgetName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ResourceOperationStatusWidgetSuiteWidgetSuiteError)result), result);
         }
 
         /// <summary> Creates or updates a Widget asynchronously. </summary>
@@ -253,7 +253,7 @@ namespace Azure.Template
                 Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateWidgetRequest(widgetName, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateWidgetRequest(widgetName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "AzureWidgets.CreateOrUpdateWidget", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -280,7 +280,7 @@ namespace Azure.Template
                 Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateWidgetRequest(widgetName, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateWidgetRequest(widgetName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "AzureWidgets.CreateOrUpdateWidget", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -305,7 +305,7 @@ namespace Azure.Template
             {
                 Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
-                using HttpMessage message = CreateDeleteWidgetRequest(widgetName, context);
+                using HttpMessage message = this.CreateDeleteWidgetRequest(widgetName, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "AzureWidgets.DeleteWidget", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -330,7 +330,7 @@ namespace Azure.Template
             {
                 Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
-                using HttpMessage message = CreateDeleteWidgetRequest(widgetName, context);
+                using HttpMessage message = this.CreateDeleteWidgetRequest(widgetName, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "AzureWidgets.DeleteWidget", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -350,7 +350,7 @@ namespace Azure.Template
         {
             Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
-            Operation<BinaryData> result = DeleteWidget(waitUntil, widgetName, cancellationToken.ToRequestContext());
+            Operation<BinaryData> result = this.DeleteWidget(waitUntil, widgetName, cancellationToken.ToRequestContext());
             return ProtocolOperationHelpers.Convert(result, response => WidgetSuite.FromLroResponse(response), ClientDiagnostics, "AzureWidgets.DeleteWidget");
         }
 
@@ -364,7 +364,7 @@ namespace Azure.Template
         {
             Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
-            Operation<BinaryData> result = await DeleteWidgetAsync(waitUntil, widgetName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Operation<BinaryData> result = await this.DeleteWidgetAsync(waitUntil, widgetName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return ProtocolOperationHelpers.Convert(result, response => WidgetSuite.FromLroResponse(response), ClientDiagnostics, "AzureWidgets.DeleteWidget");
         }
 
@@ -381,7 +381,7 @@ namespace Azure.Template
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWidgets(RequestContext context)
         {
-            return new GetWidgetsCollectionResult(this, context, "AzureWidgets.GetWidgets");
+            return new global::Azure.Template.AzureWidgets.GetWidgetsCollectionResult(this, context, "AzureWidgets.GetWidgets");
         }
 
         /// <summary>
@@ -397,7 +397,7 @@ namespace Azure.Template
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWidgetsAsync(RequestContext context)
         {
-            return new GetWidgetsAsyncCollectionResult(this, context, "AzureWidgets.GetWidgets");
+            return new global::Azure.Template.AzureWidgets.GetWidgetsAsyncCollectionResult(this, context, "AzureWidgets.GetWidgets");
         }
 
         /// <summary> List Widget resources. </summary>
@@ -405,7 +405,7 @@ namespace Azure.Template
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<WidgetSuite> GetWidgets(CancellationToken cancellationToken = default)
         {
-            return new GetWidgetsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "AzureWidgets.GetWidgets");
+            return new global::Azure.Template.AzureWidgets.GetWidgetsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "AzureWidgets.GetWidgets");
         }
 
         /// <summary> List Widget resources. </summary>
@@ -413,7 +413,7 @@ namespace Azure.Template
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<WidgetSuite> GetWidgetsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetWidgetsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "AzureWidgets.GetWidgets");
+            return new global::Azure.Template.AzureWidgets.GetWidgetsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "AzureWidgets.GetWidgets");
         }
     }
 }

@@ -16,14 +16,14 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AnalyzeResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.AnalyzeResult"/>. </summary>
         /// <param name="tokens"> The list of tokens returned by the analyzer specified in the request. </param>
         public AnalyzeResult(IEnumerable<AnalyzedTokenInfo> tokens)
         {
             Tokens = tokens.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AnalyzeResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.AnalyzeResult"/>. </summary>
         /// <param name="tokens"> The list of tokens returned by the analyzer specified in the request. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal AnalyzeResult(IList<AnalyzedTokenInfo> tokens, IDictionary<string, BinaryData> additionalBinaryDataProperties)

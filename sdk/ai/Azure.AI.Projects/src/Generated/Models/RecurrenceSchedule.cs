@@ -10,9 +10,9 @@ namespace Azure.AI.Projects.Evaluation
 {
     /// <summary>
     /// Recurrence schedule model.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DailyRecurrenceSchedule"/>, <see cref="HourlyRecurrenceSchedule"/>, <see cref="MonthlyRecurrenceSchedule"/>, and <see cref="WeeklyRecurrenceSchedule"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Evaluation.DailyRecurrenceSchedule"/>, <see cref="Azure.AI.Projects.Evaluation.HourlyRecurrenceSchedule"/>, <see cref="Azure.AI.Projects.Evaluation.MonthlyRecurrenceSchedule"/>, and <see cref="Azure.AI.Projects.Evaluation.WeeklyRecurrenceSchedule"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class RecurrenceSchedule
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

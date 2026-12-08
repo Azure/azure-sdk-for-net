@@ -27,8 +27,8 @@ namespace Payload.Xml
 
         string IPersistableModel<ModelWithRenamedFields>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelWithRenamedFields"> The <see cref="ModelWithRenamedFields"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelWithRenamedFields modelWithRenamedFields) => throw null;
+        /// <param name="modelWithRenamedFields"> The <see cref="Xml.ModelWithRenamedFields"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelWithRenamedFields modelWithRenamedFields) => throw null;
 
         public static explicit operator ModelWithRenamedFields(Response response) => throw null;
 

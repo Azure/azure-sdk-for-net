@@ -26,8 +26,8 @@ namespace SpecialWords._Models
 
         string IPersistableModel<Elif>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="elif"> The <see cref="Elif"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Elif elif) => throw null;
+        /// <param name="elif"> The <see cref="Elif"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Elif elif) => throw null;
 
         void IJsonModel<Elif>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

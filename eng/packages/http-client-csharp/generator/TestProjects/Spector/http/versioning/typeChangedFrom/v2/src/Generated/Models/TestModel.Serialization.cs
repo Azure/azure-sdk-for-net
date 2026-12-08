@@ -27,8 +27,8 @@ namespace Versioning.TypeChangedFrom
 
         string IPersistableModel<TestModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="testModel"> The <see cref="TestModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(TestModel testModel) => throw null;
+        /// <param name="testModel"> The <see cref="TypeChangedFrom.TestModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(TestModel testModel) => throw null;
 
         public static explicit operator TestModel(Response response) => throw null;
 

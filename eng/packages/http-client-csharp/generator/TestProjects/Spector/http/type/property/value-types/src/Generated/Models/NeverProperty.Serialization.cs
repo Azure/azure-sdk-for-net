@@ -25,8 +25,8 @@ namespace _Type.Property.ValueTypes
 
         string IPersistableModel<NeverProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="neverProperty"> The <see cref="NeverProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(NeverProperty neverProperty) => throw null;
+        /// <param name="neverProperty"> The <see cref="ValueTypes.NeverProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(NeverProperty neverProperty) => throw null;
 
         public static explicit operator NeverProperty(Response response) => throw null;
 

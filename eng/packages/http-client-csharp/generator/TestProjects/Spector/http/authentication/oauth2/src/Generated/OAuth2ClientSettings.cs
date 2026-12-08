@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Authentication.OAuth2
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class OAuth2ClientSettings : ClientSettings
     {
         public Uri Endpoint

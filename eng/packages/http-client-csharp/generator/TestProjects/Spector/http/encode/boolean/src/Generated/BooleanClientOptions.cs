@@ -15,7 +15,7 @@ namespace Encode.Boolean
     {
         public BooleanClientOptions() => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal BooleanClientOptions(IConfigurationSection section) : base(section, null) => throw null;
     }
 }

@@ -16,7 +16,7 @@ namespace Azure.AI.Agents.Persistent
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="VectorStoreFile"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.VectorStoreFile"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="usageBytes">
         /// The total vector store usage in bytes. Note that this may be different from the original file
@@ -38,7 +38,7 @@ namespace Azure.AI.Agents.Persistent
             ChunkingStrategy = chunkingStrategy;
         }
 
-        /// <summary> Initializes a new instance of <see cref="VectorStoreFile"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.VectorStoreFile"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="object"> The object type, which is always `vector_store.file`. </param>
         /// <param name="usageBytes">
@@ -54,7 +54,7 @@ namespace Azure.AI.Agents.Persistent
         internal VectorStoreFile(string id, VectorStoreFileObject @object, int usageBytes, DateTimeOffset createdAt, string vectorStoreId, VectorStoreFileStatus status, VectorStoreFileError lastError, VectorStoreChunkingStrategyResponse chunkingStrategy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             UsageBytes = usageBytes;
             CreatedAt = createdAt;
             VectorStoreId = vectorStoreId;

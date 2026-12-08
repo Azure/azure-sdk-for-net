@@ -16,12 +16,12 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ValidateResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.ValidateResult"/>. </summary>
         internal ValidateResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ValidateResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.ValidateResult"/>. </summary>
         /// <param name="error"> This is the top-level error object whose code matches the x-ms-error-code response header. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal ValidateResult(ErrorDetail error, IDictionary<string, BinaryData> additionalBinaryDataProperties)

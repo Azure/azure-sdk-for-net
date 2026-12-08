@@ -17,7 +17,7 @@ namespace Azure.Monitor.Query.Logs.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LogsQueryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LogsQueryResult"/>. </summary>
         /// <param name="allTables"> The results of the query in tabular format. </param>
         internal LogsQueryResult(IEnumerable<LogsTable> allTables)
         {

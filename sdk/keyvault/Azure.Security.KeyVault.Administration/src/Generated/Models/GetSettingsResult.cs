@@ -16,13 +16,13 @@ namespace Azure.Security.KeyVault.Administration
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="GetSettingsResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Administration.GetSettingsResult"/>. </summary>
         internal GetSettingsResult()
         {
             Settings = new ChangeTrackingList<KeyVaultSetting>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="GetSettingsResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Administration.GetSettingsResult"/>. </summary>
         /// <param name="settings"> A response message containing a list of account settings with their associated value. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal GetSettingsResult(IReadOnlyList<KeyVaultSetting> settings, IDictionary<string, BinaryData> additionalBinaryDataProperties)

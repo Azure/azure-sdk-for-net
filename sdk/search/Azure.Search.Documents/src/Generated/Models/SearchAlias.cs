@@ -18,7 +18,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SearchAlias"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchAlias"/>. </summary>
         /// <param name="name"> The name of the alias. </param>
         /// <param name="indexes"> The name of the index this alias maps to. Only one index name may be specified. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> or <paramref name="indexes"/> is null. </exception>
@@ -31,7 +31,7 @@ namespace Azure.Search.Documents.Indexes.Models
             Indexes = indexes.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SearchAlias"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchAlias"/>. </summary>
         /// <param name="name"> The name of the alias. </param>
         /// <param name="indexes"> The name of the index this alias maps to. Only one index name may be specified. </param>
         /// <param name="etag"> The ETag of the alias. </param>

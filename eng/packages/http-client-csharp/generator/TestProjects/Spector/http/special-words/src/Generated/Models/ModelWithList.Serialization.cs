@@ -26,8 +26,8 @@ namespace SpecialWords._ModelProperties
 
         string IPersistableModel<ModelWithList>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelWithList"> The <see cref="ModelWithList"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelWithList modelWithList) => throw null;
+        /// <param name="modelWithList"> The <see cref="ModelWithList"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelWithList modelWithList) => throw null;
 
         void IJsonModel<ModelWithList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

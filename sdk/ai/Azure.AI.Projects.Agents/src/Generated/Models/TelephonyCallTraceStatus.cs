@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The availability status of a customer-facing telephony call trace. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct TelephonyCallTraceStatus : IEquatable<TelephonyCallTraceStatus>
     {
         private readonly string _value;
@@ -70,18 +70,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCallTraceStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCallTraceStatus?(string value) => value == null ? (TelephonyCallTraceStatus?)null : new TelephonyCallTraceStatus(value);
+        public static implicit operator TelephonyCallTraceStatus?(string value) => (value == null) ? ((TelephonyCallTraceStatus?)null) : new TelephonyCallTraceStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TelephonyCallTraceStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TelephonyCallTraceStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TelephonyCallTraceStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

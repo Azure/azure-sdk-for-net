@@ -27,8 +27,8 @@ namespace Encode._Array
 
         string IPersistableModel<SpaceDelimitedArrayProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="spaceDelimitedArrayProperty"> The <see cref="SpaceDelimitedArrayProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SpaceDelimitedArrayProperty spaceDelimitedArrayProperty) => throw null;
+        /// <param name="spaceDelimitedArrayProperty"> The <see cref="_Array.SpaceDelimitedArrayProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(SpaceDelimitedArrayProperty spaceDelimitedArrayProperty) => throw null;
 
         public static explicit operator SpaceDelimitedArrayProperty(Response response) => throw null;
 

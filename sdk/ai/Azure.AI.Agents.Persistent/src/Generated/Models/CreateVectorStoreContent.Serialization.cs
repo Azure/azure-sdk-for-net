@@ -20,13 +20,13 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CreateVectorStoreContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateVectorStoreContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateVectorStoreContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCreateVectorStoreContent(document.RootElement, options);
+                        return CreateVectorStoreContent.DeserializeCreateVectorStoreContent(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(CreateVectorStoreContent)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateVectorStoreContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateVectorStoreContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,23 +47,23 @@ namespace Azure.AI.Agents.Persistent
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CreateVectorStoreContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CreateVectorStoreContent>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CreateVectorStoreContent IPersistableModel<CreateVectorStoreContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        CreateVectorStoreContent IPersistableModel<CreateVectorStoreContent>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CreateVectorStoreContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="createVectorStoreContent"> The <see cref="CreateVectorStoreContent"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(CreateVectorStoreContent createVectorStoreContent)
+        /// <param name="createVectorStoreContent"> The <see cref="CreateVectorStoreContent"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(CreateVectorStoreContent createVectorStoreContent)
         {
-            if (createVectorStoreContent == null)
+            if ((createVectorStoreContent == null))
             {
                 return null;
             }
-            return RequestContent.Create(createVectorStoreContent, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(createVectorStoreContent, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -71,7 +71,7 @@ namespace Azure.AI.Agents.Persistent
         void IJsonModel<CreateVectorStoreContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -79,8 +79,8 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateVectorStoreContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateVectorStoreContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CreateVectorStoreContent)} does not support writing '{format}' format.");
             }
@@ -90,7 +90,7 @@ namespace Azure.AI.Agents.Persistent
                 writer.WriteStartArray();
                 foreach (string item in FileIds)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -107,28 +107,28 @@ namespace Azure.AI.Agents.Persistent
             if (Optional.IsDefined(StoreConfiguration))
             {
                 writer.WritePropertyName("configuration"u8);
-                writer.WriteObjectValue(StoreConfiguration, options);
+                writer.WriteObjectValue<VectorStoreConfiguration>(StoreConfiguration, options);
             }
             if (Optional.IsDefined(ExpiresAfter))
             {
                 writer.WritePropertyName("expires_after"u8);
-                writer.WriteObjectValue(ExpiresAfter, options);
+                writer.WriteObjectValue<VectorStoreExpirationPolicy>(ExpiresAfter, options);
             }
             if (Optional.IsDefined(ChunkingStrategy))
             {
                 writer.WritePropertyName("chunking_strategy"u8);
-                writer.WriteObjectValue(ChunkingStrategy, options);
+                writer.WriteObjectValue<VectorStoreChunkingStrategy>(ChunkingStrategy, options);
             }
             if (Optional.IsCollectionDefined(Metadata))
             {
-                if (Metadata != null)
+                if ((Metadata != null))
                 {
                     writer.WritePropertyName("metadata"u8);
                     writer.WriteStartObject();
                     foreach (var item in Metadata)
                     {
                         writer.WritePropertyName(item.Key);
-                        if (item.Value == null)
+                        if ((item.Value == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -142,7 +142,7 @@ namespace Azure.AI.Agents.Persistent
                     writer.WriteNull("metadata"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -161,26 +161,26 @@ namespace Azure.AI.Agents.Persistent
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CreateVectorStoreContent IJsonModel<CreateVectorStoreContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        CreateVectorStoreContent IJsonModel<CreateVectorStoreContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CreateVectorStoreContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateVectorStoreContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateVectorStoreContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CreateVectorStoreContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCreateVectorStoreContent(document.RootElement, options);
+            return CreateVectorStoreContent.DeserializeCreateVectorStoreContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static CreateVectorStoreContent DeserializeCreateVectorStoreContent(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -195,14 +195,14 @@ namespace Azure.AI.Agents.Persistent
             {
                 if (prop.NameEquals("file_ids"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -221,7 +221,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("configuration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -230,7 +230,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("expires_after"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -239,7 +239,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("chunking_strategy"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -248,7 +248,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("metadata"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         metadata = null;
                         continue;
@@ -256,7 +256,7 @@ namespace Azure.AI.Agents.Persistent
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -268,13 +268,13 @@ namespace Azure.AI.Agents.Persistent
                     metadata = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new CreateVectorStoreContent(
-                fileIds ?? new ChangeTrackingList<string>(),
+                (fileIds ?? new ChangeTrackingList<string>()),
                 name,
                 storeConfiguration,
                 expiresAfter,

@@ -13,7 +13,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Base type for data deletion detection policies.
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="NativeBlobSoftDeleteDeletionDetectionPolicy"/> and <see cref="SoftDeleteColumnDeletionDetectionPolicy"/>.
+    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.NativeBlobSoftDeleteDeletionDetectionPolicy"/> and <see cref="Azure.Search.Documents.Indexes.Models.SoftDeleteColumnDeletionDetectionPolicy"/>.
     /// </summary>
     public partial class DataDeletionDetectionPolicy
     {

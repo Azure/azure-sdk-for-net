@@ -10,9 +10,9 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// A destination for a telephony transfer target.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="PstnTelephonyTransferDestination"/>, <see cref="SipTelephonyTransferDestination"/>, and <see cref="TeamsTelephonyTransferDestination"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.PstnTelephonyTransferDestination"/>, <see cref="Azure.AI.Projects.Agents.SipTelephonyTransferDestination"/>, and <see cref="Azure.AI.Projects.Agents.TeamsTelephonyTransferDestination"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class TelephonyTransferDestination
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

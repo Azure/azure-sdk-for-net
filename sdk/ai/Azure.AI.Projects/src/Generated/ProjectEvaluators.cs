@@ -65,7 +65,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetVersionsCollectionResult(this, name, @type, limit, options);
+                return new global::Azure.AI.Projects.Evaluation.ProjectEvaluators.GetVersionsCollectionResult(this, name, @type, limit, options);
             }
             catch (Exception e)
             {
@@ -98,7 +98,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetVersionsAsyncCollectionResult(this, name, @type, limit, options);
+                return new global::Azure.AI.Projects.Evaluation.ProjectEvaluators.GetVersionsAsyncCollectionResult(this, name, @type, limit, options);
             }
             catch (Exception e)
             {
@@ -119,7 +119,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetVersionsCollectionResultOfT(this, name, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.Evaluation.ProjectEvaluators.GetVersionsCollectionResultOfT(this, name, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the available versions for the specified evaluator. </summary>
@@ -134,7 +134,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetVersionsAsyncCollectionResultOfT(this, name, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.Evaluation.ProjectEvaluators.GetVersionsAsyncCollectionResultOfT(this, name, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -156,7 +156,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetLatestVersionsCollectionResult(this, @type, limit, options);
+                return new global::Azure.AI.Projects.Evaluation.ProjectEvaluators.GetLatestVersionsCollectionResult(this, @type, limit, options);
             }
             catch (Exception e)
             {
@@ -184,7 +184,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetLatestVersionsAsyncCollectionResult(this, @type, limit, options);
+                return new global::Azure.AI.Projects.Evaluation.ProjectEvaluators.GetLatestVersionsAsyncCollectionResult(this, @type, limit, options);
             }
             catch (Exception e)
             {
@@ -200,7 +200,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<EvaluatorVersion> GetLatestVersions(ListVersionsRequestType? @type = default, int? limit = default, CancellationToken cancellationToken = default)
         {
-            return new GetLatestVersionsCollectionResultOfT(this, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.Evaluation.ProjectEvaluators.GetLatestVersionsCollectionResultOfT(this, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Lists the latest version of each evaluator. </summary>
@@ -210,7 +210,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<EvaluatorVersion> GetLatestVersionsAsync(ListVersionsRequestType? @type = default, int? limit = default, CancellationToken cancellationToken = default)
         {
-            return new GetLatestVersionsAsyncCollectionResultOfT(this, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.Evaluation.ProjectEvaluators.GetLatestVersionsAsyncCollectionResultOfT(this, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -237,7 +237,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetVersionRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -271,7 +271,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetVersionRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -293,8 +293,8 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = GetVersion(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluatorVersion)result, result.GetRawResponse());
+            ClientResult result = this.GetVersion(name, version, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((EvaluatorVersion)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified evaluator version, returning 404 if it does not exist. </summary>
@@ -309,8 +309,8 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = await GetVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluatorVersion)result, result.GetRawResponse());
+            ClientResult result = await this.GetVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((EvaluatorVersion)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -337,7 +337,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateDeleteVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateDeleteVersionRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -371,7 +371,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateDeleteVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateDeleteVersionRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -393,7 +393,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            return DeleteVersion(name, version, cancellationToken.ToRequestOptions());
+            return this.DeleteVersion(name, version, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Removes the specified evaluator version. Returns 204 whether the version existed or not. </summary>
@@ -408,7 +408,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            return await DeleteVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -435,7 +435,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateVersionRequest(name, content, options);
+                using PipelineMessage message = this.CreateCreateVersionRequest(name, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -469,7 +469,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateVersionRequest(name, content, options);
+                using PipelineMessage message = this.CreateCreateVersionRequest(name, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -491,8 +491,8 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(evaluatorVersion, nameof(evaluatorVersion));
 
-            ClientResult result = CreateVersion(name, evaluatorVersion, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluatorVersion)result, result.GetRawResponse());
+            ClientResult result = this.CreateVersion(name, evaluatorVersion, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((EvaluatorVersion)result), result.GetRawResponse());
         }
 
         /// <summary> Creates a new evaluator version with an auto-incremented version identifier. </summary>
@@ -507,8 +507,8 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(evaluatorVersion, nameof(evaluatorVersion));
 
-            ClientResult result = await CreateVersionAsync(name, evaluatorVersion, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluatorVersion)result, result.GetRawResponse());
+            ClientResult result = await this.CreateVersionAsync(name, evaluatorVersion, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((EvaluatorVersion)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -537,7 +537,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateVersionRequest(name, version, content, options);
+                using PipelineMessage message = this.CreateUpdateVersionRequest(name, version, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -573,7 +573,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateVersionRequest(name, version, content, options);
+                using PipelineMessage message = this.CreateUpdateVersionRequest(name, version, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -603,7 +603,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateStartPendingUploadRequest(name, version, content, options);
+                using PipelineMessage message = this.CreateStartPendingUploadRequest(name, version, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -633,7 +633,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateStartPendingUploadRequest(name, version, content, options);
+                using PipelineMessage message = this.CreateStartPendingUploadRequest(name, version, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -663,7 +663,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetCredentialRequest(name, version, content, options);
+                using PipelineMessage message = this.CreateGetCredentialRequest(name, version, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -693,7 +693,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetCredentialRequest(name, version, content, options);
+                using PipelineMessage message = this.CreateGetCredentialRequest(name, version, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)

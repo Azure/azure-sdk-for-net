@@ -24,23 +24,23 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BlobServiceProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobServiceProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobServiceProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeBlobServiceProperties(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return Models.BlobServiceProperties.DeserializeBlobServiceProperties(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(BlobServiceProperties)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.BlobServiceProperties)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobServiceProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobServiceProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -48,36 +48,36 @@ namespace Azure.Storage.Blobs.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "StorageServiceProperties");
+                            this.WriteXml(writer, options, "StorageServiceProperties");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
-                    throw new FormatException($"The model {nameof(BlobServiceProperties)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.BlobServiceProperties)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BlobServiceProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BlobServiceProperties>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BlobServiceProperties IPersistableModel<BlobServiceProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        BlobServiceProperties IPersistableModel<BlobServiceProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<BlobServiceProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
 
-        /// <param name="blobServiceProperties"> The <see cref="BlobServiceProperties"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(BlobServiceProperties blobServiceProperties)
+        /// <param name="blobServiceProperties"> The <see cref="Models.BlobServiceProperties"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(BlobServiceProperties blobServiceProperties)
         {
-            if (blobServiceProperties == null)
+            if ((blobServiceProperties == null))
             {
                 return null;
             }
@@ -86,16 +86,16 @@ namespace Azure.Storage.Blobs.Models
             return content;
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlobServiceProperties"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.BlobServiceProperties"/> from. </param>
         public static explicit operator BlobServiceProperties(Response response)
         {
             using Stream stream = response.ContentStream;
-            if (stream == null)
+            if ((stream == null))
             {
                 return default;
             }
 
-            return DeserializeBlobServiceProperties(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+            return Models.BlobServiceProperties.DeserializeBlobServiceProperties(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -103,14 +103,14 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -120,28 +120,28 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobServiceProperties>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobServiceProperties>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
-                throw new FormatException($"The model {nameof(BlobServiceProperties)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.BlobServiceProperties)} does not support writing '{format}' format.");
             }
 
             if (Optional.IsDefined(Logging))
             {
                 writer.WriteStartElement("Logging");
-                writer.WriteObjectValue(Logging, options);
+                writer.WriteObjectValue<BlobAnalyticsLogging>(Logging, options);
                 writer.WriteEndElement();
             }
             if (Optional.IsDefined(HourMetrics))
             {
                 writer.WriteStartElement("HourMetrics");
-                writer.WriteObjectValue(HourMetrics, options);
+                writer.WriteObjectValue<BlobMetrics>(HourMetrics, options);
                 writer.WriteEndElement();
             }
             if (Optional.IsDefined(MinuteMetrics))
             {
                 writer.WriteStartElement("MinuteMetrics");
-                writer.WriteObjectValue(MinuteMetrics, options);
+                writer.WriteObjectValue<BlobMetrics>(MinuteMetrics, options);
                 writer.WriteEndElement();
             }
             if (Optional.IsDefined(DefaultServiceVersion))
@@ -153,22 +153,22 @@ namespace Azure.Storage.Blobs.Models
             if (Optional.IsDefined(DeleteRetentionPolicy))
             {
                 writer.WriteStartElement("DeleteRetentionPolicy");
-                writer.WriteObjectValue(DeleteRetentionPolicy, options);
+                writer.WriteObjectValue<BlobRetentionPolicy>(DeleteRetentionPolicy, options);
                 writer.WriteEndElement();
             }
             if (Optional.IsDefined(StaticWebsite))
             {
                 writer.WriteStartElement("StaticWebsite");
-                writer.WriteObjectValue(StaticWebsite, options);
+                writer.WriteObjectValue<BlobStaticWebsite>(StaticWebsite, options);
                 writer.WriteEndElement();
             }
-            if (Cors != null && Optional.IsCollectionDefined(Cors))
+            if (((Cors != null) && Optional.IsCollectionDefined(Cors)))
             {
                 writer.WriteStartElement("Cors");
                 foreach (BlobCorsRule item in Cors)
                 {
                     writer.WriteStartElement("CorsRule");
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<BlobCorsRule>(item, options);
                     writer.WriteEndElement();
                 }
                 writer.WriteEndElement();
@@ -179,7 +179,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static BlobServiceProperties DeserializeBlobServiceProperties(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -195,37 +195,37 @@ namespace Azure.Storage.Blobs.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "Logging")
+                if ((localName == "Logging"))
                 {
                     logging = BlobAnalyticsLogging.DeserializeBlobAnalyticsLogging(child, options);
                     continue;
                 }
-                if (localName == "HourMetrics")
+                if ((localName == "HourMetrics"))
                 {
                     hourMetrics = BlobMetrics.DeserializeBlobMetrics(child, options);
                     continue;
                 }
-                if (localName == "MinuteMetrics")
+                if ((localName == "MinuteMetrics"))
                 {
                     minuteMetrics = BlobMetrics.DeserializeBlobMetrics(child, options);
                     continue;
                 }
-                if (localName == "DefaultServiceVersion")
+                if ((localName == "DefaultServiceVersion"))
                 {
-                    defaultServiceVersion = (string)child;
+                    defaultServiceVersion = ((string)child);
                     continue;
                 }
-                if (localName == "DeleteRetentionPolicy")
+                if ((localName == "DeleteRetentionPolicy"))
                 {
                     deleteRetentionPolicy = BlobRetentionPolicy.DeserializeBlobRetentionPolicy(child, options);
                     continue;
                 }
-                if (localName == "StaticWebsite")
+                if ((localName == "StaticWebsite"))
                 {
                     staticWebsite = BlobStaticWebsite.DeserializeBlobStaticWebsite(child, options);
                     continue;
                 }
-                if (localName == "Cors")
+                if ((localName == "Cors"))
                 {
                     List<BlobCorsRule> array = new List<BlobCorsRule>();
                     foreach (var e in child.Elements("CorsRule"))
@@ -243,11 +243,11 @@ namespace Azure.Storage.Blobs.Models
                 defaultServiceVersion,
                 deleteRetentionPolicy,
                 staticWebsite,
-                cors ?? new ChangeTrackingList<BlobCorsRule>());
+                (cors ?? new ChangeTrackingList<BlobCorsRule>()));
         }
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

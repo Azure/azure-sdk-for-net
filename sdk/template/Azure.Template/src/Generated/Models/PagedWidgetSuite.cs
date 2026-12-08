@@ -17,14 +17,14 @@ namespace Azure.Template
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedWidgetSuite"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Template.PagedWidgetSuite"/>. </summary>
         /// <param name="value"> The WidgetSuite items on this page. </param>
         internal PagedWidgetSuite(IEnumerable<WidgetSuite> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedWidgetSuite"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Template.PagedWidgetSuite"/>. </summary>
         /// <param name="value"> The WidgetSuite items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

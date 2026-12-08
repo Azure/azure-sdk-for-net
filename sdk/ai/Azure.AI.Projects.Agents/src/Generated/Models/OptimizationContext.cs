@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// Base model for typed optimization context.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="SteeringPromptOptimizationContext"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.SteeringPromptOptimizationContext"/>.
     /// </summary>
     public abstract partial class OptimizationContext
     {

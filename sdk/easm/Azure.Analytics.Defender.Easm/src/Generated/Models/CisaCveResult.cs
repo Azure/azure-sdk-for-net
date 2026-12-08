@@ -16,7 +16,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="CisaCveResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.CisaCveResult"/>. </summary>
         /// <param name="vendorProject"> The vendor or project name for the vulnerability. </param>
         /// <param name="product"> The vulnerability product. </param>
         /// <param name="vulnerabilityName"> The name of the vulnerability. </param>
@@ -41,7 +41,7 @@ namespace Azure.Analytics.Defender.Easm
             Count = count;
         }
 
-        /// <summary> Initializes a new instance of <see cref="CisaCveResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.CisaCveResult"/>. </summary>
         /// <param name="cveId"> The CVE ID of the vulnerability in the format CVE-YYYY-NNNN, note that the number portion can have more than 4 digits. </param>
         /// <param name="vendorProject"> The vendor or project name for the vulnerability. </param>
         /// <param name="product"> The vulnerability product. </param>

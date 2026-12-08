@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// The ContainerSkill.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="InlineSkill"/> and <see cref="SkillReference"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.InlineSkill"/> and <see cref="Azure.AI.Projects.Agents.SkillReference"/>.
     /// </summary>
     public abstract partial class ContainerSkill
     {

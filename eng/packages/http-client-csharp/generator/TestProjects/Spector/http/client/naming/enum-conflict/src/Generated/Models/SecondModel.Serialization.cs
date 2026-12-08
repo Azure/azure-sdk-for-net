@@ -27,8 +27,8 @@ namespace Client.Naming.EnumConflict.SecondNamespace
 
         string IPersistableModel<SecondModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="secondModel"> The <see cref="SecondModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SecondModel secondModel) => throw null;
+        /// <param name="secondModel"> The <see cref="SecondNamespace.SecondModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(SecondModel secondModel) => throw null;
 
         public static explicit operator SecondModel(Response response) => throw null;
 

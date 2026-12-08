@@ -18,7 +18,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StacMosaic"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacMosaic"/>. </summary>
         /// <param name="id"> Unique identifier for the mosaic. </param>
         /// <param name="name"> Short descriptive name for the mosaic. </param>
         /// <param name="cql"> A list of valid CQL2-JSON expressions used to filter the collection to moasic. </param>
@@ -34,7 +34,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Cql = cql.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="StacMosaic"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacMosaic"/>. </summary>
         /// <param name="id"> Unique identifier for the mosaic. </param>
         /// <param name="name"> Short descriptive name for the mosaic. </param>
         /// <param name="description"> Detailed description of the mosaic. </param>

@@ -15,7 +15,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="EvaluatorVersion"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.EvaluatorVersion"/>. </summary>
         public EvaluatorVersion()
         {
             Metadata = new ChangeTrackingDictionary<string, string>();
@@ -25,7 +25,7 @@ namespace Azure.AI.Projects.Evaluation
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="EvaluatorVersion"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.EvaluatorVersion"/>. </summary>
         /// <param name="displayName"> Display Name for evaluator. It helps to find the evaluator easily in AI Foundry. It does not need to be unique. </param>
         /// <param name="metadata"> Metadata about the evaluator. </param>
         /// <param name="evaluatorType"> The type of the evaluator. </param>
@@ -66,7 +66,7 @@ namespace Azure.AI.Projects.Evaluation
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="EvaluatorVersion"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.EvaluatorVersion"/>. </summary>
         /// <param name="evaluatorType"> The type of the evaluator. </param>
         /// <param name="categories"> The categories of the evaluator. </param>
         /// <param name="definition"> Definition of the evaluator. </param>

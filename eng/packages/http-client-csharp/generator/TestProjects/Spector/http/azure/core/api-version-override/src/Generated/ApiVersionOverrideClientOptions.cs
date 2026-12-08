@@ -13,11 +13,11 @@ namespace Specs.Azure.Core.ApiVersionOverride
 {
     public partial class ApiVersionOverrideClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2025_01_01;
+        private const global::Specs.Azure.Core.ApiVersionOverride.ApiVersionOverrideClientOptions.ServiceVersion LatestVersion = global::Specs.Azure.Core.ApiVersionOverride.ApiVersionOverrideClientOptions.ServiceVersion.V2025_01_01;
 
-        public ApiVersionOverrideClientOptions(ServiceVersion version = LatestVersion) => throw null;
+        public ApiVersionOverrideClientOptions(global::Specs.Azure.Core.ApiVersionOverride.ApiVersionOverrideClientOptions.ServiceVersion version = LatestVersion) => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal ApiVersionOverrideClientOptions(IConfigurationSection section) : base(section, null) => throw null;
 
         public enum ServiceVersion

@@ -17,14 +17,14 @@ namespace Azure.IoT.DeviceUpdate
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LogCollection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.LogCollection"/>. </summary>
         /// <param name="deviceList"> Array of Device Update agent ids. </param>
         internal LogCollection(IEnumerable<DeviceUpdateAgentId> deviceList)
         {
             DeviceList = deviceList.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="LogCollection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.LogCollection"/>. </summary>
         /// <param name="logCollectionId"> The log collection id. </param>
         /// <param name="deviceList"> Array of Device Update agent ids. </param>
         /// <param name="description"> Description of the diagnostics operation. </param>

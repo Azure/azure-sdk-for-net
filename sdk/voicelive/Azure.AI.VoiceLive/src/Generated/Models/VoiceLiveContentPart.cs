@@ -12,7 +12,7 @@ namespace Azure.AI.VoiceLive
 {
     /// <summary>
     /// Base for any content part; discriminated by `type`.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="RequestAudioContentPart"/>, <see cref="RequestImageContentPart"/>, <see cref="RequestTextContentPart"/>, <see cref="ResponseAudioContentPart"/>, and <see cref="ResponseTextContentPart"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.VoiceLive.RequestAudioContentPart"/>, <see cref="Azure.AI.VoiceLive.RequestImageContentPart"/>, <see cref="Azure.AI.VoiceLive.RequestTextContentPart"/>, <see cref="Azure.AI.VoiceLive.ResponseAudioContentPart"/>, and <see cref="Azure.AI.VoiceLive.ResponseTextContentPart"/>.
     /// </summary>
     public abstract partial class VoiceLiveContentPart
     {

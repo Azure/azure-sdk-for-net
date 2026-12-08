@@ -22,7 +22,7 @@ namespace Azure.AI.Projects.Memory
         /// <param name="previousSearchId"> The unique ID of the previous search request, enabling incremental memory search from where the last operation left off. </param>
         /// <param name="resultOptions"> Memory search options. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         internal MemorySearchOptions(string scope, IList<ResponseItem> items, string previousSearchId, MemorySearchResultOptions resultOptions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Scope = scope;

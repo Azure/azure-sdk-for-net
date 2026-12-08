@@ -19,13 +19,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override InventoryAsset PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HostAsset>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<HostAsset>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeHostAsset(document.RootElement, options);
+                        return HostAsset.DeserializeHostAsset(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(HostAsset)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HostAsset>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<HostAsset>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Analytics.Defender.Easm
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<HostAsset>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<HostAsset>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        HostAsset IPersistableModel<HostAsset>.Create(BinaryData data, ModelReaderWriterOptions options) => (HostAsset)PersistableModelCreateCore(data, options);
+        HostAsset IPersistableModel<HostAsset>.Create(BinaryData data, ModelReaderWriterOptions options) => ((HostAsset)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<HostAsset>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Analytics.Defender.Easm
         void IJsonModel<HostAsset>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HostAsset>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<HostAsset>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(HostAsset)} does not support writing '{format}' format.");
             }
@@ -90,7 +90,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in IPAddresses)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -100,7 +100,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (WebComponent item in WebComponents)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<WebComponent>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -110,7 +110,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedHeader item in Headers)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedHeader>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -120,7 +120,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (AttributeDetails item in Attributes)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AttributeDetails>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -130,7 +130,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (CookieDetails item in Cookies)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<CookieDetails>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -140,7 +140,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (SslCertAsset item in SslCerts)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SslCertAsset>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -150,7 +150,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in ParentHosts)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -160,14 +160,14 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in ChildHosts)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(HostCore))
             {
                 writer.WritePropertyName("hostCore"u8);
-                writer.WriteObjectValue(HostCore, options);
+                writer.WriteObjectValue<HostCore>(HostCore, options);
             }
             if (Optional.IsCollectionDefined(Services))
             {
@@ -175,7 +175,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (AssetService item in Services)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AssetService>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -185,7 +185,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in Cnames)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -195,7 +195,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (SourceDetails item in Sources)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SourceDetails>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -220,7 +220,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ResourceUri item in ResourceUrls)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ResourceUri>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -228,9 +228,9 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("scanMetadata"u8);
                 writer.WriteStartArray();
-                foreach (ScanMetadata item in ScanMetadata)
+                foreach (Easm.ScanMetadata item in ScanMetadata)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ScanMetadata>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -240,7 +240,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedLong item in Asns)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedLong>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -250,7 +250,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (IPBlock item in IPBlocks)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<IPBlock>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -260,14 +260,14 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in ResponseBodies)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(DomainAsset))
             {
                 writer.WritePropertyName("domainAsset"u8);
-                writer.WriteObjectValue(DomainAsset, options);
+                writer.WriteObjectValue<DomainAsset>(DomainAsset, options);
             }
             if (Optional.IsCollectionDefined(NsRecord))
             {
@@ -275,7 +275,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedBoolean item in NsRecord)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedBoolean>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -285,7 +285,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedBoolean item in MxRecord)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedBoolean>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -295,7 +295,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedBoolean item in Webserver)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedBoolean>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -305,7 +305,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedLocation item in Location)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedLocation>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -315,7 +315,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedBoolean item in Nxdomain)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedBoolean>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -323,9 +323,9 @@ namespace Azure.Analytics.Defender.Easm
             {
                 writer.WritePropertyName("sslServerConfig"u8);
                 writer.WriteStartArray();
-                foreach (SslServerConfig item in SslServerConfig)
+                foreach (Easm.SslServerConfig item in SslServerConfig)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SslServerConfig>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -335,7 +335,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedBoolean item in IsWildcard)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedBoolean>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -345,7 +345,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (BannerDetails item in Banners)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<BannerDetails>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -355,7 +355,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedBoolean item in IPv4)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedBoolean>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -365,7 +365,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedBoolean item in IPv6)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedBoolean>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -373,26 +373,26 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        HostAsset IJsonModel<HostAsset>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (HostAsset)JsonModelCreateCore(ref reader, options);
+        HostAsset IJsonModel<HostAsset>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((HostAsset)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override InventoryAsset JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HostAsset>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<HostAsset>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(HostAsset)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeHostAsset(document.RootElement, options);
+            return HostAsset.DeserializeHostAsset(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static HostAsset DeserializeHostAsset(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -444,7 +444,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("ipAddresses"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -458,7 +458,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("webComponents"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -472,7 +472,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("headers"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -486,7 +486,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("attributes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -500,7 +500,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("cookies"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -514,7 +514,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("sslCerts"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -528,7 +528,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("parentHosts"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -542,7 +542,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("childHosts"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -556,7 +556,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("hostCore"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -565,7 +565,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("services"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -579,7 +579,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("cnames"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -593,7 +593,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("sources"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -607,7 +607,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("firstSeen"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -616,7 +616,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("lastSeen"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -625,7 +625,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("count"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -634,7 +634,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("resourceUrls"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -648,7 +648,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("scanMetadata"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -662,7 +662,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("asns"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -676,7 +676,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("ipBlocks"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -690,7 +690,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("responseBodies"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -704,7 +704,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("domainAsset"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -713,7 +713,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("nsRecord"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -727,7 +727,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("mxRecord"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -741,7 +741,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("webserver"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -755,7 +755,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("location"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -769,7 +769,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("nxdomain"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -783,7 +783,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("sslServerConfig"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -797,7 +797,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("isWildcard"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -811,7 +811,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("banners"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -825,7 +825,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("ipv4"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -839,7 +839,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("ipv6"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -851,7 +851,7 @@ namespace Azure.Analytics.Defender.Easm
                     ipv6 = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -860,37 +860,37 @@ namespace Azure.Analytics.Defender.Easm
                 additionalBinaryDataProperties,
                 host,
                 domain,
-                ipAddresses ?? new ChangeTrackingList<ObservedString>(),
-                webComponents ?? new ChangeTrackingList<WebComponent>(),
-                headers ?? new ChangeTrackingList<ObservedHeader>(),
-                attributes ?? new ChangeTrackingList<AttributeDetails>(),
-                cookies ?? new ChangeTrackingList<CookieDetails>(),
-                sslCerts ?? new ChangeTrackingList<SslCertAsset>(),
-                parentHosts ?? new ChangeTrackingList<ObservedString>(),
-                childHosts ?? new ChangeTrackingList<ObservedString>(),
+                (ipAddresses ?? new ChangeTrackingList<ObservedString>()),
+                (webComponents ?? new ChangeTrackingList<WebComponent>()),
+                (headers ?? new ChangeTrackingList<ObservedHeader>()),
+                (attributes ?? new ChangeTrackingList<AttributeDetails>()),
+                (cookies ?? new ChangeTrackingList<CookieDetails>()),
+                (sslCerts ?? new ChangeTrackingList<SslCertAsset>()),
+                (parentHosts ?? new ChangeTrackingList<ObservedString>()),
+                (childHosts ?? new ChangeTrackingList<ObservedString>()),
                 hostCore,
-                services ?? new ChangeTrackingList<AssetService>(),
-                cnames ?? new ChangeTrackingList<ObservedString>(),
-                sources ?? new ChangeTrackingList<SourceDetails>(),
+                (services ?? new ChangeTrackingList<AssetService>()),
+                (cnames ?? new ChangeTrackingList<ObservedString>()),
+                (sources ?? new ChangeTrackingList<SourceDetails>()),
                 firstSeen,
                 lastSeen,
                 count,
-                resourceUrls ?? new ChangeTrackingList<ResourceUri>(),
-                scanMetadata ?? new ChangeTrackingList<ScanMetadata>(),
-                asns ?? new ChangeTrackingList<ObservedLong>(),
-                ipBlocks ?? new ChangeTrackingList<IPBlock>(),
-                responseBodies ?? new ChangeTrackingList<ObservedString>(),
+                (resourceUrls ?? new ChangeTrackingList<ResourceUri>()),
+                (scanMetadata ?? new ChangeTrackingList<ScanMetadata>()),
+                (asns ?? new ChangeTrackingList<ObservedLong>()),
+                (ipBlocks ?? new ChangeTrackingList<IPBlock>()),
+                (responseBodies ?? new ChangeTrackingList<ObservedString>()),
                 domainAsset,
-                nsRecord ?? new ChangeTrackingList<ObservedBoolean>(),
-                mxRecord ?? new ChangeTrackingList<ObservedBoolean>(),
-                webserver ?? new ChangeTrackingList<ObservedBoolean>(),
-                location ?? new ChangeTrackingList<ObservedLocation>(),
-                nxdomain ?? new ChangeTrackingList<ObservedBoolean>(),
-                sslServerConfig ?? new ChangeTrackingList<SslServerConfig>(),
-                isWildcard ?? new ChangeTrackingList<ObservedBoolean>(),
-                banners ?? new ChangeTrackingList<BannerDetails>(),
-                ipv4 ?? new ChangeTrackingList<ObservedBoolean>(),
-                ipv6 ?? new ChangeTrackingList<ObservedBoolean>());
+                (nsRecord ?? new ChangeTrackingList<ObservedBoolean>()),
+                (mxRecord ?? new ChangeTrackingList<ObservedBoolean>()),
+                (webserver ?? new ChangeTrackingList<ObservedBoolean>()),
+                (location ?? new ChangeTrackingList<ObservedLocation>()),
+                (nxdomain ?? new ChangeTrackingList<ObservedBoolean>()),
+                (sslServerConfig ?? new ChangeTrackingList<SslServerConfig>()),
+                (isWildcard ?? new ChangeTrackingList<ObservedBoolean>()),
+                (banners ?? new ChangeTrackingList<BannerDetails>()),
+                (ipv4 ?? new ChangeTrackingList<ObservedBoolean>()),
+                (ipv6 ?? new ChangeTrackingList<ObservedBoolean>()));
         }
     }
 }

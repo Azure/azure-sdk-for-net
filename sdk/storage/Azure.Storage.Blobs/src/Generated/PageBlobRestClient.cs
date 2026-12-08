@@ -84,7 +84,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(size, metadata, timeout, tier, blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, blobCacheControl, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, blobSequenceNumber, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, context);
+                using HttpMessage message = this.CreateCreateRequest(size, metadata, timeout, tier, blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, blobCacheControl, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, blobSequenceNumber, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -133,7 +133,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(size, metadata, timeout, tier, blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, blobCacheControl, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, blobSequenceNumber, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, context);
+                using HttpMessage message = this.CreateCreateRequest(size, metadata, timeout, tier, blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, blobCacheControl, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, blobSequenceNumber, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -170,7 +170,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Create(long size, IDictionary<string, string> metadata = default, int? timeout = default, PremiumPageBlobAccessTier? tier = default, string blobContentType = default, string blobContentEncoding = default, string blobContentLanguage = default, BinaryData blobContentMd5 = default, string blobCacheControl = default, string leaseId = default, string blobContentDisposition = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, RequestConditions requestConditions = default, string ifTags = default, long? blobSequenceNumber = default, string blobTagsString = default, DateTimeOffset? immutabilityPolicyExpiry = default, BlobImmutabilityPolicyMode? immutabilityPolicyMode = default, bool? legalHold = default, CancellationToken cancellationToken = default)
         {
-            return Create(size, metadata, timeout, tier?.ToString(), blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, blobCacheControl, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, blobSequenceNumber, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext());
+            return this.Create(size, metadata, timeout, tier?.ToString(), blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, blobCacheControl, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, blobSequenceNumber, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Creates a new page blob. </summary>
@@ -200,7 +200,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CreateAsync(long size, IDictionary<string, string> metadata = default, int? timeout = default, PremiumPageBlobAccessTier? tier = default, string blobContentType = default, string blobContentEncoding = default, string blobContentLanguage = default, BinaryData blobContentMd5 = default, string blobCacheControl = default, string leaseId = default, string blobContentDisposition = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, RequestConditions requestConditions = default, string ifTags = default, long? blobSequenceNumber = default, string blobTagsString = default, DateTimeOffset? immutabilityPolicyExpiry = default, BlobImmutabilityPolicyMode? immutabilityPolicyMode = default, bool? legalHold = default, CancellationToken cancellationToken = default)
         {
-            return await CreateAsync(size, metadata, timeout, tier?.ToString(), blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, blobCacheControl, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, blobSequenceNumber, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateAsync(size, metadata, timeout, tier?.ToString(), blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, blobCacheControl, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, blobSequenceNumber, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -238,7 +238,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUploadPagesRequest(contentLength, range, content, transactionalContentMD5, transactionalContentCrc64, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, structuredBodyType, structuredContentLength, context);
+                using HttpMessage message = this.CreateUploadPagesRequest(contentLength, range, content, transactionalContentMD5, transactionalContentCrc64, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, structuredBodyType, structuredContentLength, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -283,7 +283,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUploadPagesRequest(contentLength, range, content, transactionalContentMD5, transactionalContentCrc64, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, structuredBodyType, structuredContentLength, context);
+                using HttpMessage message = this.CreateUploadPagesRequest(contentLength, range, content, transactionalContentMD5, transactionalContentCrc64, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, structuredBodyType, structuredContentLength, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -316,7 +316,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response UploadPages(long contentLength, string range, BinaryData body, BinaryData transactionalContentMD5 = default, BinaryData transactionalContentCrc64 = default, int? timeout = default, string leaseId = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, long? ifSequenceNumberLessThanOrEqualTo = default, long? ifSequenceNumberLessThan = default, long? ifSequenceNumberEqualTo = default, RequestConditions requestConditions = default, string ifTags = default, string structuredBodyType = default, long? structuredContentLength = default, CancellationToken cancellationToken = default)
         {
-            return UploadPages(contentLength, range, RequestContent.Create(body), transactionalContentMD5, transactionalContentCrc64, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, structuredBodyType, structuredContentLength, cancellationToken.ToRequestContext());
+            return this.UploadPages(contentLength, range, RequestContent.Create(body), transactionalContentMD5, transactionalContentCrc64, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, structuredBodyType, structuredContentLength, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Writes a range of pages to the specified page blob. </summary>
@@ -342,7 +342,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> UploadPagesAsync(long contentLength, string range, BinaryData body, BinaryData transactionalContentMD5 = default, BinaryData transactionalContentCrc64 = default, int? timeout = default, string leaseId = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, long? ifSequenceNumberLessThanOrEqualTo = default, long? ifSequenceNumberLessThan = default, long? ifSequenceNumberEqualTo = default, RequestConditions requestConditions = default, string ifTags = default, string structuredBodyType = default, long? structuredContentLength = default, CancellationToken cancellationToken = default)
         {
-            return await UploadPagesAsync(contentLength, range, RequestContent.Create(body), transactionalContentMD5, transactionalContentCrc64, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, structuredBodyType, structuredContentLength, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.UploadPagesAsync(contentLength, range, RequestContent.Create(body), transactionalContentMD5, transactionalContentCrc64, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, structuredBodyType, structuredContentLength, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -374,7 +374,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateClearPagesRequest(range, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateClearPagesRequest(range, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -413,7 +413,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateClearPagesRequest(range, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateClearPagesRequest(range, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -440,7 +440,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response ClearPages(string range, int? timeout = default, string leaseId = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, long? ifSequenceNumberLessThanOrEqualTo = default, long? ifSequenceNumberLessThan = default, long? ifSequenceNumberEqualTo = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return ClearPages(range, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, cancellationToken.ToRequestContext());
+            return this.ClearPages(range, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Clears a range of pages from the specified page blob. </summary>
@@ -460,7 +460,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> ClearPagesAsync(string range, int? timeout = default, string leaseId = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, long? ifSequenceNumberLessThanOrEqualTo = default, long? ifSequenceNumberLessThan = default, long? ifSequenceNumberEqualTo = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await ClearPagesAsync(range, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ClearPagesAsync(range, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -506,7 +506,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUploadPagesFromUrlRequest(sourceUrl, sourceRange, contentLength, range, sourceContentMd5, sourceContentCrc64, timeout, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, leaseId, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, copySourceAuthorization, fileRequestIntent, sourceEncryptionKey, sourceEncryptionKeySha256, sourceEncryptionAlgorithm, context);
+                using HttpMessage message = this.CreateUploadPagesFromUrlRequest(sourceUrl, sourceRange, contentLength, range, sourceContentMd5, sourceContentCrc64, timeout, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, leaseId, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, copySourceAuthorization, fileRequestIntent, sourceEncryptionKey, sourceEncryptionKeySha256, sourceEncryptionAlgorithm, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -559,7 +559,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUploadPagesFromUrlRequest(sourceUrl, sourceRange, contentLength, range, sourceContentMd5, sourceContentCrc64, timeout, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, leaseId, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, copySourceAuthorization, fileRequestIntent, sourceEncryptionKey, sourceEncryptionKeySha256, sourceEncryptionAlgorithm, context);
+                using HttpMessage message = this.CreateUploadPagesFromUrlRequest(sourceUrl, sourceRange, contentLength, range, sourceContentMd5, sourceContentCrc64, timeout, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, leaseId, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, copySourceAuthorization, fileRequestIntent, sourceEncryptionKey, sourceEncryptionKeySha256, sourceEncryptionAlgorithm, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -600,7 +600,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response UploadPagesFromUri(string sourceUrl, string sourceRange, long contentLength, string range, BinaryData sourceContentMd5 = default, BinaryData sourceContentCrc64 = default, int? timeout = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, string leaseId = default, long? ifSequenceNumberLessThanOrEqualTo = default, long? ifSequenceNumberLessThan = default, long? ifSequenceNumberEqualTo = default, RequestConditions requestConditions = default, string ifTags = default, DateTimeOffset? sourceIfModifiedSince = default, DateTimeOffset? sourceIfUnmodifiedSince = default, string sourceIfMatch = default, string sourceIfNoneMatch = default, string copySourceAuthorization = default, FileShareTokenIntent? fileRequestIntent = default, string sourceEncryptionKey = default, string sourceEncryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? sourceEncryptionAlgorithm = default, CancellationToken cancellationToken = default)
         {
-            return UploadPagesFromUri(sourceUrl, sourceRange, contentLength, range, sourceContentMd5, sourceContentCrc64, timeout, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, leaseId, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, copySourceAuthorization, fileRequestIntent?.ToString(), sourceEncryptionKey, sourceEncryptionKeySha256, sourceEncryptionAlgorithm?.ToSerialString(), cancellationToken.ToRequestContext());
+            return this.UploadPagesFromUri(sourceUrl, sourceRange, contentLength, range, sourceContentMd5, sourceContentCrc64, timeout, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, leaseId, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, copySourceAuthorization, fileRequestIntent?.ToString(), sourceEncryptionKey, sourceEncryptionKeySha256, sourceEncryptionAlgorithm?.ToSerialString(), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Writes a range of pages to the specified page blob where the contents are read from a URL. </summary>
@@ -634,7 +634,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> UploadPagesFromUriAsync(string sourceUrl, string sourceRange, long contentLength, string range, BinaryData sourceContentMd5 = default, BinaryData sourceContentCrc64 = default, int? timeout = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, string leaseId = default, long? ifSequenceNumberLessThanOrEqualTo = default, long? ifSequenceNumberLessThan = default, long? ifSequenceNumberEqualTo = default, RequestConditions requestConditions = default, string ifTags = default, DateTimeOffset? sourceIfModifiedSince = default, DateTimeOffset? sourceIfUnmodifiedSince = default, string sourceIfMatch = default, string sourceIfNoneMatch = default, string copySourceAuthorization = default, FileShareTokenIntent? fileRequestIntent = default, string sourceEncryptionKey = default, string sourceEncryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? sourceEncryptionAlgorithm = default, CancellationToken cancellationToken = default)
         {
-            return await UploadPagesFromUriAsync(sourceUrl, sourceRange, contentLength, range, sourceContentMd5, sourceContentCrc64, timeout, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, leaseId, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, copySourceAuthorization, fileRequestIntent?.ToString(), sourceEncryptionKey, sourceEncryptionKeySha256, sourceEncryptionAlgorithm?.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.UploadPagesFromUriAsync(sourceUrl, sourceRange, contentLength, range, sourceContentMd5, sourceContentCrc64, timeout, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, leaseId, ifSequenceNumberLessThanOrEqualTo, ifSequenceNumberLessThan, ifSequenceNumberEqualTo, requestConditions, ifTags, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, copySourceAuthorization, fileRequestIntent?.ToString(), sourceEncryptionKey, sourceEncryptionKeySha256, sourceEncryptionAlgorithm?.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -662,7 +662,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPageRangesRequest(snapshot, timeout, range, leaseId, requestConditions, ifTags, marker, maxresults, context);
+                using HttpMessage message = this.CreateGetPageRangesRequest(snapshot, timeout, range, leaseId, requestConditions, ifTags, marker, maxresults, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -697,7 +697,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPageRangesRequest(snapshot, timeout, range, leaseId, requestConditions, ifTags, marker, maxresults, context);
+                using HttpMessage message = this.CreateGetPageRangesRequest(snapshot, timeout, range, leaseId, requestConditions, ifTags, marker, maxresults, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -720,8 +720,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<PageList> GetPageRanges(string snapshot = default, int? timeout = default, string range = default, string leaseId = default, RequestConditions requestConditions = default, string ifTags = default, string marker = default, int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetPageRanges(snapshot, timeout, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext());
-            return Response.FromValue((PageList)result, result);
+            Response result = this.GetPageRanges(snapshot, timeout, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PageList)result), result);
         }
 
         /// <summary> Returns the list of valid page ranges for the specified page blob. </summary>
@@ -737,8 +737,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<PageList>> GetPageRangesAsync(string snapshot = default, int? timeout = default, string range = default, string leaseId = default, RequestConditions requestConditions = default, string ifTags = default, string marker = default, int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetPageRangesAsync(snapshot, timeout, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PageList)result, result);
+            Response result = await this.GetPageRangesAsync(snapshot, timeout, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PageList)result), result);
         }
 
         /// <summary>
@@ -768,7 +768,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPageRangesDiffRequest(snapshot, timeout, prevsnapshot, prevSnapshotUrl, range, leaseId, requestConditions, ifTags, marker, maxresults, context);
+                using HttpMessage message = this.CreateGetPageRangesDiffRequest(snapshot, timeout, prevsnapshot, prevSnapshotUrl, range, leaseId, requestConditions, ifTags, marker, maxresults, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -805,7 +805,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPageRangesDiffRequest(snapshot, timeout, prevsnapshot, prevSnapshotUrl, range, leaseId, requestConditions, ifTags, marker, maxresults, context);
+                using HttpMessage message = this.CreateGetPageRangesDiffRequest(snapshot, timeout, prevsnapshot, prevSnapshotUrl, range, leaseId, requestConditions, ifTags, marker, maxresults, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -830,8 +830,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<PageList> GetPageRangesDiff(string snapshot = default, int? timeout = default, string prevsnapshot = default, string prevSnapshotUrl = default, string range = default, string leaseId = default, RequestConditions requestConditions = default, string ifTags = default, string marker = default, int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetPageRangesDiff(snapshot, timeout, prevsnapshot, prevSnapshotUrl, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext());
-            return Response.FromValue((PageList)result, result);
+            Response result = this.GetPageRangesDiff(snapshot, timeout, prevsnapshot, prevSnapshotUrl, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PageList)result), result);
         }
 
         /// <summary> Returns the list of page ranges in the diff between the specified page blob and the specified previous snapshot. </summary>
@@ -849,8 +849,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<PageList>> GetPageRangesDiffAsync(string snapshot = default, int? timeout = default, string prevsnapshot = default, string prevSnapshotUrl = default, string range = default, string leaseId = default, RequestConditions requestConditions = default, string ifTags = default, string marker = default, int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetPageRangesDiffAsync(snapshot, timeout, prevsnapshot, prevSnapshotUrl, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PageList)result, result);
+            Response result = await this.GetPageRangesDiffAsync(snapshot, timeout, prevsnapshot, prevSnapshotUrl, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PageList)result), result);
         }
 
         /// <summary>
@@ -879,7 +879,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateResizeRequest(size, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateResizeRequest(size, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -915,7 +915,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateResizeRequest(size, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateResizeRequest(size, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -939,7 +939,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Resize(long size, int? timeout = default, string leaseId = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return Resize(size, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, cancellationToken.ToRequestContext());
+            return this.Resize(size, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Changes the size of the specified page blob. </summary>
@@ -956,7 +956,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> ResizeAsync(long size, int? timeout = default, string leaseId = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await ResizeAsync(size, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ResizeAsync(size, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -982,7 +982,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetSequenceNumberRequest(sequenceNumberAction, timeout, leaseId, requestConditions, ifTags, blobSequenceNumber, context);
+                using HttpMessage message = this.CreateSetSequenceNumberRequest(sequenceNumberAction, timeout, leaseId, requestConditions, ifTags, blobSequenceNumber, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1015,7 +1015,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetSequenceNumberRequest(sequenceNumberAction, timeout, leaseId, requestConditions, ifTags, blobSequenceNumber, context);
+                using HttpMessage message = this.CreateSetSequenceNumberRequest(sequenceNumberAction, timeout, leaseId, requestConditions, ifTags, blobSequenceNumber, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1036,7 +1036,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetSequenceNumber(SequenceNumberAction sequenceNumberAction, int? timeout = default, string leaseId = default, RequestConditions requestConditions = default, string ifTags = default, long? blobSequenceNumber = default, CancellationToken cancellationToken = default)
         {
-            return SetSequenceNumber(sequenceNumberAction.ToSerialString(), timeout, leaseId, requestConditions, ifTags, blobSequenceNumber, cancellationToken.ToRequestContext());
+            return this.SetSequenceNumber(sequenceNumberAction.ToSerialString(), timeout, leaseId, requestConditions, ifTags, blobSequenceNumber, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Updates the sequence number of the specified page blob. The operation will fail if the specified sequence number is less than the current sequence number of the blob. </summary>
@@ -1050,7 +1050,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetSequenceNumberAsync(SequenceNumberAction sequenceNumberAction, int? timeout = default, string leaseId = default, RequestConditions requestConditions = default, string ifTags = default, long? blobSequenceNumber = default, CancellationToken cancellationToken = default)
         {
-            return await SetSequenceNumberAsync(sequenceNumberAction.ToSerialString(), timeout, leaseId, requestConditions, ifTags, blobSequenceNumber, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetSequenceNumberAsync(sequenceNumberAction.ToSerialString(), timeout, leaseId, requestConditions, ifTags, blobSequenceNumber, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1074,7 +1074,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCopyIncrementalRequest(copySource, timeout, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateCopyIncrementalRequest(copySource, timeout, requestConditions, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1105,7 +1105,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCopyIncrementalRequest(copySource, timeout, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateCopyIncrementalRequest(copySource, timeout, requestConditions, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1124,7 +1124,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response CopyIncremental(string copySource, int? timeout = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return CopyIncremental(copySource, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext());
+            return this.CopyIncremental(copySource, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Copies a snapshot of the source page blob to a destination page blob. The snapshot is copied such that only the differential changes between the previously copied snapshot are transferred to the destination. </summary>
@@ -1136,7 +1136,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CopyIncrementalAsync(string copySource, int? timeout = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await CopyIncrementalAsync(copySource, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CopyIncrementalAsync(copySource, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

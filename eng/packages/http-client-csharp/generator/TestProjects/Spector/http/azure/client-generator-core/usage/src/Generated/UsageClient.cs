@@ -21,8 +21,8 @@ namespace Specs.Azure.ClientGenerator.Core.Usage
 
         public UsageClient(Uri endpoint, UsageClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public UsageClient(UsageClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public UsageClient(UsageClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

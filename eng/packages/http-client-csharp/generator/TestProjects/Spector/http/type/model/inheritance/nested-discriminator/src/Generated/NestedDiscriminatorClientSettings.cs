@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace _Type.Model.Inheritance.NestedDiscriminator
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class NestedDiscriminatorClientSettings : ClientSettings
     {
         public Uri Endpoint

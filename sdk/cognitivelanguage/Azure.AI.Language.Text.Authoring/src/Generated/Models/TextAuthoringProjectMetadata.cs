@@ -16,7 +16,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TextAuthoringProjectMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.TextAuthoringProjectMetadata"/>. </summary>
         /// <param name="createdOn"> Represents the project creation datetime. </param>
         /// <param name="lastModifiedOn"> Represents the project last modification datetime. </param>
         /// <param name="projectKind"> The project kind. </param>
@@ -31,7 +31,7 @@ namespace Azure.AI.Language.Text.Authoring
             Language = language;
         }
 
-        /// <summary> Initializes a new instance of <see cref="TextAuthoringProjectMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.TextAuthoringProjectMetadata"/>. </summary>
         /// <param name="createdOn"> Represents the project creation datetime. </param>
         /// <param name="lastModifiedOn"> Represents the project last modification datetime. </param>
         /// <param name="lastTrainedOn"> Represents the project last training datetime. </param>

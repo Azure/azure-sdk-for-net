@@ -19,10 +19,10 @@ namespace BasicTypeSpec
     /// <summary> this is a roundtrip model. </summary>
     public partial class RoundTripModel
     {
-        [Experimental("SCME0001")]
+        [ExperimentalAttribute("SCME0001")]
         private JsonPatch _patch;
 
-        /// <summary> Initializes a new instance of <see cref="RoundTripModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.RoundTripModel"/>. </summary>
         /// <param name="requiredString"> Required string, illustrating a reference type property. </param>
         /// <param name="requiredInt"> Required int, illustrating a value type property. </param>
         /// <param name="requiredCollection"> Required collection of enums. </param>
@@ -65,7 +65,7 @@ namespace BasicTypeSpec
         }
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 
-        /// <summary> Initializes a new instance of <see cref="RoundTripModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.RoundTripModel"/>. </summary>
         /// <param name="requiredString"> Required string, illustrating a reference type property. </param>
         /// <param name="requiredInt"> Required int, illustrating a value type property. </param>
         /// <param name="requiredCollection"> Required collection of enums. </param>
@@ -124,9 +124,9 @@ namespace BasicTypeSpec
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 
         /// <summary> Gets the Patch. </summary>
-        [JsonIgnore]
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        [Experimental("SCME0001")]
+        [JsonIgnoreAttribute]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        [ExperimentalAttribute("SCME0001")]
         public ref JsonPatch Patch => ref _patch;
 
         /// <summary> Required string, illustrating a reference type property. </summary>

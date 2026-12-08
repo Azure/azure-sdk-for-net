@@ -13,14 +13,14 @@ namespace Azure.AI.Discovery
 {
     /// <summary>
     /// Response indicating the KnowledgeBase operation.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeBaseIndexingOperationResult"/> and <see cref="KnowledgeBaseSearchOperationResult"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Discovery.KnowledgeBaseIndexingOperationResult"/> and <see cref="Azure.AI.Discovery.KnowledgeBaseSearchOperationResult"/>.
     /// </summary>
     public abstract partial class KnowledgeBaseOperationResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeBaseOperationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.KnowledgeBaseOperationResult"/>. </summary>
         /// <param name="id"> The unique ID of the operation. </param>
         /// <param name="status"> The status of the operation. </param>
         /// <param name="operationType"> The type of operation. </param>
@@ -31,7 +31,7 @@ namespace Azure.AI.Discovery
             OperationType = operationType;
         }
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeBaseOperationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.KnowledgeBaseOperationResult"/>. </summary>
         /// <param name="id"> The unique ID of the operation. </param>
         /// <param name="status"> The status of the operation. </param>
         /// <param name="error"> Error object that describes the error when status is 'Failed'. </param>

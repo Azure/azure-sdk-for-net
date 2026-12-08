@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Client.AlternateApiVersion.Service.Path
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class PathClientHostExtensions
     {
         public static IClientBuilder AddPathClient(this IHostApplicationBuilder host, string sectionName) => throw null;

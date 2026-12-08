@@ -16,14 +16,14 @@ namespace Azure.AI.ContentSafety
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DetectTextProtectedMaterialResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentSafety.DetectTextProtectedMaterialResult"/>. </summary>
         /// <param name="protectedMaterialAnalysis"> Analysis result for the given text. </param>
         internal DetectTextProtectedMaterialResult(TextProtectedMaterialAnalysisResult protectedMaterialAnalysis)
         {
             ProtectedMaterialAnalysis = protectedMaterialAnalysis;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DetectTextProtectedMaterialResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentSafety.DetectTextProtectedMaterialResult"/>. </summary>
         /// <param name="protectedMaterialAnalysis"> Analysis result for the given text. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal DetectTextProtectedMaterialResult(TextProtectedMaterialAnalysisResult protectedMaterialAnalysis, IDictionary<string, BinaryData> additionalBinaryDataProperties)

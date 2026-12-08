@@ -12,7 +12,7 @@ namespace Azure.Data.AI
 {
     /// <summary>
     /// Common usage for an embedding operation. Token counts are omitted when the model doesn't report them.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MultimodalEmbeddingUsage"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Data.AI.MultimodalEmbeddingUsage"/>.
     /// </summary>
     public abstract partial class EmbeddingUsage
     {

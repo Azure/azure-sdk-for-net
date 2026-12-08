@@ -16,13 +16,13 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DimensionValueList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.DimensionValueList"/>. </summary>
         internal DimensionValueList()
         {
             Value = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="DimensionValueList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.DimensionValueList"/>. </summary>
         /// <param name="name"> The dimension name. </param>
         /// <param name="value"> The dimension value. </param>
         /// <param name="nextLink"> Link for the next set of values in case of paginated results, if applicable. </param>

@@ -16,13 +16,13 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="Contacts"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.Contacts"/>. </summary>
         public Contacts()
         {
             ContactList = new ChangeTrackingList<Contact>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="Contacts"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.Contacts"/>. </summary>
         /// <param name="id"> Identifier for the contacts collection. </param>
         /// <param name="contactList"> The contact list for the vault certificates. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

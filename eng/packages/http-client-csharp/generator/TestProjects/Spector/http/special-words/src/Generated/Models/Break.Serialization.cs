@@ -26,8 +26,8 @@ namespace SpecialWords._Models
 
         string IPersistableModel<Break>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="break"> The <see cref="Break"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Break @break) => throw null;
+        /// <param name="break"> The <see cref="Break"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Break @break) => throw null;
 
         void IJsonModel<Break>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

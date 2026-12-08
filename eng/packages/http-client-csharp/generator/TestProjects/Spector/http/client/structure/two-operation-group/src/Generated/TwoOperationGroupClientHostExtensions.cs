@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Client.Structure.TwoOperationGroup
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class TwoOperationGroupClientHostExtensions
     {
         public static IClientBuilder AddTwoOperationGroupClient(this IHostApplicationBuilder host, string sectionName) => throw null;

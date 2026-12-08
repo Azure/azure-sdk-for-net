@@ -24,13 +24,13 @@ namespace Azure.Communication.Identity
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CommunicationIdentityAccessTokenRequest PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CommunicationIdentityAccessTokenRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CommunicationIdentityAccessTokenRequest>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCommunicationIdentityAccessTokenRequest(document.RootElement, options);
+                        return CommunicationIdentityAccessTokenRequest.DeserializeCommunicationIdentityAccessTokenRequest(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(CommunicationIdentityAccessTokenRequest)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.Communication.Identity
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CommunicationIdentityAccessTokenRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CommunicationIdentityAccessTokenRequest>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,23 +51,23 @@ namespace Azure.Communication.Identity
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CommunicationIdentityAccessTokenRequest>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CommunicationIdentityAccessTokenRequest>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CommunicationIdentityAccessTokenRequest IPersistableModel<CommunicationIdentityAccessTokenRequest>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        CommunicationIdentityAccessTokenRequest IPersistableModel<CommunicationIdentityAccessTokenRequest>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CommunicationIdentityAccessTokenRequest>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="communicationIdentityAccessTokenRequest"> The <see cref="CommunicationIdentityAccessTokenRequest"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(CommunicationIdentityAccessTokenRequest communicationIdentityAccessTokenRequest)
+        /// <param name="communicationIdentityAccessTokenRequest"> The <see cref="CommunicationIdentityAccessTokenRequest"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(CommunicationIdentityAccessTokenRequest communicationIdentityAccessTokenRequest)
         {
-            if (communicationIdentityAccessTokenRequest == null)
+            if ((communicationIdentityAccessTokenRequest == null))
             {
                 return null;
             }
-            return RequestContent.Create(communicationIdentityAccessTokenRequest, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(communicationIdentityAccessTokenRequest, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -75,7 +75,7 @@ namespace Azure.Communication.Identity
         void IJsonModel<CommunicationIdentityAccessTokenRequest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -83,8 +83,8 @@ namespace Azure.Communication.Identity
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CommunicationIdentityAccessTokenRequest>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CommunicationIdentityAccessTokenRequest>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CommunicationIdentityAccessTokenRequest)} does not support writing '{format}' format.");
             }
@@ -100,7 +100,7 @@ namespace Azure.Communication.Identity
                 writer.WritePropertyName("expiresInMinutes"u8);
                 writer.WriteNumberValue(ExpiresInMinutes.Value);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -119,26 +119,26 @@ namespace Azure.Communication.Identity
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CommunicationIdentityAccessTokenRequest IJsonModel<CommunicationIdentityAccessTokenRequest>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        CommunicationIdentityAccessTokenRequest IJsonModel<CommunicationIdentityAccessTokenRequest>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CommunicationIdentityAccessTokenRequest JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CommunicationIdentityAccessTokenRequest>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CommunicationIdentityAccessTokenRequest>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CommunicationIdentityAccessTokenRequest)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCommunicationIdentityAccessTokenRequest(document.RootElement, options);
+            return CommunicationIdentityAccessTokenRequest.DeserializeCommunicationIdentityAccessTokenRequest(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static CommunicationIdentityAccessTokenRequest DeserializeCommunicationIdentityAccessTokenRequest(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -159,19 +159,19 @@ namespace Azure.Communication.Identity
                 }
                 if (prop.NameEquals("expiresInMinutes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     expiresInMinutes = prop.Value.GetInt32();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CommunicationIdentityAccessTokenRequest(scopes ?? new ChangeTrackingList<CommunicationTokenScope>(), expiresInMinutes, additionalBinaryDataProperties);
+            return new CommunicationIdentityAccessTokenRequest((scopes ?? new ChangeTrackingList<CommunicationTokenScope>()), expiresInMinutes, additionalBinaryDataProperties);
         }
     }
 }

@@ -13,7 +13,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Represents a knowledge source definition.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureBlobKnowledgeSource"/>, <see cref="FabricDataAgentKnowledgeSource"/>, <see cref="FabricOntologyKnowledgeSource"/>, <see cref="FileKnowledgeSource"/>, <see cref="IndexedOneLakeKnowledgeSource"/>, <see cref="IndexedSharePointKnowledgeSource"/>, <see cref="IndexedSqlKnowledgeSource"/>, <see cref="McpServerKnowledgeSource"/>, <see cref="RemoteSharePointKnowledgeSource"/>, <see cref="SearchIndexKnowledgeSource"/>, <see cref="WebKnowledgeSource"/>, and <see cref="WorkIQKnowledgeSource"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.AzureBlobKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.FabricDataAgentKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.FabricOntologyKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.FileKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.IndexedOneLakeKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.IndexedSharePointKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.IndexedSqlKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.McpServerKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.RemoteSharePointKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSource"/>, <see cref="Azure.Search.Documents.Indexes.Models.WebKnowledgeSource"/>, and <see cref="Azure.Search.Documents.Indexes.Models.WorkIQKnowledgeSource"/>.
     /// </summary>
     public abstract partial class KnowledgeSource
     {
@@ -22,7 +22,7 @@ namespace Azure.Search.Documents.Indexes.Models
         private SearchResourceEncryptionKey _encryptionKey;
         private protected bool _encryptionKeyIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeSource"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.KnowledgeSource"/>. </summary>
         /// <param name="name"> The name of the knowledge source. </param>
         /// <param name="kind"> The type of the knowledge source. </param>
         private protected KnowledgeSource(string name, KnowledgeSourceKind kind)
@@ -31,7 +31,7 @@ namespace Azure.Search.Documents.Indexes.Models
             Kind = kind;
         }
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeSource"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.KnowledgeSource"/>. </summary>
         /// <param name="name"> The name of the knowledge source. </param>
         /// <param name="description"> Optional user-defined description. </param>
         /// <param name="kind"> The type of the knowledge source. </param>

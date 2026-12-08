@@ -16,13 +16,13 @@ namespace Azure.AI.Discovery
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DiscoveryInvestigation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.DiscoveryInvestigation"/>. </summary>
         public DiscoveryInvestigation()
         {
             Tags = new ChangeTrackingList<DiscoveryTag>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="DiscoveryInvestigation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.DiscoveryInvestigation"/>. </summary>
         /// <param name="name"> The investigation name. </param>
         /// <param name="projectName"> The parent project name. </param>
         /// <param name="createdOn"> The timestamp when the resource was created. </param>

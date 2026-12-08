@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.AlternateType
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class AlternateTypeClientHostExtensions
     {
         public static IClientBuilder AddAlternateTypeClient(this IHostApplicationBuilder host, string sectionName) => throw null;

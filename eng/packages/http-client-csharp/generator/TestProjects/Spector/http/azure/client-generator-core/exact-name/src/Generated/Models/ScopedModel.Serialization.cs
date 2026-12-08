@@ -27,8 +27,8 @@ namespace Specs.Azure.ClientGenerator.Core.ExactName._Property
 
         string IPersistableModel<ScopedModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="scopedModel"> The <see cref="ScopedModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ScopedModel scopedModel) => throw null;
+        /// <param name="scopedModel"> The <see cref="_Property.ScopedModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ScopedModel scopedModel) => throw null;
 
         public static explicit operator ScopedModel(Response response) => throw null;
 

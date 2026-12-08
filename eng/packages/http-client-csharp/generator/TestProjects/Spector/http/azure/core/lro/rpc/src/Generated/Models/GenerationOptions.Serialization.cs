@@ -26,8 +26,8 @@ namespace Specs.Azure.Core.Lro.Rpc
 
         string IPersistableModel<GenerationOptions>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="generationOptions"> The <see cref="GenerationOptions"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(GenerationOptions generationOptions) => throw null;
+        /// <param name="generationOptions"> The <see cref="GenerationOptions"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(GenerationOptions generationOptions) => throw null;
 
         void IJsonModel<GenerationOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

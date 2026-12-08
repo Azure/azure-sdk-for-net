@@ -16,7 +16,7 @@ namespace Azure.AI.AnomalyDetector
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AnomalyDetectionModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AnomalyDetector.AnomalyDetectionModel"/>. </summary>
         /// <param name="modelId"> Model identifier. </param>
         /// <param name="createdOn"> Date and time (UTC) when the model was created. </param>
         /// <param name="lastUpdatedOn"> Date and time (UTC) when the model was last updated. </param>
@@ -27,7 +27,7 @@ namespace Azure.AI.AnomalyDetector
             LastUpdatedOn = lastUpdatedOn;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AnomalyDetectionModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AnomalyDetector.AnomalyDetectionModel"/>. </summary>
         /// <param name="modelId"> Model identifier. </param>
         /// <param name="createdOn"> Date and time (UTC) when the model was created. </param>
         /// <param name="lastUpdatedOn"> Date and time (UTC) when the model was last updated. </param>

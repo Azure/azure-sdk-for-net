@@ -22,8 +22,8 @@ namespace Client.AlternateApiVersion.Service.Header
 
         public HeaderClient(Uri endpoint, HeaderClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public HeaderClient(HeaderClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public HeaderClient(HeaderClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

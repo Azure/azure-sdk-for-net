@@ -17,7 +17,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatRoom"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatRoom"/>. </summary>
         /// <param name="title"> Room title. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="title"/> is null. </exception>
         public WebPubSubChatRoom(string title)
@@ -27,7 +27,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Title = title;
         }
 
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatRoom"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatRoom"/>. </summary>
         /// <param name="id"> Room identifier. </param>
         /// <param name="title"> Room title. </param>
         /// <param name="defaultConversation"> Default conversation ID for this room. </param>

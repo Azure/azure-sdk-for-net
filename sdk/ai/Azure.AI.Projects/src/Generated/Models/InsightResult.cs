@@ -10,9 +10,9 @@ namespace Azure.AI.Projects.Evaluation
 {
     /// <summary>
     /// The result of the insights.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentClusterInsightResult"/>, <see cref="EvaluationComparisonInsightResult"/>, and <see cref="EvaluationRunClusterInsightResult"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Evaluation.AgentClusterInsightResult"/>, <see cref="Azure.AI.Projects.Evaluation.EvaluationComparisonInsightResult"/>, and <see cref="Azure.AI.Projects.Evaluation.EvaluationRunClusterInsightResult"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class InsightResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

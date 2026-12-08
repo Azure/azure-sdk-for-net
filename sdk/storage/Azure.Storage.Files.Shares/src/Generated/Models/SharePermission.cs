@@ -15,14 +15,14 @@ namespace Azure.Storage.Files.Shares.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SharePermission"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SharePermission"/>. </summary>
         /// <param name="permission"> The permission in the Security Descriptor Definition Language (SDDL). </param>
         public SharePermission(string permission)
         {
             Permission = permission;
         }
 
-        /// <summary> Initializes a new instance of <see cref="SharePermission"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SharePermission"/>. </summary>
         /// <param name="permission"> The permission in the Security Descriptor Definition Language (SDDL). </param>
         /// <param name="format"> The permission format. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

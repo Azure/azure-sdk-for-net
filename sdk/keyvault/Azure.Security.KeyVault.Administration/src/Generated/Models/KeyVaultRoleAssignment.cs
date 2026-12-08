@@ -16,12 +16,12 @@ namespace Azure.Security.KeyVault.Administration
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="KeyVaultRoleAssignment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Administration.KeyVaultRoleAssignment"/>. </summary>
         internal KeyVaultRoleAssignment()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="KeyVaultRoleAssignment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Administration.KeyVaultRoleAssignment"/>. </summary>
         /// <param name="id"> The role assignment ID. </param>
         /// <param name="name"> The role assignment name. </param>
         /// <param name="type"> The role assignment type. </param>

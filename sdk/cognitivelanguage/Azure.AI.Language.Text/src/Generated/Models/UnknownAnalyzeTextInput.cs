@@ -15,7 +15,7 @@ namespace Azure.AI.Language.Text
         /// <summary> Initializes a new instance of <see cref="UnknownAnalyzeTextInput"/>. </summary>
         /// <param name="kind"> The kind of task to perform. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownAnalyzeTextInput(AnalyzeTextInputKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownAnalyzeTextInput(AnalyzeTextInputKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

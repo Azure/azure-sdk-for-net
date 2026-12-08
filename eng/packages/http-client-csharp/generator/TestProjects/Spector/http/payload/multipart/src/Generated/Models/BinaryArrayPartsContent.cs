@@ -13,12 +13,12 @@ namespace Payload.MultiPart
 {
     public partial class BinaryArrayPartsContent
     {
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public BinaryArrayPartsContent(string id, IEnumerable<FileBinaryContent> pictures) => throw null;
 
         public string Id => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public IList<FileBinaryContent> Pictures => throw null;
     }
 }

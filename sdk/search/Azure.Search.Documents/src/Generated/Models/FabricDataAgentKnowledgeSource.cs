@@ -13,7 +13,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> Configuration for Fabric Data Agent knowledge source. </summary>
-    public partial class FabricDataAgentKnowledgeSource : KnowledgeSource
+    public partial class FabricDataAgentKnowledgeSource : Models.KnowledgeSource
     {
         /// <summary> Initializes a new instance of <see cref="FabricDataAgentKnowledgeSource"/>. </summary>
         /// <param name="name"> The name of the knowledge source. </param>

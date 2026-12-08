@@ -9,13 +9,13 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A skill resource. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class AgentsSkill
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentsSkill"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentsSkill"/>. </summary>
         /// <param name="id"> The unique identifier of the skill. </param>
         /// <param name="name"> The unique name of the skill. </param>
         /// <param name="description"> A human-readable description of the skill. </param>
@@ -32,7 +32,7 @@ namespace Azure.AI.Projects.Agents
             LatestVersion = latestVersion;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AgentsSkill"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentsSkill"/>. </summary>
         /// <param name="id"> The unique identifier of the skill. </param>
         /// <param name="name"> The unique name of the skill. </param>
         /// <param name="description"> A human-readable description of the skill. </param>

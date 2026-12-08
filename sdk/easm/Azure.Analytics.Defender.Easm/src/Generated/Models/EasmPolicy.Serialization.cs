@@ -17,7 +17,7 @@ namespace Azure.Analytics.Defender.Easm
     /// <summary> This is an object that exists to provide a common schema definition for the policy response. </summary>
     public partial class EasmPolicy : IJsonModel<EasmPolicy>
     {
-        /// <summary> Initializes a new instance of <see cref="EasmPolicy"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.EasmPolicy"/> for deserialization. </summary>
         internal EasmPolicy()
         {
         }
@@ -26,57 +26,57 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual EasmPolicy PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeEasmPolicy(document.RootElement, options);
+                        return Easm.EasmPolicy.DeserializeEasmPolicy(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(EasmPolicy)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Easm.EasmPolicy)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsDefenderEasmContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(EasmPolicy)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Easm.EasmPolicy)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<EasmPolicy>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<EasmPolicy>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EasmPolicy IPersistableModel<EasmPolicy>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        EasmPolicy IPersistableModel<EasmPolicy>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<EasmPolicy>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="easmPolicy"> The <see cref="EasmPolicy"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(EasmPolicy easmPolicy)
+        /// <param name="easmPolicy"> The <see cref="Easm.EasmPolicy"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(EasmPolicy easmPolicy)
         {
-            if (easmPolicy == null)
+            if ((easmPolicy == null))
             {
                 return null;
             }
-            return RequestContent.Create(easmPolicy, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(easmPolicy, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="EasmPolicy"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Easm.EasmPolicy"/> from. </param>
         public static explicit operator EasmPolicy(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeEasmPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Easm.EasmPolicy.DeserializeEasmPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -84,7 +84,7 @@ namespace Azure.Analytics.Defender.Easm
         void IJsonModel<EasmPolicy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -92,22 +92,22 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(EasmPolicy)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Easm.EasmPolicy)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(Id))
+            if (((options.Format != "W") && Optional.IsDefined(Id)))
             {
                 writer.WritePropertyName("id"u8);
                 writer.WriteStringValue(Id);
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("name"u8);
                 writer.WriteStringValue(Name);
             }
-            if (options.Format != "W" && Optional.IsDefined(DisplayName))
+            if (((options.Format != "W") && Optional.IsDefined(DisplayName)))
             {
                 writer.WritePropertyName("displayName"u8);
                 writer.WriteStringValue(DisplayName);
@@ -121,29 +121,29 @@ namespace Azure.Analytics.Defender.Easm
             writer.WriteStringValue(FilterName);
             writer.WritePropertyName("action"u8);
             writer.WriteStringValue(Action.ToString());
-            if (options.Format != "W" && Optional.IsDefined(UpdatedAssetsCount))
+            if (((options.Format != "W") && Optional.IsDefined(UpdatedAssetsCount)))
             {
                 writer.WritePropertyName("updatedAssetsCount"u8);
                 writer.WriteNumberValue(UpdatedAssetsCount.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(User))
+            if (((options.Format != "W") && Optional.IsDefined(User)))
             {
                 writer.WritePropertyName("user"u8);
                 writer.WriteStringValue(User);
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedOn))
+            if (((options.Format != "W") && Optional.IsDefined(CreatedOn)))
             {
                 writer.WritePropertyName("createdDate"u8);
                 writer.WriteStringValue(CreatedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(UpdatedOn))
+            if (((options.Format != "W") && Optional.IsDefined(UpdatedOn)))
             {
                 writer.WritePropertyName("updatedDate"u8);
                 writer.WriteStringValue(UpdatedOn.Value, "O");
             }
             writer.WritePropertyName("actionParameters"u8);
-            writer.WriteObjectValue(ActionParameters, options);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            writer.WriteObjectValue<ActionParametersContent>(ActionParameters, options);
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -162,26 +162,26 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EasmPolicy IJsonModel<EasmPolicy>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        EasmPolicy IJsonModel<EasmPolicy>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual EasmPolicy JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(EasmPolicy)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Easm.EasmPolicy)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeEasmPolicy(document.RootElement, options);
+            return Easm.EasmPolicy.DeserializeEasmPolicy(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static EasmPolicy DeserializeEasmPolicy(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -231,7 +231,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("updatedAssetsCount"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -245,7 +245,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("createdDate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -254,7 +254,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("updatedDate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -266,7 +266,7 @@ namespace Azure.Analytics.Defender.Easm
                     actionParameters = ActionParametersContent.DeserializeActionParametersContent(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

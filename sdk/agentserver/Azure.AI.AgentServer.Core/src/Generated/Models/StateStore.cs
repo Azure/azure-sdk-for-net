@@ -17,7 +17,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StateStore"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Storage.StateStore"/>. </summary>
         /// <param name="id"> Server-assigned, read-only identifier. </param>
         /// <param name="name"> Caller-chosen logical name. </param>
         /// <param name="userIsolation"> Whether item operations are partitioned per resolved user. </param>
@@ -35,7 +35,7 @@ namespace Azure.AI.AgentServer.Core.Storage
             UpdatedAt = updatedAt;
         }
 
-        /// <summary> Initializes a new instance of <see cref="StateStore"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Storage.StateStore"/>. </summary>
         /// <param name="id"> Server-assigned, read-only identifier. </param>
         /// <param name="object"> The wire object type. </param>
         /// <param name="name"> Caller-chosen logical name. </param>
@@ -49,7 +49,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         internal StateStore(string id, string @object, string name, bool userIsolation, int itemTtlSeconds, string description, IDictionary<string, string> tags, long createdAt, long updatedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Name = name;
             UserIsolation = userIsolation;
             ItemTtlSeconds = itemTtlSeconds;

@@ -16,7 +16,7 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LoadTestRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.LoadTestRun"/>. </summary>
         public LoadTestRun()
         {
             Secrets = new ChangeTrackingDictionary<string, TestSecret>();
@@ -26,7 +26,7 @@ namespace Azure.Developer.LoadTesting
             RegionalStatistics = new ChangeTrackingDictionary<string, TestRunStatistics>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="LoadTestRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.LoadTestRun"/>. </summary>
         /// <param name="testRunId"> Unique test run identifier for the load test run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
         /// <param name="passFailCriteria"> Pass fail criteria for a test. </param>
         /// <param name="autoStopCriteria"> Auto stop criteria for a test. This will automatically stop a load test if the error percentage is high for a certain time window. </param>

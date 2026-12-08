@@ -15,7 +15,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Initializes a new instance of <see cref="UnknownDataChangeDetectionPolicy"/>. </summary>
         /// <param name="odataType"> The discriminator for derived types. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownDataChangeDetectionPolicy(string odataType, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(odataType ?? "unknown", additionalBinaryDataProperties)
+        internal UnknownDataChangeDetectionPolicy(string odataType, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((odataType ?? "unknown"), additionalBinaryDataProperties)
         {
         }
     }

@@ -10,15 +10,15 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// A telephony binding owned by a voice agent.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="TeamsPhoneExtensibilityTelephonyBinding"/> and <see cref="TwilioTelephonyBinding"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.TeamsPhoneExtensibilityTelephonyBinding"/> and <see cref="Azure.AI.Projects.Agents.TwilioTelephonyBinding"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class TelephonyBinding
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TelephonyBinding"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.TelephonyBinding"/>. </summary>
         /// <param name="id"> The service-generated binding identifier. </param>
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
@@ -33,7 +33,7 @@ namespace Azure.AI.Projects.Agents
             IncomingCallUri = incomingCallUri;
         }
 
-        /// <summary> Initializes a new instance of <see cref="TelephonyBinding"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.TelephonyBinding"/>. </summary>
         /// <param name="id"> The service-generated binding identifier. </param>
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>

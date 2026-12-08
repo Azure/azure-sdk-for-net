@@ -9,8 +9,8 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> Reinforcement fine-tuning data generation job resource. This is a preview feature. </summary>
-    [Experimental("AAIP001")]
-    public partial class ReinforcementFineTuningDataGenerationJob : DataGenerationJob
+    [ExperimentalAttribute("AAIP001")]
+    public partial class ReinforcementFineTuningDataGenerationJob : Projects.DataGenerationJob
     {
         /// <summary> Initializes a new instance of <see cref="ReinforcementFineTuningDataGenerationJob"/>. </summary>
         /// <param name="name"> The display name of the data generation job. </param>

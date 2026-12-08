@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Analytics.Defender.Easm
 {
     /// <summary> The AzureDataExplorerDataConnection. </summary>
-    public partial class AzureDataExplorerDataConnection : DataConnection
+    public partial class AzureDataExplorerDataConnection : Easm.DataConnection
     {
         /// <summary> Initializes a new instance of <see cref="AzureDataExplorerDataConnection"/>. </summary>
         /// <param name="properties"> properties. </param>

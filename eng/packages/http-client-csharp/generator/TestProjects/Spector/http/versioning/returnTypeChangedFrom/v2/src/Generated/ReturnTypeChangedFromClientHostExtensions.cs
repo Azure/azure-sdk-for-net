@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Versioning.ReturnTypeChangedFrom
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ReturnTypeChangedFromClientHostExtensions
     {
         public static IClientBuilder AddReturnTypeChangedFromClient(this IHostApplicationBuilder host, string sectionName) => throw null;

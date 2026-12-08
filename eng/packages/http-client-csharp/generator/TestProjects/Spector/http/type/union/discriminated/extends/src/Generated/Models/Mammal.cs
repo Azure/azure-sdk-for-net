@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace _Type.Union.Discriminated.Extends._ExplicitDiscriminator
 {
-    public partial class Mammal : ExplicitPet
+    public partial class Mammal : _ExplicitDiscriminator.ExplicitPet
     {
         public Mammal(string kind, string name) : base(kind, name) => throw null;
 

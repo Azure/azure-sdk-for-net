@@ -27,8 +27,8 @@ namespace Payload.Xml
 
         string IPersistableModel<ModelWithNamespace>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelWithNamespace"> The <see cref="ModelWithNamespace"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelWithNamespace modelWithNamespace) => throw null;
+        /// <param name="modelWithNamespace"> The <see cref="Xml.ModelWithNamespace"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelWithNamespace modelWithNamespace) => throw null;
 
         public static explicit operator ModelWithNamespace(Response response) => throw null;
 

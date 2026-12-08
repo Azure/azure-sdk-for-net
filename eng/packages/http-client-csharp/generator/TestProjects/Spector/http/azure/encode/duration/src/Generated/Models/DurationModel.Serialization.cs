@@ -26,8 +26,8 @@ namespace Specs.Azure.Encode.Duration
 
         string IPersistableModel<DurationModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="durationModel"> The <see cref="DurationModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(DurationModel durationModel) => throw null;
+        /// <param name="durationModel"> The <see cref="DurationModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(DurationModel durationModel) => throw null;
 
         void IJsonModel<DurationModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

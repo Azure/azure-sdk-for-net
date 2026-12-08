@@ -17,7 +17,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ObservationPageResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.ObservationPageResult"/>. </summary>
         /// <param name="totalElements"> The total number of elements. </param>
         /// <param name="prioritySummary"> The summary of observation counts by priority. </param>
         /// <param name="value"> The list of observation results. </param>
@@ -28,7 +28,7 @@ namespace Azure.Analytics.Defender.Easm
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ObservationPageResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.ObservationPageResult"/>. </summary>
         /// <param name="totalElements"> The total number of elements. </param>
         /// <param name="prioritySummary"> The summary of observation counts by priority. </param>
         /// <param name="value"> The list of observation results. </param>

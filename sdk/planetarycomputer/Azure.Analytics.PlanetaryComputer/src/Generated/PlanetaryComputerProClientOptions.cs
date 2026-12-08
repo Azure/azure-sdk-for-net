@@ -15,35 +15,35 @@ namespace Azure.Analytics.PlanetaryComputer
     /// <summary> Client options for <see cref="PlanetaryComputerProClient"/>. </summary>
     public partial class PlanetaryComputerProClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2026_04_15;
+        private const global::Azure.Analytics.PlanetaryComputer.PlanetaryComputerProClientOptions.ServiceVersion LatestVersion = global::Azure.Analytics.PlanetaryComputer.PlanetaryComputerProClientOptions.ServiceVersion.V2026_04_15;
 
         /// <summary> Initializes a new instance of PlanetaryComputerProClientOptions. </summary>
         /// <param name="version"> The service version. </param>
-        public PlanetaryComputerProClientOptions(ServiceVersion version = LatestVersion)
+        public PlanetaryComputerProClientOptions(global::Azure.Analytics.PlanetaryComputer.PlanetaryComputerProClientOptions.ServiceVersion version = LatestVersion)
         {
             Version = version switch
             {
-                ServiceVersion.V2026_04_15 => "2026-04-15",
+                global::Azure.Analytics.PlanetaryComputer.PlanetaryComputerProClientOptions.ServiceVersion.V2026_04_15 => "2026-04-15",
                 _ => throw new NotSupportedException()
             };
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Initializes a new instance of PlanetaryComputerProClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal PlanetaryComputerProClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2026-04-15";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Gets the Version. </summary>

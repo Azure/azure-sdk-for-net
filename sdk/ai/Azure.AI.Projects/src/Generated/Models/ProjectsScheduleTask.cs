@@ -11,9 +11,9 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// Schedule task model.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="EvaluationScheduleTask"/> and <see cref="InsightScheduleTask"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Evaluation.EvaluationScheduleTask"/> and <see cref="Azure.AI.Projects.Evaluation.InsightScheduleTask"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class ProjectsScheduleTask
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

@@ -61,7 +61,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateExchangeTeamsUserAccessTokenRequest(content, context);
+                using HttpMessage message = this.CreateExchangeTeamsUserAccessTokenRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -89,7 +89,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateExchangeTeamsUserAccessTokenRequest(content, context);
+                using HttpMessage message = this.CreateExchangeTeamsUserAccessTokenRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -105,8 +105,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<CommunicationIdentityAccessToken> ExchangeTeamsUserAccessToken(TeamsUserExchangeTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = ExchangeTeamsUserAccessToken(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((CommunicationIdentityAccessToken)result, result);
+            Response result = this.ExchangeTeamsUserAccessToken(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CommunicationIdentityAccessToken)result), result);
         }
 
         /// <summary> Exchange an Entra ID access token of a Teams user for a new Communication Identity access token with a matching expiration time. </summary>
@@ -115,8 +115,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<CommunicationIdentityAccessToken>> ExchangeTeamsUserAccessTokenAsync(TeamsUserExchangeTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = await ExchangeTeamsUserAccessTokenAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CommunicationIdentityAccessToken)result, result);
+            Response result = await this.ExchangeTeamsUserAccessTokenAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CommunicationIdentityAccessToken)result), result);
         }
     }
 }

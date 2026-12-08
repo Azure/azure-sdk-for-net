@@ -10,13 +10,13 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> Provides the status of a memory store update operation. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MemoryUpdateResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MemoryUpdateResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Memory.MemoryUpdateResult"/>. </summary>
         /// <param name="updateId"> The unique ID of this update request. Use this value as previous_update_id in subsequent requests to perform incremental updates. </param>
         /// <param name="status"> The status of the memory update operation. One of "queued", "in_progress", "completed", "failed", or "superseded". </param>
         internal MemoryUpdateResult(string updateId, MemoryStoreUpdateStatus status)
@@ -25,7 +25,7 @@ namespace Azure.AI.Projects.Memory
             Status = status;
         }
 
-        /// <summary> Initializes a new instance of <see cref="MemoryUpdateResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Memory.MemoryUpdateResult"/>. </summary>
         /// <param name="updateId"> The unique ID of this update request. Use this value as previous_update_id in subsequent requests to perform incremental updates. </param>
         /// <param name="status"> The status of the memory update operation. One of "queued", "in_progress", "completed", "failed", or "superseded". </param>
         /// <param name="supersededBy"> The update_id the operation was superseded by when status is "superseded". </param>

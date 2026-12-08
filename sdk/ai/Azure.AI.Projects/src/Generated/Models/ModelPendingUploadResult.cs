@@ -9,13 +9,13 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> Represents the response for a model pending upload request. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class ModelPendingUploadResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ModelPendingUploadResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.ModelPendingUploadResult"/>. </summary>
         /// <param name="blobReference"> Container-level read, write, list SAS. </param>
         /// <param name="pendingUploadId"> ID for this upload request. </param>
         internal ModelPendingUploadResult(AIProjectBlobReference blobReference, string pendingUploadId)
@@ -24,7 +24,7 @@ namespace Azure.AI.Projects
             PendingUploadId = pendingUploadId;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModelPendingUploadResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.ModelPendingUploadResult"/>. </summary>
         /// <param name="blobReference"> Container-level read, write, list SAS. </param>
         /// <param name="pendingUploadId"> ID for this upload request. </param>
         /// <param name="version"> Version of asset to be created if user did not specify version when initially creating upload. </param>

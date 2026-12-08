@@ -7,7 +7,7 @@ using System.Collections.Generic;
 
 namespace Azure.AI.Projects
 {
-    internal partial class UnknownDataGenerationJob : DataGenerationJob
+    internal partial class UnknownDataGenerationJob : Projects.DataGenerationJob
     {
         /// <summary> Initializes a new instance of <see cref="UnknownDataGenerationJob"/>. </summary>
         /// <param name="id"> Server-assigned unique identifier. </param>
@@ -21,7 +21,7 @@ namespace Azure.AI.Projects
         /// <param name="createdAt"> The timestamp when the job was created, represented in Unix time (seconds since January 1, 1970). </param>
         /// <param name="finishedAt"> The timestamp when the job was finished, represented in Unix time (seconds since January 1, 1970). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownDataGenerationJob(string id, DataGenerationJobResult result, ProjectsJobStatus status, FoundryOpenAIError error, string name, IList<DataGenerationJobSource> sources, DataGenerationJobConfiguration generationConfiguration, DataGenerationJobScenario scenario, DateTimeOffset createdAt, DateTimeOffset? finishedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, result, status, error, name, sources, generationConfiguration, scenario != default ? scenario : "unknown", createdAt, finishedAt, additionalBinaryDataProperties)
+        internal UnknownDataGenerationJob(string id, DataGenerationJobResult result, ProjectsJobStatus status, FoundryOpenAIError error, string name, IList<DataGenerationJobSource> sources, DataGenerationJobConfiguration generationConfiguration, DataGenerationJobScenario scenario, DateTimeOffset createdAt, DateTimeOffset? finishedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, result, status, error, name, sources, generationConfiguration, (scenario != default) ? scenario : "unknown", createdAt, finishedAt, additionalBinaryDataProperties)
         {
         }
     }

@@ -17,14 +17,14 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedTest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.PagedTest"/>. </summary>
         /// <param name="value"> The Test items on this page. </param>
         internal PagedTest(IEnumerable<LoadTest> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedTest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.PagedTest"/>. </summary>
         /// <param name="value"> The Test items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

@@ -9,8 +9,8 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A Twilio binding owned by a voice agent. </summary>
-    [Experimental("AAIP001")]
-    public partial class TwilioTelephonyBinding : TelephonyBinding
+    [ExperimentalAttribute("AAIP001")]
+    public partial class TwilioTelephonyBinding : Agents.TelephonyBinding
     {
         /// <summary> Initializes a new instance of <see cref="TwilioTelephonyBinding"/>. </summary>
         /// <param name="id"> The service-generated binding identifier. </param>

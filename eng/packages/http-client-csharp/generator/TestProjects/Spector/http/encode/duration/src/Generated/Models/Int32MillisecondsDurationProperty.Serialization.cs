@@ -27,8 +27,8 @@ namespace Encode.Duration._Property
 
         string IPersistableModel<Int32MillisecondsDurationProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="int32MillisecondsDurationProperty"> The <see cref="Int32MillisecondsDurationProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Int32MillisecondsDurationProperty int32MillisecondsDurationProperty) => throw null;
+        /// <param name="int32MillisecondsDurationProperty"> The <see cref="_Property.Int32MillisecondsDurationProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Int32MillisecondsDurationProperty int32MillisecondsDurationProperty) => throw null;
 
         public static explicit operator Int32MillisecondsDurationProperty(Response response) => throw null;
 

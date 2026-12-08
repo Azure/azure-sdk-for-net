@@ -26,8 +26,8 @@ namespace Routes
 
         string IPersistableModel<ExpandParameters>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="expandParameters"> The <see cref="ExpandParameters"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ExpandParameters expandParameters) => throw null;
+        /// <param name="expandParameters"> The <see cref="ExpandParameters"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ExpandParameters expandParameters) => throw null;
 
         void IJsonModel<ExpandParameters>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

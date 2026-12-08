@@ -17,14 +17,14 @@ namespace BasicTypeSpec
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PageThingModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.PageThingModel"/>. </summary>
         /// <param name="items"></param>
         internal PageThingModel(IEnumerable<ThingModel> items)
         {
             Items = items.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PageThingModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.PageThingModel"/>. </summary>
         /// <param name="items"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal PageThingModel(IList<ThingModel> items, IDictionary<string, BinaryData> additionalBinaryDataProperties)

@@ -17,7 +17,7 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchPool"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchPool"/>. </summary>
         internal BatchPool()
         {
             ResizeErrors = new ChangeTrackingList<ResizeError>();
@@ -27,7 +27,7 @@ namespace Azure.Compute.Batch
             MountConfiguration = new ChangeTrackingList<MountConfiguration>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchPool"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchPool"/>. </summary>
         /// <param name="id"> A string that uniquely identifies the Pool within the Account. The ID can contain any combination of alphanumeric characters including hyphens and underscores, and cannot contain more than 64 characters. The ID is case-preserving and case-insensitive (that is, you may not have two IDs within an Account that differ only by case). </param>
         /// <param name="displayName"> The display name need not be unique and can contain any Unicode characters up to a maximum length of 1024. </param>
         /// <param name="uri"> The URL of the Pool. </param>

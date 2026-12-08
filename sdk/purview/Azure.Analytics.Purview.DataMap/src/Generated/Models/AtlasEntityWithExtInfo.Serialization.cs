@@ -24,57 +24,57 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AtlasEntityWithExtInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasEntityWithExtInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasEntityWithExtInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAtlasEntityWithExtInfo(document.RootElement, options);
+                        return DataMap.AtlasEntityWithExtInfo.DeserializeAtlasEntityWithExtInfo(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AtlasEntityWithExtInfo)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DataMap.AtlasEntityWithExtInfo)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasEntityWithExtInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasEntityWithExtInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsPurviewDataMapContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AtlasEntityWithExtInfo)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DataMap.AtlasEntityWithExtInfo)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AtlasEntityWithExtInfo>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AtlasEntityWithExtInfo>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AtlasEntityWithExtInfo IPersistableModel<AtlasEntityWithExtInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AtlasEntityWithExtInfo IPersistableModel<AtlasEntityWithExtInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AtlasEntityWithExtInfo>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="atlasEntityWithExtInfo"> The <see cref="AtlasEntityWithExtInfo"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(AtlasEntityWithExtInfo atlasEntityWithExtInfo)
+        /// <param name="atlasEntityWithExtInfo"> The <see cref="DataMap.AtlasEntityWithExtInfo"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(AtlasEntityWithExtInfo atlasEntityWithExtInfo)
         {
-            if (atlasEntityWithExtInfo == null)
+            if ((atlasEntityWithExtInfo == null))
             {
                 return null;
             }
-            return RequestContent.Create(atlasEntityWithExtInfo, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(atlasEntityWithExtInfo, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasEntityWithExtInfo"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DataMap.AtlasEntityWithExtInfo"/> from. </param>
         public static explicit operator AtlasEntityWithExtInfo(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAtlasEntityWithExtInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DataMap.AtlasEntityWithExtInfo.DeserializeAtlasEntityWithExtInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -82,7 +82,7 @@ namespace Azure.Analytics.Purview.DataMap
         void IJsonModel<AtlasEntityWithExtInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -90,10 +90,10 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasEntityWithExtInfo>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasEntityWithExtInfo>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AtlasEntityWithExtInfo)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(DataMap.AtlasEntityWithExtInfo)} does not support writing '{format}' format.");
             }
             if (Optional.IsCollectionDefined(ReferredEntities))
             {
@@ -102,16 +102,16 @@ namespace Azure.Analytics.Purview.DataMap
                 foreach (var item in ReferredEntities)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<AtlasEntity>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
             if (Optional.IsDefined(Entity))
             {
                 writer.WritePropertyName("entity"u8);
-                writer.WriteObjectValue(Entity, options);
+                writer.WriteObjectValue<AtlasEntity>(Entity, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -130,26 +130,26 @@ namespace Azure.Analytics.Purview.DataMap
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AtlasEntityWithExtInfo IJsonModel<AtlasEntityWithExtInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AtlasEntityWithExtInfo IJsonModel<AtlasEntityWithExtInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AtlasEntityWithExtInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasEntityWithExtInfo>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasEntityWithExtInfo>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AtlasEntityWithExtInfo)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(DataMap.AtlasEntityWithExtInfo)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAtlasEntityWithExtInfo(document.RootElement, options);
+            return DataMap.AtlasEntityWithExtInfo.DeserializeAtlasEntityWithExtInfo(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AtlasEntityWithExtInfo DeserializeAtlasEntityWithExtInfo(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -160,7 +160,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 if (prop.NameEquals("referredEntities"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -174,19 +174,19 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("entity"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     entity = AtlasEntity.DeserializeAtlasEntity(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AtlasEntityWithExtInfo(referredEntities ?? new ChangeTrackingDictionary<string, AtlasEntity>(), entity, additionalBinaryDataProperties);
+            return new AtlasEntityWithExtInfo((referredEntities ?? new ChangeTrackingDictionary<string, AtlasEntity>()), entity, additionalBinaryDataProperties);
         }
     }
 }

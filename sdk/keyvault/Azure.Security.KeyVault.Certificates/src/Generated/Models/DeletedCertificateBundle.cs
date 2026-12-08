@@ -16,13 +16,13 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DeletedCertificateBundle"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DeletedCertificateBundle"/>. </summary>
         internal DeletedCertificateBundle()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="DeletedCertificateBundle"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DeletedCertificateBundle"/>. </summary>
         /// <param name="id"> The certificate id. </param>
         /// <param name="kid"> The key id. </param>
         /// <param name="sid"> The secret id. </param>

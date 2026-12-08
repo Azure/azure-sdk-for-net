@@ -17,14 +17,14 @@ namespace Azure.AI.Translation.Document
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DocumentsStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Document.DocumentsStatus"/>. </summary>
         /// <param name="value"> The detail status of individual documents. </param>
         internal DocumentsStatus(IEnumerable<DocumentStatusResult> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="DocumentsStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Document.DocumentsStatus"/>. </summary>
         /// <param name="value"> The detail status of individual documents. </param>
         /// <param name="nextLink"> Url for the next page.  Null if no more pages available. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

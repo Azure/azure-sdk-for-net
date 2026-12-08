@@ -12,7 +12,7 @@ namespace Azure.AI.VoiceLive
 {
     /// <summary>
     /// Top-level union for turn detection configuration.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureSemanticVadTurnDetection"/>, <see cref="AzureSemanticVadTurnDetectionEn"/>, <see cref="AzureSemanticVadTurnDetectionMultilingual"/>, and <see cref="ServerVadTurnDetection"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.VoiceLive.AzureSemanticVadTurnDetection"/>, <see cref="Azure.AI.VoiceLive.AzureSemanticVadTurnDetectionEn"/>, <see cref="Azure.AI.VoiceLive.AzureSemanticVadTurnDetectionMultilingual"/>, and <see cref="Azure.AI.VoiceLive.ServerVadTurnDetection"/>.
     /// </summary>
     public abstract partial class TurnDetection
     {

@@ -16,7 +16,7 @@ namespace Azure.Analytics.PlanetaryComputer
     /// <summary> Information about a registered STAC search query. </summary>
     public partial class TilerStacSearchRegistration : IJsonModel<TilerStacSearchRegistration>
     {
-        /// <summary> Initializes a new instance of <see cref="TilerStacSearchRegistration"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TilerStacSearchRegistration"/> for deserialization. </summary>
         internal TilerStacSearchRegistration()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TilerStacSearchRegistration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TilerStacSearchRegistration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TilerStacSearchRegistration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTilerStacSearchRegistration(document.RootElement, options);
+                        return PlanetaryComputer.TilerStacSearchRegistration.DeserializeTilerStacSearchRegistration(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(TilerStacSearchRegistration)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlanetaryComputer.TilerStacSearchRegistration)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TilerStacSearchRegistration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TilerStacSearchRegistration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsPlanetaryComputerContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(TilerStacSearchRegistration)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlanetaryComputer.TilerStacSearchRegistration)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TilerStacSearchRegistration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TilerStacSearchRegistration>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TilerStacSearchRegistration IPersistableModel<TilerStacSearchRegistration>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        TilerStacSearchRegistration IPersistableModel<TilerStacSearchRegistration>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TilerStacSearchRegistration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TilerStacSearchRegistration"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PlanetaryComputer.TilerStacSearchRegistration"/> from. </param>
         public static explicit operator TilerStacSearchRegistration(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeTilerStacSearchRegistration(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return PlanetaryComputer.TilerStacSearchRegistration.DeserializeTilerStacSearchRegistration(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.Analytics.PlanetaryComputer
         void IJsonModel<TilerStacSearchRegistration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,24 +81,24 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TilerStacSearchRegistration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TilerStacSearchRegistration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(TilerStacSearchRegistration)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PlanetaryComputer.TilerStacSearchRegistration)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("search"u8);
-            writer.WriteObjectValue(Search, options);
+            writer.WriteObjectValue<TilerStacSearchDefinition>(Search, options);
             if (Optional.IsCollectionDefined(Links))
             {
                 writer.WritePropertyName("links"u8);
                 writer.WriteStartArray();
                 foreach (StacLink item in Links)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<StacLink>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -117,26 +117,26 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TilerStacSearchRegistration IJsonModel<TilerStacSearchRegistration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        TilerStacSearchRegistration IJsonModel<TilerStacSearchRegistration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TilerStacSearchRegistration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TilerStacSearchRegistration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TilerStacSearchRegistration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(TilerStacSearchRegistration)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PlanetaryComputer.TilerStacSearchRegistration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTilerStacSearchRegistration(document.RootElement, options);
+            return PlanetaryComputer.TilerStacSearchRegistration.DeserializeTilerStacSearchRegistration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TilerStacSearchRegistration DeserializeTilerStacSearchRegistration(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -152,7 +152,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("links"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -164,12 +164,12 @@ namespace Azure.Analytics.PlanetaryComputer
                     links = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TilerStacSearchRegistration(search, links ?? new ChangeTrackingList<StacLink>(), additionalBinaryDataProperties);
+            return new TilerStacSearchRegistration(search, (links ?? new ChangeTrackingList<StacLink>()), additionalBinaryDataProperties);
         }
     }
 }

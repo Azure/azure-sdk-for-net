@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Language.Text
 {
     /// <summary> Contains the analyze text KeyPhraseExtraction task result. </summary>
-    public partial class AnalyzeTextKeyPhraseResult : AnalyzeTextResult
+    public partial class AnalyzeTextKeyPhraseResult : Text.AnalyzeTextResult
     {
         /// <summary> Initializes a new instance of <see cref="AnalyzeTextKeyPhraseResult"/>. </summary>
         /// <param name="results"> The list of Key phrase extraction results. </param>

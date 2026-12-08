@@ -9,14 +9,14 @@ using System.ClientModel.Primitives;
 
 namespace _Type.Model.Inheritance.SingleDiscriminator
 {
-    [ModelReaderWriterBuildable(typeof(Bird))]
-    [ModelReaderWriterBuildable(typeof(Dinosaur))]
-    [ModelReaderWriterBuildable(typeof(Eagle))]
-    [ModelReaderWriterBuildable(typeof(Fish))]
-    [ModelReaderWriterBuildable(typeof(Goose))]
-    [ModelReaderWriterBuildable(typeof(SeaGull))]
-    [ModelReaderWriterBuildable(typeof(Sparrow))]
-    [ModelReaderWriterBuildable(typeof(TRex))]
+    [ModelReaderWriterBuildableAttribute(typeof(Bird))]
+    [ModelReaderWriterBuildableAttribute(typeof(Dinosaur))]
+    [ModelReaderWriterBuildableAttribute(typeof(Eagle))]
+    [ModelReaderWriterBuildableAttribute(typeof(Fish))]
+    [ModelReaderWriterBuildableAttribute(typeof(Goose))]
+    [ModelReaderWriterBuildableAttribute(typeof(SeaGull))]
+    [ModelReaderWriterBuildableAttribute(typeof(Sparrow))]
+    [ModelReaderWriterBuildableAttribute(typeof(TRex))]
     public partial class _TypeModelInheritanceSingleDiscriminatorContext : ModelReaderWriterContext
     {
     }

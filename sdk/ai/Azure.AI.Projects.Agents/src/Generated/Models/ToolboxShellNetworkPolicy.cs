@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// Network access policy for an automatically provisioned toolbox shell container.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ToolboxShellNetworkPolicyDisabled"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.ToolboxShellNetworkPolicyDisabled"/>.
     /// </summary>
     public abstract partial class ToolboxShellNetworkPolicy
     {

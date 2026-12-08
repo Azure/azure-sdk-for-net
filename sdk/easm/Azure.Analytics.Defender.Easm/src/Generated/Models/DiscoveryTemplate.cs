@@ -16,14 +16,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DiscoveryTemplate"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.DiscoveryTemplate"/>. </summary>
         internal DiscoveryTemplate()
         {
             Seeds = new ChangeTrackingList<DiscoverySource>();
             Names = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="DiscoveryTemplate"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.DiscoveryTemplate"/>. </summary>
         /// <param name="id"> The system generated unique id for the resource. </param>
         /// <param name="name"> The caller provided unique name for the resource. </param>
         /// <param name="displayName"> The name that can be used for display purposes. </param>

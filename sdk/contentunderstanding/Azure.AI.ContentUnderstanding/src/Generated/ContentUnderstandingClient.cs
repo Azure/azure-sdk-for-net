@@ -55,7 +55,7 @@ namespace Azure.AI.ContentUnderstanding
             options ??= new ContentUnderstandingClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -87,8 +87,8 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary> Initializes a new instance of ContentUnderstandingClient from a <see cref="ContentUnderstandingClientSettings"/>. </summary>
         /// <param name="settings"> The settings for ContentUnderstandingClient. </param>
-        [Experimental("SCME0002")]
-        public ContentUnderstandingClient(ContentUnderstandingClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public ContentUnderstandingClient(ContentUnderstandingClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? ((HttpPipelinePolicy)new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader)) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -129,7 +129,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeInlineRequest(analyzerId, content, stringEncoding, processingLocation, allowInputTruncation, clientRequestId, context);
+                using HttpMessage message = this.CreateAnalyzeInlineRequest(analyzerId, content, stringEncoding, processingLocation, allowInputTruncation, clientRequestId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -170,7 +170,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeInlineRequest(analyzerId, content, stringEncoding, processingLocation, allowInputTruncation, clientRequestId, context);
+                using HttpMessage message = this.CreateAnalyzeInlineRequest(analyzerId, content, stringEncoding, processingLocation, allowInputTruncation, clientRequestId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -198,7 +198,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCopyAnalyzerRequest(analyzerId, content, allowReplace, context);
+                using HttpMessage message = this.CreateCopyAnalyzerRequest(analyzerId, content, allowReplace, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ContentUnderstandingClient.CopyAnalyzer", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -226,7 +226,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCopyAnalyzerRequest(analyzerId, content, allowReplace, context);
+                using HttpMessage message = this.CreateCopyAnalyzerRequest(analyzerId, content, allowReplace, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ContentUnderstandingClient.CopyAnalyzer", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -252,7 +252,7 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(sourceAnalyzerId, nameof(sourceAnalyzerId));
 
             CopyAnalyzerContent spreadModel = new CopyAnalyzerContent(sourceAzureResourceId, sourceRegion, sourceAnalyzerId, default);
-            Operation<BinaryData> result = CopyAnalyzer(waitUntil, analyzerId, spreadModel, allowReplace, cancellationToken.ToRequestContext());
+            Operation<BinaryData> result = this.CopyAnalyzer(waitUntil, analyzerId, spreadModel, allowReplace, cancellationToken.ToRequestContext());
             return ProtocolOperationHelpers.Convert(result, response => ContentAnalyzer.FromLroResponse(response), ClientDiagnostics, "ContentUnderstandingClient.CopyAnalyzer");
         }
 
@@ -272,7 +272,7 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(sourceAnalyzerId, nameof(sourceAnalyzerId));
 
             CopyAnalyzerContent spreadModel = new CopyAnalyzerContent(sourceAzureResourceId, sourceRegion, sourceAnalyzerId, default);
-            Operation<BinaryData> result = await CopyAnalyzerAsync(waitUntil, analyzerId, spreadModel, allowReplace, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Operation<BinaryData> result = await this.CopyAnalyzerAsync(waitUntil, analyzerId, spreadModel, allowReplace, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return ProtocolOperationHelpers.Convert(result, response => ContentAnalyzer.FromLroResponse(response), ClientDiagnostics, "ContentUnderstandingClient.CopyAnalyzer");
         }
 
@@ -294,7 +294,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateAnalyzerRequest(analyzerId, content, allowReplace, context);
+                using HttpMessage message = this.CreateCreateAnalyzerRequest(analyzerId, content, allowReplace, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ContentUnderstandingClient.CreateAnalyzer", OperationFinalStateVia.OriginalUri, context, waitUntil);
             }
             catch (Exception e)
@@ -322,7 +322,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateAnalyzerRequest(analyzerId, content, allowReplace, context);
+                using HttpMessage message = this.CreateCreateAnalyzerRequest(analyzerId, content, allowReplace, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ContentUnderstandingClient.CreateAnalyzer", OperationFinalStateVia.OriginalUri, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -345,8 +345,8 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            Operation<BinaryData> result = CreateAnalyzer(waitUntil, analyzerId, resource, allowReplace, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (ContentAnalyzer)response, ClientDiagnostics, "ContentUnderstandingClient.CreateAnalyzer");
+            Operation<BinaryData> result = this.CreateAnalyzer(waitUntil, analyzerId, resource, allowReplace, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => ((ContentAnalyzer)response), ClientDiagnostics, "ContentUnderstandingClient.CreateAnalyzer");
         }
 
         /// <summary> Create a new analyzer asynchronously. </summary>
@@ -362,8 +362,8 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            Operation<BinaryData> result = await CreateAnalyzerAsync(waitUntil, analyzerId, resource, allowReplace, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (ContentAnalyzer)response, ClientDiagnostics, "ContentUnderstandingClient.CreateAnalyzer");
+            Operation<BinaryData> result = await this.CreateAnalyzerAsync(waitUntil, analyzerId, resource, allowReplace, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => ((ContentAnalyzer)response), ClientDiagnostics, "ContentUnderstandingClient.CreateAnalyzer");
         }
 
         /// <summary>
@@ -388,7 +388,7 @@ namespace Azure.AI.ContentUnderstanding
             {
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
 
-                using HttpMessage message = CreateDeleteAnalyzerRequest(analyzerId, context);
+                using HttpMessage message = this.CreateDeleteAnalyzerRequest(analyzerId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -420,7 +420,7 @@ namespace Azure.AI.ContentUnderstanding
             {
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
 
-                using HttpMessage message = CreateDeleteAnalyzerRequest(analyzerId, context);
+                using HttpMessage message = this.CreateDeleteAnalyzerRequest(analyzerId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -440,7 +440,7 @@ namespace Azure.AI.ContentUnderstanding
         {
             Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
 
-            return DeleteAnalyzer(analyzerId, cancellationToken.ToRequestContext());
+            return this.DeleteAnalyzer(analyzerId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete analyzer. </summary>
@@ -453,7 +453,7 @@ namespace Azure.AI.ContentUnderstanding
         {
             Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
 
-            return await DeleteAnalyzerAsync(analyzerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAnalyzerAsync(analyzerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -478,7 +478,7 @@ namespace Azure.AI.ContentUnderstanding
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateDeleteResultRequest(operationId, context);
+                using HttpMessage message = this.CreateDeleteResultRequest(operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -510,7 +510,7 @@ namespace Azure.AI.ContentUnderstanding
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateDeleteResultRequest(operationId, context);
+                using HttpMessage message = this.CreateDeleteResultRequest(operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -530,7 +530,7 @@ namespace Azure.AI.ContentUnderstanding
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            return DeleteResult(operationId, cancellationToken.ToRequestContext());
+            return this.DeleteResult(operationId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Mark the result of an analysis operation for deletion. </summary>
@@ -543,7 +543,7 @@ namespace Azure.AI.ContentUnderstanding
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            return await DeleteResultAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteResultAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -568,7 +568,7 @@ namespace Azure.AI.ContentUnderstanding
             {
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
 
-                using HttpMessage message = CreateGetAnalyzerRequest(analyzerId, context);
+                using HttpMessage message = this.CreateGetAnalyzerRequest(analyzerId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -600,7 +600,7 @@ namespace Azure.AI.ContentUnderstanding
             {
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
 
-                using HttpMessage message = CreateGetAnalyzerRequest(analyzerId, context);
+                using HttpMessage message = this.CreateGetAnalyzerRequest(analyzerId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -620,8 +620,8 @@ namespace Azure.AI.ContentUnderstanding
         {
             Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
 
-            Response result = GetAnalyzer(analyzerId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ContentAnalyzer)result, result);
+            Response result = this.GetAnalyzer(analyzerId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ContentAnalyzer)result), result);
         }
 
         /// <summary> Get analyzer properties. </summary>
@@ -634,8 +634,8 @@ namespace Azure.AI.ContentUnderstanding
         {
             Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
 
-            Response result = await GetAnalyzerAsync(analyzerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ContentAnalyzer)result, result);
+            Response result = await this.GetAnalyzerAsync(analyzerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ContentAnalyzer)result), result);
         }
 
         /// <summary>
@@ -655,7 +655,7 @@ namespace Azure.AI.ContentUnderstanding
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetDefaultsRequest(context);
+                using HttpMessage message = this.CreateGetDefaultsRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -682,7 +682,7 @@ namespace Azure.AI.ContentUnderstanding
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetDefaultsRequest(context);
+                using HttpMessage message = this.CreateGetDefaultsRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -697,8 +697,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ContentUnderstandingDefaults> GetDefaults(CancellationToken cancellationToken = default)
         {
-            Response result = GetDefaults(cancellationToken.ToRequestContext());
-            return Response.FromValue((ContentUnderstandingDefaults)result, result);
+            Response result = this.GetDefaults(cancellationToken.ToRequestContext());
+            return Response.FromValue(((ContentUnderstandingDefaults)result), result);
         }
 
         /// <summary> Return default settings for this Content Understanding resource. </summary>
@@ -706,8 +706,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ContentUnderstandingDefaults>> GetDefaultsAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetDefaultsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ContentUnderstandingDefaults)result, result);
+            Response result = await this.GetDefaultsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ContentUnderstandingDefaults)result), result);
         }
 
         /// <summary>
@@ -729,7 +729,7 @@ namespace Azure.AI.ContentUnderstanding
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetOperationStatusRequest(analyzerId, operationId, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(analyzerId, operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -758,7 +758,7 @@ namespace Azure.AI.ContentUnderstanding
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetOperationStatusRequest(analyzerId, operationId, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(analyzerId, operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -775,8 +775,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<ContentAnalyzerOperationStatus> GetOperationStatus(string analyzerId, string operationId, CancellationToken cancellationToken = default)
         {
-            Response result = GetOperationStatus(analyzerId, operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ContentAnalyzerOperationStatus)result, result);
+            Response result = this.GetOperationStatus(analyzerId, operationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ContentAnalyzerOperationStatus)result), result);
         }
 
         /// <summary> Get the status of an analyzer creation operation. </summary>
@@ -786,8 +786,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<ContentAnalyzerOperationStatus>> GetOperationStatusAsync(string analyzerId, string operationId, CancellationToken cancellationToken = default)
         {
-            Response result = await GetOperationStatusAsync(analyzerId, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ContentAnalyzerOperationStatus)result, result);
+            Response result = await this.GetOperationStatusAsync(analyzerId, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ContentAnalyzerOperationStatus)result), result);
         }
 
         /// <summary>
@@ -808,7 +808,7 @@ namespace Azure.AI.ContentUnderstanding
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetResultRequest(operationId, context);
+                using HttpMessage message = this.CreateGetResultRequest(operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -836,7 +836,7 @@ namespace Azure.AI.ContentUnderstanding
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetResultRequest(operationId, context);
+                using HttpMessage message = this.CreateGetResultRequest(operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -852,8 +852,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<ContentAnalyzerAnalyzeOperationStatus> GetResult(string operationId, CancellationToken cancellationToken = default)
         {
-            Response result = GetResult(operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ContentAnalyzerAnalyzeOperationStatus)result, result);
+            Response result = this.GetResult(operationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ContentAnalyzerAnalyzeOperationStatus)result), result);
         }
 
         /// <summary> Get the result of an analysis operation. </summary>
@@ -862,8 +862,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<ContentAnalyzerAnalyzeOperationStatus>> GetResultAsync(string operationId, CancellationToken cancellationToken = default)
         {
-            Response result = await GetResultAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ContentAnalyzerAnalyzeOperationStatus)result, result);
+            Response result = await this.GetResultAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ContentAnalyzerAnalyzeOperationStatus)result), result);
         }
 
         /// <summary>
@@ -890,7 +890,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
                 Argument.AssertNotNullOrEmpty(path, nameof(path));
 
-                using HttpMessage message = CreateGetResultFileRequest(operationId, path, context);
+                using HttpMessage message = this.CreateGetResultFileRequest(operationId, path, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -924,7 +924,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
                 Argument.AssertNotNullOrEmpty(path, nameof(path));
 
-                using HttpMessage message = CreateGetResultFileRequest(operationId, path, context);
+                using HttpMessage message = this.CreateGetResultFileRequest(operationId, path, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -946,7 +946,7 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
             Argument.AssertNotNullOrEmpty(path, nameof(path));
 
-            Response result = GetResultFile(operationId, path, cancellationToken.ToRequestContext());
+            Response result = this.GetResultFile(operationId, path, cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
@@ -962,7 +962,7 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
             Argument.AssertNotNullOrEmpty(path, nameof(path));
 
-            Response result = await GetResultFileAsync(operationId, path, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetResultFileAsync(operationId, path, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
 
@@ -990,7 +990,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGrantCopyAuthorizationRequest(analyzerId, content, context);
+                using HttpMessage message = this.CreateGrantCopyAuthorizationRequest(analyzerId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1024,7 +1024,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGrantCopyAuthorizationRequest(analyzerId, content, context);
+                using HttpMessage message = this.CreateGrantCopyAuthorizationRequest(analyzerId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1048,8 +1048,8 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(targetAzureResourceId, nameof(targetAzureResourceId));
 
             GrantCopyAuthorizationContent spreadModel = new GrantCopyAuthorizationContent(targetAzureResourceId, targetRegion, default);
-            Response result = GrantCopyAuthorization(analyzerId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((CopyAuthorization)result, result);
+            Response result = this.GrantCopyAuthorization(analyzerId, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CopyAuthorization)result), result);
         }
 
         /// <summary> Get authorization for copying this analyzer to another location. </summary>
@@ -1066,8 +1066,8 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(targetAzureResourceId, nameof(targetAzureResourceId));
 
             GrantCopyAuthorizationContent spreadModel = new GrantCopyAuthorizationContent(targetAzureResourceId, targetRegion, default);
-            Response result = await GrantCopyAuthorizationAsync(analyzerId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CopyAuthorization)result, result);
+            Response result = await this.GrantCopyAuthorizationAsync(analyzerId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CopyAuthorization)result), result);
         }
 
         /// <summary>
@@ -1083,7 +1083,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAnalyzers(RequestContext context)
         {
-            return new GetAnalyzersCollectionResult(this, context, "ContentUnderstandingClient.GetAnalyzers");
+            return new global::Azure.AI.ContentUnderstanding.ContentUnderstandingClient.GetAnalyzersCollectionResult(this, context, "ContentUnderstandingClient.GetAnalyzers");
         }
 
         /// <summary>
@@ -1099,7 +1099,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAnalyzersAsync(RequestContext context)
         {
-            return new GetAnalyzersAsyncCollectionResult(this, context, "ContentUnderstandingClient.GetAnalyzers");
+            return new global::Azure.AI.ContentUnderstanding.ContentUnderstandingClient.GetAnalyzersAsyncCollectionResult(this, context, "ContentUnderstandingClient.GetAnalyzers");
         }
 
         /// <summary> List analyzers. </summary>
@@ -1107,7 +1107,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ContentAnalyzer> GetAnalyzers(CancellationToken cancellationToken = default)
         {
-            return new GetAnalyzersCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ContentUnderstandingClient.GetAnalyzers");
+            return new global::Azure.AI.ContentUnderstanding.ContentUnderstandingClient.GetAnalyzersCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ContentUnderstandingClient.GetAnalyzers");
         }
 
         /// <summary> List analyzers. </summary>
@@ -1115,7 +1115,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ContentAnalyzer> GetAnalyzersAsync(CancellationToken cancellationToken = default)
         {
-            return new GetAnalyzersAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ContentUnderstandingClient.GetAnalyzers");
+            return new global::Azure.AI.ContentUnderstanding.ContentUnderstandingClient.GetAnalyzersAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ContentUnderstandingClient.GetAnalyzers");
         }
 
         /// <summary>
@@ -1142,7 +1142,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateAnalyzerRequest(analyzerId, content, context);
+                using HttpMessage message = this.CreateUpdateAnalyzerRequest(analyzerId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1176,7 +1176,7 @@ namespace Azure.AI.ContentUnderstanding
                 Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateAnalyzerRequest(analyzerId, content, context);
+                using HttpMessage message = this.CreateUpdateAnalyzerRequest(analyzerId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1207,7 +1207,7 @@ namespace Azure.AI.ContentUnderstanding
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateDefaultsRequest(content, context);
+                using HttpMessage message = this.CreateUpdateDefaultsRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1238,7 +1238,7 @@ namespace Azure.AI.ContentUnderstanding
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateDefaultsRequest(content, context);
+                using HttpMessage message = this.CreateUpdateDefaultsRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)

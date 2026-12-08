@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Property.AdditionalProperties
 {
-    public partial class IsUnknownAdditionalPropertiesDerived : IsUnknownAdditionalProperties, IJsonModel<IsUnknownAdditionalPropertiesDerived>
+    public partial class IsUnknownAdditionalPropertiesDerived : global::_Type.Property.AdditionalProperties.IsUnknownAdditionalProperties, IJsonModel<IsUnknownAdditionalPropertiesDerived>
     {
         internal IsUnknownAdditionalPropertiesDerived() => throw null;
 
@@ -27,8 +27,8 @@ namespace _Type.Property.AdditionalProperties
 
         string IPersistableModel<IsUnknownAdditionalPropertiesDerived>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="isUnknownAdditionalPropertiesDerived"> The <see cref="IsUnknownAdditionalPropertiesDerived"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(IsUnknownAdditionalPropertiesDerived isUnknownAdditionalPropertiesDerived) => throw null;
+        /// <param name="isUnknownAdditionalPropertiesDerived"> The <see cref="global::_Type.Property.AdditionalProperties.IsUnknownAdditionalPropertiesDerived"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(IsUnknownAdditionalPropertiesDerived isUnknownAdditionalPropertiesDerived) => throw null;
 
         public static explicit operator IsUnknownAdditionalPropertiesDerived(Response response) => throw null;
 

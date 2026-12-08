@@ -20,47 +20,47 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual EkmProxyClientCertificateInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EkmProxyClientCertificateInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EkmProxyClientCertificateInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeEkmProxyClientCertificateInfo(document.RootElement, options);
+                        return Administration.EkmProxyClientCertificateInfo.DeserializeEkmProxyClientCertificateInfo(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(EkmProxyClientCertificateInfo)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Administration.EkmProxyClientCertificateInfo)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EkmProxyClientCertificateInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EkmProxyClientCertificateInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureSecurityKeyVaultAdministrationContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(EkmProxyClientCertificateInfo)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Administration.EkmProxyClientCertificateInfo)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<EkmProxyClientCertificateInfo>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<EkmProxyClientCertificateInfo>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EkmProxyClientCertificateInfo IPersistableModel<EkmProxyClientCertificateInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        EkmProxyClientCertificateInfo IPersistableModel<EkmProxyClientCertificateInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<EkmProxyClientCertificateInfo>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="EkmProxyClientCertificateInfo"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Administration.EkmProxyClientCertificateInfo"/> from. </param>
         public static explicit operator EkmProxyClientCertificateInfo(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeEkmProxyClientCertificateInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Administration.EkmProxyClientCertificateInfo.DeserializeEkmProxyClientCertificateInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -68,7 +68,7 @@ namespace Azure.Security.KeyVault.Administration
         void IJsonModel<EkmProxyClientCertificateInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -76,18 +76,18 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EkmProxyClientCertificateInfo>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EkmProxyClientCertificateInfo>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(EkmProxyClientCertificateInfo)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Administration.EkmProxyClientCertificateInfo)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("ca_certificates"u8);
                 writer.WriteStartArray();
                 foreach (BinaryData item in CaCertificates)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -96,12 +96,12 @@ namespace Azure.Security.KeyVault.Administration
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("subject_common_name"u8);
                 writer.WriteStringValue(SubjectCommonName);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -120,26 +120,26 @@ namespace Azure.Security.KeyVault.Administration
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EkmProxyClientCertificateInfo IJsonModel<EkmProxyClientCertificateInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        EkmProxyClientCertificateInfo IJsonModel<EkmProxyClientCertificateInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual EkmProxyClientCertificateInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EkmProxyClientCertificateInfo>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EkmProxyClientCertificateInfo>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(EkmProxyClientCertificateInfo)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Administration.EkmProxyClientCertificateInfo)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeEkmProxyClientCertificateInfo(document.RootElement, options);
+            return Administration.EkmProxyClientCertificateInfo.DeserializeEkmProxyClientCertificateInfo(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static EkmProxyClientCertificateInfo DeserializeEkmProxyClientCertificateInfo(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -153,7 +153,7 @@ namespace Azure.Security.KeyVault.Administration
                     List<BinaryData> array = new List<BinaryData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -170,12 +170,12 @@ namespace Azure.Security.KeyVault.Administration
                     subjectCommonName = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EkmProxyClientCertificateInfo(caCertificates ?? new ChangeTrackingList<BinaryData>(), subjectCommonName, additionalBinaryDataProperties);
+            return new EkmProxyClientCertificateInfo((caCertificates ?? new ChangeTrackingList<BinaryData>()), subjectCommonName, additionalBinaryDataProperties);
         }
     }
 }

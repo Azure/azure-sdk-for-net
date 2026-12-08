@@ -16,13 +16,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SuggestResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.SuggestResult"/>. </summary>
         internal SuggestResult()
         {
             Value = new ChangeTrackingList<SuggestResultValue>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SuggestResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.SuggestResult"/>. </summary>
         /// <param name="value"> The result value. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal SuggestResult(IList<SuggestResultValue> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)

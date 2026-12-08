@@ -12,7 +12,7 @@ namespace Azure.Developer.LoadTesting
 {
     /// <summary>
     /// Recurrence model.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DailyRecurrence"/>, <see cref="HourlyRecurrence"/>, <see cref="MonthlyRecurrenceByDates"/>, <see cref="MonthlyRecurrenceByWeekDays"/>, <see cref="RecurrenceWithCron"/>, and <see cref="WeeklyRecurrence"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.DailyRecurrence"/>, <see cref="Azure.Developer.LoadTesting.HourlyRecurrence"/>, <see cref="Azure.Developer.LoadTesting.MonthlyRecurrenceByDates"/>, <see cref="Azure.Developer.LoadTesting.MonthlyRecurrenceByWeekDays"/>, <see cref="Azure.Developer.LoadTesting.RecurrenceWithCron"/>, and <see cref="Azure.Developer.LoadTesting.WeeklyRecurrence"/>.
     /// </summary>
     public abstract partial class LoadTestingRecurrence
     {

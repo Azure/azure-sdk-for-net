@@ -26,8 +26,8 @@ namespace Client.Naming.Model
 
         string IPersistableModel<ClientModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="clientModel"> The <see cref="ClientModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ClientModel clientModel) => throw null;
+        /// <param name="clientModel"> The <see cref="ClientModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ClientModel clientModel) => throw null;
 
         void IJsonModel<ClientModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

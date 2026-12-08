@@ -16,12 +16,12 @@ namespace Azure.Health.Deidentification
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DeidentificationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Deidentification.DeidentificationResult"/>. </summary>
         internal DeidentificationResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="DeidentificationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Deidentification.DeidentificationResult"/>. </summary>
         /// <param name="outputText"> Output text after de-identification. Not available for "Tag" operation. </param>
         /// <param name="taggerResult"> Result of the "Tag" operation. Only available for "Tag" Operation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

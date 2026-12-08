@@ -57,13 +57,13 @@ namespace Azure.Storage.Files.DataLake
         /// <summary> Initializes a new instance of PathRestClient. </summary>
         public virtual PathRestClient GetPathRestClient()
         {
-            return Volatile.Read(ref _cachedPathRestClient) ?? Interlocked.CompareExchange(ref _cachedPathRestClient, new PathRestClient(ClientDiagnostics, Pipeline, _endpoint, _version), null) ?? _cachedPathRestClient;
+            return (Volatile.Read(ref _cachedPathRestClient) ?? (Interlocked.CompareExchange(ref _cachedPathRestClient, new PathRestClient(ClientDiagnostics, Pipeline, _endpoint, _version), null) ?? _cachedPathRestClient));
         }
 
         /// <summary> Initializes a new instance of ServiceRestClient. </summary>
         public virtual ServiceRestClient GetServiceRestClient()
         {
-            return Volatile.Read(ref _cachedServiceRestClient) ?? Interlocked.CompareExchange(ref _cachedServiceRestClient, new ServiceRestClient(ClientDiagnostics, Pipeline, _endpoint, _version), null) ?? _cachedServiceRestClient;
+            return (Volatile.Read(ref _cachedServiceRestClient) ?? (Interlocked.CompareExchange(ref _cachedServiceRestClient, new ServiceRestClient(ClientDiagnostics, Pipeline, _endpoint, _version), null) ?? _cachedServiceRestClient));
         }
     }
 }

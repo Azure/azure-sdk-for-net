@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// Base candidate mutation.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentOptimizationInstructionsMutation"/>, <see cref="AgentOptimizationModelMutation"/>, <see cref="AgentOptimizationSkillsMutation"/>, and <see cref="AgentOptimizationToolsMutation"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.AgentOptimizationInstructionsMutation"/>, <see cref="Azure.AI.Projects.Agents.AgentOptimizationModelMutation"/>, <see cref="Azure.AI.Projects.Agents.AgentOptimizationSkillsMutation"/>, and <see cref="Azure.AI.Projects.Agents.AgentOptimizationToolsMutation"/>.
     /// </summary>
     public abstract partial class AgentOptimizationMutation
     {

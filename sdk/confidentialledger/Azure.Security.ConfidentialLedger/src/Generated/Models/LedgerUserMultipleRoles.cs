@@ -18,7 +18,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LedgerUserMultipleRoles"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LedgerUserMultipleRoles"/>. </summary>
         /// <param name="assignedRoles"> Represents an assignable role. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="assignedRoles"/> is null. </exception>
         public LedgerUserMultipleRoles(IEnumerable<ConfidentialLedgerUserRoleName> assignedRoles)
@@ -28,7 +28,7 @@ namespace Azure.Security.ConfidentialLedger.Models
             AssignedRoles = assignedRoles.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="LedgerUserMultipleRoles"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LedgerUserMultipleRoles"/>. </summary>
         /// <param name="assignedRoles"> Represents an assignable role. </param>
         /// <param name="userId">
         /// Identifier for the user. This must either be an AAD object id or a certificate

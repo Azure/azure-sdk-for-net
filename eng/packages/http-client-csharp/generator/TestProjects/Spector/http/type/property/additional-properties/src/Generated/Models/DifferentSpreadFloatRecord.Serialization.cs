@@ -27,8 +27,8 @@ namespace _Type.Property.AdditionalProperties
 
         string IPersistableModel<DifferentSpreadFloatRecord>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="differentSpreadFloatRecord"> The <see cref="DifferentSpreadFloatRecord"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(DifferentSpreadFloatRecord differentSpreadFloatRecord) => throw null;
+        /// <param name="differentSpreadFloatRecord"> The <see cref="global::_Type.Property.AdditionalProperties.DifferentSpreadFloatRecord"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(DifferentSpreadFloatRecord differentSpreadFloatRecord) => throw null;
 
         public static explicit operator DifferentSpreadFloatRecord(Response response) => throw null;
 

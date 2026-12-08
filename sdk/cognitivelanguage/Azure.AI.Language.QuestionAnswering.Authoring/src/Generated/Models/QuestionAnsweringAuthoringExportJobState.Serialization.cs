@@ -17,7 +17,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
     /// <summary> Export job status, project metadata, and assets. </summary>
     public partial class QuestionAnsweringAuthoringExportJobState : IJsonModel<QuestionAnsweringAuthoringExportJobState>
     {
-        /// <summary> Initializes a new instance of <see cref="QuestionAnsweringAuthoringExportJobState"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.QuestionAnsweringAuthoringExportJobState"/> for deserialization. </summary>
         internal QuestionAnsweringAuthoringExportJobState()
         {
         }
@@ -26,47 +26,47 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual QuestionAnsweringAuthoringExportJobState PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QuestionAnsweringAuthoringExportJobState>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<QuestionAnsweringAuthoringExportJobState>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeQuestionAnsweringAuthoringExportJobState(document.RootElement, options);
+                        return Authoring.QuestionAnsweringAuthoringExportJobState.DeserializeQuestionAnsweringAuthoringExportJobState(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(QuestionAnsweringAuthoringExportJobState)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Authoring.QuestionAnsweringAuthoringExportJobState)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QuestionAnsweringAuthoringExportJobState>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<QuestionAnsweringAuthoringExportJobState>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAILanguageQuestionAnsweringAuthoringContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(QuestionAnsweringAuthoringExportJobState)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Authoring.QuestionAnsweringAuthoringExportJobState)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<QuestionAnsweringAuthoringExportJobState>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<QuestionAnsweringAuthoringExportJobState>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        QuestionAnsweringAuthoringExportJobState IPersistableModel<QuestionAnsweringAuthoringExportJobState>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        QuestionAnsweringAuthoringExportJobState IPersistableModel<QuestionAnsweringAuthoringExportJobState>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<QuestionAnsweringAuthoringExportJobState>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="QuestionAnsweringAuthoringExportJobState"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Authoring.QuestionAnsweringAuthoringExportJobState"/> from. </param>
         public static explicit operator QuestionAnsweringAuthoringExportJobState(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeQuestionAnsweringAuthoringExportJobState(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Authoring.QuestionAnsweringAuthoringExportJobState.DeserializeQuestionAnsweringAuthoringExportJobState(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -74,7 +74,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         void IJsonModel<QuestionAnsweringAuthoringExportJobState>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -82,10 +82,10 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QuestionAnsweringAuthoringExportJobState>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<QuestionAnsweringAuthoringExportJobState>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(QuestionAnsweringAuthoringExportJobState)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Authoring.QuestionAnsweringAuthoringExportJobState)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("createdDateTime"u8);
             writer.WriteStringValue(CreatedOn, "O");
@@ -94,7 +94,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 writer.WritePropertyName("expirationDateTime"u8);
                 writer.WriteStringValue(ExpiresOn.Value, "O");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("jobId"u8);
                 writer.WriteStringValue(JobId);
@@ -109,7 +109,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 writer.WriteStartArray();
                 foreach (ResponseError item in Errors)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -120,7 +120,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             }
             writer.WritePropertyName("resultUrl"u8);
             writer.WriteStringValue(ResultUrl);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -139,26 +139,26 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        QuestionAnsweringAuthoringExportJobState IJsonModel<QuestionAnsweringAuthoringExportJobState>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        QuestionAnsweringAuthoringExportJobState IJsonModel<QuestionAnsweringAuthoringExportJobState>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual QuestionAnsweringAuthoringExportJobState JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QuestionAnsweringAuthoringExportJobState>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<QuestionAnsweringAuthoringExportJobState>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(QuestionAnsweringAuthoringExportJobState)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Authoring.QuestionAnsweringAuthoringExportJobState)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeQuestionAnsweringAuthoringExportJobState(document.RootElement, options);
+            return Authoring.QuestionAnsweringAuthoringExportJobState.DeserializeQuestionAnsweringAuthoringExportJobState(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static QuestionAnsweringAuthoringExportJobState DeserializeQuestionAnsweringAuthoringExportJobState(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -179,7 +179,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 }
                 if (prop.NameEquals("expirationDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -203,14 +203,14 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 }
                 if (prop.NameEquals("errors"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<ResponseError> array = new List<ResponseError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -227,7 +227,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     resultUrl = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -238,7 +238,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 jobId,
                 lastUpdatedOn,
                 status,
-                errors ?? new ChangeTrackingList<ResponseError>(),
+                (errors ?? new ChangeTrackingList<ResponseError>()),
                 resultUrl,
                 additionalBinaryDataProperties);
         }

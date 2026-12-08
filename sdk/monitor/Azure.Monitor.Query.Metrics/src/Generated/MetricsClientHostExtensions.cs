@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Monitor.Query.Metrics
 {
     /// <summary> Extension methods to add <see cref="MetricsClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class MetricsClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="MetricsClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

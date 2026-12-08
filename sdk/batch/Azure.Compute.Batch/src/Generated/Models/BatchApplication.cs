@@ -17,7 +17,7 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchApplication"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchApplication"/>. </summary>
         /// <param name="id"> A string that uniquely identifies the application within the Account. </param>
         /// <param name="displayName"> The display name for the application. </param>
         /// <param name="versions"> The list of available versions of the application. </param>
@@ -28,7 +28,7 @@ namespace Azure.Compute.Batch
             Versions = versions.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchApplication"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchApplication"/>. </summary>
         /// <param name="id"> A string that uniquely identifies the application within the Account. </param>
         /// <param name="displayName"> The display name for the application. </param>
         /// <param name="versions"> The list of available versions of the application. </param>

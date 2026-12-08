@@ -13,11 +13,11 @@ namespace Azure.ClientGenerator.Core.ApiVersion.ClientApiVersions
 {
     public partial class ClientApiVersionsClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2024_01_01;
+        private const global::Azure.ClientGenerator.Core.ApiVersion.ClientApiVersions.ClientApiVersionsClientOptions.ServiceVersion LatestVersion = global::Azure.ClientGenerator.Core.ApiVersion.ClientApiVersions.ClientApiVersionsClientOptions.ServiceVersion.V2024_01_01;
 
-        public ClientApiVersionsClientOptions(ServiceVersion version = LatestVersion) => throw null;
+        public ClientApiVersionsClientOptions(global::Azure.ClientGenerator.Core.ApiVersion.ClientApiVersions.ClientApiVersionsClientOptions.ServiceVersion version = LatestVersion) => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal ClientApiVersionsClientOptions(IConfigurationSection section) : base(section, null) => throw null;
 
         public enum ServiceVersion

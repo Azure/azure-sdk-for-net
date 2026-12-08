@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> The discriminator values supported for routine triggers. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct RoutineTriggerKind : IEquatable<RoutineTriggerKind>
     {
         private readonly string _value;
@@ -60,18 +60,18 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="RoutineTriggerKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RoutineTriggerKind?(string value) => value == null ? (RoutineTriggerKind?)null : new RoutineTriggerKind(value);
+        public static implicit operator RoutineTriggerKind?(string value) => (value == null) ? ((RoutineTriggerKind?)null) : new RoutineTriggerKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is RoutineTriggerKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is RoutineTriggerKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(RoutineTriggerKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

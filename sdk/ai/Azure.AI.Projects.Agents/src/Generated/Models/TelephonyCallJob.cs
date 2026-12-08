@@ -10,13 +10,13 @@ using System.Text.Json;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A durable direct or campaign-created outbound call intent. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class TelephonyCallJob
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TelephonyCallJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.TelephonyCallJob"/>. </summary>
         /// <param name="destination"> The phone destination to call. </param>
         /// <param name="connectionName"> The Foundry connection name in the current project used to originate the call. Its category selects Twilio or Azure Communication Services / Teams Phone extensibility. No inbound telephony binding is required. </param>
         /// <param name="source"> The caller identity used to originate the call. For a Twilio connection, provide an authorized E.164 phone number. For an Azure Communication Services / Teams Phone extensibility connection, provide the Teams Resource Account object ID. The identity type is inferred from the connection category; originating does not change inbound routing. </param>
@@ -44,7 +44,7 @@ namespace Azure.AI.Projects.Agents
             UpdatedAt = updatedAt;
         }
 
-        /// <summary> Initializes a new instance of <see cref="TelephonyCallJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.TelephonyCallJob"/>. </summary>
         /// <param name="destination"> The phone destination to call. </param>
         /// <param name="connectionName"> The Foundry connection name in the current project used to originate the call. Its category selects Twilio or Azure Communication Services / Teams Phone extensibility. No inbound telephony binding is required. </param>
         /// <param name="source"> The caller identity used to originate the call. For a Twilio connection, provide an authorized E.164 phone number. For an Azure Communication Services / Teams Phone extensibility connection, provide the Teams Resource Account object ID. The identity type is inferred from the connection category; originating does not change inbound routing. </param>
@@ -73,7 +73,7 @@ namespace Azure.AI.Projects.Agents
             StructuredInputs = structuredInputs;
             Schedule = schedule;
             Id = id;
-            Object = @object;
+            this.Object = @object;
             AgentName = agentName;
             Status = status;
             Cancellation = cancellation;

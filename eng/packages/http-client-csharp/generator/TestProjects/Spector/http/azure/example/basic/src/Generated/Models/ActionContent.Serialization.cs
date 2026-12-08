@@ -26,8 +26,8 @@ namespace Specs.Azure.Example.Basic
 
         string IPersistableModel<ActionContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="actionContent"> The <see cref="ActionContent"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ActionContent actionContent) => throw null;
+        /// <param name="actionContent"> The <see cref="ActionContent"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ActionContent actionContent) => throw null;
 
         void IJsonModel<ActionContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

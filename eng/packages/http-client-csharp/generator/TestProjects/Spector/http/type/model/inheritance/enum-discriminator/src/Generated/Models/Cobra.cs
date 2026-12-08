@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace _Type.Model.Inheritance.EnumDiscriminator
 {
-    public partial class Cobra : Snake
+    public partial class Cobra : EnumDiscriminator.Snake
     {
         public Cobra(int length) : base(SnakeKind.Cobra, length) => throw null;
 

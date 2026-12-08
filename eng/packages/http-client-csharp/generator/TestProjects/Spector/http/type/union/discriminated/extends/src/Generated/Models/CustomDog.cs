@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace _Type.Union.Discriminated.Extends._CustomDiscriminator
 {
-    public partial class CustomDog : CustomPet
+    public partial class CustomDog : _CustomDiscriminator.CustomPet
     {
         public CustomDog(string name, bool bark) : base("canine", name) => throw null;
 

@@ -9,9 +9,9 @@ using System.ClientModel.Primitives;
 
 namespace Specs.Azure.ClientGenerator.Core.HierarchyBuilding
 {
-    [ModelReaderWriterBuildable(typeof(Animal))]
-    [ModelReaderWriterBuildable(typeof(Dog))]
-    [ModelReaderWriterBuildable(typeof(Pet))]
+    [ModelReaderWriterBuildableAttribute(typeof(Animal))]
+    [ModelReaderWriterBuildableAttribute(typeof(Dog))]
+    [ModelReaderWriterBuildableAttribute(typeof(Pet))]
     public partial class SpecsAzureClientGeneratorCoreHierarchyBuildingContext : ModelReaderWriterContext
     {
     }

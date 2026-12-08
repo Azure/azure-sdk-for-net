@@ -24,7 +24,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TileMatrixSet"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TileMatrixSet"/>. </summary>
         /// <param name="crs"> Coordinate reference system identifier. </param>
         /// <param name="tileMatrices"> Array of tile matrices at different zoom levels. </param>
         internal TileMatrixSet(string crs, IEnumerable<TileMatrix> tileMatrices)
@@ -35,7 +35,7 @@ namespace Azure.Analytics.PlanetaryComputer
             TileMatrices = tileMatrices.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TileMatrixSet"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TileMatrixSet"/>. </summary>
         /// <param name="title"> Human-readable title of the tile matrix set. </param>
         /// <param name="description">
         /// Brief narrative description of this tile matrix set, normally available for

@@ -16,7 +16,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="EntityMutationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.EntityMutationResult"/>. </summary>
         internal EntityMutationResult()
         {
             GuidAssignments = new ChangeTrackingDictionary<string, string>();
@@ -24,7 +24,7 @@ namespace Azure.Analytics.Purview.DataMap
             PartialUpdatedEntities = new ChangeTrackingList<AtlasEntityHeader>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="EntityMutationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.EntityMutationResult"/>. </summary>
         /// <param name="guidAssignments"> A map of GUID assignments with entities. </param>
         /// <param name="mutatedEntities"> The entity headers of mutated entities. </param>
         /// <param name="partialUpdatedEntities"> An array of entity headers that partially updated. </param>

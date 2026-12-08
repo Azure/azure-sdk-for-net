@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Search.Documents
 {
     /// <summary> Extension methods to add <see cref="SearchClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class SearchClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="SearchClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

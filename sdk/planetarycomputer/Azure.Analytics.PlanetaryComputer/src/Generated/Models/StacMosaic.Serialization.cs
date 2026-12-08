@@ -17,7 +17,7 @@ namespace Azure.Analytics.PlanetaryComputer
     /// <summary> Defines a named mosaic with filtering criteria. </summary>
     public partial class StacMosaic : IJsonModel<StacMosaic>
     {
-        /// <summary> Initializes a new instance of <see cref="StacMosaic"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacMosaic"/> for deserialization. </summary>
         internal StacMosaic()
         {
         }
@@ -26,57 +26,57 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual StacMosaic PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacMosaic>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<StacMosaic>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeStacMosaic(document.RootElement, options);
+                        return PlanetaryComputer.StacMosaic.DeserializeStacMosaic(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(StacMosaic)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlanetaryComputer.StacMosaic)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacMosaic>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<StacMosaic>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsPlanetaryComputerContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(StacMosaic)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlanetaryComputer.StacMosaic)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<StacMosaic>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<StacMosaic>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StacMosaic IPersistableModel<StacMosaic>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        StacMosaic IPersistableModel<StacMosaic>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<StacMosaic>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="stacMosaic"> The <see cref="StacMosaic"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(StacMosaic stacMosaic)
+        /// <param name="stacMosaic"> The <see cref="PlanetaryComputer.StacMosaic"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(StacMosaic stacMosaic)
         {
-            if (stacMosaic == null)
+            if ((stacMosaic == null))
             {
                 return null;
             }
-            return RequestContent.Create(stacMosaic, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(stacMosaic, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="StacMosaic"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PlanetaryComputer.StacMosaic"/> from. </param>
         public static explicit operator StacMosaic(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeStacMosaic(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return PlanetaryComputer.StacMosaic.DeserializeStacMosaic(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -84,7 +84,7 @@ namespace Azure.Analytics.PlanetaryComputer
         void IJsonModel<StacMosaic>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -92,10 +92,10 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacMosaic>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<StacMosaic>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(StacMosaic)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PlanetaryComputer.StacMosaic)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("id"u8);
             writer.WriteStringValue(Id);
@@ -110,7 +110,7 @@ namespace Azure.Analytics.PlanetaryComputer
             writer.WriteStartArray();
             foreach (IDictionary<string, BinaryData> item in Cql)
             {
-                if (item == null)
+                if ((item == null))
                 {
                     writer.WriteNullValue();
                     continue;
@@ -119,7 +119,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 foreach (var item0 in item)
                 {
                     writer.WritePropertyName(item0.Key);
-                    if (item0.Value == null)
+                    if ((item0.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -136,7 +136,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 writer.WriteEndObject();
             }
             writer.WriteEndArray();
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -155,26 +155,26 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StacMosaic IJsonModel<StacMosaic>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        StacMosaic IJsonModel<StacMosaic>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual StacMosaic JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacMosaic>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<StacMosaic>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(StacMosaic)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PlanetaryComputer.StacMosaic)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeStacMosaic(document.RootElement, options);
+            return PlanetaryComputer.StacMosaic.DeserializeStacMosaic(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static StacMosaic DeserializeStacMosaic(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -205,7 +205,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<IDictionary<string, BinaryData>> array = new List<IDictionary<string, BinaryData>>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -214,7 +214,7 @@ namespace Azure.Analytics.PlanetaryComputer
                             Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                             foreach (var prop0 in item.EnumerateObject())
                             {
-                                if (prop0.Value.ValueKind == JsonValueKind.Null)
+                                if ((prop0.Value.ValueKind == JsonValueKind.Null))
                                 {
                                     dictionary.Add(prop0.Name, null);
                                 }
@@ -229,12 +229,12 @@ namespace Azure.Analytics.PlanetaryComputer
                     cql = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new StacMosaic(id, name, description, cql ?? new ChangeTrackingList<IDictionary<string, BinaryData>>(), additionalBinaryDataProperties);
+            return new StacMosaic(id, name, description, (cql ?? new ChangeTrackingList<IDictionary<string, BinaryData>>()), additionalBinaryDataProperties);
         }
     }
 }

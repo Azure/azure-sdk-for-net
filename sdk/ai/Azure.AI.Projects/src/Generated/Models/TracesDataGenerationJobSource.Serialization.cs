@@ -21,13 +21,13 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override DataGenerationJobSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TracesDataGenerationJobSource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TracesDataGenerationJobSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTracesDataGenerationJobSource(document.RootElement, options);
+                        return TracesDataGenerationJobSource.DeserializeTracesDataGenerationJobSource(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(TracesDataGenerationJobSource)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TracesDataGenerationJobSource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TracesDataGenerationJobSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Projects
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TracesDataGenerationJobSource>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TracesDataGenerationJobSource>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TracesDataGenerationJobSource IPersistableModel<TracesDataGenerationJobSource>.Create(BinaryData data, ModelReaderWriterOptions options) => (TracesDataGenerationJobSource)PersistableModelCreateCore(data, options);
+        TracesDataGenerationJobSource IPersistableModel<TracesDataGenerationJobSource>.Create(BinaryData data, ModelReaderWriterOptions options) => ((TracesDataGenerationJobSource)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TracesDataGenerationJobSource>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,7 +62,7 @@ namespace Azure.AI.Projects
         void IJsonModel<TracesDataGenerationJobSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -70,8 +70,8 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TracesDataGenerationJobSource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TracesDataGenerationJobSource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TracesDataGenerationJobSource)} does not support writing '{format}' format.");
             }
@@ -109,7 +109,7 @@ namespace Azure.AI.Projects
                 writer.WriteStartArray();
                 foreach (string item in TraceIds)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -122,26 +122,26 @@ namespace Azure.AI.Projects
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TracesDataGenerationJobSource IJsonModel<TracesDataGenerationJobSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (TracesDataGenerationJobSource)JsonModelCreateCore(ref reader, options);
+        TracesDataGenerationJobSource IJsonModel<TracesDataGenerationJobSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((TracesDataGenerationJobSource)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override DataGenerationJobSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TracesDataGenerationJobSource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TracesDataGenerationJobSource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TracesDataGenerationJobSource)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTracesDataGenerationJobSource(document.RootElement, options);
+            return TracesDataGenerationJobSource.DeserializeTracesDataGenerationJobSource(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TracesDataGenerationJobSource DeserializeTracesDataGenerationJobSource(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -188,7 +188,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("end_time"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -197,14 +197,14 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("trace_ids"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -216,7 +216,7 @@ namespace Azure.AI.Projects
                     traceIds = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -230,7 +230,7 @@ namespace Azure.AI.Projects
                 agentVersion,
                 startsAt,
                 endsAt,
-                traceIds ?? new ChangeTrackingList<string>());
+                (traceIds ?? new ChangeTrackingList<string>()));
         }
     }
 }

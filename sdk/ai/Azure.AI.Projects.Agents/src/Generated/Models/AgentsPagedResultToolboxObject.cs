@@ -14,7 +14,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentsPagedResultToolboxObject"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentsPagedResultToolboxObject"/>. </summary>
         /// <param name="data"> The requested list of items. </param>
         /// <param name="hasMore"> A value indicating whether there are additional values available not captured in this list. </param>
         internal AgentsPagedResultToolboxObject(IEnumerable<ToolboxRecord> data, bool hasMore)
@@ -23,7 +23,7 @@ namespace Azure.AI.Projects.Agents
             HasMore = hasMore;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AgentsPagedResultToolboxObject"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentsPagedResultToolboxObject"/>. </summary>
         /// <param name="data"> The requested list of items. </param>
         /// <param name="firstId"> The first ID represented in this list. </param>
         /// <param name="lastId"> The last ID represented in this list. </param>

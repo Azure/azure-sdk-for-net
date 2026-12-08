@@ -21,13 +21,13 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual KnowledgeSourceIngestionParameters PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeSourceIngestionParameters>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeSourceIngestionParameters>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeKnowledgeSourceIngestionParameters(document.RootElement, options);
+                        return KnowledgeSourceIngestionParameters.DeserializeKnowledgeSourceIngestionParameters(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(KnowledgeSourceIngestionParameters)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeSourceIngestionParameters>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeSourceIngestionParameters>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<KnowledgeSourceIngestionParameters>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<KnowledgeSourceIngestionParameters>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        KnowledgeSourceIngestionParameters IPersistableModel<KnowledgeSourceIngestionParameters>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        KnowledgeSourceIngestionParameters IPersistableModel<KnowledgeSourceIngestionParameters>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<KnowledgeSourceIngestionParameters>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,7 +62,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         void IJsonModel<KnowledgeSourceIngestionParameters>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -70,17 +70,17 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeSourceIngestionParameters>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeSourceIngestionParameters>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(KnowledgeSourceIngestionParameters)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(Identity, _identityIsDefined))
             {
-                if (Identity != null)
+                if ((Identity != null))
                 {
                     writer.WritePropertyName("identity"u8);
-                    writer.WriteObjectValue(Identity, options);
+                    writer.WriteObjectValue<SearchIndexerDataIdentity>(Identity, options);
                 }
                 else
                 {
@@ -89,10 +89,10 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             }
             if (Optional.IsDefined(EmbeddingModel, _embeddingModelIsDefined))
             {
-                if (EmbeddingModel != null)
+                if ((EmbeddingModel != null))
                 {
                     writer.WritePropertyName("embeddingModel"u8);
-                    writer.WriteObjectValue(EmbeddingModel, options);
+                    writer.WriteObjectValue<KnowledgeSourceVectorizer>(EmbeddingModel, options);
                 }
                 else
                 {
@@ -101,10 +101,10 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             }
             if (Optional.IsDefined(ChatCompletionModel, _chatCompletionModelIsDefined))
             {
-                if (ChatCompletionModel != null)
+                if ((ChatCompletionModel != null))
                 {
                     writer.WritePropertyName("chatCompletionModel"u8);
-                    writer.WriteObjectValue(ChatCompletionModel, options);
+                    writer.WriteObjectValue<KnowledgeBaseModel>(ChatCompletionModel, options);
                 }
                 else
                 {
@@ -118,10 +118,10 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             }
             if (Optional.IsDefined(IngestionSchedule, _ingestionScheduleIsDefined))
             {
-                if (IngestionSchedule != null)
+                if ((IngestionSchedule != null))
                 {
                     writer.WritePropertyName("ingestionSchedule"u8);
-                    writer.WriteObjectValue(IngestionSchedule, options);
+                    writer.WriteObjectValue<IndexingSchedule>(IngestionSchedule, options);
                 }
                 else
                 {
@@ -130,7 +130,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             }
             if (Optional.IsCollectionDefined(IngestionPermissionOptions))
             {
-                if (IngestionPermissionOptions != null)
+                if ((IngestionPermissionOptions != null))
                 {
                     writer.WritePropertyName("ingestionPermissionOptions"u8);
                     writer.WriteStartArray();
@@ -147,7 +147,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             }
             if (Optional.IsDefined(ContentExtractionMode, _contentExtractionModeIsDefined))
             {
-                if (ContentExtractionMode != null)
+                if ((ContentExtractionMode != null))
                 {
                     writer.WritePropertyName("contentExtractionMode"u8);
                     writer.WriteStringValue(ContentExtractionMode.Value.ToString());
@@ -159,10 +159,10 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             }
             if (Optional.IsDefined(AiServices, _aiServicesIsDefined))
             {
-                if (AiServices != null)
+                if ((AiServices != null))
                 {
                     writer.WritePropertyName("aiServices"u8);
-                    writer.WriteObjectValue(AiServices, options);
+                    writer.WriteObjectValue<AIServices>(AiServices, options);
                 }
                 else
                 {
@@ -172,12 +172,12 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             if (Optional.IsDefined(AssetStore))
             {
                 writer.WritePropertyName("assetStore"u8);
-                writer.WriteObjectValue(AssetStore, options);
+                writer.WriteObjectValue<KnowledgeSourceAssetStore>(AssetStore, options);
             }
             if (Optional.IsDefined(FreshnessPolicy))
             {
                 writer.WritePropertyName("freshnessPolicy"u8);
-                writer.WriteObjectValue(FreshnessPolicy, options);
+                writer.WriteObjectValue<KnowledgeSourceFreshnessPolicy>(FreshnessPolicy, options);
             }
             if (Optional.IsDefined(NetworkAccessMode))
             {
@@ -187,9 +187,9 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             if (Optional.IsDefined(Cache))
             {
                 writer.WritePropertyName("cache"u8);
-                writer.WriteObjectValue(Cache, options);
+                writer.WriteObjectValue<KnowledgeSourceCache>(Cache, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -208,26 +208,26 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        KnowledgeSourceIngestionParameters IJsonModel<KnowledgeSourceIngestionParameters>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        KnowledgeSourceIngestionParameters IJsonModel<KnowledgeSourceIngestionParameters>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual KnowledgeSourceIngestionParameters JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeSourceIngestionParameters>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeSourceIngestionParameters>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(KnowledgeSourceIngestionParameters)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeKnowledgeSourceIngestionParameters(document.RootElement, options);
+            return KnowledgeSourceIngestionParameters.DeserializeKnowledgeSourceIngestionParameters(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static KnowledgeSourceIngestionParameters DeserializeKnowledgeSourceIngestionParameters(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -255,7 +255,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 if (prop.NameEquals("identity"u8))
                 {
                     identityIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         identity = null;
                         continue;
@@ -266,7 +266,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 if (prop.NameEquals("embeddingModel"u8))
                 {
                     embeddingModelIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         embeddingModel = null;
                         continue;
@@ -277,7 +277,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 if (prop.NameEquals("chatCompletionModel"u8))
                 {
                     chatCompletionModelIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         chatCompletionModel = null;
                         continue;
@@ -287,7 +287,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 }
                 if (prop.NameEquals("disableImageVerbalization"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -297,7 +297,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 if (prop.NameEquals("ingestionSchedule"u8))
                 {
                     ingestionScheduleIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         ingestionSchedule = null;
                         continue;
@@ -307,7 +307,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 }
                 if (prop.NameEquals("ingestionPermissionOptions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         ingestionPermissionOptions = null;
                         continue;
@@ -323,7 +323,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 if (prop.NameEquals("contentExtractionMode"u8))
                 {
                     contentExtractionModeIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         contentExtractionMode = null;
                         continue;
@@ -334,7 +334,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 if (prop.NameEquals("aiServices"u8))
                 {
                     aiServicesIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         aiServices = null;
                         continue;
@@ -344,7 +344,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 }
                 if (prop.NameEquals("assetStore"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -353,7 +353,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 }
                 if (prop.NameEquals("freshnessPolicy"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -362,7 +362,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 }
                 if (prop.NameEquals("networkAccessMode"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -371,14 +371,14 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 }
                 if (prop.NameEquals("cache"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     cache = KnowledgeSourceCache.DeserializeKnowledgeSourceCache(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

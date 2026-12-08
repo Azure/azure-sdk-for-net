@@ -17,7 +17,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TextAuthoringEvaluationState"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.TextAuthoringEvaluationState"/>. </summary>
         /// <param name="createdOn"> The creation date time of the job. </param>
         /// <param name="lastUpdatedOn"> The last date time the job was updated. </param>
         /// <param name="status"> The job status. </param>
@@ -32,7 +32,7 @@ namespace Azure.AI.Language.Text.Authoring
             Result = result;
         }
 
-        /// <summary> Initializes a new instance of <see cref="TextAuthoringEvaluationState"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.TextAuthoringEvaluationState"/>. </summary>
         /// <param name="jobId"> The job ID. </param>
         /// <param name="createdOn"> The creation date time of the job. </param>
         /// <param name="lastUpdatedOn"> The last date time the job was updated. </param>

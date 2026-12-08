@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 {
     /// <summary>
     /// Represents the options used to define the orchestration behavior of an intent.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ExportedConversationOrchestrationDetails"/>, <see cref="ExportedLuisOrchestrationDetails"/>, and <see cref="ExportedQuestionAnsweringOrchestrationDetails"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Authoring.ExportedConversationOrchestrationDetails"/>, <see cref="Azure.AI.Language.Conversations.Authoring.ExportedLuisOrchestrationDetails"/>, and <see cref="Azure.AI.Language.Conversations.Authoring.ExportedQuestionAnsweringOrchestrationDetails"/>.
     /// </summary>
     public abstract partial class ExportedOrchestrationDetails
     {

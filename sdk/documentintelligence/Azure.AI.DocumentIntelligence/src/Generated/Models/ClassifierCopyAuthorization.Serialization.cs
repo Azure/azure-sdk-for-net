@@ -20,7 +20,7 @@ namespace Azure.AI.DocumentIntelligence
     /// </summary>
     public partial class ClassifierCopyAuthorization : IJsonModel<ClassifierCopyAuthorization>
     {
-        /// <summary> Initializes a new instance of <see cref="ClassifierCopyAuthorization"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="DocumentIntelligence.ClassifierCopyAuthorization"/> for deserialization. </summary>
         internal ClassifierCopyAuthorization()
         {
         }
@@ -29,57 +29,57 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ClassifierCopyAuthorization PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClassifierCopyAuthorization>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ClassifierCopyAuthorization>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeClassifierCopyAuthorization(document.RootElement, options);
+                        return DocumentIntelligence.ClassifierCopyAuthorization.DeserializeClassifierCopyAuthorization(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ClassifierCopyAuthorization)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DocumentIntelligence.ClassifierCopyAuthorization)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClassifierCopyAuthorization>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ClassifierCopyAuthorization>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIDocumentIntelligenceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ClassifierCopyAuthorization)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DocumentIntelligence.ClassifierCopyAuthorization)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ClassifierCopyAuthorization>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ClassifierCopyAuthorization>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ClassifierCopyAuthorization IPersistableModel<ClassifierCopyAuthorization>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ClassifierCopyAuthorization IPersistableModel<ClassifierCopyAuthorization>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ClassifierCopyAuthorization>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="classifierCopyAuthorization"> The <see cref="ClassifierCopyAuthorization"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ClassifierCopyAuthorization classifierCopyAuthorization)
+        /// <param name="classifierCopyAuthorization"> The <see cref="DocumentIntelligence.ClassifierCopyAuthorization"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(ClassifierCopyAuthorization classifierCopyAuthorization)
         {
-            if (classifierCopyAuthorization == null)
+            if ((classifierCopyAuthorization == null))
             {
                 return null;
             }
-            return RequestContent.Create(classifierCopyAuthorization, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(classifierCopyAuthorization, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ClassifierCopyAuthorization"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DocumentIntelligence.ClassifierCopyAuthorization"/> from. </param>
         public static explicit operator ClassifierCopyAuthorization(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeClassifierCopyAuthorization(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DocumentIntelligence.ClassifierCopyAuthorization.DeserializeClassifierCopyAuthorization(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -87,7 +87,7 @@ namespace Azure.AI.DocumentIntelligence
         void IJsonModel<ClassifierCopyAuthorization>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -95,10 +95,10 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClassifierCopyAuthorization>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ClassifierCopyAuthorization>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ClassifierCopyAuthorization)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(DocumentIntelligence.ClassifierCopyAuthorization)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("targetResourceId"u8);
             writer.WriteStringValue(TargetResourceId);
@@ -112,7 +112,7 @@ namespace Azure.AI.DocumentIntelligence
             writer.WriteStringValue(AccessToken);
             writer.WritePropertyName("expirationDateTime"u8);
             writer.WriteStringValue(ExpiresOn, "O");
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -131,26 +131,26 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ClassifierCopyAuthorization IJsonModel<ClassifierCopyAuthorization>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ClassifierCopyAuthorization IJsonModel<ClassifierCopyAuthorization>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ClassifierCopyAuthorization JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClassifierCopyAuthorization>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ClassifierCopyAuthorization>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ClassifierCopyAuthorization)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(DocumentIntelligence.ClassifierCopyAuthorization)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeClassifierCopyAuthorization(document.RootElement, options);
+            return DocumentIntelligence.ClassifierCopyAuthorization.DeserializeClassifierCopyAuthorization(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ClassifierCopyAuthorization DeserializeClassifierCopyAuthorization(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -193,7 +193,7 @@ namespace Azure.AI.DocumentIntelligence
                     expiresOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

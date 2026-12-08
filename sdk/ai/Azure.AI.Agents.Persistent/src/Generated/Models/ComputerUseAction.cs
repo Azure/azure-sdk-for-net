@@ -12,7 +12,7 @@ namespace Azure.AI.Agents.Persistent
 {
     /// <summary>
     /// An abstract representation of a computer use action.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ClickAction"/>, <see cref="DoubleClickAction"/>, <see cref="DragAction"/>, <see cref="KeyPressAction"/>, <see cref="MoveAction"/>, <see cref="ScreenshotAction"/>, <see cref="ScrollAction"/>, <see cref="TypeAction"/>, and <see cref="WaitAction"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Agents.Persistent.ClickAction"/>, <see cref="Azure.AI.Agents.Persistent.DoubleClickAction"/>, <see cref="Azure.AI.Agents.Persistent.DragAction"/>, <see cref="Azure.AI.Agents.Persistent.KeyPressAction"/>, <see cref="Azure.AI.Agents.Persistent.MoveAction"/>, <see cref="Azure.AI.Agents.Persistent.ScreenshotAction"/>, <see cref="Azure.AI.Agents.Persistent.ScrollAction"/>, <see cref="Azure.AI.Agents.Persistent.TypeAction"/>, and <see cref="Azure.AI.Agents.Persistent.WaitAction"/>.
     /// </summary>
     public abstract partial class ComputerUseAction
     {

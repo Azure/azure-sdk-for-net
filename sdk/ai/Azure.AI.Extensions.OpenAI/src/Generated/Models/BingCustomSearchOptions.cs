@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> A bing custom search configuration. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class BingCustomSearchOptions
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

@@ -17,7 +17,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AnalyzeConversationOperationState"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.AnalyzeConversationOperationState"/>. </summary>
         /// <param name="createdOn"> Date and time job created. </param>
         /// <param name="lastUpdatedOn"> last updated date and time. </param>
         /// <param name="status"> status. </param>
@@ -31,7 +31,7 @@ namespace Azure.AI.Language.Conversations.Models
             Actions = actions;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AnalyzeConversationOperationState"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.AnalyzeConversationOperationState"/>. </summary>
         /// <param name="displayName"> display name. </param>
         /// <param name="createdOn"> Date and time job created. </param>
         /// <param name="expiresOn"> Date and time job expires. </param>

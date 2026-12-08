@@ -25,13 +25,13 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnswersFromTextOptions PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnswersFromTextOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnswersFromTextOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAnswersFromTextOptions(document.RootElement, options);
+                        return AnswersFromTextOptions.DeserializeAnswersFromTextOptions(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AnswersFromTextOptions)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnswersFromTextOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnswersFromTextOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,23 +52,23 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AnswersFromTextOptions>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AnswersFromTextOptions>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnswersFromTextOptions IPersistableModel<AnswersFromTextOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AnswersFromTextOptions IPersistableModel<AnswersFromTextOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AnswersFromTextOptions>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="answersFromTextOptions"> The <see cref="AnswersFromTextOptions"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(AnswersFromTextOptions answersFromTextOptions)
+        /// <param name="answersFromTextOptions"> The <see cref="AnswersFromTextOptions"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(AnswersFromTextOptions answersFromTextOptions)
         {
-            if (answersFromTextOptions == null)
+            if ((answersFromTextOptions == null))
             {
                 return null;
             }
-            return RequestContent.Create(answersFromTextOptions, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(answersFromTextOptions, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -76,7 +76,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         void IJsonModel<AnswersFromTextOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -84,8 +84,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnswersFromTextOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnswersFromTextOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnswersFromTextOptions)} does not support writing '{format}' format.");
             }
@@ -95,7 +95,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             writer.WriteStartArray();
             foreach (TextDocument item in TextDocuments)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<TextDocument>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(Language))
@@ -108,7 +108,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 writer.WritePropertyName("stringIndexType"u8);
                 writer.WriteStringValue(StringIndexType.Value.ToString());
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -127,26 +127,26 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnswersFromTextOptions IJsonModel<AnswersFromTextOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AnswersFromTextOptions IJsonModel<AnswersFromTextOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnswersFromTextOptions JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnswersFromTextOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnswersFromTextOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnswersFromTextOptions)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAnswersFromTextOptions(document.RootElement, options);
+            return AnswersFromTextOptions.DeserializeAnswersFromTextOptions(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AnswersFromTextOptions DeserializeAnswersFromTextOptions(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -179,19 +179,19 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 }
                 if (prop.NameEquals("stringIndexType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     stringIndexType = new StringIndexType(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AnswersFromTextOptions(question, textDocuments ?? new ChangeTrackingList<TextDocument>(), language, stringIndexType, additionalBinaryDataProperties);
+            return new AnswersFromTextOptions(question, (textDocuments ?? new ChangeTrackingList<TextDocument>()), language, stringIndexType, additionalBinaryDataProperties);
         }
     }
 }

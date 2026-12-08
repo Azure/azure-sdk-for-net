@@ -22,13 +22,13 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override InsightResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationComparisonInsightResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationComparisonInsightResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeEvaluationComparisonInsightResult(document.RootElement, options);
+                        return EvaluationComparisonInsightResult.DeserializeEvaluationComparisonInsightResult(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(EvaluationComparisonInsightResult)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationComparisonInsightResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationComparisonInsightResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -49,11 +49,11 @@ namespace Azure.AI.Projects.Evaluation
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<EvaluationComparisonInsightResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<EvaluationComparisonInsightResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EvaluationComparisonInsightResult IPersistableModel<EvaluationComparisonInsightResult>.Create(BinaryData data, ModelReaderWriterOptions options) => (EvaluationComparisonInsightResult)PersistableModelCreateCore(data, options);
+        EvaluationComparisonInsightResult IPersistableModel<EvaluationComparisonInsightResult>.Create(BinaryData data, ModelReaderWriterOptions options) => ((EvaluationComparisonInsightResult)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<EvaluationComparisonInsightResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Evaluation
         void IJsonModel<EvaluationComparisonInsightResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -71,8 +71,8 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationComparisonInsightResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationComparisonInsightResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(EvaluationComparisonInsightResult)} does not support writing '{format}' format.");
             }
@@ -81,7 +81,7 @@ namespace Azure.AI.Projects.Evaluation
             writer.WriteStartArray();
             foreach (EvalRunResultComparison item in Comparisons)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<EvalRunResultComparison>(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("method"u8);
@@ -90,26 +90,26 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EvaluationComparisonInsightResult IJsonModel<EvaluationComparisonInsightResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (EvaluationComparisonInsightResult)JsonModelCreateCore(ref reader, options);
+        EvaluationComparisonInsightResult IJsonModel<EvaluationComparisonInsightResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((EvaluationComparisonInsightResult)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override InsightResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationComparisonInsightResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationComparisonInsightResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(EvaluationComparisonInsightResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeEvaluationComparisonInsightResult(document.RootElement, options);
+            return EvaluationComparisonInsightResult.DeserializeEvaluationComparisonInsightResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static EvaluationComparisonInsightResult DeserializeEvaluationComparisonInsightResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -139,12 +139,12 @@ namespace Azure.AI.Projects.Evaluation
                     @method = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EvaluationComparisonInsightResult(@type, additionalBinaryDataProperties, comparisons ?? new ChangeTrackingList<EvalRunResultComparison>(), @method);
+            return new EvaluationComparisonInsightResult(@type, additionalBinaryDataProperties, (comparisons ?? new ChangeTrackingList<EvalRunResultComparison>()), @method);
         }
     }
 }

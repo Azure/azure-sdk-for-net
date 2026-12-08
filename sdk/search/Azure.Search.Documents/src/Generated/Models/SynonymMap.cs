@@ -20,7 +20,7 @@ namespace Azure.Search.Documents.Indexes.Models
         private SearchResourceEncryptionKey _encryptionKey;
         private bool _encryptionKeyIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="SynonymMap"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SynonymMap"/>. </summary>
         /// <param name="name"> The name of the synonym map. </param>
         /// <param name="synonymsList"> A series of synonym rules in the specified synonym map format. The rules must be separated by newlines. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> or <paramref name="synonymsList"/> is null. </exception>
@@ -33,7 +33,7 @@ namespace Azure.Search.Documents.Indexes.Models
             SynonymsList = synonymsList.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SynonymMap"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SynonymMap"/>. </summary>
         /// <param name="name"> The name of the synonym map. </param>
         /// <param name="format"> The format of the synonym map. Only the 'solr' format is currently supported. </param>
         /// <param name="synonymsList"> A series of synonym rules in the specified synonym map format. The rules must be separated by newlines. </param>

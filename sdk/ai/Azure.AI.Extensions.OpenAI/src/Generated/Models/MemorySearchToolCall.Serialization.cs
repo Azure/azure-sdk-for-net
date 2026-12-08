@@ -18,13 +18,13 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ResponseItem PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MemorySearchToolCall>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<MemorySearchToolCall>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeMemorySearchToolCall(document.RootElement, data, options);
+                        return MemorySearchToolCall.DeserializeMemorySearchToolCall(document.RootElement, data, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(MemorySearchToolCall)} does not support reading '{options.Format}' format.");
@@ -34,7 +34,7 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MemorySearchToolCall>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<MemorySearchToolCall>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -45,11 +45,11 @@ namespace Azure.AI.Extensions.OpenAI
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MemorySearchToolCall>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<MemorySearchToolCall>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MemorySearchToolCall IPersistableModel<MemorySearchToolCall>.Create(BinaryData data, ModelReaderWriterOptions options) => (MemorySearchToolCall)PersistableModelCreateCore(data, options);
+        MemorySearchToolCall IPersistableModel<MemorySearchToolCall>.Create(BinaryData data, ModelReaderWriterOptions options) => ((MemorySearchToolCall)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<MemorySearchToolCall>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -67,7 +67,7 @@ namespace Azure.AI.Extensions.OpenAI
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -75,8 +75,8 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MemorySearchToolCall>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<MemorySearchToolCall>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(MemorySearchToolCall)} does not support writing '{format}' format.");
             }
@@ -97,18 +97,18 @@ namespace Azure.AI.Extensions.OpenAI
             }
             else if (Optional.IsCollectionDefined(Memories))
             {
-                if (Memories != null)
+                if ((Memories != null))
                 {
                     writer.WritePropertyName("memories"u8);
                     writer.WriteStartArray();
                     bool hasPatch = Patch.Contains("$"u8, "memories"u8);
-                    for (int i = 0; i < Memories.Count; i++)
+                    for (int i = 0; (i < Memories.Count); i++)
                     {
-                        if (hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.memories[{i}]")))
+                        if ((hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.memories[{i}]"))))
                         {
                             continue;
                         }
-                        writer.WriteObjectValue(Memories[i], options);
+                        writer.WriteObjectValue<MemoryOutputItem>(Memories[i], options);
                     }
                     Patch.WriteTo(writer, "$.memories"u8);
                     writer.WriteEndArray();
@@ -125,19 +125,19 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MemorySearchToolCall IJsonModel<MemorySearchToolCall>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (MemorySearchToolCall)JsonModelCreateCore(ref reader, options);
+        MemorySearchToolCall IJsonModel<MemorySearchToolCall>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((MemorySearchToolCall)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ResponseItem JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MemorySearchToolCall>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<MemorySearchToolCall>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(MemorySearchToolCall)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeMemorySearchToolCall(document.RootElement, null, options);
+            return MemorySearchToolCall.DeserializeMemorySearchToolCall(document.RootElement, null, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
@@ -145,7 +145,7 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static MemorySearchToolCall DeserializeMemorySearchToolCall(JsonElement element, BinaryData data, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -156,7 +156,7 @@ namespace Azure.AI.Extensions.OpenAI
             ToolCallStatus status = default;
             IList<MemoryOutputItem> memories = new ChangeTrackingList<MemoryOutputItem>();
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
-            JsonPatch patch = new JsonPatch(data is null ? ReadOnlyMemory<byte>.Empty : data.ToMemory());
+            JsonPatch patch = new JsonPatch((data is null) ? ReadOnlyMemory<byte>.Empty : data.ToMemory());
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
             foreach (var prop in element.EnumerateObject())
             {
@@ -172,7 +172,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("agent_reference"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -191,7 +191,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("memories"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         memories = null;
                         continue;

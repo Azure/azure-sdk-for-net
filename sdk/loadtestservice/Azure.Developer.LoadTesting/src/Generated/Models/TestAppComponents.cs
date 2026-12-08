@@ -16,13 +16,13 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TestAppComponents"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.TestAppComponents"/>. </summary>
         public TestAppComponents()
         {
             Components = new ChangeTrackingDictionary<string, LoadTestingAppComponent>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TestAppComponents"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.TestAppComponents"/>. </summary>
         /// <param name="components">
         /// Azure resource collection { resource id (fully qualified resource Id e.g
         /// subscriptions/{subId}/resourceGroups/{rg}/providers/Microsoft.LoadTestService/loadtests/{resName})

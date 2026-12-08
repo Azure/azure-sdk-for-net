@@ -16,7 +16,7 @@ namespace Azure.Security.KeyVault.Administration
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="EkmProxyInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Administration.EkmProxyInfo"/>. </summary>
         /// <param name="apiVersion"> The highest version of proxy interface API supported by the EKM Proxy. </param>
         /// <param name="proxyVendor"> The name of the proxy vendor. </param>
         /// <param name="proxyName"> The name of the proxy product and its version. </param>
@@ -31,7 +31,7 @@ namespace Azure.Security.KeyVault.Administration
             EkmProduct = ekmProduct;
         }
 
-        /// <summary> Initializes a new instance of <see cref="EkmProxyInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Administration.EkmProxyInfo"/>. </summary>
         /// <param name="apiVersion"> The highest version of proxy interface API supported by the EKM Proxy. </param>
         /// <param name="proxyVendor"> The name of the proxy vendor. </param>
         /// <param name="proxyName"> The name of the proxy product and its version. </param>

@@ -17,7 +17,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="UserDefinedFunction"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.UserDefinedFunction"/>. </summary>
         /// <param name="code"> Code of the user defined function in JavaScript. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="code"/> is null. </exception>
         public UserDefinedFunction(string code)
@@ -27,7 +27,7 @@ namespace Azure.Security.ConfidentialLedger.Models
             Code = code;
         }
 
-        /// <summary> Initializes a new instance of <see cref="UserDefinedFunction"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.UserDefinedFunction"/>. </summary>
         /// <param name="code"> Code of the user defined function in JavaScript. </param>
         /// <param name="id"> ID of the user defined function. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

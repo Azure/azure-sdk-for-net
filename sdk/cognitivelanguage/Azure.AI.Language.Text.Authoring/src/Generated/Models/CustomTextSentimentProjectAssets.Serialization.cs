@@ -19,13 +19,13 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TextAuthoringExportedProjectAsset PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomTextSentimentProjectAssets>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomTextSentimentProjectAssets>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCustomTextSentimentProjectAssets(document.RootElement, options);
+                        return CustomTextSentimentProjectAssets.DeserializeCustomTextSentimentProjectAssets(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(CustomTextSentimentProjectAssets)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomTextSentimentProjectAssets>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomTextSentimentProjectAssets>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.AI.Language.Text.Authoring
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CustomTextSentimentProjectAssets>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CustomTextSentimentProjectAssets>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CustomTextSentimentProjectAssets IPersistableModel<CustomTextSentimentProjectAssets>.Create(BinaryData data, ModelReaderWriterOptions options) => (CustomTextSentimentProjectAssets)PersistableModelCreateCore(data, options);
+        CustomTextSentimentProjectAssets IPersistableModel<CustomTextSentimentProjectAssets>.Create(BinaryData data, ModelReaderWriterOptions options) => ((CustomTextSentimentProjectAssets)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CustomTextSentimentProjectAssets>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.Language.Text.Authoring
         void IJsonModel<CustomTextSentimentProjectAssets>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomTextSentimentProjectAssets>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomTextSentimentProjectAssets>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CustomTextSentimentProjectAssets)} does not support writing '{format}' format.");
             }
@@ -80,7 +80,7 @@ namespace Azure.AI.Language.Text.Authoring
                 writer.WriteStartArray();
                 foreach (ExportedCustomTextSentimentDocument item in Documents)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ExportedCustomTextSentimentDocument>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -88,26 +88,26 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CustomTextSentimentProjectAssets IJsonModel<CustomTextSentimentProjectAssets>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (CustomTextSentimentProjectAssets)JsonModelCreateCore(ref reader, options);
+        CustomTextSentimentProjectAssets IJsonModel<CustomTextSentimentProjectAssets>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((CustomTextSentimentProjectAssets)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TextAuthoringExportedProjectAsset JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomTextSentimentProjectAssets>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomTextSentimentProjectAssets>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CustomTextSentimentProjectAssets)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCustomTextSentimentProjectAssets(document.RootElement, options);
+            return CustomTextSentimentProjectAssets.DeserializeCustomTextSentimentProjectAssets(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static CustomTextSentimentProjectAssets DeserializeCustomTextSentimentProjectAssets(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -123,7 +123,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("documents"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -135,12 +135,12 @@ namespace Azure.AI.Language.Text.Authoring
                     documents = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CustomTextSentimentProjectAssets(projectKind, additionalBinaryDataProperties, documents ?? new ChangeTrackingList<ExportedCustomTextSentimentDocument>());
+            return new CustomTextSentimentProjectAssets(projectKind, additionalBinaryDataProperties, (documents ?? new ChangeTrackingList<ExportedCustomTextSentimentDocument>()));
         }
     }
 }

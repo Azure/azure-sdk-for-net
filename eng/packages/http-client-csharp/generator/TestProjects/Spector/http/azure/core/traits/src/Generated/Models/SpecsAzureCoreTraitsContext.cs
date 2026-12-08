@@ -9,9 +9,9 @@ using System.ClientModel.Primitives;
 
 namespace Specs.Azure.Core.Traits
 {
-    [ModelReaderWriterBuildable(typeof(User))]
-    [ModelReaderWriterBuildable(typeof(UserActionParam))]
-    [ModelReaderWriterBuildable(typeof(UserActionResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(User))]
+    [ModelReaderWriterBuildableAttribute(typeof(UserActionParam))]
+    [ModelReaderWriterBuildableAttribute(typeof(UserActionResult))]
     public partial class SpecsAzureCoreTraitsContext : ModelReaderWriterContext
     {
     }

@@ -12,7 +12,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Contains configuration options specific to the algorithm used during indexing or querying.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ExhaustiveKnnAlgorithmConfiguration"/> and <see cref="HnswAlgorithmConfiguration"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.ExhaustiveKnnAlgorithmConfiguration"/> and <see cref="Azure.Search.Documents.Indexes.Models.HnswAlgorithmConfiguration"/>.
     /// </summary>
     public abstract partial class VectorSearchAlgorithmConfiguration
     {

@@ -24,13 +24,13 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TilerInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TilerInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TilerInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTilerInfo(document.RootElement, options);
+                        return TilerInfo.DeserializeTilerInfo(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(TilerInfo)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TilerInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TilerInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,11 +51,11 @@ namespace Azure.Analytics.PlanetaryComputer
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TilerInfo>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TilerInfo>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TilerInfo IPersistableModel<TilerInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        TilerInfo IPersistableModel<TilerInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TilerInfo>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.Analytics.PlanetaryComputer
         void IJsonModel<TilerInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,8 +73,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TilerInfo>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TilerInfo>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TilerInfo)} does not support writing '{format}' format.");
             }
@@ -91,7 +91,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 writer.WriteStartArray();
                 foreach (IList<BinaryData> item in BandMetadata)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -99,7 +99,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     writer.WriteStartArray();
                     foreach (BinaryData item0 in item)
                     {
-                        if (item0 == null)
+                        if ((item0 == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -123,7 +123,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 writer.WriteStartArray();
                 foreach (IList<string> item in BandDescriptions)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -131,7 +131,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     writer.WriteStartArray();
                     foreach (string item0 in item)
                     {
-                        if (item0 == null)
+                        if ((item0 == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -155,7 +155,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 writer.WriteStartArray();
                 foreach (string item in ColorInterpretation)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -221,7 +221,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 foreach (var item in ColorMap)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -229,7 +229,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     writer.WriteStartArray();
                     foreach (string item0 in item.Value)
                     {
-                        if (item0 == null)
+                        if ((item0 == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -255,7 +255,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 writer.WritePropertyName("crs"u8);
                 writer.WriteStringValue(CoordinateReferenceSystem);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -274,26 +274,26 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TilerInfo IJsonModel<TilerInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        TilerInfo IJsonModel<TilerInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TilerInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TilerInfo>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TilerInfo>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TilerInfo)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTilerInfo(document.RootElement, options);
+            return TilerInfo.DeserializeTilerInfo(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TilerInfo DeserializeTilerInfo(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -329,14 +329,14 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("band_metadata"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<IList<BinaryData>> array = new List<IList<BinaryData>>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -345,7 +345,7 @@ namespace Azure.Analytics.PlanetaryComputer
                             List<BinaryData> array0 = new List<BinaryData>();
                             foreach (var item0 in item.EnumerateArray())
                             {
-                                if (item0.ValueKind == JsonValueKind.Null)
+                                if ((item0.ValueKind == JsonValueKind.Null))
                                 {
                                     array0.Add(null);
                                 }
@@ -362,14 +362,14 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("band_descriptions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<IList<string>> array = new List<IList<string>>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -378,7 +378,7 @@ namespace Azure.Analytics.PlanetaryComputer
                             List<string> array0 = new List<string>();
                             foreach (var item0 in item.EnumerateArray())
                             {
-                                if (item0.ValueKind == JsonValueKind.Null)
+                                if ((item0.ValueKind == JsonValueKind.Null))
                                 {
                                     array0.Add(null);
                                 }
@@ -400,7 +400,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("nodata_type"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -409,14 +409,14 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("colorinterp"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -435,7 +435,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("count"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -444,7 +444,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("width"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -453,7 +453,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("height"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -462,7 +462,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("overviews"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -476,7 +476,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("scales"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -490,7 +490,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("offsets"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -504,14 +504,14 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("colormap"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, IList<string>> dictionary = new Dictionary<string, IList<string>>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -520,7 +520,7 @@ namespace Azure.Analytics.PlanetaryComputer
                             List<string> array = new List<string>();
                             foreach (var item in prop0.Value.EnumerateArray())
                             {
-                                if (item.ValueKind == JsonValueKind.Null)
+                                if ((item.ValueKind == JsonValueKind.Null))
                                 {
                                     array.Add(null);
                                 }
@@ -537,7 +537,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("minzoom"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -546,7 +546,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("maxzoom"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -558,26 +558,26 @@ namespace Azure.Analytics.PlanetaryComputer
                     coordinateReferenceSystem = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new TilerInfo(
-                bounds ?? new ChangeTrackingList<float>(),
-                bandMetadata ?? new ChangeTrackingList<IList<BinaryData>>(),
-                bandDescriptions ?? new ChangeTrackingList<IList<string>>(),
+                (bounds ?? new ChangeTrackingList<float>()),
+                (bandMetadata ?? new ChangeTrackingList<IList<BinaryData>>()),
+                (bandDescriptions ?? new ChangeTrackingList<IList<string>>()),
                 dataType,
                 noDataType,
-                colorInterpretation ?? new ChangeTrackingList<string>(),
+                (colorInterpretation ?? new ChangeTrackingList<string>()),
                 driver,
                 count,
                 width,
                 height,
-                overviews ?? new ChangeTrackingList<int>(),
-                scales ?? new ChangeTrackingList<int>(),
-                offsets ?? new ChangeTrackingList<int>(),
-                colorMap ?? new ChangeTrackingDictionary<string, IList<string>>(),
+                (overviews ?? new ChangeTrackingList<int>()),
+                (scales ?? new ChangeTrackingList<int>()),
+                (offsets ?? new ChangeTrackingList<int>()),
+                (colorMap ?? new ChangeTrackingDictionary<string, IList<string>>()),
                 minZoom,
                 maxZoom,
                 coordinateReferenceSystem,

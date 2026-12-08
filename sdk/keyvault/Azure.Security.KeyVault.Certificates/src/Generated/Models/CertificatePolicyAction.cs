@@ -12,8 +12,8 @@ namespace Azure.Security.KeyVault.Certificates
     /// <summary> The type of the action. </summary>
     public readonly partial struct CertificatePolicyAction : IEquatable<CertificatePolicyAction>
     {
-        /// <summary> Converts a string to a <see cref="CertificatePolicyAction"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Certificates.CertificatePolicyAction"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CertificatePolicyAction?(string value) => value == null ? (CertificatePolicyAction?)null : new CertificatePolicyAction(value);
+        public static implicit operator Certificates.CertificatePolicyAction?(string value) => (value == null) ? ((Certificates.CertificatePolicyAction?)null) : new CertificatePolicyAction(value);
     }
 }

@@ -15,12 +15,12 @@ namespace Azure.Communication.JobRouter
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DeclineJobOfferResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.DeclineJobOfferResult"/>. </summary>
         internal DeclineJobOfferResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="DeclineJobOfferResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.DeclineJobOfferResult"/>. </summary>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal DeclineJobOfferResult(IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {

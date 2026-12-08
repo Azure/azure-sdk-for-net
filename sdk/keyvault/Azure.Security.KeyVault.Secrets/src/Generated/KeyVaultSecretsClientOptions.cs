@@ -15,39 +15,39 @@ namespace Azure.Security.KeyVault.Secrets
     /// <summary> Client options for <see cref="KeyVaultSecretsClient"/>. </summary>
     internal partial class KeyVaultSecretsClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2026_04_01;
+        private const global::Azure.Security.KeyVault.Secrets.KeyVaultSecretsClientOptions.ServiceVersion LatestVersion = global::Azure.Security.KeyVault.Secrets.KeyVaultSecretsClientOptions.ServiceVersion.V2026_04_01;
 
         /// <summary> Initializes a new instance of KeyVaultSecretsClientOptions. </summary>
         /// <param name="version"> The service version. </param>
-        public KeyVaultSecretsClientOptions(ServiceVersion version = LatestVersion)
+        public KeyVaultSecretsClientOptions(global::Azure.Security.KeyVault.Secrets.KeyVaultSecretsClientOptions.ServiceVersion version = LatestVersion)
         {
             Version = version switch
             {
-                ServiceVersion.V7_5 => "7.5",
-                ServiceVersion.V7_6_Preview_2 => "7.6-preview.2",
-                ServiceVersion.V7_6 => "7.6",
-                ServiceVersion.V2025_07_01 => "2025-07-01",
-                ServiceVersion.V2026_04_01 => "2026-04-01",
+                global::Azure.Security.KeyVault.Secrets.KeyVaultSecretsClientOptions.ServiceVersion.V7_5 => "7.5",
+                global::Azure.Security.KeyVault.Secrets.KeyVaultSecretsClientOptions.ServiceVersion.V7_6_Preview_2 => "7.6-preview.2",
+                global::Azure.Security.KeyVault.Secrets.KeyVaultSecretsClientOptions.ServiceVersion.V7_6 => "7.6",
+                global::Azure.Security.KeyVault.Secrets.KeyVaultSecretsClientOptions.ServiceVersion.V2025_07_01 => "2025-07-01",
+                global::Azure.Security.KeyVault.Secrets.KeyVaultSecretsClientOptions.ServiceVersion.V2026_04_01 => "2026-04-01",
                 _ => throw new NotSupportedException()
             };
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Initializes a new instance of KeyVaultSecretsClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal KeyVaultSecretsClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2026-04-01";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Gets the Version. </summary>

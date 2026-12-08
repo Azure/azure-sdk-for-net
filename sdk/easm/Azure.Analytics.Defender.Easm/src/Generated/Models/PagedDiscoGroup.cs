@@ -17,14 +17,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedDiscoGroup"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.PagedDiscoGroup"/>. </summary>
         /// <param name="value"> The DiscoGroup items on this page. </param>
         internal PagedDiscoGroup(IEnumerable<DiscoveryGroup> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedDiscoGroup"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.PagedDiscoGroup"/>. </summary>
         /// <param name="value"> The DiscoGroup items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="totalElements"> The total number of items available in the full result set. </param>

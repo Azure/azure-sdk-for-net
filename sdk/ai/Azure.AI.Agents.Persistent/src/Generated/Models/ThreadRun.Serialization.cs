@@ -16,7 +16,7 @@ namespace Azure.AI.Agents.Persistent
     /// <summary> Data representing a single evaluation run of an agent thread. </summary>
     public partial class ThreadRun : IJsonModel<ThreadRun>
     {
-        /// <summary> Initializes a new instance of <see cref="ThreadRun"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.ThreadRun"/> for deserialization. </summary>
         internal ThreadRun()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ThreadRun PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ThreadRun>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ThreadRun>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeThreadRun(document.RootElement, options);
+                        return Persistent.ThreadRun.DeserializeThreadRun(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ThreadRun)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Persistent.ThreadRun)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ThreadRun>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ThreadRun>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIAgentsPersistentContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ThreadRun)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Persistent.ThreadRun)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ThreadRun>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ThreadRun>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ThreadRun IPersistableModel<ThreadRun>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ThreadRun IPersistableModel<ThreadRun>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ThreadRun>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ThreadRun"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Persistent.ThreadRun"/> from. </param>
         public static explicit operator ThreadRun(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeThreadRun(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Persistent.ThreadRun.DeserializeThreadRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.AI.Agents.Persistent
         void IJsonModel<ThreadRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,15 +81,15 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ThreadRun>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ThreadRun>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ThreadRun)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Persistent.ThreadRun)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("id"u8);
             writer.WriteStringValue(Id);
             writer.WritePropertyName("object"u8);
-            writer.WriteStringValue(Object);
+            writer.WriteStringValue(this.Object);
             writer.WritePropertyName("thread_id"u8);
             writer.WriteStringValue(ThreadId);
             writer.WritePropertyName("assistant_id"u8);
@@ -98,10 +98,10 @@ namespace Azure.AI.Agents.Persistent
             writer.WriteStringValue(Status.ToString());
             if (Optional.IsDefined(RequiredAction, _requiredActionIsDefined))
             {
-                if (RequiredAction != null)
+                if ((RequiredAction != null))
                 {
                     writer.WritePropertyName("required_action"u8);
-                    writer.WriteObjectValue(RequiredAction, options);
+                    writer.WriteObjectValue<RequiredAction>(RequiredAction, options);
                 }
                 else
                 {
@@ -111,7 +111,7 @@ namespace Azure.AI.Agents.Persistent
             if (Optional.IsDefined(LastError))
             {
                 writer.WritePropertyName("last_error"u8);
-                writer.WriteObjectValue(LastError, options);
+                writer.WriteObjectValue<RunError>(LastError, options);
             }
             else
             {
@@ -125,7 +125,7 @@ namespace Azure.AI.Agents.Persistent
             writer.WriteStartArray();
             foreach (ToolDefinition item in Tools)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<ToolDefinition>(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("created_at"u8);
@@ -178,7 +178,7 @@ namespace Azure.AI.Agents.Persistent
             if (Optional.IsDefined(IncompleteDetails))
             {
                 writer.WritePropertyName("incomplete_details"u8);
-                writer.WriteObjectValue(IncompleteDetails, options);
+                writer.WriteObjectValue<IncompleteRunDetails>(IncompleteDetails, options);
             }
             else
             {
@@ -187,7 +187,7 @@ namespace Azure.AI.Agents.Persistent
             if (Optional.IsDefined(Usage))
             {
                 writer.WritePropertyName("usage"u8);
-                writer.WriteObjectValue(Usage, options);
+                writer.WriteObjectValue<RunCompletionUsage>(Usage, options);
             }
             else
             {
@@ -195,7 +195,7 @@ namespace Azure.AI.Agents.Persistent
             }
             if (Optional.IsDefined(Temperature, _temperatureIsDefined))
             {
-                if (Temperature != null)
+                if ((Temperature != null))
                 {
                     writer.WritePropertyName("temperature"u8);
                     writer.WriteNumberValue(Temperature.Value);
@@ -207,7 +207,7 @@ namespace Azure.AI.Agents.Persistent
             }
             if (Optional.IsDefined(TopP, _topPIsDefined))
             {
-                if (TopP != null)
+                if ((TopP != null))
                 {
                     writer.WritePropertyName("top_p"u8);
                     writer.WriteNumberValue(TopP.Value);
@@ -238,7 +238,7 @@ namespace Azure.AI.Agents.Persistent
             if (Optional.IsDefined(TruncationStrategy))
             {
                 writer.WritePropertyName("truncation_strategy"u8);
-                writer.WriteObjectValue(TruncationStrategy, options);
+                writer.WriteObjectValue<Truncation>(TruncationStrategy, options);
             }
             else
             {
@@ -283,7 +283,7 @@ namespace Azure.AI.Agents.Persistent
                 foreach (var item in Metadata)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -298,10 +298,10 @@ namespace Azure.AI.Agents.Persistent
             }
             if (Optional.IsDefined(ToolResources, _toolResourcesIsDefined))
             {
-                if (ToolResources != null)
+                if ((ToolResources != null))
                 {
                     writer.WritePropertyName("tool_resources"u8);
-                    writer.WriteObjectValue(ToolResources, options);
+                    writer.WriteObjectValue<ToolResources>(ToolResources, options);
                 }
                 else
                 {
@@ -310,7 +310,7 @@ namespace Azure.AI.Agents.Persistent
             }
             writer.WritePropertyName("parallel_tool_calls"u8);
             writer.WriteBooleanValue(ParallelToolCalls);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -329,26 +329,26 @@ namespace Azure.AI.Agents.Persistent
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ThreadRun IJsonModel<ThreadRun>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ThreadRun IJsonModel<ThreadRun>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ThreadRun JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ThreadRun>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ThreadRun>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ThreadRun)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Persistent.ThreadRun)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeThreadRun(document.RootElement, options);
+            return Persistent.ThreadRun.DeserializeThreadRun(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ThreadRun DeserializeThreadRun(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -415,7 +415,7 @@ namespace Azure.AI.Agents.Persistent
                 if (prop.NameEquals("required_action"u8))
                 {
                     requiredActionIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         requiredAction = null;
                         continue;
@@ -425,7 +425,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("last_error"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         lastError = null;
                         continue;
@@ -485,7 +485,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("incomplete_details"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         incompleteDetails = null;
                         continue;
@@ -495,7 +495,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("usage"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         usage = null;
                         continue;
@@ -506,7 +506,7 @@ namespace Azure.AI.Agents.Persistent
                 if (prop.NameEquals("temperature"u8))
                 {
                     temperatureIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         temperature = null;
                         continue;
@@ -517,7 +517,7 @@ namespace Azure.AI.Agents.Persistent
                 if (prop.NameEquals("top_p"u8))
                 {
                     topPIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         topP = null;
                         continue;
@@ -527,7 +527,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("max_prompt_tokens"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxPromptTokens = null;
                         continue;
@@ -537,7 +537,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("max_completion_tokens"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxCompletionTokens = null;
                         continue;
@@ -547,7 +547,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("truncation_strategy"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         truncationStrategy = null;
                         continue;
@@ -557,7 +557,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("tool_choice"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         toolChoice = null;
                         continue;
@@ -567,7 +567,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("response_format"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         responseFormat = null;
                         continue;
@@ -577,7 +577,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("metadata"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         metadata = new ChangeTrackingDictionary<string, string>();
                         continue;
@@ -585,7 +585,7 @@ namespace Azure.AI.Agents.Persistent
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -600,7 +600,7 @@ namespace Azure.AI.Agents.Persistent
                 if (prop.NameEquals("tool_resources"u8))
                 {
                     toolResourcesIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         toolResources = null;
                         continue;
@@ -613,7 +613,7 @@ namespace Azure.AI.Agents.Persistent
                     parallelToolCalls = prop.Value.GetBoolean();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -628,7 +628,7 @@ namespace Azure.AI.Agents.Persistent
                 lastError,
                 model,
                 instructions,
-                tools ?? new ChangeTrackingList<ToolDefinition>(),
+                (tools ?? new ChangeTrackingList<ToolDefinition>()),
                 createdAt,
                 expiresAt,
                 startedAt,

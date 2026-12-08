@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Language.Text.Authoring
 {
     /// <summary> Represents the evaluation summary for a custom entity recognition project. </summary>
-    public partial class CustomEntityRecognitionEvalSummary : TextAuthoringEvalSummary
+    public partial class CustomEntityRecognitionEvalSummary : Authoring.TextAuthoringEvalSummary
     {
         /// <summary> Initializes a new instance of <see cref="CustomEntityRecognitionEvalSummary"/>. </summary>
         /// <param name="evaluationOptions"> Represents the options used running the evaluation. </param>

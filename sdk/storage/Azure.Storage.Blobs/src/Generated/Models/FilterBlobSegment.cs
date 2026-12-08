@@ -13,7 +13,7 @@ namespace Azure.Storage.Blobs.Models
     /// <summary> The result of the Find Blobs by Tags API. </summary>
     internal partial class FilterBlobSegment
     {
-        /// <summary> Initializes a new instance of <see cref="FilterBlobSegment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.FilterBlobSegment"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="where"> The filter expression for the blobs. </param>
         /// <param name="blobItems"> The list of filtered blobs. </param>
@@ -24,7 +24,7 @@ namespace Azure.Storage.Blobs.Models
             BlobItems = blobItems.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="FilterBlobSegment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.FilterBlobSegment"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="where"> The filter expression for the blobs. </param>
         /// <param name="blobItems"> The list of filtered blobs. </param>

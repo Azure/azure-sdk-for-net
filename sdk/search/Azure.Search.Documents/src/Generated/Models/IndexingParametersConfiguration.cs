@@ -21,13 +21,13 @@ namespace Azure.Search.Documents.Indexes.Models
         private MarkdownHeaderDepth? _markdownHeaderDepth;
         private bool _markdownHeaderDepthIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="IndexingParametersConfiguration"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.IndexingParametersConfiguration"/>. </summary>
         public IndexingParametersConfiguration()
         {
             _additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="IndexingParametersConfiguration"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.IndexingParametersConfiguration"/>. </summary>
         /// <param name="parsingMode"> Represents the parsing mode for indexing from an Azure blob data source. </param>
         /// <param name="excludedFileNameExtensions"> Comma-delimited list of filename extensions to ignore when processing from Azure blob storage.  For example, you could exclude ".png, .mp4" to skip over those files during indexing. </param>
         /// <param name="indexedFileNameExtensions"> Comma-delimited list of filename extensions to select when processing from Azure blob storage.  For example, you could focus indexing on specific application files ".docx, .pptx, .msg" to specifically include those file types. </param>

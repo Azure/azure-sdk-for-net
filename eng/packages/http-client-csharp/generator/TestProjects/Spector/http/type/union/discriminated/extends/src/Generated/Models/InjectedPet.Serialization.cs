@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Union.Discriminated.Extends._InjectedDiscriminator
 {
-    [PersistableModelProxy(typeof(UnknownInjectedPet))]
+    [PersistableModelProxyAttribute(typeof(UnknownInjectedPet))]
     public abstract partial class InjectedPet : IJsonModel<InjectedPet>
     {
         internal InjectedPet() => throw null;
@@ -28,8 +28,8 @@ namespace _Type.Union.Discriminated.Extends._InjectedDiscriminator
 
         string IPersistableModel<InjectedPet>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="injectedPet"> The <see cref="InjectedPet"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(InjectedPet injectedPet) => throw null;
+        /// <param name="injectedPet"> The <see cref="_InjectedDiscriminator.InjectedPet"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(InjectedPet injectedPet) => throw null;
 
         public static explicit operator InjectedPet(Response response) => throw null;
 

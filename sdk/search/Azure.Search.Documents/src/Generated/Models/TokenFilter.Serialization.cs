@@ -14,7 +14,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Base type for token filters.
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="AsciiFoldingTokenFilter"/>, <see cref="CjkBigramTokenFilter"/>, <see cref="CommonGramTokenFilter"/>, <see cref="DictionaryDecompounderTokenFilter"/>, <see cref="ElisionTokenFilter"/>, <see cref="KeepTokenFilter"/>, <see cref="KeywordMarkerTokenFilter"/>, <see cref="LengthTokenFilter"/>, <see cref="LimitTokenFilter"/>, <see cref="NGramTokenFilter"/>, <see cref="PatternCaptureTokenFilter"/>, <see cref="PatternReplaceTokenFilter"/>, <see cref="PhoneticTokenFilter"/>, <see cref="ShingleTokenFilter"/>, <see cref="SnowballTokenFilter"/>, <see cref="StemmerOverrideTokenFilter"/>, <see cref="StemmerTokenFilter"/>, <see cref="StopwordsTokenFilter"/>, <see cref="SynonymTokenFilter"/>, <see cref="TruncateTokenFilter"/>, <see cref="UniqueTokenFilter"/>, and <see cref="WordDelimiterTokenFilter"/>.
+    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.AsciiFoldingTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.CjkBigramTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.CommonGramTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.DictionaryDecompounderTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.ElisionTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.KeepTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.KeywordMarkerTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.LengthTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.LimitTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.NGramTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.PatternCaptureTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.PatternReplaceTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.PhoneticTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.ShingleTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.SnowballTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.StemmerOverrideTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.StemmerTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.StopwordsTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.SynonymTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.TruncateTokenFilter"/>, <see cref="Azure.Search.Documents.Indexes.Models.UniqueTokenFilter"/>, and <see cref="Azure.Search.Documents.Indexes.Models.WordDelimiterTokenFilter"/>.
     /// </summary>
     public partial class TokenFilter : IJsonModel<TokenFilter>
     {
@@ -27,13 +27,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TokenFilter PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TokenFilter>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TokenFilter>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTokenFilter(document.RootElement, options);
+                        return TokenFilter.DeserializeTokenFilter(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(TokenFilter)} does not support reading '{options.Format}' format.");
@@ -43,7 +43,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TokenFilter>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TokenFilter>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -54,11 +54,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TokenFilter>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TokenFilter>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TokenFilter IPersistableModel<TokenFilter>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        TokenFilter IPersistableModel<TokenFilter>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TokenFilter>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -68,7 +68,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<TokenFilter>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -76,8 +76,8 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TokenFilter>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TokenFilter>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TokenFilter)} does not support writing '{format}' format.");
             }
@@ -85,7 +85,7 @@ namespace Azure.Search.Documents.Indexes.Models
             writer.WriteStringValue(OdataType);
             writer.WritePropertyName("name"u8);
             writer.WriteStringValue(Name);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -104,19 +104,19 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TokenFilter IJsonModel<TokenFilter>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        TokenFilter IJsonModel<TokenFilter>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TokenFilter JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TokenFilter>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TokenFilter>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TokenFilter)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTokenFilter(document.RootElement, options);
+            return TokenFilter.DeserializeTokenFilter(document.RootElement, options);
         }
     }
 }

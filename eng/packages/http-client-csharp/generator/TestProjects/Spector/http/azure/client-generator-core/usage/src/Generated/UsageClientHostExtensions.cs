@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.Usage
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class UsageClientHostExtensions
     {
         public static IClientBuilder AddUsageClient(this IHostApplicationBuilder host, string sectionName) => throw null;

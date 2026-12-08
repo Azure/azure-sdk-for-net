@@ -13,7 +13,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> Knowledge Source targeting web results. </summary>
-    public partial class WebKnowledgeSource : KnowledgeSource
+    public partial class WebKnowledgeSource : Models.KnowledgeSource
     {
         /// <summary> Initializes a new instance of <see cref="WebKnowledgeSource"/>. </summary>
         /// <param name="name"> The name of the knowledge source. </param>

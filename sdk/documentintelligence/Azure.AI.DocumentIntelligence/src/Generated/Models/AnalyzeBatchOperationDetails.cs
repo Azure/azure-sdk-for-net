@@ -16,7 +16,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AnalyzeBatchOperationDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DocumentIntelligence.AnalyzeBatchOperationDetails"/>. </summary>
         /// <param name="status"> Operation status.  notStarted, running, succeeded, or failed. </param>
         /// <param name="createdOn"> Date and time (UTC) when the operation was submitted. </param>
         /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
@@ -27,7 +27,7 @@ namespace Azure.AI.DocumentIntelligence
             LastUpdatedOn = lastUpdatedOn;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AnalyzeBatchOperationDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DocumentIntelligence.AnalyzeBatchOperationDetails"/>. </summary>
         /// <param name="resultId"> Analyze batch operation result ID. </param>
         /// <param name="status"> Operation status.  notStarted, running, succeeded, or failed. </param>
         /// <param name="createdOn"> Date and time (UTC) when the operation was submitted. </param>

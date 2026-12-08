@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary>
     /// This is the parameter set of either the Orchestration project itself or one of the target services.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ConversationConfig"/>, <see cref="LuisConfig"/>, and <see cref="QuestionAnsweringConfig"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.ConversationConfig"/>, <see cref="Azure.AI.Language.Conversations.Models.LuisConfig"/>, and <see cref="Azure.AI.Language.Conversations.Models.QuestionAnsweringConfig"/>.
     /// </summary>
     public abstract partial class AnalysisConfig
     {

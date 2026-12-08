@@ -12,7 +12,7 @@ namespace Azure.Storage.Blobs.Models
     /// <summary> The service properties. </summary>
     public partial class BlobServiceProperties
     {
-        /// <summary> Initializes a new instance of <see cref="BlobServiceProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BlobServiceProperties"/>. </summary>
         /// <param name="logging"> The logging properties. </param>
         /// <param name="hourMetrics"> The hour metrics properties. </param>
         /// <param name="minuteMetrics"> The minute metrics properties. </param>

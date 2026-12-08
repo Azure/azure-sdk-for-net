@@ -16,7 +16,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="RenderConfiguration"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.RenderConfiguration"/>. </summary>
         /// <param name="id"> Unique identifier for the render option. </param>
         /// <param name="name"> Short descriptive name for the render option. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="id"/> or <paramref name="name"/> is null. </exception>
@@ -30,7 +30,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Conditions = new ChangeTrackingList<RenderOptionCondition>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="RenderConfiguration"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.RenderConfiguration"/>. </summary>
         /// <param name="id"> Unique identifier for the render option. </param>
         /// <param name="name"> Short descriptive name for the render option. </param>
         /// <param name="description">

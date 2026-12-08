@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Evaluation
 {
     /// <summary>
     /// Base evaluator configuration with discriminator
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CodeBasedEvaluatorDefinition"/>, <see cref="EndpointBasedEvaluatorDefinition"/>, <see cref="PromptBasedEvaluatorDefinition"/>, and <see cref="RubricBasedEvaluatorDefinition"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Evaluation.CodeBasedEvaluatorDefinition"/>, <see cref="Azure.AI.Projects.Evaluation.EndpointBasedEvaluatorDefinition"/>, <see cref="Azure.AI.Projects.Evaluation.PromptBasedEvaluatorDefinition"/>, and <see cref="Azure.AI.Projects.Evaluation.RubricBasedEvaluatorDefinition"/>.
     /// </summary>
     public abstract partial class EvaluatorDefinition
     {

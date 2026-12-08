@@ -17,7 +17,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LedgerEntry"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LedgerEntry"/>. </summary>
         /// <param name="contents"> Contents of the ledger entry. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="contents"/> is null. </exception>
         public LedgerEntry(string contents)
@@ -29,7 +29,7 @@ namespace Azure.Security.ConfidentialLedger.Models
             PostHooks = new ChangeTrackingList<UserDefinedFunctionHook>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="LedgerEntry"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.LedgerEntry"/>. </summary>
         /// <param name="contents"> Contents of the ledger entry. </param>
         /// <param name="collectionId"> The collection identifier for this ledger entry. </param>
         /// <param name="transactionId">

@@ -27,8 +27,8 @@ namespace Payload.Xml
 
         string IPersistableModel<ModelWithOptionalField>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelWithOptionalField"> The <see cref="ModelWithOptionalField"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelWithOptionalField modelWithOptionalField) => throw null;
+        /// <param name="modelWithOptionalField"> The <see cref="Xml.ModelWithOptionalField"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelWithOptionalField modelWithOptionalField) => throw null;
 
         public static explicit operator ModelWithOptionalField(Response response) => throw null;
 

@@ -27,13 +27,13 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SessionUpdate PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdateResponseOutputItemDone>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdateResponseOutputItemDone>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSessionUpdateResponseOutputItemDone(document.RootElement, options);
+                        return SessionUpdateResponseOutputItemDone.DeserializeSessionUpdateResponseOutputItemDone(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SessionUpdateResponseOutputItemDone)} does not support reading '{options.Format}' format.");
@@ -43,7 +43,7 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdateResponseOutputItemDone>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdateResponseOutputItemDone>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -54,11 +54,11 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SessionUpdateResponseOutputItemDone>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SessionUpdateResponseOutputItemDone>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SessionUpdateResponseOutputItemDone IPersistableModel<SessionUpdateResponseOutputItemDone>.Create(BinaryData data, ModelReaderWriterOptions options) => (SessionUpdateResponseOutputItemDone)PersistableModelCreateCore(data, options);
+        SessionUpdateResponseOutputItemDone IPersistableModel<SessionUpdateResponseOutputItemDone>.Create(BinaryData data, ModelReaderWriterOptions options) => ((SessionUpdateResponseOutputItemDone)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SessionUpdateResponseOutputItemDone>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -68,7 +68,7 @@ namespace Azure.AI.VoiceLive
         void IJsonModel<SessionUpdateResponseOutputItemDone>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -76,8 +76,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdateResponseOutputItemDone>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdateResponseOutputItemDone>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SessionUpdateResponseOutputItemDone)} does not support writing '{format}' format.");
             }
@@ -89,32 +89,32 @@ namespace Azure.AI.VoiceLive
             if (Optional.IsDefined(Item))
             {
                 writer.WritePropertyName("item"u8);
-                writer.WriteObjectValue(Item, options);
+                writer.WriteObjectValue<SessionResponseItem>(Item, options);
             }
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SessionUpdateResponseOutputItemDone IJsonModel<SessionUpdateResponseOutputItemDone>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (SessionUpdateResponseOutputItemDone)JsonModelCreateCore(ref reader, options);
+        SessionUpdateResponseOutputItemDone IJsonModel<SessionUpdateResponseOutputItemDone>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((SessionUpdateResponseOutputItemDone)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SessionUpdate JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdateResponseOutputItemDone>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdateResponseOutputItemDone>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SessionUpdateResponseOutputItemDone)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSessionUpdateResponseOutputItemDone(document.RootElement, options);
+            return SessionUpdateResponseOutputItemDone.DeserializeSessionUpdateResponseOutputItemDone(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SessionUpdateResponseOutputItemDone DeserializeSessionUpdateResponseOutputItemDone(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -148,14 +148,14 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("item"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     item = SessionResponseItem.DeserializeSessionResponseItem(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

@@ -16,12 +16,12 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="QuestionAnsweringProject"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.QuestionAnsweringProject"/>. </summary>
         public QuestionAnsweringProject()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="QuestionAnsweringProject"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.QuestionAnsweringProject"/>. </summary>
         /// <param name="projectName"> Name of the project. </param>
         /// <param name="description"> Description of the project. </param>
         /// <param name="language">

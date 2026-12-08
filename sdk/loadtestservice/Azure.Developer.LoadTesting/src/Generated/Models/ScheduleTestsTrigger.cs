@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> ScheduleTestsTrigger model. </summary>
-    public partial class ScheduleTestsTrigger : LoadTestingTrigger
+    public partial class ScheduleTestsTrigger : LoadTesting.LoadTestingTrigger
     {
         /// <summary> Initializes a new instance of <see cref="ScheduleTestsTrigger"/>. </summary>
         public ScheduleTestsTrigger() : base(TriggerType.ScheduleTestsTrigger)

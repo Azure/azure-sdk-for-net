@@ -24,8 +24,8 @@ namespace Resiliency.ServiceDriven
 
         public ResiliencyServiceDrivenClient(Uri endpoint, string serviceDeploymentVersion, ResiliencyServiceDrivenClientOptions options) : this(null, endpoint, serviceDeploymentVersion, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public ResiliencyServiceDrivenClient(ResiliencyServiceDrivenClientSettings settings) : this(null, settings?.Endpoint, settings?.ServiceDeploymentVersion, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public ResiliencyServiceDrivenClient(ResiliencyServiceDrivenClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.ServiceDeploymentVersion, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

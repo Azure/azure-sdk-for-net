@@ -10,14 +10,14 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// Data Generation Job resource.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="EvaluationDataGenerationJob"/>, <see cref="ReinforcementFineTuningDataGenerationJob"/>, and <see cref="SupervisedFineTuningDataGenerationJob"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.EvaluationDataGenerationJob"/>, <see cref="Azure.AI.Projects.ReinforcementFineTuningDataGenerationJob"/>, and <see cref="Azure.AI.Projects.SupervisedFineTuningDataGenerationJob"/>.
     /// </summary>
     public abstract partial class DataGenerationJob
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DataGenerationJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.DataGenerationJob"/>. </summary>
         /// <param name="name"> The display name of the data generation job. </param>
         /// <param name="sources"> The sources used for the data generation job. </param>
         /// <param name="generationConfiguration"> The generation configuration for the data generation job. </param>
@@ -30,7 +30,7 @@ namespace Azure.AI.Projects
             Scenario = scenario;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DataGenerationJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.DataGenerationJob"/>. </summary>
         /// <param name="id"> Server-assigned unique identifier. </param>
         /// <param name="result"> Result produced on success. </param>
         /// <param name="status"> Current lifecycle status. </param>

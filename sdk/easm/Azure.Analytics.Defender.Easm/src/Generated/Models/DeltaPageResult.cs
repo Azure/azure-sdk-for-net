@@ -16,13 +16,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DeltaPageResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.DeltaPageResult"/>. </summary>
         internal DeltaPageResult()
         {
             Value = new ChangeTrackingList<DeltaResult>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="DeltaPageResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.DeltaPageResult"/>. </summary>
         /// <param name="totalElements"> The total number of items available in the full result set. </param>
         /// <param name="nextLink"> The link to access the next page of results.  Not set if at the end of the result set. </param>
         /// <param name="value"> The items in the current page of results. </param>

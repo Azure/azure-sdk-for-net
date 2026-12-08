@@ -26,8 +26,8 @@ namespace SpecialWords._Models
 
         string IPersistableModel<Assert>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="assert"> The <see cref="Assert"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Assert assert) => throw null;
+        /// <param name="assert"> The <see cref="Assert"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Assert assert) => throw null;
 
         void IJsonModel<Assert>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

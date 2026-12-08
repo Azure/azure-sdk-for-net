@@ -17,13 +17,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SearchIndexerStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchIndexerStatus"/>. </summary>
         internal SearchIndexerStatus()
         {
             ExecutionHistory = new ChangeTrackingList<IndexerExecutionResult>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SearchIndexerStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchIndexerStatus"/>. </summary>
         /// <param name="name"> The name of the indexer. </param>
         /// <param name="status"> Overall indexer status. </param>
         /// <param name="runtime"> Snapshot of the indexer's cumulative runtime consumption for the service over the current UTC period. </param>

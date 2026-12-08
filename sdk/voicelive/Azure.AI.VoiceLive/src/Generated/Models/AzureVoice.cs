@@ -12,7 +12,7 @@ namespace Azure.AI.VoiceLive
 {
     /// <summary>
     /// Base for Azure voice configurations.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureAvatarSyncVoice"/>, <see cref="AzureCustomVoice"/>, <see cref="AzurePersonalVoice"/>, and <see cref="AzureStandardVoice"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.VoiceLive.AzureAvatarSyncVoice"/>, <see cref="Azure.AI.VoiceLive.AzureCustomVoice"/>, <see cref="Azure.AI.VoiceLive.AzurePersonalVoice"/>, and <see cref="Azure.AI.VoiceLive.AzureStandardVoice"/>.
     /// </summary>
     public abstract partial class AzureVoice : VoiceProvider
     {

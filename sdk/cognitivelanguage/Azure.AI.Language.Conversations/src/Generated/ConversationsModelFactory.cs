@@ -17,7 +17,7 @@ namespace Azure.AI.Language.Conversations
     {
         /// <summary>
         /// The base class of a conversation input task.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationLanguageUnderstandingInput"/> and <see cref="Models.ConversationalAITask"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.ConversationLanguageUnderstandingInput"/> and <see cref="Azure.AI.Language.Conversations.Models.ConversationalAITask"/>.
         /// </summary>
         /// <param name="kind"> The base class of a conversation input task. </param>
         /// <returns> A new <see cref="Models.AnalyzeConversationInput"/> instance for mocking. </returns>
@@ -86,7 +86,7 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// Complete ordered set of utterances (spoken or written) by one or more speakers to be used for analysis.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.TextConversation"/> and <see cref="Models.TranscriptConversation"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.TextConversation"/> and <see cref="Azure.AI.Language.Conversations.Models.TranscriptConversation"/>.
         /// </summary>
         /// <param name="id"> Unique identifier for the conversation. </param>
         /// <param name="language"> Language of the conversation item in BCP-47 format. </param>
@@ -221,7 +221,7 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// This is the parameter set of either the Orchestration project itself or one of the target services.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationConfig"/>, <see cref="Models.LuisConfig"/>, and <see cref="Models.QuestionAnsweringConfig"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.ConversationConfig"/>, <see cref="Azure.AI.Language.Conversations.Models.LuisConfig"/>, and <see cref="Azure.AI.Language.Conversations.Models.QuestionAnsweringConfig"/>.
         /// </summary>
         /// <param name="targetProjectKind"> The type of a target service. </param>
         /// <param name="apiVersion"> The API version to use when call a specific target service. </param>
@@ -370,7 +370,7 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// The base class of a conversation input task result.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationActionResult"/> and <see cref="Models.ConversationalAITaskResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.ConversationActionResult"/> and <see cref="Azure.AI.Language.Conversations.Models.ConversationalAITaskResult"/>.
         /// </summary>
         /// <param name="kind"> The base class of a conversation input task result. </param>
         /// <returns> A new <see cref="Models.AnalyzeConversationActionResult"/> instance for mocking. </returns>
@@ -466,7 +466,7 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// The abstract base class for entity resolutions.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AgeResolution"/>, <see cref="Models.AreaResolution"/>, <see cref="Models.BooleanResolution"/>, <see cref="Models.CurrencyResolution"/>, <see cref="Models.DateTimeResolution"/>, <see cref="Models.InformationResolution"/>, <see cref="Models.LengthResolution"/>, <see cref="Models.NumberResolution"/>, <see cref="Models.NumericRangeResolution"/>, <see cref="Models.OrdinalResolution"/>, <see cref="Models.SpeedResolution"/>, <see cref="Models.TemperatureResolution"/>, <see cref="Models.TemporalSpanResolution"/>, <see cref="Models.VolumeResolution"/>, and <see cref="Models.WeightResolution"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.AgeResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.AreaResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.BooleanResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.CurrencyResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.DateTimeResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.InformationResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.LengthResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.NumberResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.NumericRangeResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.OrdinalResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.SpeedResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.TemperatureResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.TemporalSpanResolution"/>, <see cref="Azure.AI.Language.Conversations.Models.VolumeResolution"/>, and <see cref="Azure.AI.Language.Conversations.Models.WeightResolution"/>.
         /// </summary>
         /// <param name="resolutionKind"> The entity resolution object kind. </param>
         /// <returns> A new <see cref="Models.ResolutionBase"/> instance for mocking. </returns>
@@ -632,7 +632,7 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// The abstract base object for entity extra information.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.EntitySubtype"/>, <see cref="Models.ListKey"/>, and <see cref="Models.RegexKey"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.EntitySubtype"/>, <see cref="Azure.AI.Language.Conversations.Models.ListKey"/>, and <see cref="Azure.AI.Language.Conversations.Models.RegexKey"/>.
         /// </summary>
         /// <param name="extraInformationKind"> The extra information object kind. </param>
         /// <returns> A new <see cref="Models.ConversationEntityExtraInformation"/> instance for mocking. </returns>
@@ -698,7 +698,7 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// This is the base class of prediction
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationPrediction"/> and <see cref="Models.OrchestrationPrediction"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.ConversationPrediction"/> and <see cref="Azure.AI.Language.Conversations.Models.OrchestrationPrediction"/>.
         /// </summary>
         /// <param name="projectKind"> The type of the project. </param>
         /// <param name="topIntent"> The intent with the highest score. </param>
@@ -768,7 +768,7 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// This is the base class of an intent prediction
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationTargetIntentResult"/>, <see cref="Models.LuisTargetIntentResult"/>, <see cref="Models.NoneLinkedTargetIntentResult"/>, and <see cref="Models.QuestionAnsweringTargetIntentResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.ConversationTargetIntentResult"/>, <see cref="Azure.AI.Language.Conversations.Models.LuisTargetIntentResult"/>, <see cref="Azure.AI.Language.Conversations.Models.NoneLinkedTargetIntentResult"/>, and <see cref="Azure.AI.Language.Conversations.Models.QuestionAnsweringTargetIntentResult"/>.
         /// </summary>
         /// <param name="targetProjectKind"> This is the base class of an intent prediction. </param>
         /// <param name="apiVersion"> The API version used to call a target service. </param>
@@ -1000,7 +1000,7 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// Container for results of all tasks in the conversation job.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationPiiOperationResult"/>, <see cref="Models.CustomSummarizationOperationResult"/>, and <see cref="Models.SummarizationOperationResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.ConversationPiiOperationResult"/>, <see cref="Azure.AI.Language.Conversations.Models.CustomSummarizationOperationResult"/>, and <see cref="Azure.AI.Language.Conversations.Models.SummarizationOperationResult"/>.
         /// </summary>
         /// <param name="lastUpdateOn"> The last updated time in UTC for the task. </param>
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
@@ -1314,7 +1314,7 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// Base class for a long-running conversation input task.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CustomSummarizationOperationAction"/>, <see cref="Models.PiiOperationAction"/>, and <see cref="Models.SummarizationOperationAction"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.CustomSummarizationOperationAction"/>, <see cref="Azure.AI.Language.Conversations.Models.PiiOperationAction"/>, and <see cref="Azure.AI.Language.Conversations.Models.SummarizationOperationAction"/>.
         /// </summary>
         /// <param name="name"> task name. </param>
         /// <param name="kind"> Enumeration of supported analysis tasks on a collection of conversations. </param>
@@ -1428,7 +1428,7 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// The abstract base class for RedactionPolicy.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CharacterMaskPolicyType"/>, <see cref="Models.EntityMaskTypePolicyType"/>, and <see cref="Models.NoMaskPolicyType"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.CharacterMaskPolicyType"/>, <see cref="Azure.AI.Language.Conversations.Models.EntityMaskTypePolicyType"/>, and <see cref="Azure.AI.Language.Conversations.Models.NoMaskPolicyType"/>.
         /// </summary>
         /// <param name="policyKind"> The entity RedactionPolicy object kind. </param>
         /// <returns> A new <see cref="Models.BaseRedactionPolicy"/> instance for mocking. </returns>

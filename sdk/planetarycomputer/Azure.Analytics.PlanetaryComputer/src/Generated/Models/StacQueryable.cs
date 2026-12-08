@@ -17,7 +17,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StacQueryable"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacQueryable"/>. </summary>
         /// <param name="name"> Name of the queryable field. </param>
         /// <param name="definition"> Metadata for the queryable field. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> or <paramref name="definition"/> is null. </exception>
@@ -30,7 +30,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Definition = definition;
         }
 
-        /// <summary> Initializes a new instance of <see cref="StacQueryable"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacQueryable"/>. </summary>
         /// <param name="name"> Name of the queryable field. </param>
         /// <param name="definition"> Metadata for the queryable field. </param>
         /// <param name="createIndex"> Whether to create a database index for this field. </param>

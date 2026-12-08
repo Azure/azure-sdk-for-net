@@ -16,7 +16,7 @@ namespace Azure.AI.Language.Conversations.Authoring
     /// <summary> Represents the evaluation result summary. </summary>
     public partial class ConversationAuthoringEvalSummary : IJsonModel<ConversationAuthoringEvalSummary>
     {
-        /// <summary> Initializes a new instance of <see cref="ConversationAuthoringEvalSummary"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ConversationAuthoringEvalSummary"/> for deserialization. </summary>
         internal ConversationAuthoringEvalSummary()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ConversationAuthoringEvalSummary PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeConversationAuthoringEvalSummary(document.RootElement, options);
+                        return Authoring.ConversationAuthoringEvalSummary.DeserializeConversationAuthoringEvalSummary(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ConversationAuthoringEvalSummary)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Authoring.ConversationAuthoringEvalSummary)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAILanguageConversationsAuthoringContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ConversationAuthoringEvalSummary)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Authoring.ConversationAuthoringEvalSummary)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ConversationAuthoringEvalSummary>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ConversationAuthoringEvalSummary>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ConversationAuthoringEvalSummary IPersistableModel<ConversationAuthoringEvalSummary>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ConversationAuthoringEvalSummary IPersistableModel<ConversationAuthoringEvalSummary>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ConversationAuthoringEvalSummary>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ConversationAuthoringEvalSummary"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Authoring.ConversationAuthoringEvalSummary"/> from. </param>
         public static explicit operator ConversationAuthoringEvalSummary(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeConversationAuthoringEvalSummary(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Authoring.ConversationAuthoringEvalSummary.DeserializeConversationAuthoringEvalSummary(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         void IJsonModel<ConversationAuthoringEvalSummary>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,21 +81,21 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ConversationAuthoringEvalSummary)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Authoring.ConversationAuthoringEvalSummary)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("entitiesEvaluation"u8);
-            writer.WriteObjectValue(EntitiesEvaluation, options);
+            writer.WriteObjectValue<EntitiesEvaluationSummary>(EntitiesEvaluation, options);
             writer.WritePropertyName("intentsEvaluation"u8);
-            writer.WriteObjectValue(IntentsEvaluation, options);
+            writer.WriteObjectValue<IntentsEvaluationSummary>(IntentsEvaluation, options);
             if (Optional.IsDefined(EvaluationOptions))
             {
                 writer.WritePropertyName("evaluationOptions"u8);
-                writer.WriteObjectValue(EvaluationOptions, options);
+                writer.WriteObjectValue<ConversationAuthoringEvaluationDetails>(EvaluationOptions, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -114,26 +114,26 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ConversationAuthoringEvalSummary IJsonModel<ConversationAuthoringEvalSummary>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ConversationAuthoringEvalSummary IJsonModel<ConversationAuthoringEvalSummary>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ConversationAuthoringEvalSummary JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ConversationAuthoringEvalSummary)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Authoring.ConversationAuthoringEvalSummary)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeConversationAuthoringEvalSummary(document.RootElement, options);
+            return Authoring.ConversationAuthoringEvalSummary.DeserializeConversationAuthoringEvalSummary(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ConversationAuthoringEvalSummary DeserializeConversationAuthoringEvalSummary(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -155,14 +155,14 @@ namespace Azure.AI.Language.Conversations.Authoring
                 }
                 if (prop.NameEquals("evaluationOptions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     evaluationOptions = ConversationAuthoringEvaluationDetails.DeserializeConversationAuthoringEvaluationDetails(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

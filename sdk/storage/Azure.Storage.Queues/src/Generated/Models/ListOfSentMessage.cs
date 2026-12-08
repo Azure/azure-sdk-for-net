@@ -13,14 +13,14 @@ namespace Azure.Storage.Queues.Models
     /// <summary> The response of send message. </summary>
     internal partial class ListOfSentMessage
     {
-        /// <summary> Initializes a new instance of <see cref="ListOfSentMessage"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListOfSentMessage"/>. </summary>
         /// <param name="items"> The list of sent messages. </param>
         internal ListOfSentMessage(IEnumerable<SendReceipt> items)
         {
             Items = items.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListOfSentMessage"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListOfSentMessage"/>. </summary>
         /// <param name="items"> The list of sent messages. </param>
         internal ListOfSentMessage(IList<SendReceipt> items)
         {

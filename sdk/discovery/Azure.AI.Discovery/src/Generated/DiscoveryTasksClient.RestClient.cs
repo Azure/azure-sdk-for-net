@@ -31,7 +31,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath(investigationName, true);
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -52,11 +52,11 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/investigations/", false);
             uri.AppendPath(investigationName, true);
             uri.AppendPath("/tasks", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("filter", filter, true);
             }
@@ -79,7 +79,7 @@ namespace Azure.AI.Discovery
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -100,7 +100,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/investigations/", false);
             uri.AppendPath(investigationName, true);
             uri.AppendPath("/tasks", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -124,7 +124,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath(investigationName, true);
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -148,7 +148,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath(investigationName, true);
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -170,7 +170,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskName, true);
             uri.AppendPath(":start", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -178,7 +178,7 @@ namespace Azure.AI.Discovery
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json");
             }
@@ -198,7 +198,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskName, true);
             uri.AppendPath(":addComment", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -223,7 +223,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskName, true);
             uri.AppendPath(":addExecutionHistory", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

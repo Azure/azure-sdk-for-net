@@ -22,13 +22,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentOptimizationEstimateInputs PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationEstimateInputs>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationEstimateInputs>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAgentOptimizationEstimateInputs(document.RootElement, options);
+                        return AgentOptimizationEstimateInputs.DeserializeAgentOptimizationEstimateInputs(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AgentOptimizationEstimateInputs)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationEstimateInputs>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationEstimateInputs>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -49,23 +49,23 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AgentOptimizationEstimateInputs>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AgentOptimizationEstimateInputs>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentOptimizationEstimateInputs IPersistableModel<AgentOptimizationEstimateInputs>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AgentOptimizationEstimateInputs IPersistableModel<AgentOptimizationEstimateInputs>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AgentOptimizationEstimateInputs>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="agentOptimizationEstimateInputs"> The <see cref="AgentOptimizationEstimateInputs"/> to serialize into <see cref="BinaryContent"/>. </param>
-        public static implicit operator BinaryContent(AgentOptimizationEstimateInputs agentOptimizationEstimateInputs)
+        /// <param name="agentOptimizationEstimateInputs"> The <see cref="AgentOptimizationEstimateInputs"/> to serialize into <see cref="global::System.ClientModel.BinaryContent"/>. </param>
+        public static implicit operator global::System.ClientModel.BinaryContent(AgentOptimizationEstimateInputs agentOptimizationEstimateInputs)
         {
-            if (agentOptimizationEstimateInputs == null)
+            if ((agentOptimizationEstimateInputs == null))
             {
                 return null;
             }
-            return BinaryContent.Create(agentOptimizationEstimateInputs, ModelSerializationExtensions.WireOptions);
+            return global::System.ClientModel.BinaryContent.Create(agentOptimizationEstimateInputs, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<AgentOptimizationEstimateInputs>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,21 +81,21 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationEstimateInputs>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationEstimateInputs>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentOptimizationEstimateInputs)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(TargetConfiguration))
             {
                 writer.WritePropertyName("target_configuration"u8);
-                writer.WriteObjectValue(TargetConfiguration, options);
+                writer.WriteObjectValue<AgentOptimizationTargetConfiguration>(TargetConfiguration, options);
             }
             writer.WritePropertyName("optimization_model_configuration"u8);
-            writer.WriteObjectValue(OptimizationModelConfiguration, options);
+            writer.WriteObjectValue<AgentOptimizationModelConfiguration>(OptimizationModelConfiguration, options);
             writer.WritePropertyName("optimization_configuration"u8);
-            writer.WriteObjectValue(OptimizationConfiguration, options);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            writer.WriteObjectValue<AgentOptimizationConfiguration>(OptimizationConfiguration, options);
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -114,26 +114,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentOptimizationEstimateInputs IJsonModel<AgentOptimizationEstimateInputs>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AgentOptimizationEstimateInputs IJsonModel<AgentOptimizationEstimateInputs>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentOptimizationEstimateInputs JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationEstimateInputs>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationEstimateInputs>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentOptimizationEstimateInputs)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAgentOptimizationEstimateInputs(document.RootElement, options);
+            return AgentOptimizationEstimateInputs.DeserializeAgentOptimizationEstimateInputs(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AgentOptimizationEstimateInputs DeserializeAgentOptimizationEstimateInputs(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -145,7 +145,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("target_configuration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -162,7 +162,7 @@ namespace Azure.AI.Projects.Agents
                     optimizationConfiguration = AgentOptimizationConfiguration.DeserializeAgentOptimizationConfiguration(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

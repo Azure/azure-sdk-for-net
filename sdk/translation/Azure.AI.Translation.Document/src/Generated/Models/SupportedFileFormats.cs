@@ -17,14 +17,14 @@ namespace Azure.AI.Translation.Document
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SupportedFileFormats"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Document.SupportedFileFormats"/>. </summary>
         /// <param name="value"> list of objects. </param>
         internal SupportedFileFormats(IEnumerable<DocumentTranslationFileFormat> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SupportedFileFormats"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Document.SupportedFileFormats"/>. </summary>
         /// <param name="value"> list of objects. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal SupportedFileFormats(IReadOnlyList<DocumentTranslationFileFormat> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)

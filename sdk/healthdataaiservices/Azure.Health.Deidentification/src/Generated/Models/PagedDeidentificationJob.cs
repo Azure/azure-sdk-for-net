@@ -17,14 +17,14 @@ namespace Azure.Health.Deidentification
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedDeidentificationJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Deidentification.PagedDeidentificationJob"/>. </summary>
         /// <param name="value"> The DeidentificationJob items on this page. </param>
         internal PagedDeidentificationJob(IEnumerable<DeidentificationJob> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedDeidentificationJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Deidentification.PagedDeidentificationJob"/>. </summary>
         /// <param name="value"> The DeidentificationJob items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="clientRequestId"> An opaque, globally-unique, client-generated string identifier for the request. </param>

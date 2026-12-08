@@ -37,7 +37,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         /// <summary> The client reconnected with the same authentication name, which resulted in the termination of the previous connection. </summary>
         private const string SessionTakenOverValue = "SessionTakenOver";
 
-        /// <summary> Initializes a new instance of <see cref="EventGridMqttClientDisconnectionReason"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SystemEvents.EventGridMqttClientDisconnectionReason"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public EventGridMqttClientDisconnectionReason(string value)
@@ -77,34 +77,34 @@ namespace Azure.Messaging.EventGrid.SystemEvents
         /// <summary> The client reconnected with the same authentication name, which resulted in the termination of the previous connection. </summary>
         public static EventGridMqttClientDisconnectionReason SessionTakenOver { get; } = new EventGridMqttClientDisconnectionReason(SessionTakenOverValue);
 
-        /// <summary> Determines if two <see cref="EventGridMqttClientDisconnectionReason"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SystemEvents.EventGridMqttClientDisconnectionReason"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(EventGridMqttClientDisconnectionReason left, EventGridMqttClientDisconnectionReason right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="EventGridMqttClientDisconnectionReason"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SystemEvents.EventGridMqttClientDisconnectionReason"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(EventGridMqttClientDisconnectionReason left, EventGridMqttClientDisconnectionReason right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="EventGridMqttClientDisconnectionReason"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SystemEvents.EventGridMqttClientDisconnectionReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EventGridMqttClientDisconnectionReason(string value) => new EventGridMqttClientDisconnectionReason(value);
+        public static implicit operator SystemEvents.EventGridMqttClientDisconnectionReason(string value) => new EventGridMqttClientDisconnectionReason(value);
 
-        /// <summary> Converts a string to a <see cref="EventGridMqttClientDisconnectionReason"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SystemEvents.EventGridMqttClientDisconnectionReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EventGridMqttClientDisconnectionReason?(string value) => value == null ? (EventGridMqttClientDisconnectionReason?)null : new EventGridMqttClientDisconnectionReason(value);
+        public static implicit operator SystemEvents.EventGridMqttClientDisconnectionReason?(string value) => (value == null) ? ((SystemEvents.EventGridMqttClientDisconnectionReason?)null) : new EventGridMqttClientDisconnectionReason(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is EventGridMqttClientDisconnectionReason other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is EventGridMqttClientDisconnectionReason other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(EventGridMqttClientDisconnectionReason other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentOptimizationJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentOptimizationJob"/>. </summary>
         /// <param name="optimizationModelConfiguration"> Model used to generate candidate changes. An existing deployment name is also accepted. </param>
         /// <param name="optimizationConfiguration"> Type-specific optimization configuration. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="optimizationModelConfiguration"/> or <paramref name="optimizationConfiguration"/> is null. </exception>
@@ -27,7 +27,7 @@ namespace Azure.AI.Projects.Agents
             Warnings = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AgentOptimizationJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentOptimizationJob"/>. </summary>
         /// <param name="id"> Server-assigned unique identifier. </param>
         /// <param name="result"> Result produced on success. </param>
         /// <param name="status"> Current lifecycle status. </param>

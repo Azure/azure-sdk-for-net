@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Specs.Azure.Core.Model
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ModelClientSettings : ClientSettings
     {
         public Uri Endpoint

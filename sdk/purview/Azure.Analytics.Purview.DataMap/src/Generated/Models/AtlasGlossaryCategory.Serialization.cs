@@ -21,57 +21,57 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AtlasGlossaryCategory PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasGlossaryCategory>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasGlossaryCategory>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAtlasGlossaryCategory(document.RootElement, options);
+                        return DataMap.AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AtlasGlossaryCategory)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DataMap.AtlasGlossaryCategory)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasGlossaryCategory>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasGlossaryCategory>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsPurviewDataMapContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AtlasGlossaryCategory)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DataMap.AtlasGlossaryCategory)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AtlasGlossaryCategory>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AtlasGlossaryCategory>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AtlasGlossaryCategory IPersistableModel<AtlasGlossaryCategory>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AtlasGlossaryCategory IPersistableModel<AtlasGlossaryCategory>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AtlasGlossaryCategory>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="atlasGlossaryCategory"> The <see cref="AtlasGlossaryCategory"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(AtlasGlossaryCategory atlasGlossaryCategory)
+        /// <param name="atlasGlossaryCategory"> The <see cref="DataMap.AtlasGlossaryCategory"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(AtlasGlossaryCategory atlasGlossaryCategory)
         {
-            if (atlasGlossaryCategory == null)
+            if ((atlasGlossaryCategory == null))
             {
                 return null;
             }
-            return RequestContent.Create(atlasGlossaryCategory, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(atlasGlossaryCategory, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasGlossaryCategory"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DataMap.AtlasGlossaryCategory"/> from. </param>
         public static explicit operator AtlasGlossaryCategory(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAtlasGlossaryCategory(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DataMap.AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -79,7 +79,7 @@ namespace Azure.Analytics.Purview.DataMap
         void IJsonModel<AtlasGlossaryCategory>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -87,10 +87,10 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasGlossaryCategory>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasGlossaryCategory>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AtlasGlossaryCategory)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(DataMap.AtlasGlossaryCategory)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(Guid))
             {
@@ -103,7 +103,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (AtlasClassification item in Classifications)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AtlasClassification>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -155,7 +155,7 @@ namespace Azure.Analytics.Purview.DataMap
             if (Optional.IsDefined(Anchor))
             {
                 writer.WritePropertyName("anchor"u8);
-                writer.WriteObjectValue(Anchor, options);
+                writer.WriteObjectValue<AtlasGlossaryHeader>(Anchor, options);
             }
             if (Optional.IsCollectionDefined(ChildrenCategories))
             {
@@ -163,14 +163,14 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (AtlasRelatedCategoryHeader item in ChildrenCategories)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AtlasRelatedCategoryHeader>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(ParentCategory))
             {
                 writer.WritePropertyName("parentCategory"u8);
-                writer.WriteObjectValue(ParentCategory, options);
+                writer.WriteObjectValue<AtlasRelatedCategoryHeader>(ParentCategory, options);
             }
             if (Optional.IsCollectionDefined(Terms))
             {
@@ -178,11 +178,11 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (AtlasRelatedTermHeader item in Terms)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AtlasRelatedTermHeader>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -201,26 +201,26 @@ namespace Azure.Analytics.Purview.DataMap
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AtlasGlossaryCategory IJsonModel<AtlasGlossaryCategory>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AtlasGlossaryCategory IJsonModel<AtlasGlossaryCategory>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AtlasGlossaryCategory JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasGlossaryCategory>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasGlossaryCategory>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AtlasGlossaryCategory)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(DataMap.AtlasGlossaryCategory)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAtlasGlossaryCategory(document.RootElement, options);
+            return DataMap.AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AtlasGlossaryCategory DeserializeAtlasGlossaryCategory(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -249,7 +249,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("classifications"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -288,7 +288,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("createTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -302,7 +302,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("updateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -316,7 +316,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("anchor"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -325,7 +325,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("childrenCategories"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -339,7 +339,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("parentCategory"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -348,7 +348,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("terms"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -360,14 +360,14 @@ namespace Azure.Analytics.Purview.DataMap
                     terms = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new AtlasGlossaryCategory(
                 guid,
-                classifications ?? new ChangeTrackingList<AtlasClassification>(),
+                (classifications ?? new ChangeTrackingList<AtlasClassification>()),
                 longDescription,
                 name,
                 qualifiedName,
@@ -378,9 +378,9 @@ namespace Azure.Analytics.Purview.DataMap
                 updateTime,
                 updatedBy,
                 anchor,
-                childrenCategories ?? new ChangeTrackingList<AtlasRelatedCategoryHeader>(),
+                (childrenCategories ?? new ChangeTrackingList<AtlasRelatedCategoryHeader>()),
                 parentCategory,
-                terms ?? new ChangeTrackingList<AtlasRelatedTermHeader>(),
+                (terms ?? new ChangeTrackingList<AtlasRelatedTermHeader>()),
                 additionalBinaryDataProperties);
         }
     }

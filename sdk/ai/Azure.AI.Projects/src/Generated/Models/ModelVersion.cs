@@ -9,13 +9,13 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> Model Version Definition. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class ModelVersion
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ModelVersion"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.ModelVersion"/>. </summary>
         /// <param name="blobUri"> URI of the model artifact in blob storage. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="blobUri"/> is null. </exception>
         public ModelVersion(Uri blobUri)
@@ -27,7 +27,7 @@ namespace Azure.AI.Projects
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModelVersion"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.ModelVersion"/>. </summary>
         /// <param name="blobUri"> URI of the model artifact in blob storage. </param>
         /// <param name="weightType"> The weight type of the model. </param>
         /// <param name="baseModel"> Base model asset ID. </param>

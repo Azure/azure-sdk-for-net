@@ -69,18 +69,18 @@ namespace Azure.Analytics.OnlineExperimentation
 
         /// <summary> Converts a string to a <see cref="DiagnosticCode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DiagnosticCode?(string value) => value == null ? (DiagnosticCode?)null : new DiagnosticCode(value);
+        public static implicit operator DiagnosticCode?(string value) => (value == null) ? ((DiagnosticCode?)null) : new DiagnosticCode(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DiagnosticCode other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is DiagnosticCode other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(DiagnosticCode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

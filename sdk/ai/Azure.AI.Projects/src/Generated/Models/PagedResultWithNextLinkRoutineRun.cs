@@ -10,20 +10,20 @@ using System.Linq;
 namespace Azure.AI.Projects
 {
     /// <summary> A page of items with a URL cursor to the next page. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class PagedResultWithNextLinkRoutineRun
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedResultWithNextLinkRoutineRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.PagedResultWithNextLinkRoutineRun"/>. </summary>
         /// <param name="data"> The requested list of items. </param>
         internal PagedResultWithNextLinkRoutineRun(IEnumerable<RoutineRun> data)
         {
             Data = data.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedResultWithNextLinkRoutineRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.PagedResultWithNextLinkRoutineRun"/>. </summary>
         /// <param name="data"> The requested list of items. </param>
         /// <param name="nextLink"> The URL to fetch the next page of results, or absent if there are no additional pages. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

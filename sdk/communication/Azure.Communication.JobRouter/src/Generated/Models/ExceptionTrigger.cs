@@ -12,7 +12,7 @@ namespace Azure.Communication.JobRouter
 {
     /// <summary>
     /// Abstract base class for defining a trigger for exception rules.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="QueueLengthExceptionTrigger"/> and <see cref="WaitTimeExceptionTrigger"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.QueueLengthExceptionTrigger"/> and <see cref="Azure.Communication.JobRouter.WaitTimeExceptionTrigger"/>.
     /// </summary>
     public abstract partial class ExceptionTrigger
     {

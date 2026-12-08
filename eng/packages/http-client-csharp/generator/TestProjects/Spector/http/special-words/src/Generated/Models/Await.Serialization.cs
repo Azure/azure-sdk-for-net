@@ -26,8 +26,8 @@ namespace SpecialWords._Models
 
         string IPersistableModel<Await>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="await"> The <see cref="Await"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Await @await) => throw null;
+        /// <param name="await"> The <see cref="Await"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Await @await) => throw null;
 
         void IJsonModel<Await>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

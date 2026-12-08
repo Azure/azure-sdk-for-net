@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace Specs.Azure.ClientGenerator.Core.HierarchyBuilding
 {
-    public partial class Dog : Pet
+    public partial class Dog : HierarchyBuilding.Pet
     {
         public Dog(string name, bool trained, string breed) : base("dog", name, trained) => throw null;
 

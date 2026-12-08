@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.ResponseAsBool
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ResponseAsBoolClientHostExtensions
     {
         public static IClientBuilder AddResponseAsBoolClient(this IHostApplicationBuilder host, string sectionName) => throw null;

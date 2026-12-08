@@ -27,8 +27,8 @@ namespace _Type.Property.ValueTypes
 
         string IPersistableModel<UnionIntLiteralProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="unionIntLiteralProperty"> The <see cref="UnionIntLiteralProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(UnionIntLiteralProperty unionIntLiteralProperty) => throw null;
+        /// <param name="unionIntLiteralProperty"> The <see cref="ValueTypes.UnionIntLiteralProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(UnionIntLiteralProperty unionIntLiteralProperty) => throw null;
 
         public static explicit operator UnionIntLiteralProperty(Response response) => throw null;
 

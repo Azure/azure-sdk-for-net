@@ -33,7 +33,7 @@ namespace Azure.AI.Agents.Persistent
         internal RunStepDeltaChunk(string id, RunStepDeltaChunkObject @object, RunStepDelta delta, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Delta = delta;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }

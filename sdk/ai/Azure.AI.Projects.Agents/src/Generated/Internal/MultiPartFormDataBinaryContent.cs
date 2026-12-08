@@ -22,7 +22,7 @@ namespace Azure.AI.Projects.Agents
 
         public MultiPartFormDataBinaryContent()
         {
-            _multipartContent = new MultipartFormDataContent(CreateBoundary());
+            _multipartContent = new MultipartFormDataContent(MultiPartFormDataBinaryContent.CreateBoundary());
         }
 
         /// <summary> Gets the ContentType. </summary>
@@ -42,11 +42,11 @@ namespace Azure.AI.Projects.Agents
             Span<char> chars = new char[70];
             byte[] random = new byte[70];
             _random.NextBytes(random);
-            int mask = 255 >> 2;
+            int mask = (255 >> 2);
             int i = 0;
-            for (; i < 70; i++)
+            for (; (i < 70); i++)
             {
-                chars[i] = _boundaryValues[random[i] & mask];
+                chars[i] = _boundaryValues[(random[i] & mask)];
             }
             return chars.ToString();
         }
@@ -60,7 +60,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNull(content, nameof(content));
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Add(new StringContent(content), name, filename, contentType);
+            this.Add(new StringContent(content), name, filename, contentType);
         }
 
         /// <param name="content"></param>
@@ -73,7 +73,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             string value = content.ToString("G", CultureInfo.InvariantCulture);
-            Add(new StringContent(value), name, filename, contentType);
+            this.Add(new StringContent(value), name, filename, contentType);
         }
 
         /// <param name="content"></param>
@@ -86,7 +86,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             string value = content.ToString("G", CultureInfo.InvariantCulture);
-            Add(new StringContent(value), name, filename, contentType);
+            this.Add(new StringContent(value), name, filename, contentType);
         }
 
         /// <param name="content"></param>
@@ -99,7 +99,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             string value = content.ToString("G", CultureInfo.InvariantCulture);
-            Add(new StringContent(value), name, filename, contentType);
+            this.Add(new StringContent(value), name, filename, contentType);
         }
 
         /// <param name="content"></param>
@@ -112,7 +112,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             string value = content.ToString("G", CultureInfo.InvariantCulture);
-            Add(new StringContent(value), name, filename, contentType);
+            this.Add(new StringContent(value), name, filename, contentType);
         }
 
         /// <param name="content"></param>
@@ -125,7 +125,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             string value = content.ToString("G", CultureInfo.InvariantCulture);
-            Add(new StringContent(value), name, filename, contentType);
+            this.Add(new StringContent(value), name, filename, contentType);
         }
 
         /// <param name="content"></param>
@@ -138,7 +138,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             string value = content ? "true" : "false";
-            Add(new StringContent(value), name, filename, contentType);
+            this.Add(new StringContent(value), name, filename, contentType);
         }
 
         /// <param name="content"></param>
@@ -150,7 +150,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNull(content, nameof(content));
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Add(new StreamContent(content), name, filename, contentType);
+            this.Add(new StreamContent(content), name, filename, contentType);
         }
 
         /// <param name="content"></param>
@@ -162,7 +162,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNull(content, nameof(content));
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Add(new ByteArrayContent(content), name, filename, contentType);
+            this.Add(new ByteArrayContent(content), name, filename, contentType);
         }
 
         /// <param name="content"></param>
@@ -174,7 +174,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNull(content, nameof(content));
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Add(new ByteArrayContent(content.ToArray()), name, filename, contentType);
+            this.Add(new ByteArrayContent(content.ToArray()), name, filename, contentType);
         }
 
         /// <param name="content"></param>
@@ -183,12 +183,12 @@ namespace Azure.AI.Projects.Agents
         /// <param name="contentType"></param>
         private void Add(HttpContent content, string name, string filename, string contentType)
         {
-            if (contentType != null)
+            if ((contentType != null))
             {
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
-                AddContentTypeHeader(content, contentType);
+                MultiPartFormDataBinaryContent.AddContentTypeHeader(content, contentType);
             }
-            if (filename != null)
+            if ((filename != null))
             {
                 Argument.AssertNotNullOrEmpty(filename, nameof(filename));
                 _multipartContent.Add(content, name, filename);
@@ -210,7 +210,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="length"></param>
         public override bool TryComputeLength(out long length)
         {
-            if (_multipartContent.Headers.ContentLength is long contentLength)
+            if ((_multipartContent.Headers.ContentLength is long contentLength))
             {
                 length = contentLength;
                 return true;

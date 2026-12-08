@@ -246,7 +246,7 @@ namespace Azure.Storage.Blobs.Models
         /// <summary> Blob access tier not supported for account type. </summary>
         private const string BlobAccessTierNotSupportedForAccountTypeValue = "BlobAccessTierNotSupportedForAccountType";
 
-        /// <summary> Initializes a new instance of <see cref="BlobErrorCode"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BlobErrorCode"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public BlobErrorCode(string value)
@@ -601,34 +601,34 @@ namespace Azure.Storage.Blobs.Models
         /// <summary> Blob access tier not supported for account type. </summary>
         public static BlobErrorCode BlobAccessTierNotSupportedForAccountType { get; } = new BlobErrorCode(BlobAccessTierNotSupportedForAccountTypeValue);
 
-        /// <summary> Determines if two <see cref="BlobErrorCode"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="Models.BlobErrorCode"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(BlobErrorCode left, BlobErrorCode right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="BlobErrorCode"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="Models.BlobErrorCode"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(BlobErrorCode left, BlobErrorCode right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="BlobErrorCode"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Models.BlobErrorCode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BlobErrorCode(string value) => new BlobErrorCode(value);
+        public static implicit operator Models.BlobErrorCode(string value) => new BlobErrorCode(value);
 
-        /// <summary> Converts a string to a <see cref="BlobErrorCode"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Models.BlobErrorCode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BlobErrorCode?(string value) => value == null ? (BlobErrorCode?)null : new BlobErrorCode(value);
+        public static implicit operator Models.BlobErrorCode?(string value) => (value == null) ? ((Models.BlobErrorCode?)null) : new BlobErrorCode(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is BlobErrorCode other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is BlobErrorCode other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(BlobErrorCode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

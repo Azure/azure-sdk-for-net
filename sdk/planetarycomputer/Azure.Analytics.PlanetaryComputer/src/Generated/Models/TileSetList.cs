@@ -17,14 +17,14 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TileSetList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TileSetList"/>. </summary>
         /// <param name="tilesets"> Array of available tilesets. </param>
         internal TileSetList(IEnumerable<TileSetEntry> tilesets)
         {
             Tilesets = tilesets.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TileSetList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TileSetList"/>. </summary>
         /// <param name="tilesets"> Array of available tilesets. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal TileSetList(IList<TileSetEntry> tilesets, IDictionary<string, BinaryData> additionalBinaryDataProperties)

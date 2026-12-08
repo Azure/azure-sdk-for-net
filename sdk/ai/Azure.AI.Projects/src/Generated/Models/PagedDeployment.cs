@@ -14,14 +14,14 @@ namespace Azure.AI.Projects
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedDeployment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.PagedDeployment"/>. </summary>
         /// <param name="value"> The Deployment items on this page. </param>
         internal PagedDeployment(IEnumerable<AIProjectDeployment> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedDeployment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.PagedDeployment"/>. </summary>
         /// <param name="value"> The Deployment items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="clientRequestId"> An opaque, globally-unique, client-generated string identifier for the request. </param>

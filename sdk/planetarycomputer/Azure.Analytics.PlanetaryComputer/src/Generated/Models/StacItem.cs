@@ -15,14 +15,14 @@ namespace Azure.Analytics.PlanetaryComputer
     /// <summary> Represents a STAC Item, which is a GeoJSON Feature with additional metadata. </summary>
     public partial class StacItem : StacItemOrStacItemCollection
     {
-        /// <summary> Initializes a new instance of <see cref="StacItem"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacItem"/>. </summary>
         public StacItem() : base(StacModelKind.Feature)
         {
             BoundingBox = new ChangeTrackingList<float>();
             Assets = new ChangeTrackingDictionary<string, StacAsset>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="StacItem"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacItem"/>. </summary>
         /// <param name="kind"> Discriminator property for StacItemOrStacItemCollection. </param>
         /// <param name="stacVersion"> Stac Version. </param>
         /// <param name="links"> Links to related resources and endpoints. </param>
@@ -53,7 +53,7 @@ namespace Azure.Analytics.PlanetaryComputer
             ETag = eTag;
         }
 
-        /// <summary> Initializes a new instance of <see cref="StacItem"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacItem"/>. </summary>
         /// <param name="geometry"> Geometry object defining the feature's shape. </param>
         /// <param name="id"> Unique identifier for the feature. </param>
         /// <param name="boundingBox"> Bounding box coordinates for the feature. </param>

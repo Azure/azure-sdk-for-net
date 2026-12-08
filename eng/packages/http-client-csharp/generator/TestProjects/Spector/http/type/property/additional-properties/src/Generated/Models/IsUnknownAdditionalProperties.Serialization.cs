@@ -27,8 +27,8 @@ namespace _Type.Property.AdditionalProperties
 
         string IPersistableModel<IsUnknownAdditionalProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="isUnknownAdditionalProperties"> The <see cref="IsUnknownAdditionalProperties"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(IsUnknownAdditionalProperties isUnknownAdditionalProperties) => throw null;
+        /// <param name="isUnknownAdditionalProperties"> The <see cref="global::_Type.Property.AdditionalProperties.IsUnknownAdditionalProperties"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(IsUnknownAdditionalProperties isUnknownAdditionalProperties) => throw null;
 
         public static explicit operator IsUnknownAdditionalProperties(Response response) => throw null;
 

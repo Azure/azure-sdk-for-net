@@ -16,13 +16,13 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TestServerMetricsConfiguration"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.TestServerMetricsConfiguration"/>. </summary>
         public TestServerMetricsConfiguration()
         {
             Metrics = new ChangeTrackingDictionary<string, ResourceMetric>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TestServerMetricsConfiguration"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.TestServerMetricsConfiguration"/>. </summary>
         /// <param name="testId"> Test identifier. </param>
         /// <param name="metrics">
         /// Azure resource metrics collection {metric id : metrics object} (Refer :

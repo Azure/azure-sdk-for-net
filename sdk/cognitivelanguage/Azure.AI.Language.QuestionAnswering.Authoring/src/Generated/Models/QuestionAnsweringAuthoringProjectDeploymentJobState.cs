@@ -17,7 +17,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="QuestionAnsweringAuthoringProjectDeploymentJobState"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.QuestionAnsweringAuthoringProjectDeploymentJobState"/>. </summary>
         /// <param name="createdOn"> The creation date time of the job. </param>
         /// <param name="lastUpdatedOn"> The last date time the job was updated. </param>
         /// <param name="status"> Job Status. </param>
@@ -29,7 +29,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Errors = new ChangeTrackingList<ResponseError>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="QuestionAnsweringAuthoringProjectDeploymentJobState"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.QuestionAnsweringAuthoringProjectDeploymentJobState"/>. </summary>
         /// <param name="createdOn"> The creation date time of the job. </param>
         /// <param name="expiresOn"> The expiration date time of the job. </param>
         /// <param name="jobId"> The job ID. </param>

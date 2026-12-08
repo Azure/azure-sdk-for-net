@@ -14,7 +14,7 @@ namespace Azure.AI.Projects.Evaluation
     /// <summary> Red team details. </summary>
     public partial class RedTeam : IJsonModel<RedTeam>
     {
-        /// <summary> Initializes a new instance of <see cref="RedTeam"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.RedTeam"/> for deserialization. </summary>
         internal RedTeam()
         {
         }
@@ -23,58 +23,58 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RedTeam PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RedTeam>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RedTeam>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeRedTeam(document.RootElement, options);
+                        return Evaluation.RedTeam.DeserializeRedTeam(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(RedTeam)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Evaluation.RedTeam)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RedTeam>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RedTeam>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(RedTeam)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Evaluation.RedTeam)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<RedTeam>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RedTeam>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RedTeam IPersistableModel<RedTeam>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        RedTeam IPersistableModel<RedTeam>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<RedTeam>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="redTeam"> The <see cref="RedTeam"/> to serialize into <see cref="BinaryContent"/>. </param>
-        public static implicit operator BinaryContent(RedTeam redTeam)
+        /// <param name="redTeam"> The <see cref="Evaluation.RedTeam"/> to serialize into <see cref="global::System.ClientModel.BinaryContent"/>. </param>
+        public static implicit operator global::System.ClientModel.BinaryContent(RedTeam redTeam)
         {
-            if (redTeam == null)
+            if ((redTeam == null))
             {
                 return null;
             }
-            return BinaryContent.Create(redTeam, ModelSerializationExtensions.WireOptions);
+            return global::System.ClientModel.BinaryContent.Create(redTeam, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="RedTeam"/> from. </param>
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="Evaluation.RedTeam"/> from. </param>
         public static explicit operator RedTeam(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeRedTeam(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Evaluation.RedTeam.DeserializeRedTeam(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -82,7 +82,7 @@ namespace Azure.AI.Projects.Evaluation
         void IJsonModel<RedTeam>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -90,12 +90,12 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RedTeam>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RedTeam>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(RedTeam)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Evaluation.RedTeam)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("id"u8);
                 writer.WriteStringValue(Name);
@@ -147,7 +147,7 @@ namespace Azure.AI.Projects.Evaluation
                 foreach (var item in Tags)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -163,7 +163,7 @@ namespace Azure.AI.Projects.Evaluation
                 foreach (var item in Properties)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -172,14 +172,14 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && Optional.IsDefined(Status))
+            if (((options.Format != "W") && Optional.IsDefined(Status)))
             {
                 writer.WritePropertyName("status"u8);
                 writer.WriteStringValue(Status);
             }
             writer.WritePropertyName("target"u8);
-            writer.WriteObjectValue(Target, options);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            writer.WriteObjectValue<TargetConfig>(Target, options);
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -198,26 +198,26 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RedTeam IJsonModel<RedTeam>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        RedTeam IJsonModel<RedTeam>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RedTeam JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RedTeam>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RedTeam>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(RedTeam)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Evaluation.RedTeam)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeRedTeam(document.RootElement, options);
+            return Evaluation.RedTeam.DeserializeRedTeam(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static RedTeam DeserializeRedTeam(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -247,7 +247,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("numTurns"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -256,7 +256,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("attackStrategies"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -270,7 +270,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("simulationOnly"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -279,7 +279,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("riskCategories"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -298,14 +298,14 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("tags"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -319,14 +319,14 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -348,7 +348,7 @@ namespace Azure.AI.Projects.Evaluation
                     target = TargetConfig.DeserializeTargetConfig(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -357,12 +357,12 @@ namespace Azure.AI.Projects.Evaluation
                 name,
                 displayName,
                 turnCount,
-                attackStrategies ?? new ChangeTrackingList<AttackStrategy>(),
+                (attackStrategies ?? new ChangeTrackingList<AttackStrategy>()),
                 isSimulationOnly,
-                riskCategories ?? new ChangeTrackingList<RiskCategory>(),
+                (riskCategories ?? new ChangeTrackingList<RiskCategory>()),
                 applicationScenario,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                properties ?? new ChangeTrackingDictionary<string, string>(),
+                (tags ?? new ChangeTrackingDictionary<string, string>()),
+                (properties ?? new ChangeTrackingDictionary<string, string>()),
                 status,
                 target,
                 additionalBinaryDataProperties);

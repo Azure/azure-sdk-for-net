@@ -27,8 +27,8 @@ namespace Payload.Xml
 
         string IPersistableModel<ModelWithEncodedNames>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelWithEncodedNames"> The <see cref="ModelWithEncodedNames"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelWithEncodedNames modelWithEncodedNames) => throw null;
+        /// <param name="modelWithEncodedNames"> The <see cref="Xml.ModelWithEncodedNames"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelWithEncodedNames modelWithEncodedNames) => throw null;
 
         public static explicit operator ModelWithEncodedNames(Response response) => throw null;
 

@@ -10,8 +10,8 @@ using System.Collections.Generic;
 
 namespace Specs.Azure.ClientGenerator.Core.Access._RelativeModelInOperation
 {
-    internal partial class UnknownAbstractModel : AbstractModel
+    internal partial class UnknownAbstractModel : _RelativeModelInOperation.AbstractModel
     {
-        internal UnknownAbstractModel(string kind, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind ?? "unknown", name, additionalBinaryDataProperties) => throw null;
+        internal UnknownAbstractModel(string kind, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind ?? "unknown"), name, additionalBinaryDataProperties) => throw null;
     }
 }

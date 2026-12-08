@@ -17,7 +17,7 @@ namespace Azure.Analytics.PlanetaryComputer
     /// </summary>
     public partial class StacItemCollection : StacItemOrStacItemCollection
     {
-        /// <summary> Initializes a new instance of <see cref="StacItemCollection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacItemCollection"/>. </summary>
         /// <param name="features"> Array of STAC Items in the collection. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="features"/> is null. </exception>
         public StacItemCollection(IEnumerable<StacItem> features) : base(StacModelKind.FeatureCollection)
@@ -28,7 +28,7 @@ namespace Azure.Analytics.PlanetaryComputer
             BoundingBox = new ChangeTrackingList<float>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="StacItemCollection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacItemCollection"/>. </summary>
         /// <param name="kind"> Discriminator property for StacItemOrStacItemCollection. </param>
         /// <param name="stacVersion"> Stac Version. </param>
         /// <param name="links"> Links to related resources and endpoints. </param>

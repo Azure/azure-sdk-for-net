@@ -16,14 +16,14 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AcknowledgeResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Namespaces.AcknowledgeResult"/>. </summary>
         internal AcknowledgeResult()
         {
             FailedLockTokens = new ChangeTrackingList<FailedLockToken>();
             SucceededLockTokens = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AcknowledgeResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Namespaces.AcknowledgeResult"/>. </summary>
         /// <param name="failedLockTokens"> Array of FailedLockToken for failed cloud events. Each FailedLockToken includes the lock token along with the related error information (namely, the error code and description). </param>
         /// <param name="succeededLockTokens"> Array of lock tokens for the successfully acknowledged cloud events. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

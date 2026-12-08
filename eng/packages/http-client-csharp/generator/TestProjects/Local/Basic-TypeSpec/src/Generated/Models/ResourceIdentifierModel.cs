@@ -18,7 +18,7 @@ namespace BasicTypeSpec
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ResourceIdentifierModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.ResourceIdentifierModel"/>. </summary>
         /// <param name="id"></param>
         /// <param name="nullableId"></param>
         /// <param name="ids"></param>
@@ -33,7 +33,7 @@ namespace BasicTypeSpec
             Ids = ids.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ResourceIdentifierModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.ResourceIdentifierModel"/>. </summary>
         /// <param name="id"></param>
         /// <param name="optionalId"></param>
         /// <param name="nullableId"></param>

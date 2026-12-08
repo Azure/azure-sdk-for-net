@@ -13,14 +13,14 @@ namespace Azure.Storage.Queues.Models
     /// <summary> The response of receive messages. </summary>
     internal partial class ReceivedMessages
     {
-        /// <summary> Initializes a new instance of <see cref="ReceivedMessages"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ReceivedMessages"/>. </summary>
         /// <param name="items"> The list of received messages. </param>
         internal ReceivedMessages(IEnumerable<ReceivedMessage> items)
         {
             Items = items.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ReceivedMessages"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ReceivedMessages"/>. </summary>
         /// <param name="items"> The list of received messages. </param>
         internal ReceivedMessages(IList<ReceivedMessage> items)
         {

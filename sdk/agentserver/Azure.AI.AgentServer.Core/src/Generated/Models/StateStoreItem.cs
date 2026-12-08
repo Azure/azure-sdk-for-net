@@ -19,7 +19,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StateStoreItem"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Storage.StateStoreItem"/>. </summary>
         /// <param name="id"> The server-assigned identifier. </param>
         /// <param name="key"> The logical item key. </param>
         /// <param name="value"> The opaque JSON object stored for the item. </param>
@@ -37,7 +37,7 @@ namespace Azure.AI.AgentServer.Core.Storage
             UpdatedAt = updatedAt;
         }
 
-        /// <summary> Initializes a new instance of <see cref="StateStoreItem"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Storage.StateStoreItem"/>. </summary>
         /// <param name="id"> The server-assigned identifier. </param>
         /// <param name="object"> The wire object type. </param>
         /// <param name="key"> The logical item key. </param>
@@ -50,7 +50,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         internal StateStoreItem(string id, string @object, string key, IDictionary<string, BinaryData> value, IDictionary<string, string> tags, ETag etag, long createdAt, long updatedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Key = key;
             Value = value;
             Tags = tags;

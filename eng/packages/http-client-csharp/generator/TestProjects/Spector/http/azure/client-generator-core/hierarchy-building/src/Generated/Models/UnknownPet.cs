@@ -10,8 +10,8 @@ using System.Collections.Generic;
 
 namespace Specs.Azure.ClientGenerator.Core.HierarchyBuilding
 {
-    internal partial class UnknownPet : Pet
+    internal partial class UnknownPet : HierarchyBuilding.Pet
     {
-        internal UnknownPet(string kind, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties, bool trained) : base(kind ?? "unknown", name, additionalBinaryDataProperties, trained) => throw null;
+        internal UnknownPet(string kind, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties, bool trained) : base((kind ?? "unknown"), name, additionalBinaryDataProperties, trained) => throw null;
     }
 }

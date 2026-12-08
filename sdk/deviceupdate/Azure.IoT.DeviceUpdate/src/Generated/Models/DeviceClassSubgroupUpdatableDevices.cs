@@ -19,7 +19,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DeviceClassSubgroupUpdatableDevices"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.DeviceClassSubgroupUpdatableDevices"/>. </summary>
         /// <param name="groupId"> The group Id. </param>
         /// <param name="deviceClassId"> The device class subgroup's device class Id. </param>
         /// <param name="update"> Update information. </param>
@@ -32,7 +32,7 @@ namespace Azure.IoT.DeviceUpdate
             DeviceCount = deviceCount;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DeviceClassSubgroupUpdatableDevices"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.DeviceClassSubgroupUpdatableDevices"/>. </summary>
         /// <param name="groupId"> The group Id. </param>
         /// <param name="deviceClassId"> The device class subgroup's device class Id. </param>
         /// <param name="update"> Update information. </param>

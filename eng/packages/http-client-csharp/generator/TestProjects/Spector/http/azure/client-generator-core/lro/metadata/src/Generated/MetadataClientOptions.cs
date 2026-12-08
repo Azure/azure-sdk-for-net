@@ -13,11 +13,11 @@ namespace Specs.Azure.ClientGenerator.Core.Lro.Metadata
 {
     public partial class MetadataClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2022_12_01_Preview;
+        private const global::Specs.Azure.ClientGenerator.Core.Lro.Metadata.MetadataClientOptions.ServiceVersion LatestVersion = global::Specs.Azure.ClientGenerator.Core.Lro.Metadata.MetadataClientOptions.ServiceVersion.V2022_12_01_Preview;
 
-        public MetadataClientOptions(ServiceVersion version = LatestVersion) => throw null;
+        public MetadataClientOptions(global::Specs.Azure.ClientGenerator.Core.Lro.Metadata.MetadataClientOptions.ServiceVersion version = LatestVersion) => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal MetadataClientOptions(IConfigurationSection section) : base(section, null) => throw null;
 
         public enum ServiceVersion

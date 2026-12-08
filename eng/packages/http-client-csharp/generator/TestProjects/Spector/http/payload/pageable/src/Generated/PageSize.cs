@@ -21,19 +21,19 @@ namespace Payload.Pageable._PageSize
 
         public virtual HttpPipeline Pipeline => throw null;
 
-        public virtual Pageable<BinaryData> GetWithoutContinuation(RequestContext context) => throw null;
+        public virtual global::Azure.Pageable<BinaryData> GetWithoutContinuation(RequestContext context) => throw null;
 
         public virtual AsyncPageable<BinaryData> GetWithoutContinuationAsync(RequestContext context) => throw null;
 
-        public virtual Pageable<Pet> GetWithoutContinuation(CancellationToken cancellationToken = default) => throw null;
+        public virtual global::Azure.Pageable<Pet> GetWithoutContinuation(CancellationToken cancellationToken = default) => throw null;
 
         public virtual AsyncPageable<Pet> GetWithoutContinuationAsync(CancellationToken cancellationToken = default) => throw null;
 
-        public virtual Pageable<BinaryData> GetWithPageSize(int? pageSize, RequestContext context) => throw null;
+        public virtual global::Azure.Pageable<BinaryData> GetWithPageSize(int? pageSize, RequestContext context) => throw null;
 
         public virtual AsyncPageable<BinaryData> GetWithPageSizeAsync(int? pageSize, RequestContext context) => throw null;
 
-        public virtual Pageable<Pet> GetWithPageSize(int? pageSize = default, CancellationToken cancellationToken = default) => throw null;
+        public virtual global::Azure.Pageable<Pet> GetWithPageSize(int? pageSize = default, CancellationToken cancellationToken = default) => throw null;
 
         public virtual AsyncPageable<Pet> GetWithPageSizeAsync(int? pageSize = default, CancellationToken cancellationToken = default) => throw null;
     }

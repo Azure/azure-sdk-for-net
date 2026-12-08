@@ -17,7 +17,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ConversationAuthoringProjectDeployment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ConversationAuthoringProjectDeployment"/>. </summary>
         /// <param name="modelId"> Represents deployment modelId. </param>
         /// <param name="lastTrainedOn"> Represents deployment last trained time. </param>
         /// <param name="lastDeployedOn"> Represents deployment last deployed time. </param>
@@ -34,7 +34,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             AssignedResources = assignedResources.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ConversationAuthoringProjectDeployment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ConversationAuthoringProjectDeployment"/>. </summary>
         /// <param name="deploymentName"> Represents deployment name. </param>
         /// <param name="modelId"> Represents deployment modelId. </param>
         /// <param name="lastTrainedOn"> Represents deployment last trained time. </param>

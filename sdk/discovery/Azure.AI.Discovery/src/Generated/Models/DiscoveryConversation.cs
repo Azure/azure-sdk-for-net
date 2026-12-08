@@ -16,12 +16,12 @@ namespace Azure.AI.Discovery
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DiscoveryConversation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.DiscoveryConversation"/>. </summary>
         public DiscoveryConversation()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="DiscoveryConversation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.DiscoveryConversation"/>. </summary>
         /// <param name="name"> The conversation name. </param>
         /// <param name="createdOn"> The timestamp when the resource was created. </param>
         /// <param name="createdBy"> The ID of the user who created this resource. </param>

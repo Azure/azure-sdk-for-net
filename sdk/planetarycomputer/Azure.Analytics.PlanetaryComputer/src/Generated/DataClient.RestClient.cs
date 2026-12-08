@@ -24,7 +24,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.Reset(_endpoint);
             uri.AppendPath("/data/tile-matrix-sets/", false);
             uri.AppendPath(tileMatrixSetId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -41,7 +41,7 @@ namespace Azure.Analytics.PlanetaryComputer
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/data/tile-matrix-sets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -59,15 +59,15 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.Reset(_endpoint);
             uri.AppendPath("/data/legend/classmap/", false);
             uri.AppendPath(classmapName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (trimStart != null)
+            if ((trimStart != null))
             {
                 uri.AppendQuery("trim_start", TypeFormatters.ConvertToString(trimStart), true);
             }
-            if (trimEnd != null)
+            if ((trimEnd != null))
             {
                 uri.AppendQuery("trim_end", TypeFormatters.ConvertToString(trimEnd), true);
             }
@@ -85,15 +85,15 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.Reset(_endpoint);
             uri.AppendPath("/data/legend/interval/", false);
             uri.AppendPath(classmapName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (trimStart != null)
+            if ((trimStart != null))
             {
                 uri.AppendQuery("trim_start", TypeFormatters.ConvertToString(trimStart), true);
             }
-            if (trimEnd != null)
+            if ((trimEnd != null))
             {
                 uri.AppendQuery("trim_end", TypeFormatters.ConvertToString(trimEnd), true);
             }
@@ -111,23 +111,23 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.Reset(_endpoint);
             uri.AppendPath("/data/legend/colormap/", false);
             uri.AppendPath(colorMapName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (trimStart != null)
+            if ((trimStart != null))
             {
                 uri.AppendQuery("trim_start", TypeFormatters.ConvertToString(trimStart), true);
             }
-            if (trimEnd != null)
+            if ((trimEnd != null))
             {
                 uri.AppendQuery("trim_end", TypeFormatters.ConvertToString(trimEnd), true);
             }
@@ -144,7 +144,7 @@ namespace Azure.Analytics.PlanetaryComputer
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/data/mosaic/register", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -167,34 +167,34 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/tiles", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -216,34 +216,34 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(itemId, true);
             uri.AppendPath("/tiles/", false);
             uri.AppendPath(tileMatrixSetId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -271,123 +271,123 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(x.ToString(), true);
             uri.AppendPath("/", false);
             uri.AppendPath(y.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -417,119 +417,119 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(y.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -560,119 +560,119 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("@", false);
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -704,115 +704,115 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x.", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -838,127 +838,127 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(x.ToString(), true);
             uri.AppendPath("/", false);
             uri.AppendPath(y.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -986,123 +986,123 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(y.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -1131,123 +1131,123 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("@", false);
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -1277,119 +1277,119 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x.", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -1410,131 +1410,131 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/feature", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
@@ -1558,127 +1558,127 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(itemId, true);
             uri.AppendPath("/feature.", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -1706,119 +1706,119 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(height.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -1841,34 +1841,34 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/bounds", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -1889,38 +1889,38 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/info", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
@@ -1944,38 +1944,38 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/info.geojson", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
@@ -1999,34 +1999,34 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/assets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -2047,104 +2047,104 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/asset_statistics", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (categorical != null)
+            if ((categorical != null))
             {
                 uri.AppendQuery("categorical", TypeFormatters.ConvertToString(categorical), true);
             }
-            if (categoriesPixels != null && !(categoriesPixels is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((categoriesPixels != null) && !((categoriesPixels is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("c", categoriesPixels, ",", escape: true);
             }
-            if (percentiles != null && !(percentiles is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((percentiles != null) && !((percentiles is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("p", percentiles, ",", escape: true);
             }
-            if (histogramBins != null)
+            if ((histogramBins != null))
             {
                 uri.AppendQuery("histogram_bins", histogramBins, true);
             }
-            if (histogramRange != null)
+            if ((histogramRange != null))
             {
                 uri.AppendQuery("histogram_range", histogramRange, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList5 && changeTrackingList5.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList5) && changeTrackingList5.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (assetExpression != null && !(assetExpression is ChangeTrackingList<string> changeTrackingList6 && changeTrackingList6.IsUndefined))
+            if (((assetExpression != null) && !((assetExpression is ChangeTrackingList<string> changeTrackingList6) && changeTrackingList6.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_expression", assetExpression, ",", escape: true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
@@ -2165,116 +2165,116 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/statistics", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (categorical != null)
+            if ((categorical != null))
             {
                 uri.AppendQuery("categorical", TypeFormatters.ConvertToString(categorical), true);
             }
-            if (categoriesPixels != null && !(categoriesPixels is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((categoriesPixels != null) && !((categoriesPixels is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("c", categoriesPixels, ",", escape: true);
             }
-            if (percentiles != null && !(percentiles is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((percentiles != null) && !((percentiles is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("p", percentiles, ",", escape: true);
             }
-            if (histogramBins != null)
+            if ((histogramBins != null))
             {
                 uri.AppendQuery("histogram_bins", histogramBins, true);
             }
-            if (histogramRange != null)
+            if ((histogramRange != null))
             {
                 uri.AppendQuery("histogram_range", histogramRange, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList5 && changeTrackingList5.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList5) && changeTrackingList5.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
@@ -2295,124 +2295,124 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/statistics", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (categorical != null)
+            if ((categorical != null))
             {
                 uri.AppendQuery("categorical", TypeFormatters.ConvertToString(categorical), true);
             }
-            if (categoriesPixels != null && !(categoriesPixels is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((categoriesPixels != null) && !((categoriesPixels is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("c", categoriesPixels, ",", escape: true);
             }
-            if (percentiles != null && !(percentiles is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((percentiles != null) && !((percentiles is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("p", percentiles, ",", escape: true);
             }
-            if (histogramBins != null)
+            if ((histogramBins != null))
             {
                 uri.AppendQuery("histogram_bins", histogramBins, true);
             }
-            if (histogramRange != null)
+            if ((histogramRange != null))
             {
                 uri.AppendQuery("histogram_range", histogramRange, true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList5 && changeTrackingList5.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList5) && changeTrackingList5.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
@@ -2435,135 +2435,135 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/tilejson.json", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -2586,131 +2586,131 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/", false);
             uri.AppendPath(tileMatrixSetId, true);
             uri.AppendPath("/tilejson.json", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -2731,135 +2731,135 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/WMTSCapabilities.xml", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -2882,131 +2882,131 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/", false);
             uri.AppendPath(tileMatrixSetId, true);
             uri.AppendPath("/WMTSCapabilities.xml", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -3030,80 +3030,80 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(longitude.ToString(), true);
             uri.AppendPath(",", false);
             uri.AppendPath(latitude.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
@@ -3124,127 +3124,127 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/preview", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (dstCrs != null)
+            if ((dstCrs != null))
             {
                 uri.AppendQuery("dst_crs", dstCrs, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -3266,123 +3266,123 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(itemId, true);
             uri.AppendPath("/preview.", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (dstCrs != null)
+            if ((dstCrs != null))
             {
                 uri.AppendQuery("dst_crs", dstCrs, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -3412,127 +3412,127 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(maxY.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -3566,119 +3566,119 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(height.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -3697,50 +3697,50 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/data/mosaic/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/tiles", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -3760,50 +3760,50 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/tiles/", false);
             uri.AppendPath(tileMatrixSetId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -3833,159 +3833,159 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x.", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -4011,167 +4011,167 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(x.ToString(), true);
             uri.AppendPath("/", false);
             uri.AppendPath(y.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -4199,163 +4199,163 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(y.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -4384,163 +4384,163 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("@", false);
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -4568,163 +4568,163 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x.", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -4748,171 +4748,171 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(x.ToString(), true);
             uri.AppendPath("/", false);
             uri.AppendPath(y.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -4938,167 +4938,167 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(y.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -5125,167 +5125,167 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("@", false);
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -5304,179 +5304,179 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/data/mosaic/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/tilejson.json", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -5497,175 +5497,175 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/", false);
             uri.AppendPath(tileMatrixSetId, true);
             uri.AppendPath("/tilejson.json", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -5684,85 +5684,85 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/data/mosaic/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/WMTSCapabilities.xml", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
@@ -5783,81 +5783,81 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/", false);
             uri.AppendPath(tileMatrixSetId, true);
             uri.AppendPath("/WMTSCapabilities.xml", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
@@ -5884,70 +5884,70 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/", false);
             uri.AppendPath(y.ToString(), true);
             uri.AppendPath("/assets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -5972,74 +5972,74 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/", false);
             uri.AppendPath(y.ToString(), true);
             uri.AppendPath("/assets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
@@ -6066,74 +6066,74 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(",", false);
             uri.AppendPath(maxY.ToString(), true);
             uri.AppendPath("/assets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
@@ -6152,7 +6152,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/data/mosaic/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/info", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -6180,171 +6180,171 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(maxY.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
@@ -6376,163 +6376,163 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(height.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
@@ -6551,175 +6551,175 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/data/mosaic/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/feature", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
@@ -6741,171 +6741,171 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/feature.", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
@@ -6931,163 +6931,163 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(height.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
@@ -7111,116 +7111,116 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(longitude.ToString(), true);
             uri.AppendPath(",", false);
             uri.AppendPath(latitude.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
@@ -7243,74 +7243,74 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(",", false);
             uri.AppendPath(latitude.ToString(), true);
             uri.AppendPath("/assets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (ids != null)
+            if ((ids != null))
             {
                 uri.AppendQuery("ids", ids, true);
             }
-            if (bbox != null)
+            if ((bbox != null))
             {
                 uri.AppendQuery("bbox", bbox, true);
             }
-            if (query != null)
+            if ((query != null))
             {
                 uri.AppendQuery("query", query, true);
             }
-            if (sortBy != null)
+            if ((sortBy != null))
             {
                 uri.AppendQuery("sortby", sortBy, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
@@ -7329,34 +7329,34 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/data/mosaic/searches/", false);
             uri.AppendPath(searchId, true);
             uri.AppendPath("/tiles", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -7376,34 +7376,34 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(searchId, true);
             uri.AppendPath("/tiles/", false);
             uri.AppendPath(tileMatrixSetId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -7433,143 +7433,143 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x.", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -7595,151 +7595,151 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(x.ToString(), true);
             uri.AppendPath("/", false);
             uri.AppendPath(y.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -7767,147 +7767,147 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(y.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -7936,147 +7936,147 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("@", false);
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -8103,54 +8103,54 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/", false);
             uri.AppendPath(y.ToString(), true);
             uri.AppendPath("/assets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
@@ -8172,159 +8172,159 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/", false);
             uri.AppendPath(tileMatrixSetId, true);
             uri.AppendPath("/tilejson.json", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -8345,61 +8345,61 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/", false);
             uri.AppendPath(tileMatrixSetId, true);
             uri.AppendPath("/WMTSCapabilities.xml", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
@@ -8418,7 +8418,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/data/mosaic/searches/", false);
             uri.AppendPath(searchId, true);
             uri.AppendPath("/info", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -8446,155 +8446,155 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(maxY.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
@@ -8626,147 +8626,147 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(height.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
@@ -8793,58 +8793,58 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(",", false);
             uri.AppendPath(maxY.ToString(), true);
             uri.AppendPath("/assets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
@@ -8863,159 +8863,159 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/data/mosaic/searches/", false);
             uri.AppendPath(searchId, true);
             uri.AppendPath("/feature", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
@@ -9037,155 +9037,155 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(searchId, true);
             uri.AppendPath("/feature.", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (height != null)
+            if ((height != null))
             {
                 uri.AppendQuery("height", TypeFormatters.ConvertToString(height), true);
             }
-            if (width != null)
+            if ((width != null))
             {
                 uri.AppendQuery("width", TypeFormatters.ConvertToString(width), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
@@ -9211,147 +9211,147 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(height.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 uri.AppendQuery("max_size", TypeFormatters.ConvertToString(maxSize), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (destinationCrs != null)
+            if ((destinationCrs != null))
             {
                 uri.AppendQuery("dst_crs", destinationCrs, true);
             }
@@ -9372,65 +9372,65 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/data/mosaic/searches/", false);
             uri.AppendPath(searchId, true);
             uri.AppendPath("/WMTSCapabilities.xml", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
@@ -9449,163 +9449,163 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/data/mosaic/searches/", false);
             uri.AppendPath(searchId, true);
             uri.AppendPath("/tilejson.json", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (tileFormat != null)
+            if ((tileFormat != null))
             {
                 uri.AppendQuery("tile_format", tileFormat, true);
             }
-            if (tileScale != null)
+            if ((tileScale != null))
             {
                 uri.AppendQuery("tile_scale", TypeFormatters.ConvertToString(tileScale), true);
             }
-            if (minZoom != null)
+            if ((minZoom != null))
             {
                 uri.AppendQuery("minzoom", TypeFormatters.ConvertToString(minZoom), true);
             }
-            if (maxZoom != null)
+            if ((maxZoom != null))
             {
                 uri.AppendQuery("maxzoom", TypeFormatters.ConvertToString(maxZoom), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collectionId != null)
+            if ((collectionId != null))
             {
                 uri.AppendQuery("collection", collectionId, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colormapName != null)
+            if ((colormapName != null))
             {
                 uri.AppendQuery("colormap_name", colormapName, true);
             }
-            if (colormap != null)
+            if ((colormap != null))
             {
                 uri.AppendQuery("colormap", colormap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
@@ -9629,155 +9629,155 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(x.ToString(), true);
             uri.AppendPath("/", false);
             uri.AppendPath(y.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -9803,151 +9803,151 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(y.ToString(), true);
             uri.AppendPath(".", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (scale != null)
+            if ((scale != null))
             {
                 uri.AppendQuery("scale", TypeFormatters.ConvertToString(scale), true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -9974,151 +9974,151 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("@", false);
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (format != null)
+            if ((format != null))
             {
                 uri.AppendQuery("format", format, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -10146,147 +10146,147 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(scale.ToString(), true);
             uri.AppendPath("x.", false);
             uri.AppendPath(format, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (algorithm != null)
+            if ((algorithm != null))
             {
                 uri.AppendQuery("algorithm", algorithm, true);
             }
-            if (algorithmParams != null)
+            if ((algorithmParams != null))
             {
                 uri.AppendQuery("algorithm_params", algorithmParams, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
-            if (buffer != null)
+            if ((buffer != null))
             {
                 uri.AppendQuery("buffer", TypeFormatters.ConvertToString(buffer), true);
             }
-            if (colorFormula != null)
+            if ((colorFormula != null))
             {
                 uri.AppendQuery("color_formula", colorFormula, true);
             }
-            if (collection != null)
+            if ((collection != null))
             {
                 uri.AppendQuery("collection", collection, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
-            if (pixelSelection != null)
+            if ((pixelSelection != null))
             {
                 uri.AppendQuery("pixel_selection", pixelSelection, true);
             }
-            if (rescale != null && !(rescale is ChangeTrackingList<string> changeTrackingList4 && changeTrackingList4.IsUndefined))
+            if (((rescale != null) && !((rescale is ChangeTrackingList<string> changeTrackingList4) && changeTrackingList4.IsUndefined)))
             {
                 foreach (var @param in rescale)
                 {
                     uri.AppendQuery("rescale", @param, true);
                 }
             }
-            if (colorMapName != null)
+            if ((colorMapName != null))
             {
                 uri.AppendQuery("colormap_name", colorMapName, true);
             }
-            if (colorMap != null)
+            if ((colorMap != null))
             {
                 uri.AppendQuery("colormap", colorMap, true);
             }
-            if (returnMask != null)
+            if ((returnMask != null))
             {
                 uri.AppendQuery("return_mask", TypeFormatters.ConvertToString(returnMask), true);
             }
-            if (padding != null)
+            if ((padding != null))
             {
                 uri.AppendQuery("padding", TypeFormatters.ConvertToString(padding), true);
             }
@@ -10311,58 +10311,58 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/", false);
             uri.AppendPath(y.ToString(), true);
             uri.AppendPath("/assets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (tileMatrixSetId != null)
+            if ((tileMatrixSetId != null))
             {
                 uri.AppendQuery("TileMatrixSetId", tileMatrixSetId, true);
             }
@@ -10384,100 +10384,100 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(longitude.ToString(), true);
             uri.AppendPath(",", false);
             uri.AppendPath(latitude.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (bidx != null && !(bidx is ChangeTrackingList<int> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((bidx != null) && !((bidx is ChangeTrackingList<int> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 foreach (var @param in bidx)
                 {
                     uri.AppendQuery("bidx", @param, true);
                 }
             }
-            if (assets != null && !(assets is ChangeTrackingList<string> changeTrackingList2 && changeTrackingList2.IsUndefined))
+            if (((assets != null) && !((assets is ChangeTrackingList<string> changeTrackingList2) && changeTrackingList2.IsUndefined)))
             {
                 foreach (var @param in assets)
                 {
                     uri.AppendQuery("assets", @param, true);
                 }
             }
-            if (expression != null)
+            if ((expression != null))
             {
                 uri.AppendQuery("expression", expression, true);
             }
-            if (assetBandIndices != null && !(assetBandIndices is ChangeTrackingList<string> changeTrackingList3 && changeTrackingList3.IsUndefined))
+            if (((assetBandIndices != null) && !((assetBandIndices is ChangeTrackingList<string> changeTrackingList3) && changeTrackingList3.IsUndefined)))
             {
                 uri.AppendQueryDelimited("asset_bidx", assetBandIndices, ",", escape: true);
             }
-            if (assetAsBand != null)
+            if ((assetAsBand != null))
             {
                 uri.AppendQuery("asset_as_band", TypeFormatters.ConvertToString(assetAsBand), true);
             }
-            if (noData != null)
+            if ((noData != null))
             {
                 uri.AppendQuery("nodata", noData, true);
             }
-            if (unscale != null)
+            if ((unscale != null))
             {
                 uri.AppendQuery("unscale", TypeFormatters.ConvertToString(unscale), true);
             }
-            if (reproject != null)
+            if ((reproject != null))
             {
                 uri.AppendQuery("reproject", reproject, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }
-            if (resampling != null)
+            if ((resampling != null))
             {
                 uri.AppendQuery("resampling", resampling, true);
             }
@@ -10500,58 +10500,58 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(",", false);
             uri.AppendPath(latitude.ToString(), true);
             uri.AppendPath("/assets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (scanLimit != null)
+            if ((scanLimit != null))
             {
                 uri.AppendQuery("scan_limit", TypeFormatters.ConvertToString(scanLimit), true);
             }
-            if (itemsLimit != null)
+            if ((itemsLimit != null))
             {
                 uri.AppendQuery("items_limit", TypeFormatters.ConvertToString(itemsLimit), true);
             }
-            if (timeLimit != null)
+            if ((timeLimit != null))
             {
                 uri.AppendQuery("time_limit", TypeFormatters.ConvertToString(timeLimit), true);
             }
-            if (exitWhenFull != null)
+            if ((exitWhenFull != null))
             {
                 uri.AppendQuery("exitwhenfull", TypeFormatters.ConvertToString(exitWhenFull), true);
             }
-            if (skipCovered != null)
+            if ((skipCovered != null))
             {
                 uri.AppendQuery("skipcovered", TypeFormatters.ConvertToString(skipCovered), true);
             }
-            if (subdatasetName != null)
+            if ((subdatasetName != null))
             {
                 uri.AppendQuery("subdataset_name", subdatasetName, true);
             }
-            if (subdatasetBands != null && !(subdatasetBands is ChangeTrackingList<int> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((subdatasetBands != null) && !((subdatasetBands is ChangeTrackingList<int> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("subdataset_bands", subdatasetBands, ",", escape: true);
             }
-            if (crs != null)
+            if ((crs != null))
             {
                 uri.AppendQuery("crs", crs, true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sel != null && !(sel is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((sel != null) && !((sel is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in sel)
                 {
                     uri.AppendQuery("sel", @param, true);
                 }
             }
-            if (selMethod != null)
+            if ((selMethod != null))
             {
                 uri.AppendQuery("sel_method", selMethod, true);
             }
-            if (coordinateReferenceSystem != null)
+            if ((coordinateReferenceSystem != null))
             {
                 uri.AppendQuery("coord_crs", coordinateReferenceSystem, true);
             }

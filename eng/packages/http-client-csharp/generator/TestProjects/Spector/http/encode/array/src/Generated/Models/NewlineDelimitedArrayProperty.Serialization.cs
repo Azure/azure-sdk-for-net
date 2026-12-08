@@ -27,8 +27,8 @@ namespace Encode._Array
 
         string IPersistableModel<NewlineDelimitedArrayProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="newlineDelimitedArrayProperty"> The <see cref="NewlineDelimitedArrayProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(NewlineDelimitedArrayProperty newlineDelimitedArrayProperty) => throw null;
+        /// <param name="newlineDelimitedArrayProperty"> The <see cref="_Array.NewlineDelimitedArrayProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(NewlineDelimitedArrayProperty newlineDelimitedArrayProperty) => throw null;
 
         public static explicit operator NewlineDelimitedArrayProperty(Response response) => throw null;
 

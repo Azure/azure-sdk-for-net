@@ -26,8 +26,8 @@ namespace SpecialWords._Models
 
         string IPersistableModel<While>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="while"> The <see cref="While"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(While @while) => throw null;
+        /// <param name="while"> The <see cref="While"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(While @while) => throw null;
 
         void IJsonModel<While>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

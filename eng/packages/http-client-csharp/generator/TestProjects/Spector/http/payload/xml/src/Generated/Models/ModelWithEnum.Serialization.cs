@@ -27,8 +27,8 @@ namespace Payload.Xml
 
         string IPersistableModel<ModelWithEnum>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelWithEnum"> The <see cref="ModelWithEnum"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelWithEnum modelWithEnum) => throw null;
+        /// <param name="modelWithEnum"> The <see cref="Xml.ModelWithEnum"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelWithEnum modelWithEnum) => throw null;
 
         public static explicit operator ModelWithEnum(Response response) => throw null;
 

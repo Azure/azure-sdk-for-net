@@ -31,8 +31,8 @@ namespace Azure.Messaging.WebPubSub.Chat
 
         /// <summary> Initializes a new instance of WebPubSubChatServiceClient from a <see cref="WebPubSubChatServiceClientSettings"/>. </summary>
         /// <param name="settings"> The settings for WebPubSubChatServiceClient. </param>
-        [Experimental("SCME0002")]
-        public WebPubSubChatServiceClient(WebPubSubChatServiceClientSettings settings) : this(null, settings?.Endpoint, settings?.Hub, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public WebPubSubChatServiceClient(WebPubSubChatServiceClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Hub, settings?.Options)
         {
         }
 
@@ -64,7 +64,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using HttpMessage message = CreateGetConversationRequest(conversationId, context);
+                using HttpMessage message = this.CreateGetConversationRequest(conversationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -96,7 +96,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using HttpMessage message = CreateGetConversationRequest(conversationId, context);
+                using HttpMessage message = this.CreateGetConversationRequest(conversationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -116,8 +116,8 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            Response result = GetConversation(conversationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatConversation)result, result);
+            Response result = this.GetConversation(conversationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((WebPubSubChatConversation)result), result);
         }
 
         /// <summary> Get conversation information. </summary>
@@ -130,8 +130,8 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            Response result = await GetConversationAsync(conversationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatConversation)result, result);
+            Response result = await this.GetConversationAsync(conversationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((WebPubSubChatConversation)result), result);
         }
 
         /// <summary>
@@ -156,7 +156,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new GetMessagesCollectionResult(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetMessagesCollectionResult(
                 this,
                 conversationId,
                 latestMessageId,
@@ -188,7 +188,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new GetMessagesAsyncCollectionResult(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetMessagesAsyncCollectionResult(
                 this,
                 conversationId,
                 latestMessageId,
@@ -223,7 +223,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
-                using HttpMessage message = CreateDeleteMessageRequest(conversationId, messageId, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteMessageRequest(conversationId, messageId, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -258,7 +258,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
-                using HttpMessage message = CreateDeleteMessageRequest(conversationId, messageId, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteMessageRequest(conversationId, messageId, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -281,7 +281,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
-            return DeleteMessage(conversationId, messageId, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteMessage(conversationId, messageId, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a message. </summary>
@@ -297,7 +297,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
-            return await DeleteMessageAsync(conversationId, messageId, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteMessageAsync(conversationId, messageId, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -327,7 +327,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateMessageRequest(conversationId, messageId, content, matchConditions, context);
+                using HttpMessage message = this.CreateUpdateMessageRequest(conversationId, messageId, content, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -364,7 +364,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateMessageRequest(conversationId, messageId, content, matchConditions, context);
+                using HttpMessage message = this.CreateUpdateMessageRequest(conversationId, messageId, content, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -388,7 +388,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetRoles(int? maxPageSize, RequestContext context)
         {
-            return new GetRolesCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRoles");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRolesCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary>
@@ -405,7 +405,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetRolesAsync(int? maxPageSize, RequestContext context)
         {
-            return new GetRolesAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRoles");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRolesAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary> Query roles in a hub. </summary>
@@ -414,7 +414,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<WebPubSubChatRole> GetRoles(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetRolesCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRoles");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRolesCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary> Query roles in a hub. </summary>
@@ -423,7 +423,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<WebPubSubChatRole> GetRolesAsync(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetRolesAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRoles");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRolesAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary>
@@ -448,7 +448,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
-                using HttpMessage message = CreateGetRoleRequest(roleName, context);
+                using HttpMessage message = this.CreateGetRoleRequest(roleName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -480,7 +480,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
-                using HttpMessage message = CreateGetRoleRequest(roleName, context);
+                using HttpMessage message = this.CreateGetRoleRequest(roleName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -500,8 +500,8 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
-            Response result = GetRole(roleName, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatRole)result, result);
+            Response result = this.GetRole(roleName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((WebPubSubChatRole)result), result);
         }
 
         /// <summary> Get role information. </summary>
@@ -514,8 +514,8 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
-            Response result = await GetRoleAsync(roleName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatRole)result, result);
+            Response result = await this.GetRoleAsync(roleName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((WebPubSubChatRole)result), result);
         }
 
         /// <summary>
@@ -543,7 +543,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceRoleRequest(roleName, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrReplaceRoleRequest(roleName, content, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -578,7 +578,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceRoleRequest(roleName, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrReplaceRoleRequest(roleName, content, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -601,8 +601,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
             Argument.AssertNotNull(role, nameof(role));
 
-            Response result = CreateOrReplaceRole(roleName, role, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatRole)result, result);
+            Response result = this.CreateOrReplaceRole(roleName, role, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((WebPubSubChatRole)result), result);
         }
 
         /// <summary> Create or replace a role. </summary>
@@ -618,8 +618,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
             Argument.AssertNotNull(role, nameof(role));
 
-            Response result = await CreateOrReplaceRoleAsync(roleName, role, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatRole)result, result);
+            Response result = await this.CreateOrReplaceRoleAsync(roleName, role, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((WebPubSubChatRole)result), result);
         }
 
         /// <summary>
@@ -645,7 +645,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
-                using HttpMessage message = CreateDeleteRoleRequest(roleName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteRoleRequest(roleName, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -678,7 +678,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
-                using HttpMessage message = CreateDeleteRoleRequest(roleName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteRoleRequest(roleName, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -699,7 +699,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
-            return DeleteRole(roleName, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteRole(roleName, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a role. </summary>
@@ -713,7 +713,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
-            return await DeleteRoleAsync(roleName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteRoleAsync(roleName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -730,7 +730,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetRooms(int? maxPageSize, RequestContext context)
         {
-            return new GetRoomsCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRooms");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomsCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary>
@@ -747,7 +747,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetRoomsAsync(int? maxPageSize, RequestContext context)
         {
-            return new GetRoomsAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRooms");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomsAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary> List rooms with pagination. </summary>
@@ -756,7 +756,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<WebPubSubChatRoom> GetRooms(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetRoomsCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRooms");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomsCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary> List rooms with pagination. </summary>
@@ -765,7 +765,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<WebPubSubChatRoom> GetRoomsAsync(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetRoomsAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRooms");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomsAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary>
@@ -793,7 +793,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceRoomRequest(roomId, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrReplaceRoomRequest(roomId, content, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -828,7 +828,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceRoomRequest(roomId, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrReplaceRoomRequest(roomId, content, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -851,8 +851,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNull(room, nameof(room));
 
-            Response result = CreateOrReplaceRoom(roomId, room, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatRoom)result, result);
+            Response result = this.CreateOrReplaceRoom(roomId, room, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((WebPubSubChatRoom)result), result);
         }
 
         /// <summary> Create or replace a room with a client-specified ID. </summary>
@@ -868,8 +868,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNull(room, nameof(room));
 
-            Response result = await CreateOrReplaceRoomAsync(roomId, room, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatRoom)result, result);
+            Response result = await this.CreateOrReplaceRoomAsync(roomId, room, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((WebPubSubChatRoom)result), result);
         }
 
         /// <summary>
@@ -894,7 +894,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-                using HttpMessage message = CreateGetRoomRequest(roomId, context);
+                using HttpMessage message = this.CreateGetRoomRequest(roomId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -926,7 +926,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-                using HttpMessage message = CreateGetRoomRequest(roomId, context);
+                using HttpMessage message = this.CreateGetRoomRequest(roomId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -946,8 +946,8 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            Response result = GetRoom(roomId, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatRoom)result, result);
+            Response result = this.GetRoom(roomId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((WebPubSubChatRoom)result), result);
         }
 
         /// <summary> Get room information. </summary>
@@ -960,8 +960,8 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            Response result = await GetRoomAsync(roomId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatRoom)result, result);
+            Response result = await this.GetRoomAsync(roomId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((WebPubSubChatRoom)result), result);
         }
 
         /// <summary>
@@ -987,7 +987,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-                using HttpMessage message = CreateDeleteRoomRequest(roomId, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteRoomRequest(roomId, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1020,7 +1020,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-                using HttpMessage message = CreateDeleteRoomRequest(roomId, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteRoomRequest(roomId, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1041,7 +1041,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return DeleteRoom(roomId, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteRoom(roomId, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a room. </summary>
@@ -1055,7 +1055,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return await DeleteRoomAsync(roomId, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteRoomAsync(roomId, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1077,7 +1077,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new GetTopicsCollectionResult(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetTopicsCollectionResult(
                 this,
                 roomId,
                 maxPageSize,
@@ -1105,7 +1105,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new GetTopicsAsyncCollectionResult(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetTopicsAsyncCollectionResult(
                 this,
                 roomId,
                 maxPageSize,
@@ -1125,7 +1125,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new GetTopicsCollectionResultOfT(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetTopicsCollectionResultOfT(
                 this,
                 roomId,
                 maxPageSize,
@@ -1145,7 +1145,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new GetTopicsAsyncCollectionResultOfT(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetTopicsAsyncCollectionResultOfT(
                 this,
                 roomId,
                 maxPageSize,
@@ -1181,7 +1181,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceTopicRequest(roomId, topicId, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrReplaceTopicRequest(roomId, topicId, content, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1218,7 +1218,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceTopicRequest(roomId, topicId, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrReplaceTopicRequest(roomId, topicId, content, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1243,8 +1243,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
             Argument.AssertNotNull(topic, nameof(topic));
 
-            Response result = CreateOrReplaceTopic(roomId, topicId, topic, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((ChatTopic)result, result);
+            Response result = this.CreateOrReplaceTopic(roomId, topicId, topic, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ChatTopic)result), result);
         }
 
         /// <summary> Create or replace a topic with a client-specified ID. </summary>
@@ -1262,8 +1262,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
             Argument.AssertNotNull(topic, nameof(topic));
 
-            Response result = await CreateOrReplaceTopicAsync(roomId, topicId, topic, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ChatTopic)result, result);
+            Response result = await this.CreateOrReplaceTopicAsync(roomId, topicId, topic, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ChatTopic)result), result);
         }
 
         /// <summary>
@@ -1290,7 +1290,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
                 Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
-                using HttpMessage message = CreateGetTopicRequest(roomId, topicId, context);
+                using HttpMessage message = this.CreateGetTopicRequest(roomId, topicId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1324,7 +1324,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
                 Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
-                using HttpMessage message = CreateGetTopicRequest(roomId, topicId, context);
+                using HttpMessage message = this.CreateGetTopicRequest(roomId, topicId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1346,8 +1346,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
-            Response result = GetTopic(roomId, topicId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ChatTopic)result, result);
+            Response result = this.GetTopic(roomId, topicId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ChatTopic)result), result);
         }
 
         /// <summary> Get topic information. </summary>
@@ -1362,8 +1362,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
-            Response result = await GetTopicAsync(roomId, topicId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ChatTopic)result, result);
+            Response result = await this.GetTopicAsync(roomId, topicId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ChatTopic)result), result);
         }
 
         /// <summary>
@@ -1393,7 +1393,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateTopicRequest(roomId, topicId, content, matchConditions, context);
+                using HttpMessage message = this.CreateUpdateTopicRequest(roomId, topicId, content, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1430,7 +1430,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateTopicRequest(roomId, topicId, content, matchConditions, context);
+                using HttpMessage message = this.CreateUpdateTopicRequest(roomId, topicId, content, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1465,7 +1465,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
                 Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
-                using HttpMessage message = CreateDeleteTopicRequest(roomId, topicId, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteTopicRequest(roomId, topicId, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1500,7 +1500,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
                 Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
-                using HttpMessage message = CreateDeleteTopicRequest(roomId, topicId, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteTopicRequest(roomId, topicId, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1523,7 +1523,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
-            return DeleteTopic(roomId, topicId, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteTopic(roomId, topicId, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Soft delete a topic. </summary>
@@ -1539,7 +1539,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
-            return await DeleteTopicAsync(roomId, topicId, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteTopicAsync(roomId, topicId, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1561,7 +1561,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new GetRoomMembersCollectionResult(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomMembersCollectionResult(
                 this,
                 roomId,
                 maxPageSize,
@@ -1589,7 +1589,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new GetRoomMembersAsyncCollectionResult(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomMembersAsyncCollectionResult(
                 this,
                 roomId,
                 maxPageSize,
@@ -1609,7 +1609,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new GetRoomMembersCollectionResultOfT(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomMembersCollectionResultOfT(
                 this,
                 roomId,
                 maxPageSize,
@@ -1629,7 +1629,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new GetRoomMembersAsyncCollectionResultOfT(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomMembersAsyncCollectionResultOfT(
                 this,
                 roomId,
                 maxPageSize,
@@ -1665,7 +1665,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceRoomMemberRequest(roomId, userId, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrReplaceRoomMemberRequest(roomId, userId, content, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1702,7 +1702,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceRoomMemberRequest(roomId, userId, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrReplaceRoomMemberRequest(roomId, userId, content, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1727,8 +1727,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNull(member, nameof(member));
 
-            Response result = CreateOrReplaceRoomMember(roomId, userId, member, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatRoomMember)result, result);
+            Response result = this.CreateOrReplaceRoomMember(roomId, userId, member, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((WebPubSubChatRoomMember)result), result);
         }
 
         /// <summary> Create or replace a room member. </summary>
@@ -1746,8 +1746,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNull(member, nameof(member));
 
-            Response result = await CreateOrReplaceRoomMemberAsync(roomId, userId, member, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatRoomMember)result, result);
+            Response result = await this.CreateOrReplaceRoomMemberAsync(roomId, userId, member, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((WebPubSubChatRoomMember)result), result);
         }
 
         /// <summary>
@@ -1775,7 +1775,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-                using HttpMessage message = CreateDeleteRoomMemberRequest(roomId, userId, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteRoomMemberRequest(roomId, userId, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1810,7 +1810,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-                using HttpMessage message = CreateDeleteRoomMemberRequest(roomId, userId, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteRoomMemberRequest(roomId, userId, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1833,7 +1833,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return DeleteRoomMember(roomId, userId, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteRoomMember(roomId, userId, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a room member. </summary>
@@ -1849,7 +1849,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return await DeleteRoomMemberAsync(roomId, userId, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteRoomMemberAsync(roomId, userId, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1866,7 +1866,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetUsers(int? maxPageSize, RequestContext context)
         {
-            return new GetUsersCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetUsers");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetUsersCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary>
@@ -1883,7 +1883,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetUsersAsync(int? maxPageSize, RequestContext context)
         {
-            return new GetUsersAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetUsers");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetUsersAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary> List all users with pagination. </summary>
@@ -1892,7 +1892,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<WebPubSubChatUser> GetUsers(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetUsersCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetUsers");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetUsersCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary> List all users with pagination. </summary>
@@ -1901,7 +1901,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<WebPubSubChatUser> GetUsersAsync(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetUsersAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetUsers");
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetUsersAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary>
@@ -1926,7 +1926,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-                using HttpMessage message = CreateGetUserRequest(userId, context);
+                using HttpMessage message = this.CreateGetUserRequest(userId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1958,7 +1958,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-                using HttpMessage message = CreateGetUserRequest(userId, context);
+                using HttpMessage message = this.CreateGetUserRequest(userId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1978,8 +1978,8 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            Response result = GetUser(userId, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatUser)result, result);
+            Response result = this.GetUser(userId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((WebPubSubChatUser)result), result);
         }
 
         /// <summary> Get a user's profile. The response is a polymorphic `ChatUser` (e.g. `HumanChatUser`) selected by the `kind` discriminator. </summary>
@@ -1992,8 +1992,8 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            Response result = await GetUserAsync(userId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatUser)result, result);
+            Response result = await this.GetUserAsync(userId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((WebPubSubChatUser)result), result);
         }
 
         /// <summary>
@@ -2021,7 +2021,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceUserRequest(userId, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrReplaceUserRequest(userId, content, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2056,7 +2056,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceUserRequest(userId, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrReplaceUserRequest(userId, content, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2079,8 +2079,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNull(user, nameof(user));
 
-            Response result = CreateOrReplaceUser(userId, user, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatUser)result, result);
+            Response result = this.CreateOrReplaceUser(userId, user, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((WebPubSubChatUser)result), result);
         }
 
         /// <summary> Create or replace a user. The request body is a polymorphic `ChatUser` (e.g. `HumanChatUser`) selected by the `kind` discriminator. </summary>
@@ -2096,8 +2096,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNull(user, nameof(user));
 
-            Response result = await CreateOrReplaceUserAsync(userId, user, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatUser)result, result);
+            Response result = await this.CreateOrReplaceUserAsync(userId, user, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((WebPubSubChatUser)result), result);
         }
 
         /// <summary>
@@ -2123,7 +2123,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-                using HttpMessage message = CreateDeleteUserRequest(userId, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteUserRequest(userId, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2156,7 +2156,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-                using HttpMessage message = CreateDeleteUserRequest(userId, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteUserRequest(userId, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2177,7 +2177,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return DeleteUser(userId, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteUser(userId, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a user. </summary>
@@ -2191,7 +2191,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return await DeleteUserAsync(userId, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteUserAsync(userId, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2213,7 +2213,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetRoomsForUserCollectionResult(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomsForUserCollectionResult(
                 this,
                 userId,
                 maxPageSize,
@@ -2241,7 +2241,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetRoomsForUserAsyncCollectionResult(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomsForUserAsyncCollectionResult(
                 this,
                 userId,
                 maxPageSize,
@@ -2261,7 +2261,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetRoomsForUserCollectionResultOfT(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomsForUserCollectionResultOfT(
                 this,
                 userId,
                 maxPageSize,
@@ -2281,7 +2281,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetRoomsForUserAsyncCollectionResultOfT(
+            return new global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClient.GetRoomsForUserAsyncCollectionResultOfT(
                 this,
                 userId,
                 maxPageSize,
@@ -2310,7 +2310,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGenerateClientTokenRequest(userId, role, minutesToExpire, context);
+                using HttpMessage message = this.CreateGenerateClientTokenRequest(userId, role, minutesToExpire, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2340,7 +2340,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGenerateClientTokenRequest(userId, role, minutesToExpire, context);
+                using HttpMessage message = this.CreateGenerateClientTokenRequest(userId, role, minutesToExpire, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2358,8 +2358,8 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<GenerateClientTokenResult> GenerateClientToken(string userId = default, IEnumerable<string> role = default, int? minutesToExpire = default, CancellationToken cancellationToken = default)
         {
-            Response result = GenerateClientToken(userId, role, minutesToExpire, cancellationToken.ToRequestContext());
-            return Response.FromValue((GenerateClientTokenResult)result, result);
+            Response result = this.GenerateClientToken(userId, role, minutesToExpire, cancellationToken.ToRequestContext());
+            return Response.FromValue(((GenerateClientTokenResult)result), result);
         }
 
         /// <summary> Generate a token for connecting a client to Azure Web PubSub. </summary>
@@ -2370,8 +2370,8 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<GenerateClientTokenResult>> GenerateClientTokenAsync(string userId = default, IEnumerable<string> role = default, int? minutesToExpire = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GenerateClientTokenAsync(userId, role, minutesToExpire, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((GenerateClientTokenResult)result, result);
+            Response result = await this.GenerateClientTokenAsync(userId, role, minutesToExpire, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((GenerateClientTokenResult)result), result);
         }
     }
 }

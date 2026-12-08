@@ -17,14 +17,14 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="OperationPagedResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.OperationPagedResult"/>. </summary>
         /// <param name="value"> The items on the page. </param>
         internal OperationPagedResult(IEnumerable<PlanetaryComputerOperation> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="OperationPagedResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.OperationPagedResult"/>. </summary>
         /// <param name="value"> The items on the page. </param>
         /// <param name="nextLink"> Link to the next page of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

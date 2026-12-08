@@ -19,12 +19,12 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DeviceClass"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="_SoftwareUpdate.DeviceClass"/>. </summary>
         internal DeviceClass()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="DeviceClass"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="_SoftwareUpdate.DeviceClass"/>. </summary>
         /// <param name="deviceClassId">
         /// Identifier derived from deviceClassProperties encoded as a 16-character
         /// lowercase hexadecimal string.

@@ -9,12 +9,12 @@ namespace Azure.Storage.Blobs.Models
 {
     internal partial class BlobLayout
     {
-        /// <summary> Initializes a new instance of <see cref="BlobLayout"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BlobLayout"/>. </summary>
         internal BlobLayout()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="BlobLayout"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BlobLayout"/>. </summary>
         /// <param name="ranges"> The ranges that make up the blob. </param>
         /// <param name="endpoints"> The endpoints that serve the ranges of the blob. </param>
         /// <param name="marker"> The continuation marker used for this request. </param>

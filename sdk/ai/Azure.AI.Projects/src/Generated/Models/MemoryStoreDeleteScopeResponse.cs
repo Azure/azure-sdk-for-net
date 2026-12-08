@@ -9,13 +9,13 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> Response for deleting memories from a scope. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MemoryStoreDeleteScopeResponse
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MemoryStoreDeleteScopeResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Memory.MemoryStoreDeleteScopeResponse"/>. </summary>
         /// <param name="name"> The name of the memory store. </param>
         /// <param name="scope"> The scope from which memories were deleted. </param>
         /// <param name="isDeleted"> Whether the deletion operation was successful. </param>
@@ -26,7 +26,7 @@ namespace Azure.AI.Projects.Memory
             IsDeleted = isDeleted;
         }
 
-        /// <summary> Initializes a new instance of <see cref="MemoryStoreDeleteScopeResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Memory.MemoryStoreDeleteScopeResponse"/>. </summary>
         /// <param name="object"> The object type. Always 'memory_store.scope.deleted'. </param>
         /// <param name="name"> The name of the memory store. </param>
         /// <param name="scope"> The scope from which memories were deleted. </param>
@@ -34,7 +34,7 @@ namespace Azure.AI.Projects.Memory
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal MemoryStoreDeleteScopeResponse(MemoryStoreObjectType @object, string name, string scope, bool isDeleted, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Object = @object;
+            this.Object = @object;
             Name = name;
             Scope = scope;
             IsDeleted = isDeleted;

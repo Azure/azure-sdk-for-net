@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Client.Naming.EnumConflict
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class EnumConflictClientHostExtensions
     {
         public static IClientBuilder AddEnumConflictClient(this IHostApplicationBuilder host, string sectionName) => throw null;

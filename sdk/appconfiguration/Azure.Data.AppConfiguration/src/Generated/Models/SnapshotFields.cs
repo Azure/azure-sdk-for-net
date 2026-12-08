@@ -39,7 +39,7 @@ namespace Azure.Data.AppConfiguration
         /// <summary> Etag field. </summary>
         private const string EtagValue = "etag";
 
-        /// <summary> Initializes a new instance of <see cref="SnapshotFields"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AppConfiguration.SnapshotFields"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public SnapshotFields(string value)
@@ -64,34 +64,34 @@ namespace Azure.Data.AppConfiguration
         /// <summary> Description field. </summary>
         public static SnapshotFields Description { get; } = new SnapshotFields(DescriptionValue);
 
-        /// <summary> Determines if two <see cref="SnapshotFields"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="AppConfiguration.SnapshotFields"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(SnapshotFields left, SnapshotFields right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="SnapshotFields"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="AppConfiguration.SnapshotFields"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(SnapshotFields left, SnapshotFields right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="SnapshotFields"/>. </summary>
+        /// <summary> Converts a string to a <see cref="AppConfiguration.SnapshotFields"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SnapshotFields(string value) => new SnapshotFields(value);
+        public static implicit operator AppConfiguration.SnapshotFields(string value) => new SnapshotFields(value);
 
-        /// <summary> Converts a string to a <see cref="SnapshotFields"/>. </summary>
+        /// <summary> Converts a string to a <see cref="AppConfiguration.SnapshotFields"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SnapshotFields?(string value) => value == null ? (SnapshotFields?)null : new SnapshotFields(value);
+        public static implicit operator AppConfiguration.SnapshotFields?(string value) => (value == null) ? ((AppConfiguration.SnapshotFields?)null) : new SnapshotFields(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SnapshotFields other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is SnapshotFields other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(SnapshotFields other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

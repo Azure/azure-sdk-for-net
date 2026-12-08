@@ -12,7 +12,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
 {
     /// <summary>
     /// Base type for reasoning effort.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeRetrievalAutoReasoningEffort"/>, <see cref="KnowledgeRetrievalLowReasoningEffort"/>, <see cref="KnowledgeRetrievalMediumReasoningEffort"/>, and <see cref="KnowledgeRetrievalMinimalReasoningEffort"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalAutoReasoningEffort"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalLowReasoningEffort"/>, <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalMediumReasoningEffort"/>, and <see cref="Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalMinimalReasoningEffort"/>.
     /// </summary>
     public abstract partial class KnowledgeRetrievalReasoningEffort
     {

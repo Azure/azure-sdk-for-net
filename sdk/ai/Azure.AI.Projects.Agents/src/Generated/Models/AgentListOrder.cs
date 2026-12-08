@@ -16,7 +16,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Return items in descending creation-time order. </summary>
         private const string DescValue = "desc";
 
-        /// <summary> Initializes a new instance of <see cref="AgentListOrder"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentListOrder"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public AgentListOrder(string value)
@@ -26,34 +26,34 @@ namespace Azure.AI.Projects.Agents
             _value = value;
         }
 
-        /// <summary> Determines if two <see cref="AgentListOrder"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="Agents.AgentListOrder"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(AgentListOrder left, AgentListOrder right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="AgentListOrder"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="Agents.AgentListOrder"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(AgentListOrder left, AgentListOrder right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="AgentListOrder"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Agents.AgentListOrder"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentListOrder(string value) => new AgentListOrder(value);
+        public static implicit operator Agents.AgentListOrder(string value) => new AgentListOrder(value);
 
-        /// <summary> Converts a string to a <see cref="AgentListOrder"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Agents.AgentListOrder"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentListOrder?(string value) => value == null ? (AgentListOrder?)null : new AgentListOrder(value);
+        public static implicit operator Agents.AgentListOrder?(string value) => (value == null) ? ((Agents.AgentListOrder?)null) : new AgentListOrder(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AgentListOrder other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AgentListOrder other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AgentListOrder other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -57,18 +57,18 @@ namespace Azure.Storage.Files.DataLake.Models
 
         /// <summary> Converts a string to a <see cref="PathExpiryOptions"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PathExpiryOptions?(string value) => value == null ? (PathExpiryOptions?)null : new PathExpiryOptions(value);
+        public static implicit operator PathExpiryOptions?(string value) => (value == null) ? ((PathExpiryOptions?)null) : new PathExpiryOptions(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is PathExpiryOptions other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is PathExpiryOptions other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(PathExpiryOptions other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

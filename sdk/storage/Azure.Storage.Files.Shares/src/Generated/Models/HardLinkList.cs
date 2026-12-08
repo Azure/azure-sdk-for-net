@@ -13,14 +13,14 @@ namespace Azure.Storage.Files.Shares.Models
     /// <summary> The list of hard links for a file. </summary>
     internal partial class HardLinkList
     {
-        /// <summary> Initializes a new instance of <see cref="HardLinkList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.HardLinkList"/>. </summary>
         /// <param name="hardLinks"> The hard links. </param>
         internal HardLinkList(IEnumerable<HardLink> hardLinks)
         {
             HardLinks = hardLinks.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="HardLinkList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.HardLinkList"/>. </summary>
         /// <param name="hardLinks"> The hard links. </param>
         internal HardLinkList(IList<HardLink> hardLinks)
         {

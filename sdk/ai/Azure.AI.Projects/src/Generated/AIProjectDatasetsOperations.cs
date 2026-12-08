@@ -62,7 +62,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetDatasetVersionsCollectionResult(this, name, options);
+                return new global::Azure.AI.Projects.AIProjectDatasetsOperations.GetDatasetVersionsCollectionResult(this, name, options);
             }
             catch (Exception e)
             {
@@ -93,7 +93,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetDatasetVersionsAsyncCollectionResult(this, name, options);
+                return new global::Azure.AI.Projects.AIProjectDatasetsOperations.GetDatasetVersionsAsyncCollectionResult(this, name, options);
             }
             catch (Exception e)
             {
@@ -112,7 +112,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetDatasetVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.AIProjectDatasetsOperations.GetDatasetVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List all versions of the given DatasetVersion. </summary>
@@ -125,7 +125,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetDatasetVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.AIProjectDatasetsOperations.GetDatasetVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetDatasetsCollectionResult(this, options);
+                return new global::Azure.AI.Projects.AIProjectDatasetsOperations.GetDatasetsCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -171,7 +171,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetDatasetsAsyncCollectionResult(this, options);
+                return new global::Azure.AI.Projects.AIProjectDatasetsOperations.GetDatasetsAsyncCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -185,7 +185,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<AIProjectDataset> GetDatasets(CancellationToken cancellationToken = default)
         {
-            return new GetDatasetsCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.AIProjectDatasetsOperations.GetDatasetsCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List the latest version of each DatasetVersion. </summary>
@@ -193,7 +193,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<AIProjectDataset> GetDatasetsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetDatasetsAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.AIProjectDatasetsOperations.GetDatasetsAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -220,7 +220,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetDatasetRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetDatasetRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -254,7 +254,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetDatasetRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetDatasetRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -276,8 +276,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = GetDataset(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AIProjectDataset)result, result.GetRawResponse());
+            ClientResult result = this.GetDataset(name, version, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AIProjectDataset)result), result.GetRawResponse());
         }
 
         /// <summary> Get the specific version of the DatasetVersion. The service returns 404 Not Found error if the DatasetVersion does not exist. </summary>
@@ -292,8 +292,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = await GetDatasetAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AIProjectDataset)result, result.GetRawResponse());
+            ClientResult result = await this.GetDatasetAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AIProjectDataset)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -320,7 +320,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateDeleteRequest(name, version, options);
+                using PipelineMessage message = this.CreateDeleteRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -354,7 +354,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateDeleteRequest(name, version, options);
+                using PipelineMessage message = this.CreateDeleteRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -376,7 +376,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            return Delete(name, version, cancellationToken.ToRequestOptions());
+            return this.Delete(name, version, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Delete the specific version of the DatasetVersion. The service returns 204 No Content if the DatasetVersion was deleted successfully or if the DatasetVersion does not exist. </summary>
@@ -391,7 +391,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            return await DeleteAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -420,7 +420,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateOrUpdateRequest(name, version, content, options);
+                using PipelineMessage message = this.CreateCreateOrUpdateRequest(name, version, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -456,7 +456,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateOrUpdateRequest(name, version, content, options);
+                using PipelineMessage message = this.CreateCreateOrUpdateRequest(name, version, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -492,7 +492,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreatePendingUploadRequest(name, version, content, options);
+                using PipelineMessage message = this.CreatePendingUploadRequest(name, version, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -528,7 +528,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreatePendingUploadRequest(name, version, content, options);
+                using PipelineMessage message = this.CreatePendingUploadRequest(name, version, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -552,8 +552,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
             Argument.AssertNotNull(configuration, nameof(configuration));
 
-            ClientResult result = PendingUpload(name, version, configuration, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((PendingUploadResult)result, result.GetRawResponse());
+            ClientResult result = this.PendingUpload(name, version, configuration, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((PendingUploadResult)result), result.GetRawResponse());
         }
 
         /// <summary> Initiates a new pending upload or retrieves an existing one for the specified dataset version. </summary>
@@ -570,8 +570,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
             Argument.AssertNotNull(configuration, nameof(configuration));
 
-            ClientResult result = await PendingUploadAsync(name, version, configuration, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((PendingUploadResult)result, result.GetRawResponse());
+            ClientResult result = await this.PendingUploadAsync(name, version, configuration, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((PendingUploadResult)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -598,7 +598,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetCredentialsRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetCredentialsRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -632,7 +632,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetCredentialsRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetCredentialsRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -654,8 +654,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = GetCredentials(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((DatasetCredential)result, result.GetRawResponse());
+            ClientResult result = this.GetCredentials(name, version, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((DatasetCredential)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the SAS credential to access the storage account associated with a dataset version. </summary>
@@ -670,8 +670,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = await GetCredentialsAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((DatasetCredential)result, result.GetRawResponse());
+            ClientResult result = await this.GetCredentialsAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((DatasetCredential)result), result.GetRawResponse());
         }
     }
 }

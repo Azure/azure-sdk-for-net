@@ -27,8 +27,8 @@ namespace _Type.Property.AdditionalProperties
 
         string IPersistableModel<SpreadRecordForUnion>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="spreadRecordForUnion"> The <see cref="SpreadRecordForUnion"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SpreadRecordForUnion spreadRecordForUnion) => throw null;
+        /// <param name="spreadRecordForUnion"> The <see cref="global::_Type.Property.AdditionalProperties.SpreadRecordForUnion"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(SpreadRecordForUnion spreadRecordForUnion) => throw null;
 
         public static explicit operator SpreadRecordForUnion(Response response) => throw null;
 

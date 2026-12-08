@@ -16,7 +16,7 @@ namespace Azure.Communication.JobRouter
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="UnassignJobResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.UnassignJobResult"/>. </summary>
         /// <param name="jobId"> Id of an unassigned job. </param>
         /// <param name="unassignmentCount"> The number of times a job is unassigned. At a maximum 3. </param>
         internal UnassignJobResult(string jobId, int unassignmentCount)
@@ -25,7 +25,7 @@ namespace Azure.Communication.JobRouter
             UnassignmentCount = unassignmentCount;
         }
 
-        /// <summary> Initializes a new instance of <see cref="UnassignJobResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.UnassignJobResult"/>. </summary>
         /// <param name="jobId"> Id of an unassigned job. </param>
         /// <param name="unassignmentCount"> The number of times a job is unassigned. At a maximum 3. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

@@ -15,7 +15,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> Configuration for SharePoint knowledge source. </summary>
-    public partial class IndexedSharePointKnowledgeSource : KnowledgeSource, IJsonModel<IndexedSharePointKnowledgeSource>
+    public partial class IndexedSharePointKnowledgeSource : Models.KnowledgeSource, IJsonModel<IndexedSharePointKnowledgeSource>
     {
         /// <summary> Initializes a new instance of <see cref="IndexedSharePointKnowledgeSource"/> for deserialization. </summary>
         internal IndexedSharePointKnowledgeSource()
@@ -26,13 +26,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override KnowledgeSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IndexedSharePointKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<IndexedSharePointKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeIndexedSharePointKnowledgeSource(document.RootElement, options);
+                        return IndexedSharePointKnowledgeSource.DeserializeIndexedSharePointKnowledgeSource(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(IndexedSharePointKnowledgeSource)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IndexedSharePointKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<IndexedSharePointKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -53,11 +53,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<IndexedSharePointKnowledgeSource>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<IndexedSharePointKnowledgeSource>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        IndexedSharePointKnowledgeSource IPersistableModel<IndexedSharePointKnowledgeSource>.Create(BinaryData data, ModelReaderWriterOptions options) => (IndexedSharePointKnowledgeSource)PersistableModelCreateCore(data, options);
+        IndexedSharePointKnowledgeSource IPersistableModel<IndexedSharePointKnowledgeSource>.Create(BinaryData data, ModelReaderWriterOptions options) => ((IndexedSharePointKnowledgeSource)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<IndexedSharePointKnowledgeSource>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -67,7 +67,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<IndexedSharePointKnowledgeSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -75,38 +75,38 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IndexedSharePointKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<IndexedSharePointKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(IndexedSharePointKnowledgeSource)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("indexedSharePointParameters"u8);
-            writer.WriteObjectValue(IndexedSharePointParameters, options);
+            writer.WriteObjectValue<IndexedSharePointKnowledgeSourceParameters>(IndexedSharePointParameters, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        IndexedSharePointKnowledgeSource IJsonModel<IndexedSharePointKnowledgeSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (IndexedSharePointKnowledgeSource)JsonModelCreateCore(ref reader, options);
+        IndexedSharePointKnowledgeSource IJsonModel<IndexedSharePointKnowledgeSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((IndexedSharePointKnowledgeSource)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override KnowledgeSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IndexedSharePointKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<IndexedSharePointKnowledgeSource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(IndexedSharePointKnowledgeSource)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeIndexedSharePointKnowledgeSource(document.RootElement, options);
+            return IndexedSharePointKnowledgeSource.DeserializeIndexedSharePointKnowledgeSource(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static IndexedSharePointKnowledgeSource DeserializeIndexedSharePointKnowledgeSource(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -138,7 +138,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("resultsProcessing"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -147,7 +147,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("@odata.etag"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -157,7 +157,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("encryptionKey"u8))
                 {
                     encryptionKeyIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         encryptionKey = null;
                         continue;
@@ -170,7 +170,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     indexedSharePointParameters = IndexedSharePointKnowledgeSourceParameters.DeserializeIndexedSharePointKnowledgeSourceParameters(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

@@ -19,13 +19,13 @@ namespace Azure.Security.Attestation
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TcbBaselineResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Attestation.TcbBaselineResult"/>. </summary>
         internal TcbBaselineResult()
         {
             TcbBaselines = new ChangeTrackingList<TcbBaseline>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TcbBaselineResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Attestation.TcbBaselineResult"/>. </summary>
         /// <param name="tcbBaselines">
         /// A list of all Azure supported baseline details for the a TEE type along with an
         /// indication of which one is in enforced for the attestation provider

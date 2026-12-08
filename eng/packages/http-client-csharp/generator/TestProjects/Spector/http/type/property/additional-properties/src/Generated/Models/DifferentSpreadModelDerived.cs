@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace _Type.Property.AdditionalProperties
 {
-    public partial class DifferentSpreadModelDerived : DifferentSpreadModelRecord
+    public partial class DifferentSpreadModelDerived : global::_Type.Property.AdditionalProperties.DifferentSpreadModelRecord
     {
         public DifferentSpreadModelDerived(string knownProp, ModelForRecord derivedProp) : base(knownProp) => throw null;
 

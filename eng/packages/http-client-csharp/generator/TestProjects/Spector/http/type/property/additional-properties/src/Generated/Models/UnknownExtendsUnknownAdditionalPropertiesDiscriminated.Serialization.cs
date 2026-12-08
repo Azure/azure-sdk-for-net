@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace _Type.Property.AdditionalProperties
 {
-    internal partial class UnknownExtendsUnknownAdditionalPropertiesDiscriminated : ExtendsUnknownAdditionalPropertiesDiscriminated, IJsonModel<ExtendsUnknownAdditionalPropertiesDiscriminated>
+    internal partial class UnknownExtendsUnknownAdditionalPropertiesDiscriminated : global::_Type.Property.AdditionalProperties.ExtendsUnknownAdditionalPropertiesDiscriminated, IJsonModel<ExtendsUnknownAdditionalPropertiesDiscriminated>
     {
         internal UnknownExtendsUnknownAdditionalPropertiesDiscriminated() => throw null;
 

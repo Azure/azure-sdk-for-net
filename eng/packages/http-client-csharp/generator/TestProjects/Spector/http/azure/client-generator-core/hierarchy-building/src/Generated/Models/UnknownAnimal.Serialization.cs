@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace Specs.Azure.ClientGenerator.Core.HierarchyBuilding
 {
-    internal partial class UnknownAnimal : Animal, IJsonModel<Animal>
+    internal partial class UnknownAnimal : HierarchyBuilding.Animal, IJsonModel<Animal>
     {
         internal UnknownAnimal() => throw null;
 

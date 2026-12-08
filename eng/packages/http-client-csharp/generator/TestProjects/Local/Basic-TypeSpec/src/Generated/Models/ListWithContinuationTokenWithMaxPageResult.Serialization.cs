@@ -16,7 +16,7 @@ namespace BasicTypeSpec
     /// <summary> The ListWithContinuationTokenWithMaxPageResult. </summary>
     internal partial class ListWithContinuationTokenWithMaxPageResult : IJsonModel<ListWithContinuationTokenWithMaxPageResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ListWithContinuationTokenWithMaxPageResult"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.ListWithContinuationTokenWithMaxPageResult"/> for deserialization. </summary>
         internal ListWithContinuationTokenWithMaxPageResult()
         {
         }
@@ -25,47 +25,47 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ListWithContinuationTokenWithMaxPageResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithContinuationTokenWithMaxPageResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithContinuationTokenWithMaxPageResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeListWithContinuationTokenWithMaxPageResult(document.RootElement, options);
+                        return global::BasicTypeSpec.ListWithContinuationTokenWithMaxPageResult.DeserializeListWithContinuationTokenWithMaxPageResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ListWithContinuationTokenWithMaxPageResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithContinuationTokenWithMaxPageResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithContinuationTokenWithMaxPageResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithContinuationTokenWithMaxPageResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, BasicTypeSpecContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ListWithContinuationTokenWithMaxPageResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithContinuationTokenWithMaxPageResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ListWithContinuationTokenWithMaxPageResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ListWithContinuationTokenWithMaxPageResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ListWithContinuationTokenWithMaxPageResult IPersistableModel<ListWithContinuationTokenWithMaxPageResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ListWithContinuationTokenWithMaxPageResult IPersistableModel<ListWithContinuationTokenWithMaxPageResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ListWithContinuationTokenWithMaxPageResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListWithContinuationTokenWithMaxPageResult"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="global::BasicTypeSpec.ListWithContinuationTokenWithMaxPageResult"/> from. </param>
         public static explicit operator ListWithContinuationTokenWithMaxPageResult(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeListWithContinuationTokenWithMaxPageResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return global::BasicTypeSpec.ListWithContinuationTokenWithMaxPageResult.DeserializeListWithContinuationTokenWithMaxPageResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace BasicTypeSpec
         void IJsonModel<ListWithContinuationTokenWithMaxPageResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,16 +81,16 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithContinuationTokenWithMaxPageResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithContinuationTokenWithMaxPageResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ListWithContinuationTokenWithMaxPageResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithContinuationTokenWithMaxPageResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("things"u8);
             writer.WriteStartArray();
             foreach (ThingModel item in Things)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<ThingModel>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(NextToken))
@@ -98,7 +98,7 @@ namespace BasicTypeSpec
                 writer.WritePropertyName("nextToken"u8);
                 writer.WriteStringValue(NextToken);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -117,26 +117,26 @@ namespace BasicTypeSpec
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ListWithContinuationTokenWithMaxPageResult IJsonModel<ListWithContinuationTokenWithMaxPageResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ListWithContinuationTokenWithMaxPageResult IJsonModel<ListWithContinuationTokenWithMaxPageResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ListWithContinuationTokenWithMaxPageResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListWithContinuationTokenWithMaxPageResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ListWithContinuationTokenWithMaxPageResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ListWithContinuationTokenWithMaxPageResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(global::BasicTypeSpec.ListWithContinuationTokenWithMaxPageResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeListWithContinuationTokenWithMaxPageResult(document.RootElement, options);
+            return global::BasicTypeSpec.ListWithContinuationTokenWithMaxPageResult.DeserializeListWithContinuationTokenWithMaxPageResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ListWithContinuationTokenWithMaxPageResult DeserializeListWithContinuationTokenWithMaxPageResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -160,12 +160,12 @@ namespace BasicTypeSpec
                     nextToken = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ListWithContinuationTokenWithMaxPageResult(things ?? new ChangeTrackingList<ThingModel>(), nextToken, additionalBinaryDataProperties);
+            return new ListWithContinuationTokenWithMaxPageResult((things ?? new ChangeTrackingList<ThingModel>()), nextToken, additionalBinaryDataProperties);
         }
     }
 }

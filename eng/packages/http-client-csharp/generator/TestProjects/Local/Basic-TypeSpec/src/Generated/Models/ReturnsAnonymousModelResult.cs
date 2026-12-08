@@ -16,12 +16,12 @@ namespace BasicTypeSpec
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ReturnsAnonymousModelResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.ReturnsAnonymousModelResult"/>. </summary>
         internal ReturnsAnonymousModelResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ReturnsAnonymousModelResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.ReturnsAnonymousModelResult"/>. </summary>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal ReturnsAnonymousModelResult(IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {

@@ -16,13 +16,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="QueryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.QueryResult"/>. </summary>
         internal QueryResult()
         {
             Value = new ChangeTrackingList<SearchResultValue>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="QueryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.QueryResult"/>. </summary>
         /// <param name="searchCount">
         /// The total number of search results (not the number of documents in a single
         /// page).

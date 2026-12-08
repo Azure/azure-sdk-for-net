@@ -17,14 +17,14 @@ namespace Azure.AI.Discovery
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeBase"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.KnowledgeBase"/>. </summary>
         public KnowledgeBase()
         {
             StorageAssetReferences = new ChangeTrackingList<StorageAssetReference>();
             Tags = new ChangeTrackingList<DiscoveryTag>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeBase"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.KnowledgeBase"/>. </summary>
         /// <param name="name"> The knowledgeBase name. </param>
         /// <param name="id"> The ID for the resource. </param>
         /// <param name="bookshelfName"> The name of the associated Bookshelf tracked resource. </param>

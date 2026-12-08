@@ -16,12 +16,12 @@ namespace Azure.Security.Attestation
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SealedAttestationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Attestation.SealedAttestationResult"/>. </summary>
         internal SealedAttestationResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="SealedAttestationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Attestation.SealedAttestationResult"/>. </summary>
         /// <param name="token">
         /// A sealed RFC 7519 JSON Web Token, the body of which is an AttestationResult
         /// object.

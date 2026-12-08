@@ -12,7 +12,7 @@ namespace Azure.AI.Agents.Persistent
 {
     /// <summary>
     /// An abstract representation of an annotation to text thread message content.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MessageTextFileCitationAnnotation"/>, <see cref="MessageTextFilePathAnnotation"/>, and <see cref="MessageTextUriCitationAnnotation"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Agents.Persistent.MessageTextFileCitationAnnotation"/>, <see cref="Azure.AI.Agents.Persistent.MessageTextFilePathAnnotation"/>, and <see cref="Azure.AI.Agents.Persistent.MessageTextUriCitationAnnotation"/>.
     /// </summary>
     public abstract partial class MessageTextAnnotation
     {

@@ -27,8 +27,8 @@ namespace _Type.Property.AdditionalProperties
 
         string IPersistableModel<SpreadModelArrayRecord>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="spreadModelArrayRecord"> The <see cref="SpreadModelArrayRecord"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SpreadModelArrayRecord spreadModelArrayRecord) => throw null;
+        /// <param name="spreadModelArrayRecord"> The <see cref="global::_Type.Property.AdditionalProperties.SpreadModelArrayRecord"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(SpreadModelArrayRecord spreadModelArrayRecord) => throw null;
 
         public static explicit operator SpreadModelArrayRecord(Response response) => throw null;
 

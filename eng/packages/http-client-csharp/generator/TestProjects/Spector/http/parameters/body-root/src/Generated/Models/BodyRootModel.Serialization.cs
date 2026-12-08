@@ -24,8 +24,8 @@ namespace Parameters.BodyRoot
 
         string IPersistableModel<BodyRootModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="bodyRootModel"> The <see cref="BodyRootModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(BodyRootModel bodyRootModel) => throw null;
+        /// <param name="bodyRootModel"> The <see cref="BodyRootModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(BodyRootModel bodyRootModel) => throw null;
 
         void IJsonModel<BodyRootModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

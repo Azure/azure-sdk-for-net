@@ -15,7 +15,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="EvaluatorGenerationJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.EvaluatorGenerationJob"/>. </summary>
         /// <param name="sources"> Source materials for generation — agent descriptions, prompts, traces, or datasets. Each entry is an `EvaluatorGenerationJobSource` variant discriminated by `type`. </param>
         /// <param name="model"> The LLM model to use for rubric generation (e.g., 'gpt-4o'). Required — users must provide their own model rather than relying on service-owned capacity. </param>
         /// <param name="evaluatorName"> The evaluator name (immutable identifier). 1-256 characters; allowed characters are ASCII letters, digits, underscore (`_`), period (`.`), tilde (`~`), and hyphen (`-`). The prefix `builtin.` is reserved for system-managed evaluators and is rejected by the service. If an evaluator with this name already exists in the project (and is rubric-subtype), the service creates a new version under the same name and uses the prior version's `dimensions` as context for incremental improvement (foundation of the post-//build adaptive loop). Old versions remain queryable via `get_version(name, version)`. If the existing evaluator is not a rubric-subtype evaluator (built-in, prompt-based, code-based), the request is rejected with `400 Bad Request`. </param>
@@ -27,7 +27,7 @@ namespace Azure.AI.Projects.Evaluation
             InputQualityWarnings = new ChangeTrackingList<RubricGenerationInputQualityWarning>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="EvaluatorGenerationJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.EvaluatorGenerationJob"/>. </summary>
         /// <param name="id"> Server-assigned unique identifier. </param>
         /// <param name="result"> Result produced on success. </param>
         /// <param name="status"> Current lifecycle status. </param>

@@ -18,7 +18,7 @@ namespace Azure.Search.Documents.Indexes.Models
     /// <summary> A list of skills. </summary>
     public partial class SearchIndexerSkillset : IJsonModel<SearchIndexerSkillset>
     {
-        /// <summary> Initializes a new instance of <see cref="SearchIndexerSkillset"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchIndexerSkillset"/> for deserialization. </summary>
         internal SearchIndexerSkillset()
         {
         }
@@ -27,57 +27,57 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchIndexerSkillset PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexerSkillset>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexerSkillset>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSearchIndexerSkillset(document.RootElement, options);
+                        return Models.SearchIndexerSkillset.DeserializeSearchIndexerSkillset(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SearchIndexerSkillset)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.SearchIndexerSkillset)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexerSkillset>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexerSkillset>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureSearchDocumentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SearchIndexerSkillset)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.SearchIndexerSkillset)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SearchIndexerSkillset>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SearchIndexerSkillset>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchIndexerSkillset IPersistableModel<SearchIndexerSkillset>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SearchIndexerSkillset IPersistableModel<SearchIndexerSkillset>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SearchIndexerSkillset>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="searchIndexerSkillset"> The <see cref="SearchIndexerSkillset"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SearchIndexerSkillset searchIndexerSkillset)
+        /// <param name="searchIndexerSkillset"> The <see cref="Models.SearchIndexerSkillset"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(SearchIndexerSkillset searchIndexerSkillset)
         {
-            if (searchIndexerSkillset == null)
+            if ((searchIndexerSkillset == null))
             {
                 return null;
             }
-            return RequestContent.Create(searchIndexerSkillset, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(searchIndexerSkillset, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchIndexerSkillset"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.SearchIndexerSkillset"/> from. </param>
         public static explicit operator SearchIndexerSkillset(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeSearchIndexerSkillset(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Models.SearchIndexerSkillset.DeserializeSearchIndexerSkillset(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -85,7 +85,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<SearchIndexerSkillset>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -93,10 +93,10 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexerSkillset>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexerSkillset>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(SearchIndexerSkillset)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.SearchIndexerSkillset)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("name"u8);
             writer.WriteStringValue(Name);
@@ -109,23 +109,23 @@ namespace Azure.Search.Documents.Indexes.Models
             writer.WriteStartArray();
             foreach (SearchIndexerSkill item in Skills)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<SearchIndexerSkill>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(CognitiveServicesAccount))
             {
                 writer.WritePropertyName("cognitiveServices"u8);
-                writer.WriteObjectValue(CognitiveServicesAccount, options);
+                writer.WriteObjectValue<CognitiveServicesAccount>(CognitiveServicesAccount, options);
             }
             if (Optional.IsDefined(KnowledgeStore))
             {
                 writer.WritePropertyName("knowledgeStore"u8);
-                writer.WriteObjectValue(KnowledgeStore, options);
+                writer.WriteObjectValue<KnowledgeStore>(KnowledgeStore, options);
             }
             if (Optional.IsDefined(IndexProjection))
             {
                 writer.WritePropertyName("indexProjections"u8);
-                writer.WriteObjectValue(IndexProjection, options);
+                writer.WriteObjectValue<SearchIndexerIndexProjection>(IndexProjection, options);
             }
             if (Optional.IsDefined(ETag))
             {
@@ -134,17 +134,17 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(EncryptionKey, _encryptionKeyIsDefined))
             {
-                if (EncryptionKey != null)
+                if ((EncryptionKey != null))
                 {
                     writer.WritePropertyName("encryptionKey"u8);
-                    writer.WriteObjectValue(EncryptionKey, options);
+                    writer.WriteObjectValue<SearchResourceEncryptionKey>(EncryptionKey, options);
                 }
                 else
                 {
                     writer.WriteNull("encryptionKey"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -163,26 +163,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchIndexerSkillset IJsonModel<SearchIndexerSkillset>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SearchIndexerSkillset IJsonModel<SearchIndexerSkillset>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchIndexerSkillset JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexerSkillset>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexerSkillset>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(SearchIndexerSkillset)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.SearchIndexerSkillset)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSearchIndexerSkillset(document.RootElement, options);
+            return Models.SearchIndexerSkillset.DeserializeSearchIndexerSkillset(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SearchIndexerSkillset DeserializeSearchIndexerSkillset(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -220,7 +220,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("cognitiveServices"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -229,7 +229,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("knowledgeStore"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -238,7 +238,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("indexProjections"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -247,7 +247,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("@odata.etag"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -257,7 +257,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("encryptionKey"u8))
                 {
                     encryptionKeyIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         encryptionKey = null;
                         continue;
@@ -265,7 +265,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     encryptionKey = SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -273,7 +273,7 @@ namespace Azure.Search.Documents.Indexes.Models
             return new SearchIndexerSkillset(
                 name,
                 description,
-                skills ?? new ChangeTrackingList<SearchIndexerSkill>(),
+                (skills ?? new ChangeTrackingList<SearchIndexerSkill>()),
                 cognitiveServicesAccount,
                 knowledgeStore,
                 indexProjection,

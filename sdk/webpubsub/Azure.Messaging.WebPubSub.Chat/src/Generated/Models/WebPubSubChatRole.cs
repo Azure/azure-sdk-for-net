@@ -22,7 +22,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatRole"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatRole"/>. </summary>
         /// <param name="permissions"> Permissions associated with the role. Do not mix user permissions and room permissions in one role. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="permissions"/> is null. </exception>
         public WebPubSubChatRole(IEnumerable<ChatPermission> permissions)
@@ -32,7 +32,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Permissions = permissions.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatRole"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatRole"/>. </summary>
         /// <param name="name"> Role name. Must start with 'user.' or 'room.' prefix. </param>
         /// <param name="permissions"> Permissions associated with the role. Do not mix user permissions and room permissions in one role. </param>
         /// <param name="etag"> The entity tag for this resource. </param>

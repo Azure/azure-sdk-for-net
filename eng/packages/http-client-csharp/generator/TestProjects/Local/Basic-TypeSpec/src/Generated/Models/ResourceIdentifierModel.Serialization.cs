@@ -20,7 +20,7 @@ namespace BasicTypeSpec
     /// <summary> The ResourceIdentifierModel. </summary>
     public partial class ResourceIdentifierModel : IJsonModel<ResourceIdentifierModel>, IXmlSerializable
     {
-        /// <summary> Initializes a new instance of <see cref="ResourceIdentifierModel"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.ResourceIdentifierModel"/> for deserialization. </summary>
         internal ResourceIdentifierModel()
         {
         }
@@ -29,28 +29,28 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceIdentifierModel PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ResourceIdentifierModel>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ResourceIdentifierModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeResourceIdentifierModel(document.RootElement, options);
+                        return global::BasicTypeSpec.ResourceIdentifierModel.DeserializeResourceIdentifierModel(document.RootElement, options);
                     }
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeResourceIdentifierModel(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return global::BasicTypeSpec.ResourceIdentifierModel.DeserializeResourceIdentifierModel(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ResourceIdentifierModel)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(global::BasicTypeSpec.ResourceIdentifierModel)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ResourceIdentifierModel>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ResourceIdentifierModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -60,40 +60,40 @@ namespace BasicTypeSpec
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "ResourceIdentifierModel");
+                            this.WriteXml(writer, options, "ResourceIdentifierModel");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ResourceIdentifierModel)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(global::BasicTypeSpec.ResourceIdentifierModel)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ResourceIdentifierModel>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ResourceIdentifierModel>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ResourceIdentifierModel IPersistableModel<ResourceIdentifierModel>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ResourceIdentifierModel IPersistableModel<ResourceIdentifierModel>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ResourceIdentifierModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="resourceIdentifierModel"> The <see cref="ResourceIdentifierModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ResourceIdentifierModel resourceIdentifierModel)
+        /// <param name="resourceIdentifierModel"> The <see cref="global::BasicTypeSpec.ResourceIdentifierModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ResourceIdentifierModel resourceIdentifierModel)
         {
-            if (resourceIdentifierModel == null)
+            if ((resourceIdentifierModel == null))
             {
                 return null;
             }
-            return RequestContent.Create(resourceIdentifierModel, ModelSerializationExtensions.WireOptions);
+            return global::Azure.Core.RequestContent.Create(resourceIdentifierModel, ModelSerializationExtensions.WireOptions);
         }
 
         /// <summary> Converts the model to RequestContent using the specified format. </summary>
@@ -108,29 +108,29 @@ namespace BasicTypeSpec
                     content.XmlWriter.WriteObjectValue(this, options, "ResourceIdentifierModel");
                     return content;
                 case "J":
-                    return RequestContent.Create(this, options);
+                    return global::Azure.Core.RequestContent.Create(this, options);
                 default:
-                    return RequestContent.Create(this, options);
+                    return global::Azure.Core.RequestContent.Create(this, options);
             }
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ResourceIdentifierModel"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="global::BasicTypeSpec.ResourceIdentifierModel"/> from. </param>
         public static explicit operator ResourceIdentifierModel(Response response)
         {
 
-            if (response.Headers.TryGetValue("Content-Type", out string value) && value.StartsWith("application/json", StringComparison.OrdinalIgnoreCase))
+            if ((response.Headers.TryGetValue("Content-Type", out string value) && value.StartsWith("application/json", StringComparison.OrdinalIgnoreCase)))
             {
                 using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-                return DeserializeResourceIdentifierModel(document.RootElement, ModelSerializationExtensions.WireOptions);
+                return global::BasicTypeSpec.ResourceIdentifierModel.DeserializeResourceIdentifierModel(document.RootElement, ModelSerializationExtensions.WireOptions);
             }
 
             using Stream stream = response.ContentStream;
-            if (stream == null)
+            if ((stream == null))
             {
                 return default;
             }
 
-            return DeserializeResourceIdentifierModel(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+            return global::BasicTypeSpec.ResourceIdentifierModel.DeserializeResourceIdentifierModel(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -138,7 +138,7 @@ namespace BasicTypeSpec
         void IJsonModel<ResourceIdentifierModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -146,10 +146,10 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ResourceIdentifierModel>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ResourceIdentifierModel>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ResourceIdentifierModel)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(global::BasicTypeSpec.ResourceIdentifierModel)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("id"u8);
             writer.WriteStringValue(Id);
@@ -171,7 +171,7 @@ namespace BasicTypeSpec
             writer.WriteStartArray();
             foreach (ResourceIdentifier item in Ids)
             {
-                if (item == null)
+                if ((item == null))
                 {
                     writer.WriteNullValue();
                     continue;
@@ -179,7 +179,7 @@ namespace BasicTypeSpec
                 writer.WriteStringValue(item);
             }
             writer.WriteEndArray();
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -198,26 +198,26 @@ namespace BasicTypeSpec
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ResourceIdentifierModel IJsonModel<ResourceIdentifierModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ResourceIdentifierModel IJsonModel<ResourceIdentifierModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceIdentifierModel JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ResourceIdentifierModel>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ResourceIdentifierModel>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ResourceIdentifierModel)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(global::BasicTypeSpec.ResourceIdentifierModel)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeResourceIdentifierModel(document.RootElement, options);
+            return global::BasicTypeSpec.ResourceIdentifierModel.DeserializeResourceIdentifierModel(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ResourceIdentifierModel DeserializeResourceIdentifierModel(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -235,7 +235,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("optionalId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -244,7 +244,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("nullableId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         nullableId = null;
                         continue;
@@ -257,7 +257,7 @@ namespace BasicTypeSpec
                     List<ResourceIdentifier> array = new List<ResourceIdentifier>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -269,12 +269,12 @@ namespace BasicTypeSpec
                     ids = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ResourceIdentifierModel(id, optionalId, nullableId, ids ?? new ChangeTrackingList<ResourceIdentifier>(), additionalBinaryDataProperties);
+            return new ResourceIdentifierModel(id, optionalId, nullableId, (ids ?? new ChangeTrackingList<ResourceIdentifier>()), additionalBinaryDataProperties);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -282,14 +282,14 @@ namespace BasicTypeSpec
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -299,10 +299,10 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ResourceIdentifierModel>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<ResourceIdentifierModel>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
-                throw new FormatException($"The model {nameof(ResourceIdentifierModel)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(global::BasicTypeSpec.ResourceIdentifierModel)} does not support writing '{format}' format.");
             }
 
             writer.WriteStartElement("id");
@@ -334,7 +334,7 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ResourceIdentifierModel DeserializeResourceIdentifierModel(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -348,22 +348,22 @@ namespace BasicTypeSpec
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "id")
+                if ((localName == "id"))
                 {
                     id = new ResourceIdentifier(child.Value);
                     continue;
                 }
-                if (localName == "optionalId")
+                if ((localName == "optionalId"))
                 {
                     optionalId = new ResourceIdentifier(child.Value);
                     continue;
                 }
-                if (localName == "nullableId")
+                if ((localName == "nullableId"))
                 {
                     nullableId = new ResourceIdentifier(child.Value);
                     continue;
                 }
-                if (localName == "ids")
+                if ((localName == "ids"))
                 {
                     List<ResourceIdentifier> array = new List<ResourceIdentifier>();
                     foreach (var e in child.Elements("armResourceIdentifier"))
@@ -374,11 +374,11 @@ namespace BasicTypeSpec
                     continue;
                 }
             }
-            return new ResourceIdentifierModel(id, optionalId, nullableId, ids ?? new ChangeTrackingList<ResourceIdentifier>(), additionalBinaryDataProperties);
+            return new ResourceIdentifierModel(id, optionalId, nullableId, (ids ?? new ChangeTrackingList<ResourceIdentifier>()), additionalBinaryDataProperties);
         }
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Extension methods to add <see cref="LoadTestAdministrationClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class LoadTestAdministrationClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="LoadTestAdministrationClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

@@ -16,13 +16,13 @@ namespace Azure.Security.KeyVault.Administration
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="EkmProxyClientCertificateInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Administration.EkmProxyClientCertificateInfo"/>. </summary>
         internal EkmProxyClientCertificateInfo()
         {
             CaCertificates = new ChangeTrackingList<BinaryData>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="EkmProxyClientCertificateInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Administration.EkmProxyClientCertificateInfo"/>. </summary>
         /// <param name="caCertificates"> The client root CA certificate chain to authenticate to the EKM proxy. An array of certificates in the certificate chain, each in DER format and base64 encoded. </param>
         /// <param name="subjectCommonName"> The subject common name of the client certificate used to authenticate to the EKM proxy. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

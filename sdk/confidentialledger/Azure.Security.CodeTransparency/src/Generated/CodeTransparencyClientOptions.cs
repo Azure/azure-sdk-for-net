@@ -15,43 +15,43 @@ namespace Azure.Security.CodeTransparency
     /// <summary> Client options for <see cref="CodeTransparencyClient"/>. </summary>
     public partial class CodeTransparencyClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2026_03_26;
+        private const global::Azure.Security.CodeTransparency.CodeTransparencyClientOptions.ServiceVersion LatestVersion = global::Azure.Security.CodeTransparency.CodeTransparencyClientOptions.ServiceVersion.V2026_03_26;
 
         /// <summary> Initializes a new instance of CodeTransparencyClientOptions. </summary>
         /// <param name="version"> The service version. </param>
-        public CodeTransparencyClientOptions(ServiceVersion version = LatestVersion)
+        public CodeTransparencyClientOptions(global::Azure.Security.CodeTransparency.CodeTransparencyClientOptions.ServiceVersion version = LatestVersion)
         {
             Version = version switch
             {
-                ServiceVersion.V2026_03_26 => "2026-03-26",
+                global::Azure.Security.CodeTransparency.CodeTransparencyClientOptions.ServiceVersion.V2026_03_26 => "2026-03-26",
                 _ => throw new NotSupportedException()
             };
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Initializes a new instance of CodeTransparencyClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal CodeTransparencyClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2026-03-26";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
             if (TimeSpan.TryParse(section["CacheTimeToLive"], out TimeSpan cacheTimeToLive))
             {
-                CacheTimeToLive = cacheTimeToLive;
+                this.CacheTimeToLive = cacheTimeToLive;
             }
             if (Uri.TryCreate(section["IdentityClientEndpoint"], UriKind.Absolute, out Uri identityClientEndpoint))
             {
-                IdentityClientEndpoint = identityClientEndpoint;
+                this.IdentityClientEndpoint = identityClientEndpoint;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Gets the Version. </summary>

@@ -44,7 +44,7 @@ namespace Azure.Security.KeyVault.Certificates
             options ??= new KeyVaultCertificatesClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -85,7 +85,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetCertificates(int? maxresults, bool? includePending, RequestContext context)
         {
-            return new GetCertificatesCollectionResult(this, maxresults, includePending, context, "KeyVaultCertificatesClient.GetCertificates");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificatesCollectionResult(this, maxresults, includePending, context, "KeyVaultCertificatesClient.GetCertificates");
         }
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetCertificatesAsync(int? maxresults, bool? includePending, RequestContext context)
         {
-            return new GetCertificatesAsyncCollectionResult(this, maxresults, includePending, context, "KeyVaultCertificatesClient.GetCertificates");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificatesAsyncCollectionResult(this, maxresults, includePending, context, "KeyVaultCertificatesClient.GetCertificates");
         }
 
         /// <summary> The GetCertificates operation returns the set of certificates resources in the specified key vault. This operation requires the certificates/list permission. </summary>
@@ -113,7 +113,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<CertificateItem> GetCertificates(int? maxresults = default, bool? includePending = default, CancellationToken cancellationToken = default)
         {
-            return new GetCertificatesCollectionResultOfT(this, maxresults, includePending, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificates");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificatesCollectionResultOfT(this, maxresults, includePending, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificates");
         }
 
         /// <summary> The GetCertificates operation returns the set of certificates resources in the specified key vault. This operation requires the certificates/list permission. </summary>
@@ -123,7 +123,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<CertificateItem> GetCertificatesAsync(int? maxresults = default, bool? includePending = default, CancellationToken cancellationToken = default)
         {
-            return new GetCertificatesAsyncCollectionResultOfT(this, maxresults, includePending, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificates");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificatesAsyncCollectionResultOfT(this, maxresults, includePending, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificates");
         }
 
         /// <summary>
@@ -144,7 +144,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteCertificateRequest(certificateName, context);
+                using HttpMessage message = this.CreateDeleteCertificateRequest(certificateName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -172,7 +172,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteCertificateRequest(certificateName, context);
+                using HttpMessage message = this.CreateDeleteCertificateRequest(certificateName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -188,8 +188,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<DeletedCertificateBundle> DeleteCertificate(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = DeleteCertificate(certificateName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeletedCertificateBundle)result, result);
+            Response result = this.DeleteCertificate(certificateName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DeletedCertificateBundle)result), result);
         }
 
         /// <summary> Deletes all versions of a certificate object along with its associated policy. Delete certificate cannot be used to remove individual versions of a certificate object. This operation requires the certificates/delete permission. </summary>
@@ -198,8 +198,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<DeletedCertificateBundle>> DeleteCertificateAsync(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = await DeleteCertificateAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeletedCertificateBundle)result, result);
+            Response result = await this.DeleteCertificateAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DeletedCertificateBundle)result), result);
         }
 
         /// <summary>
@@ -220,7 +220,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetCertificateContactsRequest(content, context);
+                using HttpMessage message = this.CreateSetCertificateContactsRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -248,7 +248,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetCertificateContactsRequest(content, context);
+                using HttpMessage message = this.CreateSetCertificateContactsRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -264,8 +264,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<Contacts> SetCertificateContacts(Contacts contacts, CancellationToken cancellationToken = default)
         {
-            Response result = SetCertificateContacts(contacts, cancellationToken.ToRequestContext());
-            return Response.FromValue((Contacts)result, result);
+            Response result = this.SetCertificateContacts(contacts, cancellationToken.ToRequestContext());
+            return Response.FromValue(((Contacts)result), result);
         }
 
         /// <summary> Sets the certificate contacts for the specified key vault. This operation requires the certificates/managecontacts permission. </summary>
@@ -274,8 +274,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<Contacts>> SetCertificateContactsAsync(Contacts contacts, CancellationToken cancellationToken = default)
         {
-            Response result = await SetCertificateContactsAsync(contacts, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((Contacts)result, result);
+            Response result = await this.SetCertificateContactsAsync(contacts, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((Contacts)result), result);
         }
 
         /// <summary>
@@ -295,7 +295,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCertificateContactsRequest(context);
+                using HttpMessage message = this.CreateGetCertificateContactsRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -322,7 +322,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCertificateContactsRequest(context);
+                using HttpMessage message = this.CreateGetCertificateContactsRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -337,8 +337,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<Contacts> GetCertificateContacts(CancellationToken cancellationToken = default)
         {
-            Response result = GetCertificateContacts(cancellationToken.ToRequestContext());
-            return Response.FromValue((Contacts)result, result);
+            Response result = this.GetCertificateContacts(cancellationToken.ToRequestContext());
+            return Response.FromValue(((Contacts)result), result);
         }
 
         /// <summary> The GetCertificateContacts operation returns the set of certificate contact resources in the specified key vault. This operation requires the certificates/managecontacts permission. </summary>
@@ -346,8 +346,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<Contacts>> GetCertificateContactsAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetCertificateContactsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((Contacts)result, result);
+            Response result = await this.GetCertificateContactsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((Contacts)result), result);
         }
 
         /// <summary>
@@ -367,7 +367,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteCertificateContactsRequest(context);
+                using HttpMessage message = this.CreateDeleteCertificateContactsRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -394,7 +394,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteCertificateContactsRequest(context);
+                using HttpMessage message = this.CreateDeleteCertificateContactsRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -409,8 +409,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<Contacts> DeleteCertificateContacts(CancellationToken cancellationToken = default)
         {
-            Response result = DeleteCertificateContacts(cancellationToken.ToRequestContext());
-            return Response.FromValue((Contacts)result, result);
+            Response result = this.DeleteCertificateContacts(cancellationToken.ToRequestContext());
+            return Response.FromValue(((Contacts)result), result);
         }
 
         /// <summary> Deletes the certificate contacts for a specified key vault certificate. This operation requires the certificates/managecontacts permission. </summary>
@@ -418,8 +418,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<Contacts>> DeleteCertificateContactsAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await DeleteCertificateContactsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((Contacts)result, result);
+            Response result = await this.DeleteCertificateContactsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((Contacts)result), result);
         }
 
         /// <summary>
@@ -436,7 +436,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetCertificateIssuers(int? maxresults, RequestContext context)
         {
-            return new GetCertificateIssuersCollectionResult(this, maxresults, context, "KeyVaultCertificatesClient.GetCertificateIssuers");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificateIssuersCollectionResult(this, maxresults, context, "KeyVaultCertificatesClient.GetCertificateIssuers");
         }
 
         /// <summary>
@@ -453,7 +453,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetCertificateIssuersAsync(int? maxresults, RequestContext context)
         {
-            return new GetCertificateIssuersAsyncCollectionResult(this, maxresults, context, "KeyVaultCertificatesClient.GetCertificateIssuers");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificateIssuersAsyncCollectionResult(this, maxresults, context, "KeyVaultCertificatesClient.GetCertificateIssuers");
         }
 
         /// <summary> The GetCertificateIssuers operation returns the set of certificate issuer resources in the specified key vault. This operation requires the certificates/manageissuers/getissuers permission. </summary>
@@ -462,7 +462,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<CertificateIssuerItem> GetCertificateIssuers(int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            return new GetCertificateIssuersCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificateIssuers");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificateIssuersCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificateIssuers");
         }
 
         /// <summary> The GetCertificateIssuers operation returns the set of certificate issuer resources in the specified key vault. This operation requires the certificates/manageissuers/getissuers permission. </summary>
@@ -471,7 +471,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<CertificateIssuerItem> GetCertificateIssuersAsync(int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            return new GetCertificateIssuersAsyncCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificateIssuers");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificateIssuersAsyncCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificateIssuers");
         }
 
         /// <summary>
@@ -493,7 +493,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetCertificateIssuerRequest(issuerName, content, context);
+                using HttpMessage message = this.CreateSetCertificateIssuerRequest(issuerName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -522,7 +522,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetCertificateIssuerRequest(issuerName, content, context);
+                using HttpMessage message = this.CreateSetCertificateIssuerRequest(issuerName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -539,8 +539,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<IssuerBundle> SetCertificateIssuer(string issuerName, CertificateIssuerSetParameters parameter, CancellationToken cancellationToken = default)
         {
-            Response result = SetCertificateIssuer(issuerName, parameter, cancellationToken.ToRequestContext());
-            return Response.FromValue((IssuerBundle)result, result);
+            Response result = this.SetCertificateIssuer(issuerName, parameter, cancellationToken.ToRequestContext());
+            return Response.FromValue(((IssuerBundle)result), result);
         }
 
         /// <summary> The SetCertificateIssuer operation adds or updates the specified certificate issuer. This operation requires the certificates/setissuers permission. </summary>
@@ -550,8 +550,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<IssuerBundle>> SetCertificateIssuerAsync(string issuerName, CertificateIssuerSetParameters parameter, CancellationToken cancellationToken = default)
         {
-            Response result = await SetCertificateIssuerAsync(issuerName, parameter, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IssuerBundle)result, result);
+            Response result = await this.SetCertificateIssuerAsync(issuerName, parameter, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((IssuerBundle)result), result);
         }
 
         /// <summary>
@@ -573,7 +573,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateCertificateIssuerRequest(issuerName, content, context);
+                using HttpMessage message = this.CreateUpdateCertificateIssuerRequest(issuerName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -602,7 +602,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateCertificateIssuerRequest(issuerName, content, context);
+                using HttpMessage message = this.CreateUpdateCertificateIssuerRequest(issuerName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -630,7 +630,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCertificateIssuerRequest(issuerName, context);
+                using HttpMessage message = this.CreateGetCertificateIssuerRequest(issuerName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -658,7 +658,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCertificateIssuerRequest(issuerName, context);
+                using HttpMessage message = this.CreateGetCertificateIssuerRequest(issuerName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -674,8 +674,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<IssuerBundle> GetCertificateIssuer(string issuerName, CancellationToken cancellationToken = default)
         {
-            Response result = GetCertificateIssuer(issuerName, cancellationToken.ToRequestContext());
-            return Response.FromValue((IssuerBundle)result, result);
+            Response result = this.GetCertificateIssuer(issuerName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((IssuerBundle)result), result);
         }
 
         /// <summary> The GetCertificateIssuer operation returns the specified certificate issuer resources in the specified key vault. This operation requires the certificates/manageissuers/getissuers permission. </summary>
@@ -684,8 +684,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<IssuerBundle>> GetCertificateIssuerAsync(string issuerName, CancellationToken cancellationToken = default)
         {
-            Response result = await GetCertificateIssuerAsync(issuerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IssuerBundle)result, result);
+            Response result = await this.GetCertificateIssuerAsync(issuerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((IssuerBundle)result), result);
         }
 
         /// <summary>
@@ -706,7 +706,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteCertificateIssuerRequest(issuerName, context);
+                using HttpMessage message = this.CreateDeleteCertificateIssuerRequest(issuerName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -734,7 +734,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteCertificateIssuerRequest(issuerName, context);
+                using HttpMessage message = this.CreateDeleteCertificateIssuerRequest(issuerName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -750,8 +750,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<IssuerBundle> DeleteCertificateIssuer(string issuerName, CancellationToken cancellationToken = default)
         {
-            Response result = DeleteCertificateIssuer(issuerName, cancellationToken.ToRequestContext());
-            return Response.FromValue((IssuerBundle)result, result);
+            Response result = this.DeleteCertificateIssuer(issuerName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((IssuerBundle)result), result);
         }
 
         /// <summary> The DeleteCertificateIssuer operation permanently removes the specified certificate issuer from the vault. This operation requires the certificates/manageissuers/deleteissuers permission. </summary>
@@ -760,8 +760,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<IssuerBundle>> DeleteCertificateIssuerAsync(string issuerName, CancellationToken cancellationToken = default)
         {
-            Response result = await DeleteCertificateIssuerAsync(issuerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IssuerBundle)result, result);
+            Response result = await this.DeleteCertificateIssuerAsync(issuerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((IssuerBundle)result), result);
         }
 
         /// <summary>
@@ -783,7 +783,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateCertificateRequest(certificateName, content, context);
+                using HttpMessage message = this.CreateCreateCertificateRequest(certificateName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -812,7 +812,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateCertificateRequest(certificateName, content, context);
+                using HttpMessage message = this.CreateCreateCertificateRequest(certificateName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -829,8 +829,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CertificateOperationBundle> CreateCertificate(string certificateName, CertificateCreateParametersBundle parameters, CancellationToken cancellationToken = default)
         {
-            Response result = CreateCertificate(certificateName, parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((CertificateOperationBundle)result, result);
+            Response result = this.CreateCertificate(certificateName, parameters, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CertificateOperationBundle)result), result);
         }
 
         /// <summary> If this is the first version, the certificate resource is created. This operation requires the certificates/create permission. </summary>
@@ -840,8 +840,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CertificateOperationBundle>> CreateCertificateAsync(string certificateName, CertificateCreateParametersBundle parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateCertificateAsync(certificateName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CertificateOperationBundle)result, result);
+            Response result = await this.CreateCertificateAsync(certificateName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CertificateOperationBundle)result), result);
         }
 
         /// <summary>
@@ -863,7 +863,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateImportCertificateRequest(certificateName, content, context);
+                using HttpMessage message = this.CreateImportCertificateRequest(certificateName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -892,7 +892,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateImportCertificateRequest(certificateName, content, context);
+                using HttpMessage message = this.CreateImportCertificateRequest(certificateName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -909,8 +909,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CertificateBundle> ImportCertificate(string certificateName, CertificateImportParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = ImportCertificate(certificateName, parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((CertificateBundle)result, result);
+            Response result = this.ImportCertificate(certificateName, parameters, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CertificateBundle)result), result);
         }
 
         /// <summary> Imports an existing valid certificate, containing a private key, into Azure Key Vault. This operation requires the certificates/import permission. The certificate to be imported can be in either PFX or PEM format. If the certificate is in PEM format the PEM file must contain the key as well as x509 certificates. Key Vault will only accept a key in PKCS#8 format. </summary>
@@ -920,8 +920,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CertificateBundle>> ImportCertificateAsync(string certificateName, CertificateImportParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await ImportCertificateAsync(certificateName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CertificateBundle)result, result);
+            Response result = await this.ImportCertificateAsync(certificateName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CertificateBundle)result), result);
         }
 
         /// <summary>
@@ -939,7 +939,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetCertificateVersions(string certificateName, int? maxresults, RequestContext context)
         {
-            return new GetCertificateVersionsCollectionResult(this, certificateName, maxresults, context, "KeyVaultCertificatesClient.GetCertificateVersions");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificateVersionsCollectionResult(this, certificateName, maxresults, context, "KeyVaultCertificatesClient.GetCertificateVersions");
         }
 
         /// <summary>
@@ -957,7 +957,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetCertificateVersionsAsync(string certificateName, int? maxresults, RequestContext context)
         {
-            return new GetCertificateVersionsAsyncCollectionResult(this, certificateName, maxresults, context, "KeyVaultCertificatesClient.GetCertificateVersions");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificateVersionsAsyncCollectionResult(this, certificateName, maxresults, context, "KeyVaultCertificatesClient.GetCertificateVersions");
         }
 
         /// <summary> The GetCertificateVersions operation returns the versions of a certificate in the specified key vault. This operation requires the certificates/list permission. </summary>
@@ -967,7 +967,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<CertificateItem> GetCertificateVersions(string certificateName, int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            return new GetCertificateVersionsCollectionResultOfT(this, certificateName, maxresults, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificateVersions");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificateVersionsCollectionResultOfT(this, certificateName, maxresults, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificateVersions");
         }
 
         /// <summary> The GetCertificateVersions operation returns the versions of a certificate in the specified key vault. This operation requires the certificates/list permission. </summary>
@@ -977,7 +977,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<CertificateItem> GetCertificateVersionsAsync(string certificateName, int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            return new GetCertificateVersionsAsyncCollectionResultOfT(this, certificateName, maxresults, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificateVersions");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetCertificateVersionsAsyncCollectionResultOfT(this, certificateName, maxresults, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetCertificateVersions");
         }
 
         /// <summary>
@@ -998,7 +998,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCertificatePolicyRequest(certificateName, context);
+                using HttpMessage message = this.CreateGetCertificatePolicyRequest(certificateName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1026,7 +1026,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCertificatePolicyRequest(certificateName, context);
+                using HttpMessage message = this.CreateGetCertificatePolicyRequest(certificateName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1042,8 +1042,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CertificatePolicyBundle> GetCertificatePolicy(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = GetCertificatePolicy(certificateName, cancellationToken.ToRequestContext());
-            return Response.FromValue((CertificatePolicyBundle)result, result);
+            Response result = this.GetCertificatePolicy(certificateName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CertificatePolicyBundle)result), result);
         }
 
         /// <summary> The GetCertificatePolicy operation returns the specified certificate policy resources in the specified key vault. This operation requires the certificates/get permission. </summary>
@@ -1052,8 +1052,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CertificatePolicyBundle>> GetCertificatePolicyAsync(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = await GetCertificatePolicyAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CertificatePolicyBundle)result, result);
+            Response result = await this.GetCertificatePolicyAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CertificatePolicyBundle)result), result);
         }
 
         /// <summary>
@@ -1075,7 +1075,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateCertificatePolicyRequest(certificateName, content, context);
+                using HttpMessage message = this.CreateUpdateCertificatePolicyRequest(certificateName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1104,7 +1104,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateCertificatePolicyRequest(certificateName, content, context);
+                using HttpMessage message = this.CreateUpdateCertificatePolicyRequest(certificateName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1134,7 +1134,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateCertificateRequest(certificateName, certificateVersion, content, context);
+                using HttpMessage message = this.CreateUpdateCertificateRequest(certificateName, certificateVersion, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1164,7 +1164,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateCertificateRequest(certificateName, certificateVersion, content, context);
+                using HttpMessage message = this.CreateUpdateCertificateRequest(certificateName, certificateVersion, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1193,7 +1193,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCertificateRequest(certificateName, certificateVersion, context);
+                using HttpMessage message = this.CreateGetCertificateRequest(certificateName, certificateVersion, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1222,7 +1222,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCertificateRequest(certificateName, certificateVersion, context);
+                using HttpMessage message = this.CreateGetCertificateRequest(certificateName, certificateVersion, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1239,8 +1239,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CertificateBundle> GetCertificate(string certificateName, string certificateVersion, CancellationToken cancellationToken = default)
         {
-            Response result = GetCertificate(certificateName, certificateVersion, cancellationToken.ToRequestContext());
-            return Response.FromValue((CertificateBundle)result, result);
+            Response result = this.GetCertificate(certificateName, certificateVersion, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CertificateBundle)result), result);
         }
 
         /// <summary> Gets information about a specific certificate. This operation requires the certificates/get permission. </summary>
@@ -1250,8 +1250,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CertificateBundle>> GetCertificateAsync(string certificateName, string certificateVersion, CancellationToken cancellationToken = default)
         {
-            Response result = await GetCertificateAsync(certificateName, certificateVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CertificateBundle)result, result);
+            Response result = await this.GetCertificateAsync(certificateName, certificateVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CertificateBundle)result), result);
         }
 
         /// <summary>
@@ -1273,7 +1273,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateCertificateOperationRequest(certificateName, content, context);
+                using HttpMessage message = this.CreateUpdateCertificateOperationRequest(certificateName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1302,7 +1302,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateCertificateOperationRequest(certificateName, content, context);
+                using HttpMessage message = this.CreateUpdateCertificateOperationRequest(certificateName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1330,7 +1330,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCertificateOperationRequest(certificateName, context);
+                using HttpMessage message = this.CreateGetCertificateOperationRequest(certificateName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1358,7 +1358,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCertificateOperationRequest(certificateName, context);
+                using HttpMessage message = this.CreateGetCertificateOperationRequest(certificateName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1374,8 +1374,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CertificateOperationBundle> GetCertificateOperation(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = GetCertificateOperation(certificateName, cancellationToken.ToRequestContext());
-            return Response.FromValue((CertificateOperationBundle)result, result);
+            Response result = this.GetCertificateOperation(certificateName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CertificateOperationBundle)result), result);
         }
 
         /// <summary> Gets the creation operation associated with a specified certificate. This operation requires the certificates/get permission. </summary>
@@ -1384,8 +1384,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CertificateOperationBundle>> GetCertificateOperationAsync(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = await GetCertificateOperationAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CertificateOperationBundle)result, result);
+            Response result = await this.GetCertificateOperationAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CertificateOperationBundle)result), result);
         }
 
         /// <summary>
@@ -1406,7 +1406,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteCertificateOperationRequest(certificateName, context);
+                using HttpMessage message = this.CreateDeleteCertificateOperationRequest(certificateName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1434,7 +1434,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteCertificateOperationRequest(certificateName, context);
+                using HttpMessage message = this.CreateDeleteCertificateOperationRequest(certificateName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1450,8 +1450,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CertificateOperationBundle> DeleteCertificateOperation(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = DeleteCertificateOperation(certificateName, cancellationToken.ToRequestContext());
-            return Response.FromValue((CertificateOperationBundle)result, result);
+            Response result = this.DeleteCertificateOperation(certificateName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CertificateOperationBundle)result), result);
         }
 
         /// <summary> Deletes the creation operation for a specified certificate that is in the process of being created. The certificate is no longer created. This operation requires the certificates/update permission. </summary>
@@ -1460,8 +1460,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CertificateOperationBundle>> DeleteCertificateOperationAsync(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = await DeleteCertificateOperationAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CertificateOperationBundle)result, result);
+            Response result = await this.DeleteCertificateOperationAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CertificateOperationBundle)result), result);
         }
 
         /// <summary>
@@ -1483,7 +1483,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateMergeCertificateRequest(certificateName, content, context);
+                using HttpMessage message = this.CreateMergeCertificateRequest(certificateName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1512,7 +1512,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateMergeCertificateRequest(certificateName, content, context);
+                using HttpMessage message = this.CreateMergeCertificateRequest(certificateName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1529,8 +1529,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CertificateBundle> MergeCertificate(string certificateName, CertificateMergeParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = MergeCertificate(certificateName, parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((CertificateBundle)result, result);
+            Response result = this.MergeCertificate(certificateName, parameters, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CertificateBundle)result), result);
         }
 
         /// <summary> The MergeCertificate operation performs the merging of a certificate or certificate chain with a key pair currently available in the service. This operation requires the certificates/create permission. </summary>
@@ -1540,8 +1540,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CertificateBundle>> MergeCertificateAsync(string certificateName, CertificateMergeParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await MergeCertificateAsync(certificateName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CertificateBundle)result, result);
+            Response result = await this.MergeCertificateAsync(certificateName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CertificateBundle)result), result);
         }
 
         /// <summary>
@@ -1562,7 +1562,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBackupCertificateRequest(certificateName, context);
+                using HttpMessage message = this.CreateBackupCertificateRequest(certificateName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1590,7 +1590,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBackupCertificateRequest(certificateName, context);
+                using HttpMessage message = this.CreateBackupCertificateRequest(certificateName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1606,8 +1606,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<BackupCertificateResult> BackupCertificate(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = BackupCertificate(certificateName, cancellationToken.ToRequestContext());
-            return Response.FromValue((BackupCertificateResult)result, result);
+            Response result = this.BackupCertificate(certificateName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BackupCertificateResult)result), result);
         }
 
         /// <summary> Requests that a backup of the specified certificate be downloaded to the client. All versions of the certificate will be downloaded. This operation requires the certificates/backup permission. </summary>
@@ -1616,8 +1616,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<BackupCertificateResult>> BackupCertificateAsync(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = await BackupCertificateAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BackupCertificateResult)result, result);
+            Response result = await this.BackupCertificateAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BackupCertificateResult)result), result);
         }
 
         /// <summary>
@@ -1638,7 +1638,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRestoreCertificateRequest(content, context);
+                using HttpMessage message = this.CreateRestoreCertificateRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1666,7 +1666,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRestoreCertificateRequest(content, context);
+                using HttpMessage message = this.CreateRestoreCertificateRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1682,8 +1682,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CertificateBundle> RestoreCertificate(CertificateRestoreParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = RestoreCertificate(parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((CertificateBundle)result, result);
+            Response result = this.RestoreCertificate(parameters, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CertificateBundle)result), result);
         }
 
         /// <summary> Restores a backed up certificate, and all its versions, to a vault. This operation requires the certificates/restore permission. </summary>
@@ -1692,8 +1692,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CertificateBundle>> RestoreCertificateAsync(CertificateRestoreParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await RestoreCertificateAsync(parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CertificateBundle)result, result);
+            Response result = await this.RestoreCertificateAsync(parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CertificateBundle)result), result);
         }
 
         /// <summary>
@@ -1711,7 +1711,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetDeletedCertificates(int? maxresults, bool? includePending, RequestContext context)
         {
-            return new GetDeletedCertificatesCollectionResult(this, maxresults, includePending, context, "KeyVaultCertificatesClient.GetDeletedCertificates");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetDeletedCertificatesCollectionResult(this, maxresults, includePending, context, "KeyVaultCertificatesClient.GetDeletedCertificates");
         }
 
         /// <summary>
@@ -1729,7 +1729,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetDeletedCertificatesAsync(int? maxresults, bool? includePending, RequestContext context)
         {
-            return new GetDeletedCertificatesAsyncCollectionResult(this, maxresults, includePending, context, "KeyVaultCertificatesClient.GetDeletedCertificates");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetDeletedCertificatesAsyncCollectionResult(this, maxresults, includePending, context, "KeyVaultCertificatesClient.GetDeletedCertificates");
         }
 
         /// <summary> The GetDeletedCertificates operation retrieves the certificates in the current vault which are in a deleted state and ready for recovery or purging. This operation includes deletion-specific information. This operation requires the certificates/get/list permission. This operation can only be enabled on soft-delete enabled vaults. </summary>
@@ -1739,7 +1739,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<DeletedCertificateItem> GetDeletedCertificates(int? maxresults = default, bool? includePending = default, CancellationToken cancellationToken = default)
         {
-            return new GetDeletedCertificatesCollectionResultOfT(this, maxresults, includePending, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetDeletedCertificates");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetDeletedCertificatesCollectionResultOfT(this, maxresults, includePending, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetDeletedCertificates");
         }
 
         /// <summary> The GetDeletedCertificates operation retrieves the certificates in the current vault which are in a deleted state and ready for recovery or purging. This operation includes deletion-specific information. This operation requires the certificates/get/list permission. This operation can only be enabled on soft-delete enabled vaults. </summary>
@@ -1749,7 +1749,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<DeletedCertificateItem> GetDeletedCertificatesAsync(int? maxresults = default, bool? includePending = default, CancellationToken cancellationToken = default)
         {
-            return new GetDeletedCertificatesAsyncCollectionResultOfT(this, maxresults, includePending, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetDeletedCertificates");
+            return new global::Azure.Security.KeyVault.Certificates.KeyVaultCertificatesClient.GetDeletedCertificatesAsyncCollectionResultOfT(this, maxresults, includePending, cancellationToken.ToRequestContext(), "KeyVaultCertificatesClient.GetDeletedCertificates");
         }
 
         /// <summary>
@@ -1770,7 +1770,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetDeletedCertificateRequest(certificateName, context);
+                using HttpMessage message = this.CreateGetDeletedCertificateRequest(certificateName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1798,7 +1798,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetDeletedCertificateRequest(certificateName, context);
+                using HttpMessage message = this.CreateGetDeletedCertificateRequest(certificateName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1814,8 +1814,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<DeletedCertificateBundle> GetDeletedCertificate(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = GetDeletedCertificate(certificateName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeletedCertificateBundle)result, result);
+            Response result = this.GetDeletedCertificate(certificateName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DeletedCertificateBundle)result), result);
         }
 
         /// <summary> The GetDeletedCertificate operation retrieves the deleted certificate information plus its attributes, such as retention interval, scheduled permanent deletion and the current deletion recovery level. This operation requires the certificates/get permission. </summary>
@@ -1824,8 +1824,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<DeletedCertificateBundle>> GetDeletedCertificateAsync(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = await GetDeletedCertificateAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeletedCertificateBundle)result, result);
+            Response result = await this.GetDeletedCertificateAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DeletedCertificateBundle)result), result);
         }
 
         /// <summary>
@@ -1846,7 +1846,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePurgeDeletedCertificateRequest(certificateName, context);
+                using HttpMessage message = this.CreatePurgeDeletedCertificateRequest(certificateName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1874,7 +1874,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePurgeDeletedCertificateRequest(certificateName, context);
+                using HttpMessage message = this.CreatePurgeDeletedCertificateRequest(certificateName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1890,7 +1890,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response PurgeDeletedCertificate(string certificateName, CancellationToken cancellationToken = default)
         {
-            return PurgeDeletedCertificate(certificateName, cancellationToken.ToRequestContext());
+            return this.PurgeDeletedCertificate(certificateName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> The PurgeDeletedCertificate operation performs an irreversible deletion of the specified certificate, without possibility for recovery. The operation is not available if the recovery level does not specify 'Purgeable'. This operation requires the certificate/purge permission. </summary>
@@ -1899,7 +1899,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> PurgeDeletedCertificateAsync(string certificateName, CancellationToken cancellationToken = default)
         {
-            return await PurgeDeletedCertificateAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.PurgeDeletedCertificateAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1920,7 +1920,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRecoverDeletedCertificateRequest(certificateName, context);
+                using HttpMessage message = this.CreateRecoverDeletedCertificateRequest(certificateName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1948,7 +1948,7 @@ namespace Azure.Security.KeyVault.Certificates
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRecoverDeletedCertificateRequest(certificateName, context);
+                using HttpMessage message = this.CreateRecoverDeletedCertificateRequest(certificateName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1964,8 +1964,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CertificateBundle> RecoverDeletedCertificate(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = RecoverDeletedCertificate(certificateName, cancellationToken.ToRequestContext());
-            return Response.FromValue((CertificateBundle)result, result);
+            Response result = this.RecoverDeletedCertificate(certificateName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CertificateBundle)result), result);
         }
 
         /// <summary> The RecoverDeletedCertificate operation performs the reversal of the Delete operation. The operation is applicable in vaults enabled for soft-delete, and must be issued during the retention interval (available in the deleted certificate's attributes). This operation requires the certificates/recover permission. </summary>
@@ -1974,8 +1974,8 @@ namespace Azure.Security.KeyVault.Certificates
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CertificateBundle>> RecoverDeletedCertificateAsync(string certificateName, CancellationToken cancellationToken = default)
         {
-            Response result = await RecoverDeletedCertificateAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CertificateBundle)result, result);
+            Response result = await this.RecoverDeletedCertificateAsync(certificateName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CertificateBundle)result), result);
         }
     }
 }

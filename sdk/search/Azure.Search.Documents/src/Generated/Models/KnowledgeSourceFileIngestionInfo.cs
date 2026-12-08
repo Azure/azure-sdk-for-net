@@ -17,7 +17,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeSourceFileIngestionInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.KnowledgeSourceFileIngestionInfo"/>. </summary>
         /// <param name="id"> The server-generated operation identifier. </param>
         /// <param name="status"> The current state. Poll until the operation succeeds or fails. </param>
         internal KnowledgeSourceFileIngestionInfo(string id, KnowledgeSourceFileIngestionState status)
@@ -26,7 +26,7 @@ namespace Azure.Search.Documents.Indexes.Models
             Status = status;
         }
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeSourceFileIngestionInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.KnowledgeSourceFileIngestionInfo"/>. </summary>
         /// <param name="id"> The server-generated operation identifier. </param>
         /// <param name="kind"> The kind of operation. </param>
         /// <param name="status"> The current state. Poll until the operation succeeds or fails. </param>

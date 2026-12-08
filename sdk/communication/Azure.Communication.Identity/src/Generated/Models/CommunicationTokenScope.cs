@@ -25,7 +25,7 @@ namespace Azure.Communication.Identity
         /// <summary> Access to Calling APIs but without the authorization to start new calls. </summary>
         private const string VoipJoinValue = "voip.join";
 
-        /// <summary> Initializes a new instance of <see cref="CommunicationTokenScope"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Identity.CommunicationTokenScope"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public CommunicationTokenScope(string value)
@@ -44,34 +44,34 @@ namespace Azure.Communication.Identity
         /// <summary> A more limited version of chat.join that doesn't allow to add or remove participants. Use this scope when the token bearer is not fully trusted, for example in guest scenarios. </summary>
         public static CommunicationTokenScope ChatJoinLimited { get; } = new CommunicationTokenScope(ChatJoinLimitedValue);
 
-        /// <summary> Determines if two <see cref="CommunicationTokenScope"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="Identity.CommunicationTokenScope"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(CommunicationTokenScope left, CommunicationTokenScope right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="CommunicationTokenScope"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="Identity.CommunicationTokenScope"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(CommunicationTokenScope left, CommunicationTokenScope right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="CommunicationTokenScope"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Identity.CommunicationTokenScope"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CommunicationTokenScope(string value) => new CommunicationTokenScope(value);
+        public static implicit operator Identity.CommunicationTokenScope(string value) => new CommunicationTokenScope(value);
 
-        /// <summary> Converts a string to a <see cref="CommunicationTokenScope"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Identity.CommunicationTokenScope"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CommunicationTokenScope?(string value) => value == null ? (CommunicationTokenScope?)null : new CommunicationTokenScope(value);
+        public static implicit operator Identity.CommunicationTokenScope?(string value) => (value == null) ? ((Identity.CommunicationTokenScope?)null) : new CommunicationTokenScope(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is CommunicationTokenScope other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is CommunicationTokenScope other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(CommunicationTokenScope other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -15,40 +15,40 @@ namespace Azure.Messaging.WebPubSub.Chat
     /// <summary> Client options for <see cref="WebPubSubChatServiceClient"/>. </summary>
     public partial class WebPubSubChatServiceClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2026_08_01_Preview;
+        private const global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion LatestVersion = global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion.V2026_08_01_Preview;
 
         /// <summary> Initializes a new instance of WebPubSubChatServiceClientOptions. </summary>
         /// <param name="version"> The service version. </param>
-        public WebPubSubChatServiceClientOptions(ServiceVersion version = LatestVersion)
+        public WebPubSubChatServiceClientOptions(global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion version = LatestVersion)
         {
             Version = version switch
             {
-                ServiceVersion.V2026_02_01_Preview => "2026-02-01-preview",
-                ServiceVersion.V2026_08_01_Preview => "2026-08-01-preview",
+                global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion.V2026_02_01_Preview => "2026-02-01-preview",
+                global::Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion.V2026_08_01_Preview => "2026-08-01-preview",
                 _ => throw new NotSupportedException()
             };
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Initializes a new instance of WebPubSubChatServiceClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal WebPubSubChatServiceClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2026-08-01-preview";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
             if (Uri.TryCreate(section["ReverseProxyEndpoint"], UriKind.Absolute, out Uri reverseProxyEndpoint))
             {
-                ReverseProxyEndpoint = reverseProxyEndpoint;
+                this.ReverseProxyEndpoint = reverseProxyEndpoint;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Gets the Version. </summary>

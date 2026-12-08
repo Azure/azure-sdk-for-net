@@ -17,14 +17,14 @@ namespace Azure.Communication.Messages
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SendMessageResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Messages.SendMessageResult"/>. </summary>
         /// <param name="receipts"> Receipts of the send message operation. </param>
         internal SendMessageResult(IEnumerable<MessageReceipt> receipts)
         {
             Receipts = receipts.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SendMessageResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Messages.SendMessageResult"/>. </summary>
         /// <param name="receipts"> Receipts of the send message operation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal SendMessageResult(IReadOnlyList<MessageReceipt> receipts, IDictionary<string, BinaryData> additionalBinaryDataProperties)

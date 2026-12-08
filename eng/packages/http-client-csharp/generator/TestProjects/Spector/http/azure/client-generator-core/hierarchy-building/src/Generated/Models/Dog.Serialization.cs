@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace Specs.Azure.ClientGenerator.Core.HierarchyBuilding
 {
-    public partial class Dog : Pet, IJsonModel<Dog>
+    public partial class Dog : HierarchyBuilding.Pet, IJsonModel<Dog>
     {
         internal Dog() => throw null;
 
@@ -27,8 +27,8 @@ namespace Specs.Azure.ClientGenerator.Core.HierarchyBuilding
 
         string IPersistableModel<Dog>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="dog"> The <see cref="Dog"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Dog dog) => throw null;
+        /// <param name="dog"> The <see cref="HierarchyBuilding.Dog"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Dog dog) => throw null;
 
         public static explicit operator Dog(Response response) => throw null;
 

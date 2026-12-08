@@ -14,7 +14,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
     /// <summary> Update file metadata. </summary>
     public partial class UpdateFile : UpdateFileBase
     {
-        /// <summary> Initializes a new instance of <see cref="UpdateFile"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="_SoftwareUpdate.UpdateFile"/>. </summary>
         /// <param name="fileName"> File name. </param>
         /// <param name="sizeInBytes"> File size in number of bytes. </param>
         /// <param name="hashes"> Mapping of hashing algorithm to base64 encoded hash values. </param>
@@ -25,7 +25,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             RelatedFiles = new ChangeTrackingList<UpdateFileBase>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="UpdateFile"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="_SoftwareUpdate.UpdateFile"/>. </summary>
         /// <param name="fileName"> File name. </param>
         /// <param name="sizeInBytes"> File size in number of bytes. </param>
         /// <param name="hashes"> Mapping of hashing algorithm to base64 encoded hash values. </param>

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Response.StatusCodeRange
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class StatusCodeRangeClientSettings : ClientSettings
     {
         public Uri Endpoint

@@ -66,18 +66,18 @@ namespace Azure.Analytics.Purview.DataMap
 
         /// <summary> Converts a string to a <see cref="AtlasTermRelationshipStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AtlasTermRelationshipStatus?(string value) => value == null ? (AtlasTermRelationshipStatus?)null : new AtlasTermRelationshipStatus(value);
+        public static implicit operator AtlasTermRelationshipStatus?(string value) => (value == null) ? ((AtlasTermRelationshipStatus?)null) : new AtlasTermRelationshipStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AtlasTermRelationshipStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AtlasTermRelationshipStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AtlasTermRelationshipStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

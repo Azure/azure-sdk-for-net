@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ToolboxRecord"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.ToolboxRecord"/>. </summary>
         /// <param name="id"> The unique identifier of the toolbox. </param>
         /// <param name="name"> The name of the toolbox. </param>
         /// <param name="updatedOn"> The Unix timestamp (seconds) when the toolbox was last updated. This value changes when a new toolbox version is created or the toolbox is updated. </param>
@@ -28,7 +28,7 @@ namespace Azure.AI.Projects.Agents
             DefaultVersion = defaultVersion;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ToolboxRecord"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.ToolboxRecord"/>. </summary>
         /// <param name="id"> The unique identifier of the toolbox. </param>
         /// <param name="name"> The name of the toolbox. </param>
         /// <param name="updatedOn"> The Unix timestamp (seconds) when the toolbox was last updated. This value changes when a new toolbox version is created or the toolbox is updated. </param>

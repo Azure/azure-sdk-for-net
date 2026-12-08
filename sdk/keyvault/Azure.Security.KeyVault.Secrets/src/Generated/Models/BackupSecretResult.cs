@@ -15,12 +15,12 @@ namespace Azure.Security.KeyVault.Secrets.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BackupSecretResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BackupSecretResult"/>. </summary>
         internal BackupSecretResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="BackupSecretResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BackupSecretResult"/>. </summary>
         /// <param name="value"> The backup blob containing the backed up secret. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal BackupSecretResult(BinaryData value, IDictionary<string, BinaryData> additionalBinaryDataProperties)

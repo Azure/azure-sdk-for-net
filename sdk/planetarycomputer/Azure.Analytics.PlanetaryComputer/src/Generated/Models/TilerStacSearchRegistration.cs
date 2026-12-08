@@ -16,7 +16,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TilerStacSearchRegistration"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TilerStacSearchRegistration"/>. </summary>
         /// <param name="search">
         /// Details of the saved search query
         /// See the [PgSTAC Search table definition](https://github.com/stac-utils/pgstac/blob/3499daa2bfa700ae7bb07503795c169bf2ebafc7/sql/004_search.sql#L907-L915).
@@ -27,7 +27,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Links = new ChangeTrackingList<StacLink>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TilerStacSearchRegistration"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TilerStacSearchRegistration"/>. </summary>
         /// <param name="search">
         /// Details of the saved search query
         /// See the [PgSTAC Search table definition](https://github.com/stac-utils/pgstac/blob/3499daa2bfa700ae7bb07503795c169bf2ebafc7/sql/004_search.sql#L907-L915).

@@ -58,9 +58,9 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<PersistentAgentThread> CreateThread(IEnumerable<ThreadMessageOptions> messages = default, ToolResources toolResources = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
-            CreateThreadContent spreadModel = new CreateThreadContent(messages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>(), toolResources, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = CreateThread(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentThread)result, result);
+            CreateThreadContent spreadModel = new CreateThreadContent((messages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>()), toolResources, (metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            Response result = this.CreateThread(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PersistentAgentThread)result), result);
         }
 
         /// <summary> Creates a new thread. Threads contain messages and can be run by agents. </summary>
@@ -75,9 +75,9 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<PersistentAgentThread>> CreateThreadAsync(IEnumerable<ThreadMessageOptions> messages = default, ToolResources toolResources = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
-            CreateThreadContent spreadModel = new CreateThreadContent(messages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>(), toolResources, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = await CreateThreadAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentThread)result, result);
+            CreateThreadContent spreadModel = new CreateThreadContent((messages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>()), toolResources, (metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            Response result = await this.CreateThreadAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PersistentAgentThread)result), result);
         }
 
         /// <summary>
@@ -102,7 +102,7 @@ namespace Azure.AI.Agents.Persistent
             {
                 Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
 
-                using HttpMessage message = CreateGetThreadRequest(threadId, context);
+                using HttpMessage message = this.CreateGetThreadRequest(threadId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -134,7 +134,7 @@ namespace Azure.AI.Agents.Persistent
             {
                 Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
 
-                using HttpMessage message = CreateGetThreadRequest(threadId, context);
+                using HttpMessage message = this.CreateGetThreadRequest(threadId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -154,8 +154,8 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
 
-            Response result = GetThread(threadId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentThread)result, result);
+            Response result = this.GetThread(threadId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PersistentAgentThread)result), result);
         }
 
         /// <summary> Gets information about an existing thread. </summary>
@@ -168,8 +168,8 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
 
-            Response result = await GetThreadAsync(threadId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentThread)result, result);
+            Response result = await this.GetThreadAsync(threadId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PersistentAgentThread)result), result);
         }
 
         /// <summary>
@@ -196,7 +196,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateThreadRequest(threadId, content, context);
+                using HttpMessage message = this.CreateUpdateThreadRequest(threadId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -230,7 +230,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateThreadRequest(threadId, content, context);
+                using HttpMessage message = this.CreateUpdateThreadRequest(threadId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -256,9 +256,9 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
 
-            UpdateThreadContent spreadModel = new UpdateThreadContent(toolResources, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = UpdateThread(threadId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentThread)result, result);
+            UpdateThreadContent spreadModel = new UpdateThreadContent(toolResources, (metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            Response result = this.UpdateThread(threadId, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PersistentAgentThread)result), result);
         }
 
         /// <summary> Modifies an existing thread. </summary>
@@ -277,9 +277,9 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
 
-            UpdateThreadContent spreadModel = new UpdateThreadContent(toolResources, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = await UpdateThreadAsync(threadId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentThread)result, result);
+            UpdateThreadContent spreadModel = new UpdateThreadContent(toolResources, (metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            Response result = await this.UpdateThreadAsync(threadId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PersistentAgentThread)result), result);
         }
 
         /// <summary>
@@ -300,7 +300,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteThreadRequest(threadId, context);
+                using HttpMessage message = this.CreateInternalDeleteThreadRequest(threadId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -328,7 +328,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteThreadRequest(threadId, context);
+                using HttpMessage message = this.CreateInternalDeleteThreadRequest(threadId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -344,8 +344,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<ThreadDeletionStatus> InternalDeleteThread(string threadId, CancellationToken cancellationToken = default)
         {
-            Response result = InternalDeleteThread(threadId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThreadDeletionStatus)result, result);
+            Response result = this.InternalDeleteThread(threadId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ThreadDeletionStatus)result), result);
         }
 
         /// <summary> Deletes an existing thread. </summary>
@@ -354,8 +354,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<ThreadDeletionStatus>> InternalDeleteThreadAsync(string threadId, CancellationToken cancellationToken = default)
         {
-            Response result = await InternalDeleteThreadAsync(threadId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThreadDeletionStatus)result, result);
+            Response result = await this.InternalDeleteThreadAsync(threadId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ThreadDeletionStatus)result), result);
         }
     }
 }

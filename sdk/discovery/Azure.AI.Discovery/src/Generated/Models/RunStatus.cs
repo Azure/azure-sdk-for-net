@@ -66,18 +66,18 @@ namespace Azure.AI.Discovery
 
         /// <summary> Converts a string to a <see cref="RunStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RunStatus?(string value) => value == null ? (RunStatus?)null : new RunStatus(value);
+        public static implicit operator RunStatus?(string value) => (value == null) ? ((RunStatus?)null) : new RunStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is RunStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is RunStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(RunStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

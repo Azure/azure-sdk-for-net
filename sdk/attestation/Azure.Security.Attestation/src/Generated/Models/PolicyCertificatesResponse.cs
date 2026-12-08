@@ -15,12 +15,12 @@ namespace Azure.Security.Attestation
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PolicyCertificatesResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Attestation.PolicyCertificatesResponse"/>. </summary>
         internal PolicyCertificatesResponse()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="PolicyCertificatesResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Attestation.PolicyCertificatesResponse"/>. </summary>
         /// <param name="token">
         /// An RFC7519 JSON Web Token structure containing a PolicyCertificatesResults
         /// object which contains the certificates used to validate policy changes

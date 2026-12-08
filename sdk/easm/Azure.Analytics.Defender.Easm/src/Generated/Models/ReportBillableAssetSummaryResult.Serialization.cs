@@ -20,47 +20,47 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ReportBillableAssetSummaryResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ReportBillableAssetSummaryResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ReportBillableAssetSummaryResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeReportBillableAssetSummaryResult(document.RootElement, options);
+                        return Easm.ReportBillableAssetSummaryResult.DeserializeReportBillableAssetSummaryResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ReportBillableAssetSummaryResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Easm.ReportBillableAssetSummaryResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ReportBillableAssetSummaryResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ReportBillableAssetSummaryResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsDefenderEasmContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ReportBillableAssetSummaryResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Easm.ReportBillableAssetSummaryResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ReportBillableAssetSummaryResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ReportBillableAssetSummaryResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ReportBillableAssetSummaryResult IPersistableModel<ReportBillableAssetSummaryResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ReportBillableAssetSummaryResult IPersistableModel<ReportBillableAssetSummaryResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ReportBillableAssetSummaryResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ReportBillableAssetSummaryResult"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Easm.ReportBillableAssetSummaryResult"/> from. </param>
         public static explicit operator ReportBillableAssetSummaryResult(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeReportBillableAssetSummaryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Easm.ReportBillableAssetSummaryResult.DeserializeReportBillableAssetSummaryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -68,7 +68,7 @@ namespace Azure.Analytics.Defender.Easm
         void IJsonModel<ReportBillableAssetSummaryResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -76,10 +76,10 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ReportBillableAssetSummaryResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ReportBillableAssetSummaryResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ReportBillableAssetSummaryResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Easm.ReportBillableAssetSummaryResult)} does not support writing '{format}' format.");
             }
             if (Optional.IsCollectionDefined(AssetSummaries))
             {
@@ -87,11 +87,11 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ReportBillableAssetSnapshotResult item in AssetSummaries)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ReportBillableAssetSnapshotResult>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -110,26 +110,26 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ReportBillableAssetSummaryResult IJsonModel<ReportBillableAssetSummaryResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ReportBillableAssetSummaryResult IJsonModel<ReportBillableAssetSummaryResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ReportBillableAssetSummaryResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ReportBillableAssetSummaryResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ReportBillableAssetSummaryResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ReportBillableAssetSummaryResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Easm.ReportBillableAssetSummaryResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeReportBillableAssetSummaryResult(document.RootElement, options);
+            return Easm.ReportBillableAssetSummaryResult.DeserializeReportBillableAssetSummaryResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ReportBillableAssetSummaryResult DeserializeReportBillableAssetSummaryResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -139,7 +139,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 if (prop.NameEquals("assetSummaries"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -151,12 +151,12 @@ namespace Azure.Analytics.Defender.Easm
                     assetSummaries = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ReportBillableAssetSummaryResult(assetSummaries ?? new ChangeTrackingList<ReportBillableAssetSnapshotResult>(), additionalBinaryDataProperties);
+            return new ReportBillableAssetSummaryResult((assetSummaries ?? new ChangeTrackingList<ReportBillableAssetSnapshotResult>()), additionalBinaryDataProperties);
         }
     }
 }

@@ -27,8 +27,8 @@ namespace Encode.Duration._Property
 
         string IPersistableModel<FloatMillisecondsDurationProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="floatMillisecondsDurationProperty"> The <see cref="FloatMillisecondsDurationProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(FloatMillisecondsDurationProperty floatMillisecondsDurationProperty) => throw null;
+        /// <param name="floatMillisecondsDurationProperty"> The <see cref="_Property.FloatMillisecondsDurationProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(FloatMillisecondsDurationProperty floatMillisecondsDurationProperty) => throw null;
 
         public static explicit operator FloatMillisecondsDurationProperty(Response response) => throw null;
 

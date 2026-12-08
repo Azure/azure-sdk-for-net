@@ -12,7 +12,7 @@ namespace Azure.Communication.Messages
 {
     /// <summary>
     /// The message content object used to create interactive messages components.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ActionGroupContent"/>, <see cref="ButtonSetContent"/>, <see cref="DocumentMessageContent"/>, <see cref="ImageMessageContent"/>, <see cref="LinkContent"/>, <see cref="TextMessageContent"/>, and <see cref="VideoMessageContent"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.ActionGroupContent"/>, <see cref="Azure.Communication.Messages.ButtonSetContent"/>, <see cref="Azure.Communication.Messages.DocumentMessageContent"/>, <see cref="Azure.Communication.Messages.ImageMessageContent"/>, <see cref="Azure.Communication.Messages.LinkContent"/>, <see cref="Azure.Communication.Messages.TextMessageContent"/>, and <see cref="Azure.Communication.Messages.VideoMessageContent"/>.
     /// </summary>
     public abstract partial class MessageContent
     {

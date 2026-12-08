@@ -17,14 +17,14 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="UserDefinedRole"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.UserDefinedRole"/>. </summary>
         /// <param name="role"> User defined role. </param>
         internal UserDefinedRole(IEnumerable<LedgerRole> role)
         {
             Role = role.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="UserDefinedRole"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.UserDefinedRole"/>. </summary>
         /// <param name="role"> User defined role. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal UserDefinedRole(IList<LedgerRole> role, IDictionary<string, BinaryData> additionalBinaryDataProperties)

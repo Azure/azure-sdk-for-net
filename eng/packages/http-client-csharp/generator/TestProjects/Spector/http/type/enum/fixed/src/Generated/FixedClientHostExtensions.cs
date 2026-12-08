@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type._Enum.Fixed
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class FixedClientHostExtensions
     {
         public static IClientBuilder AddFixedClient(this IHostApplicationBuilder host, string sectionName) => throw null;

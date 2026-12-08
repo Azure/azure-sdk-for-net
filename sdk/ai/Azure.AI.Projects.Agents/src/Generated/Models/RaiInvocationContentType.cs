@@ -48,18 +48,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="RaiInvocationContentType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RaiInvocationContentType?(string value) => value == null ? (RaiInvocationContentType?)null : new RaiInvocationContentType(value);
+        public static implicit operator RaiInvocationContentType?(string value) => (value == null) ? ((RaiInvocationContentType?)null) : new RaiInvocationContentType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is RaiInvocationContentType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is RaiInvocationContentType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(RaiInvocationContentType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

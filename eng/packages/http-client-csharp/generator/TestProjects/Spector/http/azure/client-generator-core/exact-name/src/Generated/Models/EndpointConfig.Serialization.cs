@@ -27,8 +27,8 @@ namespace Specs.Azure.ClientGenerator.Core.ExactName._EnumValue
 
         string IPersistableModel<EndpointConfig>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="endpointConfig"> The <see cref="EndpointConfig"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(EndpointConfig endpointConfig) => throw null;
+        /// <param name="endpointConfig"> The <see cref="_EnumValue.EndpointConfig"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(EndpointConfig endpointConfig) => throw null;
 
         public static explicit operator EndpointConfig(Response response) => throw null;
 

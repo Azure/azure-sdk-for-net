@@ -16,7 +16,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AtlasTypesDef"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasTypesDef"/>. </summary>
         public AtlasTypesDef()
         {
             BusinessMetadataDefs = new ChangeTrackingList<AtlasBusinessMetadataDef>();
@@ -28,7 +28,7 @@ namespace Azure.Analytics.Purview.DataMap
             TermTemplateDefs = new ChangeTrackingList<TermTemplateDef>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AtlasTypesDef"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasTypesDef"/>. </summary>
         /// <param name="businessMetadataDefs"> businessMetadataDefs. </param>
         /// <param name="classificationDefs"> An array of classification definitions. </param>
         /// <param name="entityDefs"> An array of entity definitions. </param>

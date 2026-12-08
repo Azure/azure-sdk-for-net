@@ -9,13 +9,13 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A specific version of a skill. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class SkillVersion
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SkillVersion"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.SkillVersion"/>. </summary>
         /// <param name="id"> The unique identifier of the skill version. </param>
         /// <param name="skillId"> The identifier of the parent skill. </param>
         /// <param name="name"> The name of the skill version. </param>
@@ -32,7 +32,7 @@ namespace Azure.AI.Projects.Agents
             CreatedAt = createdAt;
         }
 
-        /// <summary> Initializes a new instance of <see cref="SkillVersion"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.SkillVersion"/>. </summary>
         /// <param name="id"> The unique identifier of the skill version. </param>
         /// <param name="skillId"> The identifier of the parent skill. </param>
         /// <param name="name"> The name of the skill version. </param>

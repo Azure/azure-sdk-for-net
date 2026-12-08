@@ -17,7 +17,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PlanetaryComputerOperation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.PlanetaryComputerOperation"/>. </summary>
         /// <param name="id"> Operation id. </param>
         /// <param name="status"> Operation status. </param>
         /// <param name="kind"> Operation type. </param>
@@ -33,7 +33,7 @@ namespace Azure.Analytics.PlanetaryComputer
             AdditionalInformation = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PlanetaryComputerOperation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.PlanetaryComputerOperation"/>. </summary>
         /// <param name="id"> Operation id. </param>
         /// <param name="status"> Operation status. </param>
         /// <param name="kind"> Operation type. </param>

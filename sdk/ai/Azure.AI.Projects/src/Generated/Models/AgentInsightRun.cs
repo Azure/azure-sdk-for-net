@@ -9,18 +9,18 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> A long-running run that analyzes one agent's traces and updates that agent's insights. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class AgentInsightRun
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentInsightRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AgentInsightRun"/>. </summary>
         internal AgentInsightRun()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AgentInsightRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AgentInsightRun"/>. </summary>
         /// <param name="id"> Server-assigned unique identifier. </param>
         /// <param name="inputs"> Caller-supplied inputs. </param>
         /// <param name="result"> Result produced on success. </param>

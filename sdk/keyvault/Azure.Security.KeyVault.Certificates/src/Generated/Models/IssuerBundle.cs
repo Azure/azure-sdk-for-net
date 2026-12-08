@@ -15,12 +15,12 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="IssuerBundle"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.IssuerBundle"/>. </summary>
         internal IssuerBundle()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="IssuerBundle"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.IssuerBundle"/>. </summary>
         /// <param name="id"> Identifier for the issuer object. </param>
         /// <param name="provider"> The issuer provider. </param>
         /// <param name="credentials"> The credentials to be used for the issuer. </param>

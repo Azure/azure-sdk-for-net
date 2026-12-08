@@ -10,8 +10,8 @@ using Azure.AI.Projects.Memory;
 namespace Azure.AI.Projects
 {
     /// <summary> A memory item containing a procedure extracted from conversations. </summary>
-    [Experimental("AAIP001")]
-    public partial class ProceduralMemoryItem : MemoryItem
+    [ExperimentalAttribute("AAIP001")]
+    public partial class ProceduralMemoryItem : Memory.MemoryItem
     {
         /// <summary> Initializes a new instance of <see cref="ProceduralMemoryItem"/>. </summary>
         /// <param name="memoryId"> The unique ID of the memory item. </param>

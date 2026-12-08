@@ -27,8 +27,8 @@ namespace Encode.Datetime
 
         string IPersistableModel<UnixTimestampArrayDatetimeProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="unixTimestampArrayDatetimeProperty"> The <see cref="UnixTimestampArrayDatetimeProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(UnixTimestampArrayDatetimeProperty unixTimestampArrayDatetimeProperty) => throw null;
+        /// <param name="unixTimestampArrayDatetimeProperty"> The <see cref="Datetime.UnixTimestampArrayDatetimeProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(UnixTimestampArrayDatetimeProperty unixTimestampArrayDatetimeProperty) => throw null;
 
         public static explicit operator UnixTimestampArrayDatetimeProperty(Response response) => throw null;
 

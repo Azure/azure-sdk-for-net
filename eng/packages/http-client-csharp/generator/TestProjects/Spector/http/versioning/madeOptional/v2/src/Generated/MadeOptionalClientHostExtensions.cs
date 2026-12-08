@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Versioning.MadeOptional
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class MadeOptionalClientHostExtensions
     {
         public static IClientBuilder AddMadeOptionalClient(this IHostApplicationBuilder host, string sectionName) => throw null;

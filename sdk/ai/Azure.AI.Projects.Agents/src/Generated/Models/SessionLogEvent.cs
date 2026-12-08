@@ -29,7 +29,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SessionLogEvent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.SessionLogEvent"/>. </summary>
         /// <param name="event"> The SSE event type. Currently `log`, but additional event types may be added in the future. Clients should ignore unrecognized event types. </param>
         /// <param name="data"> The event payload as plain text. Currently JSON-formatted but the schema is not contractual and may change. </param>
         internal SessionLogEvent(SessionLogEventKind @event, string data)
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Agents
             Data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="SessionLogEvent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.SessionLogEvent"/>. </summary>
         /// <param name="event"> The SSE event type. Currently `log`, but additional event types may be added in the future. Clients should ignore unrecognized event types. </param>
         /// <param name="data"> The event payload as plain text. Currently JSON-formatted but the schema is not contractual and may change. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

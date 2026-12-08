@@ -17,14 +17,14 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ListKnowledgeSourceFileIngestionOperationsResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListKnowledgeSourceFileIngestionOperationsResult"/>. </summary>
         /// <param name="value"> The operations in this page. </param>
         internal ListKnowledgeSourceFileIngestionOperationsResult(IEnumerable<KnowledgeSourceFileIngestionInfo> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListKnowledgeSourceFileIngestionOperationsResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListKnowledgeSourceFileIngestionOperationsResult"/>. </summary>
         /// <param name="value"> The operations in this page. </param>
         /// <param name="odataNextLink"> The absolute URL for the next page, if any. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

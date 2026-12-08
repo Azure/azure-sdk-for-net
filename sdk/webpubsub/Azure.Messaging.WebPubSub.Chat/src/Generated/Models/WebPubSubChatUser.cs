@@ -14,14 +14,14 @@ namespace Azure.Messaging.WebPubSub.Chat
     /// <summary>
     /// Represents a user profile in the chat system. This is a discriminated base type;
     /// concrete payloads are selected by the `kind` field (e.g. `HumanChatUser`).
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="WebPubSubHumanChatUser"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Messaging.WebPubSub.Chat.WebPubSubHumanChatUser"/>.
     /// </summary>
     public abstract partial class WebPubSubChatUser
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatUser"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatUser"/>. </summary>
         /// <param name="kind"> The kind of user. </param>
         /// <param name="nickname"> User's display nickname. </param>
         private protected WebPubSubChatUser(WebPubSubChatUserKind kind, string nickname)
@@ -30,7 +30,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Nickname = nickname;
         }
 
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatUser"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatUser"/>. </summary>
         /// <param name="kind"> The kind of user. </param>
         /// <param name="id"> User identifier. </param>
         /// <param name="nickname"> User's display nickname. </param>

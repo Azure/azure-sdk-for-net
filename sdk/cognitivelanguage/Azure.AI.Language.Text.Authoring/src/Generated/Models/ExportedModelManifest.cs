@@ -17,14 +17,14 @@ namespace Azure.AI.Language.Text.Authoring
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ExportedModelManifest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ExportedModelManifest"/>. </summary>
         /// <param name="modelFiles"> The model files belonging to this model. </param>
         internal ExportedModelManifest(IEnumerable<TextAuthoringModelFile> modelFiles)
         {
             ModelFiles = modelFiles.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ExportedModelManifest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ExportedModelManifest"/>. </summary>
         /// <param name="modelFiles"> The model files belonging to this model. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal ExportedModelManifest(IList<TextAuthoringModelFile> modelFiles, IDictionary<string, BinaryData> additionalBinaryDataProperties)

@@ -27,8 +27,8 @@ namespace Payload.Xml
 
         string IPersistableModel<SimpleModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="simpleModel"> The <see cref="SimpleModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SimpleModel simpleModel) => throw null;
+        /// <param name="simpleModel"> The <see cref="Xml.SimpleModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(SimpleModel simpleModel) => throw null;
 
         public static explicit operator SimpleModel(Response response) => throw null;
 

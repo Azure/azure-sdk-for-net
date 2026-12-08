@@ -17,14 +17,14 @@ namespace Azure.Search.Documents.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="GraphQueryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.GraphQueryResult"/>. </summary>
         internal GraphQueryResult()
         {
             Value = new ChangeTrackingList<GraphQueryRow>();
             Diagnostics = new ChangeTrackingList<GraphQueryDiagnostic>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="GraphQueryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.GraphQueryResult"/>. </summary>
         /// <param name="count"> Number of projected rows in this response, not the size of an unbounded graph population. </param>
         /// <param name="value"> Query projection rows. planOnly returns an empty collection. </param>
         /// <param name="statistics"> Execution statistics, when requested and available. </param>

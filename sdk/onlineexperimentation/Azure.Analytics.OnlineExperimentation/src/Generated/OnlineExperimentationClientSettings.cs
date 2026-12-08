@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Analytics.OnlineExperimentation
 {
     /// <summary> Represents the settings used to configure a <see cref="OnlineExperimentationClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class OnlineExperimentationClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>
@@ -28,12 +28,12 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             if (Uri.TryCreate(section["Endpoint"], UriKind.Absolute, out Uri endpoint))
             {
-                Endpoint = endpoint;
+                this.Endpoint = endpoint;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new OnlineExperimentationClientOptions(optionsSection);
+                this.Options = new OnlineExperimentationClientOptions(optionsSection);
             }
         }
     }

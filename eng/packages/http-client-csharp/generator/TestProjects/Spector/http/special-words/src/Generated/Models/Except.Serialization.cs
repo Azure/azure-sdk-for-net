@@ -26,8 +26,8 @@ namespace SpecialWords._Models
 
         string IPersistableModel<Except>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="except"> The <see cref="Except"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Except except) => throw null;
+        /// <param name="except"> The <see cref="Except"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Except except) => throw null;
 
         void IJsonModel<Except>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

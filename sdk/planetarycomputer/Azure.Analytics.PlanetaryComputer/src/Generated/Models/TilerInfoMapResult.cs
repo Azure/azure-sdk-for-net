@@ -17,13 +17,13 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TilerInfoMapResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TilerInfoMapResult"/>. </summary>
         internal TilerInfoMapResult()
         {
             _additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TilerInfoMapResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TilerInfoMapResult"/>. </summary>
         /// <param name="additionalProperties"></param>
         internal TilerInfoMapResult(IReadOnlyDictionary<string, BinaryData> additionalProperties)
         {

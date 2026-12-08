@@ -9,20 +9,20 @@ using System.Linq;
 
 namespace Azure.AI.Projects.Evaluation
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class PagedSchedule
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedSchedule"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.PagedSchedule"/>. </summary>
         /// <param name="value"> The Schedule items on this page. </param>
         internal PagedSchedule(IEnumerable<ProjectsSchedule> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedSchedule"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.PagedSchedule"/>. </summary>
         /// <param name="value"> The Schedule items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

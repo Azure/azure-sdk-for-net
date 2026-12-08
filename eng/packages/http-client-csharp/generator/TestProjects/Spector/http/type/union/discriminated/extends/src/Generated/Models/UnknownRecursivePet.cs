@@ -10,8 +10,8 @@ using System.Collections.Generic;
 
 namespace _Type.Union.Discriminated.Extends._Recursive
 {
-    internal partial class UnknownRecursivePet : RecursivePet
+    internal partial class UnknownRecursivePet : _Recursive.RecursivePet
     {
-        internal UnknownRecursivePet(string kind, string name, RecursivePet friend, IList<RecursivePet> friends, IDictionary<string, RecursivePet> lookup, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind ?? "unknown", name, friend, friends, lookup, additionalBinaryDataProperties) => throw null;
+        internal UnknownRecursivePet(string kind, string name, RecursivePet friend, IList<RecursivePet> friends, IDictionary<string, RecursivePet> lookup, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind ?? "unknown"), name, friend, friends, lookup, additionalBinaryDataProperties) => throw null;
     }
 }

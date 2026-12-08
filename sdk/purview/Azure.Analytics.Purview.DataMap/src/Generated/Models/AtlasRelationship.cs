@@ -17,13 +17,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AtlasRelationship"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasRelationship"/>. </summary>
         public AtlasRelationship()
         {
             Attributes = new ChangeTrackingDictionary<string, BinaryData>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AtlasRelationship"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasRelationship"/>. </summary>
         /// <param name="attributes"> The attributes of the struct. </param>
         /// <param name="typeName"> The name of the type. </param>
         /// <param name="lastModifiedTS"> ETag for concurrency control. </param>

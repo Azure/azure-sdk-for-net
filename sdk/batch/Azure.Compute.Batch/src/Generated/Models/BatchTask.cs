@@ -27,7 +27,7 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchTask"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchTask"/>. </summary>
         public BatchTask()
         {
             ResourceFiles = new ChangeTrackingList<ResourceFile>();
@@ -36,7 +36,7 @@ namespace Azure.Compute.Batch
             ApplicationPackageReferences = new ChangeTrackingList<BatchApplicationPackageReference>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchTask"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchTask"/>. </summary>
         /// <param name="id"> A string that uniquely identifies the Task within the Job. The ID can contain any combination of alphanumeric characters including hyphens and underscores, and cannot contain more than 64 characters. </param>
         /// <param name="displayName"> A display name for the Task. The display name need not be unique and can contain any Unicode characters up to a maximum length of 1024. </param>
         /// <param name="uri"> The URL of the Task. </param>

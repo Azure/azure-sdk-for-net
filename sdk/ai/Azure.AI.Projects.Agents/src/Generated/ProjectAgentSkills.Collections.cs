@@ -65,7 +65,7 @@ namespace Azure.AI.Projects.Agents
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = GetNextResponse(message);
+                    ClientResult result = this.GetNextResponse(message);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultSkillVersion)result).LastId;
@@ -162,7 +162,7 @@ namespace Azure.AI.Projects.Agents
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultSkillVersion)result).LastId;
@@ -208,7 +208,7 @@ namespace Azure.AI.Projects.Agents
             }
         }
 
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetSkillVersionsCollectionResultOfT : CollectionResult<SkillVersion>
         {
             private readonly ProjectAgentSkills _client;
@@ -260,7 +260,7 @@ namespace Azure.AI.Projects.Agents
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = GetNextResponse(message);
+                    ClientResult result = this.GetNextResponse(message);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultSkillVersion)result).LastId;
@@ -314,7 +314,7 @@ namespace Azure.AI.Projects.Agents
             }
         }
 
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetSkillVersionsAsyncCollectionResultOfT : AsyncCollectionResult<SkillVersion>
         {
             private readonly ProjectAgentSkills _client;
@@ -366,7 +366,7 @@ namespace Azure.AI.Projects.Agents
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultSkillVersion)result).LastId;

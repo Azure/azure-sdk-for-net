@@ -17,7 +17,7 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TestProfileRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.TestProfileRun"/>. </summary>
         public TestProfileRun()
         {
             ErrorDetails = new ChangeTrackingList<ErrorDetails>();
@@ -25,7 +25,7 @@ namespace Azure.Developer.LoadTesting
             Recommendations = new ChangeTrackingList<TestProfileRunRecommendation>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TestProfileRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.TestProfileRun"/>. </summary>
         /// <param name="testProfileRunId"> Unique identifier for the test profile run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
         /// <param name="displayName"> Display name for the test profile run. </param>
         /// <param name="description"> The test profile run description. </param>

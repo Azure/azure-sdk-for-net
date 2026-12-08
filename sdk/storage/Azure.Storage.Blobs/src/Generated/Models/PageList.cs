@@ -13,14 +13,14 @@ namespace Azure.Storage.Blobs.Models
     /// <summary> The result of the Get Pages API. </summary>
     internal partial class PageList
     {
-        /// <summary> Initializes a new instance of <see cref="PageList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PageList"/>. </summary>
         internal PageList()
         {
             PageRange = new ChangeTrackingList<PageRange>();
             ClearRange = new ChangeTrackingList<ClearRange>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PageList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PageList"/>. </summary>
         /// <param name="pageRange"> The page ranges. </param>
         /// <param name="clearRange"> The clear ranges. </param>
         /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. Use this value in the next request to continue the listing operation. </param>

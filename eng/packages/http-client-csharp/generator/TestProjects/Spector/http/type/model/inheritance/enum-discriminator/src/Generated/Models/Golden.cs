@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace _Type.Model.Inheritance.EnumDiscriminator
 {
-    public partial class Golden : Dog
+    public partial class Golden : EnumDiscriminator.Dog
     {
         public Golden(int weight) : base(DogKind.Golden, weight) => throw null;
 

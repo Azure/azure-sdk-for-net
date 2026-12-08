@@ -11,13 +11,13 @@ using Azure.AI.Projects.Memory;
 namespace Azure.AI.Projects
 {
     /// <summary> The response data for a requested list of items. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class AgentsPagedResultMemoryItem
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentsPagedResultMemoryItem"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AgentsPagedResultMemoryItem"/>. </summary>
         /// <param name="data"> The requested list of items. </param>
         /// <param name="hasMore"> A value indicating whether there are additional values available not captured in this list. </param>
         internal AgentsPagedResultMemoryItem(IEnumerable<MemoryItem> data, bool hasMore)
@@ -26,7 +26,7 @@ namespace Azure.AI.Projects
             HasMore = hasMore;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AgentsPagedResultMemoryItem"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AgentsPagedResultMemoryItem"/>. </summary>
         /// <param name="data"> The requested list of items. </param>
         /// <param name="firstId"> The first ID represented in this list. </param>
         /// <param name="lastId"> The last ID represented in this list. </param>

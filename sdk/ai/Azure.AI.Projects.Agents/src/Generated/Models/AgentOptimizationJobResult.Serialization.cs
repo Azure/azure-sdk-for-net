@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
     /// <summary> Partial or terminal result produced by an agent optimization job. </summary>
     public partial class AgentOptimizationJobResult : IJsonModel<AgentOptimizationJobResult>
     {
-        /// <summary> Initializes a new instance of <see cref="AgentOptimizationJobResult"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentOptimizationJobResult"/> for deserialization. </summary>
         internal AgentOptimizationJobResult()
         {
         }
@@ -22,48 +22,48 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentOptimizationJobResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationJobResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationJobResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAgentOptimizationJobResult(document.RootElement, options);
+                        return Agents.AgentOptimizationJobResult.DeserializeAgentOptimizationJobResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AgentOptimizationJobResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Agents.AgentOptimizationJobResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationJobResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationJobResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsAgentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AgentOptimizationJobResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Agents.AgentOptimizationJobResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AgentOptimizationJobResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AgentOptimizationJobResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentOptimizationJobResult IPersistableModel<AgentOptimizationJobResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AgentOptimizationJobResult IPersistableModel<AgentOptimizationJobResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AgentOptimizationJobResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentOptimizationJobResult"/> from. </param>
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="Agents.AgentOptimizationJobResult"/> from. </param>
         public static explicit operator AgentOptimizationJobResult(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAgentOptimizationJobResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Agents.AgentOptimizationJobResult.DeserializeAgentOptimizationJobResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -71,7 +71,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<AgentOptimizationJobResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -79,28 +79,28 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationJobResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationJobResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AgentOptimizationJobResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Agents.AgentOptimizationJobResult)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(CandidateSummary))
             {
                 writer.WritePropertyName("candidate_summary"u8);
-                writer.WriteObjectValue(CandidateSummary, options);
+                writer.WriteObjectValue<AgentOptimizationResultCandidateSummary>(CandidateSummary, options);
             }
             writer.WritePropertyName("token_usage"u8);
             writer.WriteStartArray();
             foreach (AgentOptimizationJobTokenUsage item in TokenUsage)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<AgentOptimizationJobTokenUsage>(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("latency_metrics"u8);
             writer.WriteStartArray();
             foreach (AgentOptimizationJobLatency item in LatencyMetrics)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<AgentOptimizationJobLatency>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(TerminationReason))
@@ -108,7 +108,7 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("termination_reason"u8);
                 writer.WriteStringValue(TerminationReason.Value.ToString());
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -127,26 +127,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentOptimizationJobResult IJsonModel<AgentOptimizationJobResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AgentOptimizationJobResult IJsonModel<AgentOptimizationJobResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentOptimizationJobResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationJobResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationJobResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AgentOptimizationJobResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Agents.AgentOptimizationJobResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAgentOptimizationJobResult(document.RootElement, options);
+            return Agents.AgentOptimizationJobResult.DeserializeAgentOptimizationJobResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AgentOptimizationJobResult DeserializeAgentOptimizationJobResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -159,7 +159,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("candidate_summary"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -188,19 +188,19 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("termination_reason"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     terminationReason = new AgentOptimizationTerminationReason(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AgentOptimizationJobResult(candidateSummary, tokenUsage ?? new ChangeTrackingList<AgentOptimizationJobTokenUsage>(), latencyMetrics ?? new ChangeTrackingList<AgentOptimizationJobLatency>(), terminationReason, additionalBinaryDataProperties);
+            return new AgentOptimizationJobResult(candidateSummary, (tokenUsage ?? new ChangeTrackingList<AgentOptimizationJobTokenUsage>()), (latencyMetrics ?? new ChangeTrackingList<AgentOptimizationJobLatency>()), terminationReason, additionalBinaryDataProperties);
         }
     }
 }

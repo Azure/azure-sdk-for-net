@@ -27,8 +27,8 @@ namespace Encode.Datetime
 
         string IPersistableModel<Rfc7231DatetimeProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="rfc7231DatetimeProperty"> The <see cref="Rfc7231DatetimeProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Rfc7231DatetimeProperty rfc7231DatetimeProperty) => throw null;
+        /// <param name="rfc7231DatetimeProperty"> The <see cref="Datetime.Rfc7231DatetimeProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Rfc7231DatetimeProperty rfc7231DatetimeProperty) => throw null;
 
         public static explicit operator Rfc7231DatetimeProperty(Response response) => throw null;
 

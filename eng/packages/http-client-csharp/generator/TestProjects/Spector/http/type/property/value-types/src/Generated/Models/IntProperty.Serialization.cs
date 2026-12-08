@@ -27,8 +27,8 @@ namespace _Type.Property.ValueTypes
 
         string IPersistableModel<IntProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="intProperty"> The <see cref="IntProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(IntProperty intProperty) => throw null;
+        /// <param name="intProperty"> The <see cref="ValueTypes.IntProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(IntProperty intProperty) => throw null;
 
         public static explicit operator IntProperty(Response response) => throw null;
 

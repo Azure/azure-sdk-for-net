@@ -20,7 +20,7 @@ namespace Azure.Storage.Blobs.Models
     /// <summary> List of signed identifiers. </summary>
     internal partial class BlobSignedIdentifiers : IPersistableModel<BlobSignedIdentifiers>, IXmlSerializable
     {
-        /// <summary> Initializes a new instance of <see cref="BlobSignedIdentifiers"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BlobSignedIdentifiers"/> for deserialization. </summary>
         internal BlobSignedIdentifiers()
         {
         }
@@ -29,23 +29,23 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BlobSignedIdentifiers PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobSignedIdentifiers>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobSignedIdentifiers>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeBlobSignedIdentifiers(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return Models.BlobSignedIdentifiers.DeserializeBlobSignedIdentifiers(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(BlobSignedIdentifiers)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.BlobSignedIdentifiers)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobSignedIdentifiers>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobSignedIdentifiers>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -53,36 +53,36 @@ namespace Azure.Storage.Blobs.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "SignedIdentifiers");
+                            this.WriteXml(writer, options, "SignedIdentifiers");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
-                    throw new FormatException($"The model {nameof(BlobSignedIdentifiers)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.BlobSignedIdentifiers)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BlobSignedIdentifiers>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BlobSignedIdentifiers>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BlobSignedIdentifiers IPersistableModel<BlobSignedIdentifiers>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        BlobSignedIdentifiers IPersistableModel<BlobSignedIdentifiers>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<BlobSignedIdentifiers>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
 
-        /// <param name="blobSignedIdentifiers"> The <see cref="BlobSignedIdentifiers"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(BlobSignedIdentifiers blobSignedIdentifiers)
+        /// <param name="blobSignedIdentifiers"> The <see cref="Models.BlobSignedIdentifiers"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(BlobSignedIdentifiers blobSignedIdentifiers)
         {
-            if (blobSignedIdentifiers == null)
+            if ((blobSignedIdentifiers == null))
             {
                 return null;
             }
@@ -91,16 +91,16 @@ namespace Azure.Storage.Blobs.Models
             return content;
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlobSignedIdentifiers"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.BlobSignedIdentifiers"/> from. </param>
         public static explicit operator BlobSignedIdentifiers(Response response)
         {
             using Stream stream = response.ContentStream;
-            if (stream == null)
+            if ((stream == null))
             {
                 return default;
             }
 
-            return DeserializeBlobSignedIdentifiers(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+            return Models.BlobSignedIdentifiers.DeserializeBlobSignedIdentifiers(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -108,14 +108,14 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -125,16 +125,16 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobSignedIdentifiers>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobSignedIdentifiers>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
-                throw new FormatException($"The model {nameof(BlobSignedIdentifiers)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.BlobSignedIdentifiers)} does not support writing '{format}' format.");
             }
 
             foreach (BlobSignedIdentifier item in Items)
             {
                 writer.WriteStartElement("SignedIdentifier");
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<BlobSignedIdentifier>(item, options);
                 writer.WriteEndElement();
             }
         }
@@ -143,7 +143,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static BlobSignedIdentifiers DeserializeBlobSignedIdentifiers(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -153,17 +153,17 @@ namespace Azure.Storage.Blobs.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "SignedIdentifier")
+                if ((localName == "SignedIdentifier"))
                 {
                     items.Add(BlobSignedIdentifier.DeserializeBlobSignedIdentifier(child, options));
                     continue;
                 }
             }
-            return new BlobSignedIdentifiers(items ?? new ChangeTrackingList<BlobSignedIdentifier>());
+            return new BlobSignedIdentifiers((items ?? new ChangeTrackingList<BlobSignedIdentifier>()));
         }
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

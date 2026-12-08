@@ -17,13 +17,13 @@ namespace Azure.Search.Documents.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="IndexDocumentsResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.IndexDocumentsResult"/>. </summary>
         internal IndexDocumentsResult()
         {
             Results = new ChangeTrackingList<IndexingResult>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="IndexDocumentsResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.IndexDocumentsResult"/>. </summary>
         /// <param name="results"> The list of status information for each document in the indexing request. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal IndexDocumentsResult(IReadOnlyList<IndexingResult> results, IDictionary<string, BinaryData> additionalBinaryDataProperties)

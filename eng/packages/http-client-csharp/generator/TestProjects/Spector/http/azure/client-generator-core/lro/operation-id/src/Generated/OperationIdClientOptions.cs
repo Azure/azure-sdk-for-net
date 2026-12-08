@@ -13,11 +13,11 @@ namespace Specs.Azure.ClientGenerator.Core.Lro.OperationId
 {
     public partial class OperationIdClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2022_12_01_Preview;
+        private const global::Specs.Azure.ClientGenerator.Core.Lro.OperationId.OperationIdClientOptions.ServiceVersion LatestVersion = global::Specs.Azure.ClientGenerator.Core.Lro.OperationId.OperationIdClientOptions.ServiceVersion.V2022_12_01_Preview;
 
-        public OperationIdClientOptions(ServiceVersion version = LatestVersion) => throw null;
+        public OperationIdClientOptions(global::Specs.Azure.ClientGenerator.Core.Lro.OperationId.OperationIdClientOptions.ServiceVersion version = LatestVersion) => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal OperationIdClientOptions(IConfigurationSection section) : base(section, null) => throw null;
 
         public enum ServiceVersion

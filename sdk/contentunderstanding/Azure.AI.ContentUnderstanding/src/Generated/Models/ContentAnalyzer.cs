@@ -17,7 +17,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ContentAnalyzer"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentUnderstanding.ContentAnalyzer"/>. </summary>
         public ContentAnalyzer()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
@@ -26,7 +26,7 @@ namespace Azure.AI.ContentUnderstanding
             Models = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ContentAnalyzer"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentUnderstanding.ContentAnalyzer"/>. </summary>
         /// <param name="analyzerId"> The unique identifier of the analyzer. </param>
         /// <param name="description"> A description of the analyzer. </param>
         /// <param name="tags"> Tags associated with the analyzer. </param>

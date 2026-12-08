@@ -27,8 +27,8 @@ namespace _Type.Property.ValueTypes
 
         string IPersistableModel<DictionaryStringProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="dictionaryStringProperty"> The <see cref="DictionaryStringProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(DictionaryStringProperty dictionaryStringProperty) => throw null;
+        /// <param name="dictionaryStringProperty"> The <see cref="ValueTypes.DictionaryStringProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(DictionaryStringProperty dictionaryStringProperty) => throw null;
 
         public static explicit operator DictionaryStringProperty(Response response) => throw null;
 

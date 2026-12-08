@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Analytics.PlanetaryComputer
 {
     /// <summary> Managed Identity ingestion source. </summary>
-    public partial class ManagedIdentityIngestionSource : IngestionSource
+    public partial class ManagedIdentityIngestionSource : PlanetaryComputer.IngestionSource
     {
         /// <summary> Initializes a new instance of <see cref="ManagedIdentityIngestionSource"/>. </summary>
         /// <param name="connectionInfo"> Managed identity connection information. </param>

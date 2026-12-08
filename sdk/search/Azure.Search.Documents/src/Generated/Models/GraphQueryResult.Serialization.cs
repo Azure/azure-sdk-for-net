@@ -21,47 +21,47 @@ namespace Azure.Search.Documents.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual GraphQueryResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GraphQueryResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<GraphQueryResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeGraphQueryResult(document.RootElement, options);
+                        return Models.GraphQueryResult.DeserializeGraphQueryResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(GraphQueryResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.GraphQueryResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GraphQueryResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<GraphQueryResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureSearchDocumentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(GraphQueryResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.GraphQueryResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<GraphQueryResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<GraphQueryResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GraphQueryResult IPersistableModel<GraphQueryResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        GraphQueryResult IPersistableModel<GraphQueryResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<GraphQueryResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="GraphQueryResult"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.GraphQueryResult"/> from. </param>
         public static explicit operator GraphQueryResult(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeGraphQueryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Models.GraphQueryResult.DeserializeGraphQueryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -69,7 +69,7 @@ namespace Azure.Search.Documents.Models
         void IJsonModel<GraphQueryResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -77,52 +77,52 @@ namespace Azure.Search.Documents.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GraphQueryResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<GraphQueryResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(GraphQueryResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.GraphQueryResult)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(Count))
+            if (((options.Format != "W") && Optional.IsDefined(Count)))
             {
                 writer.WritePropertyName("@odata.count"u8);
                 writer.WriteNumberValue(Count.Value);
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
                 foreach (GraphQueryRow item in Value)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<GraphQueryRow>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(Statistics))
+            if (((options.Format != "W") && Optional.IsDefined(Statistics)))
             {
                 writer.WritePropertyName("@search.graphStats"u8);
-                writer.WriteObjectValue(Statistics, options);
+                writer.WriteObjectValue<GraphQueryStatistics>(Statistics, options);
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(Diagnostics))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(Diagnostics)))
             {
                 writer.WritePropertyName("@search.graphDiagnostics"u8);
                 writer.WriteStartArray();
                 foreach (GraphQueryDiagnostic item in Diagnostics)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<GraphQueryDiagnostic>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(Explain))
+            if (((options.Format != "W") && Optional.IsDefined(Explain)))
             {
                 writer.WritePropertyName("@search.graphExplain"u8);
-                writer.WriteObjectValue(Explain, options);
+                writer.WriteObjectValue<GraphQueryExplain>(Explain, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(ProvenanceDocuments))
+            if (((options.Format != "W") && Optional.IsDefined(ProvenanceDocuments)))
             {
                 writer.WritePropertyName("@search.graphProvenanceDocuments"u8);
-                writer.WriteObjectValue(ProvenanceDocuments, options);
+                writer.WriteObjectValue<GraphQueryProvenanceDocuments>(ProvenanceDocuments, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -141,26 +141,26 @@ namespace Azure.Search.Documents.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GraphQueryResult IJsonModel<GraphQueryResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        GraphQueryResult IJsonModel<GraphQueryResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual GraphQueryResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GraphQueryResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<GraphQueryResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(GraphQueryResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.GraphQueryResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeGraphQueryResult(document.RootElement, options);
+            return Models.GraphQueryResult.DeserializeGraphQueryResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static GraphQueryResult DeserializeGraphQueryResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -175,7 +175,7 @@ namespace Azure.Search.Documents.Models
             {
                 if (prop.NameEquals("@odata.count"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -194,7 +194,7 @@ namespace Azure.Search.Documents.Models
                 }
                 if (prop.NameEquals("@search.graphStats"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -203,7 +203,7 @@ namespace Azure.Search.Documents.Models
                 }
                 if (prop.NameEquals("@search.graphDiagnostics"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -217,7 +217,7 @@ namespace Azure.Search.Documents.Models
                 }
                 if (prop.NameEquals("@search.graphExplain"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -226,23 +226,23 @@ namespace Azure.Search.Documents.Models
                 }
                 if (prop.NameEquals("@search.graphProvenanceDocuments"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     provenanceDocuments = GraphQueryProvenanceDocuments.DeserializeGraphQueryProvenanceDocuments(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new GraphQueryResult(
                 count,
-                value ?? new ChangeTrackingList<GraphQueryRow>(),
+                (value ?? new ChangeTrackingList<GraphQueryRow>()),
                 statistics,
-                diagnostics ?? new ChangeTrackingList<GraphQueryDiagnostic>(),
+                (diagnostics ?? new ChangeTrackingList<GraphQueryDiagnostic>()),
                 explain,
                 provenanceDocuments,
                 additionalBinaryDataProperties);

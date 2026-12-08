@@ -15,13 +15,13 @@ namespace Azure.Security.Attestation
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="JsonWebKeySet"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Attestation.JsonWebKeySet"/>. </summary>
         internal JsonWebKeySet()
         {
             Keys = new ChangeTrackingList<JsonWebKey>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="JsonWebKeySet"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Attestation.JsonWebKeySet"/>. </summary>
         /// <param name="keys">
         /// The value of the "keys" parameter is an array of JWK values.  By
         /// default, the order of the JWK values within the array does not imply

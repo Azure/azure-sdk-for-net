@@ -47,7 +47,7 @@ namespace Azure.Analytics.Defender.Easm
             options ??= new EasmClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -70,7 +70,7 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <summary> Initializes a new instance of EasmClient from a <see cref="EasmClientSettings"/>. </summary>
         /// <param name="settings"> The settings for EasmClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public EasmClient(EasmClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -102,7 +102,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAssetResources(string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context)
         {
-            return new GetAssetResourcesCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetAssetResourcesCollectionResult(
                 this,
                 filter,
                 @orderby,
@@ -137,7 +137,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAssetResourcesAsync(string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context)
         {
-            return new GetAssetResourcesAsyncCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetAssetResourcesAsyncCollectionResult(
                 this,
                 filter,
                 @orderby,
@@ -164,7 +164,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<AssetResource> GetAssetResources(string filter = default, string @orderby = default, int? skip = default, int? maxPageSize = default, string mark = default, AssetResponseType? responseType = default, IEnumerable<string> responseIncludes = default, bool? recentOnly = default, CancellationToken cancellationToken = default)
         {
-            return new GetAssetResourcesCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetAssetResourcesCollectionResultOfT(
                 this,
                 filter,
                 @orderby,
@@ -191,7 +191,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<AssetResource> GetAssetResourcesAsync(string filter = default, string @orderby = default, int? skip = default, int? maxPageSize = default, string mark = default, AssetResponseType? responseType = default, IEnumerable<string> responseIncludes = default, bool? recentOnly = default, CancellationToken cancellationToken = default)
         {
-            return new GetAssetResourcesAsyncCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetAssetResourcesAsyncCollectionResultOfT(
                 this,
                 filter,
                 @orderby,
@@ -229,7 +229,7 @@ namespace Azure.Analytics.Defender.Easm
                 Argument.AssertNotNullOrEmpty(filter, nameof(filter));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateAssetsRequest(filter, content, context);
+                using HttpMessage message = this.CreateUpdateAssetsRequest(filter, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -263,7 +263,7 @@ namespace Azure.Analytics.Defender.Easm
                 Argument.AssertNotNullOrEmpty(filter, nameof(filter));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateAssetsRequest(filter, content, context);
+                using HttpMessage message = this.CreateUpdateAssetsRequest(filter, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -285,8 +285,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(filter, nameof(filter));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateAssets(filter, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = this.UpdateAssets(filter, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary> Update labels on assets matching the provided filter. </summary>
@@ -301,8 +301,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(filter, nameof(filter));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateAssetsAsync(filter, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await this.UpdateAssetsAsync(filter, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary>
@@ -327,7 +327,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-                using HttpMessage message = CreateGetAssetResourceRequest(assetId, context);
+                using HttpMessage message = this.CreateGetAssetResourceRequest(assetId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -359,7 +359,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-                using HttpMessage message = CreateGetAssetResourceRequest(assetId, context);
+                using HttpMessage message = this.CreateGetAssetResourceRequest(assetId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -379,8 +379,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-            Response result = GetAssetResource(assetId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AssetResource)result, result);
+            Response result = this.GetAssetResource(assetId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AssetResource)result), result);
         }
 
         /// <summary> Retrieve an asset by assetId. </summary>
@@ -393,8 +393,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-            Response result = await GetAssetResourceAsync(assetId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AssetResource)result, result);
+            Response result = await this.GetAssetResourceAsync(assetId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AssetResource)result), result);
         }
 
         /// <summary>
@@ -420,7 +420,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetAssetsExportRequest(content, filter, @orderby, context);
+                using HttpMessage message = this.CreateGetAssetsExportRequest(content, filter, @orderby, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -453,7 +453,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetAssetsExportRequest(content, filter, @orderby, context);
+                using HttpMessage message = this.CreateGetAssetsExportRequest(content, filter, @orderby, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -474,8 +474,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetAssetsExport(body, filter, @orderby, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = this.GetAssetsExport(body, filter, @orderby, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary> Export a list of assets for the provided search parameters. </summary>
@@ -489,8 +489,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetAssetsExportAsync(body, filter, @orderby, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await this.GetAssetsExportAsync(body, filter, @orderby, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary>
@@ -519,7 +519,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-                using HttpMessage message = CreateGetObservationsRequest(assetId, filter, @orderby, skip, maxpagesize, context);
+                using HttpMessage message = this.CreateGetObservationsRequest(assetId, filter, @orderby, skip, maxpagesize, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -555,7 +555,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-                using HttpMessage message = CreateGetObservationsRequest(assetId, filter, @orderby, skip, maxpagesize, context);
+                using HttpMessage message = this.CreateGetObservationsRequest(assetId, filter, @orderby, skip, maxpagesize, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -579,8 +579,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-            Response result = GetObservations(assetId, filter, @orderby, skip, maxpagesize, cancellationToken.ToRequestContext());
-            return Response.FromValue((ObservationPageResult)result, result);
+            Response result = this.GetObservations(assetId, filter, @orderby, skip, maxpagesize, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ObservationPageResult)result), result);
         }
 
         /// <summary> Retrieve observations on an asset. </summary>
@@ -597,8 +597,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-            Response result = await GetObservationsAsync(assetId, filter, @orderby, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ObservationPageResult)result, result);
+            Response result = await this.GetObservationsAsync(assetId, filter, @orderby, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ObservationPageResult)result), result);
         }
 
         /// <summary>
@@ -620,7 +620,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            return new GetDeltaDetailsCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDeltaDetailsCollectionResult(
                 this,
                 content,
                 skip,
@@ -648,7 +648,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            return new GetDeltaDetailsAsyncCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDeltaDetailsAsyncCollectionResult(
                 this,
                 content,
                 skip,
@@ -668,7 +668,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return new GetDeltaDetailsCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDeltaDetailsCollectionResultOfT(
                 this,
                 body,
                 skip,
@@ -688,7 +688,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return new GetDeltaDetailsAsyncCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDeltaDetailsAsyncCollectionResultOfT(
                 this,
                 body,
                 skip,
@@ -718,7 +718,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetDeltaSummaryRequest(content, context);
+                using HttpMessage message = this.CreateGetDeltaSummaryRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -749,7 +749,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetDeltaSummaryRequest(content, context);
+                using HttpMessage message = this.CreateGetDeltaSummaryRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -768,8 +768,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetDeltaSummary(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeltaSummaryResult)result, result);
+            Response result = this.GetDeltaSummary(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DeltaSummaryResult)result), result);
         }
 
         /// <summary> Retrieve a list of deltas with overall summary changes for the provided time range. </summary>
@@ -781,8 +781,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetDeltaSummaryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeltaSummaryResult)result, result);
+            Response result = await this.GetDeltaSummaryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DeltaSummaryResult)result), result);
         }
 
         /// <summary>
@@ -800,7 +800,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetDataConnections(int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetDataConnectionsCollectionResult(this, skip, maxPageSize, context, "EasmClient.GetDataConnections");
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDataConnectionsCollectionResult(this, skip, maxPageSize, context, "EasmClient.GetDataConnections");
         }
 
         /// <summary>
@@ -818,7 +818,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetDataConnectionsAsync(int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetDataConnectionsAsyncCollectionResult(this, skip, maxPageSize, context, "EasmClient.GetDataConnections");
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDataConnectionsAsyncCollectionResult(this, skip, maxPageSize, context, "EasmClient.GetDataConnections");
         }
 
         /// <summary> Retrieve a list of data connections. </summary>
@@ -828,7 +828,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DataConnection> GetDataConnections(int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDataConnectionsCollectionResultOfT(this, skip, maxPageSize, cancellationToken.ToRequestContext(), "EasmClient.GetDataConnections");
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDataConnectionsCollectionResultOfT(this, skip, maxPageSize, cancellationToken.ToRequestContext(), "EasmClient.GetDataConnections");
         }
 
         /// <summary> Retrieve a list of data connections. </summary>
@@ -838,7 +838,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DataConnection> GetDataConnectionsAsync(int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDataConnectionsAsyncCollectionResultOfT(this, skip, maxPageSize, cancellationToken.ToRequestContext(), "EasmClient.GetDataConnections");
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDataConnectionsAsyncCollectionResultOfT(this, skip, maxPageSize, cancellationToken.ToRequestContext(), "EasmClient.GetDataConnections");
         }
 
         /// <summary>
@@ -862,7 +862,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateValidateDataConnectionRequest(content, context);
+                using HttpMessage message = this.CreateValidateDataConnectionRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -893,7 +893,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateValidateDataConnectionRequest(content, context);
+                using HttpMessage message = this.CreateValidateDataConnectionRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -912,8 +912,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ValidateDataConnection(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ValidateResult)result, result);
+            Response result = this.ValidateDataConnection(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ValidateResult)result), result);
         }
 
         /// <summary> Validate a data connection with a given dataConnectionName. </summary>
@@ -925,8 +925,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ValidateDataConnectionAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ValidateResult)result, result);
+            Response result = await this.ValidateDataConnectionAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ValidateResult)result), result);
         }
 
         /// <summary>
@@ -951,7 +951,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
 
-                using HttpMessage message = CreateGetDataConnectionRequest(dataConnectionName, context);
+                using HttpMessage message = this.CreateGetDataConnectionRequest(dataConnectionName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -983,7 +983,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
 
-                using HttpMessage message = CreateGetDataConnectionRequest(dataConnectionName, context);
+                using HttpMessage message = this.CreateGetDataConnectionRequest(dataConnectionName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1003,8 +1003,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
 
-            Response result = GetDataConnection(dataConnectionName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DataConnection)result, result);
+            Response result = this.GetDataConnection(dataConnectionName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DataConnection)result), result);
         }
 
         /// <summary> Retrieve a data connection with a given dataConnectionName. </summary>
@@ -1017,8 +1017,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
 
-            Response result = await GetDataConnectionAsync(dataConnectionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DataConnection)result, result);
+            Response result = await this.GetDataConnectionAsync(dataConnectionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DataConnection)result), result);
         }
 
         /// <summary>
@@ -1045,7 +1045,7 @@ namespace Azure.Analytics.Defender.Easm
                 Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceDataConnectionRequest(dataConnectionName, content, context);
+                using HttpMessage message = this.CreateCreateOrReplaceDataConnectionRequest(dataConnectionName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1079,7 +1079,7 @@ namespace Azure.Analytics.Defender.Easm
                 Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceDataConnectionRequest(dataConnectionName, content, context);
+                using HttpMessage message = this.CreateCreateOrReplaceDataConnectionRequest(dataConnectionName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1101,8 +1101,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateOrReplaceDataConnection(dataConnectionName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DataConnection)result, result);
+            Response result = this.CreateOrReplaceDataConnection(dataConnectionName, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DataConnection)result), result);
         }
 
         /// <summary> Create or replace a data connection with a given dataConnectionName. </summary>
@@ -1117,8 +1117,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateOrReplaceDataConnectionAsync(dataConnectionName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DataConnection)result, result);
+            Response result = await this.CreateOrReplaceDataConnectionAsync(dataConnectionName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DataConnection)result), result);
         }
 
         /// <summary>
@@ -1143,7 +1143,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
 
-                using HttpMessage message = CreateDeleteDataConnectionRequest(dataConnectionName, context);
+                using HttpMessage message = this.CreateDeleteDataConnectionRequest(dataConnectionName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1175,7 +1175,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
 
-                using HttpMessage message = CreateDeleteDataConnectionRequest(dataConnectionName, context);
+                using HttpMessage message = this.CreateDeleteDataConnectionRequest(dataConnectionName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1195,7 +1195,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
 
-            return DeleteDataConnection(dataConnectionName, cancellationToken.ToRequestContext());
+            return this.DeleteDataConnection(dataConnectionName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a data connection with a given dataConnectionName. </summary>
@@ -1208,7 +1208,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
 
-            return await DeleteDataConnectionAsync(dataConnectionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteDataConnectionAsync(dataConnectionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1227,7 +1227,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetDiscoveryGroups(string filter, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetDiscoveryGroupsCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryGroupsCollectionResult(
                 this,
                 filter,
                 skip,
@@ -1252,7 +1252,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetDiscoveryGroupsAsync(string filter, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetDiscoveryGroupsAsyncCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryGroupsAsyncCollectionResult(
                 this,
                 filter,
                 skip,
@@ -1269,7 +1269,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DiscoveryGroup> GetDiscoveryGroups(string filter = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDiscoveryGroupsCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryGroupsCollectionResultOfT(
                 this,
                 filter,
                 skip,
@@ -1286,7 +1286,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DiscoveryGroup> GetDiscoveryGroupsAsync(string filter = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDiscoveryGroupsAsyncCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryGroupsAsyncCollectionResultOfT(
                 this,
                 filter,
                 skip,
@@ -1316,7 +1316,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateValidateDiscoveryGroupRequest(content, context);
+                using HttpMessage message = this.CreateValidateDiscoveryGroupRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1347,7 +1347,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateValidateDiscoveryGroupRequest(content, context);
+                using HttpMessage message = this.CreateValidateDiscoveryGroupRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1366,8 +1366,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ValidateDiscoveryGroup(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ValidateResult)result, result);
+            Response result = this.ValidateDiscoveryGroup(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ValidateResult)result), result);
         }
 
         /// <summary> Validate a discovery group with a given groupName. </summary>
@@ -1379,8 +1379,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ValidateDiscoveryGroupAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ValidateResult)result, result);
+            Response result = await this.ValidateDiscoveryGroupAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ValidateResult)result), result);
         }
 
         /// <summary>
@@ -1405,7 +1405,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-                using HttpMessage message = CreateGetDiscoveryGroupRequest(groupName, context);
+                using HttpMessage message = this.CreateGetDiscoveryGroupRequest(groupName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1437,7 +1437,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-                using HttpMessage message = CreateGetDiscoveryGroupRequest(groupName, context);
+                using HttpMessage message = this.CreateGetDiscoveryGroupRequest(groupName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1457,8 +1457,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-            Response result = GetDiscoveryGroup(groupName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryGroup)result, result);
+            Response result = this.GetDiscoveryGroup(groupName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DiscoveryGroup)result), result);
         }
 
         /// <summary> Retrieve a discovery group with a given groupName. </summary>
@@ -1471,8 +1471,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-            Response result = await GetDiscoveryGroupAsync(groupName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryGroup)result, result);
+            Response result = await this.GetDiscoveryGroupAsync(groupName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DiscoveryGroup)result), result);
         }
 
         /// <summary>
@@ -1497,7 +1497,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-                using HttpMessage message = CreateDeleteDiscoGroupRequest(groupName, context);
+                using HttpMessage message = this.CreateDeleteDiscoGroupRequest(groupName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1529,7 +1529,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-                using HttpMessage message = CreateDeleteDiscoGroupRequest(groupName, context);
+                using HttpMessage message = this.CreateDeleteDiscoGroupRequest(groupName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1549,7 +1549,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-            return DeleteDiscoGroup(groupName, cancellationToken.ToRequestContext());
+            return this.DeleteDiscoGroup(groupName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a discovery group with a given discovery group name. </summary>
@@ -1562,7 +1562,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-            return await DeleteDiscoGroupAsync(groupName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteDiscoGroupAsync(groupName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1589,7 +1589,7 @@ namespace Azure.Analytics.Defender.Easm
                 Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceDiscoveryGroupRequest(groupName, content, context);
+                using HttpMessage message = this.CreateCreateOrReplaceDiscoveryGroupRequest(groupName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1623,7 +1623,7 @@ namespace Azure.Analytics.Defender.Easm
                 Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceDiscoveryGroupRequest(groupName, content, context);
+                using HttpMessage message = this.CreateCreateOrReplaceDiscoveryGroupRequest(groupName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1645,8 +1645,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateOrReplaceDiscoveryGroup(groupName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryGroup)result, result);
+            Response result = this.CreateOrReplaceDiscoveryGroup(groupName, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DiscoveryGroup)result), result);
         }
 
         /// <summary> Create a discovery group with a given groupName. </summary>
@@ -1661,8 +1661,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateOrReplaceDiscoveryGroupAsync(groupName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryGroup)result, result);
+            Response result = await this.CreateOrReplaceDiscoveryGroupAsync(groupName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DiscoveryGroup)result), result);
         }
 
         /// <summary>
@@ -1687,7 +1687,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-                using HttpMessage message = CreateRunDiscoveryGroupRequest(groupName, context);
+                using HttpMessage message = this.CreateRunDiscoveryGroupRequest(groupName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1719,7 +1719,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-                using HttpMessage message = CreateRunDiscoveryGroupRequest(groupName, context);
+                using HttpMessage message = this.CreateRunDiscoveryGroupRequest(groupName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1739,7 +1739,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-            return RunDiscoveryGroup(groupName, cancellationToken.ToRequestContext());
+            return this.RunDiscoveryGroup(groupName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Run a discovery group with a given groupName. </summary>
@@ -1752,7 +1752,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-            return await RunDiscoveryGroupAsync(groupName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RunDiscoveryGroupAsync(groupName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1776,7 +1776,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-            return new GetDiscoveryGroupRunsCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryGroupRunsCollectionResult(
                 this,
                 groupName,
                 filter,
@@ -1807,7 +1807,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-            return new GetDiscoveryGroupRunsAsyncCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryGroupRunsAsyncCollectionResult(
                 this,
                 groupName,
                 filter,
@@ -1830,7 +1830,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-            return new GetDiscoveryGroupRunsCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryGroupRunsCollectionResultOfT(
                 this,
                 groupName,
                 filter,
@@ -1853,7 +1853,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
-            return new GetDiscoveryGroupRunsAsyncCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryGroupRunsAsyncCollectionResultOfT(
                 this,
                 groupName,
                 filter,
@@ -1884,7 +1884,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetAssetChainSummaryRequest(content, context);
+                using HttpMessage message = this.CreateGetAssetChainSummaryRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1915,7 +1915,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetAssetChainSummaryRequest(content, context);
+                using HttpMessage message = this.CreateGetAssetChainSummaryRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1934,8 +1934,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetAssetChainSummary(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AssetChainSummaryResult)result, result);
+            Response result = this.GetAssetChainSummary(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AssetChainSummaryResult)result), result);
         }
 
         /// <summary> Retrieve an asset chain summary. </summary>
@@ -1947,8 +1947,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetAssetChainSummaryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AssetChainSummaryResult)result, result);
+            Response result = await this.GetAssetChainSummaryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AssetChainSummaryResult)result), result);
         }
 
         /// <summary>
@@ -1972,7 +1972,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDismissAssetChainRequest(content, context);
+                using HttpMessage message = this.CreateDismissAssetChainRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2003,7 +2003,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDismissAssetChainRequest(content, context);
+                using HttpMessage message = this.CreateDismissAssetChainRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2022,8 +2022,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = DismissAssetChain(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = this.DismissAssetChain(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary> Dismiss discovery chain for a given asset chain source. </summary>
@@ -2035,8 +2035,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await DismissAssetChainAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await this.DismissAssetChainAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary>
@@ -2055,7 +2055,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetDiscoveryTemplates(string filter, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetDiscoveryTemplatesCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryTemplatesCollectionResult(
                 this,
                 filter,
                 skip,
@@ -2080,7 +2080,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetDiscoveryTemplatesAsync(string filter, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetDiscoveryTemplatesAsyncCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryTemplatesAsyncCollectionResult(
                 this,
                 filter,
                 skip,
@@ -2097,7 +2097,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DiscoveryTemplate> GetDiscoveryTemplates(string filter = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDiscoveryTemplatesCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryTemplatesCollectionResultOfT(
                 this,
                 filter,
                 skip,
@@ -2114,7 +2114,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DiscoveryTemplate> GetDiscoveryTemplatesAsync(string filter = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDiscoveryTemplatesAsyncCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetDiscoveryTemplatesAsyncCollectionResultOfT(
                 this,
                 filter,
                 skip,
@@ -2145,7 +2145,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(templateId, nameof(templateId));
 
-                using HttpMessage message = CreateGetDiscoveryTemplateRequest(templateId, context);
+                using HttpMessage message = this.CreateGetDiscoveryTemplateRequest(templateId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2177,7 +2177,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(templateId, nameof(templateId));
 
-                using HttpMessage message = CreateGetDiscoveryTemplateRequest(templateId, context);
+                using HttpMessage message = this.CreateGetDiscoveryTemplateRequest(templateId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2197,8 +2197,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(templateId, nameof(templateId));
 
-            Response result = GetDiscoveryTemplate(templateId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTemplate)result, result);
+            Response result = this.GetDiscoveryTemplate(templateId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DiscoveryTemplate)result), result);
         }
 
         /// <summary> Retrieve a disco template with a given templateId. </summary>
@@ -2211,8 +2211,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(templateId, nameof(templateId));
 
-            Response result = await GetDiscoveryTemplateAsync(templateId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTemplate)result, result);
+            Response result = await this.GetDiscoveryTemplateAsync(templateId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DiscoveryTemplate)result), result);
         }
 
         /// <summary>
@@ -2232,7 +2232,7 @@ namespace Azure.Analytics.Defender.Easm
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBillableRequest(context);
+                using HttpMessage message = this.CreateGetBillableRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2259,7 +2259,7 @@ namespace Azure.Analytics.Defender.Easm
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBillableRequest(context);
+                using HttpMessage message = this.CreateGetBillableRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2274,8 +2274,8 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ReportBillableAssetSummaryResult> GetBillable(CancellationToken cancellationToken = default)
         {
-            Response result = GetBillable(cancellationToken.ToRequestContext());
-            return Response.FromValue((ReportBillableAssetSummaryResult)result, result);
+            Response result = this.GetBillable(cancellationToken.ToRequestContext());
+            return Response.FromValue(((ReportBillableAssetSummaryResult)result), result);
         }
 
         /// <summary> Get billable assets summary for the workspace. </summary>
@@ -2283,8 +2283,8 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ReportBillableAssetSummaryResult>> GetBillableAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetBillableAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReportBillableAssetSummaryResult)result, result);
+            Response result = await this.GetBillableAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ReportBillableAssetSummaryResult)result), result);
         }
 
         /// <summary>
@@ -2308,7 +2308,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetSnapshotRequest(content, context);
+                using HttpMessage message = this.CreateGetSnapshotRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2339,7 +2339,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetSnapshotRequest(content, context);
+                using HttpMessage message = this.CreateGetSnapshotRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2358,8 +2358,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetSnapshot(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ReportAssetSnapshotResult)result, result);
+            Response result = this.GetSnapshot(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ReportAssetSnapshotResult)result), result);
         }
 
         /// <summary> Get the most recent snapshot of asset summary values for the snapshot request. </summary>
@@ -2371,8 +2371,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetSnapshotAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReportAssetSnapshotResult)result, result);
+            Response result = await this.GetSnapshotAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ReportAssetSnapshotResult)result), result);
         }
 
         /// <summary>
@@ -2396,7 +2396,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetSummaryRequest(content, context);
+                using HttpMessage message = this.CreateGetSummaryRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2427,7 +2427,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetSummaryRequest(content, context);
+                using HttpMessage message = this.CreateGetSummaryRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2446,8 +2446,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetSummary(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ReportAssetSummaryResult)result, result);
+            Response result = this.GetSummary(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ReportAssetSummaryResult)result), result);
         }
 
         /// <summary> Get asset summary details for the summary request. </summary>
@@ -2459,8 +2459,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetSummaryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReportAssetSummaryResult)result, result);
+            Response result = await this.GetSummaryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ReportAssetSummaryResult)result), result);
         }
 
         /// <summary>
@@ -2484,7 +2484,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetSnapshotExportRequest(content, context);
+                using HttpMessage message = this.CreateGetSnapshotExportRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2515,7 +2515,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetSnapshotExportRequest(content, context);
+                using HttpMessage message = this.CreateGetSnapshotExportRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2534,8 +2534,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetSnapshotExport(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = this.GetSnapshotExport(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary> Get the most recent snapshot of asset summary values for the snapshot request exported to a file. </summary>
@@ -2547,8 +2547,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetSnapshotExportAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await this.GetSnapshotExportAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary>
@@ -2567,7 +2567,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetSavedFilters(string filter, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetSavedFiltersCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetSavedFiltersCollectionResult(
                 this,
                 filter,
                 skip,
@@ -2592,7 +2592,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetSavedFiltersAsync(string filter, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetSavedFiltersAsyncCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetSavedFiltersAsyncCollectionResult(
                 this,
                 filter,
                 skip,
@@ -2609,7 +2609,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<SavedFilter> GetSavedFilters(string filter = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetSavedFiltersCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetSavedFiltersCollectionResultOfT(
                 this,
                 filter,
                 skip,
@@ -2626,7 +2626,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<SavedFilter> GetSavedFiltersAsync(string filter = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetSavedFiltersAsyncCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetSavedFiltersAsyncCollectionResultOfT(
                 this,
                 filter,
                 skip,
@@ -2657,7 +2657,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
 
-                using HttpMessage message = CreateGetSavedFilterRequest(filterName, context);
+                using HttpMessage message = this.CreateGetSavedFilterRequest(filterName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2689,7 +2689,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
 
-                using HttpMessage message = CreateGetSavedFilterRequest(filterName, context);
+                using HttpMessage message = this.CreateGetSavedFilterRequest(filterName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2709,8 +2709,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
 
-            Response result = GetSavedFilter(filterName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SavedFilter)result, result);
+            Response result = this.GetSavedFilter(filterName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SavedFilter)result), result);
         }
 
         /// <summary> Retrieve a saved filter by filterName. </summary>
@@ -2723,8 +2723,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
 
-            Response result = await GetSavedFilterAsync(filterName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SavedFilter)result, result);
+            Response result = await this.GetSavedFilterAsync(filterName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SavedFilter)result), result);
         }
 
         /// <summary>
@@ -2751,7 +2751,7 @@ namespace Azure.Analytics.Defender.Easm
                 Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceSavedFilterRequest(filterName, content, context);
+                using HttpMessage message = this.CreateCreateOrReplaceSavedFilterRequest(filterName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2785,7 +2785,7 @@ namespace Azure.Analytics.Defender.Easm
                 Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplaceSavedFilterRequest(filterName, content, context);
+                using HttpMessage message = this.CreateCreateOrReplaceSavedFilterRequest(filterName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2807,8 +2807,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateOrReplaceSavedFilter(filterName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((SavedFilter)result, result);
+            Response result = this.CreateOrReplaceSavedFilter(filterName, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SavedFilter)result), result);
         }
 
         /// <summary> Create or replace a saved filter with a given filterName. </summary>
@@ -2823,8 +2823,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateOrReplaceSavedFilterAsync(filterName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SavedFilter)result, result);
+            Response result = await this.CreateOrReplaceSavedFilterAsync(filterName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SavedFilter)result), result);
         }
 
         /// <summary>
@@ -2849,7 +2849,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
 
-                using HttpMessage message = CreateDeleteSavedFilterRequest(filterName, context);
+                using HttpMessage message = this.CreateDeleteSavedFilterRequest(filterName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2881,7 +2881,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
 
-                using HttpMessage message = CreateDeleteSavedFilterRequest(filterName, context);
+                using HttpMessage message = this.CreateDeleteSavedFilterRequest(filterName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2901,7 +2901,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
 
-            return DeleteSavedFilter(filterName, cancellationToken.ToRequestContext());
+            return this.DeleteSavedFilter(filterName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a saved filter with a given filterName. </summary>
@@ -2914,7 +2914,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
 
-            return await DeleteSavedFilterAsync(filterName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteSavedFilterAsync(filterName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2934,7 +2934,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetTasks(string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetTasksCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetTasksCollectionResult(
                 this,
                 filter,
                 @orderby,
@@ -2961,7 +2961,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetTasksAsync(string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetTasksAsyncCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetTasksAsyncCollectionResult(
                 this,
                 filter,
                 @orderby,
@@ -2980,7 +2980,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<TaskResource> GetTasks(string filter = default, string @orderby = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetTasksCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetTasksCollectionResultOfT(
                 this,
                 filter,
                 @orderby,
@@ -2999,7 +2999,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<TaskResource> GetTasksAsync(string filter = default, string @orderby = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetTasksAsyncCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetTasksAsyncCollectionResultOfT(
                 this,
                 filter,
                 @orderby,
@@ -3031,7 +3031,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateGetTaskRequest(taskId, context);
+                using HttpMessage message = this.CreateGetTaskRequest(taskId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3063,7 +3063,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateGetTaskRequest(taskId, context);
+                using HttpMessage message = this.CreateGetTaskRequest(taskId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3083,8 +3083,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            Response result = GetTask(taskId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = this.GetTask(taskId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary> Retrieve a task by taskId. </summary>
@@ -3097,8 +3097,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            Response result = await GetTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await this.GetTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary>
@@ -3123,7 +3123,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateCancelTaskRequest(taskId, context);
+                using HttpMessage message = this.CreateCancelTaskRequest(taskId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3155,7 +3155,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateCancelTaskRequest(taskId, context);
+                using HttpMessage message = this.CreateCancelTaskRequest(taskId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3175,8 +3175,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            Response result = CancelTask(taskId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = this.CancelTask(taskId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary> Cancel a task by taskId. </summary>
@@ -3189,8 +3189,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            Response result = await CancelTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await this.CancelTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary>
@@ -3215,7 +3215,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateRunTaskRequest(taskId, context);
+                using HttpMessage message = this.CreateRunTaskRequest(taskId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3247,7 +3247,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateRunTaskRequest(taskId, context);
+                using HttpMessage message = this.CreateRunTaskRequest(taskId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3267,8 +3267,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            Response result = RunTask(taskId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = this.RunTask(taskId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary> Run a task by taskId. </summary>
@@ -3281,8 +3281,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            Response result = await RunTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await this.RunTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary>
@@ -3307,7 +3307,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateDownloadTaskRequest(taskId, context);
+                using HttpMessage message = this.CreateDownloadTaskRequest(taskId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3339,7 +3339,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-                using HttpMessage message = CreateDownloadTaskRequest(taskId, context);
+                using HttpMessage message = this.CreateDownloadTaskRequest(taskId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3359,8 +3359,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            Response result = DownloadTask(taskId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = this.DownloadTask(taskId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary> Download a task. </summary>
@@ -3373,8 +3373,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            Response result = await DownloadTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await this.DownloadTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TaskResource)result), result);
         }
 
         /// <summary>
@@ -3390,7 +3390,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetCisaCves(RequestContext context)
         {
-            return new GetCisaCvesCollectionResult(this, context, "EasmClient.GetCisaCves");
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetCisaCvesCollectionResult(this, context, "EasmClient.GetCisaCves");
         }
 
         /// <summary>
@@ -3406,7 +3406,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetCisaCvesAsync(RequestContext context)
         {
-            return new GetCisaCvesAsyncCollectionResult(this, context, "EasmClient.GetCisaCves");
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetCisaCvesAsyncCollectionResult(this, context, "EasmClient.GetCisaCves");
         }
 
         /// <summary> Retrieve a list of CisaCves for the provided search parameters. </summary>
@@ -3414,7 +3414,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<CisaCveResult> GetCisaCves(CancellationToken cancellationToken = default)
         {
-            return new GetCisaCvesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "EasmClient.GetCisaCves");
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetCisaCvesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "EasmClient.GetCisaCves");
         }
 
         /// <summary> Retrieve a list of CisaCves for the provided search parameters. </summary>
@@ -3422,7 +3422,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<CisaCveResult> GetCisaCvesAsync(CancellationToken cancellationToken = default)
         {
-            return new GetCisaCvesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "EasmClient.GetCisaCves");
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetCisaCvesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "EasmClient.GetCisaCves");
         }
 
         /// <summary>
@@ -3447,7 +3447,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(cveId, nameof(cveId));
 
-                using HttpMessage message = CreateGetCisaCveRequest(cveId, context);
+                using HttpMessage message = this.CreateGetCisaCveRequest(cveId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3479,7 +3479,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(cveId, nameof(cveId));
 
-                using HttpMessage message = CreateGetCisaCveRequest(cveId, context);
+                using HttpMessage message = this.CreateGetCisaCveRequest(cveId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3499,8 +3499,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(cveId, nameof(cveId));
 
-            Response result = GetCisaCve(cveId, cancellationToken.ToRequestContext());
-            return Response.FromValue((CisaCveResult)result, result);
+            Response result = this.GetCisaCve(cveId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CisaCveResult)result), result);
         }
 
         /// <summary> Retrieve details of CisaCve by cveId. </summary>
@@ -3513,8 +3513,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(cveId, nameof(cveId));
 
-            Response result = await GetCisaCveAsync(cveId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CisaCveResult)result, result);
+            Response result = await this.GetCisaCveAsync(cveId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CisaCveResult)result), result);
         }
 
         /// <summary>
@@ -3533,7 +3533,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetPolicies(string filter, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetPoliciesCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetPoliciesCollectionResult(
                 this,
                 filter,
                 skip,
@@ -3558,7 +3558,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetPoliciesAsync(string filter, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetPoliciesAsyncCollectionResult(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetPoliciesAsyncCollectionResult(
                 this,
                 filter,
                 skip,
@@ -3575,7 +3575,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<EasmPolicy> GetPolicies(string filter = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetPoliciesCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetPoliciesCollectionResultOfT(
                 this,
                 filter,
                 skip,
@@ -3592,7 +3592,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<EasmPolicy> GetPoliciesAsync(string filter = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetPoliciesAsyncCollectionResultOfT(
+            return new global::Azure.Analytics.Defender.Easm.EasmClient.GetPoliciesAsyncCollectionResultOfT(
                 this,
                 filter,
                 skip,
@@ -3623,7 +3623,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
 
-                using HttpMessage message = CreateGetPolicyRequest(policyName, context);
+                using HttpMessage message = this.CreateGetPolicyRequest(policyName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3655,7 +3655,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
 
-                using HttpMessage message = CreateGetPolicyRequest(policyName, context);
+                using HttpMessage message = this.CreateGetPolicyRequest(policyName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3675,8 +3675,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
 
-            Response result = GetPolicy(policyName, cancellationToken.ToRequestContext());
-            return Response.FromValue((EasmPolicy)result, result);
+            Response result = this.GetPolicy(policyName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((EasmPolicy)result), result);
         }
 
         /// <summary> Retrieve a policy with a given policyName. </summary>
@@ -3689,8 +3689,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
 
-            Response result = await GetPolicyAsync(policyName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EasmPolicy)result, result);
+            Response result = await this.GetPolicyAsync(policyName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((EasmPolicy)result), result);
         }
 
         /// <summary>
@@ -3715,7 +3715,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
 
-                using HttpMessage message = CreateDeletePolicyRequest(policyName, context);
+                using HttpMessage message = this.CreateDeletePolicyRequest(policyName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3747,7 +3747,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
 
-                using HttpMessage message = CreateDeletePolicyRequest(policyName, context);
+                using HttpMessage message = this.CreateDeletePolicyRequest(policyName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3767,7 +3767,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
 
-            return DeletePolicy(policyName, cancellationToken.ToRequestContext());
+            return this.DeletePolicy(policyName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a policy with a given policyName. </summary>
@@ -3780,7 +3780,7 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
 
-            return await DeletePolicyAsync(policyName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeletePolicyAsync(policyName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3807,7 +3807,7 @@ namespace Azure.Analytics.Defender.Easm
                 Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplacePolicyRequest(policyName, content, context);
+                using HttpMessage message = this.CreateCreateOrReplacePolicyRequest(policyName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3841,7 +3841,7 @@ namespace Azure.Analytics.Defender.Easm
                 Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrReplacePolicyRequest(policyName, content, context);
+                using HttpMessage message = this.CreateCreateOrReplacePolicyRequest(policyName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3863,8 +3863,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateOrReplacePolicy(policyName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((EasmPolicy)result, result);
+            Response result = this.CreateOrReplacePolicy(policyName, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((EasmPolicy)result), result);
         }
 
         /// <summary> Create a policy with a given policyName. </summary>
@@ -3879,8 +3879,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateOrReplacePolicyAsync(policyName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EasmPolicy)result, result);
+            Response result = await this.CreateOrReplacePolicyAsync(policyName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((EasmPolicy)result), result);
         }
     }
 }

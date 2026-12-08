@@ -17,7 +17,7 @@ namespace Azure.Security.ConfidentialLedger.Models
     /// <summary> The result of a user defined function execution. </summary>
     public partial class UserDefinedFunctionExecution : IJsonModel<UserDefinedFunctionExecution>
     {
-        /// <summary> Initializes a new instance of <see cref="UserDefinedFunctionExecution"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.UserDefinedFunctionExecution"/> for deserialization. </summary>
         internal UserDefinedFunctionExecution()
         {
         }
@@ -26,47 +26,47 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual UserDefinedFunctionExecution PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserDefinedFunctionExecution>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<UserDefinedFunctionExecution>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeUserDefinedFunctionExecution(document.RootElement, options);
+                        return Models.UserDefinedFunctionExecution.DeserializeUserDefinedFunctionExecution(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(UserDefinedFunctionExecution)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.UserDefinedFunctionExecution)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserDefinedFunctionExecution>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<UserDefinedFunctionExecution>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureSecurityConfidentialLedgerContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(UserDefinedFunctionExecution)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.UserDefinedFunctionExecution)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<UserDefinedFunctionExecution>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<UserDefinedFunctionExecution>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UserDefinedFunctionExecution IPersistableModel<UserDefinedFunctionExecution>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        UserDefinedFunctionExecution IPersistableModel<UserDefinedFunctionExecution>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<UserDefinedFunctionExecution>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UserDefinedFunctionExecution"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.UserDefinedFunctionExecution"/> from. </param>
         public static explicit operator UserDefinedFunctionExecution(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeUserDefinedFunctionExecution(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Models.UserDefinedFunctionExecution.DeserializeUserDefinedFunctionExecution(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -74,7 +74,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         void IJsonModel<UserDefinedFunctionExecution>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -82,24 +82,24 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserDefinedFunctionExecution>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<UserDefinedFunctionExecution>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(UserDefinedFunctionExecution)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.UserDefinedFunctionExecution)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(Error))
             {
                 writer.WritePropertyName("error"u8);
-                writer.WriteObjectValue(Error, options);
+                writer.WriteObjectValue<UserDefinedFunctionExecutionError>(Error, options);
             }
             if (Optional.IsDefined(Result))
             {
                 writer.WritePropertyName("result"u8);
-                writer.WriteObjectValue(Result, options);
+                writer.WriteObjectValue<UserDefinedFunctionExecutionResult>(Result, options);
             }
             writer.WritePropertyName("status"u8);
             writer.WriteStringValue(Status.ToString());
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -118,26 +118,26 @@ namespace Azure.Security.ConfidentialLedger.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UserDefinedFunctionExecution IJsonModel<UserDefinedFunctionExecution>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        UserDefinedFunctionExecution IJsonModel<UserDefinedFunctionExecution>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual UserDefinedFunctionExecution JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserDefinedFunctionExecution>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<UserDefinedFunctionExecution>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(UserDefinedFunctionExecution)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.UserDefinedFunctionExecution)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeUserDefinedFunctionExecution(document.RootElement, options);
+            return Models.UserDefinedFunctionExecution.DeserializeUserDefinedFunctionExecution(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static UserDefinedFunctionExecution DeserializeUserDefinedFunctionExecution(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -149,7 +149,7 @@ namespace Azure.Security.ConfidentialLedger.Models
             {
                 if (prop.NameEquals("error"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -158,7 +158,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                 }
                 if (prop.NameEquals("result"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -170,7 +170,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     status = new UserDefinedFunctionExecutionStatus(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

@@ -17,7 +17,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatMessage"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatMessage"/>. </summary>
         /// <param name="id"> Message identifier. </param>
         /// <param name="createdBy"> User who created the message. </param>
         /// <param name="content"> Message content. </param>

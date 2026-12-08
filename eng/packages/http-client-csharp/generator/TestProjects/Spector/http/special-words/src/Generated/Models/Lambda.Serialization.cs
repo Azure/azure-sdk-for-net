@@ -26,8 +26,8 @@ namespace SpecialWords._Models
 
         string IPersistableModel<Lambda>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="lambda"> The <see cref="Lambda"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Lambda lambda) => throw null;
+        /// <param name="lambda"> The <see cref="Lambda"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Lambda lambda) => throw null;
 
         void IJsonModel<Lambda>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

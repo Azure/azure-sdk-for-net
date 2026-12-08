@@ -17,7 +17,7 @@ namespace Azure.AI.AnomalyDetector
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ModelList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AnomalyDetector.ModelList"/>. </summary>
         /// <param name="models"> List of models. </param>
         /// <param name="currentCount"> Number of trained multivariate models. </param>
         /// <param name="maxCount"> Maximum number of models that can be trained for this Anomaly Detector resource. </param>
@@ -28,7 +28,7 @@ namespace Azure.AI.AnomalyDetector
             MaxCount = maxCount;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModelList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AnomalyDetector.ModelList"/>. </summary>
         /// <param name="models"> List of models. </param>
         /// <param name="currentCount"> Number of trained multivariate models. </param>
         /// <param name="maxCount"> Maximum number of models that can be trained for this Anomaly Detector resource. </param>

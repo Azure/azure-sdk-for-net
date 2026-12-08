@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Language.Text
 {
     /// <summary> Contains the analyze text SentimentAnalysis LRO task result. </summary>
-    public partial class AnalyzeTextSentimentResult : AnalyzeTextResult
+    public partial class AnalyzeTextSentimentResult : Text.AnalyzeTextResult
     {
         /// <summary> Initializes a new instance of <see cref="AnalyzeTextSentimentResult"/>. </summary>
         /// <param name="results"> The sentiment analysis results. </param>

@@ -28,7 +28,7 @@ namespace Azure.Search.Documents.Indexes.Models
         private SearchIndexerCache _cache;
         private bool _cacheIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="SearchIndexer"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchIndexer"/>. </summary>
         /// <param name="name"> The name of the indexer. </param>
         /// <param name="dataSourceName"> The name of the datasource from which this indexer reads data. </param>
         /// <param name="targetIndexName"> The name of the index to which this indexer writes data. </param>
@@ -46,7 +46,7 @@ namespace Azure.Search.Documents.Indexes.Models
             OutputFieldMappings = new ChangeTrackingList<FieldMapping>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SearchIndexer"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchIndexer"/>. </summary>
         /// <param name="name"> The name of the indexer. </param>
         /// <param name="description"> The description of the indexer. </param>
         /// <param name="dataSourceName"> The name of the datasource from which this indexer reads data. </param>

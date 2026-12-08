@@ -15,7 +15,7 @@ namespace Azure.Storage.Queues.Models
     /// <summary> An array of signed identifiers. </summary>
     internal partial class QueueSignedIdentifiers
     {
-        /// <summary> Initializes a new instance of <see cref="QueueSignedIdentifiers"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.QueueSignedIdentifiers"/>. </summary>
         /// <param name="items"> The list of signed identifiers. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="items"/> is null. </exception>
         public QueueSignedIdentifiers(IEnumerable<QueueSignedIdentifier> items)
@@ -25,7 +25,7 @@ namespace Azure.Storage.Queues.Models
             Items = items.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="QueueSignedIdentifiers"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.QueueSignedIdentifiers"/>. </summary>
         /// <param name="items"> The list of signed identifiers. </param>
         internal QueueSignedIdentifiers(IList<QueueSignedIdentifier> items)
         {

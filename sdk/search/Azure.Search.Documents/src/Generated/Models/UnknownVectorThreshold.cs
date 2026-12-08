@@ -15,7 +15,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Initializes a new instance of <see cref="UnknownVectorThreshold"/>. </summary>
         /// <param name="kind"> Type of threshold. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownVectorThreshold(VectorThresholdKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownVectorThreshold(VectorThresholdKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

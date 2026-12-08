@@ -45,7 +45,7 @@ namespace Azure.AI.Discovery
             options ??= new BookshelfClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -68,7 +68,7 @@ namespace Azure.AI.Discovery
 
         /// <summary> Initializes a new instance of BookshelfClient from a <see cref="BookshelfClientSettings"/>. </summary>
         /// <param name="settings"> The settings for BookshelfClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public BookshelfClient(BookshelfClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -82,7 +82,7 @@ namespace Azure.AI.Discovery
         /// <summary> Initializes a new instance of KnowledgeBases. </summary>
         public virtual KnowledgeBases GetKnowledgeBasesClient()
         {
-            return Volatile.Read(ref _cachedKnowledgeBases) ?? Interlocked.CompareExchange(ref _cachedKnowledgeBases, new KnowledgeBases(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedKnowledgeBases;
+            return (Volatile.Read(ref _cachedKnowledgeBases) ?? (Interlocked.CompareExchange(ref _cachedKnowledgeBases, new KnowledgeBases(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedKnowledgeBases));
         }
     }
 }

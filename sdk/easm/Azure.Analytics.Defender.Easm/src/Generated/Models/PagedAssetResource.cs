@@ -17,14 +17,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedAssetResource"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.PagedAssetResource"/>. </summary>
         /// <param name="value"> The AssetResource items on this page. </param>
         internal PagedAssetResource(IEnumerable<AssetResource> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedAssetResource"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.PagedAssetResource"/>. </summary>
         /// <param name="value"> The AssetResource items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="totalElements"> The total number of items available in the full result set. </param>

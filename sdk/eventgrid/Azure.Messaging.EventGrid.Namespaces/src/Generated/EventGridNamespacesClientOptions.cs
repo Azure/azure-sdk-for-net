@@ -14,36 +14,36 @@ namespace Azure.Messaging.EventGrid.Namespaces
 {
     internal partial class EventGridNamespacesClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2024_06_01;
+        private const global::Azure.Messaging.EventGrid.Namespaces.EventGridNamespacesClientOptions.ServiceVersion LatestVersion = global::Azure.Messaging.EventGrid.Namespaces.EventGridNamespacesClientOptions.ServiceVersion.V2024_06_01;
 
         /// <summary> Initializes a new instance of EventGridSenderClientOptions. </summary>
         /// <param name="version"> The service version. </param>
-        public EventGridNamespacesClientOptions(ServiceVersion version = LatestVersion)
+        public EventGridNamespacesClientOptions(global::Azure.Messaging.EventGrid.Namespaces.EventGridNamespacesClientOptions.ServiceVersion version = LatestVersion)
         {
             Version = version switch
             {
-                ServiceVersion.V2023_11_01 => "2023-11-01",
-                ServiceVersion.V2024_06_01 => "2024-06-01",
+                global::Azure.Messaging.EventGrid.Namespaces.EventGridNamespacesClientOptions.ServiceVersion.V2023_11_01 => "2023-11-01",
+                global::Azure.Messaging.EventGrid.Namespaces.EventGridNamespacesClientOptions.ServiceVersion.V2024_06_01 => "2024-06-01",
                 _ => throw new NotSupportedException()
             };
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Initializes a new instance of EventGridSenderClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal EventGridNamespacesClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2024-06-01";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Gets the Version. </summary>

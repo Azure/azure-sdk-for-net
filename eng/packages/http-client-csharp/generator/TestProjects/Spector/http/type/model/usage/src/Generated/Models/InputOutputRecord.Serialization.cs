@@ -27,8 +27,8 @@ namespace _Type.Model.Usage
 
         string IPersistableModel<InputOutputRecord>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="inputOutputRecord"> The <see cref="InputOutputRecord"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(InputOutputRecord inputOutputRecord) => throw null;
+        /// <param name="inputOutputRecord"> The <see cref="Usage.InputOutputRecord"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(InputOutputRecord inputOutputRecord) => throw null;
 
         public static explicit operator InputOutputRecord(Response response) => throw null;
 

@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace Azure.Analytics.Defender.Easm
 {
-    internal partial class UnknownDataConnection : DataConnection
+    internal partial class UnknownDataConnection : Easm.DataConnection
     {
         /// <summary> Initializes a new instance of <see cref="UnknownDataConnection"/>. </summary>
         /// <param name="kind"> Discriminator property for DataConnection. </param>
@@ -26,7 +26,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="active"> An indicator of whether the data connection is active. </param>
         /// <param name="inactiveMessage"> A message that specifies details about data connection if inactive. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownDataConnection(string kind, string id, string name, string displayName, DataConnectionContent? content, DateTimeOffset? createdOn, DataConnectionFrequency? frequency, int? frequencyOffset, DateTimeOffset? updatedOn, DateTimeOffset? userUpdatedOn, bool? active, string inactiveMessage, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind ?? "unknown", id, name, displayName, content, createdOn, frequency, frequencyOffset, updatedOn, userUpdatedOn, active, inactiveMessage, additionalBinaryDataProperties)
+        internal UnknownDataConnection(string kind, string id, string name, string displayName, DataConnectionContent? content, DateTimeOffset? createdOn, DataConnectionFrequency? frequency, int? frequencyOffset, DateTimeOffset? updatedOn, DateTimeOffset? userUpdatedOn, bool? active, string inactiveMessage, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind ?? "unknown"), id, name, displayName, content, createdOn, frequency, frequencyOffset, updatedOn, userUpdatedOn, active, inactiveMessage, additionalBinaryDataProperties)
         {
         }
     }

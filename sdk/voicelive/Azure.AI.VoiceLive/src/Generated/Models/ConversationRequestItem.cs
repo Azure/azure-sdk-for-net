@@ -12,7 +12,7 @@ namespace Azure.AI.VoiceLive
 {
     /// <summary>
     /// Base for any response item; discriminated by `type`.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="FunctionCallItem"/>, <see cref="FunctionCallOutputItem"/>, and <see cref="MessageItem"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.VoiceLive.FunctionCallItem"/>, <see cref="Azure.AI.VoiceLive.FunctionCallOutputItem"/>, and <see cref="Azure.AI.VoiceLive.MessageItem"/>.
     /// </summary>
     public abstract partial class ConversationRequestItem
     {

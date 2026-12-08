@@ -71,7 +71,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(snapshot, versionId, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(snapshot, versionId, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, requestConditions, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -107,7 +107,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(snapshot, versionId, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(snapshot, versionId, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, requestConditions, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -131,7 +131,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response GetProperties(string snapshot = default, string versionId = default, int? timeout = default, string leaseId = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return GetProperties(snapshot, versionId, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), requestConditions, ifTags, cancellationToken.ToRequestContext());
+            return this.GetProperties(snapshot, versionId, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), requestConditions, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Returns all user-defined metadata, standard HTTP properties, and system properties for the specified blob. It does not return the content of the blob. </summary>
@@ -148,7 +148,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> GetPropertiesAsync(string snapshot = default, string versionId = default, int? timeout = default, string leaseId = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await GetPropertiesAsync(snapshot, versionId, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.GetPropertiesAsync(snapshot, versionId, timeout, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -178,7 +178,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(snapshot, versionId, timeout, leaseId, deleteSnapshots, requestConditions, ifTags, blobDeleteType, accessTierIfModifiedSince, accessTierIfUnmodifiedSince, context);
+                using HttpMessage message = this.CreateDeleteRequest(snapshot, versionId, timeout, leaseId, deleteSnapshots, requestConditions, ifTags, blobDeleteType, accessTierIfModifiedSince, accessTierIfUnmodifiedSince, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -215,7 +215,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(snapshot, versionId, timeout, leaseId, deleteSnapshots, requestConditions, ifTags, blobDeleteType, accessTierIfModifiedSince, accessTierIfUnmodifiedSince, context);
+                using HttpMessage message = this.CreateDeleteRequest(snapshot, versionId, timeout, leaseId, deleteSnapshots, requestConditions, ifTags, blobDeleteType, accessTierIfModifiedSince, accessTierIfUnmodifiedSince, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -240,7 +240,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Delete(string snapshot = default, string versionId = default, int? timeout = default, string leaseId = default, DeleteSnapshotsOption? deleteSnapshots = default, RequestConditions requestConditions = default, string ifTags = default, BlobDeleteType? blobDeleteType = default, DateTimeOffset? accessTierIfModifiedSince = default, DateTimeOffset? accessTierIfUnmodifiedSince = default, CancellationToken cancellationToken = default)
         {
-            return Delete(snapshot, versionId, timeout, leaseId, deleteSnapshots?.ToSerialString(), requestConditions, ifTags, blobDeleteType?.ToSerialString(), accessTierIfModifiedSince, accessTierIfUnmodifiedSince, cancellationToken.ToRequestContext());
+            return this.Delete(snapshot, versionId, timeout, leaseId, deleteSnapshots?.ToSerialString(), requestConditions, ifTags, blobDeleteType?.ToSerialString(), accessTierIfModifiedSince, accessTierIfUnmodifiedSince, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes the specified blob. If blob soft delete is enabled, the blob is marked for deletion and can be recovered until the retention period expires. </summary>
@@ -258,7 +258,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> DeleteAsync(string snapshot = default, string versionId = default, int? timeout = default, string leaseId = default, DeleteSnapshotsOption? deleteSnapshots = default, RequestConditions requestConditions = default, string ifTags = default, BlobDeleteType? blobDeleteType = default, DateTimeOffset? accessTierIfModifiedSince = default, DateTimeOffset? accessTierIfUnmodifiedSince = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteAsync(snapshot, versionId, timeout, leaseId, deleteSnapshots?.ToSerialString(), requestConditions, ifTags, blobDeleteType?.ToSerialString(), accessTierIfModifiedSince, accessTierIfUnmodifiedSince, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(snapshot, versionId, timeout, leaseId, deleteSnapshots?.ToSerialString(), requestConditions, ifTags, blobDeleteType?.ToSerialString(), accessTierIfModifiedSince, accessTierIfUnmodifiedSince, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -279,7 +279,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUndeleteRequest(timeout, context);
+                using HttpMessage message = this.CreateUndeleteRequest(timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -307,7 +307,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUndeleteRequest(timeout, context);
+                using HttpMessage message = this.CreateUndeleteRequest(timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -323,7 +323,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Undelete(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Undelete(timeout, cancellationToken.ToRequestContext());
+            return this.Undelete(timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Undelete the specified previously soft deleted blob. </summary>
@@ -332,7 +332,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> UndeleteAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await UndeleteAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.UndeleteAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -355,7 +355,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetExpiryRequest(expiryOptions, timeout, expiresOn, context);
+                using HttpMessage message = this.CreateSetExpiryRequest(expiryOptions, timeout, expiresOn, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -385,7 +385,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetExpiryRequest(expiryOptions, timeout, expiresOn, context);
+                using HttpMessage message = this.CreateSetExpiryRequest(expiryOptions, timeout, expiresOn, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -403,7 +403,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetExpiry(BlobExpiryOptions expiryOptions, int? timeout = default, DateTimeOffset? expiresOn = default, CancellationToken cancellationToken = default)
         {
-            return SetExpiry(expiryOptions.ToString(), timeout, expiresOn, cancellationToken.ToRequestContext());
+            return this.SetExpiry(expiryOptions.ToString(), timeout, expiresOn, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Set the expiration time of the specified blob. </summary>
@@ -414,7 +414,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetExpiryAsync(BlobExpiryOptions expiryOptions, int? timeout = default, DateTimeOffset? expiresOn = default, CancellationToken cancellationToken = default)
         {
-            return await SetExpiryAsync(expiryOptions.ToString(), timeout, expiresOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetExpiryAsync(expiryOptions.ToString(), timeout, expiresOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -444,7 +444,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetHttpHeadersRequest(timeout, blobCacheControl, blobContentType, blobContentMd5, blobContentEncoding, blobContentLanguage, leaseId, blobContentDisposition, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateSetHttpHeadersRequest(timeout, blobCacheControl, blobContentType, blobContentMd5, blobContentEncoding, blobContentLanguage, leaseId, blobContentDisposition, requestConditions, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -481,7 +481,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetHttpHeadersRequest(timeout, blobCacheControl, blobContentType, blobContentMd5, blobContentEncoding, blobContentLanguage, leaseId, blobContentDisposition, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateSetHttpHeadersRequest(timeout, blobCacheControl, blobContentType, blobContentMd5, blobContentEncoding, blobContentLanguage, leaseId, blobContentDisposition, requestConditions, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -506,7 +506,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetHttpHeaders(int? timeout = default, string blobCacheControl = default, string blobContentType = default, BinaryData blobContentMd5 = default, string blobContentEncoding = default, string blobContentLanguage = default, string leaseId = default, string blobContentDisposition = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return SetHttpHeaders(timeout, blobCacheControl, blobContentType, blobContentMd5, blobContentEncoding, blobContentLanguage, leaseId, blobContentDisposition, requestConditions, ifTags, cancellationToken.ToRequestContext());
+            return this.SetHttpHeaders(timeout, blobCacheControl, blobContentType, blobContentMd5, blobContentEncoding, blobContentLanguage, leaseId, blobContentDisposition, requestConditions, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets system properties on the specified blob. </summary>
@@ -524,7 +524,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetHttpHeadersAsync(int? timeout = default, string blobCacheControl = default, string blobContentType = default, BinaryData blobContentMd5 = default, string blobContentEncoding = default, string blobContentLanguage = default, string leaseId = default, string blobContentDisposition = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await SetHttpHeadersAsync(timeout, blobCacheControl, blobContentType, blobContentMd5, blobContentEncoding, blobContentLanguage, leaseId, blobContentDisposition, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetHttpHeadersAsync(timeout, blobCacheControl, blobContentType, blobContentMd5, blobContentEncoding, blobContentLanguage, leaseId, blobContentDisposition, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Set the immutability policy on the specified blob. </summary>
@@ -538,7 +538,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetImmutabilityPolicy(int? timeout = default, RequestConditions requestConditions = default, DateTimeOffset? immutabilityPolicyExpiry = default, BlobImmutabilityPolicyMode? immutabilityPolicyMode = default, string snapshot = default, string versionId = default, CancellationToken cancellationToken = default)
         {
-            return SetImmutabilityPolicy(immutabilityPolicyExpiry, timeout, requestConditions, immutabilityPolicyMode?.ToSerialString(), snapshot, versionId, cancellationToken.ToRequestContext());
+            return this.SetImmutabilityPolicy(immutabilityPolicyExpiry, timeout, requestConditions, immutabilityPolicyMode?.ToSerialString(), snapshot, versionId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Set the immutability policy on the specified blob. </summary>
@@ -552,7 +552,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetImmutabilityPolicyAsync(int? timeout = default, RequestConditions requestConditions = default, DateTimeOffset? immutabilityPolicyExpiry = default, BlobImmutabilityPolicyMode? immutabilityPolicyMode = default, string snapshot = default, string versionId = default, CancellationToken cancellationToken = default)
         {
-            return await SetImmutabilityPolicyAsync(immutabilityPolicyExpiry, timeout, requestConditions, immutabilityPolicyMode?.ToSerialString(), snapshot, versionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetImmutabilityPolicyAsync(immutabilityPolicyExpiry, timeout, requestConditions, immutabilityPolicyMode?.ToSerialString(), snapshot, versionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -575,7 +575,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteImmutabilityPolicyRequest(timeout, snapshot, versionId, context);
+                using HttpMessage message = this.CreateDeleteImmutabilityPolicyRequest(timeout, snapshot, versionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -605,7 +605,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteImmutabilityPolicyRequest(timeout, snapshot, versionId, context);
+                using HttpMessage message = this.CreateDeleteImmutabilityPolicyRequest(timeout, snapshot, versionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -623,7 +623,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response DeleteImmutabilityPolicy(int? timeout = default, string snapshot = default, string versionId = default, CancellationToken cancellationToken = default)
         {
-            return DeleteImmutabilityPolicy(timeout, snapshot, versionId, cancellationToken.ToRequestContext());
+            return this.DeleteImmutabilityPolicy(timeout, snapshot, versionId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes the immutability policy on the specified blob. </summary>
@@ -634,7 +634,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> DeleteImmutabilityPolicyAsync(int? timeout = default, string snapshot = default, string versionId = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteImmutabilityPolicyAsync(timeout, snapshot, versionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteImmutabilityPolicyAsync(timeout, snapshot, versionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -658,7 +658,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetLegalHoldRequest(legalHold, timeout, snapshot, versionId, context);
+                using HttpMessage message = this.CreateSetLegalHoldRequest(legalHold, timeout, snapshot, versionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -689,7 +689,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetLegalHoldRequest(legalHold, timeout, snapshot, versionId, context);
+                using HttpMessage message = this.CreateSetLegalHoldRequest(legalHold, timeout, snapshot, versionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -708,7 +708,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetLegalHold(bool legalHold, int? timeout = default, string snapshot = default, string versionId = default, CancellationToken cancellationToken = default)
         {
-            return SetLegalHold(legalHold, timeout, snapshot, versionId, cancellationToken.ToRequestContext());
+            return this.SetLegalHold(legalHold, timeout, snapshot, versionId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets a legal hold on the specified blob. </summary>
@@ -720,7 +720,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetLegalHoldAsync(bool legalHold, int? timeout = default, string snapshot = default, string versionId = default, CancellationToken cancellationToken = default)
         {
-            return await SetLegalHoldAsync(legalHold, timeout, snapshot, versionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetLegalHoldAsync(legalHold, timeout, snapshot, versionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -749,7 +749,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetMetadataRequest(timeout, metadata, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateSetMetadataRequest(timeout, metadata, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -785,7 +785,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetMetadataRequest(timeout, metadata, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateSetMetadataRequest(timeout, metadata, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -809,7 +809,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetMetadata(int? timeout = default, IDictionary<string, string> metadata = default, string leaseId = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return SetMetadata(timeout, metadata, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, cancellationToken.ToRequestContext());
+            return this.SetMetadata(timeout, metadata, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets user-defined metadata for the specified blob. </summary>
@@ -826,7 +826,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetMetadataAsync(int? timeout = default, IDictionary<string, string> metadata = default, string leaseId = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await SetMetadataAsync(timeout, metadata, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetMetadataAsync(timeout, metadata, leaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -851,7 +851,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAcquireLeaseRequest(duration, timeout, proposedLeaseId, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateAcquireLeaseRequest(duration, timeout, proposedLeaseId, requestConditions, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -883,7 +883,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAcquireLeaseRequest(duration, timeout, proposedLeaseId, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateAcquireLeaseRequest(duration, timeout, proposedLeaseId, requestConditions, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -903,7 +903,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response AcquireLease(long duration, int? timeout = default, string proposedLeaseId = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return AcquireLease(duration, timeout, proposedLeaseId, requestConditions, ifTags, cancellationToken.ToRequestContext());
+            return this.AcquireLease(duration, timeout, proposedLeaseId, requestConditions, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Requests a new lease on the specified blob. </summary>
@@ -916,7 +916,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> AcquireLeaseAsync(long duration, int? timeout = default, string proposedLeaseId = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await AcquireLeaseAsync(duration, timeout, proposedLeaseId, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AcquireLeaseAsync(duration, timeout, proposedLeaseId, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -940,7 +940,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReleaseLeaseRequest(leaseId, timeout, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateReleaseLeaseRequest(leaseId, timeout, requestConditions, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -971,7 +971,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReleaseLeaseRequest(leaseId, timeout, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateReleaseLeaseRequest(leaseId, timeout, requestConditions, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -990,7 +990,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response ReleaseLease(string leaseId, int? timeout = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return ReleaseLease(leaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext());
+            return this.ReleaseLease(leaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Frees the lease if it's no longer needed, so that another client can immediately acquire a lease against the blob. </summary>
@@ -1002,7 +1002,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> ReleaseLeaseAsync(string leaseId, int? timeout = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await ReleaseLeaseAsync(leaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReleaseLeaseAsync(leaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1026,7 +1026,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRenewLeaseRequest(leaseId, timeout, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateRenewLeaseRequest(leaseId, timeout, requestConditions, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1057,7 +1057,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRenewLeaseRequest(leaseId, timeout, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateRenewLeaseRequest(leaseId, timeout, requestConditions, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1076,7 +1076,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response RenewLease(string leaseId, int? timeout = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return RenewLease(leaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext());
+            return this.RenewLease(leaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Renews an existing lease. </summary>
@@ -1088,7 +1088,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> RenewLeaseAsync(string leaseId, int? timeout = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await RenewLeaseAsync(leaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RenewLeaseAsync(leaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1113,7 +1113,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, requestConditions, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1145,7 +1145,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, requestConditions, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1165,7 +1165,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response ChangeLease(string leaseId, string proposedLeaseId, int? timeout = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return ChangeLease(leaseId, proposedLeaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext());
+            return this.ChangeLease(leaseId, proposedLeaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Change the ID of an existing lease. </summary>
@@ -1178,7 +1178,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> ChangeLeaseAsync(string leaseId, string proposedLeaseId, int? timeout = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await ChangeLeaseAsync(leaseId, proposedLeaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ChangeLeaseAsync(leaseId, proposedLeaseId, timeout, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1202,7 +1202,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBreakLeaseRequest(timeout, breakPeriod, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateBreakLeaseRequest(timeout, breakPeriod, requestConditions, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1233,7 +1233,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBreakLeaseRequest(timeout, breakPeriod, requestConditions, ifTags, context);
+                using HttpMessage message = this.CreateBreakLeaseRequest(timeout, breakPeriod, requestConditions, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1252,7 +1252,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response BreakLease(int? timeout = default, long? breakPeriod = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return BreakLease(timeout, breakPeriod, requestConditions, ifTags, cancellationToken.ToRequestContext());
+            return this.BreakLease(timeout, breakPeriod, requestConditions, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Ends a lease and ensures that another client can't acquire a new lease until the current lease period has expired. </summary>
@@ -1264,7 +1264,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> BreakLeaseAsync(int? timeout = default, long? breakPeriod = default, RequestConditions requestConditions = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await BreakLeaseAsync(timeout, breakPeriod, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.BreakLeaseAsync(timeout, breakPeriod, requestConditions, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1293,7 +1293,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateSnapshotRequest(timeout, metadata, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, leaseId, context);
+                using HttpMessage message = this.CreateCreateSnapshotRequest(timeout, metadata, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, leaseId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1329,7 +1329,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateSnapshotRequest(timeout, metadata, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, leaseId, context);
+                using HttpMessage message = this.CreateCreateSnapshotRequest(timeout, metadata, encryptionKey, encryptionKeySha256, encryptionAlgorithm, encryptionScope, requestConditions, ifTags, leaseId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1353,7 +1353,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response CreateSnapshot(int? timeout = default, IDictionary<string, string> metadata = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, RequestConditions requestConditions = default, string ifTags = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return CreateSnapshot(timeout, metadata, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, leaseId, cancellationToken.ToRequestContext());
+            return this.CreateSnapshot(timeout, metadata, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, leaseId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Creates a read-only snapshot of the specified blob. </summary>
@@ -1370,7 +1370,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CreateSnapshotAsync(int? timeout = default, IDictionary<string, string> metadata = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, RequestConditions requestConditions = default, string ifTags = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return await CreateSnapshotAsync(timeout, metadata, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateSnapshotAsync(timeout, metadata, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, requestConditions, ifTags, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1408,7 +1408,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateStartCopyFromUrlRequest(copySource, timeout, metadata, tier, rehydratePriority, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, sourceIfTags, requestConditions, ifTags, leaseId, blobTagsString, sealBlob, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, context);
+                using HttpMessage message = this.CreateStartCopyFromUrlRequest(copySource, timeout, metadata, tier, rehydratePriority, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, sourceIfTags, requestConditions, ifTags, leaseId, blobTagsString, sealBlob, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1453,7 +1453,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateStartCopyFromUrlRequest(copySource, timeout, metadata, tier, rehydratePriority, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, sourceIfTags, requestConditions, ifTags, leaseId, blobTagsString, sealBlob, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, context);
+                using HttpMessage message = this.CreateStartCopyFromUrlRequest(copySource, timeout, metadata, tier, rehydratePriority, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, sourceIfTags, requestConditions, ifTags, leaseId, blobTagsString, sealBlob, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1486,7 +1486,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response StartCopyFromUri(string copySource, int? timeout = default, IDictionary<string, string> metadata = default, AccessTier? tier = default, RehydratePriority? rehydratePriority = default, DateTimeOffset? sourceIfModifiedSince = default, DateTimeOffset? sourceIfUnmodifiedSince = default, string sourceIfMatch = default, string sourceIfNoneMatch = default, string sourceIfTags = default, RequestConditions requestConditions = default, string ifTags = default, string leaseId = default, string blobTagsString = default, bool? sealBlob = default, DateTimeOffset? immutabilityPolicyExpiry = default, BlobImmutabilityPolicyMode? immutabilityPolicyMode = default, bool? legalHold = default, CancellationToken cancellationToken = default)
         {
-            return StartCopyFromUri(copySource, timeout, metadata, tier?.ToString(), rehydratePriority?.ToSerialString(), sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, sourceIfTags, requestConditions, ifTags, leaseId, blobTagsString, sealBlob, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext());
+            return this.StartCopyFromUri(copySource, timeout, metadata, tier?.ToString(), rehydratePriority?.ToSerialString(), sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, sourceIfTags, requestConditions, ifTags, leaseId, blobTagsString, sealBlob, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Starts an asynchronous copy from a source URL to a destination blob. </summary>
@@ -1512,7 +1512,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> StartCopyFromUriAsync(string copySource, int? timeout = default, IDictionary<string, string> metadata = default, AccessTier? tier = default, RehydratePriority? rehydratePriority = default, DateTimeOffset? sourceIfModifiedSince = default, DateTimeOffset? sourceIfUnmodifiedSince = default, string sourceIfMatch = default, string sourceIfNoneMatch = default, string sourceIfTags = default, RequestConditions requestConditions = default, string ifTags = default, string leaseId = default, string blobTagsString = default, bool? sealBlob = default, DateTimeOffset? immutabilityPolicyExpiry = default, BlobImmutabilityPolicyMode? immutabilityPolicyMode = default, bool? legalHold = default, CancellationToken cancellationToken = default)
         {
-            return await StartCopyFromUriAsync(copySource, timeout, metadata, tier?.ToString(), rehydratePriority?.ToSerialString(), sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, sourceIfTags, requestConditions, ifTags, leaseId, blobTagsString, sealBlob, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.StartCopyFromUriAsync(copySource, timeout, metadata, tier?.ToString(), rehydratePriority?.ToSerialString(), sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, sourceIfTags, requestConditions, ifTags, leaseId, blobTagsString, sealBlob, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1552,7 +1552,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCopyFromUrlRequest(copySource, timeout, metadata, tier, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, requestConditions, ifTags, leaseId, sourceContentMd5, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, copySourceAuthorization, encryptionScope, copySourceTags, fileRequestIntent, context);
+                using HttpMessage message = this.CreateCopyFromUrlRequest(copySource, timeout, metadata, tier, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, requestConditions, ifTags, leaseId, sourceContentMd5, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, copySourceAuthorization, encryptionScope, copySourceTags, fileRequestIntent, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1599,7 +1599,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCopyFromUrlRequest(copySource, timeout, metadata, tier, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, requestConditions, ifTags, leaseId, sourceContentMd5, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, copySourceAuthorization, encryptionScope, copySourceTags, fileRequestIntent, context);
+                using HttpMessage message = this.CreateCopyFromUrlRequest(copySource, timeout, metadata, tier, sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, requestConditions, ifTags, leaseId, sourceContentMd5, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode, legalHold, copySourceAuthorization, encryptionScope, copySourceTags, fileRequestIntent, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1634,7 +1634,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response CopyFromUri(string copySource, int? timeout = default, IDictionary<string, string> metadata = default, AccessTier? tier = default, DateTimeOffset? sourceIfModifiedSince = default, DateTimeOffset? sourceIfUnmodifiedSince = default, string sourceIfMatch = default, string sourceIfNoneMatch = default, RequestConditions requestConditions = default, string ifTags = default, string leaseId = default, BinaryData sourceContentMd5 = default, string blobTagsString = default, DateTimeOffset? immutabilityPolicyExpiry = default, BlobImmutabilityPolicyMode? immutabilityPolicyMode = default, bool? legalHold = default, string copySourceAuthorization = default, string encryptionScope = default, BlobCopySourceTagsMode? copySourceTags = default, FileShareTokenIntent? fileRequestIntent = default, CancellationToken cancellationToken = default)
         {
-            return CopyFromUri(copySource, timeout, metadata, tier?.ToString(), sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, requestConditions, ifTags, leaseId, sourceContentMd5, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, copySourceAuthorization, encryptionScope, copySourceTags?.ToSerialString(), fileRequestIntent?.ToString(), cancellationToken.ToRequestContext());
+            return this.CopyFromUri(copySource, timeout, metadata, tier?.ToString(), sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, requestConditions, ifTags, leaseId, sourceContentMd5, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, copySourceAuthorization, encryptionScope, copySourceTags?.ToSerialString(), fileRequestIntent?.ToString(), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Synchronously copies a blob from a source URL to the destination blob. </summary>
@@ -1662,7 +1662,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CopyFromUriAsync(string copySource, int? timeout = default, IDictionary<string, string> metadata = default, AccessTier? tier = default, DateTimeOffset? sourceIfModifiedSince = default, DateTimeOffset? sourceIfUnmodifiedSince = default, string sourceIfMatch = default, string sourceIfNoneMatch = default, RequestConditions requestConditions = default, string ifTags = default, string leaseId = default, BinaryData sourceContentMd5 = default, string blobTagsString = default, DateTimeOffset? immutabilityPolicyExpiry = default, BlobImmutabilityPolicyMode? immutabilityPolicyMode = default, bool? legalHold = default, string copySourceAuthorization = default, string encryptionScope = default, BlobCopySourceTagsMode? copySourceTags = default, FileShareTokenIntent? fileRequestIntent = default, CancellationToken cancellationToken = default)
         {
-            return await CopyFromUriAsync(copySource, timeout, metadata, tier?.ToString(), sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, requestConditions, ifTags, leaseId, sourceContentMd5, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, copySourceAuthorization, encryptionScope, copySourceTags?.ToSerialString(), fileRequestIntent?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CopyFromUriAsync(copySource, timeout, metadata, tier?.ToString(), sourceIfModifiedSince, sourceIfUnmodifiedSince, sourceIfMatch, sourceIfNoneMatch, requestConditions, ifTags, leaseId, sourceContentMd5, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, copySourceAuthorization, encryptionScope, copySourceTags?.ToSerialString(), fileRequestIntent?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1685,7 +1685,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAbortCopyFromUrlRequest(copyId, timeout, leaseId, context);
+                using HttpMessage message = this.CreateAbortCopyFromUrlRequest(copyId, timeout, leaseId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1715,7 +1715,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAbortCopyFromUrlRequest(copyId, timeout, leaseId, context);
+                using HttpMessage message = this.CreateAbortCopyFromUrlRequest(copyId, timeout, leaseId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1733,7 +1733,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response AbortCopyFromUri(string copyId, int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return AbortCopyFromUri(copyId, timeout, leaseId, cancellationToken.ToRequestContext());
+            return this.AbortCopyFromUri(copyId, timeout, leaseId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Aborts a pending asynchronous copy operation and leaves a destination blob with zero length and full metadata. </summary>
@@ -1744,7 +1744,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> AbortCopyFromUriAsync(string copyId, int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return await AbortCopyFromUriAsync(copyId, timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AbortCopyFromUriAsync(copyId, timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1771,7 +1771,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetTierRequest(tier, snapshot, versionId, timeout, rehydratePriority, leaseId, ifTags, context);
+                using HttpMessage message = this.CreateSetTierRequest(tier, snapshot, versionId, timeout, rehydratePriority, leaseId, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1805,7 +1805,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetTierRequest(tier, snapshot, versionId, timeout, rehydratePriority, leaseId, ifTags, context);
+                using HttpMessage message = this.CreateSetTierRequest(tier, snapshot, versionId, timeout, rehydratePriority, leaseId, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1827,7 +1827,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetTier(AccessTier tier, string snapshot = default, string versionId = default, int? timeout = default, RehydratePriority? rehydratePriority = default, string leaseId = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return SetTier(tier.ToString(), snapshot, versionId, timeout, rehydratePriority?.ToSerialString(), leaseId, ifTags, cancellationToken.ToRequestContext());
+            return this.SetTier(tier.ToString(), snapshot, versionId, timeout, rehydratePriority?.ToSerialString(), leaseId, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets the tier of the specified blob. </summary>
@@ -1842,7 +1842,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetTierAsync(AccessTier tier, string snapshot = default, string versionId = default, int? timeout = default, RehydratePriority? rehydratePriority = default, string leaseId = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await SetTierAsync(tier.ToString(), snapshot, versionId, timeout, rehydratePriority?.ToSerialString(), leaseId, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetTierAsync(tier.ToString(), snapshot, versionId, timeout, rehydratePriority?.ToSerialString(), leaseId, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1863,7 +1863,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAccountInfoRequest(timeout, context);
+                using HttpMessage message = this.CreateGetAccountInfoRequest(timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1891,7 +1891,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAccountInfoRequest(timeout, context);
+                using HttpMessage message = this.CreateGetAccountInfoRequest(timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1907,7 +1907,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response GetAccountInfo(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return GetAccountInfo(timeout, cancellationToken.ToRequestContext());
+            return this.GetAccountInfo(timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Returns information about the storage account. </summary>
@@ -1916,7 +1916,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> GetAccountInfoAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await GetAccountInfoAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.GetAccountInfoAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1945,7 +1945,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTagsRequest(timeout, snapshot, versionId, leaseId, ifTags, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetTagsRequest(timeout, snapshot, versionId, leaseId, ifTags, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1981,7 +1981,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTagsRequest(timeout, snapshot, versionId, leaseId, ifTags, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetTagsRequest(timeout, snapshot, versionId, leaseId, ifTags, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2005,8 +2005,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<BlobTags> GetTags(int? timeout = default, string snapshot = default, string versionId = default, string leaseId = default, string ifTags = default, DateTimeOffset? ifModifiedSince = default, DateTimeOffset? ifUnmodifiedSince = default, string ifMatch = default, string ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetTags(timeout, snapshot, versionId, leaseId, ifTags, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext());
-            return Response.FromValue((BlobTags)result, result);
+            Response result = this.GetTags(timeout, snapshot, versionId, leaseId, ifTags, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BlobTags)result), result);
         }
 
         /// <summary> Gets the tags of the specified blob. </summary>
@@ -2023,8 +2023,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<BlobTags>> GetTagsAsync(int? timeout = default, string snapshot = default, string versionId = default, string leaseId = default, string ifTags = default, DateTimeOffset? ifModifiedSince = default, DateTimeOffset? ifUnmodifiedSince = default, string ifMatch = default, string ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetTagsAsync(timeout, snapshot, versionId, leaseId, ifTags, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BlobTags)result, result);
+            Response result = await this.GetTagsAsync(timeout, snapshot, versionId, leaseId, ifTags, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BlobTags)result), result);
         }
 
         /// <summary>
@@ -2055,7 +2055,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetTagsRequest(content, timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, context);
+                using HttpMessage message = this.CreateSetTagsRequest(content, timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2093,7 +2093,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetTagsRequest(content, timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, context);
+                using HttpMessage message = this.CreateSetTagsRequest(content, timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2119,7 +2119,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetTags(BlobTags tags, int? timeout = default, string versionId = default, BinaryData transactionalContentMD5 = default, BinaryData transactionalContentCrc64 = default, string ifTags = default, string leaseId = default, DateTimeOffset? ifModifiedSince = default, DateTimeOffset? ifUnmodifiedSince = default, string ifMatch = default, string ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
-            return SetTags(tags, timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext());
+            return this.SetTags(tags, timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets the tags of the specified blob. </summary>
@@ -2138,7 +2138,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetTagsAsync(BlobTags tags, int? timeout = default, string versionId = default, BinaryData transactionalContentMD5 = default, BinaryData transactionalContentCrc64 = default, string ifTags = default, string leaseId = default, DateTimeOffset? ifModifiedSince = default, DateTimeOffset? ifUnmodifiedSince = default, string ifMatch = default, string ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
-            return await SetTagsAsync(tags, timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetTagsAsync(tags, timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2170,7 +2170,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetLayoutRequest(snapshot, versionId, marker, maxresults, timeout, range, leaseId, ifTags, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, context);
+                using HttpMessage message = this.CreateGetLayoutRequest(snapshot, versionId, marker, maxresults, timeout, range, leaseId, ifTags, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2209,7 +2209,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetLayoutRequest(snapshot, versionId, marker, maxresults, timeout, range, leaseId, ifTags, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, context);
+                using HttpMessage message = this.CreateGetLayoutRequest(snapshot, versionId, marker, maxresults, timeout, range, leaseId, ifTags, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2235,12 +2235,12 @@ namespace Azure.Storage.Blobs
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         public virtual NullableResponse<BlobLayout> GetLayout(string snapshot = default, string versionId = default, string marker = default, int? maxresults = default, int? timeout = default, string range = default, string leaseId = default, string ifTags = default, RequestConditions requestConditions = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetLayout(snapshot, versionId, marker, maxresults, timeout, range, leaseId, ifTags, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), cancellationToken.ToRequestContext());
-            if (result.Status == 204)
+            Response result = this.GetLayout(snapshot, versionId, marker, maxresults, timeout, range, leaseId, ifTags, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), cancellationToken.ToRequestContext());
+            if ((result.Status == 204))
             {
                 return new NoValueResponse<BlobLayout>(result);
             }
-            return Response.FromValue((BlobLayout)result, result);
+            return Response.FromValue(((BlobLayout)result), result);
         }
 
         /// <summary> The Get Blob Layout operation returns all user-defined metadata, standard HTTP properties, and system properties for the blob.  In addition, it may optionally return the layout of the blob. </summary>
@@ -2259,12 +2259,12 @@ namespace Azure.Storage.Blobs
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         public virtual async Task<NullableResponse<BlobLayout>> GetLayoutAsync(string snapshot = default, string versionId = default, string marker = default, int? maxresults = default, int? timeout = default, string range = default, string leaseId = default, string ifTags = default, RequestConditions requestConditions = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetLayoutAsync(snapshot, versionId, marker, maxresults, timeout, range, leaseId, ifTags, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            if (result.Status == 204)
+            Response result = await this.GetLayoutAsync(snapshot, versionId, marker, maxresults, timeout, range, leaseId, ifTags, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            if ((result.Status == 204))
             {
                 return new NoValueResponse<BlobLayout>(result);
             }
-            return Response.FromValue((BlobLayout)result, result);
+            return Response.FromValue(((BlobLayout)result), result);
         }
     }
 }

@@ -10,8 +10,8 @@ using System.Collections.Generic;
 
 namespace _Type.Model.Inheritance.SingleDiscriminator
 {
-    internal partial class UnknownDinosaur : Dinosaur
+    internal partial class UnknownDinosaur : SingleDiscriminator.Dinosaur
     {
-        internal UnknownDinosaur(string kind, int size, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind ?? "unknown", size, additionalBinaryDataProperties) => throw null;
+        internal UnknownDinosaur(string kind, int size, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind ?? "unknown"), size, additionalBinaryDataProperties) => throw null;
     }
 }

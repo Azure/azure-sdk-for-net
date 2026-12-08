@@ -16,7 +16,7 @@ namespace Azure.AI.ContentSafety
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="UnifiedModerateResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentSafety.UnifiedModerateResult"/>. </summary>
         /// <param name="verdict"> The caller-facing enforcement outcome. </param>
         /// <param name="acsVerdict"> The complete Agent Control Specification policy verdict. </param>
         internal UnifiedModerateResult(UnifiedModerateVerdict verdict, AcsVerdict acsVerdict)
@@ -25,7 +25,7 @@ namespace Azure.AI.ContentSafety
             AcsVerdict = acsVerdict;
         }
 
-        /// <summary> Initializes a new instance of <see cref="UnifiedModerateResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentSafety.UnifiedModerateResult"/>. </summary>
         /// <param name="verdict"> The caller-facing enforcement outcome. </param>
         /// <param name="reason"> An optional machine-readable policy reason. </param>
         /// <param name="content"> The original or transformed content when allowed, using the same source-specific representation as the request content. Structured content is returned as a string containing the JSON-encoded value. This property is omitted when blocked. </param>

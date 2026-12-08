@@ -17,7 +17,7 @@ namespace Azure.Storage.Files.Shares.Models
 {
     internal partial class SharePermission : IJsonModel<SharePermission>
     {
-        /// <summary> Initializes a new instance of <see cref="SharePermission"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SharePermission"/> for deserialization. </summary>
         internal SharePermission()
         {
         }
@@ -26,57 +26,57 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SharePermission PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SharePermission>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SharePermission>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSharePermission(document.RootElement, options);
+                        return Models.SharePermission.DeserializeSharePermission(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SharePermission)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.SharePermission)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SharePermission>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SharePermission>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureStorageFilesSharesContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SharePermission)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.SharePermission)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SharePermission>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SharePermission>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SharePermission IPersistableModel<SharePermission>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SharePermission IPersistableModel<SharePermission>.Create(BinaryData data, ModelReaderWriterOptions options) => ((Models.SharePermission)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SharePermission>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="sharePermission"> The <see cref="SharePermission"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SharePermission sharePermission)
+        /// <param name="sharePermission"> The <see cref="Models.SharePermission"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(SharePermission sharePermission)
         {
-            if (sharePermission == null)
+            if ((sharePermission == null))
             {
                 return null;
             }
-            return RequestContent.Create(sharePermission, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(sharePermission, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SharePermission"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.SharePermission"/> from. </param>
         public static explicit operator SharePermission(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeSharePermission(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Models.SharePermission.DeserializeSharePermission(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -84,7 +84,7 @@ namespace Azure.Storage.Files.Shares.Models
         void IJsonModel<SharePermission>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -92,10 +92,10 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SharePermission>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SharePermission>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(SharePermission)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.SharePermission)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("permission"u8);
             writer.WriteStringValue(Permission);
@@ -104,7 +104,7 @@ namespace Azure.Storage.Files.Shares.Models
                 writer.WritePropertyName("format"u8);
                 writer.WriteStringValue(Format.Value.ToSerialString());
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -123,26 +123,26 @@ namespace Azure.Storage.Files.Shares.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SharePermission IJsonModel<SharePermission>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SharePermission IJsonModel<SharePermission>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((Models.SharePermission)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SharePermission JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SharePermission>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SharePermission>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(SharePermission)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.SharePermission)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSharePermission(document.RootElement, options);
+            return Models.SharePermission.DeserializeSharePermission(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SharePermission DeserializeSharePermission(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -158,14 +158,14 @@ namespace Azure.Storage.Files.Shares.Models
                 }
                 if (prop.NameEquals("format"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     format = prop.Value.GetString().ToFilePermissionFormat();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

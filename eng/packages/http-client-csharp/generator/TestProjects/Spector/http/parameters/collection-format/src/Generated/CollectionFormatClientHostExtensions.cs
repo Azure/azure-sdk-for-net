@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Parameters.CollectionFormat
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class CollectionFormatClientHostExtensions
     {
         public static IClientBuilder AddCollectionFormatClient(this IHostApplicationBuilder host, string sectionName) => throw null;

@@ -17,7 +17,7 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="OperationStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.OperationStatus"/>. </summary>
         /// <param name="status"> The state of the operation. </param>
         /// <param name="kind"> The kind of the operation. </param>
         internal OperationStatus(OperationState status, OperationKind kind)
@@ -26,7 +26,7 @@ namespace Azure.Developer.LoadTesting
             Kind = kind;
         }
 
-        /// <summary> Initializes a new instance of <see cref="OperationStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.OperationStatus"/>. </summary>
         /// <param name="id"> The unique ID of the operation. </param>
         /// <param name="status"> The state of the operation. </param>
         /// <param name="kind"> The kind of the operation. </param>

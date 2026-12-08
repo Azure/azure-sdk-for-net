@@ -10,12 +10,12 @@ namespace Azure.Storage.Queues.Models
     /// <summary> Statistics for the storage queue service. </summary>
     public partial class QueueServiceStatistics
     {
-        /// <summary> Initializes a new instance of <see cref="QueueServiceStatistics"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.QueueServiceStatistics"/>. </summary>
         internal QueueServiceStatistics()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="QueueServiceStatistics"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.QueueServiceStatistics"/>. </summary>
         /// <param name="geoReplication"> The geo replication stats. </param>
         internal QueueServiceStatistics(QueueGeoReplication geoReplication)
         {

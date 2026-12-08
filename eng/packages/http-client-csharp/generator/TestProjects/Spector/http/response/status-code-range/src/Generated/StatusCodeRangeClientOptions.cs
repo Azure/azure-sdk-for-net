@@ -15,7 +15,7 @@ namespace Response.StatusCodeRange
     {
         public StatusCodeRangeClientOptions() => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal StatusCodeRangeClientOptions(IConfigurationSection section) : base(section, null) => throw null;
     }
 }

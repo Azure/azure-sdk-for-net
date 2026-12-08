@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace Specs.Azure.ClientGenerator.Core.HierarchyBuilding
 {
-    [PersistableModelProxy(typeof(UnknownAnimal))]
+    [PersistableModelProxyAttribute(typeof(UnknownAnimal))]
     public abstract partial class Animal : IJsonModel<Animal>
     {
         internal Animal() => throw null;
@@ -28,8 +28,8 @@ namespace Specs.Azure.ClientGenerator.Core.HierarchyBuilding
 
         string IPersistableModel<Animal>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="animal"> The <see cref="Animal"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Animal animal) => throw null;
+        /// <param name="animal"> The <see cref="HierarchyBuilding.Animal"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Animal animal) => throw null;
 
         public static explicit operator Animal(Response response) => throw null;
 

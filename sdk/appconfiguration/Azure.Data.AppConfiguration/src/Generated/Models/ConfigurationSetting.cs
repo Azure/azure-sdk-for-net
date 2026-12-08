@@ -17,7 +17,7 @@ namespace Azure.Data.AppConfiguration
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ConfigurationSetting"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AppConfiguration.ConfigurationSetting"/>. </summary>
         /// <param name="key"> The key of the key-value. </param>
         /// <param name="label"> The label the key-value belongs to. </param>
         /// <param name="contentType"> The content type of the value stored within the key-value. </param>

@@ -15,7 +15,7 @@ namespace BasicTypeSpec
     /// <summary> An advanced XML model for testing various property types and XML features. </summary>
     public partial class XmlAdvancedModel
     {
-        /// <summary> Initializes a new instance of <see cref="XmlAdvancedModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.XmlAdvancedModel"/>. </summary>
         /// <param name="name"> A simple string property. </param>
         /// <param name="age"> An integer property. </param>
         /// <param name="enabled"> A boolean property. </param>
@@ -114,7 +114,7 @@ namespace BasicTypeSpec
             ListOfDictionaryFoo = listOfDictionaryFoo.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="XmlAdvancedModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.XmlAdvancedModel"/>. </summary>
         /// <param name="name"> A simple string property. </param>
         /// <param name="age"> An integer property. </param>
         /// <param name="enabled"> A boolean property. </param>

@@ -17,7 +17,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatRoomMember"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatRoomMember"/>. </summary>
         /// <param name="roleName"> Room role assigned to the user within this room. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="roleName"/> is null. </exception>
         public WebPubSubChatRoomMember(string roleName)
@@ -27,7 +27,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             RoleName = roleName;
         }
 
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatRoomMember"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatRoomMember"/>. </summary>
         /// <param name="userId"> User ID of the member. </param>
         /// <param name="roleName"> Room role assigned to the user within this room. </param>
         /// <param name="etag"> The entity tag for this resource. </param>

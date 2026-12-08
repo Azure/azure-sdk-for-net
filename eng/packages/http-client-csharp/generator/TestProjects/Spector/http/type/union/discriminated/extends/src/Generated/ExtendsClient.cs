@@ -24,8 +24,8 @@ namespace _Type.Union.Discriminated.Extends
 
         public ExtendsClient(Uri endpoint, ExtendsClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public ExtendsClient(ExtendsClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public ExtendsClient(ExtendsClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

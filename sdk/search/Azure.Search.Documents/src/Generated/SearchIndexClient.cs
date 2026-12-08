@@ -31,8 +31,8 @@ namespace Azure.Search.Documents.Indexes
 
         /// <summary> Initializes a new instance of SearchIndexClient from a <see cref="SearchIndexClientSettings"/>. </summary>
         /// <param name="settings"> The settings for SearchIndexClient. </param>
-        [Experimental("SCME0002")]
-        public SearchIndexClient(SearchIndexClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public SearchIndexClient(SearchIndexClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -62,7 +62,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateSynonymMapRequest(synonymMapName, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrUpdateSynonymMapRequest(synonymMapName, content, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -92,7 +92,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateSynonymMapRequest(synonymMapName, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrUpdateSynonymMapRequest(synonymMapName, content, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -110,8 +110,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SynonymMap> CreateOrUpdateSynonymMap(string synonymMapName, SynonymMap synonymMap, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateSynonymMap(synonymMapName, synonymMap, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((SynonymMap)result, result);
+            Response result = this.CreateOrUpdateSynonymMap(synonymMapName, synonymMap, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SynonymMap)result), result);
         }
 
         /// <summary> Creates a new synonym map or updates a synonym map if it already exists. </summary>
@@ -122,8 +122,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SynonymMap>> CreateOrUpdateSynonymMapAsync(string synonymMapName, SynonymMap synonymMap, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateSynonymMapAsync(synonymMapName, synonymMap, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SynonymMap)result, result);
+            Response result = await this.CreateOrUpdateSynonymMapAsync(synonymMapName, synonymMap, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SynonymMap)result), result);
         }
 
         /// <summary>
@@ -149,7 +149,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(synonymMapName, nameof(synonymMapName));
 
-                using HttpMessage message = CreateDeleteSynonymMapRequest(synonymMapName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteSynonymMapRequest(synonymMapName, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -182,7 +182,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(synonymMapName, nameof(synonymMapName));
 
-                using HttpMessage message = CreateDeleteSynonymMapRequest(synonymMapName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteSynonymMapRequest(synonymMapName, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -203,7 +203,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(synonymMapName, nameof(synonymMapName));
 
-            return DeleteSynonymMap(synonymMapName, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteSynonymMap(synonymMapName, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a synonym map. </summary>
@@ -217,7 +217,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(synonymMapName, nameof(synonymMapName));
 
-            return await DeleteSynonymMapAsync(synonymMapName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteSynonymMapAsync(synonymMapName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -242,7 +242,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(synonymMapName, nameof(synonymMapName));
 
-                using HttpMessage message = CreateGetSynonymMapRequest(synonymMapName, context);
+                using HttpMessage message = this.CreateGetSynonymMapRequest(synonymMapName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -274,7 +274,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(synonymMapName, nameof(synonymMapName));
 
-                using HttpMessage message = CreateGetSynonymMapRequest(synonymMapName, context);
+                using HttpMessage message = this.CreateGetSynonymMapRequest(synonymMapName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -294,8 +294,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(synonymMapName, nameof(synonymMapName));
 
-            Response result = GetSynonymMap(synonymMapName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SynonymMap)result, result);
+            Response result = this.GetSynonymMap(synonymMapName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SynonymMap)result), result);
         }
 
         /// <summary> Retrieves a synonym map definition. </summary>
@@ -308,8 +308,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(synonymMapName, nameof(synonymMapName));
 
-            Response result = await GetSynonymMapAsync(synonymMapName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SynonymMap)result, result);
+            Response result = await this.GetSynonymMapAsync(synonymMapName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SynonymMap)result), result);
         }
 
         /// <summary>
@@ -329,7 +329,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAllSynonymMaps(IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetAllSynonymMapsCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllSynonymMapsCollectionResult(
                 this,
                 @select,
                 search,
@@ -356,7 +356,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAllSynonymMapsAsync(IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetAllSynonymMapsAsyncCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllSynonymMapsAsyncCollectionResult(
                 this,
                 @select,
                 search,
@@ -375,7 +375,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<SynonymMap> GetAllSynonymMaps(IEnumerable<string> @select = default, string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllSynonymMapsCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllSynonymMapsCollectionResultOfT(
                 this,
                 @select,
                 search,
@@ -394,7 +394,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<SynonymMap> GetAllSynonymMapsAsync(IEnumerable<string> @select = default, string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllSynonymMapsAsyncCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllSynonymMapsAsyncCollectionResultOfT(
                 this,
                 @select,
                 search,
@@ -425,7 +425,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateSynonymMapRequest(content, context);
+                using HttpMessage message = this.CreateCreateSynonymMapRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -456,7 +456,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateSynonymMapRequest(content, context);
+                using HttpMessage message = this.CreateCreateSynonymMapRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -475,8 +475,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(synonymMap, nameof(synonymMap));
 
-            Response result = CreateSynonymMap(synonymMap, cancellationToken.ToRequestContext());
-            return Response.FromValue((SynonymMap)result, result);
+            Response result = this.CreateSynonymMap(synonymMap, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SynonymMap)result), result);
         }
 
         /// <summary> Creates a new synonym map. </summary>
@@ -488,8 +488,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(synonymMap, nameof(synonymMap));
 
-            Response result = await CreateSynonymMapAsync(synonymMap, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SynonymMap)result, result);
+            Response result = await this.CreateSynonymMapAsync(synonymMap, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SynonymMap)result), result);
         }
 
         /// <summary>
@@ -513,7 +513,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateIndexRequest(indexName, content, matchConditions, allowIndexDowntime, context);
+                using HttpMessage message = this.CreateCreateOrUpdateIndexRequest(indexName, content, matchConditions, allowIndexDowntime, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -544,7 +544,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateIndexRequest(indexName, content, matchConditions, allowIndexDowntime, context);
+                using HttpMessage message = this.CreateCreateOrUpdateIndexRequest(indexName, content, matchConditions, allowIndexDowntime, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -563,8 +563,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SearchIndex> CreateOrUpdateIndex(string indexName, SearchIndex index, MatchConditions matchConditions = default, bool? allowIndexDowntime = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateIndex(indexName, index, matchConditions, allowIndexDowntime, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndex)result, result);
+            Response result = this.CreateOrUpdateIndex(indexName, index, matchConditions, allowIndexDowntime, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndex)result), result);
         }
 
         /// <summary> Creates a new search index or updates an index if it already exists. </summary>
@@ -576,8 +576,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SearchIndex>> CreateOrUpdateIndexAsync(string indexName, SearchIndex index, MatchConditions matchConditions = default, bool? allowIndexDowntime = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateIndexAsync(indexName, index, matchConditions, allowIndexDowntime, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndex)result, result);
+            Response result = await this.CreateOrUpdateIndexAsync(indexName, index, matchConditions, allowIndexDowntime, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndex)result), result);
         }
 
         /// <summary>
@@ -603,7 +603,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-                using HttpMessage message = CreateDeleteIndexRequest(indexName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteIndexRequest(indexName, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -636,7 +636,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-                using HttpMessage message = CreateDeleteIndexRequest(indexName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteIndexRequest(indexName, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -657,7 +657,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-            return DeleteIndex(indexName, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteIndex(indexName, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a search index and all the documents it contains. This operation is permanent, with no recovery option. Make sure you have a master copy of your index definition, data ingestion code, and a backup of the primary data source in case you need to re-build the index. </summary>
@@ -671,7 +671,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-            return await DeleteIndexAsync(indexName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteIndexAsync(indexName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -696,7 +696,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-                using HttpMessage message = CreateGetIndexRequest(indexName, context);
+                using HttpMessage message = this.CreateGetIndexRequest(indexName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -728,7 +728,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-                using HttpMessage message = CreateGetIndexRequest(indexName, context);
+                using HttpMessage message = this.CreateGetIndexRequest(indexName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -748,8 +748,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-            Response result = GetIndex(indexName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndex)result, result);
+            Response result = this.GetIndex(indexName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndex)result), result);
         }
 
         /// <summary> Retrieves an index definition. </summary>
@@ -762,8 +762,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-            Response result = await GetIndexAsync(indexName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndex)result, result);
+            Response result = await this.GetIndexAsync(indexName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndex)result), result);
         }
 
         /// <summary>
@@ -782,7 +782,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetIndexes(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetIndexesCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetIndexesCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -807,7 +807,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetIndexesAsync(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetIndexesAsyncCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetIndexesAsyncCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -824,7 +824,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<SearchIndex> GetIndexes(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetIndexesCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetIndexesCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -841,7 +841,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<SearchIndex> GetIndexesAsync(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetIndexesAsyncCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetIndexesAsyncCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -867,7 +867,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetIndexesWithSelectedProperties(IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetIndexesWithSelectedPropertiesCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetIndexesWithSelectedPropertiesCollectionResult(
                 this,
                 @select,
                 search,
@@ -894,7 +894,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetIndexesWithSelectedPropertiesAsync(IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetIndexesWithSelectedPropertiesAsyncCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetIndexesWithSelectedPropertiesAsyncCollectionResult(
                 this,
                 @select,
                 search,
@@ -913,7 +913,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<SearchIndexResponse> GetIndexesWithSelectedProperties(IEnumerable<string> @select = default, string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetIndexesWithSelectedPropertiesCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetIndexesWithSelectedPropertiesCollectionResultOfT(
                 this,
                 @select,
                 search,
@@ -932,7 +932,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<SearchIndexResponse> GetIndexesWithSelectedPropertiesAsync(IEnumerable<string> @select = default, string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetIndexesWithSelectedPropertiesAsyncCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetIndexesWithSelectedPropertiesAsyncCollectionResultOfT(
                 this,
                 @select,
                 search,
@@ -963,7 +963,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateIndexRequest(content, context);
+                using HttpMessage message = this.CreateCreateIndexRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -994,7 +994,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateIndexRequest(content, context);
+                using HttpMessage message = this.CreateCreateIndexRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1013,8 +1013,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(index, nameof(index));
 
-            Response result = CreateIndex(index, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndex)result, result);
+            Response result = this.CreateIndex(index, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndex)result), result);
         }
 
         /// <summary> Creates a new search index. </summary>
@@ -1026,8 +1026,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(index, nameof(index));
 
-            Response result = await CreateIndexAsync(index, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndex)result, result);
+            Response result = await this.CreateIndexAsync(index, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndex)result), result);
         }
 
         /// <summary>
@@ -1052,7 +1052,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-                using HttpMessage message = CreateGetIndexStatisticsRequest(indexName, context);
+                using HttpMessage message = this.CreateGetIndexStatisticsRequest(indexName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1084,7 +1084,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-                using HttpMessage message = CreateGetIndexStatisticsRequest(indexName, context);
+                using HttpMessage message = this.CreateGetIndexStatisticsRequest(indexName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1104,8 +1104,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-            Response result = GetIndexStatistics(indexName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexStatistics)result, result);
+            Response result = this.GetIndexStatistics(indexName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndexStatistics)result), result);
         }
 
         /// <summary> Returns statistics for the given index, including a document count and storage usage. </summary>
@@ -1118,8 +1118,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
-            Response result = await GetIndexStatisticsAsync(indexName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexStatistics)result, result);
+            Response result = await this.GetIndexStatisticsAsync(indexName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndexStatistics)result), result);
         }
 
         /// <summary>
@@ -1146,7 +1146,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeTextRequest(indexName, content, context);
+                using HttpMessage message = this.CreateAnalyzeTextRequest(indexName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1180,7 +1180,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeTextRequest(indexName, content, context);
+                using HttpMessage message = this.CreateAnalyzeTextRequest(indexName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1210,7 +1210,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateAliasRequest(aliasName, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrUpdateAliasRequest(aliasName, content, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1240,7 +1240,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateAliasRequest(aliasName, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrUpdateAliasRequest(aliasName, content, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1258,8 +1258,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SearchAlias> CreateOrUpdateAlias(string aliasName, SearchAlias @alias, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateAlias(aliasName, @alias, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchAlias)result, result);
+            Response result = this.CreateOrUpdateAlias(aliasName, @alias, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchAlias)result), result);
         }
 
         /// <summary> Creates a new search alias or updates an alias if it already exists. </summary>
@@ -1270,8 +1270,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SearchAlias>> CreateOrUpdateAliasAsync(string aliasName, SearchAlias @alias, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateAliasAsync(aliasName, @alias, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchAlias)result, result);
+            Response result = await this.CreateOrUpdateAliasAsync(aliasName, @alias, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchAlias)result), result);
         }
 
         /// <summary>
@@ -1297,7 +1297,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
-                using HttpMessage message = CreateDeleteAliasRequest(aliasName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteAliasRequest(aliasName, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1330,7 +1330,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
-                using HttpMessage message = CreateDeleteAliasRequest(aliasName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteAliasRequest(aliasName, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1351,7 +1351,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
-            return DeleteAlias(aliasName, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteAlias(aliasName, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a search alias and its associated mapping to an index. This operation is permanent, with no recovery option. The mapped index is untouched by this operation. </summary>
@@ -1365,7 +1365,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
-            return await DeleteAliasAsync(aliasName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAliasAsync(aliasName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1390,7 +1390,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
-                using HttpMessage message = CreateGetAliasRequest(aliasName, context);
+                using HttpMessage message = this.CreateGetAliasRequest(aliasName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1422,7 +1422,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
-                using HttpMessage message = CreateGetAliasRequest(aliasName, context);
+                using HttpMessage message = this.CreateGetAliasRequest(aliasName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1442,8 +1442,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
-            Response result = GetAlias(aliasName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchAlias)result, result);
+            Response result = this.GetAlias(aliasName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchAlias)result), result);
         }
 
         /// <summary> Retrieves an alias definition. </summary>
@@ -1456,8 +1456,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
-            Response result = await GetAliasAsync(aliasName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchAlias)result, result);
+            Response result = await this.GetAliasAsync(aliasName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchAlias)result), result);
         }
 
         /// <summary>
@@ -1476,7 +1476,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAliases(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetAliasesCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAliasesCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -1501,7 +1501,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAliasesAsync(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetAliasesAsyncCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAliasesAsyncCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -1518,7 +1518,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<SearchAlias> GetAliases(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetAliasesCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAliasesCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -1535,7 +1535,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<SearchAlias> GetAliasesAsync(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetAliasesAsyncCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAliasesAsyncCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -1565,7 +1565,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateAliasRequest(content, context);
+                using HttpMessage message = this.CreateCreateAliasRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1596,7 +1596,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateAliasRequest(content, context);
+                using HttpMessage message = this.CreateCreateAliasRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1615,8 +1615,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(@alias, nameof(@alias));
 
-            Response result = CreateAlias(@alias, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchAlias)result, result);
+            Response result = this.CreateAlias(@alias, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchAlias)result), result);
         }
 
         /// <summary> Creates a new search alias. </summary>
@@ -1628,8 +1628,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(@alias, nameof(@alias));
 
-            Response result = await CreateAliasAsync(@alias, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchAlias)result, result);
+            Response result = await this.CreateAliasAsync(@alias, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchAlias)result), result);
         }
 
         /// <summary>
@@ -1652,7 +1652,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateKnowledgeBaseRequest(knowledgeBaseName, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrUpdateKnowledgeBaseRequest(knowledgeBaseName, content, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1682,7 +1682,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateKnowledgeBaseRequest(knowledgeBaseName, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrUpdateKnowledgeBaseRequest(knowledgeBaseName, content, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1700,8 +1700,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KnowledgeBase> CreateOrUpdateKnowledgeBase(string knowledgeBaseName, KnowledgeBase knowledgeBase, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateKnowledgeBase(knowledgeBaseName, knowledgeBase, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeBase)result, result);
+            Response result = this.CreateOrUpdateKnowledgeBase(knowledgeBaseName, knowledgeBase, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KnowledgeBase)result), result);
         }
 
         /// <summary> Creates a new knowledge base or updates a knowledge base if it already exists. </summary>
@@ -1712,8 +1712,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KnowledgeBase>> CreateOrUpdateKnowledgeBaseAsync(string knowledgeBaseName, KnowledgeBase knowledgeBase, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateKnowledgeBaseAsync(knowledgeBaseName, knowledgeBase, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeBase)result, result);
+            Response result = await this.CreateOrUpdateKnowledgeBaseAsync(knowledgeBaseName, knowledgeBase, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KnowledgeBase)result), result);
         }
 
         /// <summary>
@@ -1739,7 +1739,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-                using HttpMessage message = CreateDeleteKnowledgeBaseRequest(knowledgeBaseName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteKnowledgeBaseRequest(knowledgeBaseName, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1772,7 +1772,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-                using HttpMessage message = CreateDeleteKnowledgeBaseRequest(knowledgeBaseName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteKnowledgeBaseRequest(knowledgeBaseName, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1793,7 +1793,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-            return DeleteKnowledgeBase(knowledgeBaseName, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteKnowledgeBase(knowledgeBaseName, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a knowledge base. </summary>
@@ -1807,7 +1807,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-            return await DeleteKnowledgeBaseAsync(knowledgeBaseName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteKnowledgeBaseAsync(knowledgeBaseName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1832,7 +1832,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-                using HttpMessage message = CreateGetKnowledgeBaseRequest(knowledgeBaseName, context);
+                using HttpMessage message = this.CreateGetKnowledgeBaseRequest(knowledgeBaseName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1864,7 +1864,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-                using HttpMessage message = CreateGetKnowledgeBaseRequest(knowledgeBaseName, context);
+                using HttpMessage message = this.CreateGetKnowledgeBaseRequest(knowledgeBaseName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1884,8 +1884,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-            Response result = GetKnowledgeBase(knowledgeBaseName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeBase)result, result);
+            Response result = this.GetKnowledgeBase(knowledgeBaseName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KnowledgeBase)result), result);
         }
 
         /// <summary> Retrieves a knowledge base definition. </summary>
@@ -1898,8 +1898,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-            Response result = await GetKnowledgeBaseAsync(knowledgeBaseName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeBase)result, result);
+            Response result = await this.GetKnowledgeBaseAsync(knowledgeBaseName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KnowledgeBase)result), result);
         }
 
         /// <summary>
@@ -1918,7 +1918,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetKnowledgeBases(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetKnowledgeBasesCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeBasesCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -1943,7 +1943,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetKnowledgeBasesAsync(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetKnowledgeBasesAsyncCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeBasesAsyncCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -1960,7 +1960,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<KnowledgeBase> GetKnowledgeBases(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetKnowledgeBasesCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeBasesCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -1977,7 +1977,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<KnowledgeBase> GetKnowledgeBasesAsync(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetKnowledgeBasesAsyncCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeBasesAsyncCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -2007,7 +2007,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateKnowledgeBaseRequest(content, context);
+                using HttpMessage message = this.CreateCreateKnowledgeBaseRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2038,7 +2038,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateKnowledgeBaseRequest(content, context);
+                using HttpMessage message = this.CreateCreateKnowledgeBaseRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2068,7 +2068,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateKnowledgeSourceRequest(sourceName, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrUpdateKnowledgeSourceRequest(sourceName, content, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2098,7 +2098,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateKnowledgeSourceRequest(sourceName, content, matchConditions, context);
+                using HttpMessage message = this.CreateCreateOrUpdateKnowledgeSourceRequest(sourceName, content, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2116,8 +2116,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KnowledgeSource> CreateOrUpdateKnowledgeSource(string sourceName, KnowledgeSource knowledgeSource, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateKnowledgeSource(sourceName, knowledgeSource, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSource)result, result);
+            Response result = this.CreateOrUpdateKnowledgeSource(sourceName, knowledgeSource, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KnowledgeSource)result), result);
         }
 
         /// <summary> Creates a new knowledge source or updates an knowledge source if it already exists. </summary>
@@ -2128,8 +2128,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KnowledgeSource>> CreateOrUpdateKnowledgeSourceAsync(string sourceName, KnowledgeSource knowledgeSource, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateKnowledgeSourceAsync(sourceName, knowledgeSource, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSource)result, result);
+            Response result = await this.CreateOrUpdateKnowledgeSourceAsync(sourceName, knowledgeSource, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KnowledgeSource)result), result);
         }
 
         /// <summary>
@@ -2155,7 +2155,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-                using HttpMessage message = CreateDeleteKnowledgeSourceRequest(sourceName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteKnowledgeSourceRequest(sourceName, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2188,7 +2188,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-                using HttpMessage message = CreateDeleteKnowledgeSourceRequest(sourceName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteKnowledgeSourceRequest(sourceName, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2209,7 +2209,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return DeleteKnowledgeSource(sourceName, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteKnowledgeSource(sourceName, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes an existing knowledge source. </summary>
@@ -2223,7 +2223,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return await DeleteKnowledgeSourceAsync(sourceName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteKnowledgeSourceAsync(sourceName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2248,7 +2248,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-                using HttpMessage message = CreateGetKnowledgeSourceRequest(sourceName, context);
+                using HttpMessage message = this.CreateGetKnowledgeSourceRequest(sourceName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2280,7 +2280,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-                using HttpMessage message = CreateGetKnowledgeSourceRequest(sourceName, context);
+                using HttpMessage message = this.CreateGetKnowledgeSourceRequest(sourceName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2300,8 +2300,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            Response result = GetKnowledgeSource(sourceName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSource)result, result);
+            Response result = this.GetKnowledgeSource(sourceName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KnowledgeSource)result), result);
         }
 
         /// <summary> Retrieves a knowledge source definition. </summary>
@@ -2314,8 +2314,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            Response result = await GetKnowledgeSourceAsync(sourceName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSource)result, result);
+            Response result = await this.GetKnowledgeSourceAsync(sourceName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KnowledgeSource)result), result);
         }
 
         /// <summary>
@@ -2334,7 +2334,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetKnowledgeSources(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetKnowledgeSourcesCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeSourcesCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -2359,7 +2359,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetKnowledgeSourcesAsync(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetKnowledgeSourcesAsyncCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeSourcesAsyncCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -2376,7 +2376,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<KnowledgeSource> GetKnowledgeSources(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetKnowledgeSourcesCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeSourcesCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -2393,7 +2393,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<KnowledgeSource> GetKnowledgeSourcesAsync(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetKnowledgeSourcesAsyncCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeSourcesAsyncCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -2423,7 +2423,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateKnowledgeSourceRequest(content, context);
+                using HttpMessage message = this.CreateCreateKnowledgeSourceRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2454,7 +2454,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateKnowledgeSourceRequest(content, context);
+                using HttpMessage message = this.CreateCreateKnowledgeSourceRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2486,7 +2486,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-                using HttpMessage message = CreateGetKnowledgeSourceStatusRequest(sourceName, context);
+                using HttpMessage message = this.CreateGetKnowledgeSourceStatusRequest(sourceName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2518,7 +2518,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-                using HttpMessage message = CreateGetKnowledgeSourceStatusRequest(sourceName, context);
+                using HttpMessage message = this.CreateGetKnowledgeSourceStatusRequest(sourceName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2538,8 +2538,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            Response result = GetKnowledgeSourceStatus(sourceName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSourceStatus)result, result);
+            Response result = this.GetKnowledgeSourceStatus(sourceName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KnowledgeSourceStatus)result), result);
         }
 
         /// <summary> Retrieves the status of a knowledge source. </summary>
@@ -2552,8 +2552,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            Response result = await GetKnowledgeSourceStatusAsync(sourceName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSourceStatus)result, result);
+            Response result = await this.GetKnowledgeSourceStatusAsync(sourceName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KnowledgeSourceStatus)result), result);
         }
 
         /// <summary>
@@ -2586,7 +2586,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(contentDisposition, nameof(contentDisposition));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUploadKnowledgeSourceFileRequest(sourceName, contentDisposition, content, context);
+                using HttpMessage message = this.CreateUploadKnowledgeSourceFileRequest(sourceName, contentDisposition, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2626,7 +2626,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(contentDisposition, nameof(contentDisposition));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUploadKnowledgeSourceFileRequest(sourceName, contentDisposition, content, context);
+                using HttpMessage message = this.CreateUploadKnowledgeSourceFileRequest(sourceName, contentDisposition, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2654,8 +2654,8 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(contentDisposition, nameof(contentDisposition));
             Argument.AssertNotNull(@file, nameof(@file));
 
-            Response result = UploadKnowledgeSourceFile(sourceName, contentDisposition, RequestContent.Create(@file), cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            Response result = this.UploadKnowledgeSourceFile(sourceName, contentDisposition, RequestContent.Create(@file), cancellationToken.ToRequestContext());
+            return Response.FromValue(((KnowledgeSourceFile)result), result);
         }
 
         /// <summary> Uploads a file to a File knowledge source for processing and indexing. </summary>
@@ -2676,8 +2676,8 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(contentDisposition, nameof(contentDisposition));
             Argument.AssertNotNull(@file, nameof(@file));
 
-            Response result = await UploadKnowledgeSourceFileAsync(sourceName, contentDisposition, RequestContent.Create(@file), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            Response result = await this.UploadKnowledgeSourceFileAsync(sourceName, contentDisposition, RequestContent.Create(@file), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KnowledgeSourceFile)result), result);
         }
 
         /// <summary>
@@ -2706,7 +2706,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateUploadKnowledgeSourceFileMultipartRequest(sourceName, content, contentType, context);
+                using HttpMessage message = this.CreateUploadKnowledgeSourceFileMultipartRequest(sourceName, content, contentType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2742,7 +2742,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateUploadKnowledgeSourceFileMultipartRequest(sourceName, content, contentType, context);
+                using HttpMessage message = this.CreateUploadKnowledgeSourceFileMultipartRequest(sourceName, content, contentType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2759,7 +2759,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sourceName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual Response<KnowledgeSourceFile> UploadKnowledgeSourceFileMultipart(string sourceName, UploadKnowledgeSourceFileMultipartContent body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
@@ -2767,8 +2767,8 @@ namespace Azure.Search.Documents.Indexes
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Response result = UploadKnowledgeSourceFileMultipart(sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            Response result = this.UploadKnowledgeSourceFileMultipart(sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KnowledgeSourceFile)result), result);
         }
 
         /// <summary> Uploads a file to a File knowledge source using multipart/form-data: a JSON 'metadata' part (file name and custom metadata) and a 'content' part with the raw file bytes. </summary>
@@ -2778,7 +2778,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sourceName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual async Task<Response<KnowledgeSourceFile>> UploadKnowledgeSourceFileMultipartAsync(string sourceName, UploadKnowledgeSourceFileMultipartContent body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
@@ -2786,8 +2786,8 @@ namespace Azure.Search.Documents.Indexes
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Response result = await UploadKnowledgeSourceFileMultipartAsync(sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            Response result = await this.UploadKnowledgeSourceFileMultipartAsync(sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KnowledgeSourceFile)result), result);
         }
 
         /// <summary> Starts asynchronous ingestion of a new file into a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the created file. </summary>
@@ -2809,7 +2809,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateIngestKnowledgeSourceFileMultipartRequest(sourceName, content, contentType, context);
+                using HttpMessage message = this.CreateIngestKnowledgeSourceFileMultipartRequest(sourceName, content, contentType, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -2838,7 +2838,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateIngestKnowledgeSourceFileMultipartRequest(sourceName, content, contentType, context);
+                using HttpMessage message = this.CreateIngestKnowledgeSourceFileMultipartRequest(sourceName, content, contentType, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2855,7 +2855,7 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual Operation<KnowledgeSourceFile> IngestKnowledgeSourceFileMultipart(WaitUntil waitUntil, string sourceName, UploadKnowledgeSourceFileMultipartContent body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
@@ -2863,7 +2863,7 @@ namespace Azure.Search.Documents.Indexes
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Operation<BinaryData> result = IngestKnowledgeSourceFileMultipart(waitUntil, sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext());
+            Operation<BinaryData> result = this.IngestKnowledgeSourceFileMultipart(waitUntil, sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext());
             return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart");
         }
 
@@ -2874,7 +2874,7 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual async Task<Operation<KnowledgeSourceFile>> IngestKnowledgeSourceFileMultipartAsync(WaitUntil waitUntil, string sourceName, UploadKnowledgeSourceFileMultipartContent body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
@@ -2882,7 +2882,7 @@ namespace Azure.Search.Documents.Indexes
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Operation<BinaryData> result = await IngestKnowledgeSourceFileMultipartAsync(waitUntil, sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Operation<BinaryData> result = await this.IngestKnowledgeSourceFileMultipartAsync(waitUntil, sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart");
         }
 
@@ -2908,7 +2908,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new GetAllKnowledgeSourceFilesCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllKnowledgeSourceFilesCollectionResult(
                 this,
                 sourceName,
                 prefix,
@@ -2941,7 +2941,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new GetAllKnowledgeSourceFilesAsyncCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllKnowledgeSourceFilesAsyncCollectionResult(
                 this,
                 sourceName,
                 prefix,
@@ -2966,7 +2966,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new GetAllKnowledgeSourceFilesCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllKnowledgeSourceFilesCollectionResultOfT(
                 this,
                 sourceName,
                 prefix,
@@ -2991,7 +2991,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new GetAllKnowledgeSourceFilesAsyncCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllKnowledgeSourceFilesAsyncCollectionResultOfT(
                 this,
                 sourceName,
                 prefix,
@@ -3026,7 +3026,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
                 Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-                using HttpMessage message = CreateDeleteKnowledgeSourceFileRequest(sourceName, fileId, context);
+                using HttpMessage message = this.CreateDeleteKnowledgeSourceFileRequest(sourceName, fileId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3060,7 +3060,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
                 Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-                using HttpMessage message = CreateDeleteKnowledgeSourceFileRequest(sourceName, fileId, context);
+                using HttpMessage message = this.CreateDeleteKnowledgeSourceFileRequest(sourceName, fileId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3082,7 +3082,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-            return DeleteKnowledgeSourceFile(sourceName, fileId, cancellationToken.ToRequestContext());
+            return this.DeleteKnowledgeSourceFile(sourceName, fileId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a file from a File knowledge source and removes all indexed content derived from it. </summary>
@@ -3097,7 +3097,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-            return await DeleteKnowledgeSourceFileAsync(sourceName, fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteKnowledgeSourceFileAsync(sourceName, fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3128,7 +3128,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateUpdateKnowledgeSourceFileRequest(sourceName, fileId, content, contentType, context);
+                using HttpMessage message = this.CreateUpdateKnowledgeSourceFileRequest(sourceName, fileId, content, contentType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3166,7 +3166,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateUpdateKnowledgeSourceFileRequest(sourceName, fileId, content, contentType, context);
+                using HttpMessage message = this.CreateUpdateKnowledgeSourceFileRequest(sourceName, fileId, content, contentType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3184,7 +3184,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="fileId"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="fileId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual Response<KnowledgeSourceFile> UpdateKnowledgeSourceFile(string sourceName, string fileId, UpdateKnowledgeSourceFileContent body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
@@ -3193,8 +3193,8 @@ namespace Azure.Search.Documents.Indexes
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Response result = UpdateKnowledgeSourceFile(sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            Response result = this.UpdateKnowledgeSourceFile(sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KnowledgeSourceFile)result), result);
         }
 
         /// <summary> Updates an existing file in a File knowledge source in place, replacing its indexed content. Uses multipart/form-data: a JSON 'metadata' part (file name and custom metadata) and a 'content' part with the raw file bytes. </summary>
@@ -3205,7 +3205,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="fileId"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="fileId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual async Task<Response<KnowledgeSourceFile>> UpdateKnowledgeSourceFileAsync(string sourceName, string fileId, UpdateKnowledgeSourceFileContent body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
@@ -3214,8 +3214,8 @@ namespace Azure.Search.Documents.Indexes
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Response result = await UpdateKnowledgeSourceFileAsync(sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            Response result = await this.UpdateKnowledgeSourceFileAsync(sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KnowledgeSourceFile)result), result);
         }
 
         /// <summary> Starts asynchronous ingestion that replaces an existing file in a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the updated file. </summary>
@@ -3239,7 +3239,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateIngestKnowledgeSourceFileReplacementRequest(sourceName, fileId, content, contentType, context);
+                using HttpMessage message = this.CreateIngestKnowledgeSourceFileReplacementRequest(sourceName, fileId, content, contentType, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -3270,7 +3270,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateIngestKnowledgeSourceFileReplacementRequest(sourceName, fileId, content, contentType, context);
+                using HttpMessage message = this.CreateIngestKnowledgeSourceFileReplacementRequest(sourceName, fileId, content, contentType, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3288,7 +3288,7 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="fileId"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="fileId"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual Operation<KnowledgeSourceFile> IngestKnowledgeSourceFileReplacement(WaitUntil waitUntil, string sourceName, string fileId, UpdateKnowledgeSourceFileContent body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
@@ -3297,7 +3297,7 @@ namespace Azure.Search.Documents.Indexes
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Operation<BinaryData> result = IngestKnowledgeSourceFileReplacement(waitUntil, sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
+            Operation<BinaryData> result = this.IngestKnowledgeSourceFileReplacement(waitUntil, sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
             return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement");
         }
 
@@ -3309,7 +3309,7 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="fileId"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="fileId"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual async Task<Operation<KnowledgeSourceFile>> IngestKnowledgeSourceFileReplacementAsync(WaitUntil waitUntil, string sourceName, string fileId, UpdateKnowledgeSourceFileContent body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
@@ -3318,7 +3318,7 @@ namespace Azure.Search.Documents.Indexes
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Operation<BinaryData> result = await IngestKnowledgeSourceFileReplacementAsync(waitUntil, sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Operation<BinaryData> result = await this.IngestKnowledgeSourceFileReplacementAsync(waitUntil, sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement");
         }
 
@@ -3346,7 +3346,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetKnowledgeSourceFileIngestionOperationRequest(sourceName, operationId, context);
+                using HttpMessage message = this.CreateGetKnowledgeSourceFileIngestionOperationRequest(sourceName, operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3380,7 +3380,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetKnowledgeSourceFileIngestionOperationRequest(sourceName, operationId, context);
+                using HttpMessage message = this.CreateGetKnowledgeSourceFileIngestionOperationRequest(sourceName, operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3402,8 +3402,8 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = GetKnowledgeSourceFileIngestionOperation(sourceName, operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSourceFileIngestionInfo)result, result);
+            Response result = this.GetKnowledgeSourceFileIngestionOperation(sourceName, operationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KnowledgeSourceFileIngestionInfo)result), result);
         }
 
         /// <summary> Gets the status and, when successful, the result of a file ingestion operation. </summary>
@@ -3418,8 +3418,8 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = await GetKnowledgeSourceFileIngestionOperationAsync(sourceName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSourceFileIngestionInfo)result, result);
+            Response result = await this.GetKnowledgeSourceFileIngestionOperationAsync(sourceName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KnowledgeSourceFileIngestionInfo)result), result);
         }
 
         /// <summary>
@@ -3442,7 +3442,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new GetKnowledgeSourceFileIngestionOperationsCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeSourceFileIngestionOperationsCollectionResult(
                 this,
                 sourceName,
                 pageSize,
@@ -3471,7 +3471,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResult(
                 this,
                 sourceName,
                 pageSize,
@@ -3492,7 +3492,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new GetKnowledgeSourceFileIngestionOperationsCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeSourceFileIngestionOperationsCollectionResultOfT(
                 this,
                 sourceName,
                 pageSize,
@@ -3513,7 +3513,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResultOfT(
                 this,
                 sourceName,
                 pageSize,
@@ -3539,7 +3539,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetServiceStatisticsRequest(context);
+                using HttpMessage message = this.CreateGetServiceStatisticsRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3566,7 +3566,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetServiceStatisticsRequest(context);
+                using HttpMessage message = this.CreateGetServiceStatisticsRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3581,8 +3581,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<SearchServiceStatistics> GetServiceStatistics(CancellationToken cancellationToken = default)
         {
-            Response result = GetServiceStatistics(cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchServiceStatistics)result, result);
+            Response result = this.GetServiceStatistics(cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchServiceStatistics)result), result);
         }
 
         /// <summary> Gets service level statistics for a search service. </summary>
@@ -3590,8 +3590,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<SearchServiceStatistics>> GetServiceStatisticsAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetServiceStatisticsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchServiceStatistics)result, result);
+            Response result = await this.GetServiceStatisticsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchServiceStatistics)result), result);
         }
 
         /// <summary>
@@ -3610,7 +3610,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAllIndexStatsSummary(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetAllIndexStatsSummaryCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllIndexStatsSummaryCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -3635,7 +3635,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAllIndexStatsSummaryAsync(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new GetAllIndexStatsSummaryAsyncCollectionResult(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllIndexStatsSummaryAsyncCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -3652,7 +3652,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<IndexStatisticsSummary> GetAllIndexStatsSummary(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllIndexStatsSummaryCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllIndexStatsSummaryCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -3669,7 +3669,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<IndexStatisticsSummary> GetAllIndexStatsSummaryAsync(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllIndexStatsSummaryAsyncCollectionResultOfT(
+            return new global::Azure.Search.Documents.Indexes.SearchIndexClient.GetAllIndexStatsSummaryAsyncCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -3683,10 +3683,10 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
 #pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public virtual Pageable<SearchIndexResponse> GetIndexesWithSelectedProperties(IEnumerable<string> @select, CancellationToken cancellationToken)
         {
-            return GetIndexesWithSelectedProperties(@select: @select, search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
+            return this.GetIndexesWithSelectedProperties(@select: @select, search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
         }
 #pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
 
@@ -3695,10 +3695,10 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
 #pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public virtual AsyncPageable<SearchIndexResponse> GetIndexesWithSelectedPropertiesAsync(IEnumerable<string> @select, CancellationToken cancellationToken)
         {
-            return GetIndexesWithSelectedPropertiesAsync(@select: @select, search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
+            return this.GetIndexesWithSelectedPropertiesAsync(@select: @select, search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
         }
 #pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
 
@@ -3706,10 +3706,10 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
 #pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public virtual Pageable<SearchAlias> GetAliases(CancellationToken cancellationToken)
         {
-            return GetAliases(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
+            return this.GetAliases(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
         }
 #pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
 
@@ -3717,10 +3717,10 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
 #pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public virtual AsyncPageable<SearchAlias> GetAliasesAsync(CancellationToken cancellationToken)
         {
-            return GetAliasesAsync(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
+            return this.GetAliasesAsync(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
         }
 #pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
 
@@ -3728,10 +3728,10 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
 #pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public virtual Pageable<KnowledgeBase> GetKnowledgeBases(CancellationToken cancellationToken)
         {
-            return GetKnowledgeBases(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
+            return this.GetKnowledgeBases(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
         }
 #pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
 
@@ -3739,10 +3739,10 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
 #pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public virtual AsyncPageable<KnowledgeBase> GetKnowledgeBasesAsync(CancellationToken cancellationToken)
         {
-            return GetKnowledgeBasesAsync(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
+            return this.GetKnowledgeBasesAsync(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
         }
 #pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
 
@@ -3750,10 +3750,10 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
 #pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public virtual Pageable<KnowledgeSource> GetKnowledgeSources(CancellationToken cancellationToken)
         {
-            return GetKnowledgeSources(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
+            return this.GetKnowledgeSources(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
         }
 #pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
 
@@ -3761,10 +3761,10 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
 #pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public virtual AsyncPageable<KnowledgeSource> GetKnowledgeSourcesAsync(CancellationToken cancellationToken)
         {
-            return GetKnowledgeSourcesAsync(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
+            return this.GetKnowledgeSourcesAsync(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
         }
 #pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
 
@@ -3772,10 +3772,10 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
 #pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public virtual Pageable<SearchIndex> GetIndexes(CancellationToken cancellationToken)
         {
-            return GetIndexes(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
+            return this.GetIndexes(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
         }
 #pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
 
@@ -3783,10 +3783,10 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
 #pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public virtual AsyncPageable<SearchIndex> GetIndexesAsync(CancellationToken cancellationToken)
         {
-            return GetIndexesAsync(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
+            return this.GetIndexesAsync(search: default, pageSize: default, searchType: default, cancellationToken: cancellationToken);
         }
 #pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
     }

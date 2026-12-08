@@ -10,7 +10,7 @@ namespace Azure.Storage.Blobs.Models
     /// <summary> The result of the List Blobs Hierarchical API. </summary>
     internal partial class ListBlobsHierarchySegmentResult
     {
-        /// <summary> Initializes a new instance of <see cref="ListBlobsHierarchySegmentResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListBlobsHierarchySegmentResult"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="containerName"> The container name. </param>
         /// <param name="hierarchicalList"> The list of hierarchical blobs. </param>
@@ -21,7 +21,7 @@ namespace Azure.Storage.Blobs.Models
             HierarchicalList = hierarchicalList;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListBlobsHierarchySegmentResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListBlobsHierarchySegmentResult"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="containerName"> The container name. </param>
         /// <param name="delimiter"> The delimiter of the blobs. </param>

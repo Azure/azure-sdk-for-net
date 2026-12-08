@@ -20,47 +20,47 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual LoadTestRun PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<LoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeLoadTestRun(document.RootElement, options);
+                        return LoadTesting.LoadTestRun.DeserializeLoadTestRun(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(LoadTestRun)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(LoadTesting.LoadTestRun)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<LoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureDeveloperLoadTestingContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(LoadTestRun)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(LoadTesting.LoadTestRun)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<LoadTestRun>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<LoadTestRun>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LoadTestRun IPersistableModel<LoadTestRun>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        LoadTestRun IPersistableModel<LoadTestRun>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<LoadTestRun>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LoadTestRun"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LoadTesting.LoadTestRun"/> from. </param>
         public static explicit operator LoadTestRun(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeLoadTestRun(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return LoadTesting.LoadTestRun.DeserializeLoadTestRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -68,7 +68,7 @@ namespace Azure.Developer.LoadTesting
         void IJsonModel<LoadTestRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -76,12 +76,12 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<LoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(LoadTestRun)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(LoadTesting.LoadTestRun)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("testRunId"u8);
                 writer.WriteStringValue(TestRunId);
@@ -89,12 +89,12 @@ namespace Azure.Developer.LoadTesting
             if (Optional.IsDefined(PassFailCriteria))
             {
                 writer.WritePropertyName("passFailCriteria"u8);
-                writer.WriteObjectValue(PassFailCriteria, options);
+                writer.WriteObjectValue<PassFailCriteria>(PassFailCriteria, options);
             }
             if (Optional.IsDefined(AutoStopCriteria))
             {
                 writer.WritePropertyName("autoStopCriteria"u8);
-                writer.WriteObjectValue(AutoStopCriteria, options);
+                writer.WriteObjectValue<AutoStopCriteria>(AutoStopCriteria, options);
             }
             if (Optional.IsCollectionDefined(Secrets))
             {
@@ -103,14 +103,14 @@ namespace Azure.Developer.LoadTesting
                 foreach (var item in Secrets)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<TestSecret>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
             if (Optional.IsDefined(Certificate))
             {
                 writer.WritePropertyName("certificate"u8);
-                writer.WriteObjectValue(Certificate, options);
+                writer.WriteObjectValue<TestCertificate>(Certificate, options);
             }
             if (Optional.IsCollectionDefined(EnvironmentVariables))
             {
@@ -119,7 +119,7 @@ namespace Azure.Developer.LoadTesting
                 foreach (var item in EnvironmentVariables)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -128,54 +128,54 @@ namespace Azure.Developer.LoadTesting
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(ErrorDetails))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(ErrorDetails)))
             {
                 writer.WritePropertyName("errorDetails"u8);
                 writer.WriteStartArray();
-                foreach (ErrorDetails item in ErrorDetails)
+                foreach (LoadTesting.ErrorDetails item in ErrorDetails)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ErrorDetails>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(TestRunStatistics))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(TestRunStatistics)))
             {
                 writer.WritePropertyName("testRunStatistics"u8);
                 writer.WriteStartObject();
                 foreach (var item in TestRunStatistics)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<TestRunStatistics>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(RegionalStatistics))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(RegionalStatistics)))
             {
                 writer.WritePropertyName("regionalStatistics"u8);
                 writer.WriteStartObject();
                 foreach (var item in RegionalStatistics)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<TestRunStatistics>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && Optional.IsDefined(LoadTestConfiguration))
+            if (((options.Format != "W") && Optional.IsDefined(LoadTestConfiguration)))
             {
                 writer.WritePropertyName("loadTestConfiguration"u8);
-                writer.WriteObjectValue(LoadTestConfiguration, options);
+                writer.WriteObjectValue<LoadTestConfiguration>(LoadTestConfiguration, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(TestArtifacts))
+            if (((options.Format != "W") && Optional.IsDefined(TestArtifacts)))
             {
                 writer.WritePropertyName("testArtifacts"u8);
-                writer.WriteObjectValue(TestArtifacts, options);
+                writer.WriteObjectValue<TestRunArtifacts>(TestArtifacts, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(TestResult))
+            if (((options.Format != "W") && Optional.IsDefined(TestResult)))
             {
                 writer.WritePropertyName("testResult"u8);
                 writer.WriteStringValue(TestResult.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(VirtualUsers))
+            if (((options.Format != "W") && Optional.IsDefined(VirtualUsers)))
             {
                 writer.WritePropertyName("virtualUsers"u8);
                 writer.WriteNumberValue(VirtualUsers.Value);
@@ -195,47 +195,47 @@ namespace Azure.Developer.LoadTesting
                 writer.WritePropertyName("description"u8);
                 writer.WriteStringValue(Description);
             }
-            if (options.Format != "W" && Optional.IsDefined(Status))
+            if (((options.Format != "W") && Optional.IsDefined(Status)))
             {
                 writer.WritePropertyName("status"u8);
                 writer.WriteStringValue(Status.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(StartsOn))
+            if (((options.Format != "W") && Optional.IsDefined(StartsOn)))
             {
                 writer.WritePropertyName("startDateTime"u8);
                 writer.WriteStringValue(StartsOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(EndsOn))
+            if (((options.Format != "W") && Optional.IsDefined(EndsOn)))
             {
                 writer.WritePropertyName("endDateTime"u8);
                 writer.WriteStringValue(EndsOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(ExecutedOn))
+            if (((options.Format != "W") && Optional.IsDefined(ExecutedOn)))
             {
                 writer.WritePropertyName("executedDateTime"u8);
                 writer.WriteStringValue(ExecutedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(PortalUri))
+            if (((options.Format != "W") && Optional.IsDefined(PortalUri)))
             {
                 writer.WritePropertyName("portalUrl"u8);
                 writer.WriteStringValue(PortalUri.AbsoluteUri);
             }
-            if (options.Format != "W" && Optional.IsDefined(Duration))
+            if (((options.Format != "W") && Optional.IsDefined(Duration)))
             {
                 writer.WritePropertyName("duration"u8);
                 writer.WriteNumberValue(Duration.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(VirtualUserHours))
+            if (((options.Format != "W") && Optional.IsDefined(VirtualUserHours)))
             {
                 writer.WritePropertyName("virtualUserHours"u8);
                 writer.WriteNumberValue(VirtualUserHours.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(SubnetId))
+            if (((options.Format != "W") && Optional.IsDefined(SubnetId)))
             {
                 writer.WritePropertyName("subnetId"u8);
                 writer.WriteStringValue(SubnetId);
             }
-            if (options.Format != "W" && Optional.IsDefined(Kind))
+            if (((options.Format != "W") && Optional.IsDefined(Kind)))
             {
                 writer.WritePropertyName("kind"u8);
                 writer.WriteStringValue(Kind.Value.ToString());
@@ -250,7 +250,7 @@ namespace Azure.Developer.LoadTesting
                 writer.WritePropertyName("debugLogsEnabled"u8);
                 writer.WriteBooleanValue(DebugLogsEnabled.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(PublicIPDisabled))
+            if (((options.Format != "W") && Optional.IsDefined(PublicIPDisabled)))
             {
                 writer.WritePropertyName("publicIPDisabled"u8);
                 writer.WriteBooleanValue(PublicIPDisabled.Value);
@@ -260,47 +260,47 @@ namespace Azure.Developer.LoadTesting
                 writer.WritePropertyName("createdByType"u8);
                 writer.WriteStringValue(CreatedByType.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedByUri))
+            if (((options.Format != "W") && Optional.IsDefined(CreatedByUri)))
             {
                 writer.WritePropertyName("createdByUri"u8);
                 writer.WriteStringValue(CreatedByUri.AbsoluteUri);
             }
-            if (options.Format != "W" && Optional.IsDefined(EstimatedVirtualUserHours))
+            if (((options.Format != "W") && Optional.IsDefined(EstimatedVirtualUserHours)))
             {
                 writer.WritePropertyName("estimatedVirtualUserHours"u8);
                 writer.WriteNumberValue(EstimatedVirtualUserHours.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(ExecutionStartsOn))
+            if (((options.Format != "W") && Optional.IsDefined(ExecutionStartsOn)))
             {
                 writer.WritePropertyName("executionStartDateTime"u8);
                 writer.WriteStringValue(ExecutionStartsOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(ExecutionEndsOn))
+            if (((options.Format != "W") && Optional.IsDefined(ExecutionEndsOn)))
             {
                 writer.WritePropertyName("executionEndDateTime"u8);
                 writer.WriteStringValue(ExecutionEndsOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedOn))
+            if (((options.Format != "W") && Optional.IsDefined(CreatedOn)))
             {
                 writer.WritePropertyName("createdDateTime"u8);
                 writer.WriteStringValue(CreatedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedBy))
+            if (((options.Format != "W") && Optional.IsDefined(CreatedBy)))
             {
                 writer.WritePropertyName("createdBy"u8);
                 writer.WriteStringValue(CreatedBy);
             }
-            if (options.Format != "W" && Optional.IsDefined(LastModifiedOn))
+            if (((options.Format != "W") && Optional.IsDefined(LastModifiedOn)))
             {
                 writer.WritePropertyName("lastModifiedDateTime"u8);
                 writer.WriteStringValue(LastModifiedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(LastModifiedBy))
+            if (((options.Format != "W") && Optional.IsDefined(LastModifiedBy)))
             {
                 writer.WritePropertyName("lastModifiedBy"u8);
                 writer.WriteStringValue(LastModifiedBy);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -319,26 +319,26 @@ namespace Azure.Developer.LoadTesting
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LoadTestRun IJsonModel<LoadTestRun>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        LoadTestRun IJsonModel<LoadTestRun>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual LoadTestRun JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<LoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(LoadTestRun)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(LoadTesting.LoadTestRun)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeLoadTestRun(document.RootElement, options);
+            return LoadTesting.LoadTestRun.DeserializeLoadTestRun(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static LoadTestRun DeserializeLoadTestRun(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -389,7 +389,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("passFailCriteria"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -398,7 +398,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("autoStopCriteria"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -407,7 +407,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("secrets"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -421,7 +421,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("certificate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -430,14 +430,14 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("environmentVariables"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -451,7 +451,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("errorDetails"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -465,7 +465,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("testRunStatistics"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -479,7 +479,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("regionalStatistics"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -493,7 +493,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("loadTestConfiguration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -502,7 +502,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("testArtifacts"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -511,7 +511,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("testResult"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -520,7 +520,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("virtualUsers"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -544,7 +544,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("status"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -553,7 +553,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("startDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -562,7 +562,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("endDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -571,7 +571,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("executedDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -580,7 +580,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("portalUrl"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -589,7 +589,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("duration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -598,7 +598,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("virtualUserHours"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -612,7 +612,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("kind"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -621,7 +621,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("requestDataLevel"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -630,7 +630,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("debugLogsEnabled"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -639,7 +639,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("publicIPDisabled"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -648,7 +648,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("createdByType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -657,7 +657,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("createdByUri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -666,7 +666,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("estimatedVirtualUserHours"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -675,7 +675,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("executionStartDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -684,7 +684,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("executionEndDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -693,7 +693,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("createdDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -707,7 +707,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("lastModifiedDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -719,7 +719,7 @@ namespace Azure.Developer.LoadTesting
                     lastModifiedBy = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -728,12 +728,12 @@ namespace Azure.Developer.LoadTesting
                 testRunId,
                 passFailCriteria,
                 autoStopCriteria,
-                secrets ?? new ChangeTrackingDictionary<string, TestSecret>(),
+                (secrets ?? new ChangeTrackingDictionary<string, TestSecret>()),
                 certificate,
-                environmentVariables ?? new ChangeTrackingDictionary<string, string>(),
-                errorDetails ?? new ChangeTrackingList<ErrorDetails>(),
-                testRunStatistics ?? new ChangeTrackingDictionary<string, TestRunStatistics>(),
-                regionalStatistics ?? new ChangeTrackingDictionary<string, TestRunStatistics>(),
+                (environmentVariables ?? new ChangeTrackingDictionary<string, string>()),
+                (errorDetails ?? new ChangeTrackingList<ErrorDetails>()),
+                (testRunStatistics ?? new ChangeTrackingDictionary<string, TestRunStatistics>()),
+                (regionalStatistics ?? new ChangeTrackingDictionary<string, TestRunStatistics>()),
                 loadTestConfiguration,
                 testArtifacts,
                 testResult,

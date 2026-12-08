@@ -68,7 +68,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetPropertiesRequest(content, timeout, context);
+                using HttpMessage message = this.CreateSetPropertiesRequest(content, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -101,7 +101,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetPropertiesRequest(content, timeout, context);
+                using HttpMessage message = this.CreateSetPropertiesRequest(content, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -124,7 +124,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetProperties(QueueServiceProperties queueServiceProperties, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return SetProperties(queueServiceProperties, timeout, cancellationToken.ToRequestContext());
+            return this.SetProperties(queueServiceProperties, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -140,7 +140,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetPropertiesAsync(QueueServiceProperties queueServiceProperties, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await SetPropertiesAsync(queueServiceProperties, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetPropertiesAsync(queueServiceProperties, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -165,7 +165,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(timeout, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -197,7 +197,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(timeout, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -219,8 +219,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<QueueServiceProperties> GetProperties(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetProperties(timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((QueueServiceProperties)result, result);
+            Response result = this.GetProperties(timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((QueueServiceProperties)result), result);
         }
 
         /// <summary>
@@ -235,8 +235,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<QueueServiceProperties>> GetPropertiesAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetPropertiesAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QueueServiceProperties)result, result);
+            Response result = await this.GetPropertiesAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QueueServiceProperties)result), result);
         }
 
         /// <summary>
@@ -261,7 +261,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetStatisticsRequest(timeout, context);
+                using HttpMessage message = this.CreateGetStatisticsRequest(timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -293,7 +293,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetStatisticsRequest(timeout, context);
+                using HttpMessage message = this.CreateGetStatisticsRequest(timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -315,8 +315,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<QueueServiceStatistics> GetStatistics(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetStatistics(timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((QueueServiceStatistics)result, result);
+            Response result = this.GetStatistics(timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((QueueServiceStatistics)result), result);
         }
 
         /// <summary>
@@ -331,8 +331,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<QueueServiceStatistics>> GetStatisticsAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetStatisticsAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QueueServiceStatistics)result, result);
+            Response result = await this.GetStatisticsAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QueueServiceStatistics)result), result);
         }
 
         /// <summary>
@@ -358,7 +358,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetUserDelegationKeyRequest(content, timeout, context);
+                using HttpMessage message = this.CreateGetUserDelegationKeyRequest(content, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -391,7 +391,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetUserDelegationKeyRequest(content, timeout, context);
+                using HttpMessage message = this.CreateGetUserDelegationKeyRequest(content, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -414,8 +414,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<UserDelegationKey> GetUserDelegationKey(KeyInfo keyInfo, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetUserDelegationKey(keyInfo, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserDelegationKey)result, result);
+            Response result = this.GetUserDelegationKey(keyInfo, timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((UserDelegationKey)result), result);
         }
 
         /// <summary>
@@ -431,8 +431,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<UserDelegationKey>> GetUserDelegationKeyAsync(KeyInfo keyInfo, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetUserDelegationKeyAsync(keyInfo, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserDelegationKey)result, result);
+            Response result = await this.GetUserDelegationKeyAsync(keyInfo, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((UserDelegationKey)result), result);
         }
 
         /// <summary>
@@ -468,7 +468,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetQueuesSegmentRequest(prefix, marker, maxresults, timeout, include, context);
+                using HttpMessage message = this.CreateGetQueuesSegmentRequest(prefix, marker, maxresults, timeout, include, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -511,7 +511,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetQueuesSegmentRequest(prefix, marker, maxresults, timeout, include, context);
+                using HttpMessage message = this.CreateGetQueuesSegmentRequest(prefix, marker, maxresults, timeout, include, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -542,8 +542,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ListQueuesResult> GetQueuesSegment(string prefix = default, string marker = default, int? maxresults = default, int? timeout = default, IEnumerable<string> include = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetQueuesSegment(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListQueuesResult)result, result);
+            Response result = this.GetQueuesSegment(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ListQueuesResult)result), result);
         }
 
         /// <summary> Returns a list of queues. </summary>
@@ -567,8 +567,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ListQueuesResult>> GetQueuesSegmentAsync(string prefix = default, string marker = default, int? maxresults = default, int? timeout = default, IEnumerable<string> include = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetQueuesSegmentAsync(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListQueuesResult)result, result);
+            Response result = await this.GetQueuesSegmentAsync(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ListQueuesResult)result), result);
         }
     }
 }

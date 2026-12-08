@@ -17,13 +17,13 @@ namespace Azure.Communication.JobRouter
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ExceptionPolicy"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.ExceptionPolicy"/>. </summary>
         internal ExceptionPolicy()
         {
             ExceptionRules = new ChangeTrackingList<ExceptionRule>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ExceptionPolicy"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.ExceptionPolicy"/>. </summary>
         /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="id"> Id of an exception policy. </param>
         /// <param name="name"> Friendly name of this policy. </param>

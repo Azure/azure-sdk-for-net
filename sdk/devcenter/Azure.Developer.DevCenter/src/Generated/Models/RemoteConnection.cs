@@ -16,12 +16,12 @@ namespace Azure.Developer.DevCenter.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="RemoteConnection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.RemoteConnection"/>. </summary>
         internal RemoteConnection()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="RemoteConnection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.RemoteConnection"/>. </summary>
         /// <param name="webUri"> URL to open a browser based RDP session. </param>
         /// <param name="rdpConnectionUri"> Link to open a Remote Desktop session. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

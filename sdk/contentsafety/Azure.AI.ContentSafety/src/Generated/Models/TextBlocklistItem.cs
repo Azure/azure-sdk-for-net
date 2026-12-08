@@ -16,7 +16,7 @@ namespace Azure.AI.ContentSafety
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TextBlocklistItem"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentSafety.TextBlocklistItem"/>. </summary>
         /// <param name="text"> BlocklistItem content. The length is counted using Unicode code point. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="text"/> is null. </exception>
         public TextBlocklistItem(string text)
@@ -26,7 +26,7 @@ namespace Azure.AI.ContentSafety
             Text = text;
         }
 
-        /// <summary> Initializes a new instance of <see cref="TextBlocklistItem"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentSafety.TextBlocklistItem"/>. </summary>
         /// <param name="blocklistItemId"> The service will generate a BlocklistItemId, which will be a UUID. </param>
         /// <param name="description"> BlocklistItem description. </param>
         /// <param name="text"> BlocklistItem content. The length is counted using Unicode code point. </param>

@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A deterministic greeting rendered with the voice agent's structured inputs and synthesized without model-authored generation. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentTemplateGreetingConfiguration : VoiceAgentGreetingConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentTemplateGreetingConfiguration"/>. </summary>

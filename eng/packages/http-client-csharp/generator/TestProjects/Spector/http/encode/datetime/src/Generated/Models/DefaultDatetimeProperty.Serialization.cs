@@ -27,8 +27,8 @@ namespace Encode.Datetime
 
         string IPersistableModel<DefaultDatetimeProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="defaultDatetimeProperty"> The <see cref="DefaultDatetimeProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(DefaultDatetimeProperty defaultDatetimeProperty) => throw null;
+        /// <param name="defaultDatetimeProperty"> The <see cref="Datetime.DefaultDatetimeProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(DefaultDatetimeProperty defaultDatetimeProperty) => throw null;
 
         public static explicit operator DefaultDatetimeProperty(Response response) => throw null;
 

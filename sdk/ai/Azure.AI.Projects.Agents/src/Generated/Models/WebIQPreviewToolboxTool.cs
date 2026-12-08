@@ -10,7 +10,7 @@ using Azure.AI.Extensions.OpenAI;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A WebIQ tool stored in a toolbox. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class WebIQPreviewToolboxTool : ToolboxTool
     {
         /// <summary> Initializes a new instance of <see cref="WebIQPreviewToolboxTool"/>. </summary>

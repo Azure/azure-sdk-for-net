@@ -10,13 +10,13 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Schedule run model. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class ScheduleRun
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ScheduleRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.ScheduleRun"/>. </summary>
         /// <param name="scheduleId"> Identifier of the schedule. </param>
         internal ScheduleRun(string scheduleId)
         {
@@ -24,7 +24,7 @@ namespace Azure.AI.Projects.Evaluation
             Properties = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ScheduleRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.ScheduleRun"/>. </summary>
         /// <param name="runId"> Identifier of the schedule run. </param>
         /// <param name="scheduleId"> Identifier of the schedule. </param>
         /// <param name="success"> Trigger success status of the schedule run. </param>

@@ -17,14 +17,14 @@ namespace Azure.AI.Language.Text.Authoring
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedTextAnalysisAuthoringProjectDeployment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.PagedTextAnalysisAuthoringProjectDeployment"/>. </summary>
         /// <param name="value"> The TextAnalysisAuthoringProjectDeployment items on this page. </param>
         internal PagedTextAnalysisAuthoringProjectDeployment(IEnumerable<TextAuthoringProjectDeployment> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedTextAnalysisAuthoringProjectDeployment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.PagedTextAnalysisAuthoringProjectDeployment"/>. </summary>
         /// <param name="value"> The TextAnalysisAuthoringProjectDeployment items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

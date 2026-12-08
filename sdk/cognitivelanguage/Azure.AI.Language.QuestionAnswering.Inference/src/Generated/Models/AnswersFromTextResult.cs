@@ -16,13 +16,13 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AnswersFromTextResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Inference.AnswersFromTextResult"/>. </summary>
         internal AnswersFromTextResult()
         {
             Answers = new ChangeTrackingList<TextAnswer>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AnswersFromTextResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Inference.AnswersFromTextResult"/>. </summary>
         /// <param name="answers"> Represents the answer results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal AnswersFromTextResult(IList<TextAnswer> answers, IDictionary<string, BinaryData> additionalBinaryDataProperties)

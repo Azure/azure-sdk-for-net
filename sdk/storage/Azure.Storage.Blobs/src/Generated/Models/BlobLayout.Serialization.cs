@@ -22,23 +22,23 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BlobLayout PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobLayout>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobLayout>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeBlobLayout(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return Models.BlobLayout.DeserializeBlobLayout(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(BlobLayout)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.BlobLayout)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobLayout>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobLayout>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -46,42 +46,42 @@ namespace Azure.Storage.Blobs.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "BlobLayout");
+                            this.WriteXml(writer, options, "BlobLayout");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
-                    throw new FormatException($"The model {nameof(BlobLayout)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.BlobLayout)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BlobLayout>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BlobLayout>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BlobLayout IPersistableModel<BlobLayout>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        BlobLayout IPersistableModel<BlobLayout>.Create(BinaryData data, ModelReaderWriterOptions options) => ((Models.BlobLayout)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<BlobLayout>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlobLayout"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.BlobLayout"/> from. </param>
         public static explicit operator BlobLayout(Response response)
         {
             using Stream stream = response.ContentStream;
-            if (stream == null)
+            if ((stream == null))
             {
                 return default;
             }
 
-            return DeserializeBlobLayout(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+            return Models.BlobLayout.DeserializeBlobLayout(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -89,14 +89,14 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -106,22 +106,22 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobLayout>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobLayout>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
-                throw new FormatException($"The model {nameof(BlobLayout)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.BlobLayout)} does not support writing '{format}' format.");
             }
 
             if (Optional.IsDefined(Ranges))
             {
                 writer.WriteStartElement("Ranges");
-                writer.WriteObjectValue(Ranges, options);
+                writer.WriteObjectValue<BlobLayoutRanges>(Ranges, options);
                 writer.WriteEndElement();
             }
             if (Optional.IsDefined(Endpoints))
             {
                 writer.WriteStartElement("Endpoints");
-                writer.WriteObjectValue(Endpoints, options);
+                writer.WriteObjectValue<BlobLayoutEndpoints>(Endpoints, options);
                 writer.WriteEndElement();
             }
             if (Optional.IsDefined(Marker))
@@ -148,7 +148,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static BlobLayout DeserializeBlobLayout(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -162,29 +162,29 @@ namespace Azure.Storage.Blobs.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "Ranges")
+                if ((localName == "Ranges"))
                 {
                     ranges = BlobLayoutRanges.DeserializeBlobLayoutRanges(child, options);
                     continue;
                 }
-                if (localName == "Endpoints")
+                if ((localName == "Endpoints"))
                 {
                     endpoints = BlobLayoutEndpoints.DeserializeBlobLayoutEndpoints(child, options);
                     continue;
                 }
-                if (localName == "Marker")
+                if ((localName == "Marker"))
                 {
-                    marker = (string)child;
+                    marker = ((string)child);
                     continue;
                 }
-                if (localName == "NextMarker")
+                if ((localName == "NextMarker"))
                 {
-                    nextMarker = (string)child;
+                    nextMarker = ((string)child);
                     continue;
                 }
-                if (localName == "MaxResults")
+                if ((localName == "MaxResults"))
                 {
-                    maxResults = (int?)child;
+                    maxResults = ((int?)child);
                     continue;
                 }
             }
@@ -193,6 +193,6 @@ namespace Azure.Storage.Blobs.Models
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

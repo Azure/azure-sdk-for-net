@@ -22,22 +22,22 @@ namespace Response.BodyOrNoContent
 
         public BodyOrNoContentClient(Uri endpoint, BodyOrNoContentClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public BodyOrNoContentClient(BodyOrNoContentClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public BodyOrNoContentClient(BodyOrNoContentClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 
-        public virtual Azure.Response GetBody(RequestContext context) => throw null;
+        public virtual global::Azure.Response GetBody(RequestContext context) => throw null;
 
-        public virtual Task<Azure.Response> GetBodyAsync(RequestContext context) => throw null;
+        public virtual Task<global::Azure.Response> GetBodyAsync(RequestContext context) => throw null;
 
         public virtual NullableResponse<BlobLayout> GetBody(CancellationToken cancellationToken = default) => throw null;
 
         public virtual Task<NullableResponse<BlobLayout>> GetBodyAsync(CancellationToken cancellationToken = default) => throw null;
 
-        public virtual Azure.Response GetNoContent(RequestContext context) => throw null;
+        public virtual global::Azure.Response GetNoContent(RequestContext context) => throw null;
 
-        public virtual Task<Azure.Response> GetNoContentAsync(RequestContext context) => throw null;
+        public virtual Task<global::Azure.Response> GetNoContentAsync(RequestContext context) => throw null;
 
         public virtual NullableResponse<BlobLayout> GetNoContent(CancellationToken cancellationToken = default) => throw null;
 

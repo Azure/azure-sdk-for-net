@@ -25,8 +25,8 @@ namespace Specs.Azure.Core.Basic
 
         string IPersistableModel<User>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="user"> The <see cref="User"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(User user) => throw null;
+        /// <param name="user"> The <see cref="Basic.User"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(User user) => throw null;
 
         public static explicit operator User(Response response) => throw null;
 

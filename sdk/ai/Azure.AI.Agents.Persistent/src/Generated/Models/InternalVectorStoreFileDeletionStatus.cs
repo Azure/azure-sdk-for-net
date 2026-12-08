@@ -15,7 +15,7 @@ namespace Azure.AI.Agents.Persistent
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="InternalVectorStoreFileDeletionStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.InternalVectorStoreFileDeletionStatus"/>. </summary>
         /// <param name="id"> The ID of the resource specified for deletion. </param>
         /// <param name="deleted"> A value indicating whether deletion was successful. </param>
         internal InternalVectorStoreFileDeletionStatus(string id, bool deleted)
@@ -24,7 +24,7 @@ namespace Azure.AI.Agents.Persistent
             Deleted = deleted;
         }
 
-        /// <summary> Initializes a new instance of <see cref="InternalVectorStoreFileDeletionStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.InternalVectorStoreFileDeletionStatus"/>. </summary>
         /// <param name="id"> The ID of the resource specified for deletion. </param>
         /// <param name="deleted"> A value indicating whether deletion was successful. </param>
         /// <param name="object"> The object type, which is always 'vector_store.deleted'. </param>
@@ -33,7 +33,7 @@ namespace Azure.AI.Agents.Persistent
         {
             Id = id;
             Deleted = deleted;
-            Object = @object;
+            this.Object = @object;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 

@@ -26,8 +26,8 @@ namespace Streaming.Sse._Retrieve
 
         string IPersistableModel<RetrievalContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="retrievalContent"> The <see cref="RetrievalContent"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(RetrievalContent retrievalContent) => throw null;
+        /// <param name="retrievalContent"> The <see cref="RetrievalContent"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(RetrievalContent retrievalContent) => throw null;
 
         void IJsonModel<RetrievalContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

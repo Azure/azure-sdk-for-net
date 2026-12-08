@@ -16,7 +16,7 @@ namespace Azure.Analytics.OnlineExperimentation
     /// <summary> The result of validating an experiment metric. </summary>
     public partial class ExperimentMetricValidationResult : IJsonModel<ExperimentMetricValidationResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ExperimentMetricValidationResult"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="OnlineExperimentation.ExperimentMetricValidationResult"/> for deserialization. </summary>
         internal ExperimentMetricValidationResult()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.Analytics.OnlineExperimentation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ExperimentMetricValidationResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExperimentMetricValidationResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExperimentMetricValidationResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeExperimentMetricValidationResult(document.RootElement, options);
+                        return OnlineExperimentation.ExperimentMetricValidationResult.DeserializeExperimentMetricValidationResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ExperimentMetricValidationResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(OnlineExperimentation.ExperimentMetricValidationResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExperimentMetricValidationResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExperimentMetricValidationResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsOnlineExperimentationContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ExperimentMetricValidationResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(OnlineExperimentation.ExperimentMetricValidationResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ExperimentMetricValidationResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ExperimentMetricValidationResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExperimentMetricValidationResult IPersistableModel<ExperimentMetricValidationResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ExperimentMetricValidationResult IPersistableModel<ExperimentMetricValidationResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ExperimentMetricValidationResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ExperimentMetricValidationResult"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="OnlineExperimentation.ExperimentMetricValidationResult"/> from. </param>
         public static explicit operator ExperimentMetricValidationResult(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeExperimentMetricValidationResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return OnlineExperimentation.ExperimentMetricValidationResult.DeserializeExperimentMetricValidationResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.Analytics.OnlineExperimentation
         void IJsonModel<ExperimentMetricValidationResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,24 +81,24 @@ namespace Azure.Analytics.OnlineExperimentation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExperimentMetricValidationResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExperimentMetricValidationResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ExperimentMetricValidationResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(OnlineExperimentation.ExperimentMetricValidationResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("isValid"u8);
             writer.WriteBooleanValue(IsValid);
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("diagnostics"u8);
                 writer.WriteStartArray();
                 foreach (DiagnosticDetail item in Diagnostics)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DiagnosticDetail>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -117,26 +117,26 @@ namespace Azure.Analytics.OnlineExperimentation
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExperimentMetricValidationResult IJsonModel<ExperimentMetricValidationResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ExperimentMetricValidationResult IJsonModel<ExperimentMetricValidationResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ExperimentMetricValidationResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExperimentMetricValidationResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExperimentMetricValidationResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ExperimentMetricValidationResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(OnlineExperimentation.ExperimentMetricValidationResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeExperimentMetricValidationResult(document.RootElement, options);
+            return OnlineExperimentation.ExperimentMetricValidationResult.DeserializeExperimentMetricValidationResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ExperimentMetricValidationResult DeserializeExperimentMetricValidationResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -160,12 +160,12 @@ namespace Azure.Analytics.OnlineExperimentation
                     diagnostics = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExperimentMetricValidationResult(isValid, diagnostics ?? new ChangeTrackingList<DiagnosticDetail>(), additionalBinaryDataProperties);
+            return new ExperimentMetricValidationResult(isValid, (diagnostics ?? new ChangeTrackingList<DiagnosticDetail>()), additionalBinaryDataProperties);
         }
     }
 }

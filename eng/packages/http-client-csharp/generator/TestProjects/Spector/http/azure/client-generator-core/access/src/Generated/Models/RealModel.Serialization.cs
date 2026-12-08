@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace Specs.Azure.ClientGenerator.Core.Access._RelativeModelInOperation
 {
-    public partial class RealModel : AbstractModel, IJsonModel<RealModel>
+    public partial class RealModel : _RelativeModelInOperation.AbstractModel, IJsonModel<RealModel>
     {
         internal RealModel() => throw null;
 

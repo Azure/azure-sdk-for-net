@@ -16,13 +16,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ListIndexersResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListIndexersResult"/>. </summary>
         internal ListIndexersResult()
         {
             Value = new ChangeTrackingList<SearchIndexer>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListIndexersResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListIndexersResult"/>. </summary>
         /// <param name="value"> The indexers in the Search service. </param>
         /// <param name="odataNextLink"> The URL that can be used to fetch the next set of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

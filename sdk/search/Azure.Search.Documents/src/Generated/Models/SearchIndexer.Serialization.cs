@@ -18,7 +18,7 @@ namespace Azure.Search.Documents.Indexes.Models
     /// <summary> Represents an indexer. </summary>
     public partial class SearchIndexer : IJsonModel<SearchIndexer>
     {
-        /// <summary> Initializes a new instance of <see cref="SearchIndexer"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchIndexer"/> for deserialization. </summary>
         internal SearchIndexer()
         {
         }
@@ -27,57 +27,57 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchIndexer PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexer>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexer>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSearchIndexer(document.RootElement, options);
+                        return Models.SearchIndexer.DeserializeSearchIndexer(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SearchIndexer)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.SearchIndexer)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexer>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexer>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureSearchDocumentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SearchIndexer)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.SearchIndexer)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SearchIndexer>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SearchIndexer>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchIndexer IPersistableModel<SearchIndexer>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SearchIndexer IPersistableModel<SearchIndexer>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SearchIndexer>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="searchIndexer"> The <see cref="SearchIndexer"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SearchIndexer searchIndexer)
+        /// <param name="searchIndexer"> The <see cref="Models.SearchIndexer"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(SearchIndexer searchIndexer)
         {
-            if (searchIndexer == null)
+            if ((searchIndexer == null))
             {
                 return null;
             }
-            return RequestContent.Create(searchIndexer, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(searchIndexer, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchIndexer"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.SearchIndexer"/> from. </param>
         public static explicit operator SearchIndexer(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeSearchIndexer(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Models.SearchIndexer.DeserializeSearchIndexer(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -85,7 +85,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<SearchIndexer>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -93,10 +93,10 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexer>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexer>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(SearchIndexer)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.SearchIndexer)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("name"u8);
             writer.WriteStringValue(Name);
@@ -116,10 +116,10 @@ namespace Azure.Search.Documents.Indexes.Models
             writer.WriteStringValue(TargetIndexName);
             if (Optional.IsDefined(Schedule, _scheduleIsDefined))
             {
-                if (Schedule != null)
+                if ((Schedule != null))
                 {
                     writer.WritePropertyName("schedule"u8);
-                    writer.WriteObjectValue(Schedule, options);
+                    writer.WriteObjectValue<IndexingSchedule>(Schedule, options);
                 }
                 else
                 {
@@ -128,10 +128,10 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(Parameters, _parametersIsDefined))
             {
-                if (Parameters != null)
+                if ((Parameters != null))
                 {
                     writer.WritePropertyName("parameters"u8);
-                    writer.WriteObjectValue(Parameters, options);
+                    writer.WriteObjectValue<IndexingParameters>(Parameters, options);
                 }
                 else
                 {
@@ -144,7 +144,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteStartArray();
                 foreach (FieldMapping item in FieldMappings)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<FieldMapping>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -154,13 +154,13 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteStartArray();
                 foreach (FieldMapping item in OutputFieldMappings)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<FieldMapping>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(IsDisabled, _isDisabledIsDefined))
             {
-                if (IsDisabled != null)
+                if ((IsDisabled != null))
                 {
                     writer.WritePropertyName("disabled"u8);
                     writer.WriteBooleanValue(IsDisabled.Value);
@@ -177,10 +177,10 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(EncryptionKey, _encryptionKeyIsDefined))
             {
-                if (EncryptionKey != null)
+                if ((EncryptionKey != null))
                 {
                     writer.WritePropertyName("encryptionKey"u8);
-                    writer.WriteObjectValue(EncryptionKey, options);
+                    writer.WriteObjectValue<SearchResourceEncryptionKey>(EncryptionKey, options);
                 }
                 else
                 {
@@ -189,17 +189,17 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(Cache, _cacheIsDefined))
             {
-                if (Cache != null)
+                if ((Cache != null))
                 {
                     writer.WritePropertyName("cache"u8);
-                    writer.WriteObjectValue(Cache, options);
+                    writer.WriteObjectValue<SearchIndexerCache>(Cache, options);
                 }
                 else
                 {
                     writer.WriteNull("cache"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -218,26 +218,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchIndexer IJsonModel<SearchIndexer>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SearchIndexer IJsonModel<SearchIndexer>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchIndexer JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexer>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexer>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(SearchIndexer)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.SearchIndexer)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSearchIndexer(document.RootElement, options);
+            return Models.SearchIndexer.DeserializeSearchIndexer(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SearchIndexer DeserializeSearchIndexer(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -290,7 +290,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("schedule"u8))
                 {
                     scheduleIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         schedule = null;
                         continue;
@@ -301,7 +301,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("parameters"u8))
                 {
                     parametersIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         parameters = null;
                         continue;
@@ -311,7 +311,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("fieldMappings"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -325,7 +325,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("outputFieldMappings"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -340,7 +340,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("disabled"u8))
                 {
                     isDisabledIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         isDisabled = null;
                         continue;
@@ -350,7 +350,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("@odata.etag"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -360,7 +360,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("encryptionKey"u8))
                 {
                     encryptionKeyIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         encryptionKey = null;
                         continue;
@@ -371,7 +371,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("cache"u8))
                 {
                     cacheIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         cache = null;
                         continue;
@@ -379,7 +379,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     cache = SearchIndexerCache.DeserializeSearchIndexerCache(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -392,8 +392,8 @@ namespace Azure.Search.Documents.Indexes.Models
                 targetIndexName,
                 schedule,
                 parameters,
-                fieldMappings ?? new ChangeTrackingList<FieldMapping>(),
-                outputFieldMappings ?? new ChangeTrackingList<FieldMapping>(),
+                (fieldMappings ?? new ChangeTrackingList<FieldMapping>()),
+                (outputFieldMappings ?? new ChangeTrackingList<FieldMapping>()),
                 isDisabled,
                 eTag,
                 encryptionKey,

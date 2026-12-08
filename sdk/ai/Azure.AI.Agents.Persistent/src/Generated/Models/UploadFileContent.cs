@@ -20,7 +20,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="purpose"> The intended purpose of the uploaded file. Use `assistants` for Agents and Message files, `vision` for Agents image file inputs, `batch` for Batch API, and `fine-tune` for Fine-tuning. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="dataPath"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="dataPath"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UploadFileContent(string dataPath, PersistentAgentFilePurpose purpose)
         {
             Argument.AssertNotNullOrEmpty(dataPath, nameof(dataPath));
@@ -33,7 +33,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="data"> The content for the file file. </param>
         /// <param name="purpose"> The intended purpose of the uploaded file. Use `assistants` for Agents and Message files, `vision` for Agents image file inputs, `batch` for Batch API, and `fine-tune` for Fine-tuning. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UploadFileContent(Stream data, PersistentAgentFilePurpose purpose)
         {
             Argument.AssertNotNull(data, nameof(data));
@@ -46,7 +46,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="data"> The content for the file file. </param>
         /// <param name="purpose"> The intended purpose of the uploaded file. Use `assistants` for Agents and Message files, `vision` for Agents image file inputs, `batch` for Batch API, and `fine-tune` for Fine-tuning. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UploadFileContent(BinaryData data, PersistentAgentFilePurpose purpose)
         {
             Argument.AssertNotNull(data, nameof(data));
@@ -59,7 +59,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="data"> The file data, in bytes. </param>
         /// <param name="purpose"> The intended purpose of the uploaded file. Use `assistants` for Agents and Message files, `vision` for Agents image file inputs, `batch` for Batch API, and `fine-tune` for Fine-tuning. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UploadFileContent(FileBinaryContent data, PersistentAgentFilePurpose purpose)
         {
             Argument.AssertNotNull(data, nameof(data));
@@ -82,7 +82,7 @@ namespace Azure.AI.Agents.Persistent
 #pragma warning restore SCME0004 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 
         /// <summary> The file data, in bytes. </summary>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent Data { get; }
 
         /// <summary> The intended purpose of the uploaded file. Use `assistants` for Agents and Message files, `vision` for Agents image file inputs, `batch` for Batch API, and `fine-tune` for Fine-tuning. </summary>

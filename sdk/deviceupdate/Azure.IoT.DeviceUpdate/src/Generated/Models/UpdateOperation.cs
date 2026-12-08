@@ -16,7 +16,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="UpdateOperation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.UpdateOperation"/>. </summary>
         /// <param name="operationId"> Operation Id. </param>
         /// <param name="status"> Operation status. </param>
         /// <param name="lastActionOn"> Date and time in UTC when the operation status was last updated. </param>
@@ -29,7 +29,7 @@ namespace Azure.IoT.DeviceUpdate
             CreatedOn = createdOn;
         }
 
-        /// <summary> Initializes a new instance of <see cref="UpdateOperation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.UpdateOperation"/>. </summary>
         /// <param name="operationId"> Operation Id. </param>
         /// <param name="status"> Operation status. </param>
         /// <param name="update">

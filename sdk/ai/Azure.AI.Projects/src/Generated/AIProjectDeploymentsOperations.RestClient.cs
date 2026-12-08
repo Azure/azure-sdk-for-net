@@ -20,7 +20,7 @@ namespace Azure.AI.Projects
             uri.Reset(_endpoint);
             uri.AppendPath("/deployments/", false);
             uri.AppendPath(name, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -37,19 +37,19 @@ namespace Azure.AI.Projects
             ClientUriBuilder uri = new ClientUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/deployments", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (modelPublisher != null)
+            if ((modelPublisher != null))
             {
                 uri.AppendQuery("modelPublisher", modelPublisher, true);
             }
-            if (modelName != null)
+            if ((modelName != null))
             {
                 uri.AppendQuery("modelName", modelName, true);
             }
-            if (deploymentType != null)
+            if ((deploymentType != null))
             {
                 uri.AppendQuery("deploymentType", deploymentType, true);
             }
@@ -72,7 +72,7 @@ namespace Azure.AI.Projects
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }

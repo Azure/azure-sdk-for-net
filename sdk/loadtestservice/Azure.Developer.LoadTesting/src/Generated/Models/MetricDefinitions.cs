@@ -17,14 +17,14 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MetricDefinitions"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.MetricDefinitions"/>. </summary>
         /// <param name="value"> the values for the metric definitions. </param>
         internal MetricDefinitions(IEnumerable<MetricDefinition> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="MetricDefinitions"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.MetricDefinitions"/>. </summary>
         /// <param name="value"> the values for the metric definitions. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal MetricDefinitions(IList<MetricDefinition> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)

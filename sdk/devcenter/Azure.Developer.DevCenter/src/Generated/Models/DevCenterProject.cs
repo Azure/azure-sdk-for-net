@@ -16,12 +16,12 @@ namespace Azure.Developer.DevCenter.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DevCenterProject"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DevCenterProject"/>. </summary>
         internal DevCenterProject()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="DevCenterProject"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DevCenterProject"/>. </summary>
         /// <param name="name"> Name of the project. </param>
         /// <param name="description"> Description of the project. </param>
         /// <param name="maxDevBoxesPerUser">

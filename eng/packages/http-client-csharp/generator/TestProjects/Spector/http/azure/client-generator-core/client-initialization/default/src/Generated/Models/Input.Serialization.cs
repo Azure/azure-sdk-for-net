@@ -26,8 +26,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization.DefaultClient
 
         string IPersistableModel<Input>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="input"> The <see cref="Input"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Input input) => throw null;
+        /// <param name="input"> The <see cref="Input"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Input input) => throw null;
 
         void IJsonModel<Input>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

@@ -39,7 +39,7 @@ namespace Azure.AI.Translation.Text
             options ??= new TextTranslationClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -53,8 +53,8 @@ namespace Azure.AI.Translation.Text
 
         /// <summary> Initializes a new instance of TextTranslationClient from a <see cref="TextTranslationClientSettings"/>. </summary>
         /// <param name="settings"> The settings for TextTranslationClient. </param>
-        [Experimental("SCME0002")]
-        public TextTranslationClient(TextTranslationClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public TextTranslationClient(TextTranslationClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -101,7 +101,7 @@ namespace Azure.AI.Translation.Text
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateGetSupportedLanguagesRequest(clientTraceId, scope, acceptLanguage, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetSupportedLanguagesRequest(clientTraceId, scope, acceptLanguage, ifNoneMatch, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -148,7 +148,7 @@ namespace Azure.AI.Translation.Text
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateGetSupportedLanguagesRequest(clientTraceId, scope, acceptLanguage, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetSupportedLanguagesRequest(clientTraceId, scope, acceptLanguage, ifNoneMatch, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -183,8 +183,8 @@ namespace Azure.AI.Translation.Text
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<GetSupportedLanguagesResult> GetSupportedLanguages(string clientTraceId = default, string scope = default, string acceptLanguage = default, ETag? ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetSupportedLanguages(clientTraceId, scope, acceptLanguage, ifNoneMatch, cancellationToken.ToRequestContext());
-            return Response.FromValue((GetSupportedLanguagesResult)result, result);
+            Response result = this.GetSupportedLanguages(clientTraceId, scope, acceptLanguage, ifNoneMatch, cancellationToken.ToRequestContext());
+            return Response.FromValue(((GetSupportedLanguagesResult)result), result);
         }
 
         /// <summary> Gets the set of languages currently supported by other operations of the Translator. </summary>
@@ -212,8 +212,8 @@ namespace Azure.AI.Translation.Text
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<GetSupportedLanguagesResult>> GetSupportedLanguagesAsync(string clientTraceId = default, string scope = default, string acceptLanguage = default, ETag? ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetSupportedLanguagesAsync(clientTraceId, scope, acceptLanguage, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((GetSupportedLanguagesResult)result, result);
+            Response result = await this.GetSupportedLanguagesAsync(clientTraceId, scope, acceptLanguage, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((GetSupportedLanguagesResult)result), result);
         }
 
         /// <summary>
@@ -238,7 +238,7 @@ namespace Azure.AI.Translation.Text
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateTranslateRequest(content, clientTraceId, context);
+                using HttpMessage message = this.CreateTranslateRequest(content, clientTraceId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -270,7 +270,7 @@ namespace Azure.AI.Translation.Text
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateTranslateRequest(content, clientTraceId, context);
+                using HttpMessage message = this.CreateTranslateRequest(content, clientTraceId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -319,7 +319,7 @@ namespace Azure.AI.Translation.Text
                 Argument.AssertNotNullOrEmpty(toScript, nameof(toScript));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateTransliterateRequest(language, fromScript, toScript, content, clientTraceId, context);
+                using HttpMessage message = this.CreateTransliterateRequest(language, fromScript, toScript, content, clientTraceId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -368,7 +368,7 @@ namespace Azure.AI.Translation.Text
                 Argument.AssertNotNullOrEmpty(toScript, nameof(toScript));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateTransliterateRequest(language, fromScript, toScript, content, clientTraceId, context);
+                using HttpMessage message = this.CreateTransliterateRequest(language, fromScript, toScript, content, clientTraceId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)

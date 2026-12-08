@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Language.Text
 {
     /// <summary> Contains the analyze text Entity linking task result. </summary>
-    public partial class AnalyzeTextEntityLinkingResult : AnalyzeTextResult
+    public partial class AnalyzeTextEntityLinkingResult : Text.AnalyzeTextResult
     {
         /// <summary> Initializes a new instance of <see cref="AnalyzeTextEntityLinkingResult"/>. </summary>
         /// <param name="results"> Entity linking result. </param>

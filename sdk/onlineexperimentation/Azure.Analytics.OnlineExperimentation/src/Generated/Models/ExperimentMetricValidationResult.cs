@@ -16,7 +16,7 @@ namespace Azure.Analytics.OnlineExperimentation
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ExperimentMetricValidationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="OnlineExperimentation.ExperimentMetricValidationResult"/>. </summary>
         /// <param name="isValid"> Indicates whether the experiment metric is valid. </param>
         internal ExperimentMetricValidationResult(bool isValid)
         {
@@ -24,7 +24,7 @@ namespace Azure.Analytics.OnlineExperimentation
             Diagnostics = new ChangeTrackingList<DiagnosticDetail>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ExperimentMetricValidationResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="OnlineExperimentation.ExperimentMetricValidationResult"/>. </summary>
         /// <param name="isValid"> Indicates whether the experiment metric is valid. </param>
         /// <param name="diagnostics"> Diagnostic details from the validation process. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

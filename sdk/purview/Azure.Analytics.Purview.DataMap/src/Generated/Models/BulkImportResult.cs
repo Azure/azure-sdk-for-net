@@ -16,14 +16,14 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BulkImportResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.BulkImportResult"/>. </summary>
         internal BulkImportResult()
         {
             FailedImportInfoList = new ChangeTrackingList<ImportInfo>();
             SuccessImportInfoList = new ChangeTrackingList<ImportInfo>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BulkImportResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.BulkImportResult"/>. </summary>
         /// <param name="failedImportInfoList"> failed importInfoList. </param>
         /// <param name="successImportInfoList"> successful importInfoList. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

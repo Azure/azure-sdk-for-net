@@ -17,14 +17,14 @@ namespace Azure.Communication.JobRouter
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ClassificationPolicy"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.ClassificationPolicy"/>. </summary>
         internal ClassificationPolicy()
         {
             QueueSelectorAttachments = new ChangeTrackingList<QueueSelectorAttachment>();
             WorkerSelectorAttachments = new ChangeTrackingList<WorkerSelectorAttachment>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ClassificationPolicy"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.ClassificationPolicy"/>. </summary>
         /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="id"> Id of a classification policy. </param>
         /// <param name="name"> Friendly name of this policy. </param>

@@ -16,7 +16,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SharedAccessSignatureToken"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.SharedAccessSignatureToken"/>. </summary>
         /// <param name="expiresOn"> The expiration date and time of the SAS token in UTC. </param>
         /// <param name="token"> The SAS token string used for authentication. </param>
         internal SharedAccessSignatureToken(DateTimeOffset expiresOn, string token)
@@ -25,7 +25,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Token = token;
         }
 
-        /// <summary> Initializes a new instance of <see cref="SharedAccessSignatureToken"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.SharedAccessSignatureToken"/>. </summary>
         /// <param name="expiresOn"> The expiration date and time of the SAS token in UTC. </param>
         /// <param name="token"> The SAS token string used for authentication. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

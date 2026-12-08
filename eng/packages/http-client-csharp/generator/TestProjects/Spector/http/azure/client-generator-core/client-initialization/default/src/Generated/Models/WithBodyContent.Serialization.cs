@@ -26,8 +26,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization.DefaultClient
 
         string IPersistableModel<WithBodyContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="withBodyContent"> The <see cref="WithBodyContent"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(WithBodyContent withBodyContent) => throw null;
+        /// <param name="withBodyContent"> The <see cref="WithBodyContent"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(WithBodyContent withBodyContent) => throw null;
 
         void IJsonModel<WithBodyContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

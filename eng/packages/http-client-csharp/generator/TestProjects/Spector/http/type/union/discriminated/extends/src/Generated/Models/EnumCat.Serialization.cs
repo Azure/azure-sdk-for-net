@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace _Type.Union.Discriminated.Extends._EnumDiscriminator
 {
-    public partial class EnumCat : EnumPet, IJsonModel<EnumCat>
+    public partial class EnumCat : _EnumDiscriminator.EnumPet, IJsonModel<EnumCat>
     {
         internal EnumCat() => throw null;
 

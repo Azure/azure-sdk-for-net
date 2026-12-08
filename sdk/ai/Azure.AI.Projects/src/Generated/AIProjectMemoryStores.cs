@@ -64,7 +64,7 @@ namespace Azure.AI.Projects.Memory
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateMemoryStoreRequest(content, options);
+                using PipelineMessage message = this.CreateCreateMemoryStoreRequest(content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -95,7 +95,7 @@ namespace Azure.AI.Projects.Memory
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateMemoryStoreRequest(content, options);
+                using PipelineMessage message = this.CreateCreateMemoryStoreRequest(content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -119,9 +119,9 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(definition, nameof(definition));
 
-            InternalCreateMemoryStoreRequest spreadModel = new InternalCreateMemoryStoreRequest(name, description, metadata ?? new ChangeTrackingDictionary<string, string>(), definition, default);
-            ClientResult result = CreateMemoryStore(spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            InternalCreateMemoryStoreRequest spreadModel = new InternalCreateMemoryStoreRequest(name, description, (metadata ?? new ChangeTrackingDictionary<string, string>()), definition, default);
+            ClientResult result = this.CreateMemoryStore(spreadModel, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((MemoryStore)result), result.GetRawResponse());
         }
 
         /// <summary> Creates a memory store resource with the provided configuration. </summary>
@@ -138,9 +138,9 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(definition, nameof(definition));
 
-            InternalCreateMemoryStoreRequest spreadModel = new InternalCreateMemoryStoreRequest(name, description, metadata ?? new ChangeTrackingDictionary<string, string>(), definition, default);
-            ClientResult result = await CreateMemoryStoreAsync(spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            InternalCreateMemoryStoreRequest spreadModel = new InternalCreateMemoryStoreRequest(name, description, (metadata ?? new ChangeTrackingDictionary<string, string>()), definition, default);
+            ClientResult result = await this.CreateMemoryStoreAsync(spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((MemoryStore)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateMemoryStoreRequest(name, content, options);
+                using PipelineMessage message = this.CreateUpdateMemoryStoreRequest(name, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -201,7 +201,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateMemoryStoreRequest(name, content, options);
+                using PipelineMessage message = this.CreateUpdateMemoryStoreRequest(name, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -223,9 +223,9 @@ namespace Azure.AI.Projects.Memory
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            UpdateMemoryStoreRequest spreadModel = new UpdateMemoryStoreRequest(description, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            ClientResult result = UpdateMemoryStore(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            UpdateMemoryStoreRequest spreadModel = new UpdateMemoryStoreRequest(description, (metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            ClientResult result = this.UpdateMemoryStore(name, spreadModel, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((MemoryStore)result), result.GetRawResponse());
         }
 
         /// <summary> Updates the specified memory store with the supplied configuration changes. </summary>
@@ -240,9 +240,9 @@ namespace Azure.AI.Projects.Memory
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            UpdateMemoryStoreRequest spreadModel = new UpdateMemoryStoreRequest(description, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            ClientResult result = await UpdateMemoryStoreAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            UpdateMemoryStoreRequest spreadModel = new UpdateMemoryStoreRequest(description, (metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            ClientResult result = await this.UpdateMemoryStoreAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((MemoryStore)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -267,7 +267,7 @@ namespace Azure.AI.Projects.Memory
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetMemoryStoreRequest(name, options);
+                using PipelineMessage message = this.CreateGetMemoryStoreRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -299,7 +299,7 @@ namespace Azure.AI.Projects.Memory
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetMemoryStoreRequest(name, options);
+                using PipelineMessage message = this.CreateGetMemoryStoreRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -319,8 +319,8 @@ namespace Azure.AI.Projects.Memory
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = GetMemoryStore(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            ClientResult result = this.GetMemoryStore(name, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((MemoryStore)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified memory store and its current configuration. </summary>
@@ -333,8 +333,8 @@ namespace Azure.AI.Projects.Memory
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = await GetMemoryStoreAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            ClientResult result = await this.GetMemoryStoreAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((MemoryStore)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -359,7 +359,7 @@ namespace Azure.AI.Projects.Memory
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateDeleteMemoryStoreRequest(name, options);
+                using PipelineMessage message = this.CreateDeleteMemoryStoreRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -391,7 +391,7 @@ namespace Azure.AI.Projects.Memory
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateDeleteMemoryStoreRequest(name, options);
+                using PipelineMessage message = this.CreateDeleteMemoryStoreRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -411,8 +411,8 @@ namespace Azure.AI.Projects.Memory
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = DeleteMemoryStore(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((DeleteMemoryStoreResponse)result, result.GetRawResponse());
+            ClientResult result = this.DeleteMemoryStore(name, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((DeleteMemoryStoreResponse)result), result.GetRawResponse());
         }
 
         /// <summary> Deletes the specified memory store. </summary>
@@ -425,8 +425,8 @@ namespace Azure.AI.Projects.Memory
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = await DeleteMemoryStoreAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((DeleteMemoryStoreResponse)result, result.GetRawResponse());
+            ClientResult result = await this.DeleteMemoryStoreAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((DeleteMemoryStoreResponse)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -453,7 +453,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateSearchMemoriesRequest(name, content, options);
+                using PipelineMessage message = this.CreateSearchMemoriesRequest(name, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -487,7 +487,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateSearchMemoriesRequest(name, content, options);
+                using PipelineMessage message = this.CreateSearchMemoriesRequest(name, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -508,7 +508,7 @@ namespace Azure.AI.Projects.Memory
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> The response returned from the service. </returns>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         public virtual OperationResult UpdateMemories(bool waitUntilCompleted, string name, BinaryContent content, RequestOptions options = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("AIProjectMemoryStores.UpdateMemories");
@@ -518,7 +518,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateMemoriesRequest(name, content, options);
+                using PipelineMessage message = this.CreateUpdateMemoriesRequest(name, content, options);
                 return OperationResultHelpers.ProcessMessage(Pipeline, message, options, OperationFinalStateVia.OperationLocation, waitUntilCompleted);
             }
             catch (Exception e)
@@ -539,7 +539,7 @@ namespace Azure.AI.Projects.Memory
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> The response returned from the service. </returns>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         public virtual async Task<OperationResult> UpdateMemoriesAsync(bool waitUntilCompleted, string name, BinaryContent content, RequestOptions options = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("AIProjectMemoryStores.UpdateMemories");
@@ -549,7 +549,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateMemoriesRequest(name, content, options);
+                using PipelineMessage message = this.CreateUpdateMemoriesRequest(name, content, options);
                 return await OperationResultHelpers.ProcessMessageAsync(Pipeline, message, options, OperationFinalStateVia.OperationLocation, waitUntilCompleted).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -583,7 +583,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(updateId, nameof(updateId));
 
-                using PipelineMessage message = CreateGetUpdateResultRequest(name, updateId, options);
+                using PipelineMessage message = this.CreateGetUpdateResultRequest(name, updateId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -617,7 +617,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(updateId, nameof(updateId));
 
-                using PipelineMessage message = CreateGetUpdateResultRequest(name, updateId, options);
+                using PipelineMessage message = this.CreateGetUpdateResultRequest(name, updateId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -639,8 +639,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(updateId, nameof(updateId));
 
-            ClientResult result = GetUpdateResult(name, updateId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryUpdateResult)result, result.GetRawResponse());
+            ClientResult result = this.GetUpdateResult(name, updateId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((MemoryUpdateResult)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the status and result of a memory store update operation. </summary>
@@ -655,8 +655,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(updateId, nameof(updateId));
 
-            ClientResult result = await GetUpdateResultAsync(name, updateId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryUpdateResult)result, result.GetRawResponse());
+            ClientResult result = await this.GetUpdateResultAsync(name, updateId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((MemoryUpdateResult)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -683,7 +683,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateDeleteScopeRequest(name, content, options);
+                using PipelineMessage message = this.CreateDeleteScopeRequest(name, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -717,7 +717,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateDeleteScopeRequest(name, content, options);
+                using PipelineMessage message = this.CreateDeleteScopeRequest(name, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -740,8 +740,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(scope, nameof(scope));
 
             DeleteScopeRequest spreadModel = new DeleteScopeRequest(scope, default);
-            ClientResult result = DeleteScope(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryStoreDeleteScopeResponse)result, result.GetRawResponse());
+            ClientResult result = this.DeleteScope(name, spreadModel, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((MemoryStoreDeleteScopeResponse)result), result.GetRawResponse());
         }
 
         /// <summary> Deletes all memories in the specified memory store that are associated with the provided scope. </summary>
@@ -757,8 +757,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(scope, nameof(scope));
 
             DeleteScopeRequest spreadModel = new DeleteScopeRequest(scope, default);
-            ClientResult result = await DeleteScopeAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryStoreDeleteScopeResponse)result, result.GetRawResponse());
+            ClientResult result = await this.DeleteScopeAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((MemoryStoreDeleteScopeResponse)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -785,7 +785,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateMemoryRequest(name, content, options);
+                using PipelineMessage message = this.CreateCreateMemoryRequest(name, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -819,7 +819,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateMemoryRequest(name, content, options);
+                using PipelineMessage message = this.CreateCreateMemoryRequest(name, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -845,8 +845,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(content, nameof(content));
 
             CreateMemoryContent spreadModel = new CreateMemoryContent(scope, content, kind, default);
-            ClientResult result = CreateMemory(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            ClientResult result = this.CreateMemory(name, spreadModel, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((MemoryItem)result), result.GetRawResponse());
         }
 
         /// <summary> Creates a memory item in the specified memory store. </summary>
@@ -865,8 +865,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(content, nameof(content));
 
             CreateMemoryContent spreadModel = new CreateMemoryContent(scope, content, kind, default);
-            ClientResult result = await CreateMemoryAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            ClientResult result = await this.CreateMemoryAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((MemoryItem)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -895,7 +895,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateMemoryRequest(name, memoryId, content, options);
+                using PipelineMessage message = this.CreateUpdateMemoryRequest(name, memoryId, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -931,7 +931,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateMemoryRequest(name, memoryId, content, options);
+                using PipelineMessage message = this.CreateUpdateMemoryRequest(name, memoryId, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -956,8 +956,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(content, nameof(content));
 
             UpdateMemoryContent spreadModel = new UpdateMemoryContent(content, default);
-            ClientResult result = UpdateMemory(name, memoryId, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            ClientResult result = this.UpdateMemory(name, memoryId, spreadModel, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((MemoryItem)result), result.GetRawResponse());
         }
 
         /// <summary> Updates the specified memory item in the memory store. </summary>
@@ -975,8 +975,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(content, nameof(content));
 
             UpdateMemoryContent spreadModel = new UpdateMemoryContent(content, default);
-            ClientResult result = await UpdateMemoryAsync(name, memoryId, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            ClientResult result = await this.UpdateMemoryAsync(name, memoryId, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((MemoryItem)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1003,7 +1003,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
-                using PipelineMessage message = CreateGetMemoryRequest(name, memoryId, options);
+                using PipelineMessage message = this.CreateGetMemoryRequest(name, memoryId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -1037,7 +1037,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
-                using PipelineMessage message = CreateGetMemoryRequest(name, memoryId, options);
+                using PipelineMessage message = this.CreateGetMemoryRequest(name, memoryId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -1059,8 +1059,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
-            ClientResult result = GetMemory(name, memoryId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            ClientResult result = this.GetMemory(name, memoryId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((MemoryItem)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified memory item from the memory store. </summary>
@@ -1075,8 +1075,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
-            ClientResult result = await GetMemoryAsync(name, memoryId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            ClientResult result = await this.GetMemoryAsync(name, memoryId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((MemoryItem)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1122,7 +1122,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                return new GetMemoriesAsyncCollectionResult(
+                return new global::Azure.AI.Projects.Memory.AIProjectMemoryStores.GetMemoriesAsyncCollectionResult(
                     this,
                     name,
                     content,
@@ -1164,7 +1164,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
-                using PipelineMessage message = CreateDeleteMemoryRequest(name, memoryId, options);
+                using PipelineMessage message = this.CreateDeleteMemoryRequest(name, memoryId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -1198,7 +1198,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
-                using PipelineMessage message = CreateDeleteMemoryRequest(name, memoryId, options);
+                using PipelineMessage message = this.CreateDeleteMemoryRequest(name, memoryId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -1220,8 +1220,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
-            ClientResult result = DeleteMemory(name, memoryId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryDeletionResult)result, result.GetRawResponse());
+            ClientResult result = this.DeleteMemory(name, memoryId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((MemoryDeletionResult)result), result.GetRawResponse());
         }
 
         /// <summary> Deletes the specified memory item from the memory store. </summary>
@@ -1236,8 +1236,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
-            ClientResult result = await DeleteMemoryAsync(name, memoryId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryDeletionResult)result, result.GetRawResponse());
+            ClientResult result = await this.DeleteMemoryAsync(name, memoryId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((MemoryDeletionResult)result), result.GetRawResponse());
         }
     }
 }

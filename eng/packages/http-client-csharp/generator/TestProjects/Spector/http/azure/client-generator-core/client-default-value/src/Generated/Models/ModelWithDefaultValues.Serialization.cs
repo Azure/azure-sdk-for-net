@@ -27,8 +27,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientDefaultValue
 
         string IPersistableModel<ModelWithDefaultValues>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelWithDefaultValues"> The <see cref="ModelWithDefaultValues"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelWithDefaultValues modelWithDefaultValues) => throw null;
+        /// <param name="modelWithDefaultValues"> The <see cref="ClientDefaultValue.ModelWithDefaultValues"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelWithDefaultValues modelWithDefaultValues) => throw null;
 
         public static explicit operator ModelWithDefaultValues(Response response) => throw null;
 

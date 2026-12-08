@@ -12,14 +12,14 @@ namespace Azure.Developer.LoadTesting
 {
     /// <summary>
     /// Notification rule model.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="TestsNotificationRule"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.TestsNotificationRule"/>.
     /// </summary>
     public abstract partial class NotificationRule
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="NotificationRule"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.NotificationRule"/>. </summary>
         /// <param name="scope"> The scope of the notification rule. </param>
         private protected NotificationRule(NotificationScopeType scope)
         {
@@ -27,7 +27,7 @@ namespace Azure.Developer.LoadTesting
             Scope = scope;
         }
 
-        /// <summary> Initializes a new instance of <see cref="NotificationRule"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.NotificationRule"/>. </summary>
         /// <param name="notificationRuleId"> The unique identifier of the notification rule. </param>
         /// <param name="displayName"> The name of the notification rule. </param>
         /// <param name="actionGroupIds"> The action groups to notify. </param>

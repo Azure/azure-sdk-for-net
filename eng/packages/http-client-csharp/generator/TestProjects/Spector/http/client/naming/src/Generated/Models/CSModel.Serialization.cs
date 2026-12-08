@@ -26,8 +26,8 @@ namespace Client.Naming.Model
 
         string IPersistableModel<CSModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="csModel"> The <see cref="CSModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(CSModel csModel) => throw null;
+        /// <param name="csModel"> The <see cref="CSModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(CSModel csModel) => throw null;
 
         void IJsonModel<CSModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

@@ -16,14 +16,14 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="UserDefinedFunctionExecution"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.UserDefinedFunctionExecution"/>. </summary>
         /// <param name="status"> Represents the status of a user defined function execution. </param>
         internal UserDefinedFunctionExecution(UserDefinedFunctionExecutionStatus status)
         {
             Status = status;
         }
 
-        /// <summary> Initializes a new instance of <see cref="UserDefinedFunctionExecution"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.UserDefinedFunctionExecution"/>. </summary>
         /// <param name="error">
         /// The error object of a user defined function execution. This is returned only
         /// when the user defined function execution throws an exception.

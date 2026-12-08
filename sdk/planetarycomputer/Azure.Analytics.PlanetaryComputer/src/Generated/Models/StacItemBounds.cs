@@ -17,14 +17,14 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StacItemBounds"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacItemBounds"/>. </summary>
         /// <param name="bounds"> Array of coordinates defining the bounding box [west, south, east, north]. </param>
         internal StacItemBounds(IEnumerable<float> bounds)
         {
             Bounds = bounds.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="StacItemBounds"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.StacItemBounds"/>. </summary>
         /// <param name="bounds"> Array of coordinates defining the bounding box [west, south, east, north]. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal StacItemBounds(IList<float> bounds, IDictionary<string, BinaryData> additionalBinaryDataProperties)

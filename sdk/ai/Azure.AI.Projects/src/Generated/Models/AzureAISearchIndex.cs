@@ -8,7 +8,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Projects
 {
     /// <summary> Azure AI Search Index Definition. </summary>
-    public partial class AzureAISearchIndex : AIProjectIndex
+    public partial class AzureAISearchIndex : Projects.AIProjectIndex
     {
         /// <summary> Initializes a new instance of <see cref="AzureAISearchIndex"/>. </summary>
         public AzureAISearchIndex() : base(IndexType.AzureSearch)

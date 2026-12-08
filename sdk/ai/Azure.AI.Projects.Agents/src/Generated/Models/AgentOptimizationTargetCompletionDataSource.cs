@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// Base source for a target-completion optimization evaluation set.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentOptimizationTargetCompletionDatasetReferenceDataSource"/> and <see cref="AgentOptimizationTargetCompletionInlineDataSource"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.AgentOptimizationTargetCompletionDatasetReferenceDataSource"/> and <see cref="Azure.AI.Projects.Agents.AgentOptimizationTargetCompletionInlineDataSource"/>.
     /// </summary>
     public abstract partial class AgentOptimizationTargetCompletionDataSource
     {

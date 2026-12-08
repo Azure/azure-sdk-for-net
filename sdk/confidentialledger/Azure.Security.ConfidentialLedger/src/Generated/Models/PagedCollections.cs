@@ -17,14 +17,14 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedCollections"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PagedCollections"/>. </summary>
         /// <param name="collections"> Collection identifiers. </param>
         internal PagedCollections(IEnumerable<LedgerCollectionInfo> collections)
         {
             Collections = collections.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedCollections"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PagedCollections"/>. </summary>
         /// <param name="collections"> Collection identifiers. </param>
         /// <param name="nextLink"> Path from which to retrieve the next page of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

@@ -18,7 +18,7 @@ namespace Azure.Search.Documents.Models
         private SearchResultsDebugInfo _debugInfo;
         private bool _debugInfoIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="SearchDocumentsResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchDocumentsResult"/>. </summary>
         public SearchDocumentsResult()
         {
             Facets = new ChangeTrackingDictionary<string, IList<FacetResult>>();
@@ -26,7 +26,7 @@ namespace Azure.Search.Documents.Models
             Results = new ChangeTrackingList<SearchResult>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SearchDocumentsResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchDocumentsResult"/>. </summary>
         /// <param name="count"> The total count of results found by the search operation, or null if the count was not requested. If present, the count may be greater than the number of results in this response. This can happen if you use the $top or $skip parameters, or if the query can't return all the requested documents in a single response. </param>
         /// <param name="coverage"> A value indicating the percentage of the index that was included in the query, or null if minimumCoverage was not specified in the request. </param>
         /// <param name="facets"> The facet query results for the search operation, organized as a collection of buckets for each faceted field; null if the query did not include any facet expressions. </param>

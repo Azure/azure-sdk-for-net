@@ -12,9 +12,9 @@ using Streaming.Sse._Unnamed;
 
 namespace Streaming.Sse
 {
-    [ModelReaderWriterBuildable(typeof(Info))]
-    [ModelReaderWriterBuildable(typeof(ProtocolInfo))]
-    [ModelReaderWriterBuildable(typeof(RetrievalContent))]
+    [ModelReaderWriterBuildableAttribute(typeof(Info))]
+    [ModelReaderWriterBuildableAttribute(typeof(ProtocolInfo))]
+    [ModelReaderWriterBuildableAttribute(typeof(RetrievalContent))]
     public partial class StreamingSseContext : ModelReaderWriterContext
     {
     }

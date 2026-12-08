@@ -9,18 +9,18 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> A persisted issue discovered from an agent's traces. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class AgentInsight
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentInsight"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AgentInsight"/>. </summary>
         internal AgentInsight()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AgentInsight"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AgentInsight"/>. </summary>
         /// <param name="id"> The insight identifier. </param>
         /// <param name="monitorId"> The Agent Insights monitor this insight belongs to. </param>
         /// <param name="agentName"> The agent this insight belongs to. </param>

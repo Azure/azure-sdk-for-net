@@ -16,7 +16,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
     /// <summary> Update file metadata. </summary>
     public partial class UpdateFile : UpdateFileBase, IJsonModel<UpdateFile>
     {
-        /// <summary> Initializes a new instance of <see cref="UpdateFile"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="_SoftwareUpdate.UpdateFile"/> for deserialization. </summary>
         internal UpdateFile()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override UpdateFileBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UpdateFile>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<UpdateFile>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeUpdateFile(document.RootElement, options);
+                        return _SoftwareUpdate.UpdateFile.DeserializeUpdateFile(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(UpdateFile)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(_SoftwareUpdate.UpdateFile)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UpdateFile>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<UpdateFile>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(UpdateFile)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(_SoftwareUpdate.UpdateFile)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<UpdateFile>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<UpdateFile>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UpdateFile IPersistableModel<UpdateFile>.Create(BinaryData data, ModelReaderWriterOptions options) => (UpdateFile)PersistableModelCreateCore(data, options);
+        UpdateFile IPersistableModel<UpdateFile>.Create(BinaryData data, ModelReaderWriterOptions options) => ((_SoftwareUpdate.UpdateFile)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<UpdateFile>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UpdateFile"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="_SoftwareUpdate.UpdateFile"/> from. </param>
         public static explicit operator UpdateFile(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeUpdateFile(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return _SoftwareUpdate.UpdateFile.DeserializeUpdateFile(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         void IJsonModel<UpdateFile>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,10 +81,10 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UpdateFile>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<UpdateFile>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(UpdateFile)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(_SoftwareUpdate.UpdateFile)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("fileId"u8);
@@ -95,14 +95,14 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                 writer.WriteStartArray();
                 foreach (UpdateFileBase item in RelatedFiles)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<UpdateFileBase>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(DownloadHandler))
             {
                 writer.WritePropertyName("downloadHandler"u8);
-                writer.WriteObjectValue(DownloadHandler, options);
+                writer.WriteObjectValue<UpdateFileDownloadHandler>(DownloadHandler, options);
             }
             if (Optional.IsDefined(Etag))
             {
@@ -113,26 +113,26 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UpdateFile IJsonModel<UpdateFile>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (UpdateFile)JsonModelCreateCore(ref reader, options);
+        UpdateFile IJsonModel<UpdateFile>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((_SoftwareUpdate.UpdateFile)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override UpdateFileBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UpdateFile>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<UpdateFile>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(UpdateFile)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(_SoftwareUpdate.UpdateFile)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeUpdateFile(document.RootElement, options);
+            return _SoftwareUpdate.UpdateFile.DeserializeUpdateFile(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static UpdateFile DeserializeUpdateFile(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -165,7 +165,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -194,14 +194,14 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -220,21 +220,21 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                 }
                 if (prop.NameEquals("relatedFiles"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<UpdateFileBase> array = new List<UpdateFileBase>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeUpdateFileBase(item, options));
+                        array.Add(UpdateFileBase.DeserializeUpdateFileBase(item, options));
                     }
                     relatedFiles = array;
                     continue;
                 }
                 if (prop.NameEquals("downloadHandler"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -243,14 +243,14 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                 }
                 if (prop.NameEquals("etag"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     etag = new ETag(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -258,14 +258,14 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             return new UpdateFile(
                 fileName,
                 sizeInBytes,
-                hashes ?? new ChangeTrackingDictionary<string, string>(),
+                (hashes ?? new ChangeTrackingDictionary<string, string>()),
                 mimeType,
                 scanResult,
                 scanDetails,
-                properties ?? new ChangeTrackingDictionary<string, string>(),
+                (properties ?? new ChangeTrackingDictionary<string, string>()),
                 additionalBinaryDataProperties,
                 fileId,
-                relatedFiles ?? new ChangeTrackingList<UpdateFileBase>(),
+                (relatedFiles ?? new ChangeTrackingList<UpdateFileBase>()),
                 downloadHandler,
                 etag);
         }

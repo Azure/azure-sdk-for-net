@@ -25,8 +25,8 @@ namespace _Type.Model.Empty
 
         string IPersistableModel<EmptyInputOutput>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="emptyInputOutput"> The <see cref="EmptyInputOutput"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(EmptyInputOutput emptyInputOutput) => throw null;
+        /// <param name="emptyInputOutput"> The <see cref="Empty.EmptyInputOutput"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(EmptyInputOutput emptyInputOutput) => throw null;
 
         public static explicit operator EmptyInputOutput(Response response) => throw null;
 

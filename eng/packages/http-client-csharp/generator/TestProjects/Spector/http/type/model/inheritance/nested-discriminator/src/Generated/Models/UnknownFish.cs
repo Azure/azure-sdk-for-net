@@ -10,8 +10,8 @@ using System.Collections.Generic;
 
 namespace _Type.Model.Inheritance.NestedDiscriminator
 {
-    internal partial class UnknownFish : Fish
+    internal partial class UnknownFish : NestedDiscriminator.Fish
     {
-        internal UnknownFish(string kind, int age, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind ?? "unknown", age, additionalBinaryDataProperties) => throw null;
+        internal UnknownFish(string kind, int age, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind ?? "unknown"), age, additionalBinaryDataProperties) => throw null;
     }
 }

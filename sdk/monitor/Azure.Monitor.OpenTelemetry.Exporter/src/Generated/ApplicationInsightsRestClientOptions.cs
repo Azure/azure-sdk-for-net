@@ -15,35 +15,35 @@ namespace Azure.Monitor.OpenTelemetry.Exporter
     /// <summary> Client options for <see cref="ApplicationInsightsRestClient"/>. </summary>
     internal partial class ApplicationInsightsRestClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2_1;
+        private const global::Azure.Monitor.OpenTelemetry.Exporter.ApplicationInsightsRestClientOptions.ServiceVersion LatestVersion = global::Azure.Monitor.OpenTelemetry.Exporter.ApplicationInsightsRestClientOptions.ServiceVersion.V2_1;
 
         /// <summary> Initializes a new instance of ApplicationInsightsRestClientOptions. </summary>
         /// <param name="version"> The service version. </param>
-        public ApplicationInsightsRestClientOptions(ServiceVersion version = LatestVersion)
+        public ApplicationInsightsRestClientOptions(global::Azure.Monitor.OpenTelemetry.Exporter.ApplicationInsightsRestClientOptions.ServiceVersion version = LatestVersion)
         {
             Version = version switch
             {
-                ServiceVersion.V2_1 => "v2.1",
+                global::Azure.Monitor.OpenTelemetry.Exporter.ApplicationInsightsRestClientOptions.ServiceVersion.V2_1 => "v2.1",
                 _ => throw new NotSupportedException()
             };
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Initializes a new instance of ApplicationInsightsRestClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal ApplicationInsightsRestClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "v2.1";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Gets the Version. </summary>

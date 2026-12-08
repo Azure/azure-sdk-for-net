@@ -12,21 +12,21 @@ namespace Azure.Analytics.Defender.Easm
 {
     /// <summary>
     /// The DataConnection.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureDataExplorerDataConnection"/> and <see cref="LogAnalyticsDataConnection"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.Defender.Easm.AzureDataExplorerDataConnection"/> and <see cref="Azure.Analytics.Defender.Easm.LogAnalyticsDataConnection"/>.
     /// </summary>
     public abstract partial class DataConnection
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DataConnection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.DataConnection"/>. </summary>
         /// <param name="kind"> Discriminator property for DataConnection. </param>
         private protected DataConnection(string kind)
         {
             Kind = kind;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DataConnection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.DataConnection"/>. </summary>
         /// <param name="kind"> Discriminator property for DataConnection. </param>
         /// <param name="id"> This is typically the same as the name but might be different for different models. </param>
         /// <param name="name"> The caller provided unique name for the resource. </param>

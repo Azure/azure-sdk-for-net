@@ -8,7 +8,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Projects
 {
     /// <summary> Model Deployment Definition. </summary>
-    public partial class ModelDeployment : AIProjectDeployment
+    public partial class ModelDeployment : Projects.AIProjectDeployment
     {
         /// <summary> Initializes a new instance of <see cref="ModelDeployment"/>. </summary>
         internal ModelDeployment() : base(AIProjectDeploymentType.ModelDeployment)

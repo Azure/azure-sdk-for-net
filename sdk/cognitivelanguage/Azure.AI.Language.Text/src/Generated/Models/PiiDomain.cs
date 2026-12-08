@@ -51,18 +51,18 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Converts a string to a <see cref="PiiDomain"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PiiDomain?(string value) => value == null ? (PiiDomain?)null : new PiiDomain(value);
+        public static implicit operator PiiDomain?(string value) => (value == null) ? ((PiiDomain?)null) : new PiiDomain(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is PiiDomain other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is PiiDomain other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(PiiDomain other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

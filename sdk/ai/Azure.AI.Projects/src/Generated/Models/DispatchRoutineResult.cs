@@ -9,18 +9,18 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> Identifiers returned after a routine dispatch is queued. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class DispatchRoutineResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DispatchRoutineResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.DispatchRoutineResult"/>. </summary>
         public DispatchRoutineResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="DispatchRoutineResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.DispatchRoutineResult"/>. </summary>
         /// <param name="dispatchId"> The dispatch identifier created for the routine dispatch. </param>
         /// <param name="actionCorrelationId"> A downstream action correlation identifier, when available. </param>
         /// <param name="taskId"> A workspace task identifier created for the dispatch, when available. </param>

@@ -20,7 +20,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TileJsonMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TileJsonMetadata"/>. </summary>
         /// <param name="tiles"> Array of tile URL templates. </param>
         internal TileJsonMetadata(IEnumerable<string> tiles)
         {
@@ -31,7 +31,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Center = new ChangeTrackingList<float>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TileJsonMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TileJsonMetadata"/>. </summary>
         /// <param name="tileJson"> TileJson. </param>
         /// <param name="name"> Human-readable name of the tile set. </param>
         /// <param name="description"> Human-readable description of the tile set. </param>

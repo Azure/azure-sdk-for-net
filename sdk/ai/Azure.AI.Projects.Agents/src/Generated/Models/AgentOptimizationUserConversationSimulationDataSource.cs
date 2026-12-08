@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// Base source for a user-conversation-simulation optimization evaluation set.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentOptimizationUserConversationSimulationDatasetReferenceDataSource"/> and <see cref="AgentOptimizationUserConversationSimulationInlineDataSource"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.AgentOptimizationUserConversationSimulationDatasetReferenceDataSource"/> and <see cref="Azure.AI.Projects.Agents.AgentOptimizationUserConversationSimulationInlineDataSource"/>.
     /// </summary>
     public abstract partial class AgentOptimizationUserConversationSimulationDataSource
     {

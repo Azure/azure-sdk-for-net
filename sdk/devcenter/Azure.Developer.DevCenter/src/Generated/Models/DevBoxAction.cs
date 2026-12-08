@@ -16,7 +16,7 @@ namespace Azure.Developer.DevCenter.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DevBoxAction"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DevBoxAction"/>. </summary>
         /// <param name="actionType"> The action that will be taken. </param>
         /// <param name="sourceId"> The id of the resource which triggered this action. </param>
         internal DevBoxAction(DevBoxActionType actionType, string sourceId)
@@ -25,7 +25,7 @@ namespace Azure.Developer.DevCenter.Models
             SourceId = sourceId;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DevBoxAction"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DevBoxAction"/>. </summary>
         /// <param name="name"> The name of the action. </param>
         /// <param name="actionType"> The action that will be taken. </param>
         /// <param name="sourceId"> The id of the resource which triggered this action. </param>

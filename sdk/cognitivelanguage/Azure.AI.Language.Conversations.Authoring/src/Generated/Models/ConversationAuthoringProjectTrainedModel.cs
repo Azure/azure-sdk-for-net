@@ -16,7 +16,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ConversationAuthoringProjectTrainedModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ConversationAuthoringProjectTrainedModel"/>. </summary>
         /// <param name="modelId"> The model ID. </param>
         /// <param name="lastTrainedOn"> The last trained date time of the model. </param>
         /// <param name="lastTrainingDurationInSeconds"> The duration of the model's last training request in seconds. </param>
@@ -33,7 +33,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             HasSnapshot = hasSnapshot;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ConversationAuthoringProjectTrainedModel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ConversationAuthoringProjectTrainedModel"/>. </summary>
         /// <param name="label"> The trained model label. </param>
         /// <param name="modelId"> The model ID. </param>
         /// <param name="lastTrainedOn"> The last trained date time of the model. </param>

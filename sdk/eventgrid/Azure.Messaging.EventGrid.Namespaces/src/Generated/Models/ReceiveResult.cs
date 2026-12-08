@@ -16,13 +16,13 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ReceiveResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Namespaces.ReceiveResult"/>. </summary>
         internal ReceiveResult()
         {
             Details = new ChangeTrackingList<ReceiveDetails>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ReceiveResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Namespaces.ReceiveResult"/>. </summary>
         /// <param name="details"> Array of receive responses, one per cloud event. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal ReceiveResult(IReadOnlyList<ReceiveDetails> details, IDictionary<string, BinaryData> additionalBinaryDataProperties)

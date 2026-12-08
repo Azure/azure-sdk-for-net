@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.HierarchyBuilding
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class HierarchyBuildingClientHostExtensions
     {
         public static IClientBuilder AddHierarchyBuildingClient(this IHostApplicationBuilder host, string sectionName) => throw null;

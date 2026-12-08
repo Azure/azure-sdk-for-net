@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace _Type.Property.AdditionalProperties
 {
-    public partial class IsUnknownAdditionalPropertiesDiscriminatedDerived : IsUnknownAdditionalPropertiesDiscriminated
+    public partial class IsUnknownAdditionalPropertiesDiscriminatedDerived : global::_Type.Property.AdditionalProperties.IsUnknownAdditionalPropertiesDiscriminated
     {
         public IsUnknownAdditionalPropertiesDiscriminatedDerived(string name, int index) : base(name, "derived") => throw null;
 

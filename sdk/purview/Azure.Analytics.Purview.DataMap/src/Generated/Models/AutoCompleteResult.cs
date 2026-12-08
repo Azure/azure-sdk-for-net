@@ -16,13 +16,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AutoCompleteResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AutoCompleteResult"/>. </summary>
         internal AutoCompleteResult()
         {
             Value = new ChangeTrackingList<AutoCompleteResultValue>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AutoCompleteResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AutoCompleteResult"/>. </summary>
         /// <param name="value"> The result value. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal AutoCompleteResult(IList<AutoCompleteResultValue> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)

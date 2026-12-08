@@ -26,7 +26,7 @@ namespace Azure.AI.Agents.Persistent
         private ToolResources _toolResources;
         private bool _toolResourcesIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="ThreadRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.ThreadRun"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="threadId"> The ID of the thread associated with this run. </param>
         /// <param name="assistantId"> The ID of the agent associated with the thread this run was performed against. </param>
@@ -77,7 +77,7 @@ namespace Azure.AI.Agents.Persistent
             ParallelToolCalls = parallelToolCalls;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ThreadRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.ThreadRun"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="object"> The object type, which is always 'thread.run'. </param>
         /// <param name="threadId"> The ID of the thread associated with this run. </param>
@@ -110,7 +110,7 @@ namespace Azure.AI.Agents.Persistent
         internal ThreadRun(string id, string @object, string threadId, string assistantId, RunStatus status, RequiredAction requiredAction, RunError lastError, string model, string instructions, IReadOnlyList<ToolDefinition> tools, DateTimeOffset createdAt, DateTimeOffset? expiresAt, DateTimeOffset? startedAt, DateTimeOffset? completedAt, DateTimeOffset? cancelledAt, DateTimeOffset? failedAt, IncompleteRunDetails incompleteDetails, RunCompletionUsage usage, float? temperature, float? topP, int? maxPromptTokens, int? maxCompletionTokens, Truncation truncationStrategy, BinaryData toolChoice, BinaryData responseFormat, IReadOnlyDictionary<string, string> metadata, ToolResources toolResources, bool parallelToolCalls, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             ThreadId = threadId;
             AssistantId = assistantId;
             Status = status;

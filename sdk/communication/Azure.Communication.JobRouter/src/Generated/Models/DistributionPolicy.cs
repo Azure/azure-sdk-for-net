@@ -17,12 +17,12 @@ namespace Azure.Communication.JobRouter
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DistributionPolicy"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.DistributionPolicy"/>. </summary>
         internal DistributionPolicy()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="DistributionPolicy"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.DistributionPolicy"/>. </summary>
         /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="id"> Id of a distribution policy. </param>
         /// <param name="name"> Friendly name of this policy. </param>

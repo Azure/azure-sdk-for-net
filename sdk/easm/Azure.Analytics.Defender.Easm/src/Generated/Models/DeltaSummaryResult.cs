@@ -17,7 +17,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DeltaSummaryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.DeltaSummaryResult"/>. </summary>
         /// <param name="summary"> Contains added, removed, and difference values for the whole range either 7 or 30 days. </param>
         /// <param name="daily"> Contains added, removed, count, and difference values for each day. </param>
         internal DeltaSummaryResult(DeltaRangeResult summary, IEnumerable<DeltaDateResult> daily)
@@ -26,7 +26,7 @@ namespace Azure.Analytics.Defender.Easm
             Daily = daily.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="DeltaSummaryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.DeltaSummaryResult"/>. </summary>
         /// <param name="summary"> Contains added, removed, and difference values for the whole range either 7 or 30 days. </param>
         /// <param name="daily"> Contains added, removed, count, and difference values for each day. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

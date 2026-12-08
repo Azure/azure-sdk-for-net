@@ -27,8 +27,8 @@ namespace _Type.Property.AdditionalProperties
 
         string IPersistableModel<SpreadRecordForNonDiscriminatedUnion2>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="spreadRecordForNonDiscriminatedUnion2"> The <see cref="SpreadRecordForNonDiscriminatedUnion2"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(SpreadRecordForNonDiscriminatedUnion2 spreadRecordForNonDiscriminatedUnion2) => throw null;
+        /// <param name="spreadRecordForNonDiscriminatedUnion2"> The <see cref="global::_Type.Property.AdditionalProperties.SpreadRecordForNonDiscriminatedUnion2"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(SpreadRecordForNonDiscriminatedUnion2 spreadRecordForNonDiscriminatedUnion2) => throw null;
 
         public static explicit operator SpreadRecordForNonDiscriminatedUnion2(Response response) => throw null;
 

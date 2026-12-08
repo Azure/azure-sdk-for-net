@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type.Model.Inheritance.NestedDiscriminator
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class NestedDiscriminatorClientHostExtensions
     {
         public static IClientBuilder AddNestedDiscriminatorClient(this IHostApplicationBuilder host, string sectionName) => throw null;

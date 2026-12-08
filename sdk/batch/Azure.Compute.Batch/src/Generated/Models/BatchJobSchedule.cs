@@ -20,7 +20,7 @@ namespace Azure.Compute.Batch
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchJobSchedule"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchJobSchedule"/>. </summary>
         /// <param name="jobSpecification"> The details of the Jobs to be created on this schedule. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="jobSpecification"/> is null. </exception>
         public BatchJobSchedule(BatchJobSpecification jobSpecification)
@@ -31,7 +31,7 @@ namespace Azure.Compute.Batch
             Metadata = new ChangeTrackingList<BatchMetadataItem>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchJobSchedule"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Batch.BatchJobSchedule"/>. </summary>
         /// <param name="id"> A string that uniquely identifies the schedule within the Account. </param>
         /// <param name="displayName"> The display name for the schedule. </param>
         /// <param name="uri"> The URL of the Job Schedule. </param>

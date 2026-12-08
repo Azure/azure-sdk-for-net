@@ -8,7 +8,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Projects
 {
     /// <summary> FileDatasetVersion Definition. </summary>
-    public partial class FileDataset : AIProjectDataset
+    public partial class FileDataset : Projects.AIProjectDataset
     {
         /// <summary> Initializes a new instance of <see cref="FileDataset"/>. </summary>
         public FileDataset() : base(DatasetType.UriFile)

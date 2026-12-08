@@ -11,12 +11,12 @@ namespace Azure.Storage.Blobs.Models
 {
     internal partial class CreateSessionResponse
     {
-        /// <summary> Initializes a new instance of <see cref="CreateSessionResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.CreateSessionResponse"/>. </summary>
         internal CreateSessionResponse()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="CreateSessionResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.CreateSessionResponse"/>. </summary>
         /// <param name="id"> A unique identifier for the created session. </param>
         /// <param name="expiration"> The time when the session will expire. </param>
         /// <param name="authenticationType"> The type of authentication required to create the session. The only type currently supported is HMAC. </param>

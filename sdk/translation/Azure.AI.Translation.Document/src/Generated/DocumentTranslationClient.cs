@@ -35,7 +35,7 @@ namespace Azure.AI.Translation.Document
             options ??= new DocumentTranslationClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -58,7 +58,7 @@ namespace Azure.AI.Translation.Document
 
         /// <summary> Initializes a new instance of DocumentTranslationClient from a <see cref="DocumentTranslationClientSettings"/>. </summary>
         /// <param name="settings"> The settings for DocumentTranslationClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public DocumentTranslationClient(DocumentTranslationClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -100,7 +100,7 @@ namespace Azure.AI.Translation.Document
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStartTranslationRequest(content, context);
+                using HttpMessage message = this.CreateStartTranslationRequest(content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DocumentTranslationClient.StartTranslation", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -141,7 +141,7 @@ namespace Azure.AI.Translation.Document
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStartTranslationRequest(content, context);
+                using HttpMessage message = this.CreateStartTranslationRequest(content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DocumentTranslationClient.StartTranslation", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -177,7 +177,7 @@ namespace Azure.AI.Translation.Document
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return ProtocolOperationHelpers.Convert(StartTranslation(waitUntil, body, cancellationToken.ToRequestContext()), response => (TranslationStatusResult)response, ClientDiagnostics, "DocumentTranslationClient.StartTranslation");
+            return ProtocolOperationHelpers.Convert(this.StartTranslation(waitUntil, body, cancellationToken.ToRequestContext()), response => ((TranslationStatusResult)response), ClientDiagnostics, "DocumentTranslationClient.StartTranslation");
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.AI.Translation.Document
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return ProtocolOperationHelpers.Convert(await StartTranslationAsync(waitUntil, body, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => (TranslationStatusResult)response, ClientDiagnostics, "DocumentTranslationClient.StartTranslation");
+            return ProtocolOperationHelpers.Convert(await this.StartTranslationAsync(waitUntil, body, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ((TranslationStatusResult)response), ClientDiagnostics, "DocumentTranslationClient.StartTranslation");
         }
 
         /// <summary>
@@ -229,7 +229,7 @@ namespace Azure.AI.Translation.Document
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetDocumentStatusRequest(translationId, documentId, context);
+                using HttpMessage message = this.CreateGetDocumentStatusRequest(translationId, documentId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -259,7 +259,7 @@ namespace Azure.AI.Translation.Document
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetDocumentStatusRequest(translationId, documentId, context);
+                using HttpMessage message = this.CreateGetDocumentStatusRequest(translationId, documentId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -279,8 +279,8 @@ namespace Azure.AI.Translation.Document
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<DocumentStatusResult> GetDocumentStatus(Guid translationId, Guid documentId, CancellationToken cancellationToken = default)
         {
-            Response result = GetDocumentStatus(translationId, documentId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DocumentStatusResult)result, result);
+            Response result = this.GetDocumentStatus(translationId, documentId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DocumentStatusResult)result), result);
         }
 
         /// <summary>
@@ -293,8 +293,8 @@ namespace Azure.AI.Translation.Document
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<DocumentStatusResult>> GetDocumentStatusAsync(Guid translationId, Guid documentId, CancellationToken cancellationToken = default)
         {
-            Response result = await GetDocumentStatusAsync(translationId, documentId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DocumentStatusResult)result, result);
+            Response result = await this.GetDocumentStatusAsync(translationId, documentId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DocumentStatusResult)result), result);
         }
 
         /// <summary>
@@ -318,7 +318,7 @@ namespace Azure.AI.Translation.Document
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTranslationStatusRequest(translationId, context);
+                using HttpMessage message = this.CreateGetTranslationStatusRequest(translationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -349,7 +349,7 @@ namespace Azure.AI.Translation.Document
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTranslationStatusRequest(translationId, context);
+                using HttpMessage message = this.CreateGetTranslationStatusRequest(translationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -370,8 +370,8 @@ namespace Azure.AI.Translation.Document
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<TranslationStatusResult> GetTranslationStatus(Guid translationId, CancellationToken cancellationToken = default)
         {
-            Response result = GetTranslationStatus(translationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TranslationStatusResult)result, result);
+            Response result = this.GetTranslationStatus(translationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TranslationStatusResult)result), result);
         }
 
         /// <summary>
@@ -385,8 +385,8 @@ namespace Azure.AI.Translation.Document
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<TranslationStatusResult>> GetTranslationStatusAsync(Guid translationId, CancellationToken cancellationToken = default)
         {
-            Response result = await GetTranslationStatusAsync(translationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TranslationStatusResult)result, result);
+            Response result = await this.GetTranslationStatusAsync(translationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TranslationStatusResult)result), result);
         }
 
         /// <summary>
@@ -414,7 +414,7 @@ namespace Azure.AI.Translation.Document
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCancelTranslationRequest(translationId, context);
+                using HttpMessage message = this.CreateCancelTranslationRequest(translationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -449,7 +449,7 @@ namespace Azure.AI.Translation.Document
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCancelTranslationRequest(translationId, context);
+                using HttpMessage message = this.CreateCancelTranslationRequest(translationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -474,8 +474,8 @@ namespace Azure.AI.Translation.Document
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<TranslationStatusResult> CancelTranslation(Guid translationId, CancellationToken cancellationToken = default)
         {
-            Response result = CancelTranslation(translationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TranslationStatusResult)result, result);
+            Response result = this.CancelTranslation(translationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TranslationStatusResult)result), result);
         }
 
         /// <summary>
@@ -493,8 +493,8 @@ namespace Azure.AI.Translation.Document
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<TranslationStatusResult>> CancelTranslationAsync(Guid translationId, CancellationToken cancellationToken = default)
         {
-            Response result = await CancelTranslationAsync(translationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TranslationStatusResult)result, result);
+            Response result = await this.CancelTranslationAsync(translationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TranslationStatusResult)result), result);
         }
 
         /// <summary>
@@ -587,7 +587,7 @@ namespace Azure.AI.Translation.Document
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetDocumentsStatus(Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context)
         {
-            return new GetDocumentsStatusCollectionResult(
+            return new global::Azure.AI.Translation.Document.DocumentTranslationClient.GetDocumentsStatusCollectionResult(
                 this,
                 translationId,
                 maxCount,
@@ -692,7 +692,7 @@ namespace Azure.AI.Translation.Document
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetDocumentsStatusAsync(Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context)
         {
-            return new GetDocumentsStatusAsyncCollectionResult(
+            return new global::Azure.AI.Translation.Document.DocumentTranslationClient.GetDocumentsStatusAsyncCollectionResult(
                 this,
                 translationId,
                 maxCount,
@@ -791,7 +791,7 @@ namespace Azure.AI.Translation.Document
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DocumentStatusResult> GetDocumentsStatus(Guid translationId, int? maxCount = default, int? skip = default, int? maxpagesize = default, IEnumerable<Guid> documentIds = default, IEnumerable<string> statuses = default, DateTimeOffset? createdDateTimeUtcStart = default, DateTimeOffset? createdDateTimeUtcEnd = default, IEnumerable<string> @orderby = default, CancellationToken cancellationToken = default)
         {
-            return new GetDocumentsStatusCollectionResultOfT(
+            return new global::Azure.AI.Translation.Document.DocumentTranslationClient.GetDocumentsStatusCollectionResultOfT(
                 this,
                 translationId,
                 maxCount,
@@ -890,7 +890,7 @@ namespace Azure.AI.Translation.Document
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DocumentStatusResult> GetDocumentsStatusAsync(Guid translationId, int? maxCount = default, int? skip = default, int? maxpagesize = default, IEnumerable<Guid> documentIds = default, IEnumerable<string> statuses = default, DateTimeOffset? createdDateTimeUtcStart = default, DateTimeOffset? createdDateTimeUtcEnd = default, IEnumerable<string> @orderby = default, CancellationToken cancellationToken = default)
         {
-            return new GetDocumentsStatusAsyncCollectionResultOfT(
+            return new global::Azure.AI.Translation.Document.DocumentTranslationClient.GetDocumentsStatusAsyncCollectionResultOfT(
                 this,
                 translationId,
                 maxCount,
@@ -926,7 +926,7 @@ namespace Azure.AI.Translation.Document
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSupportedFormatsRequest(@type, context);
+                using HttpMessage message = this.CreateGetSupportedFormatsRequest(@type, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -957,7 +957,7 @@ namespace Azure.AI.Translation.Document
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSupportedFormatsRequest(@type, context);
+                using HttpMessage message = this.CreateGetSupportedFormatsRequest(@type, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)

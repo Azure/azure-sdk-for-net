@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Payload.ContentNegotiation
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ContentNegotiationClientSettings : ClientSettings
     {
         public Uri Endpoint

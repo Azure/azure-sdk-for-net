@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Analytics.Defender.Easm
 {
     /// <summary> The DomainAssetResource. </summary>
-    public partial class DomainAssetResource : AssetResource
+    public partial class DomainAssetResource : Easm.AssetResource
     {
         /// <summary> Initializes a new instance of <see cref="DomainAssetResource"/>. </summary>
         /// <param name="asset"> asset. </param>

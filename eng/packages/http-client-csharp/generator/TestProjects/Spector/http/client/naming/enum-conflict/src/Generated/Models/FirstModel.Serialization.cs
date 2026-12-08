@@ -27,8 +27,8 @@ namespace Client.Naming.EnumConflict.FirstNamespace
 
         string IPersistableModel<FirstModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="firstModel"> The <see cref="FirstModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(FirstModel firstModel) => throw null;
+        /// <param name="firstModel"> The <see cref="FirstNamespace.FirstModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(FirstModel firstModel) => throw null;
 
         public static explicit operator FirstModel(Response response) => throw null;
 

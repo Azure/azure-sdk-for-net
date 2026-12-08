@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetRequest(name, options);
+                using PipelineMessage message = this.CreateGetRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -95,7 +95,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetRequest(name, options);
+                using PipelineMessage message = this.CreateGetRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -115,8 +115,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = Get(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluationTaxonomy)result, result.GetRawResponse());
+            ClientResult result = this.Get(name, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((EvaluationTaxonomy)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified evaluation taxonomy. </summary>
@@ -129,8 +129,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = await GetAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluationTaxonomy)result, result.GetRawResponse());
+            ClientResult result = await this.GetAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((EvaluationTaxonomy)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -152,7 +152,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetAllCollectionResult(this, inputName, inputType, options);
+                return new global::Azure.AI.Projects.Evaluation.EvaluationTaxonomies.GetAllCollectionResult(this, inputName, inputType, options);
             }
             catch (Exception e)
             {
@@ -180,7 +180,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetAllAsyncCollectionResult(this, inputName, inputType, options);
+                return new global::Azure.AI.Projects.Evaluation.EvaluationTaxonomies.GetAllAsyncCollectionResult(this, inputName, inputType, options);
             }
             catch (Exception e)
             {
@@ -196,7 +196,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<EvaluationTaxonomy> GetAll(string inputName = default, string inputType = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.Evaluation.EvaluationTaxonomies.GetAllCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the evaluation taxonomies available in the project, optionally filtered by input name or input type. </summary>
@@ -206,7 +206,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<EvaluationTaxonomy> GetAllAsync(string inputName = default, string inputType = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllAsyncCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.Evaluation.EvaluationTaxonomies.GetAllAsyncCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -231,7 +231,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateDeleteRequest(name, options);
+                using PipelineMessage message = this.CreateDeleteRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -263,7 +263,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateDeleteRequest(name, options);
+                using PipelineMessage message = this.CreateDeleteRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -283,7 +283,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return Delete(name, cancellationToken.ToRequestOptions());
+            return this.Delete(name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Removes the specified evaluation taxonomy from the project. </summary>
@@ -296,7 +296,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return await DeleteAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -323,7 +323,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateRequest(name, content, options);
+                using PipelineMessage message = this.CreateCreateRequest(name, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -357,7 +357,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateRequest(name, content, options);
+                using PipelineMessage message = this.CreateCreateRequest(name, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -391,7 +391,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateRequest(name, content, options);
+                using PipelineMessage message = this.CreateUpdateRequest(name, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -425,7 +425,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateRequest(name, content, options);
+                using PipelineMessage message = this.CreateUpdateRequest(name, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)

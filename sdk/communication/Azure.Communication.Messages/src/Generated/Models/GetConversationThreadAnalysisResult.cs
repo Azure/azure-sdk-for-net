@@ -16,14 +16,14 @@ namespace Azure.Communication.Messages
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="GetConversationThreadAnalysisResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Messages.GetConversationThreadAnalysisResult"/>. </summary>
         /// <param name="summary"> The AI summary of the conversation messages. </param>
         internal GetConversationThreadAnalysisResult(string summary)
         {
             Summary = summary;
         }
 
-        /// <summary> Initializes a new instance of <see cref="GetConversationThreadAnalysisResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Messages.GetConversationThreadAnalysisResult"/>. </summary>
         /// <param name="summary"> The AI summary of the conversation messages. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal GetConversationThreadAnalysisResult(string summary, IDictionary<string, BinaryData> additionalBinaryDataProperties)

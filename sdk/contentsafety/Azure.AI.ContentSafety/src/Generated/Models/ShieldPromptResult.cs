@@ -16,13 +16,13 @@ namespace Azure.AI.ContentSafety
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ShieldPromptResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentSafety.ShieldPromptResult"/>. </summary>
         internal ShieldPromptResult()
         {
             DocumentsAnalysis = new ChangeTrackingList<DocumentInjectionAnalysisResult>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ShieldPromptResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentSafety.ShieldPromptResult"/>. </summary>
         /// <param name="userPromptAnalysis"> Direct injection attacks analysis result for the given user prompt. </param>
         /// <param name="documentsAnalysis"> Direct and indirect injection attacks analysis result for the given documents. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

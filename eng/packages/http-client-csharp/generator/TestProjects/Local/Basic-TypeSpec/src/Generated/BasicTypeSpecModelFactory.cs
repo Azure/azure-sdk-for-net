@@ -28,7 +28,7 @@ namespace BasicTypeSpec
         /// <param name="requiredBadDescription"> description with xml &lt;|endoftext|&gt;. </param>
         /// <param name="optionalNullableList"> optional nullable collection. </param>
         /// <param name="requiredNullableList"> required nullable collection. </param>
-        /// <returns> A new <see cref="BasicTypeSpec.ThingModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.ThingModel"/> instance for mocking. </returns>
         public static ThingModel ThingModel(string name = default, BinaryData requiredUnion = default, ThingModelOptionalLiteralString? optionalLiteralString = default, ThingModelOptionalLiteralInt? optionalLiteralInt = default, ThingModelOptionalLiteralFloat? optionalLiteralFloat = default, bool? optionalLiteralBool = default, string requiredBadDescription = default, IEnumerable<int> optionalNullableList = default, IEnumerable<int> requiredNullableList = default)
         {
             optionalNullableList ??= new ChangeTrackingList<int>();
@@ -76,7 +76,7 @@ namespace BasicTypeSpec
         /// <param name="readOnlyOptionalRecordUnknown"> optional readonly record of unknown. </param>
         /// <param name="modelWithRequiredNullable"> this is a model with required nullable properties. </param>
         /// <param name="requiredBytes"> Required bytes. </param>
-        /// <returns> A new <see cref="BasicTypeSpec.RoundTripModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.RoundTripModel"/> instance for mocking. </returns>
         public static RoundTripModel RoundTripModel(string requiredString = default, int requiredInt = default, IEnumerable<StringFixedEnum> requiredCollection = default, IDictionary<string, StringExtensibleEnum> requiredDictionary = default, ThingModel requiredModel = default, IntExtensibleEnum? intExtensibleEnum = default, IEnumerable<IntExtensibleEnum> intExtensibleEnumCollection = default, FloatExtensibleEnum? floatExtensibleEnum = default, FloatExtensibleEnumWithIntValue? floatExtensibleEnumWithIntValue = default, IEnumerable<FloatExtensibleEnum> floatExtensibleEnumCollection = default, FloatFixedEnum? floatFixedEnum = default, FloatFixedEnumWithIntValue? floatFixedEnumWithIntValue = default, IEnumerable<FloatFixedEnum> floatFixedEnumCollection = default, IntFixedEnum? intFixedEnum = default, IEnumerable<IntFixedEnum> intFixedEnumCollection = default, StringFixedEnum? stringFixedEnum = default, BinaryData requiredUnknown = default, BinaryData optionalUnknown = default, IDictionary<string, BinaryData> requiredRecordUnknown = default, IDictionary<string, BinaryData> optionalRecordUnknown = default, IReadOnlyDictionary<string, BinaryData> readOnlyRequiredRecordUnknown = default, IReadOnlyDictionary<string, BinaryData> readOnlyOptionalRecordUnknown = default, ModelWithRequiredNullableProperties modelWithRequiredNullable = default, BinaryData requiredBytes = default)
         {
             requiredCollection ??= new ChangeTrackingList<StringFixedEnum>();
@@ -122,7 +122,7 @@ namespace BasicTypeSpec
         /// <param name="requiredNullablePrimitive"> required nullable primitive type. </param>
         /// <param name="requiredExtensibleEnum"> required nullable extensible enum type. </param>
         /// <param name="requiredFixedEnum"> required nullable fixed enum type. </param>
-        /// <returns> A new <see cref="BasicTypeSpec.ModelWithRequiredNullableProperties"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.ModelWithRequiredNullableProperties"/> instance for mocking. </returns>
         public static ModelWithRequiredNullableProperties ModelWithRequiredNullableProperties(int? requiredNullablePrimitive = default, StringExtensibleEnum? requiredExtensibleEnum = default, StringFixedEnum? requiredFixedEnum = default)
         {
             return new ModelWithRequiredNullableProperties(requiredNullablePrimitive, requiredExtensibleEnum, requiredFixedEnum, default);
@@ -130,7 +130,7 @@ namespace BasicTypeSpec
 
         /// <summary> this is not a friendly model but with a friendly name. </summary>
         /// <param name="name"> name of the NotFriend. </param>
-        /// <returns> A new <see cref="BasicTypeSpec.FriendModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.FriendModel"/> instance for mocking. </returns>
         public static FriendModel FriendModel(string name = default)
         {
             return new FriendModel(name, additionalBinaryDataProperties: null);
@@ -138,14 +138,14 @@ namespace BasicTypeSpec
 
         /// <summary> this is a model with a client name. </summary>
         /// <param name="name"> name of the ModelWithClientName. </param>
-        /// <returns> A new <see cref="BasicTypeSpec.RenamedModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.RenamedModel"/> instance for mocking. </returns>
         public static RenamedModel RenamedModel(string name = default)
         {
             return new RenamedModel(name, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The ReturnsAnonymousModelResult. </summary>
-        /// <returns> A new <see cref="BasicTypeSpec.ReturnsAnonymousModelResult"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.ReturnsAnonymousModelResult"/> instance for mocking. </returns>
         public static ReturnsAnonymousModelResult ReturnsAnonymousModelResult()
         {
             return new ReturnsAnonymousModelResult(additionalBinaryDataProperties: null);
@@ -153,7 +153,7 @@ namespace BasicTypeSpec
 
         /// <summary> The MultipartRequestContent. </summary>
         /// <param name="name"></param>
-        /// <returns> A new <see cref="BasicTypeSpec.MultipartRequestContent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.MultipartRequestContent"/> instance for mocking. </returns>
         public static MultipartRequestContent MultipartRequestContent(string name = default)
         {
             return new MultipartRequestContent(name);
@@ -164,7 +164,7 @@ namespace BasicTypeSpec
         /// <param name="intProperty"> Int property with DFE pattern. </param>
         /// <param name="boolProperty"> Bool property with DFE pattern. </param>
         /// <param name="stringArrayProperty"> String array property with DFE pattern. </param>
-        /// <returns> A new <see cref="BasicTypeSpec.DataFactoryElementModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.DataFactoryElementModel"/> instance for mocking. </returns>
         public static DataFactoryElementModel DataFactoryElementModel(DataFactoryElement<string> stringProperty = default, DataFactoryElement<int> intProperty = default, DataFactoryElement<bool> boolProperty = default, DataFactoryElement<IList<string>> stringArrayProperty = default)
         {
             return new DataFactoryElementModel(stringProperty, intProperty, boolProperty, stringArrayProperty, additionalBinaryDataProperties: null);
@@ -211,7 +211,7 @@ namespace BasicTypeSpec
         /// <param name="dictionaryOfDictionaryFoo"></param>
         /// <param name="dictionaryListFoo"></param>
         /// <param name="listOfDictionaryFoo"></param>
-        /// <returns> A new <see cref="BasicTypeSpec.XmlAdvancedModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.XmlAdvancedModel"/> instance for mocking. </returns>
         public static XmlAdvancedModel XmlAdvancedModel(string name = default, int age = default, bool enabled = default, float score = default, string optionalString = default, int? optionalInt = default, string nullableString = default, string id = default, int version = default, bool isActive = default, string originalName = default, string xmlIdentifier = default, string content = default, IEnumerable<string> unwrappedStrings = default, IEnumerable<int> unwrappedCounts = default, IEnumerable<XmlItem> unwrappedItems = default, IEnumerable<string> wrappedColors = default, IEnumerable<XmlItem> items = default, XmlNestedModel nestedModel = default, XmlNestedModel optionalNestedModel = default, IDictionary<string, string> metadata = default, DateTimeOffset createdOn = default, TimeSpan duration = default, BinaryData data = default, IDictionary<string, BinaryData> optionalRecordUnknown = default, StringFixedEnum fixedEnum = default, StringExtensibleEnum extensibleEnum = default, IntFixedEnum? optionalFixedEnum = default, IntExtensibleEnum? optionalExtensibleEnum = default, string label = default, int daysUsed = default, IEnumerable<string> fooItems = default, XmlNestedModel anotherModel = default, IEnumerable<XmlModelWithNamespace> modelsWithNamespaces = default, IEnumerable<XmlModelWithNamespace> unwrappedModelsWithNamespaces = default, IEnumerable<IList<XmlItem>> listOfListFoo = default, IDictionary<string, XmlItem> dictionaryFoo = default, IDictionary<string, IDictionary<string, XmlItem>> dictionaryOfDictionaryFoo = default, IDictionary<string, IList<XmlItem>> dictionaryListFoo = default, IEnumerable<IDictionary<string, XmlItem>> listOfDictionaryFoo = default)
         {
             unwrappedStrings ??= new ChangeTrackingList<string>();
@@ -277,7 +277,7 @@ namespace BasicTypeSpec
         /// <param name="itemName"> The item name. </param>
         /// <param name="itemValue"> The item value. </param>
         /// <param name="itemId"> Item ID as attribute. </param>
-        /// <returns> A new <see cref="BasicTypeSpec.XmlItem"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.XmlItem"/> instance for mocking. </returns>
         public static XmlItem XmlItem(string itemName = default, int itemValue = default, string itemId = default)
         {
             return new XmlItem(itemName, itemValue, itemId);
@@ -286,7 +286,7 @@ namespace BasicTypeSpec
         /// <summary> A nested model for XML testing. </summary>
         /// <param name="value"> The value of the nested model. </param>
         /// <param name="nestedId"> An attribute on the nested model. </param>
-        /// <returns> A new <see cref="BasicTypeSpec.XmlNestedModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.XmlNestedModel"/> instance for mocking. </returns>
         public static XmlNestedModel XmlNestedModel(string value = default, int nestedId = default)
         {
             return new XmlNestedModel(value, nestedId);
@@ -294,7 +294,7 @@ namespace BasicTypeSpec
 
         /// <summary> The XmlModelWithNamespace. </summary>
         /// <param name="foo"></param>
-        /// <returns> A new <see cref="BasicTypeSpec.XmlModelWithNamespace"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.XmlModelWithNamespace"/> instance for mocking. </returns>
         public static XmlModelWithNamespace XmlModelWithNamespace(string foo = default)
         {
             return new XmlModelWithNamespace(foo);
@@ -320,8 +320,8 @@ namespace BasicTypeSpec
         /// <param name="fixedEnumPart"></param>
         /// <param name="intExtensibleEnumPart"></param>
         /// <param name="intFixedEnumPart"></param>
-        /// <returns> A new <see cref="BasicTypeSpec.Cat"/> instance for mocking. </returns>
-        [Experimental("SCME0004")]
+        /// <returns> A new <see cref="global::BasicTypeSpec.Cat"/> instance for mocking. </returns>
+        [ExperimentalAttribute("SCME0004")]
         public static Cat Cat(string id = default, bool boolPart = default, int int32Part = default, long int64Part = default, float float32Part = default, double float64Part = default, decimal decimalPart = default, sbyte int8Part = default, byte uint8Part = default, IDictionary<string, string> dictionaryPart = default, IDictionary<string, ThingModel> dictionaryModelPart = default, IEnumerable<string> listPart = default, IEnumerable<ThingModel> listModelPart = default, IEnumerable<string> multipleListPart = default, FileBinaryContent profileImage = default, StringExtensibleEnum extensibleEnumPart = default, StringFixedEnum fixedEnumPart = default, IntExtensibleEnum intExtensibleEnumPart = default, IntFixedEnum intFixedEnumPart = default)
         {
             dictionaryPart ??= new ChangeTrackingDictionary<string, string>();
@@ -354,7 +354,7 @@ namespace BasicTypeSpec
 
         /// <summary> The StreamingItem. </summary>
         /// <param name="message"></param>
-        /// <returns> A new <see cref="BasicTypeSpec.StreamingItem"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.StreamingItem"/> instance for mocking. </returns>
         public static StreamingItem StreamingItem(string message = default)
         {
             return new StreamingItem(message, additionalBinaryDataProperties: null);
@@ -365,7 +365,7 @@ namespace BasicTypeSpec
         /// <param name="optionalId"></param>
         /// <param name="nullableId"></param>
         /// <param name="ids"></param>
-        /// <returns> A new <see cref="BasicTypeSpec.ResourceIdentifierModel"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.ResourceIdentifierModel"/> instance for mocking. </returns>
         public static ResourceIdentifierModel ResourceIdentifierModel(ResourceIdentifier id = default, ResourceIdentifier optionalId = default, ResourceIdentifier nullableId = default, IEnumerable<ResourceIdentifier> ids = default)
         {
             ids ??= new ChangeTrackingList<ResourceIdentifier>();
@@ -377,7 +377,7 @@ namespace BasicTypeSpec
         /// <param name="id"> The unique identifier of the plant. </param>
         /// <param name="height"> The height of the plant in centimeters. </param>
         /// <param name="age"> The age of the tree in years. </param>
-        /// <returns> A new <see cref="BasicTypeSpec.Tree"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.Tree"/> instance for mocking. </returns>
         public static Tree Tree(string id = default, int height = default, int age = default)
         {
             return new Tree("tree", id, height, additionalBinaryDataProperties: null, age);
@@ -390,7 +390,7 @@ namespace BasicTypeSpec
         /// <param name="species"> The species of plant. </param>
         /// <param name="id"> The unique identifier of the plant. </param>
         /// <param name="height"> The height of the plant in centimeters. </param>
-        /// <returns> A new <see cref="BasicTypeSpec.Plant"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::BasicTypeSpec.Plant"/> instance for mocking. </returns>
         public static Plant Plant(string species = default, string id = default, int height = default)
         {
             return new UnknownPlant(species, id, height, additionalBinaryDataProperties: null);

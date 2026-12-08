@@ -9,7 +9,7 @@ namespace Azure.Storage.Files.Shares.Models
 {
     internal partial class ListFilesAndDirectoriesSegmentResponse
     {
-        /// <summary> Initializes a new instance of <see cref="ListFilesAndDirectoriesSegmentResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListFilesAndDirectoriesSegmentResponse"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="shareName"> The share name. </param>
         /// <param name="directoryPath"> The directory path. </param>
@@ -26,7 +26,7 @@ namespace Azure.Storage.Files.Shares.Models
             NextMarker = nextMarker;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListFilesAndDirectoriesSegmentResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListFilesAndDirectoriesSegmentResponse"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="shareName"> The share name. </param>
         /// <param name="shareSnapshot"> The share snapshot. </param>

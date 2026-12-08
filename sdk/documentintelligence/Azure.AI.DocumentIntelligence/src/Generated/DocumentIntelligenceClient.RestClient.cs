@@ -34,31 +34,31 @@ namespace Azure.AI.DocumentIntelligence
             uri.AppendPath(modelId, true);
             uri.AppendPath(":analyze", false);
             uri.AppendQuery("api-version", _apiVersion, true);
-            if (pages != null)
+            if ((pages != null))
             {
                 uri.AppendQuery("pages", pages, true);
             }
-            if (locale != null)
+            if ((locale != null))
             {
                 uri.AppendQuery("locale", locale, true);
             }
-            if (stringIndexType != null)
+            if ((stringIndexType != null))
             {
                 uri.AppendQuery("stringIndexType", stringIndexType, true);
             }
-            if (features != null && !(features is ChangeTrackingList<DocumentAnalysisFeature> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((features != null) && !((features is ChangeTrackingList<DocumentAnalysisFeature> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("features", features, ",", escape: true);
             }
-            if (queryFields != null && !(queryFields is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((queryFields != null) && !((queryFields is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("queryFields", queryFields, ",", escape: true);
             }
-            if (outputContentFormat != null)
+            if ((outputContentFormat != null))
             {
                 uri.AppendQuery("outputContentFormat", outputContentFormat, true);
             }
-            if (output != null && !(output is ChangeTrackingList<AnalyzeOutputOption> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((output != null) && !((output is ChangeTrackingList<AnalyzeOutputOption> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("output", output, ",", escape: true);
             }
@@ -136,31 +136,31 @@ namespace Azure.AI.DocumentIntelligence
             uri.AppendPath(modelId, true);
             uri.AppendPath(":analyzeBatch", false);
             uri.AppendQuery("api-version", _apiVersion, true);
-            if (pages != null)
+            if ((pages != null))
             {
                 uri.AppendQuery("pages", pages, true);
             }
-            if (locale != null)
+            if ((locale != null))
             {
                 uri.AppendQuery("locale", locale, true);
             }
-            if (stringIndexType != null)
+            if ((stringIndexType != null))
             {
                 uri.AppendQuery("stringIndexType", stringIndexType, true);
             }
-            if (features != null && !(features is ChangeTrackingList<DocumentAnalysisFeature> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((features != null) && !((features is ChangeTrackingList<DocumentAnalysisFeature> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("features", features, ",", escape: true);
             }
-            if (queryFields != null && !(queryFields is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((queryFields != null) && !((queryFields is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("queryFields", queryFields, ",", escape: true);
             }
-            if (outputContentFormat != null)
+            if ((outputContentFormat != null))
             {
                 uri.AppendQuery("outputContentFormat", outputContentFormat, true);
             }
-            if (output != null && !(output is ChangeTrackingList<AnalyzeOutputOption> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((output != null) && !((output is ChangeTrackingList<AnalyzeOutputOption> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("output", output, ",", escape: true);
             }
@@ -254,15 +254,15 @@ namespace Azure.AI.DocumentIntelligence
             uri.AppendPath(classifierId, true);
             uri.AppendPath(":analyze", false);
             uri.AppendQuery("api-version", _apiVersion, true);
-            if (stringIndexType != null)
+            if ((stringIndexType != null))
             {
                 uri.AppendQuery("stringIndexType", stringIndexType, true);
             }
-            if (split != null)
+            if ((split != null))
             {
                 uri.AppendQuery("split", split, true);
             }
-            if (pages != null)
+            if ((pages != null))
             {
                 uri.AppendQuery("pages", pages, true);
             }

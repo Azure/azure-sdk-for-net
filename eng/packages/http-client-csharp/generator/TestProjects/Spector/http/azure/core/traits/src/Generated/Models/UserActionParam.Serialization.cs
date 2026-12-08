@@ -26,8 +26,8 @@ namespace Specs.Azure.Core.Traits
 
         string IPersistableModel<UserActionParam>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="userActionParam"> The <see cref="UserActionParam"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(UserActionParam userActionParam) => throw null;
+        /// <param name="userActionParam"> The <see cref="UserActionParam"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(UserActionParam userActionParam) => throw null;
 
         void IJsonModel<UserActionParam>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

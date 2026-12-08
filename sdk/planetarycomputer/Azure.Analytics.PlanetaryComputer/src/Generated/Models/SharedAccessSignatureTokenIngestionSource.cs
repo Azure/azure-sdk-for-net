@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Analytics.PlanetaryComputer
 {
     /// <summary> SAS Token ingestion source. </summary>
-    public partial class SharedAccessSignatureTokenIngestionSource : IngestionSource
+    public partial class SharedAccessSignatureTokenIngestionSource : PlanetaryComputer.IngestionSource
     {
         /// <summary> Initializes a new instance of <see cref="SharedAccessSignatureTokenIngestionSource"/>. </summary>
         /// <param name="connectionInfo"> SAS token connection information. </param>

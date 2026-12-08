@@ -16,7 +16,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="Group"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.Group"/>. </summary>
         /// <param name="groupId">
         /// Group identity. This is created from the value of the ADUGroup tag in the Iot
         /// Hub's device/module twin or $default for devices with no tag.
@@ -31,7 +31,7 @@ namespace Azure.IoT.DeviceUpdate
             Deployments = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="Group"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.Group"/>. </summary>
         /// <param name="groupId">
         /// Group identity. This is created from the value of the ADUGroup tag in the Iot
         /// Hub's device/module twin or $default for devices with no tag.

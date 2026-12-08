@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type._Enum.Extensible
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ExtensibleClientHostExtensions
     {
         public static IClientBuilder AddExtensibleClient(this IHostApplicationBuilder host, string sectionName) => throw null;

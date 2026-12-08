@@ -46,18 +46,18 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="ContainerNetworkPolicyParamType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerNetworkPolicyParamType?(string value) => value == null ? (ContainerNetworkPolicyParamType?)null : new ContainerNetworkPolicyParamType(value);
+        public static implicit operator ContainerNetworkPolicyParamType?(string value) => (value == null) ? ((ContainerNetworkPolicyParamType?)null) : new ContainerNetworkPolicyParamType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ContainerNetworkPolicyParamType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ContainerNetworkPolicyParamType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ContainerNetworkPolicyParamType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

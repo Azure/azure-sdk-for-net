@@ -16,7 +16,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="IngestionRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.IngestionRun"/>. </summary>
         /// <param name="id"> Run id. </param>
         /// <param name="operation"> Operation. </param>
         /// <param name="createdOn"> Creation time. </param>
@@ -27,7 +27,7 @@ namespace Azure.Analytics.PlanetaryComputer
             CreatedOn = createdOn;
         }
 
-        /// <summary> Initializes a new instance of <see cref="IngestionRun"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.IngestionRun"/>. </summary>
         /// <param name="id"> Run id. </param>
         /// <param name="parentRunId"> Run id which this run is associated to because it has been retried or rerun. </param>
         /// <param name="operation"> Operation. </param>

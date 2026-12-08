@@ -17,7 +17,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ModuleDef"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ModuleDef"/>. </summary>
         /// <param name="module"> Module. </param>
         /// <param name="name"> Name. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="module"/> or <paramref name="name"/> is null. </exception>
@@ -30,7 +30,7 @@ namespace Azure.Security.ConfidentialLedger.Models
             Name = name;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModuleDef"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ModuleDef"/>. </summary>
         /// <param name="module"> Module. </param>
         /// <param name="name"> Name. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

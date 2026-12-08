@@ -62,7 +62,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetDeploymentRequest(name, options);
+                using PipelineMessage message = this.CreateGetDeploymentRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -94,7 +94,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetDeploymentRequest(name, options);
+                using PipelineMessage message = this.CreateGetDeploymentRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -114,8 +114,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = GetDeployment(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AIProjectDeployment)result, result.GetRawResponse());
+            ClientResult result = this.GetDeployment(name, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AIProjectDeployment)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a deployed model. </summary>
@@ -128,8 +128,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = await GetDeploymentAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AIProjectDeployment)result, result.GetRawResponse());
+            ClientResult result = await this.GetDeploymentAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AIProjectDeployment)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -152,7 +152,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetDeploymentsCollectionResult(this, modelPublisher, modelName, deploymentType, options);
+                return new global::Azure.AI.Projects.AIProjectDeploymentsOperations.GetDeploymentsCollectionResult(this, modelPublisher, modelName, deploymentType, options);
             }
             catch (Exception e)
             {
@@ -181,7 +181,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetDeploymentsAsyncCollectionResult(this, modelPublisher, modelName, deploymentType, options);
+                return new global::Azure.AI.Projects.AIProjectDeploymentsOperations.GetDeploymentsAsyncCollectionResult(this, modelPublisher, modelName, deploymentType, options);
             }
             catch (Exception e)
             {
@@ -198,7 +198,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<AIProjectDeployment> GetDeployments(string modelPublisher = default, string modelName = default, AIProjectDeploymentType? deploymentType = default, CancellationToken cancellationToken = default)
         {
-            return new GetDeploymentsCollectionResultOfT(this, modelPublisher, modelName, deploymentType?.ToString(), cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.AIProjectDeploymentsOperations.GetDeploymentsCollectionResultOfT(this, modelPublisher, modelName, deploymentType?.ToString(), cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the deployed models available in the current project, optionally filtered by publisher, model name, or deployment type. </summary>
@@ -209,7 +209,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<AIProjectDeployment> GetDeploymentsAsync(string modelPublisher = default, string modelName = default, AIProjectDeploymentType? deploymentType = default, CancellationToken cancellationToken = default)
         {
-            return new GetDeploymentsAsyncCollectionResultOfT(this, modelPublisher, modelName, deploymentType?.ToString(), cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.AIProjectDeploymentsOperations.GetDeploymentsAsyncCollectionResultOfT(this, modelPublisher, modelName, deploymentType?.ToString(), cancellationToken.ToRequestOptions());
         }
     }
 }

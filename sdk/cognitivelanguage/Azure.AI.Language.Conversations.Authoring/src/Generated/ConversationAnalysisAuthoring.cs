@@ -58,7 +58,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             options ??= new ConversationAnalysisAuthoringClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -90,8 +90,8 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary> Initializes a new instance of ConversationAnalysisAuthoring from a <see cref="ConversationAnalysisAuthoringSettings"/>. </summary>
         /// <param name="settings"> The settings for ConversationAnalysisAuthoring. </param>
-        [Experimental("SCME0002")]
-        public ConversationAnalysisAuthoring(ConversationAnalysisAuthoringSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public ConversationAnalysisAuthoring(ConversationAnalysisAuthoringSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? ((HttpPipelinePolicy)new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader)) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -117,7 +117,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetProjects(int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetProjectsCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetProjectsCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -142,7 +142,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetProjectsAsync(int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetProjectsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetProjectsAsyncCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -159,7 +159,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ConversationAuthoringProjectMetadata> GetProjects(int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetProjectsCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetProjectsCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -176,7 +176,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ConversationAuthoringProjectMetadata> GetProjectsAsync(int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetProjectsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetProjectsAsyncCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -202,7 +202,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetSupportedLanguages(string projectKind, int? maxCount = default, int? skip = default, int? maxPageSize = default, RequestContext context = null)
         {
-            return new GetSupportedLanguagesCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetSupportedLanguagesCollectionResult(
                 this,
                 projectKind,
                 maxCount,
@@ -229,7 +229,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetSupportedLanguagesAsync(string projectKind, int? maxCount = default, int? skip = default, int? maxPageSize = default, RequestContext context = null)
         {
-            return new GetSupportedLanguagesAsyncCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetSupportedLanguagesAsyncCollectionResult(
                 this,
                 projectKind,
                 maxCount,
@@ -248,7 +248,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ConversationAuthoringSupportedLanguage> GetSupportedLanguages(ConversationAuthoringProjectKind projectKind, int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetSupportedLanguagesCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetSupportedLanguagesCollectionResultOfT(
                 this,
                 projectKind.ToString(),
                 maxCount,
@@ -267,7 +267,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ConversationAuthoringSupportedLanguage> GetSupportedLanguagesAsync(ConversationAuthoringProjectKind projectKind, int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetSupportedLanguagesAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetSupportedLanguagesAsyncCollectionResultOfT(
                 this,
                 projectKind.ToString(),
                 maxCount,
@@ -293,7 +293,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAssignedResourceDeployments(int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetAssignedResourceDeploymentsCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetAssignedResourceDeploymentsCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -318,7 +318,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAssignedResourceDeploymentsAsync(int? maxCount, int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetAssignedResourceDeploymentsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetAssignedResourceDeploymentsAsyncCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -335,7 +335,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ConversationAuthoringAssignedProjectDeploymentsMetadata> GetAssignedResourceDeployments(int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetAssignedResourceDeploymentsCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetAssignedResourceDeploymentsCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -352,7 +352,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ConversationAuthoringAssignedProjectDeploymentsMetadata> GetAssignedResourceDeploymentsAsync(int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetAssignedResourceDeploymentsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetAssignedResourceDeploymentsAsyncCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -379,7 +379,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetSupportedPrebuiltEntities(int? maxCount, int? skip, int? maxPageSize, string language, string multilingual, RequestContext context)
         {
-            return new GetSupportedPrebuiltEntitiesCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetSupportedPrebuiltEntitiesCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -408,7 +408,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetSupportedPrebuiltEntitiesAsync(int? maxCount, int? skip, int? maxPageSize, string language, string multilingual, RequestContext context)
         {
-            return new GetSupportedPrebuiltEntitiesAsyncCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetSupportedPrebuiltEntitiesAsyncCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -429,7 +429,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ConversationAuthoringPrebuiltEntity> GetSupportedPrebuiltEntities(int? maxCount = default, int? skip = default, int? maxPageSize = default, string language = default, string multilingual = default, CancellationToken cancellationToken = default)
         {
-            return new GetSupportedPrebuiltEntitiesCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetSupportedPrebuiltEntitiesCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -450,7 +450,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ConversationAuthoringPrebuiltEntity> GetSupportedPrebuiltEntitiesAsync(int? maxCount = default, int? skip = default, int? maxPageSize = default, string language = default, string multilingual = default, CancellationToken cancellationToken = default)
         {
-            return new GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -478,7 +478,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetTrainingConfigVersions(string projectKind, int? maxCount = default, int? skip = default, int? maxPageSize = default, RequestContext context = null)
         {
-            return new GetTrainingConfigVersionsCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainingConfigVersionsCollectionResult(
                 this,
                 projectKind,
                 maxCount,
@@ -505,7 +505,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetTrainingConfigVersionsAsync(string projectKind, int? maxCount = default, int? skip = default, int? maxPageSize = default, RequestContext context = null)
         {
-            return new GetTrainingConfigVersionsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainingConfigVersionsAsyncCollectionResult(
                 this,
                 projectKind,
                 maxCount,
@@ -524,7 +524,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ConversationAuthoringTrainingConfigVersion> GetTrainingConfigVersions(ConversationAuthoringProjectKind projectKind, int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetTrainingConfigVersionsCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainingConfigVersionsCollectionResultOfT(
                 this,
                 projectKind.ToString(),
                 maxCount,
@@ -543,7 +543,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ConversationAuthoringTrainingConfigVersion> GetTrainingConfigVersionsAsync(ConversationAuthoringProjectKind projectKind, int? maxCount = default, int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetTrainingConfigVersionsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainingConfigVersionsAsyncCollectionResultOfT(
                 this,
                 projectKind.ToString(),
                 maxCount,
@@ -574,7 +574,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainedModelsCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainedModelsCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -605,7 +605,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainedModelsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainedModelsAsyncCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -628,7 +628,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainedModelsCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainedModelsCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -651,7 +651,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainedModelsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainedModelsAsyncCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -682,7 +682,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainingJobsCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainingJobsCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -713,7 +713,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainingJobsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainingJobsAsyncCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -736,7 +736,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainingJobsCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainingJobsCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -759,7 +759,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetTrainingJobsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetTrainingJobsAsyncCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -790,7 +790,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentResourcesCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetDeploymentResourcesCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -821,7 +821,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentResourcesAsyncCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetDeploymentResourcesAsyncCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -844,7 +844,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentResourcesCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetDeploymentResourcesCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -867,7 +867,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentResourcesAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetDeploymentResourcesAsyncCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -898,7 +898,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentsCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetDeploymentsCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -929,7 +929,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetDeploymentsAsyncCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -952,7 +952,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentsCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetDeploymentsCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -975,7 +975,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetDeploymentsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetDeploymentsAsyncCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -1006,7 +1006,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetExportedModelsCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetExportedModelsCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -1037,7 +1037,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetExportedModelsAsyncCollectionResult(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetExportedModelsAsyncCollectionResult(
                 this,
                 projectName,
                 maxCount,
@@ -1060,7 +1060,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetExportedModelsCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetExportedModelsCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -1083,7 +1083,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetExportedModelsAsyncCollectionResultOfT(
+            return new global::Azure.AI.Language.Conversations.Authoring.ConversationAnalysisAuthoring.GetExportedModelsAsyncCollectionResultOfT(
                 this,
                 projectName,
                 maxCount,
@@ -1096,25 +1096,25 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <summary> Initializes a new instance of ConversationAuthoringProject. </summary>
         public virtual ConversationAuthoringProject GetConversationAuthoringProjectClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringProject) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringProject, new ConversationAuthoringProject(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringProject;
+            return (Volatile.Read(ref _cachedConversationAuthoringProject) ?? (Interlocked.CompareExchange(ref _cachedConversationAuthoringProject, new ConversationAuthoringProject(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringProject));
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringDeployment. </summary>
         public virtual ConversationAuthoringDeployment GetConversationAuthoringDeploymentClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringDeployment) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringDeployment, new ConversationAuthoringDeployment(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringDeployment;
+            return (Volatile.Read(ref _cachedConversationAuthoringDeployment) ?? (Interlocked.CompareExchange(ref _cachedConversationAuthoringDeployment, new ConversationAuthoringDeployment(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringDeployment));
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringExportedModel. </summary>
         public virtual ConversationAuthoringExportedModel GetConversationAuthoringExportedModelClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringExportedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringExportedModel, new ConversationAuthoringExportedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringExportedModel;
+            return (Volatile.Read(ref _cachedConversationAuthoringExportedModel) ?? (Interlocked.CompareExchange(ref _cachedConversationAuthoringExportedModel, new ConversationAuthoringExportedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringExportedModel));
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringTrainedModel. </summary>
         public virtual ConversationAuthoringTrainedModel GetConversationAuthoringTrainedModelClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringTrainedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringTrainedModel, new ConversationAuthoringTrainedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringTrainedModel;
+            return (Volatile.Read(ref _cachedConversationAuthoringTrainedModel) ?? (Interlocked.CompareExchange(ref _cachedConversationAuthoringTrainedModel, new ConversationAuthoringTrainedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringTrainedModel));
         }
     }
 }

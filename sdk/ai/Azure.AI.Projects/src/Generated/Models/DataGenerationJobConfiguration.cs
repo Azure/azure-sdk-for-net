@@ -9,7 +9,7 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// Configuration for managing data generation jobs.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="SimpleQnADataGenerationJobConfiguration"/>, <see cref="SimulationSeedDataGenerationJobConfiguration"/>, <see cref="ToolUseFineTuningDataGenerationJobConfiguration"/>, and <see cref="TracesDataGenerationJobConfiguration"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.SimpleQnADataGenerationJobConfiguration"/>, <see cref="Azure.AI.Projects.SimulationSeedDataGenerationJobConfiguration"/>, <see cref="Azure.AI.Projects.ToolUseFineTuningDataGenerationJobConfiguration"/>, and <see cref="Azure.AI.Projects.TracesDataGenerationJobConfiguration"/>.
     /// </summary>
     public abstract partial class DataGenerationJobConfiguration
     {

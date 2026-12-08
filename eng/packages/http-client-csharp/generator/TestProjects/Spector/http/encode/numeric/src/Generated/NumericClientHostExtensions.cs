@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Encode.Numeric
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class NumericClientHostExtensions
     {
         public static IClientBuilder AddNumericClient(this IHostApplicationBuilder host, string sectionName) => throw null;

@@ -13,19 +13,19 @@ using System.Text.Json;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Tests Notification rule model. </summary>
-    public partial class TestsNotificationRule : NotificationRule, IJsonModel<TestsNotificationRule>
+    public partial class TestsNotificationRule : LoadTesting.NotificationRule, IJsonModel<TestsNotificationRule>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override NotificationRule PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestsNotificationRule>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TestsNotificationRule>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTestsNotificationRule(document.RootElement, options);
+                        return TestsNotificationRule.DeserializeTestsNotificationRule(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(TestsNotificationRule)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestsNotificationRule>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TestsNotificationRule>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Developer.LoadTesting
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TestsNotificationRule>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TestsNotificationRule>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TestsNotificationRule IPersistableModel<TestsNotificationRule>.Create(BinaryData data, ModelReaderWriterOptions options) => (TestsNotificationRule)PersistableModelCreateCore(data, options);
+        TestsNotificationRule IPersistableModel<TestsNotificationRule>.Create(BinaryData data, ModelReaderWriterOptions options) => ((TestsNotificationRule)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TestsNotificationRule>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Developer.LoadTesting
         void IJsonModel<TestsNotificationRule>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestsNotificationRule>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TestsNotificationRule>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TestsNotificationRule)} does not support writing '{format}' format.");
             }
@@ -80,7 +80,7 @@ namespace Azure.Developer.LoadTesting
                 writer.WriteStartArray();
                 foreach (string item in TestIds)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -94,33 +94,33 @@ namespace Azure.Developer.LoadTesting
             foreach (var item in EventFilters)
             {
                 writer.WritePropertyName(item.Key);
-                writer.WriteObjectValue(item.Value, options);
+                writer.WriteObjectValue<TestsNotificationEventFilter>(item.Value, options);
             }
             writer.WriteEndObject();
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TestsNotificationRule IJsonModel<TestsNotificationRule>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (TestsNotificationRule)JsonModelCreateCore(ref reader, options);
+        TestsNotificationRule IJsonModel<TestsNotificationRule>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((TestsNotificationRule)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override NotificationRule JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestsNotificationRule>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TestsNotificationRule>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TestsNotificationRule)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTestsNotificationRule(document.RootElement, options);
+            return TestsNotificationRule.DeserializeTestsNotificationRule(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TestsNotificationRule DeserializeTestsNotificationRule(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -152,7 +152,7 @@ namespace Azure.Developer.LoadTesting
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -171,7 +171,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("createdDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -185,7 +185,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("lastModifiedDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -199,14 +199,14 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("testIds"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -228,7 +228,7 @@ namespace Azure.Developer.LoadTesting
                     eventFilters = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -236,15 +236,15 @@ namespace Azure.Developer.LoadTesting
             return new TestsNotificationRule(
                 notificationRuleId,
                 displayName,
-                actionGroupIds ?? new ChangeTrackingList<string>(),
+                (actionGroupIds ?? new ChangeTrackingList<string>()),
                 scope,
                 createdOn,
                 createdBy,
                 lastModifiedOn,
                 lastModifiedBy,
                 additionalBinaryDataProperties,
-                testIds ?? new ChangeTrackingList<string>(),
-                eventFilters ?? new ChangeTrackingDictionary<string, TestsNotificationEventFilter>());
+                (testIds ?? new ChangeTrackingList<string>()),
+                (eventFilters ?? new ChangeTrackingDictionary<string, TestsNotificationEventFilter>()));
         }
     }
 }

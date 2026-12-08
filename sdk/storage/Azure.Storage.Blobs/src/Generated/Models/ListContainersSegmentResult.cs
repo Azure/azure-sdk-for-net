@@ -13,7 +13,7 @@ namespace Azure.Storage.Blobs.Models
     /// <summary> The result of the List Containers API. </summary>
     internal partial class ListContainersSegmentResult
     {
-        /// <summary> Initializes a new instance of <see cref="ListContainersSegmentResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListContainersSegmentResult"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="containerItems"> The list of containers. </param>
         internal ListContainersSegmentResult(string serviceEndpoint, IEnumerable<ContainerItemInternal> containerItems)
@@ -22,7 +22,7 @@ namespace Azure.Storage.Blobs.Models
             ContainerItems = containerItems.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListContainersSegmentResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListContainersSegmentResult"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="prefix"> The prefix of the containers. </param>
         /// <param name="marker"> An opaque string value that identifies the portion of the result set returned with this operation. </param>

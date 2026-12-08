@@ -27,8 +27,8 @@ namespace _Type.Property.AdditionalProperties
 
         string IPersistableModel<MultipleSpreadRecord>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="multipleSpreadRecord"> The <see cref="MultipleSpreadRecord"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(MultipleSpreadRecord multipleSpreadRecord) => throw null;
+        /// <param name="multipleSpreadRecord"> The <see cref="global::_Type.Property.AdditionalProperties.MultipleSpreadRecord"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(MultipleSpreadRecord multipleSpreadRecord) => throw null;
 
         public static explicit operator MultipleSpreadRecord(Response response) => throw null;
 

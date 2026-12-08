@@ -25,8 +25,8 @@ namespace _Type.Property.Optional
 
         string IPersistableModel<DurationProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="durationProperty"> The <see cref="DurationProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(DurationProperty durationProperty) => throw null;
+        /// <param name="durationProperty"> The <see cref="Optional.DurationProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(DurationProperty durationProperty) => throw null;
 
         public static explicit operator DurationProperty(Response response) => throw null;
 

@@ -13,7 +13,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Base type for data change detection policies.
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="HighWaterMarkChangeDetectionPolicy"/> and <see cref="SqlIntegratedChangeTrackingPolicy"/>.
+    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.HighWaterMarkChangeDetectionPolicy"/> and <see cref="Azure.Search.Documents.Indexes.Models.SqlIntegratedChangeTrackingPolicy"/>.
     /// </summary>
     public partial class DataChangeDetectionPolicy
     {

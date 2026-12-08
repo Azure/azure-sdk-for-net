@@ -25,8 +25,8 @@ namespace Encode.Numeric._Property
 
         string IPersistableModel<Uint32AsStringProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="uint32AsStringProperty"> The <see cref="Uint32AsStringProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Uint32AsStringProperty uint32AsStringProperty) => throw null;
+        /// <param name="uint32AsStringProperty"> The <see cref="_Property.Uint32AsStringProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Uint32AsStringProperty uint32AsStringProperty) => throw null;
 
         public static explicit operator Uint32AsStringProperty(Response response) => throw null;
 

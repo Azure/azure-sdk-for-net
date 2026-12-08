@@ -17,13 +17,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AtlasClassifications"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasClassifications"/>. </summary>
         internal AtlasClassifications()
         {
             List = new ChangeTrackingList<BinaryData>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AtlasClassifications"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasClassifications"/>. </summary>
         /// <param name="list"> An array of objects. </param>
         /// <param name="pageSize"> The size of the page. </param>
         /// <param name="sortBy"> The sorted by field. </param>

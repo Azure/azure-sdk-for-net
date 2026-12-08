@@ -11,7 +11,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> A memory item containing a summary extracted from conversations. </summary>
-    public partial class ChatSummaryMemoryItem : MemoryItem, IJsonModel<ChatSummaryMemoryItem>
+    public partial class ChatSummaryMemoryItem : Memory.MemoryItem, IJsonModel<ChatSummaryMemoryItem>
     {
         /// <summary> Initializes a new instance of <see cref="ChatSummaryMemoryItem"/> for deserialization. </summary>
         internal ChatSummaryMemoryItem()
@@ -22,13 +22,13 @@ namespace Azure.AI.Projects.Memory
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override MemoryItem PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ChatSummaryMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ChatSummaryMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeChatSummaryMemoryItem(document.RootElement, options);
+                        return ChatSummaryMemoryItem.DeserializeChatSummaryMemoryItem(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ChatSummaryMemoryItem)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Memory
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ChatSummaryMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ChatSummaryMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -49,11 +49,11 @@ namespace Azure.AI.Projects.Memory
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ChatSummaryMemoryItem>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ChatSummaryMemoryItem>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ChatSummaryMemoryItem IPersistableModel<ChatSummaryMemoryItem>.Create(BinaryData data, ModelReaderWriterOptions options) => (ChatSummaryMemoryItem)PersistableModelCreateCore(data, options);
+        ChatSummaryMemoryItem IPersistableModel<ChatSummaryMemoryItem>.Create(BinaryData data, ModelReaderWriterOptions options) => ((ChatSummaryMemoryItem)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ChatSummaryMemoryItem>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Memory
         void IJsonModel<ChatSummaryMemoryItem>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -71,8 +71,8 @@ namespace Azure.AI.Projects.Memory
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ChatSummaryMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ChatSummaryMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ChatSummaryMemoryItem)} does not support writing '{format}' format.");
             }
@@ -81,26 +81,26 @@ namespace Azure.AI.Projects.Memory
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ChatSummaryMemoryItem IJsonModel<ChatSummaryMemoryItem>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ChatSummaryMemoryItem)JsonModelCreateCore(ref reader, options);
+        ChatSummaryMemoryItem IJsonModel<ChatSummaryMemoryItem>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((ChatSummaryMemoryItem)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override MemoryItem JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ChatSummaryMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ChatSummaryMemoryItem>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ChatSummaryMemoryItem)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeChatSummaryMemoryItem(document.RootElement, options);
+            return ChatSummaryMemoryItem.DeserializeChatSummaryMemoryItem(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ChatSummaryMemoryItem DeserializeChatSummaryMemoryItem(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -137,7 +137,7 @@ namespace Azure.AI.Projects.Memory
                     kind = new MemoryItemKind(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

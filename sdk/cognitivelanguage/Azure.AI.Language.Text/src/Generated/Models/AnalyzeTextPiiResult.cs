@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Language.Text
 {
     /// <summary> Contains the analyze text PIIEntityRecognition LRO task. </summary>
-    public partial class AnalyzeTextPiiResult : AnalyzeTextResult
+    public partial class AnalyzeTextPiiResult : Text.AnalyzeTextResult
     {
         /// <summary> Initializes a new instance of <see cref="AnalyzeTextPiiResult"/>. </summary>
         /// <param name="results"> The list of pii results. </param>

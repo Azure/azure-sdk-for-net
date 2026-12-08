@@ -27,8 +27,8 @@ namespace Payload.JsonMergePatch
 
         string IPersistableModel<Resource>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="resource"> The <see cref="Resource"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Resource resource) => throw null;
+        /// <param name="resource"> The <see cref="JsonMergePatch.Resource"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Resource resource) => throw null;
 
         public static explicit operator Resource(Response response) => throw null;
 

@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// A skill source included in a toolbox.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ToolboxSkillReference"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.ToolboxSkillReference"/>.
     /// </summary>
     public abstract partial class ToolboxSkill
     {

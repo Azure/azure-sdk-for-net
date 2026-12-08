@@ -14,19 +14,19 @@ using Azure.Monitor.Query.Logs;
 namespace Azure.Monitor.Query.Logs.Models
 {
     /// <summary> Contains the tables, columns &amp; rows resulting from a query. </summary>
-    public partial class LogsBatchQueryResult : LogsQueryResult, IJsonModel<LogsBatchQueryResult>
+    public partial class LogsBatchQueryResult : Models.LogsQueryResult, IJsonModel<LogsBatchQueryResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override LogsQueryResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogsBatchQueryResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<LogsBatchQueryResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeLogsBatchQueryResult(document.RootElement, options);
+                        return LogsBatchQueryResult.DeserializeLogsBatchQueryResult(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(LogsBatchQueryResult)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Monitor.Query.Logs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogsBatchQueryResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<LogsBatchQueryResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Monitor.Query.Logs.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<LogsBatchQueryResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<LogsBatchQueryResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LogsBatchQueryResult IPersistableModel<LogsBatchQueryResult>.Create(BinaryData data, ModelReaderWriterOptions options) => (LogsBatchQueryResult)PersistableModelCreateCore(data, options);
+        LogsBatchQueryResult IPersistableModel<LogsBatchQueryResult>.Create(BinaryData data, ModelReaderWriterOptions options) => ((LogsBatchQueryResult)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<LogsBatchQueryResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.Monitor.Query.Logs.Models
         void IJsonModel<LogsBatchQueryResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,8 +69,8 @@ namespace Azure.Monitor.Query.Logs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogsBatchQueryResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<LogsBatchQueryResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(LogsBatchQueryResult)} does not support writing '{format}' format.");
             }
@@ -81,7 +81,7 @@ namespace Azure.Monitor.Query.Logs.Models
                 writer.WriteStartArray();
                 foreach (LogsTable item in Tables)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<LogsTable>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -92,7 +92,7 @@ namespace Azure.Monitor.Query.Logs.Models
                 foreach (var item in Statistics)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -115,7 +115,7 @@ namespace Azure.Monitor.Query.Logs.Models
                 foreach (var item in Render)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -135,26 +135,26 @@ namespace Azure.Monitor.Query.Logs.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LogsBatchQueryResult IJsonModel<LogsBatchQueryResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (LogsBatchQueryResult)JsonModelCreateCore(ref reader, options);
+        LogsBatchQueryResult IJsonModel<LogsBatchQueryResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((LogsBatchQueryResult)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override LogsQueryResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogsBatchQueryResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<LogsBatchQueryResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(LogsBatchQueryResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeLogsBatchQueryResult(document.RootElement, options);
+            return LogsBatchQueryResult.DeserializeLogsBatchQueryResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static LogsBatchQueryResult DeserializeLogsBatchQueryResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -195,7 +195,7 @@ namespace Azure.Monitor.Query.Logs.Models
                 }
                 if (prop.NameEquals("tables"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -209,14 +209,14 @@ namespace Azure.Monitor.Query.Logs.Models
                 }
                 if (prop.NameEquals("statistics"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -230,14 +230,14 @@ namespace Azure.Monitor.Query.Logs.Models
                 }
                 if (prop.NameEquals("render"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -249,20 +249,20 @@ namespace Azure.Monitor.Query.Logs.Models
                     render = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new LogsBatchQueryResult(
-                allTables ?? new ChangeTrackingList<LogsTable>(),
+                (allTables ?? new ChangeTrackingList<LogsTable>()),
                 error,
                 statistics,
                 visualization,
                 additionalBinaryDataProperties,
-                tables ?? new ChangeTrackingList<LogsTable>(),
-                statistics0 ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                render ?? new ChangeTrackingDictionary<string, BinaryData>());
+                (tables ?? new ChangeTrackingList<LogsTable>()),
+                (statistics0 ?? new ChangeTrackingDictionary<string, BinaryData>()),
+                (render ?? new ChangeTrackingDictionary<string, BinaryData>()));
         }
     }
 }

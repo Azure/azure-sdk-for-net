@@ -45,7 +45,7 @@ namespace Azure.Analytics.OnlineExperimentation
 
         /// <summary>
         /// The metric definition, which determines how the metric value is calculated from event data.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="OnlineExperimentation.AverageMetricDefinition"/>, <see cref="OnlineExperimentation.EventCountMetricDefinition"/>, <see cref="OnlineExperimentation.EventRateMetricDefinition"/>, <see cref="OnlineExperimentation.PercentileMetricDefinition"/>, <see cref="OnlineExperimentation.SumMetricDefinition"/>, <see cref="OnlineExperimentation.UserCountMetricDefinition"/>, and <see cref="OnlineExperimentation.UserRateMetricDefinition"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.OnlineExperimentation.AverageMetricDefinition"/>, <see cref="Azure.Analytics.OnlineExperimentation.EventCountMetricDefinition"/>, <see cref="Azure.Analytics.OnlineExperimentation.EventRateMetricDefinition"/>, <see cref="Azure.Analytics.OnlineExperimentation.PercentileMetricDefinition"/>, <see cref="Azure.Analytics.OnlineExperimentation.SumMetricDefinition"/>, <see cref="Azure.Analytics.OnlineExperimentation.UserCountMetricDefinition"/>, and <see cref="Azure.Analytics.OnlineExperimentation.UserRateMetricDefinition"/>.
         /// </summary>
         /// <param name="type"> Discriminator property for ExperimentMetricDefinition. </param>
         /// <returns> A new <see cref="OnlineExperimentation.ExperimentMetricDefinition"/> instance for mocking. </returns>

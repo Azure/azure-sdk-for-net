@@ -13,14 +13,14 @@ namespace Azure.Storage.Queues.Models
     /// <summary> The response of peek messages. </summary>
     internal partial class PeekedMessages
     {
-        /// <summary> Initializes a new instance of <see cref="PeekedMessages"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PeekedMessages"/>. </summary>
         /// <param name="items"> The list of peeked messages. </param>
         internal PeekedMessages(IEnumerable<PeekedMessage> items)
         {
             Items = items.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PeekedMessages"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PeekedMessages"/>. </summary>
         /// <param name="items"> The list of peeked messages. </param>
         internal PeekedMessages(IList<PeekedMessage> items)
         {

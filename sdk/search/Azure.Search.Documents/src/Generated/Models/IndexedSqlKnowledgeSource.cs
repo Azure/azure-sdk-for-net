@@ -13,7 +13,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> Configuration for indexed SQL knowledge source. </summary>
-    public partial class IndexedSqlKnowledgeSource : KnowledgeSource
+    public partial class IndexedSqlKnowledgeSource : Models.KnowledgeSource
     {
         /// <summary> Initializes a new instance of <see cref="IndexedSqlKnowledgeSource"/>. </summary>
         /// <param name="name"> The name of the knowledge source. </param>

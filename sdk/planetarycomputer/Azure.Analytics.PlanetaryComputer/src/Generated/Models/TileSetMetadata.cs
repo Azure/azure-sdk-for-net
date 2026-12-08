@@ -16,14 +16,14 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TileSetMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TileSetMetadata"/>. </summary>
         internal TileSetMetadata()
         {
             Links = new ChangeTrackingList<TileSetLink>();
             TileMatrixSetLimits = new ChangeTrackingList<TileMatrixSetLimitsEntry>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TileSetMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TileSetMetadata"/>. </summary>
         /// <param name="title"> Human-readable title of the tileset. </param>
         /// <param name="dataType"> Type of data in the tiles. </param>
         /// <param name="crs"> Coordinate reference system identifier. </param>

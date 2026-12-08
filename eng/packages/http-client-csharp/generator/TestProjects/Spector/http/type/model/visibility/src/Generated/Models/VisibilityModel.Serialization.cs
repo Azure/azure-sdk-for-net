@@ -25,8 +25,8 @@ namespace _Type.Model.Visibility
 
         string IPersistableModel<VisibilityModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="visibilityModel"> The <see cref="VisibilityModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(VisibilityModel visibilityModel) => throw null;
+        /// <param name="visibilityModel"> The <see cref="Visibility.VisibilityModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(VisibilityModel visibilityModel) => throw null;
 
         public static explicit operator VisibilityModel(Response response) => throw null;
 

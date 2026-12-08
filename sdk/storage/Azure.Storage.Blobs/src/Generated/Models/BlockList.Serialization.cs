@@ -24,23 +24,23 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BlockList PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlockList>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlockList>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeBlockList(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return Models.BlockList.DeserializeBlockList(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(BlockList)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.BlockList)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlockList>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlockList>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -48,42 +48,42 @@ namespace Azure.Storage.Blobs.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "BlockList");
+                            this.WriteXml(writer, options, "BlockList");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
-                    throw new FormatException($"The model {nameof(BlockList)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Models.BlockList)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BlockList>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BlockList>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BlockList IPersistableModel<BlockList>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        BlockList IPersistableModel<BlockList>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<BlockList>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlockList"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Models.BlockList"/> from. </param>
         public static explicit operator BlockList(Response response)
         {
             using Stream stream = response.ContentStream;
-            if (stream == null)
+            if ((stream == null))
             {
                 return default;
             }
 
-            return DeserializeBlockList(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+            return Models.BlockList.DeserializeBlockList(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -91,14 +91,14 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -108,30 +108,30 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlockList>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<BlockList>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
-                throw new FormatException($"The model {nameof(BlockList)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Models.BlockList)} does not support writing '{format}' format.");
             }
 
-            if (CommittedBlocks != null && Optional.IsCollectionDefined(CommittedBlocks))
+            if (((CommittedBlocks != null) && Optional.IsCollectionDefined(CommittedBlocks)))
             {
                 writer.WriteStartElement("CommittedBlocks");
                 foreach (BlobBlock item in CommittedBlocks)
                 {
                     writer.WriteStartElement("Block");
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<BlobBlock>(item, options);
                     writer.WriteEndElement();
                 }
                 writer.WriteEndElement();
             }
-            if (UncommittedBlocks != null && Optional.IsCollectionDefined(UncommittedBlocks))
+            if (((UncommittedBlocks != null) && Optional.IsCollectionDefined(UncommittedBlocks)))
             {
                 writer.WriteStartElement("UncommittedBlocks");
                 foreach (BlobBlock item in UncommittedBlocks)
                 {
                     writer.WriteStartElement("Block");
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<BlobBlock>(item, options);
                     writer.WriteEndElement();
                 }
                 writer.WriteEndElement();
@@ -142,7 +142,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static BlockList DeserializeBlockList(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -153,7 +153,7 @@ namespace Azure.Storage.Blobs.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "CommittedBlocks")
+                if ((localName == "CommittedBlocks"))
                 {
                     List<BlobBlock> array = new List<BlobBlock>();
                     foreach (var e in child.Elements("Block"))
@@ -163,7 +163,7 @@ namespace Azure.Storage.Blobs.Models
                     committedBlocks = array;
                     continue;
                 }
-                if (localName == "UncommittedBlocks")
+                if ((localName == "UncommittedBlocks"))
                 {
                     List<BlobBlock> array = new List<BlobBlock>();
                     foreach (var e in child.Elements("Block"))
@@ -174,11 +174,11 @@ namespace Azure.Storage.Blobs.Models
                     continue;
                 }
             }
-            return new BlockList(committedBlocks ?? new ChangeTrackingList<BlobBlock>(), uncommittedBlocks ?? new ChangeTrackingList<BlobBlock>());
+            return new BlockList((committedBlocks ?? new ChangeTrackingList<BlobBlock>()), (uncommittedBlocks ?? new ChangeTrackingList<BlobBlock>()));
         }
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

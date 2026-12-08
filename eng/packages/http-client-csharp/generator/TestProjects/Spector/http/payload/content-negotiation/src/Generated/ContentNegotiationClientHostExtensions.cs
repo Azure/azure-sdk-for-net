@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Payload.ContentNegotiation
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ContentNegotiationClientHostExtensions
     {
         public static IClientBuilder AddContentNegotiationClient(this IHostApplicationBuilder host, string sectionName) => throw null;

@@ -16,13 +16,13 @@ namespace Azure.Storage.Files.DataLake.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="FileSystemList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.FileSystemList"/>. </summary>
         internal FileSystemList()
         {
             Filesystems = new ChangeTrackingList<FileSystemItem>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="FileSystemList"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.FileSystemList"/>. </summary>
         /// <param name="filesystems"> The list of filesystems. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal FileSystemList(IList<FileSystemItem> filesystems, IDictionary<string, BinaryData> additionalBinaryDataProperties)

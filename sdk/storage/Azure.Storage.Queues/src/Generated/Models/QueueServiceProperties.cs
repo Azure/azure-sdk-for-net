@@ -12,7 +12,7 @@ namespace Azure.Storage.Queues.Models
     /// <summary> The service properties. </summary>
     public partial class QueueServiceProperties
     {
-        /// <summary> Initializes a new instance of <see cref="QueueServiceProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.QueueServiceProperties"/>. </summary>
         /// <param name="logging"> The logging properties. </param>
         /// <param name="hourMetrics"> The hour metrics properties. </param>
         /// <param name="minuteMetrics"> The minute metrics properties. </param>

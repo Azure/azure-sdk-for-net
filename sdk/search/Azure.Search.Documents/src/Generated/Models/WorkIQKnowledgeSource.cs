@@ -13,7 +13,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> Configuration for WorkIQ knowledge source. </summary>
-    public partial class WorkIQKnowledgeSource : KnowledgeSource
+    public partial class WorkIQKnowledgeSource : Models.KnowledgeSource
     {
         /// <summary> Initializes a new instance of <see cref="WorkIQKnowledgeSource"/>. </summary>
         /// <param name="name"> The name of the knowledge source. </param>

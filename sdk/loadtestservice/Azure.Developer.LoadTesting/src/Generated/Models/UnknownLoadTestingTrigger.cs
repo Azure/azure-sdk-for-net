@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace Azure.Developer.LoadTesting
 {
-    internal partial class UnknownLoadTestingTrigger : LoadTestingTrigger
+    internal partial class UnknownLoadTestingTrigger : LoadTesting.LoadTestingTrigger
     {
         /// <summary> Initializes a new instance of <see cref="UnknownLoadTestingTrigger"/>. </summary>
         /// <param name="triggerId"> The unique identifier of the trigger. </param>
@@ -24,7 +24,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
         /// <param name="lastModifiedBy"> The user that last modified. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownLoadTestingTrigger(string triggerId, string displayName, string description, TriggerType kind, TriggerState? state, StateDetails stateDetails, DateTimeOffset? createdOn, string createdBy, DateTimeOffset? lastModifiedOn, string lastModifiedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(triggerId, displayName, description, kind != default ? kind : "unknown", state, stateDetails, createdOn, createdBy, lastModifiedOn, lastModifiedBy, additionalBinaryDataProperties)
+        internal UnknownLoadTestingTrigger(string triggerId, string displayName, string description, TriggerType kind, TriggerState? state, StateDetails stateDetails, DateTimeOffset? createdOn, string createdBy, DateTimeOffset? lastModifiedOn, string lastModifiedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(triggerId, displayName, description, (kind != default) ? kind : "unknown", state, stateDetails, createdOn, createdBy, lastModifiedOn, lastModifiedBy, additionalBinaryDataProperties)
         {
         }
     }

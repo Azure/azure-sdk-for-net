@@ -14,7 +14,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ProjectsAgentRecord"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.ProjectsAgentRecord"/>. </summary>
         /// <param name="id"> The unique identifier of the agent. </param>
         /// <param name="name"> The name of the agent. </param>
         /// <param name="versions"> The latest version of the agent. </param>
@@ -25,7 +25,7 @@ namespace Azure.AI.Projects.Agents
             Versions = versions;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ProjectsAgentRecord"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.ProjectsAgentRecord"/>. </summary>
         /// <param name="object"> The object type, which is always 'agent'. </param>
         /// <param name="id"> The unique identifier of the agent. </param>
         /// <param name="name"> The name of the agent. </param>
@@ -42,7 +42,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal ProjectsAgentRecord(string @object, string id, string name, AgentState state, AgentState configurationState, AgentStateSource? stateSource, AgentObjectVersions versions, AgentEndpointConfiguration agentEndpoint, DigitalWorkerType? digitalWorkerType, AgentIdentity instanceIdentity, AgentIdentity blueprint, AgentBlueprintReference blueprintReference, AgentCard agentCard, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Object = @object;
+            this.Object = @object;
             Id = id;
             Name = name;
             State = state;
@@ -77,7 +77,7 @@ namespace Azure.AI.Projects.Agents
         public AgentEndpointConfiguration AgentEndpoint { get; }
 
         /// <summary> (Preview) The type of digital worker (previously known as `autopilot`). If omitted, it is not a digital worker. </summary>
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         public DigitalWorkerType? DigitalWorkerType { get; }
 
         /// <summary> The instance identity of the agent. </summary>

@@ -13,7 +13,7 @@ namespace Azure.AI.Extensions.OpenAI
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentReference"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="OpenAI.AgentReference"/>. </summary>
         /// <param name="type"></param>
         /// <param name="name"> The name of the agent. </param>
         /// <param name="version"> The version identifier of the agent. </param>

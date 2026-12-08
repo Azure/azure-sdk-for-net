@@ -16,7 +16,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DeletedStateStore"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Storage.DeletedStateStore"/>. </summary>
         /// <param name="name"> The logical state-store name. </param>
         /// <param name="deleted"> Whether the state store was deleted. </param>
         internal DeletedStateStore(string name, bool deleted)
@@ -25,7 +25,7 @@ namespace Azure.AI.AgentServer.Core.Storage
             Deleted = deleted;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DeletedStateStore"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Storage.DeletedStateStore"/>. </summary>
         /// <param name="id"> The server-assigned identifier when the state store existed. </param>
         /// <param name="object"> The wire object type. </param>
         /// <param name="name"> The logical state-store name. </param>
@@ -34,7 +34,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         internal DeletedStateStore(string id, string @object, string name, bool deleted, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Name = name;
             Deleted = deleted;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

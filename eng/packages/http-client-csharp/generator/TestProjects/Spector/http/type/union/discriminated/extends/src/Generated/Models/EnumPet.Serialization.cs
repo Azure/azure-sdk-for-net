@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Union.Discriminated.Extends._EnumDiscriminator
 {
-    [PersistableModelProxy(typeof(UnknownEnumPet))]
+    [PersistableModelProxyAttribute(typeof(UnknownEnumPet))]
     public abstract partial class EnumPet : IJsonModel<EnumPet>
     {
         internal EnumPet() => throw null;
@@ -28,8 +28,8 @@ namespace _Type.Union.Discriminated.Extends._EnumDiscriminator
 
         string IPersistableModel<EnumPet>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="enumPet"> The <see cref="EnumPet"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(EnumPet enumPet) => throw null;
+        /// <param name="enumPet"> The <see cref="_EnumDiscriminator.EnumPet"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(EnumPet enumPet) => throw null;
 
         public static explicit operator EnumPet(Response response) => throw null;
 

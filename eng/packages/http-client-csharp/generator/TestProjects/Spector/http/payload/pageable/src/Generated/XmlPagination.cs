@@ -21,19 +21,19 @@ namespace Payload.Pageable._XmlPagination
 
         public virtual HttpPipeline Pipeline => throw null;
 
-        public virtual Pageable<BinaryData> GetWithContinuation(string marker, RequestContext context) => throw null;
+        public virtual global::Azure.Pageable<BinaryData> GetWithContinuation(string marker, RequestContext context) => throw null;
 
         public virtual AsyncPageable<BinaryData> GetWithContinuationAsync(string marker, RequestContext context) => throw null;
 
-        public virtual Pageable<XmlPet> GetWithContinuation(string marker = default, CancellationToken cancellationToken = default) => throw null;
+        public virtual global::Azure.Pageable<XmlPet> GetWithContinuation(string marker = default, CancellationToken cancellationToken = default) => throw null;
 
         public virtual AsyncPageable<XmlPet> GetWithContinuationAsync(string marker = default, CancellationToken cancellationToken = default) => throw null;
 
-        public virtual Pageable<BinaryData> GetWithNextLink(RequestContext context) => throw null;
+        public virtual global::Azure.Pageable<BinaryData> GetWithNextLink(RequestContext context) => throw null;
 
         public virtual AsyncPageable<BinaryData> GetWithNextLinkAsync(RequestContext context) => throw null;
 
-        public virtual Pageable<XmlPet> GetWithNextLink(CancellationToken cancellationToken = default) => throw null;
+        public virtual global::Azure.Pageable<XmlPet> GetWithNextLink(CancellationToken cancellationToken = default) => throw null;
 
         public virtual AsyncPageable<XmlPet> GetWithNextLinkAsync(CancellationToken cancellationToken = default) => throw null;
     }

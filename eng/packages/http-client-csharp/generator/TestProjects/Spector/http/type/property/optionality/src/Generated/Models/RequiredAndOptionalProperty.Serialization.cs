@@ -27,8 +27,8 @@ namespace _Type.Property.Optional
 
         string IPersistableModel<RequiredAndOptionalProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="requiredAndOptionalProperty"> The <see cref="RequiredAndOptionalProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(RequiredAndOptionalProperty requiredAndOptionalProperty) => throw null;
+        /// <param name="requiredAndOptionalProperty"> The <see cref="Optional.RequiredAndOptionalProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(RequiredAndOptionalProperty requiredAndOptionalProperty) => throw null;
 
         public static explicit operator RequiredAndOptionalProperty(Response response) => throw null;
 

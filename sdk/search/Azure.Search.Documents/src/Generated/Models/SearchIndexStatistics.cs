@@ -16,12 +16,12 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SearchIndexStatistics"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchIndexStatistics"/>. </summary>
         public SearchIndexStatistics()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="SearchIndexStatistics"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SearchIndexStatistics"/>. </summary>
         /// <param name="documentCount"> The number of documents in the index. </param>
         /// <param name="storageSize"> The amount of storage in bytes consumed by the index. </param>
         /// <param name="vectorIndexSize"> The amount of memory in bytes consumed by vectors in the index. </param>

@@ -27,8 +27,8 @@ namespace _Type.Property.ValueTypes
 
         string IPersistableModel<Decimal128Property>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="decimal128Property"> The <see cref="Decimal128Property"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Decimal128Property decimal128Property) => throw null;
+        /// <param name="decimal128Property"> The <see cref="ValueTypes.Decimal128Property"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Decimal128Property decimal128Property) => throw null;
 
         public static explicit operator Decimal128Property(Response response) => throw null;
 

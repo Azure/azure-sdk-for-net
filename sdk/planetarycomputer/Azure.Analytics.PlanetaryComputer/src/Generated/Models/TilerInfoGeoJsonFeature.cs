@@ -16,7 +16,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TilerInfoGeoJsonFeature"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TilerInfoGeoJsonFeature"/>. </summary>
         /// <param name="type"> GeoJSON type identifier. </param>
         /// <param name="geometry"> Geometry object defining the feature's shape. </param>
         /// <param name="properties"> Properties. </param>
@@ -28,7 +28,7 @@ namespace Azure.Analytics.PlanetaryComputer
             BoundingBox = new ChangeTrackingList<float>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TilerInfoGeoJsonFeature"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlanetaryComputer.TilerInfoGeoJsonFeature"/>. </summary>
         /// <param name="type"> GeoJSON type identifier. </param>
         /// <param name="geometry"> Geometry object defining the feature's shape. </param>
         /// <param name="properties"> Properties. </param>

@@ -19,10 +19,10 @@ namespace Azure.AI.Extensions.OpenAI
             }
             switch (response.Status)
             {
-                case >= 200 and < 300:
-                    return ClientResult.FromValue(true, response);
+                case ((>= 200) and (< 300)):
+                    return ClientResult.FromValue<bool>(true, response);
                 case 404:
-                    return ClientResult.FromValue(false, response);
+                    return ClientResult.FromValue<bool>(false, response);
                 default:
                     return new ErrorResult<bool>(response, new ClientResultException(response));
             }
@@ -37,10 +37,10 @@ namespace Azure.AI.Extensions.OpenAI
             }
             switch (response.Status)
             {
-                case >= 200 and < 300:
-                    return ClientResult.FromValue(true, response);
+                case ((>= 200) and (< 300)):
+                    return ClientResult.FromValue<bool>(true, response);
                 case 404:
-                    return ClientResult.FromValue(false, response);
+                    return ClientResult.FromValue<bool>(false, response);
                 default:
                     return new ErrorResult<bool>(response, new ClientResultException(response));
             }

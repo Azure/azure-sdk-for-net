@@ -10,8 +10,8 @@ using System.Collections.Generic;
 
 namespace _Type.Union.Discriminated.Extends._InjectedDiscriminator
 {
-    internal partial class UnknownInjectedPet : InjectedPet
+    internal partial class UnknownInjectedPet : _InjectedDiscriminator.InjectedPet
     {
-        internal UnknownInjectedPet(string kind, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind ?? "unknown", name, additionalBinaryDataProperties) => throw null;
+        internal UnknownInjectedPet(string kind, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind ?? "unknown"), name, additionalBinaryDataProperties) => throw null;
     }
 }

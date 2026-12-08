@@ -9,8 +9,8 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A Microsoft Teams Phone extensibility binding owned by a voice agent. </summary>
-    [Experimental("AAIP001")]
-    public partial class TeamsPhoneExtensibilityTelephonyBinding : TelephonyBinding
+    [ExperimentalAttribute("AAIP001")]
+    public partial class TeamsPhoneExtensibilityTelephonyBinding : Agents.TelephonyBinding
     {
         /// <summary> Initializes a new instance of <see cref="TeamsPhoneExtensibilityTelephonyBinding"/>. </summary>
         /// <param name="id"> The service-generated binding identifier. </param>

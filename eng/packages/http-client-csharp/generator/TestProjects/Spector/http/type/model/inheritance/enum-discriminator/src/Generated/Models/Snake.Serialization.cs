@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Model.Inheritance.EnumDiscriminator
 {
-    [PersistableModelProxy(typeof(UnknownSnake))]
+    [PersistableModelProxyAttribute(typeof(UnknownSnake))]
     public abstract partial class Snake : IJsonModel<Snake>
     {
         internal Snake() => throw null;
@@ -28,8 +28,8 @@ namespace _Type.Model.Inheritance.EnumDiscriminator
 
         string IPersistableModel<Snake>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="snake"> The <see cref="Snake"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Snake snake) => throw null;
+        /// <param name="snake"> The <see cref="EnumDiscriminator.Snake"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Snake snake) => throw null;
 
         public static explicit operator Snake(Response response) => throw null;
 

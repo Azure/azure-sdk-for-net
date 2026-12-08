@@ -16,7 +16,7 @@ namespace Azure.Developer.DevCenter.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DevBoxSchedule"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DevBoxSchedule"/>. </summary>
         /// <param name="scheduleType"> Supported type this scheduled task represents. </param>
         /// <param name="scheduleFrequency"> The frequency of this scheduled task. </param>
         /// <param name="time"> The target time to trigger the action. The format is HH:MM. </param>
@@ -29,7 +29,7 @@ namespace Azure.Developer.DevCenter.Models
             TimeZone = timeZone;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DevBoxSchedule"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DevBoxSchedule"/>. </summary>
         /// <param name="name"> Display name for the Schedule. </param>
         /// <param name="scheduleType"> Supported type this scheduled task represents. </param>
         /// <param name="scheduleFrequency"> The frequency of this scheduled task. </param>

@@ -11,7 +11,7 @@ using Azure;
 
 namespace Azure.Messaging.WebPubSub.Chat
 {
-    internal partial class UnknownWebPubSubChatUser : WebPubSubChatUser
+    internal partial class UnknownWebPubSubChatUser : Chat.WebPubSubChatUser
     {
         /// <summary> Initializes a new instance of <see cref="UnknownWebPubSubChatUser"/>. </summary>
         /// <param name="kind"> The kind of user. </param>
@@ -19,7 +19,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <param name="nickname"> User's display nickname. </param>
         /// <param name="etag"> The entity tag for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownWebPubSubChatUser(WebPubSubChatUserKind kind, string id, string nickname, ETag etag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", id, nickname, etag, additionalBinaryDataProperties)
+        internal UnknownWebPubSubChatUser(WebPubSubChatUserKind kind, string id, string nickname, ETag etag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", id, nickname, etag, additionalBinaryDataProperties)
         {
         }
     }

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Analytics.Defender.Easm
 {
     /// <summary> The ContactAssetResource. </summary>
-    public partial class ContactAssetResource : AssetResource
+    public partial class ContactAssetResource : Easm.AssetResource
     {
         /// <summary> Initializes a new instance of <see cref="ContactAssetResource"/>. </summary>
         /// <param name="asset"> asset. </param>

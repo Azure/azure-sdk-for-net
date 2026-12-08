@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary>
     /// The abstract base class for RedactionPolicy.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CharacterMaskPolicyType"/>, <see cref="EntityMaskTypePolicyType"/>, and <see cref="NoMaskPolicyType"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.CharacterMaskPolicyType"/>, <see cref="Azure.AI.Language.Conversations.Models.EntityMaskTypePolicyType"/>, and <see cref="Azure.AI.Language.Conversations.Models.NoMaskPolicyType"/>.
     /// </summary>
     public abstract partial class BaseRedactionPolicy
     {

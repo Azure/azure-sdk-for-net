@@ -10,13 +10,13 @@ using System.Linq;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> Memory search response. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MemoryStoreSearchResponse
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MemoryStoreSearchResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Memory.MemoryStoreSearchResponse"/>. </summary>
         /// <param name="searchId"> The unique ID of this search request. Use this value as previous_search_id in subsequent requests to perform incremental searches. </param>
         /// <param name="memories"> Related memory items found during the search operation. </param>
         /// <param name="usage"> Usage statistics associated with the memory search operation. </param>
@@ -27,7 +27,7 @@ namespace Azure.AI.Projects.Memory
             Usage = usage;
         }
 
-        /// <summary> Initializes a new instance of <see cref="MemoryStoreSearchResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Memory.MemoryStoreSearchResponse"/>. </summary>
         /// <param name="searchId"> The unique ID of this search request. Use this value as previous_search_id in subsequent requests to perform incremental searches. </param>
         /// <param name="memories"> Related memory items found during the search operation. </param>
         /// <param name="usage"> Usage statistics associated with the memory search operation. </param>

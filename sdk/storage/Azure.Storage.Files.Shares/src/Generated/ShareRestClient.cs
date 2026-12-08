@@ -80,7 +80,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(timeout, metadata, quota, accessTier, enabledProtocols, rootSquash, enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, context);
+                using HttpMessage message = this.CreateCreateRequest(timeout, metadata, quota, accessTier, enabledProtocols, rootSquash, enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -122,7 +122,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(timeout, metadata, quota, accessTier, enabledProtocols, rootSquash, enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, context);
+                using HttpMessage message = this.CreateCreateRequest(timeout, metadata, quota, accessTier, enabledProtocols, rootSquash, enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -152,7 +152,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Create(int? timeout = default, IDictionary<string, string> metadata = default, int? quota = default, ShareAccessTier? accessTier = default, string enabledProtocols = default, ShareRootSquash? rootSquash = default, bool? enableSnapshotVirtualDirectoryAccess = default, bool? paidBurstingEnabled = default, long? paidBurstingMaxIops = default, long? paidBurstingMaxBandwidthMibps = default, long? shareProvisionedIops = default, long? shareProvisionedBandwidthMibps = default, bool? enableSmbDirectoryLease = default, bool? enableChangeFeed = default, int? changeFeedRetentionInDays = default, CancellationToken cancellationToken = default)
         {
-            return Create(timeout, metadata, quota, accessTier?.ToString(), enabledProtocols, rootSquash?.ToSerialString(), enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, cancellationToken.ToRequestContext());
+            return this.Create(timeout, metadata, quota, accessTier?.ToString(), enabledProtocols, rootSquash?.ToSerialString(), enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Creates a new share under the specified account. If the share with the same name already exists, the operation fails. </summary>
@@ -175,7 +175,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CreateAsync(int? timeout = default, IDictionary<string, string> metadata = default, int? quota = default, ShareAccessTier? accessTier = default, string enabledProtocols = default, ShareRootSquash? rootSquash = default, bool? enableSnapshotVirtualDirectoryAccess = default, bool? paidBurstingEnabled = default, long? paidBurstingMaxIops = default, long? paidBurstingMaxBandwidthMibps = default, long? shareProvisionedIops = default, long? shareProvisionedBandwidthMibps = default, bool? enableSmbDirectoryLease = default, bool? enableChangeFeed = default, int? changeFeedRetentionInDays = default, CancellationToken cancellationToken = default)
         {
-            return await CreateAsync(timeout, metadata, quota, accessTier?.ToString(), enabledProtocols, rootSquash?.ToSerialString(), enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateAsync(timeout, metadata, quota, accessTier?.ToString(), enabledProtocols, rootSquash?.ToSerialString(), enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -198,7 +198,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(sharesnapshot, timeout, leaseId, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(sharesnapshot, timeout, leaseId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -228,7 +228,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(sharesnapshot, timeout, leaseId, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(sharesnapshot, timeout, leaseId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -246,7 +246,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response GetProperties(string sharesnapshot = default, int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return GetProperties(sharesnapshot, timeout, leaseId, cancellationToken.ToRequestContext());
+            return this.GetProperties(sharesnapshot, timeout, leaseId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Returns all user-defined metadata and system properties for the specified share or share snapshot. </summary>
@@ -257,7 +257,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> GetPropertiesAsync(string sharesnapshot = default, int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return await GetPropertiesAsync(sharesnapshot, timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.GetPropertiesAsync(sharesnapshot, timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -281,7 +281,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(sharesnapshot, timeout, deleteSnapshots, leaseId, context);
+                using HttpMessage message = this.CreateDeleteRequest(sharesnapshot, timeout, deleteSnapshots, leaseId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -312,7 +312,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(sharesnapshot, timeout, deleteSnapshots, leaseId, context);
+                using HttpMessage message = this.CreateDeleteRequest(sharesnapshot, timeout, deleteSnapshots, leaseId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -331,7 +331,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Delete(string sharesnapshot = default, int? timeout = default, DeleteSnapshotsOptionType? deleteSnapshots = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return Delete(sharesnapshot, timeout, deleteSnapshots?.ToSerialString(), leaseId, cancellationToken.ToRequestContext());
+            return this.Delete(sharesnapshot, timeout, deleteSnapshots?.ToSerialString(), leaseId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Operation marks the specified share or share snapshot for deletion. The share or share snapshot and any files contained within it are later deleted during garbage collection. </summary>
@@ -343,7 +343,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> DeleteAsync(string sharesnapshot = default, int? timeout = default, DeleteSnapshotsOptionType? deleteSnapshots = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteAsync(sharesnapshot, timeout, deleteSnapshots?.ToSerialString(), leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(sharesnapshot, timeout, deleteSnapshots?.ToSerialString(), leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -367,7 +367,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAcquireLeaseRequest(timeout, leaseDuration, proposedLeaseId, sharesnapshot, context);
+                using HttpMessage message = this.CreateAcquireLeaseRequest(timeout, leaseDuration, proposedLeaseId, sharesnapshot, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -398,7 +398,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAcquireLeaseRequest(timeout, leaseDuration, proposedLeaseId, sharesnapshot, context);
+                using HttpMessage message = this.CreateAcquireLeaseRequest(timeout, leaseDuration, proposedLeaseId, sharesnapshot, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -417,7 +417,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response AcquireLease(int? timeout = default, int? leaseDuration = default, string proposedLeaseId = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
-            return AcquireLease(timeout, leaseDuration, proposedLeaseId, sharesnapshot, cancellationToken.ToRequestContext());
+            return this.AcquireLease(timeout, leaseDuration, proposedLeaseId, sharesnapshot, cancellationToken.ToRequestContext());
         }
 
         /// <summary> The Lease Share operation establishes and manages a lock on a share for delete operations. The lock duration can be 15 to 60 seconds, or can be infinite. </summary>
@@ -429,7 +429,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> AcquireLeaseAsync(int? timeout = default, int? leaseDuration = default, string proposedLeaseId = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
-            return await AcquireLeaseAsync(timeout, leaseDuration, proposedLeaseId, sharesnapshot, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AcquireLeaseAsync(timeout, leaseDuration, proposedLeaseId, sharesnapshot, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -452,7 +452,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReleaseLeaseRequest(leaseId, timeout, sharesnapshot, context);
+                using HttpMessage message = this.CreateReleaseLeaseRequest(leaseId, timeout, sharesnapshot, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -482,7 +482,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReleaseLeaseRequest(leaseId, timeout, sharesnapshot, context);
+                using HttpMessage message = this.CreateReleaseLeaseRequest(leaseId, timeout, sharesnapshot, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -500,7 +500,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response ReleaseLease(string leaseId, int? timeout = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
-            return ReleaseLease(leaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext());
+            return this.ReleaseLease(leaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext());
         }
 
         /// <summary> The Lease Share operation establishes and manages a lock on a share for delete operations. The lock duration can be 15 to 60 seconds, or can be infinite. </summary>
@@ -511,7 +511,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> ReleaseLeaseAsync(string leaseId, int? timeout = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
-            return await ReleaseLeaseAsync(leaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReleaseLeaseAsync(leaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -535,7 +535,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, sharesnapshot, context);
+                using HttpMessage message = this.CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, sharesnapshot, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -566,7 +566,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, sharesnapshot, context);
+                using HttpMessage message = this.CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, sharesnapshot, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -585,7 +585,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response ChangeLease(string leaseId, string proposedLeaseId = default, int? timeout = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
-            return ChangeLease(leaseId, proposedLeaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext());
+            return this.ChangeLease(leaseId, proposedLeaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext());
         }
 
         /// <summary> The Lease Share operation establishes and manages a lock on a share for delete operations. The lock duration can be 15 to 60 seconds, or can be infinite. </summary>
@@ -597,7 +597,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> ChangeLeaseAsync(string leaseId, string proposedLeaseId = default, int? timeout = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
-            return await ChangeLeaseAsync(leaseId, proposedLeaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ChangeLeaseAsync(leaseId, proposedLeaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -620,7 +620,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRenewLeaseRequest(leaseId, timeout, sharesnapshot, context);
+                using HttpMessage message = this.CreateRenewLeaseRequest(leaseId, timeout, sharesnapshot, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -650,7 +650,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRenewLeaseRequest(leaseId, timeout, sharesnapshot, context);
+                using HttpMessage message = this.CreateRenewLeaseRequest(leaseId, timeout, sharesnapshot, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -668,7 +668,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response RenewLease(string leaseId, int? timeout = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
-            return RenewLease(leaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext());
+            return this.RenewLease(leaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext());
         }
 
         /// <summary> The Lease Share operation establishes and manages a lock on a share for delete operations. The lock duration can be 15 to 60 seconds, or can be infinite. </summary>
@@ -679,7 +679,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> RenewLeaseAsync(string leaseId, int? timeout = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
-            return await RenewLeaseAsync(leaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RenewLeaseAsync(leaseId, timeout, sharesnapshot, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -703,7 +703,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBreakLeaseRequest(timeout, breakPeriod, leaseId, sharesnapshot, context);
+                using HttpMessage message = this.CreateBreakLeaseRequest(timeout, breakPeriod, leaseId, sharesnapshot, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -734,7 +734,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBreakLeaseRequest(timeout, breakPeriod, leaseId, sharesnapshot, context);
+                using HttpMessage message = this.CreateBreakLeaseRequest(timeout, breakPeriod, leaseId, sharesnapshot, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -753,7 +753,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response BreakLease(int? timeout = default, int? breakPeriod = default, string leaseId = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
-            return BreakLease(timeout, breakPeriod, leaseId, sharesnapshot, cancellationToken.ToRequestContext());
+            return this.BreakLease(timeout, breakPeriod, leaseId, sharesnapshot, cancellationToken.ToRequestContext());
         }
 
         /// <summary> The Lease Share operation establishes and manages a lock on a share for delete operations. The lock duration can be 15 to 60 seconds, or can be infinite. </summary>
@@ -765,7 +765,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> BreakLeaseAsync(int? timeout = default, int? breakPeriod = default, string leaseId = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
-            return await BreakLeaseAsync(timeout, breakPeriod, leaseId, sharesnapshot, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.BreakLeaseAsync(timeout, breakPeriod, leaseId, sharesnapshot, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -787,7 +787,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateSnapshotRequest(timeout, metadata, context);
+                using HttpMessage message = this.CreateCreateSnapshotRequest(timeout, metadata, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -816,7 +816,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateSnapshotRequest(timeout, metadata, context);
+                using HttpMessage message = this.CreateCreateSnapshotRequest(timeout, metadata, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -833,7 +833,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response CreateSnapshot(int? timeout = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
-            return CreateSnapshot(timeout, metadata, cancellationToken.ToRequestContext());
+            return this.CreateSnapshot(timeout, metadata, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Creates a read-only snapshot of a share. </summary>
@@ -843,7 +843,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CreateSnapshotAsync(int? timeout = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
-            return await CreateSnapshotAsync(timeout, metadata, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateSnapshotAsync(timeout, metadata, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -865,7 +865,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreatePermissionRequest(content, timeout, context);
+                using HttpMessage message = this.CreateCreatePermissionRequest(content, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -894,7 +894,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreatePermissionRequest(content, timeout, context);
+                using HttpMessage message = this.CreateCreatePermissionRequest(content, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -911,7 +911,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response CreatePermission(SharePermission permission, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return CreatePermission(permission, timeout, cancellationToken.ToRequestContext());
+            return this.CreatePermission(permission, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Create a permission (a security descriptor). This is used to support file level ACLs for SMB shares. </summary>
@@ -921,7 +921,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CreatePermissionAsync(SharePermission permission, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await CreatePermissionAsync(permission, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreatePermissionAsync(permission, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -944,7 +944,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPermissionRequest(filePermissionKey, timeout, filePermissionFormat, context);
+                using HttpMessage message = this.CreateGetPermissionRequest(filePermissionKey, timeout, filePermissionFormat, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -974,7 +974,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPermissionRequest(filePermissionKey, timeout, filePermissionFormat, context);
+                using HttpMessage message = this.CreateGetPermissionRequest(filePermissionKey, timeout, filePermissionFormat, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -992,8 +992,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<SharePermission> GetPermission(string filePermissionKey, int? timeout = default, FilePermissionFormat? filePermissionFormat = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetPermission(filePermissionKey, timeout, filePermissionFormat?.ToSerialString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((SharePermission)result, result);
+            Response result = this.GetPermission(filePermissionKey, timeout, filePermissionFormat?.ToSerialString(), cancellationToken.ToRequestContext());
+            return Response.FromValue(((SharePermission)result), result);
         }
 
         /// <summary> Returns the permission (security descriptor) for a given permission key. This is used to support file level ACLs for SMB shares. </summary>
@@ -1004,8 +1004,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<SharePermission>> GetPermissionAsync(string filePermissionKey, int? timeout = default, FilePermissionFormat? filePermissionFormat = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetPermissionAsync(filePermissionKey, timeout, filePermissionFormat?.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SharePermission)result, result);
+            Response result = await this.GetPermissionAsync(filePermissionKey, timeout, filePermissionFormat?.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SharePermission)result), result);
         }
 
         /// <summary>
@@ -1039,7 +1039,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetPropertiesRequest(timeout, quota, accessTier, leaseId, rootSquash, enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, context);
+                using HttpMessage message = this.CreateSetPropertiesRequest(timeout, quota, accessTier, leaseId, rootSquash, enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1080,7 +1080,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetPropertiesRequest(timeout, quota, accessTier, leaseId, rootSquash, enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, context);
+                using HttpMessage message = this.CreateSetPropertiesRequest(timeout, quota, accessTier, leaseId, rootSquash, enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1109,7 +1109,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetProperties(int? timeout = default, int? quota = default, ShareAccessTier? accessTier = default, string leaseId = default, ShareRootSquash? rootSquash = default, bool? enableSnapshotVirtualDirectoryAccess = default, bool? paidBurstingEnabled = default, long? paidBurstingMaxIops = default, long? paidBurstingMaxBandwidthMibps = default, long? shareProvisionedIops = default, long? shareProvisionedBandwidthMibps = default, bool? enableSmbDirectoryLease = default, bool? enableChangeFeed = default, int? changeFeedRetentionInDays = default, CancellationToken cancellationToken = default)
         {
-            return SetProperties(timeout, quota, accessTier?.ToString(), leaseId, rootSquash?.ToSerialString(), enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, cancellationToken.ToRequestContext());
+            return this.SetProperties(timeout, quota, accessTier?.ToString(), leaseId, rootSquash?.ToSerialString(), enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets properties for the specified share. </summary>
@@ -1131,7 +1131,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetPropertiesAsync(int? timeout = default, int? quota = default, ShareAccessTier? accessTier = default, string leaseId = default, ShareRootSquash? rootSquash = default, bool? enableSnapshotVirtualDirectoryAccess = default, bool? paidBurstingEnabled = default, long? paidBurstingMaxIops = default, long? paidBurstingMaxBandwidthMibps = default, long? shareProvisionedIops = default, long? shareProvisionedBandwidthMibps = default, bool? enableSmbDirectoryLease = default, bool? enableChangeFeed = default, int? changeFeedRetentionInDays = default, CancellationToken cancellationToken = default)
         {
-            return await SetPropertiesAsync(timeout, quota, accessTier?.ToString(), leaseId, rootSquash?.ToSerialString(), enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetPropertiesAsync(timeout, quota, accessTier?.ToString(), leaseId, rootSquash?.ToSerialString(), enableSnapshotVirtualDirectoryAccess, paidBurstingEnabled, paidBurstingMaxIops, paidBurstingMaxBandwidthMibps, shareProvisionedIops, shareProvisionedBandwidthMibps, enableSmbDirectoryLease, enableChangeFeed, changeFeedRetentionInDays, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1154,7 +1154,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetMetadataRequest(timeout, metadata, leaseId, context);
+                using HttpMessage message = this.CreateSetMetadataRequest(timeout, metadata, leaseId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1184,7 +1184,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetMetadataRequest(timeout, metadata, leaseId, context);
+                using HttpMessage message = this.CreateSetMetadataRequest(timeout, metadata, leaseId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1202,7 +1202,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetMetadata(int? timeout = default, IDictionary<string, string> metadata = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return SetMetadata(timeout, metadata, leaseId, cancellationToken.ToRequestContext());
+            return this.SetMetadata(timeout, metadata, leaseId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets one or more user-defined name-value pairs for the specified share. </summary>
@@ -1213,7 +1213,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetMetadataAsync(int? timeout = default, IDictionary<string, string> metadata = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return await SetMetadataAsync(timeout, metadata, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetMetadataAsync(timeout, metadata, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1235,7 +1235,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAccessPolicyRequest(timeout, leaseId, context);
+                using HttpMessage message = this.CreateGetAccessPolicyRequest(timeout, leaseId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1264,7 +1264,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAccessPolicyRequest(timeout, leaseId, context);
+                using HttpMessage message = this.CreateGetAccessPolicyRequest(timeout, leaseId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1281,8 +1281,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<SignedIdentifiers> GetAccessPolicy(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetAccessPolicy(timeout, leaseId, cancellationToken.ToRequestContext());
-            return Response.FromValue((SignedIdentifiers)result, result);
+            Response result = this.GetAccessPolicy(timeout, leaseId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SignedIdentifiers)result), result);
         }
 
         /// <summary> Returns information about stored access policies specified on the share that may be used with Shared Access Signatures. </summary>
@@ -1292,8 +1292,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<SignedIdentifiers>> GetAccessPolicyAsync(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetAccessPolicyAsync(timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SignedIdentifiers)result, result);
+            Response result = await this.GetAccessPolicyAsync(timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SignedIdentifiers)result), result);
         }
 
         /// <summary>
@@ -1316,7 +1316,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetAccessPolicyRequest(content, timeout, leaseId, context);
+                using HttpMessage message = this.CreateSetAccessPolicyRequest(content, timeout, leaseId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1346,7 +1346,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetAccessPolicyRequest(content, timeout, leaseId, context);
+                using HttpMessage message = this.CreateSetAccessPolicyRequest(content, timeout, leaseId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1364,7 +1364,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetAccessPolicy(SignedIdentifiers shareAcl = default, int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return SetAccessPolicy(shareAcl, timeout, leaseId, cancellationToken.ToRequestContext());
+            return this.SetAccessPolicy(shareAcl, timeout, leaseId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets stored access policies for the share that may be used with Shared Access Signatures. </summary>
@@ -1375,7 +1375,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetAccessPolicyAsync(SignedIdentifiers shareAcl = default, int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return await SetAccessPolicyAsync(shareAcl, timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetAccessPolicyAsync(shareAcl, timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1397,7 +1397,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetStatisticsRequest(timeout, leaseId, context);
+                using HttpMessage message = this.CreateGetStatisticsRequest(timeout, leaseId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1426,7 +1426,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetStatisticsRequest(timeout, leaseId, context);
+                using HttpMessage message = this.CreateGetStatisticsRequest(timeout, leaseId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1443,8 +1443,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ShareStatistics> GetStatistics(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetStatistics(timeout, leaseId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ShareStatistics)result, result);
+            Response result = this.GetStatistics(timeout, leaseId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ShareStatistics)result), result);
         }
 
         /// <summary> Retrieves statistics related to the share. </summary>
@@ -1454,8 +1454,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ShareStatistics>> GetStatisticsAsync(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetStatisticsAsync(timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ShareStatistics)result, result);
+            Response result = await this.GetStatisticsAsync(timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ShareStatistics)result), result);
         }
 
         /// <summary>
@@ -1478,7 +1478,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRestoreRequest(timeout, deletedShareName, deletedShareVersion, context);
+                using HttpMessage message = this.CreateRestoreRequest(timeout, deletedShareName, deletedShareVersion, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1508,7 +1508,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRestoreRequest(timeout, deletedShareName, deletedShareVersion, context);
+                using HttpMessage message = this.CreateRestoreRequest(timeout, deletedShareName, deletedShareVersion, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1526,7 +1526,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Restore(int? timeout = default, string deletedShareName = default, string deletedShareVersion = default, CancellationToken cancellationToken = default)
         {
-            return Restore(timeout, deletedShareName, deletedShareVersion, cancellationToken.ToRequestContext());
+            return this.Restore(timeout, deletedShareName, deletedShareVersion, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Restores a previously deleted share. </summary>
@@ -1537,7 +1537,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> RestoreAsync(int? timeout = default, string deletedShareName = default, string deletedShareVersion = default, CancellationToken cancellationToken = default)
         {
-            return await RestoreAsync(timeout, deletedShareName, deletedShareVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RestoreAsync(timeout, deletedShareName, deletedShareVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

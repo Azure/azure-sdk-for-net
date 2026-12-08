@@ -52,18 +52,18 @@ namespace Azure.Security.ConfidentialLedger.Models
 
         /// <summary> Converts a string to a <see cref="ConfidentialLedgerQueryState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConfidentialLedgerQueryState?(string value) => value == null ? (ConfidentialLedgerQueryState?)null : new ConfidentialLedgerQueryState(value);
+        public static implicit operator ConfidentialLedgerQueryState?(string value) => (value == null) ? ((ConfidentialLedgerQueryState?)null) : new ConfidentialLedgerQueryState(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ConfidentialLedgerQueryState other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ConfidentialLedgerQueryState other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ConfidentialLedgerQueryState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

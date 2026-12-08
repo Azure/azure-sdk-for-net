@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace _Type.Model.Inheritance.SingleDiscriminator
 {
-    public partial class Goose : Bird, IJsonModel<Goose>
+    public partial class Goose : SingleDiscriminator.Bird, IJsonModel<Goose>
     {
         internal Goose() => throw null;
 

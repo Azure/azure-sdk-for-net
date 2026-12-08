@@ -13,9 +13,9 @@ namespace Azure.AI.Agents.Persistent
 {
     /// <summary>
     /// The abstract base representation of a single tool call within a streaming run step's delta tool call details.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="RunStepDeltaAzureAISearchToolCall"/>, <see cref="RunStepDeltaAzureFunctionToolCall"/>, <see cref="RunStepDeltaBingGroundingToolCall"/>, <see cref="RunStepDeltaCodeInterpreterToolCall"/>, <see cref="RunStepDeltaComputerUseToolCall"/>, <see cref="RunStepDeltaConnectedAgentToolCall"/>, <see cref="RunStepDeltaCustomBingGroundingToolCall"/>, <see cref="RunStepDeltaDeepResearchToolCall"/>, <see cref="RunStepDeltaFileSearchToolCall"/>, <see cref="RunStepDeltaFunctionToolCall"/>, <see cref="RunStepDeltaMcpToolCall"/>, <see cref="RunStepDeltaMicrosoftFabricToolCall"/>, <see cref="RunStepDeltaOpenAPIToolCall"/>, and <see cref="RunStepDeltaSharepointToolCall"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Agents.Persistent.RunStepDeltaAzureAISearchToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaAzureFunctionToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaBingGroundingToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaCodeInterpreterToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaComputerUseToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaConnectedAgentToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaCustomBingGroundingToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaDeepResearchToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaFileSearchToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaFunctionToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaMcpToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaMicrosoftFabricToolCall"/>, <see cref="Azure.AI.Agents.Persistent.RunStepDeltaOpenAPIToolCall"/>, and <see cref="Azure.AI.Agents.Persistent.RunStepDeltaSharepointToolCall"/>.
     /// </summary>
-    [PersistableModelProxy(typeof(UnknownRunStepDeltaToolCall))]
+    [PersistableModelProxyAttribute(typeof(UnknownRunStepDeltaToolCall))]
     public abstract partial class RunStepDeltaToolCall : IJsonModel<RunStepDeltaToolCall>
     {
         /// <summary> Initializes a new instance of <see cref="RunStepDeltaToolCall"/> for deserialization. </summary>
@@ -27,13 +27,13 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RunStepDeltaToolCall PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaToolCall>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RunStepDeltaToolCall>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeRunStepDeltaToolCall(document.RootElement, options);
+                        return RunStepDeltaToolCall.DeserializeRunStepDeltaToolCall(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(RunStepDeltaToolCall)} does not support reading '{options.Format}' format.");
@@ -43,7 +43,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaToolCall>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RunStepDeltaToolCall>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -54,11 +54,11 @@ namespace Azure.AI.Agents.Persistent
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<RunStepDeltaToolCall>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RunStepDeltaToolCall>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RunStepDeltaToolCall IPersistableModel<RunStepDeltaToolCall>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        RunStepDeltaToolCall IPersistableModel<RunStepDeltaToolCall>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<RunStepDeltaToolCall>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -68,7 +68,7 @@ namespace Azure.AI.Agents.Persistent
         void IJsonModel<RunStepDeltaToolCall>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -76,8 +76,8 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaToolCall>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RunStepDeltaToolCall>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(RunStepDeltaToolCall)} does not support writing '{format}' format.");
             }
@@ -91,26 +91,26 @@ namespace Azure.AI.Agents.Persistent
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RunStepDeltaToolCall IJsonModel<RunStepDeltaToolCall>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        RunStepDeltaToolCall IJsonModel<RunStepDeltaToolCall>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RunStepDeltaToolCall JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunStepDeltaToolCall>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RunStepDeltaToolCall>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(RunStepDeltaToolCall)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeRunStepDeltaToolCall(document.RootElement, options);
+            return RunStepDeltaToolCall.DeserializeRunStepDeltaToolCall(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static RunStepDeltaToolCall DeserializeRunStepDeltaToolCall(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }

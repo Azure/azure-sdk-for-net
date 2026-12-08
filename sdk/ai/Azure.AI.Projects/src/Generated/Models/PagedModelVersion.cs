@@ -11,20 +11,20 @@ using Azure.AI.Projects;
 namespace Azure.Core
 {
     /// <summary> Paged collection of ModelVersion items. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class PagedModelVersion
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedModelVersion"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Core.PagedModelVersion"/>. </summary>
         /// <param name="value"> The ModelVersion items on this page. </param>
         internal PagedModelVersion(IEnumerable<ModelVersion> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedModelVersion"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Core.PagedModelVersion"/>. </summary>
         /// <param name="value"> The ModelVersion items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

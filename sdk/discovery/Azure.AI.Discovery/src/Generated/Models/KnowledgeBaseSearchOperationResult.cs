@@ -12,7 +12,7 @@ using Azure;
 namespace Azure.AI.Discovery
 {
     /// <summary> Response for search operations. </summary>
-    public partial class KnowledgeBaseSearchOperationResult : KnowledgeBaseOperationResult
+    public partial class KnowledgeBaseSearchOperationResult : Discovery.KnowledgeBaseOperationResult
     {
         /// <summary> Initializes a new instance of <see cref="KnowledgeBaseSearchOperationResult"/>. </summary>
         /// <param name="id"> The unique ID of the operation. </param>

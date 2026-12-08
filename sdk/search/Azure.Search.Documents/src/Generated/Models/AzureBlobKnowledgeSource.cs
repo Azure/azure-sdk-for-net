@@ -13,7 +13,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> Configuration for Azure Blob Storage knowledge source. </summary>
-    public partial class AzureBlobKnowledgeSource : KnowledgeSource
+    public partial class AzureBlobKnowledgeSource : Models.KnowledgeSource
     {
         /// <summary> Initializes a new instance of <see cref="AzureBlobKnowledgeSource"/>. </summary>
         /// <param name="name"> The name of the knowledge source. </param>

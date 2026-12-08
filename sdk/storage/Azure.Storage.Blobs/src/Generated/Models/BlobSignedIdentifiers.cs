@@ -15,7 +15,7 @@ namespace Azure.Storage.Blobs.Models
     /// <summary> List of signed identifiers. </summary>
     internal partial class BlobSignedIdentifiers
     {
-        /// <summary> Initializes a new instance of <see cref="BlobSignedIdentifiers"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BlobSignedIdentifiers"/>. </summary>
         /// <param name="items"> The list of signed identifiers. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="items"/> is null. </exception>
         public BlobSignedIdentifiers(IEnumerable<BlobSignedIdentifier> items)
@@ -25,7 +25,7 @@ namespace Azure.Storage.Blobs.Models
             Items = items.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BlobSignedIdentifiers"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BlobSignedIdentifiers"/>. </summary>
         /// <param name="items"> The list of signed identifiers. </param>
         internal BlobSignedIdentifiers(IList<BlobSignedIdentifier> items)
         {

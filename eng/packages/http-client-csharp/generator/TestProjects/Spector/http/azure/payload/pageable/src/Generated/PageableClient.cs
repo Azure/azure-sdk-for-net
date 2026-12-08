@@ -21,16 +21,16 @@ namespace Specs.Azure.Payload.Pageable
 
         public PageableClient(Uri endpoint, PageableClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public PageableClient(PageableClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public PageableClient(PageableClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 
-        public virtual Pageable<BinaryData> GetAll(int? maxPageSize, RequestContext context) => throw null;
+        public virtual global::Azure.Pageable<BinaryData> GetAll(int? maxPageSize, RequestContext context) => throw null;
 
         public virtual AsyncPageable<BinaryData> GetAllAsync(int? maxPageSize, RequestContext context) => throw null;
 
-        public virtual Pageable<User> GetAll(int? maxPageSize = default, CancellationToken cancellationToken = default) => throw null;
+        public virtual global::Azure.Pageable<User> GetAll(int? maxPageSize = default, CancellationToken cancellationToken = default) => throw null;
 
         public virtual AsyncPageable<User> GetAllAsync(int? maxPageSize = default, CancellationToken cancellationToken = default) => throw null;
     }

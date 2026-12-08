@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Streaming.Jsonl
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class JsonlClientHostExtensions
     {
         public static IClientBuilder AddJsonlClient(this IHostApplicationBuilder host, string sectionName) => throw null;

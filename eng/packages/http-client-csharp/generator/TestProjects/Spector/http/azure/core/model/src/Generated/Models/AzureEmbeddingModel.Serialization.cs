@@ -27,8 +27,8 @@ namespace Specs.Azure.Core.Model
 
         string IPersistableModel<AzureEmbeddingModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="azureEmbeddingModel"> The <see cref="AzureEmbeddingModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(AzureEmbeddingModel azureEmbeddingModel) => throw null;
+        /// <param name="azureEmbeddingModel"> The <see cref="Model.AzureEmbeddingModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(AzureEmbeddingModel azureEmbeddingModel) => throw null;
 
         public static explicit operator AzureEmbeddingModel(Response response) => throw null;
 

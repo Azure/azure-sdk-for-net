@@ -9,14 +9,14 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// DatasetVersion Definition
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="FileDataset"/> and <see cref="FolderDataset"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.FileDataset"/> and <see cref="Azure.AI.Projects.FolderDataset"/>.
     /// </summary>
     public abstract partial class AIProjectDataset
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AIProjectDataset"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AIProjectDataset"/>. </summary>
         /// <param name="type"> Dataset type. </param>
         private protected AIProjectDataset(DatasetType @type)
         {
@@ -24,7 +24,7 @@ namespace Azure.AI.Projects
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AIProjectDataset"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AIProjectDataset"/>. </summary>
         /// <param name="dataUri"> URI of the data ([example](https://go.microsoft.com/fwlink/?linkid=2202330)). </param>
         /// <param name="type"> Dataset type. </param>
         /// <param name="isReference"> Indicates if the dataset holds a reference to the storage, or the dataset manages storage itself. If true, the underlying data will not be deleted when the dataset version is deleted. </param>

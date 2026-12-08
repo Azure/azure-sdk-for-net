@@ -18,7 +18,7 @@ namespace Azure.AI.Agents.Persistent
         private RunStepCompletionUsage _usage;
         private bool _usageIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="RunStep"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.RunStep"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="type"> The type of run step, which can be either message_creation or tool_calls. </param>
         /// <param name="assistantId"> The ID of the agent associated with the run step. </param>
@@ -51,7 +51,7 @@ namespace Azure.AI.Agents.Persistent
             Metadata = metadata;
         }
 
-        /// <summary> Initializes a new instance of <see cref="RunStep"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.RunStep"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="object"> The object type, which is always 'thread.run.step'. </param>
         /// <param name="type"> The type of run step, which can be either message_creation or tool_calls. </param>
@@ -72,7 +72,7 @@ namespace Azure.AI.Agents.Persistent
         internal RunStep(string id, string @object, RunStepType @type, string assistantId, string threadId, string runId, RunStepStatus status, RunStepDetails stepDetails, RunStepError lastError, DateTimeOffset createdAt, DateTimeOffset? expiredAt, DateTimeOffset? completedAt, DateTimeOffset? cancelledAt, DateTimeOffset? failedAt, RunStepCompletionUsage usage, IReadOnlyDictionary<string, string> metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Type = @type;
             AssistantId = assistantId;
             ThreadId = threadId;

@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// Base discriminated model for an optimization evaluation set.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentOptimizationTargetCompletionEvaluationSet"/> and <see cref="AgentOptimizationUserConversationSimulationEvaluationSet"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.AgentOptimizationTargetCompletionEvaluationSet"/> and <see cref="Azure.AI.Projects.Agents.AgentOptimizationUserConversationSimulationEvaluationSet"/>.
     /// </summary>
     public abstract partial class AgentOptimizationEvaluationSet
     {

@@ -26,8 +26,8 @@ namespace SpecialWords._Models
 
         string IPersistableModel<Constructor>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="constructor"> The <see cref="Constructor"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Constructor constructor) => throw null;
+        /// <param name="constructor"> The <see cref="Constructor"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Constructor constructor) => throw null;
 
         void IJsonModel<Constructor>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

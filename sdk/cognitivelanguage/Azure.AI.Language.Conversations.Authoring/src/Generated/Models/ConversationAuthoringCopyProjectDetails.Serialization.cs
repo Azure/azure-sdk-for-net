@@ -17,7 +17,7 @@ namespace Azure.AI.Language.Conversations.Authoring
     /// <summary> Represents the options for copying an existing project to another Azure resource. </summary>
     public partial class ConversationAuthoringCopyProjectDetails : IJsonModel<ConversationAuthoringCopyProjectDetails>
     {
-        /// <summary> Initializes a new instance of <see cref="ConversationAuthoringCopyProjectDetails"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ConversationAuthoringCopyProjectDetails"/> for deserialization. </summary>
         internal ConversationAuthoringCopyProjectDetails()
         {
         }
@@ -26,57 +26,57 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ConversationAuthoringCopyProjectDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringCopyProjectDetails>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringCopyProjectDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeConversationAuthoringCopyProjectDetails(document.RootElement, options);
+                        return Authoring.ConversationAuthoringCopyProjectDetails.DeserializeConversationAuthoringCopyProjectDetails(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ConversationAuthoringCopyProjectDetails)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Authoring.ConversationAuthoringCopyProjectDetails)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringCopyProjectDetails>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringCopyProjectDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAILanguageConversationsAuthoringContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ConversationAuthoringCopyProjectDetails)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Authoring.ConversationAuthoringCopyProjectDetails)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ConversationAuthoringCopyProjectDetails>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ConversationAuthoringCopyProjectDetails>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ConversationAuthoringCopyProjectDetails IPersistableModel<ConversationAuthoringCopyProjectDetails>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ConversationAuthoringCopyProjectDetails IPersistableModel<ConversationAuthoringCopyProjectDetails>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ConversationAuthoringCopyProjectDetails>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="conversationAuthoringCopyProjectDetails"> The <see cref="ConversationAuthoringCopyProjectDetails"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ConversationAuthoringCopyProjectDetails conversationAuthoringCopyProjectDetails)
+        /// <param name="conversationAuthoringCopyProjectDetails"> The <see cref="Authoring.ConversationAuthoringCopyProjectDetails"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(ConversationAuthoringCopyProjectDetails conversationAuthoringCopyProjectDetails)
         {
-            if (conversationAuthoringCopyProjectDetails == null)
+            if ((conversationAuthoringCopyProjectDetails == null))
             {
                 return null;
             }
-            return RequestContent.Create(conversationAuthoringCopyProjectDetails, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(conversationAuthoringCopyProjectDetails, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ConversationAuthoringCopyProjectDetails"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Authoring.ConversationAuthoringCopyProjectDetails"/> from. </param>
         public static explicit operator ConversationAuthoringCopyProjectDetails(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeConversationAuthoringCopyProjectDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Authoring.ConversationAuthoringCopyProjectDetails.DeserializeConversationAuthoringCopyProjectDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -84,7 +84,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         void IJsonModel<ConversationAuthoringCopyProjectDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -92,10 +92,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringCopyProjectDetails>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringCopyProjectDetails>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ConversationAuthoringCopyProjectDetails)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Authoring.ConversationAuthoringCopyProjectDetails)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("projectKind"u8);
             writer.WriteStringValue(ProjectKind.ToString());
@@ -109,7 +109,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             writer.WriteStringValue(TargetResourceId);
             writer.WritePropertyName("targetResourceRegion"u8);
             writer.WriteStringValue(TargetResourceRegion);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -128,26 +128,26 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ConversationAuthoringCopyProjectDetails IJsonModel<ConversationAuthoringCopyProjectDetails>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ConversationAuthoringCopyProjectDetails IJsonModel<ConversationAuthoringCopyProjectDetails>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ConversationAuthoringCopyProjectDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringCopyProjectDetails>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringCopyProjectDetails>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ConversationAuthoringCopyProjectDetails)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Authoring.ConversationAuthoringCopyProjectDetails)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeConversationAuthoringCopyProjectDetails(document.RootElement, options);
+            return Authoring.ConversationAuthoringCopyProjectDetails.DeserializeConversationAuthoringCopyProjectDetails(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ConversationAuthoringCopyProjectDetails DeserializeConversationAuthoringCopyProjectDetails(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -190,7 +190,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     targetResourceRegion = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

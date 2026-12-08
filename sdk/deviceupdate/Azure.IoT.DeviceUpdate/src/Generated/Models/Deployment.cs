@@ -16,7 +16,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="Deployment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.Deployment"/>. </summary>
         /// <param name="deploymentId">
         /// The caller-provided deployment identifier. This cannot be longer than 73
         /// characters, must be all lower-case, and cannot contain '&amp;', '^', '[', ']', '{',
@@ -36,7 +36,7 @@ namespace Azure.IoT.DeviceUpdate
             DeviceClassSubgroups = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="Deployment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.Deployment"/>. </summary>
         /// <param name="deploymentId">
         /// The caller-provided deployment identifier. This cannot be longer than 73
         /// characters, must be all lower-case, and cannot contain '&amp;', '^', '[', ']', '{',

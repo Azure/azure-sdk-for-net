@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Property.AdditionalProperties
 {
-    [PersistableModelProxy(typeof(UnknownIsUnknownAdditionalPropertiesDiscriminated))]
+    [PersistableModelProxyAttribute(typeof(UnknownIsUnknownAdditionalPropertiesDiscriminated))]
     public abstract partial class IsUnknownAdditionalPropertiesDiscriminated : IJsonModel<IsUnknownAdditionalPropertiesDiscriminated>
     {
         internal IsUnknownAdditionalPropertiesDiscriminated() => throw null;
@@ -28,8 +28,8 @@ namespace _Type.Property.AdditionalProperties
 
         string IPersistableModel<IsUnknownAdditionalPropertiesDiscriminated>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="isUnknownAdditionalPropertiesDiscriminated"> The <see cref="IsUnknownAdditionalPropertiesDiscriminated"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(IsUnknownAdditionalPropertiesDiscriminated isUnknownAdditionalPropertiesDiscriminated) => throw null;
+        /// <param name="isUnknownAdditionalPropertiesDiscriminated"> The <see cref="global::_Type.Property.AdditionalProperties.IsUnknownAdditionalPropertiesDiscriminated"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(IsUnknownAdditionalPropertiesDiscriminated isUnknownAdditionalPropertiesDiscriminated) => throw null;
 
         public static explicit operator IsUnknownAdditionalPropertiesDiscriminated(Response response) => throw null;
 

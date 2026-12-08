@@ -48,14 +48,14 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         public static implicit operator KnowledgeBaseRetrievalStatusCode(int value) => new KnowledgeBaseRetrievalStatusCode(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is KnowledgeBaseRetrievalStatusCode other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is KnowledgeBaseRetrievalStatusCode other) && this.Equals(other));
 
         /// <inheritdoc/>
-        public bool Equals(KnowledgeBaseRetrievalStatusCode other) => Equals(_value, other._value);
+        public bool Equals(KnowledgeBaseRetrievalStatusCode other) => int.Equals(_value, other._value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value.GetHashCode();
 
         /// <inheritdoc/>

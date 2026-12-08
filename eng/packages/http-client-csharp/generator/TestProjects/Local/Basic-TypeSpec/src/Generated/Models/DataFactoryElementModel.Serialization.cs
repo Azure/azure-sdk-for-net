@@ -18,7 +18,7 @@ namespace BasicTypeSpec
     /// <summary> Model with DataFactoryElement properties. </summary>
     public partial class DataFactoryElementModel : IJsonModel<DataFactoryElementModel>
     {
-        /// <summary> Initializes a new instance of <see cref="DataFactoryElementModel"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::BasicTypeSpec.DataFactoryElementModel"/> for deserialization. </summary>
         internal DataFactoryElementModel()
         {
         }
@@ -27,57 +27,57 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DataFactoryElementModel PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataFactoryElementModel>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DataFactoryElementModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDataFactoryElementModel(document.RootElement, options);
+                        return global::BasicTypeSpec.DataFactoryElementModel.DeserializeDataFactoryElementModel(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(DataFactoryElementModel)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(global::BasicTypeSpec.DataFactoryElementModel)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataFactoryElementModel>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DataFactoryElementModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, BasicTypeSpecContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(DataFactoryElementModel)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(global::BasicTypeSpec.DataFactoryElementModel)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DataFactoryElementModel>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DataFactoryElementModel>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DataFactoryElementModel IPersistableModel<DataFactoryElementModel>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DataFactoryElementModel IPersistableModel<DataFactoryElementModel>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DataFactoryElementModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="dataFactoryElementModel"> The <see cref="DataFactoryElementModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(DataFactoryElementModel dataFactoryElementModel)
+        /// <param name="dataFactoryElementModel"> The <see cref="global::BasicTypeSpec.DataFactoryElementModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(DataFactoryElementModel dataFactoryElementModel)
         {
-            if (dataFactoryElementModel == null)
+            if ((dataFactoryElementModel == null))
             {
                 return null;
             }
-            return RequestContent.Create(dataFactoryElementModel, ModelSerializationExtensions.WireOptions);
+            return global::Azure.Core.RequestContent.Create(dataFactoryElementModel, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DataFactoryElementModel"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="global::BasicTypeSpec.DataFactoryElementModel"/> from. </param>
         public static explicit operator DataFactoryElementModel(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDataFactoryElementModel(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return global::BasicTypeSpec.DataFactoryElementModel.DeserializeDataFactoryElementModel(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -85,7 +85,7 @@ namespace BasicTypeSpec
         void IJsonModel<DataFactoryElementModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -93,20 +93,20 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataFactoryElementModel>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DataFactoryElementModel>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(DataFactoryElementModel)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(global::BasicTypeSpec.DataFactoryElementModel)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("stringProperty"u8);
-            writer.WriteObjectValue(StringProperty, options);
+            writer.WriteObjectValue<DataFactoryElement<string>>(StringProperty, options);
             writer.WritePropertyName("intProperty"u8);
-            writer.WriteObjectValue(IntProperty, options);
+            writer.WriteObjectValue<DataFactoryElement<int>>(IntProperty, options);
             writer.WritePropertyName("boolProperty"u8);
-            writer.WriteObjectValue(BoolProperty, options);
+            writer.WriteObjectValue<DataFactoryElement<bool>>(BoolProperty, options);
             writer.WritePropertyName("stringArrayProperty"u8);
-            writer.WriteObjectValue(StringArrayProperty, options);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            writer.WriteObjectValue<DataFactoryElement<IList<string>>>(StringArrayProperty, options);
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -125,26 +125,26 @@ namespace BasicTypeSpec
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DataFactoryElementModel IJsonModel<DataFactoryElementModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        DataFactoryElementModel IJsonModel<DataFactoryElementModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DataFactoryElementModel JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataFactoryElementModel>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DataFactoryElementModel>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(DataFactoryElementModel)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(global::BasicTypeSpec.DataFactoryElementModel)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDataFactoryElementModel(document.RootElement, options);
+            return global::BasicTypeSpec.DataFactoryElementModel.DeserializeDataFactoryElementModel(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static DataFactoryElementModel DeserializeDataFactoryElementModel(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -175,7 +175,7 @@ namespace BasicTypeSpec
                     stringArrayProperty = ModelReaderWriter.Read<DataFactoryElement<IList<string>>>(prop.Value.GetUtf8Bytes(), options, BasicTypeSpecContext.Default);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

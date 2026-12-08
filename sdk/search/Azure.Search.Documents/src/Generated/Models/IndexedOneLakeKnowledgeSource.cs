@@ -13,7 +13,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> Configuration for OneLake knowledge source. </summary>
-    public partial class IndexedOneLakeKnowledgeSource : KnowledgeSource
+    public partial class IndexedOneLakeKnowledgeSource : Models.KnowledgeSource
     {
         /// <summary> Initializes a new instance of <see cref="IndexedOneLakeKnowledgeSource"/>. </summary>
         /// <param name="name"> The name of the knowledge source. </param>

@@ -16,7 +16,7 @@ namespace Azure.Communication.JobRouter
     /// <summary> Paged collection of RouterQueue items. </summary>
     internal partial class PagedRouterQueue : IJsonModel<PagedRouterQueue>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedRouterQueue"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.PagedRouterQueue"/> for deserialization. </summary>
         internal PagedRouterQueue()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.Communication.JobRouter
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual PagedRouterQueue PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedRouterQueue>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedRouterQueue>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedRouterQueue(document.RootElement, options);
+                        return JobRouter.PagedRouterQueue.DeserializePagedRouterQueue(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedRouterQueue)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(JobRouter.PagedRouterQueue)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedRouterQueue>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedRouterQueue>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureCommunicationJobRouterContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedRouterQueue)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(JobRouter.PagedRouterQueue)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedRouterQueue>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedRouterQueue>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedRouterQueue IPersistableModel<PagedRouterQueue>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedRouterQueue IPersistableModel<PagedRouterQueue>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<PagedRouterQueue>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedRouterQueue"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="JobRouter.PagedRouterQueue"/> from. </param>
         public static explicit operator PagedRouterQueue(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedRouterQueue(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return JobRouter.PagedRouterQueue.DeserializePagedRouterQueue(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.Communication.JobRouter
         void IJsonModel<PagedRouterQueue>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,16 +81,16 @@ namespace Azure.Communication.JobRouter
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedRouterQueue>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedRouterQueue>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(PagedRouterQueue)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(JobRouter.PagedRouterQueue)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
             foreach (RouterQueue item in Value)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<RouterQueue>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(NextLink))
@@ -98,7 +98,7 @@ namespace Azure.Communication.JobRouter
                 writer.WritePropertyName("nextLink"u8);
                 writer.WriteStringValue(NextLink.AbsoluteUri);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -117,26 +117,26 @@ namespace Azure.Communication.JobRouter
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedRouterQueue IJsonModel<PagedRouterQueue>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedRouterQueue IJsonModel<PagedRouterQueue>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual PagedRouterQueue JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedRouterQueue>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<PagedRouterQueue>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(PagedRouterQueue)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(JobRouter.PagedRouterQueue)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedRouterQueue(document.RootElement, options);
+            return JobRouter.PagedRouterQueue.DeserializePagedRouterQueue(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static PagedRouterQueue DeserializePagedRouterQueue(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -157,19 +157,19 @@ namespace Azure.Communication.JobRouter
                 }
                 if (prop.NameEquals("nextLink"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     nextLink = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedRouterQueue(value ?? new ChangeTrackingList<RouterQueue>(), nextLink, additionalBinaryDataProperties);
+            return new PagedRouterQueue((value ?? new ChangeTrackingList<RouterQueue>()), nextLink, additionalBinaryDataProperties);
         }
     }
 }

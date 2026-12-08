@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.AI.DocumentIntelligence
 {
     /// <summary> Get Operation response object. </summary>
-    public partial class DocumentClassifierCopyToOperationDetails : DocumentIntelligenceOperationDetails
+    public partial class DocumentClassifierCopyToOperationDetails : DocumentIntelligence.DocumentIntelligenceOperationDetails
     {
         /// <summary> Initializes a new instance of <see cref="DocumentClassifierCopyToOperationDetails"/>. </summary>
         /// <param name="operationId"> Operation ID. </param>

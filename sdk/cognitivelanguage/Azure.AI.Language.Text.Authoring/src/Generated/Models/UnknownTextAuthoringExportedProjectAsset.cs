@@ -15,7 +15,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <summary> Initializes a new instance of <see cref="UnknownTextAuthoringExportedProjectAsset"/>. </summary>
         /// <param name="projectKind"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownTextAuthoringExportedProjectAsset(TextAuthoringProjectKind projectKind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(projectKind != default ? projectKind : "unknown", additionalBinaryDataProperties)
+        internal UnknownTextAuthoringExportedProjectAsset(TextAuthoringProjectKind projectKind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((projectKind != default) ? projectKind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

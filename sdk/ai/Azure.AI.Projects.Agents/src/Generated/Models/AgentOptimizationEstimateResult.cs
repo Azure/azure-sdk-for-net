@@ -13,12 +13,12 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentOptimizationEstimateResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentOptimizationEstimateResult"/>. </summary>
         internal AgentOptimizationEstimateResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AgentOptimizationEstimateResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentOptimizationEstimateResult"/>. </summary>
         /// <param name="callCounts"> Estimated model-call counts grouped by optimization stage. Typical values are calibrated expectations and may be fractional. </param>
         /// <param name="cost"> Estimated monetary cost. Omitted when no contributing model has pricing data. </param>
         /// <param name="pricesAsOf"> Timestamp of the pricing snapshot used for cost estimation, represented in Unix time. Omitted when no valid pricing snapshot is available. </param>

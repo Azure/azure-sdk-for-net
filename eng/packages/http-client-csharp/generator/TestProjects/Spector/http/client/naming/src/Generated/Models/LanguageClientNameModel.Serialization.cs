@@ -26,8 +26,8 @@ namespace Client.Naming._Property
 
         string IPersistableModel<LanguageClientNameModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="languageClientNameModel"> The <see cref="LanguageClientNameModel"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(LanguageClientNameModel languageClientNameModel) => throw null;
+        /// <param name="languageClientNameModel"> The <see cref="LanguageClientNameModel"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(LanguageClientNameModel languageClientNameModel) => throw null;
 
         void IJsonModel<LanguageClientNameModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

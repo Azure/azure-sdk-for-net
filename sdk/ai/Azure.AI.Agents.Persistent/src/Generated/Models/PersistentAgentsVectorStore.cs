@@ -18,7 +18,7 @@ namespace Azure.AI.Agents.Persistent
         private DateTimeOffset? _expiresAt;
         private bool _expiresAtIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="PersistentAgentsVectorStore"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.PersistentAgentsVectorStore"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="createdAt"> The Unix timestamp (in seconds) for when the vector store was created. </param>
         /// <param name="name"> The name of the vector store. </param>
@@ -39,7 +39,7 @@ namespace Azure.AI.Agents.Persistent
             Metadata = metadata;
         }
 
-        /// <summary> Initializes a new instance of <see cref="PersistentAgentsVectorStore"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Persistent.PersistentAgentsVectorStore"/>. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
         /// <param name="object"> The object type, which is always `vector_store`. </param>
         /// <param name="createdAt"> The Unix timestamp (in seconds) for when the vector store was created. </param>
@@ -55,7 +55,7 @@ namespace Azure.AI.Agents.Persistent
         internal PersistentAgentsVectorStore(string id, PersistentAgentsVectorStoreObject @object, DateTimeOffset createdAt, string name, int usageBytes, VectorStoreFileCount fileCounts, VectorStoreStatus status, VectorStoreExpirationPolicy expiresAfter, DateTimeOffset? expiresAt, DateTimeOffset? lastActiveAt, IReadOnlyDictionary<string, string> metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             CreatedAt = createdAt;
             Name = name;
             UsageBytes = usageBytes;

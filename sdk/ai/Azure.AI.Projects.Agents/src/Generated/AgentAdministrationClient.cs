@@ -64,7 +64,7 @@ namespace Azure.AI.Projects.Agents
             options ??= new AgentAdministrationClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly), authenticationPolicy }, Array.Empty<PipelinePolicy>());
             }
@@ -77,7 +77,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Initializes a new instance of AgentAdministrationClient from a <see cref="AgentAdministrationClientSettings"/>. </summary>
         /// <param name="settings"> The settings for AgentAdministrationClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public AgentAdministrationClient(AgentAdministrationClientSettings settings) : this(AuthenticationPolicy.Create(settings), settings?.Endpoint, settings?.Options)
         {
         }
@@ -110,7 +110,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateGenerateAgentRequest(content, options);
+                using PipelineMessage message = this.CreateGenerateAgentRequest(content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateGenerateAgentRequest(content, options);
+                using PipelineMessage message = this.CreateGenerateAgentRequest(content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -164,8 +164,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            ClientResult result = GenerateAgent(BinaryContent.Create(body), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            ClientResult result = this.GenerateAgent(BinaryContent.Create(body), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ProjectsAgentRecord)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -180,8 +180,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            ClientResult result = await GenerateAgentAsync(BinaryContent.Create(body), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            ClientResult result = await this.GenerateAgentAsync(BinaryContent.Create(body), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ProjectsAgentRecord)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -203,7 +203,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreatePatchAgentRequest(agentName, content, options);
+                using PipelineMessage message = this.CreatePatchAgentRequest(agentName, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -232,7 +232,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreatePatchAgentRequest(agentName, content, options);
+                using PipelineMessage message = this.CreatePatchAgentRequest(agentName, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -257,12 +257,12 @@ namespace Azure.AI.Projects.Agents
         /// <param name="content"> The content multipart request content. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         internal virtual ClientResult<ProjectsAgentVersion> CreateAgentVersionFromCode(string agentName, string codeZipSha256, CreateAgentVersionFromCodeContent content, CancellationToken cancellationToken = default)
         {
             using MultiPartFormContent content0 = content.ToMultipartFormContent();
-            ClientResult result = CreateAgentVersionFromCode(agentName, codeZipSha256, content0, content0.MediaType, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsAgentVersion)result, result.GetRawResponse());
+            ClientResult result = this.CreateAgentVersionFromCode(agentName, codeZipSha256, content0, content0.MediaType, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ProjectsAgentVersion)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -280,12 +280,12 @@ namespace Azure.AI.Projects.Agents
         /// <param name="content"> The content multipart request content. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         internal virtual async Task<ClientResult<ProjectsAgentVersion>> CreateAgentVersionFromCodeAsync(string agentName, string codeZipSha256, CreateAgentVersionFromCodeContent content, CancellationToken cancellationToken = default)
         {
             using MultiPartFormContent content0 = content.ToMultipartFormContent();
-            ClientResult result = await CreateAgentVersionFromCodeAsync(agentName, codeZipSha256, content0, content0.MediaType, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsAgentVersion)result, result.GetRawResponse());
+            ClientResult result = await this.CreateAgentVersionFromCodeAsync(agentName, codeZipSha256, content0, content0.MediaType, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ProjectsAgentVersion)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDownloadAgentCodeRequest(agentName, agentVersion, options);
+                using PipelineMessage message = this.CreateDownloadAgentCodeRequest(agentName, agentVersion, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -352,7 +352,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDownloadAgentCodeRequest(agentName, agentVersion, options);
+                using PipelineMessage message = this.CreateDownloadAgentCodeRequest(agentName, agentVersion, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -379,7 +379,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<BinaryData> DownloadAgentCode(string agentName, string agentVersion = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = DownloadAgentCode(agentName, agentVersion, cancellationToken.ToRequestOptions());
+            ClientResult result = this.DownloadAgentCode(agentName, agentVersion, cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -400,7 +400,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<BinaryData>> DownloadAgentCodeAsync(string agentName, string agentVersion = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await DownloadAgentCodeAsync(agentName, agentVersion, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await this.DownloadAgentCodeAsync(agentName, agentVersion, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -427,7 +427,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-                using PipelineMessage message = CreateEnableAgentRequest(agentName, options);
+                using PipelineMessage message = this.CreateEnableAgentRequest(agentName, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -460,7 +460,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-                using PipelineMessage message = CreateEnableAgentRequest(agentName, options);
+                using PipelineMessage message = this.CreateEnableAgentRequest(agentName, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -483,7 +483,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-            return EnableAgent(agentName, cancellationToken.ToRequestOptions());
+            return this.EnableAgent(agentName, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -499,7 +499,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-            return await EnableAgentAsync(agentName, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.EnableAgentAsync(agentName, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -526,7 +526,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-                using PipelineMessage message = CreateDisableAgentRequest(agentName, options);
+                using PipelineMessage message = this.CreateDisableAgentRequest(agentName, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -560,7 +560,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-                using PipelineMessage message = CreateDisableAgentRequest(agentName, options);
+                using PipelineMessage message = this.CreateDisableAgentRequest(agentName, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -584,7 +584,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-            return DisableAgent(agentName, cancellationToken.ToRequestOptions());
+            return this.DisableAgent(agentName, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -601,7 +601,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-            return await DisableAgentAsync(agentName, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DisableAgentAsync(agentName, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -625,7 +625,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCreateSessionRequest(agentName, content, options);
+                using PipelineMessage message = this.CreateCreateSessionRequest(agentName, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -656,7 +656,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCreateSessionRequest(agentName, content, options);
+                using PipelineMessage message = this.CreateCreateSessionRequest(agentName, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -685,7 +685,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetSessionRequest(agentName, sessionId, options);
+                using PipelineMessage message = this.CreateGetSessionRequest(agentName, sessionId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -714,7 +714,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetSessionRequest(agentName, sessionId, options);
+                using PipelineMessage message = this.CreateGetSessionRequest(agentName, sessionId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -744,7 +744,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDeleteSessionRequest(agentName, sessionId, options);
+                using PipelineMessage message = this.CreateDeleteSessionRequest(agentName, sessionId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -774,7 +774,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDeleteSessionRequest(agentName, sessionId, options);
+                using PipelineMessage message = this.CreateDeleteSessionRequest(agentName, sessionId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -803,7 +803,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateStopSessionRequest(agentName, sessionId, options);
+                using PipelineMessage message = this.CreateStopSessionRequest(agentName, sessionId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -832,7 +832,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateStopSessionRequest(agentName, sessionId, options);
+                using PipelineMessage message = this.CreateStopSessionRequest(agentName, sessionId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -880,7 +880,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetSessionLogStreamRequest(agentName, agentVersion, sessionId, options);
+                using PipelineMessage message = this.CreateGetSessionLogStreamRequest(agentName, agentVersion, sessionId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -928,7 +928,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetSessionLogStreamRequest(agentName, agentVersion, sessionId, options);
+                using PipelineMessage message = this.CreateGetSessionLogStreamRequest(agentName, agentVersion, sessionId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)

@@ -15,13 +15,13 @@ namespace Azure.AI.Projects.Agents
     /// deleting it cascades to its responses, items, metrics, and audio. When finalization fails, any partial persisted
     /// responses, items, and item audio remain readable.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceConversation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="VoiceConversation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.VoiceConversation"/>. </summary>
         /// <param name="id"> The unique id of the conversation. </param>
         /// <param name="status"> The lifecycle status of the conversation. </param>
         /// <param name="createdAt"> The Unix timestamp (in seconds) for when the conversation was created. </param>
@@ -33,7 +33,7 @@ namespace Azure.AI.Projects.Agents
             Metadata = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="VoiceConversation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.VoiceConversation"/>. </summary>
         /// <param name="id"> The unique id of the conversation. </param>
         /// <param name="object"> The object type. Always `voice.conversation`. </param>
         /// <param name="status"> The lifecycle status of the conversation. </param>
@@ -46,7 +46,7 @@ namespace Azure.AI.Projects.Agents
         internal VoiceConversation(string id, string @object, VoiceConversationStatus status, DateTimeOffset createdAt, DateTimeOffset? completedAt, IDictionary<string, string> metadata, RealtimeResponseUsage usage, FoundryOpenAIError lastError, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Status = status;
             CreatedAt = createdAt;
             CompletedAt = completedAt;

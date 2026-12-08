@@ -13,7 +13,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> Configuration for a knowledge source backed by an MCP (Model Context Protocol) server. </summary>
-    public partial class McpServerKnowledgeSource : KnowledgeSource
+    public partial class McpServerKnowledgeSource : Models.KnowledgeSource
     {
         /// <summary> Initializes a new instance of <see cref="McpServerKnowledgeSource"/>. </summary>
         /// <param name="name"> The name of the knowledge source. </param>

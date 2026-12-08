@@ -21,47 +21,47 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TestProfileRun PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestProfileRun>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TestProfileRun>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTestProfileRun(document.RootElement, options);
+                        return LoadTesting.TestProfileRun.DeserializeTestProfileRun(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(TestProfileRun)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(LoadTesting.TestProfileRun)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestProfileRun>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TestProfileRun>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureDeveloperLoadTestingContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(TestProfileRun)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(LoadTesting.TestProfileRun)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TestProfileRun>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TestProfileRun>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TestProfileRun IPersistableModel<TestProfileRun>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        TestProfileRun IPersistableModel<TestProfileRun>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TestProfileRun>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TestProfileRun"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LoadTesting.TestProfileRun"/> from. </param>
         public static explicit operator TestProfileRun(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeTestProfileRun(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return LoadTesting.TestProfileRun.DeserializeTestProfileRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -69,7 +69,7 @@ namespace Azure.Developer.LoadTesting
         void IJsonModel<TestProfileRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -77,12 +77,12 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestProfileRun>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TestProfileRun>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(TestProfileRun)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(LoadTesting.TestProfileRun)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("testProfileRunId"u8);
                 writer.WriteStringValue(TestProfileRunId);
@@ -102,88 +102,88 @@ namespace Azure.Developer.LoadTesting
                 writer.WritePropertyName("testProfileId"u8);
                 writer.WriteStringValue(TestProfileId);
             }
-            if (options.Format != "W" && Optional.IsDefined(TargetResourceId))
+            if (((options.Format != "W") && Optional.IsDefined(TargetResourceId)))
             {
                 writer.WritePropertyName("targetResourceId"u8);
                 writer.WriteStringValue(TargetResourceId);
             }
-            if (options.Format != "W" && Optional.IsDefined(TargetResourceConfigurations))
+            if (((options.Format != "W") && Optional.IsDefined(TargetResourceConfigurations)))
             {
                 writer.WritePropertyName("targetResourceConfigurations"u8);
-                writer.WriteObjectValue(TargetResourceConfigurations, options);
+                writer.WriteObjectValue<TargetResourceConfigurations>(TargetResourceConfigurations, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(Status))
+            if (((options.Format != "W") && Optional.IsDefined(Status)))
             {
                 writer.WritePropertyName("status"u8);
                 writer.WriteStringValue(Status.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(ErrorDetails))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(ErrorDetails)))
             {
                 writer.WritePropertyName("errorDetails"u8);
                 writer.WriteStartArray();
-                foreach (ErrorDetails item in ErrorDetails)
+                foreach (LoadTesting.ErrorDetails item in ErrorDetails)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ErrorDetails>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(StartsOn))
+            if (((options.Format != "W") && Optional.IsDefined(StartsOn)))
             {
                 writer.WritePropertyName("startDateTime"u8);
                 writer.WriteStringValue(StartsOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(EndsOn))
+            if (((options.Format != "W") && Optional.IsDefined(EndsOn)))
             {
                 writer.WritePropertyName("endDateTime"u8);
                 writer.WriteStringValue(EndsOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(DurationInSeconds))
+            if (((options.Format != "W") && Optional.IsDefined(DurationInSeconds)))
             {
                 writer.WritePropertyName("durationInSeconds"u8);
                 writer.WriteNumberValue(DurationInSeconds.Value);
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(TestRunDetails))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(TestRunDetails)))
             {
                 writer.WritePropertyName("testRunDetails"u8);
                 writer.WriteStartObject();
                 foreach (var item in TestRunDetails)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<TestRunDetail>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(Recommendations))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(Recommendations)))
             {
                 writer.WritePropertyName("recommendations"u8);
                 writer.WriteStartArray();
                 foreach (TestProfileRunRecommendation item in Recommendations)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<TestProfileRunRecommendation>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedOn))
+            if (((options.Format != "W") && Optional.IsDefined(CreatedOn)))
             {
                 writer.WritePropertyName("createdDateTime"u8);
                 writer.WriteStringValue(CreatedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedBy))
+            if (((options.Format != "W") && Optional.IsDefined(CreatedBy)))
             {
                 writer.WritePropertyName("createdBy"u8);
                 writer.WriteStringValue(CreatedBy);
             }
-            if (options.Format != "W" && Optional.IsDefined(LastModifiedOn))
+            if (((options.Format != "W") && Optional.IsDefined(LastModifiedOn)))
             {
                 writer.WritePropertyName("lastModifiedDateTime"u8);
                 writer.WriteStringValue(LastModifiedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(LastModifiedBy))
+            if (((options.Format != "W") && Optional.IsDefined(LastModifiedBy)))
             {
                 writer.WritePropertyName("lastModifiedBy"u8);
                 writer.WriteStringValue(LastModifiedBy);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -202,26 +202,26 @@ namespace Azure.Developer.LoadTesting
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TestProfileRun IJsonModel<TestProfileRun>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        TestProfileRun IJsonModel<TestProfileRun>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TestProfileRun JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestProfileRun>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TestProfileRun>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(TestProfileRun)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(LoadTesting.TestProfileRun)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTestProfileRun(document.RootElement, options);
+            return LoadTesting.TestProfileRun.DeserializeTestProfileRun(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TestProfileRun DeserializeTestProfileRun(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -267,7 +267,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("targetResourceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -276,7 +276,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("targetResourceConfigurations"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -285,7 +285,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("status"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -294,7 +294,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("errorDetails"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -308,7 +308,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("startDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -317,7 +317,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("endDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -326,7 +326,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("durationInSeconds"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -335,7 +335,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("testRunDetails"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -349,7 +349,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("recommendations"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -363,7 +363,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("createdDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -377,7 +377,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("lastModifiedDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -389,7 +389,7 @@ namespace Azure.Developer.LoadTesting
                     lastModifiedBy = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -402,12 +402,12 @@ namespace Azure.Developer.LoadTesting
                 targetResourceId,
                 targetResourceConfigurations,
                 status,
-                errorDetails ?? new ChangeTrackingList<ErrorDetails>(),
+                (errorDetails ?? new ChangeTrackingList<ErrorDetails>()),
                 startsOn,
                 endsOn,
                 durationInSeconds,
-                testRunDetails ?? new ChangeTrackingDictionary<string, TestRunDetail>(),
-                recommendations ?? new ChangeTrackingList<TestProfileRunRecommendation>(),
+                (testRunDetails ?? new ChangeTrackingDictionary<string, TestRunDetail>()),
+                (recommendations ?? new ChangeTrackingList<TestProfileRunRecommendation>()),
                 createdOn,
                 createdBy,
                 lastModifiedOn,

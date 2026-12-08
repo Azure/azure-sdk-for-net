@@ -47,7 +47,7 @@ namespace Azure.Developer.DevCenter
             options ??= new DevCenterClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -61,8 +61,8 @@ namespace Azure.Developer.DevCenter
 
         /// <summary> Initializes a new instance of DevCenterClient from a <see cref="DevCenterClientSettings"/>. </summary>
         /// <param name="settings"> The settings for DevCenterClient. </param>
-        [Experimental("SCME0002")]
-        public DevCenterClient(DevCenterClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public DevCenterClient(DevCenterClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -85,7 +85,7 @@ namespace Azure.Developer.DevCenter
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetProjects(RequestContext context)
         {
-            return new GetProjectsCollectionResult(this, context, "DevCenterClient.GetProjects");
+            return new global::Azure.Developer.DevCenter.DevCenterClient.GetProjectsCollectionResult(this, context, "DevCenterClient.GetProjects");
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace Azure.Developer.DevCenter
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetProjectsAsync(RequestContext context)
         {
-            return new GetProjectsAsyncCollectionResult(this, context, "DevCenterClient.GetProjects");
+            return new global::Azure.Developer.DevCenter.DevCenterClient.GetProjectsAsyncCollectionResult(this, context, "DevCenterClient.GetProjects");
         }
 
         /// <summary> Lists all projects. </summary>
@@ -109,7 +109,7 @@ namespace Azure.Developer.DevCenter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DevCenterProject> GetProjects(CancellationToken cancellationToken = default)
         {
-            return new GetProjectsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevCenterClient.GetProjects");
+            return new global::Azure.Developer.DevCenter.DevCenterClient.GetProjectsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevCenterClient.GetProjects");
         }
 
         /// <summary> Lists all projects. </summary>
@@ -117,7 +117,7 @@ namespace Azure.Developer.DevCenter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DevCenterProject> GetProjectsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetProjectsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevCenterClient.GetProjects");
+            return new global::Azure.Developer.DevCenter.DevCenterClient.GetProjectsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevCenterClient.GetProjects");
         }
 
         /// <summary>
@@ -142,7 +142,7 @@ namespace Azure.Developer.DevCenter
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateGetProjectRequest(projectName, context);
+                using HttpMessage message = this.CreateGetProjectRequest(projectName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -174,7 +174,7 @@ namespace Azure.Developer.DevCenter
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateGetProjectRequest(projectName, context);
+                using HttpMessage message = this.CreateGetProjectRequest(projectName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -194,8 +194,8 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            Response result = GetProject(projectName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevCenterProject)result, result);
+            Response result = this.GetProject(projectName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DevCenterProject)result), result);
         }
 
         /// <summary> Gets a project. </summary>
@@ -208,8 +208,8 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            Response result = await GetProjectAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevCenterProject)result, result);
+            Response result = await this.GetProjectAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DevCenterProject)result), result);
         }
     }
 }

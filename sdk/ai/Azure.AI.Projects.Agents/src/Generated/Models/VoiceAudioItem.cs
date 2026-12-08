@@ -14,13 +14,13 @@ namespace Azure.AI.Projects.Agents
     /// credentials. For Foundry-managed storage, `blob_uri` is absent and the bytes are streamed through the item's
     /// `/audio/content` route.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAudioItem
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="VoiceAudioItem"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.VoiceAudioItem"/>. </summary>
         /// <param name="conversationId"> The id of the conversation the item belongs to. </param>
         /// <param name="itemId"> The id of the item this audio belongs to. </param>
         internal VoiceAudioItem(string conversationId, string itemId)
@@ -29,7 +29,7 @@ namespace Azure.AI.Projects.Agents
             ItemId = itemId;
         }
 
-        /// <summary> Initializes a new instance of <see cref="VoiceAudioItem"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.VoiceAudioItem"/>. </summary>
         /// <param name="conversationId"> The id of the conversation the item belongs to. </param>
         /// <param name="itemId"> The id of the item this audio belongs to. </param>
         /// <param name="role"> The role the audio belongs to. </param>

@@ -16,7 +16,7 @@ namespace Azure.Communication.Messages
     /// <summary> Response for the add participants operation. </summary>
     public partial class AddParticipantsResult : IJsonModel<AddParticipantsResult>
     {
-        /// <summary> Initializes a new instance of <see cref="AddParticipantsResult"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Messages.AddParticipantsResult"/> for deserialization. </summary>
         internal AddParticipantsResult()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.Communication.Messages
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AddParticipantsResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AddParticipantsResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AddParticipantsResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAddParticipantsResult(document.RootElement, options);
+                        return Messages.AddParticipantsResult.DeserializeAddParticipantsResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AddParticipantsResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Messages.AddParticipantsResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AddParticipantsResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AddParticipantsResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureCommunicationMessagesContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AddParticipantsResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Messages.AddParticipantsResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AddParticipantsResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AddParticipantsResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AddParticipantsResult IPersistableModel<AddParticipantsResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AddParticipantsResult IPersistableModel<AddParticipantsResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AddParticipantsResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AddParticipantsResult"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Messages.AddParticipantsResult"/> from. </param>
         public static explicit operator AddParticipantsResult(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAddParticipantsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Messages.AddParticipantsResult.DeserializeAddParticipantsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.Communication.Messages
         void IJsonModel<AddParticipantsResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,19 +81,19 @@ namespace Azure.Communication.Messages
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AddParticipantsResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AddParticipantsResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AddParticipantsResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Messages.AddParticipantsResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("invalidParticipants"u8);
             writer.WriteStartArray();
             foreach (UpdateParticipantsResult item in InvalidParticipants)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<UpdateParticipantsResult>(item, options);
             }
             writer.WriteEndArray();
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -112,26 +112,26 @@ namespace Azure.Communication.Messages
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AddParticipantsResult IJsonModel<AddParticipantsResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AddParticipantsResult IJsonModel<AddParticipantsResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AddParticipantsResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AddParticipantsResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AddParticipantsResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AddParticipantsResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Messages.AddParticipantsResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAddParticipantsResult(document.RootElement, options);
+            return Messages.AddParticipantsResult.DeserializeAddParticipantsResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AddParticipantsResult DeserializeAddParticipantsResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -149,12 +149,12 @@ namespace Azure.Communication.Messages
                     invalidParticipants = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AddParticipantsResult(invalidParticipants ?? new ChangeTrackingList<UpdateParticipantsResult>(), additionalBinaryDataProperties);
+            return new AddParticipantsResult((invalidParticipants ?? new ChangeTrackingList<UpdateParticipantsResult>()), additionalBinaryDataProperties);
         }
     }
 }

@@ -17,7 +17,7 @@ namespace Azure.Data.AI
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="EmbeddingResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AI.EmbeddingResult"/>. </summary>
         /// <param name="model"> The name of the model that produced the vectors. </param>
         /// <param name="outputDataKind"> The numeric type of the returned values. </param>
         /// <param name="data"> One entry per item in `inputs`, in request order. Empty when `output` is present. </param>
@@ -31,7 +31,7 @@ namespace Azure.Data.AI
             Warnings = new ChangeTrackingList<EmbeddingWarning>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="EmbeddingResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AI.EmbeddingResult"/>. </summary>
         /// <param name="model"> The name of the model that produced the vectors. </param>
         /// <param name="outputDataKind"> The numeric type of the returned values. </param>
         /// <param name="data"> One entry per item in `inputs`, in request order. Empty when `output` is present. </param>

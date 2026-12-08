@@ -13,7 +13,7 @@ namespace Azure.Storage.Blobs.Models
     /// <summary> The result of the List Blobs API. </summary>
     internal partial class ListBlobsFlatSegmentResult
     {
-        /// <summary> Initializes a new instance of <see cref="ListBlobsFlatSegmentResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListBlobsFlatSegmentResult"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="containerName"> The container name. </param>
         /// <param name="blobItems"> The list of blobs. </param>
@@ -24,7 +24,7 @@ namespace Azure.Storage.Blobs.Models
             BlobItems = blobItems.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListBlobsFlatSegmentResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListBlobsFlatSegmentResult"/>. </summary>
         /// <param name="serviceEndpoint"> The service endpoint. </param>
         /// <param name="containerName"> The container name. </param>
         /// <param name="prefix"> The prefix of the list operation. </param>

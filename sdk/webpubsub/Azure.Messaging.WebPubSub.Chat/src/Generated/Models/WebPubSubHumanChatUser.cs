@@ -12,7 +12,7 @@ using Azure;
 namespace Azure.Messaging.WebPubSub.Chat
 {
     /// <summary> A human end-user, identified by a user role. </summary>
-    public partial class WebPubSubHumanChatUser : WebPubSubChatUser
+    public partial class WebPubSubHumanChatUser : Chat.WebPubSubChatUser
     {
         /// <summary> Initializes a new instance of <see cref="WebPubSubHumanChatUser"/>. </summary>
         /// <param name="nickname"> User's display nickname. </param>

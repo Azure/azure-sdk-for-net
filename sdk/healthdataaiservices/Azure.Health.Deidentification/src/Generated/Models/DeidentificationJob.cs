@@ -17,7 +17,7 @@ namespace Azure.Health.Deidentification
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DeidentificationJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Deidentification.DeidentificationJob"/>. </summary>
         /// <param name="sourceLocation"> Storage location to perform the operation on. </param>
         /// <param name="targetLocation"> Target location to store output of operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="sourceLocation"/> or <paramref name="targetLocation"/> is null. </exception>
@@ -30,7 +30,7 @@ namespace Azure.Health.Deidentification
             TargetLocation = targetLocation;
         }
 
-        /// <summary> Initializes a new instance of <see cref="DeidentificationJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Deidentification.DeidentificationJob"/>. </summary>
         /// <param name="jobName"> The name of a job. </param>
         /// <param name="operationType"> Operation to perform on the input documents. </param>
         /// <param name="sourceLocation"> Storage location to perform the operation on. </param>

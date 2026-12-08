@@ -10,13 +10,13 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Evaluation Taxonomy Definition. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class EvaluationTaxonomy
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="EvaluationTaxonomy"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.EvaluationTaxonomy"/>. </summary>
         public EvaluationTaxonomy()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
@@ -24,7 +24,7 @@ namespace Azure.AI.Projects.Evaluation
             Properties = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="EvaluationTaxonomy"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.EvaluationTaxonomy"/>. </summary>
         /// <param name="id"> Asset ID, a unique identifier for the asset. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="version"> The version of the resource. </param>

@@ -13,7 +13,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Base type for functions that can modify document scores during ranking.
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="DistanceScoringFunction"/>, <see cref="FreshnessScoringFunction"/>, <see cref="MagnitudeScoringFunction"/>, <see cref="RandomScoringFunction"/>, and <see cref="TagScoringFunction"/>.
+    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.DistanceScoringFunction"/>, <see cref="Azure.Search.Documents.Indexes.Models.FreshnessScoringFunction"/>, <see cref="Azure.Search.Documents.Indexes.Models.MagnitudeScoringFunction"/>, <see cref="Azure.Search.Documents.Indexes.Models.RandomScoringFunction"/>, and <see cref="Azure.Search.Documents.Indexes.Models.TagScoringFunction"/>.
     /// </summary>
     public partial class ScoringFunction
     {

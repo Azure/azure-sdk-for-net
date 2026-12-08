@@ -17,7 +17,7 @@ namespace Azure.Messaging.WebPubSub.Chat
     /// <summary> Represents a chat room. </summary>
     public partial class WebPubSubChatRoom : IJsonModel<WebPubSubChatRoom>
     {
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatRoom"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Chat.WebPubSubChatRoom"/> for deserialization. </summary>
         internal WebPubSubChatRoom()
         {
         }
@@ -26,57 +26,57 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual WebPubSubChatRoom PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<WebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeWebPubSubChatRoom(document.RootElement, options);
+                        return Chat.WebPubSubChatRoom.DeserializeWebPubSubChatRoom(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(WebPubSubChatRoom)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Chat.WebPubSubChatRoom)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<WebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureMessagingWebPubSubChatContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(WebPubSubChatRoom)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Chat.WebPubSubChatRoom)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<WebPubSubChatRoom>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<WebPubSubChatRoom>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WebPubSubChatRoom IPersistableModel<WebPubSubChatRoom>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        WebPubSubChatRoom IPersistableModel<WebPubSubChatRoom>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<WebPubSubChatRoom>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="webPubSubChatRoom"> The <see cref="WebPubSubChatRoom"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(WebPubSubChatRoom webPubSubChatRoom)
+        /// <param name="webPubSubChatRoom"> The <see cref="Chat.WebPubSubChatRoom"/> to serialize into <see cref="Core.RequestContent"/>. </param>
+        public static implicit operator Core.RequestContent(WebPubSubChatRoom webPubSubChatRoom)
         {
-            if (webPubSubChatRoom == null)
+            if ((webPubSubChatRoom == null))
             {
                 return null;
             }
-            return RequestContent.Create(webPubSubChatRoom, ModelSerializationExtensions.WireOptions);
+            return Core.RequestContent.Create(webPubSubChatRoom, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="WebPubSubChatRoom"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Chat.WebPubSubChatRoom"/> from. </param>
         public static explicit operator WebPubSubChatRoom(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeWebPubSubChatRoom(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Chat.WebPubSubChatRoom.DeserializeWebPubSubChatRoom(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -84,7 +84,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         void IJsonModel<WebPubSubChatRoom>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -92,29 +92,29 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<WebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(WebPubSubChatRoom)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Chat.WebPubSubChatRoom)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("id"u8);
                 writer.WriteStringValue(Id);
             }
             writer.WritePropertyName("title"u8);
             writer.WriteStringValue(Title);
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("defaultConversation"u8);
                 writer.WriteStringValue(DefaultConversation);
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("etag"u8);
                 writer.WriteStringValue(Etag.ToString());
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -133,26 +133,26 @@ namespace Azure.Messaging.WebPubSub.Chat
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WebPubSubChatRoom IJsonModel<WebPubSubChatRoom>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        WebPubSubChatRoom IJsonModel<WebPubSubChatRoom>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual WebPubSubChatRoom JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<WebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(WebPubSubChatRoom)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Chat.WebPubSubChatRoom)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeWebPubSubChatRoom(document.RootElement, options);
+            return Chat.WebPubSubChatRoom.DeserializeWebPubSubChatRoom(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static WebPubSubChatRoom DeserializeWebPubSubChatRoom(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -183,7 +183,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     etag = new ETag(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

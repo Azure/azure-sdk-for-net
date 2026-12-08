@@ -23,7 +23,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="version"> The version of the Azure AI agent. When omitted, the latest version is used. </param>
         /// <param name="toolDescriptions"> Optional descriptions of tools available to the agent. </param>
         /// <param name="tools"> Tool definitions made available when invoking the agent. </param>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         internal AzureAIAgentTarget(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string name, string version, IList<ToolDescription> toolDescriptions, IList<ResponseTool> tools) : base(@type, additionalBinaryDataProperties)
         {
             Name = name;
@@ -52,7 +52,7 @@ namespace Azure.AI.Projects.Evaluation
         public IList<ToolDescription> ToolDescriptions { get; }
 
         /// <summary> Tool definitions made available when invoking the agent. </summary>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         public IList<ResponseTool> Tools { get; }
     }
 }

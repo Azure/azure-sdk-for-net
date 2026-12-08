@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
     /// <summary> An agent session providing a long-lived compute sandbox for hosted agent invocations. </summary>
     public partial class ProjectAgentSession : IJsonModel<ProjectAgentSession>
     {
-        /// <summary> Initializes a new instance of <see cref="ProjectAgentSession"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.ProjectAgentSession"/> for deserialization. </summary>
         internal ProjectAgentSession()
         {
         }
@@ -22,48 +22,48 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ProjectAgentSession PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProjectAgentSession>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ProjectAgentSession>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeProjectAgentSession(document.RootElement, options);
+                        return Agents.ProjectAgentSession.DeserializeProjectAgentSession(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ProjectAgentSession)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Agents.ProjectAgentSession)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProjectAgentSession>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ProjectAgentSession>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsAgentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ProjectAgentSession)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Agents.ProjectAgentSession)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ProjectAgentSession>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ProjectAgentSession>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ProjectAgentSession IPersistableModel<ProjectAgentSession>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ProjectAgentSession IPersistableModel<ProjectAgentSession>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ProjectAgentSession>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ProjectAgentSession"/> from. </param>
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="Agents.ProjectAgentSession"/> from. </param>
         public static explicit operator ProjectAgentSession(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeProjectAgentSession(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Agents.ProjectAgentSession.DeserializeProjectAgentSession(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -71,7 +71,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<ProjectAgentSession>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -79,38 +79,38 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProjectAgentSession>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ProjectAgentSession>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ProjectAgentSession)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Agents.ProjectAgentSession)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("agent_session_id"u8);
             writer.WriteStringValue(AgentSessionId);
             writer.WritePropertyName("version_indicator"u8);
-            writer.WriteObjectValue(VersionIndicator, options);
+            writer.WriteObjectValue<VersionIndicator>(VersionIndicator, options);
             writer.WritePropertyName("status"u8);
             writer.WriteStringValue(Status.ToString());
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("created_at"u8);
                 writer.WriteNumberValue(CreatedOn, "U");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("last_accessed_at"u8);
                 writer.WriteNumberValue(LastAccessedOn, "U");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("expires_at"u8);
                 writer.WriteNumberValue(ExpiresOn, "U");
             }
-            if (options.Format != "W" && Optional.IsDefined(StoppedOn))
+            if (((options.Format != "W") && Optional.IsDefined(StoppedOn)))
             {
                 writer.WritePropertyName("stopped_at"u8);
                 writer.WriteNumberValue(StoppedOn.Value, "U");
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -129,26 +129,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ProjectAgentSession IJsonModel<ProjectAgentSession>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ProjectAgentSession IJsonModel<ProjectAgentSession>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ProjectAgentSession JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProjectAgentSession>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ProjectAgentSession>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(ProjectAgentSession)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Agents.ProjectAgentSession)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeProjectAgentSession(document.RootElement, options);
+            return Agents.ProjectAgentSession.DeserializeProjectAgentSession(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ProjectAgentSession DeserializeProjectAgentSession(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -194,14 +194,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("stopped_at"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     stoppedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

@@ -14,7 +14,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ToolboxVersion"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.ToolboxVersion"/>. </summary>
         /// <param name="metadata">
         /// Set of 16 key-value pairs that can be attached to an object. This can be
         /// useful for storing additional information about the object in a structured
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Agents
             Skills = new ChangeTrackingList<ToolboxSkill>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ToolboxVersion"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.ToolboxVersion"/>. </summary>
         /// <param name="metadata">
         /// Set of 16 key-value pairs that can be attached to an object. This can be
         /// useful for storing additional information about the object in a structured

@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// The ProjectsAgentDefinition.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DeclarativeAgentDefinition"/>, <see cref="ExternalAgentDefinition"/>, <see cref="HostedAgentDefinition"/>, <see cref="VoiceAgentDefinition"/>, and <see cref="WorkflowAgentDefinition"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.DeclarativeAgentDefinition"/>, <see cref="Azure.AI.Projects.Agents.ExternalAgentDefinition"/>, <see cref="Azure.AI.Projects.Agents.HostedAgentDefinition"/>, <see cref="Azure.AI.Projects.Agents.VoiceAgentDefinition"/>, and <see cref="Azure.AI.Projects.Agents.WorkflowAgentDefinition"/>.
     /// </summary>
     public abstract partial class ProjectsAgentDefinition
     {

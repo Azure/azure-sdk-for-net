@@ -22,7 +22,7 @@ namespace Azure.Search.Documents.Indexes.Models
         private SearchResourceEncryptionKey _encryptionKey;
         private bool _encryptionKeyIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeBase"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeBase"/>. </summary>
         /// <param name="name"> The name of the knowledge base. </param>
         /// <param name="knowledgeSources"> Knowledge sources referenced by this knowledge base. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> or <paramref name="knowledgeSources"/> is null. </exception>
@@ -38,7 +38,7 @@ namespace Azure.Search.Documents.Indexes.Models
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeBase"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="global::Azure.Search.Documents.Indexes.Models.KnowledgeBase"/>. </summary>
         /// <param name="name"> The name of the knowledge base. </param>
         /// <param name="knowledgeSources"> Knowledge sources referenced by this knowledge base. </param>
         /// <param name="tools"> Named retrieval tools, each limited to a subset of this knowledge base's sources. When configured, MCP advertises these tools in addition to the built-in knowledge_base_retrieve tool, which retrieves from the full knowledge base. Omitting tools or supplying an empty array in this API version clears existing tools. </param>

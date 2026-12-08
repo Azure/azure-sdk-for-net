@@ -71,18 +71,18 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary> Converts a string to a <see cref="Frequency"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator Frequency?(string value) => value == null ? (Frequency?)null : new Frequency(value);
+        public static implicit operator Frequency?(string value) => (value == null) ? ((Frequency?)null) : new Frequency(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is Frequency other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is Frequency other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(Frequency other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

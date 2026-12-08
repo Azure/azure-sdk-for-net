@@ -15,36 +15,36 @@ namespace Azure.IoT.DeviceUpdate
     /// <summary> Client options for clients in this library. </summary>
     public partial class DeviceUpdateClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2026_06_01;
+        private const global::Azure.IoT.DeviceUpdate.DeviceUpdateClientOptions.ServiceVersion LatestVersion = global::Azure.IoT.DeviceUpdate.DeviceUpdateClientOptions.ServiceVersion.V2026_06_01;
 
         /// <summary> Initializes a new instance of DeviceUpdateClientOptions. </summary>
         /// <param name="version"> The service version. </param>
-        public DeviceUpdateClientOptions(ServiceVersion version = LatestVersion)
+        public DeviceUpdateClientOptions(global::Azure.IoT.DeviceUpdate.DeviceUpdateClientOptions.ServiceVersion version = LatestVersion)
         {
             Version = version switch
             {
-                ServiceVersion.V2022_10_01 => "2022-10-01",
-                ServiceVersion.V2026_06_01 => "2026-06-01",
+                global::Azure.IoT.DeviceUpdate.DeviceUpdateClientOptions.ServiceVersion.V2022_10_01 => "2022-10-01",
+                global::Azure.IoT.DeviceUpdate.DeviceUpdateClientOptions.ServiceVersion.V2026_06_01 => "2026-06-01",
                 _ => throw new NotSupportedException()
             };
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Initializes a new instance of DeviceUpdateClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal DeviceUpdateClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2026-06-01";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Gets the Version. </summary>

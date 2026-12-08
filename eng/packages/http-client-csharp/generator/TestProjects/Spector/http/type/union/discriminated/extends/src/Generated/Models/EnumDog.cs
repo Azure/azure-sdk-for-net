@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace _Type.Union.Discriminated.Extends._EnumDiscriminator
 {
-    public partial class EnumDog : EnumPet
+    public partial class EnumDog : _EnumDiscriminator.EnumPet
     {
         public EnumDog(string name, bool bark) : base(PetKind.Dog, name) => throw null;
 

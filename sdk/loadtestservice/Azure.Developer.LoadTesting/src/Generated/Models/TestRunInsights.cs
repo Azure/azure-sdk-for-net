@@ -16,14 +16,14 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="TestRunInsights"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.TestRunInsights"/>. </summary>
         public TestRunInsights()
         {
             Columns = new ChangeTrackingList<TestRunInsightColumn>();
             Rows = new ChangeTrackingDictionary<string, IDictionary<string, string>>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="TestRunInsights"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LoadTesting.TestRunInsights"/>. </summary>
         /// <param name="columns"> The columns of the insights. </param>
         /// <param name="rows"> The rows of the insights. </param>
         /// <param name="version"> The version of the insights. </param>

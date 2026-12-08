@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Analytics.Defender.Easm
 {
     /// <summary> Extension methods to add <see cref="EasmClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class EasmClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="EasmClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

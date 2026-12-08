@@ -16,12 +16,12 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="JsRuntimeOptions"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.JsRuntimeOptions"/>. </summary>
         public JsRuntimeOptions()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="JsRuntimeOptions"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.JsRuntimeOptions"/>. </summary>
         /// <param name="logExceptionDetails"> Whether to log exception details in the runtime. </param>
         /// <param name="maxCachedInterpreters"> Maximum number of cached interpreters. </param>
         /// <param name="maxExecutionTimeMs"> Maximum execution time in milliseconds. </param>

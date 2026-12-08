@@ -26,8 +26,8 @@ namespace SpecialWords._ModelProperties
 
         string IPersistableModel<DictMethods>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="dictMethods"> The <see cref="DictMethods"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(DictMethods dictMethods) => throw null;
+        /// <param name="dictMethods"> The <see cref="DictMethods"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(DictMethods dictMethods) => throw null;
 
         void IJsonModel<DictMethods>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

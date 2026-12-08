@@ -14,7 +14,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Azure.Storage.Files.Shares
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     internal static partial class ShareClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="ShareClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

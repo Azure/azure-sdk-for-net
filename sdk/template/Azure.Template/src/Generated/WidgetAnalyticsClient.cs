@@ -45,7 +45,7 @@ namespace Azure.Template
             options ??= new WidgetAnalyticsClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -68,7 +68,7 @@ namespace Azure.Template
 
         /// <summary> Initializes a new instance of WidgetAnalyticsClient from a <see cref="WidgetAnalyticsClientSettings"/>. </summary>
         /// <param name="settings"> The settings for WidgetAnalyticsClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public WidgetAnalyticsClient(WidgetAnalyticsClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -82,7 +82,7 @@ namespace Azure.Template
         /// <summary> Initializes a new instance of AzureWidgets. </summary>
         public virtual AzureWidgets GetAzureWidgetsClient()
         {
-            return Volatile.Read(ref _cachedAzureWidgets) ?? Interlocked.CompareExchange(ref _cachedAzureWidgets, new AzureWidgets(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAzureWidgets;
+            return (Volatile.Read(ref _cachedAzureWidgets) ?? (Interlocked.CompareExchange(ref _cachedAzureWidgets, new AzureWidgets(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAzureWidgets));
         }
     }
 }

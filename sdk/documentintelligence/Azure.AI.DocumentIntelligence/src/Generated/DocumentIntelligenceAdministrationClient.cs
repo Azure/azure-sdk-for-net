@@ -55,7 +55,7 @@ namespace Azure.AI.DocumentIntelligence
             options ??= new DocumentIntelligenceClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -87,8 +87,8 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <summary> Initializes a new instance of DocumentIntelligenceAdministrationClient from a <see cref="DocumentIntelligenceAdministrationClientSettings"/>. </summary>
         /// <param name="settings"> The settings for DocumentIntelligenceAdministrationClient. </param>
-        [Experimental("SCME0002")]
-        public DocumentIntelligenceAdministrationClient(DocumentIntelligenceAdministrationClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public DocumentIntelligenceAdministrationClient(DocumentIntelligenceAdministrationClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? ((HttpPipelinePolicy)new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader)) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -120,7 +120,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAuthorizeModelCopyRequest(content, context);
+                using HttpMessage message = this.CreateAuthorizeModelCopyRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -152,7 +152,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAuthorizeModelCopyRequest(content, context);
+                using HttpMessage message = this.CreateAuthorizeModelCopyRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -184,7 +184,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-                using HttpMessage message = CreateGetModelRequest(modelId, context);
+                using HttpMessage message = this.CreateGetModelRequest(modelId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -216,7 +216,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-                using HttpMessage message = CreateGetModelRequest(modelId, context);
+                using HttpMessage message = this.CreateGetModelRequest(modelId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -236,8 +236,8 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            Response result = GetModel(modelId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DocumentModelDetails)result, result);
+            Response result = this.GetModel(modelId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DocumentModelDetails)result), result);
         }
 
         /// <summary> Gets detailed document model information. </summary>
@@ -250,8 +250,8 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            Response result = await GetModelAsync(modelId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DocumentModelDetails)result, result);
+            Response result = await this.GetModelAsync(modelId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DocumentModelDetails)result), result);
         }
 
         /// <summary>
@@ -267,7 +267,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetModels(RequestContext context)
         {
-            return new GetModelsCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetModels");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetModelsCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetModels");
         }
 
         /// <summary>
@@ -283,7 +283,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetModelsAsync(RequestContext context)
         {
-            return new GetModelsAsyncCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetModels");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetModelsAsyncCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetModels");
         }
 
         /// <summary> List all document models. </summary>
@@ -291,7 +291,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DocumentModelDetails> GetModels(CancellationToken cancellationToken = default)
         {
-            return new GetModelsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetModels");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetModelsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetModels");
         }
 
         /// <summary> List all document models. </summary>
@@ -299,7 +299,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DocumentModelDetails> GetModelsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetModelsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetModels");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetModelsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetModels");
         }
 
         /// <summary>
@@ -324,7 +324,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-                using HttpMessage message = CreateDeleteModelRequest(modelId, context);
+                using HttpMessage message = this.CreateDeleteModelRequest(modelId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -356,7 +356,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-                using HttpMessage message = CreateDeleteModelRequest(modelId, context);
+                using HttpMessage message = this.CreateDeleteModelRequest(modelId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -376,7 +376,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return DeleteModel(modelId, cancellationToken.ToRequestContext());
+            return this.DeleteModel(modelId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes document model. </summary>
@@ -389,7 +389,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return await DeleteModelAsync(modelId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteModelAsync(modelId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -409,7 +409,7 @@ namespace Azure.AI.DocumentIntelligence
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetResourceDetailsRequest(context);
+                using HttpMessage message = this.CreateGetResourceDetailsRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -436,7 +436,7 @@ namespace Azure.AI.DocumentIntelligence
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetResourceDetailsRequest(context);
+                using HttpMessage message = this.CreateGetResourceDetailsRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -451,8 +451,8 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<DocumentIntelligenceResourceDetails> GetResourceDetails(CancellationToken cancellationToken = default)
         {
-            Response result = GetResourceDetails(cancellationToken.ToRequestContext());
-            return Response.FromValue((DocumentIntelligenceResourceDetails)result, result);
+            Response result = this.GetResourceDetails(cancellationToken.ToRequestContext());
+            return Response.FromValue(((DocumentIntelligenceResourceDetails)result), result);
         }
 
         /// <summary> Return information about the current resource. </summary>
@@ -460,8 +460,8 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<DocumentIntelligenceResourceDetails>> GetResourceDetailsAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetResourceDetailsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DocumentIntelligenceResourceDetails)result, result);
+            Response result = await this.GetResourceDetailsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DocumentIntelligenceResourceDetails)result), result);
         }
 
         /// <summary>
@@ -486,7 +486,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationRequest(operationId, context);
+                using HttpMessage message = this.CreateGetOperationRequest(operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -518,7 +518,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationRequest(operationId, context);
+                using HttpMessage message = this.CreateGetOperationRequest(operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -538,8 +538,8 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = GetOperation(operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DocumentIntelligenceOperationDetails)result, result);
+            Response result = this.GetOperation(operationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DocumentIntelligenceOperationDetails)result), result);
         }
 
         /// <summary> Gets operation info. </summary>
@@ -552,8 +552,8 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = await GetOperationAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DocumentIntelligenceOperationDetails)result, result);
+            Response result = await this.GetOperationAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DocumentIntelligenceOperationDetails)result), result);
         }
 
         /// <summary>
@@ -569,7 +569,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetOperations(RequestContext context)
         {
-            return new GetOperationsCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetOperations");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetOperationsCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetOperations");
         }
 
         /// <summary>
@@ -585,7 +585,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetOperationsAsync(RequestContext context)
         {
-            return new GetOperationsAsyncCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetOperations");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetOperationsAsyncCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetOperations");
         }
 
         /// <summary> Lists all operations. </summary>
@@ -593,7 +593,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DocumentIntelligenceOperationDetails> GetOperations(CancellationToken cancellationToken = default)
         {
-            return new GetOperationsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetOperations");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetOperationsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetOperations");
         }
 
         /// <summary> Lists all operations. </summary>
@@ -601,7 +601,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DocumentIntelligenceOperationDetails> GetOperationsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetOperationsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetOperations");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetOperationsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetOperations");
         }
 
         /// <summary>
@@ -626,7 +626,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAuthorizeClassifierCopyRequest(content, context);
+                using HttpMessage message = this.CreateAuthorizeClassifierCopyRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -658,7 +658,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAuthorizeClassifierCopyRequest(content, context);
+                using HttpMessage message = this.CreateAuthorizeClassifierCopyRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -690,7 +690,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNullOrEmpty(classifierId, nameof(classifierId));
 
-                using HttpMessage message = CreateGetClassifierRequest(classifierId, context);
+                using HttpMessage message = this.CreateGetClassifierRequest(classifierId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -722,7 +722,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNullOrEmpty(classifierId, nameof(classifierId));
 
-                using HttpMessage message = CreateGetClassifierRequest(classifierId, context);
+                using HttpMessage message = this.CreateGetClassifierRequest(classifierId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -742,8 +742,8 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(classifierId, nameof(classifierId));
 
-            Response result = GetClassifier(classifierId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DocumentClassifierDetails)result, result);
+            Response result = this.GetClassifier(classifierId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DocumentClassifierDetails)result), result);
         }
 
         /// <summary> Gets detailed document classifier information. </summary>
@@ -756,8 +756,8 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(classifierId, nameof(classifierId));
 
-            Response result = await GetClassifierAsync(classifierId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DocumentClassifierDetails)result, result);
+            Response result = await this.GetClassifierAsync(classifierId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DocumentClassifierDetails)result), result);
         }
 
         /// <summary>
@@ -773,7 +773,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetClassifiers(RequestContext context)
         {
-            return new GetClassifiersCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetClassifiers");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetClassifiersCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetClassifiers");
         }
 
         /// <summary>
@@ -789,7 +789,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetClassifiersAsync(RequestContext context)
         {
-            return new GetClassifiersAsyncCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetClassifiers");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetClassifiersAsyncCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetClassifiers");
         }
 
         /// <summary> List all document classifiers. </summary>
@@ -797,7 +797,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DocumentClassifierDetails> GetClassifiers(CancellationToken cancellationToken = default)
         {
-            return new GetClassifiersCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetClassifiers");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetClassifiersCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetClassifiers");
         }
 
         /// <summary> List all document classifiers. </summary>
@@ -805,7 +805,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DocumentClassifierDetails> GetClassifiersAsync(CancellationToken cancellationToken = default)
         {
-            return new GetClassifiersAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetClassifiers");
+            return new global::Azure.AI.DocumentIntelligence.DocumentIntelligenceAdministrationClient.GetClassifiersAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetClassifiers");
         }
 
         /// <summary>
@@ -830,7 +830,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNullOrEmpty(classifierId, nameof(classifierId));
 
-                using HttpMessage message = CreateDeleteClassifierRequest(classifierId, context);
+                using HttpMessage message = this.CreateDeleteClassifierRequest(classifierId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -862,7 +862,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Argument.AssertNotNullOrEmpty(classifierId, nameof(classifierId));
 
-                using HttpMessage message = CreateDeleteClassifierRequest(classifierId, context);
+                using HttpMessage message = this.CreateDeleteClassifierRequest(classifierId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -882,7 +882,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(classifierId, nameof(classifierId));
 
-            return DeleteClassifier(classifierId, cancellationToken.ToRequestContext());
+            return this.DeleteClassifier(classifierId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes document classifier. </summary>
@@ -895,7 +895,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(classifierId, nameof(classifierId));
 
-            return await DeleteClassifierAsync(classifierId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteClassifierAsync(classifierId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

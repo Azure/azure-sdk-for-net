@@ -14,7 +14,7 @@ namespace Azure.AI.Projects.Evaluation
     /// <summary> Evaluator Generation Job resource — a long-running job that generates rubric-based evaluator definitions from source materials. On success, the result is the persisted EvaluatorVersion. </summary>
     public partial class EvaluatorGenerationJob : IJsonModel<EvaluatorGenerationJob>
     {
-        /// <summary> Initializes a new instance of <see cref="EvaluatorGenerationJob"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="Evaluation.EvaluatorGenerationJob"/> for deserialization. </summary>
         internal EvaluatorGenerationJob()
         {
         }
@@ -23,48 +23,48 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual EvaluatorGenerationJob PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluatorGenerationJob>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluatorGenerationJob>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeEvaluatorGenerationJob(document.RootElement, options);
+                        return Evaluation.EvaluatorGenerationJob.DeserializeEvaluatorGenerationJob(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(EvaluatorGenerationJob)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Evaluation.EvaluatorGenerationJob)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluatorGenerationJob>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluatorGenerationJob>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(EvaluatorGenerationJob)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Evaluation.EvaluatorGenerationJob)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<EvaluatorGenerationJob>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<EvaluatorGenerationJob>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EvaluatorGenerationJob IPersistableModel<EvaluatorGenerationJob>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        EvaluatorGenerationJob IPersistableModel<EvaluatorGenerationJob>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<EvaluatorGenerationJob>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="EvaluatorGenerationJob"/> from. </param>
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="Evaluation.EvaluatorGenerationJob"/> from. </param>
         public static explicit operator EvaluatorGenerationJob(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeEvaluatorGenerationJob(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return Evaluation.EvaluatorGenerationJob.DeserializeEvaluatorGenerationJob(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -72,7 +72,7 @@ namespace Azure.AI.Projects.Evaluation
         void IJsonModel<EvaluatorGenerationJob>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -80,36 +80,36 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluatorGenerationJob>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluatorGenerationJob>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(EvaluatorGenerationJob)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Evaluation.EvaluatorGenerationJob)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("id"u8);
                 writer.WriteStringValue(Id);
             }
-            if (options.Format != "W" && Optional.IsDefined(Result))
+            if (((options.Format != "W") && Optional.IsDefined(Result)))
             {
                 writer.WritePropertyName("result"u8);
-                writer.WriteObjectValue(Result, options);
+                writer.WriteObjectValue<EvaluatorVersion>(Result, options);
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("status"u8);
                 writer.WriteStringValue(Status.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(Error))
+            if (((options.Format != "W") && Optional.IsDefined(Error)))
             {
                 writer.WritePropertyName("error"u8);
-                writer.WriteObjectValue(Error, options);
+                writer.WriteObjectValue<FoundryOpenAIError>(Error, options);
             }
             writer.WritePropertyName("sources"u8);
             writer.WriteStartArray();
             foreach (EvaluatorGenerationJobSource item in Sources)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<EvaluatorGenerationJobSource>(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("model"u8);
@@ -126,32 +126,32 @@ namespace Azure.AI.Projects.Evaluation
                 writer.WritePropertyName("evaluator_description"u8);
                 writer.WriteStringValue(EvaluatorDescription);
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("created_at"u8);
                 writer.WriteNumberValue(CreatedAt, "U");
             }
-            if (options.Format != "W" && Optional.IsDefined(FinishedAt))
+            if (((options.Format != "W") && Optional.IsDefined(FinishedAt)))
             {
                 writer.WritePropertyName("finished_at"u8);
                 writer.WriteNumberValue(FinishedAt.Value, "U");
             }
-            if (options.Format != "W" && Optional.IsDefined(Usage))
+            if (((options.Format != "W") && Optional.IsDefined(Usage)))
             {
                 writer.WritePropertyName("usage"u8);
-                writer.WriteObjectValue(Usage, options);
+                writer.WriteObjectValue<EvaluatorGenerationTokenUsage>(Usage, options);
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(InputQualityWarnings))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(InputQualityWarnings)))
             {
                 writer.WritePropertyName("input_quality_warnings"u8);
                 writer.WriteStartArray();
                 foreach (RubricGenerationInputQualityWarning item in InputQualityWarnings)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<RubricGenerationInputQualityWarning>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -170,26 +170,26 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EvaluatorGenerationJob IJsonModel<EvaluatorGenerationJob>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        EvaluatorGenerationJob IJsonModel<EvaluatorGenerationJob>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual EvaluatorGenerationJob JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluatorGenerationJob>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluatorGenerationJob>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(EvaluatorGenerationJob)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Evaluation.EvaluatorGenerationJob)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeEvaluatorGenerationJob(document.RootElement, options);
+            return Evaluation.EvaluatorGenerationJob.DeserializeEvaluatorGenerationJob(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static EvaluatorGenerationJob DeserializeEvaluatorGenerationJob(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -216,7 +216,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("result"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -230,7 +230,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("error"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -274,7 +274,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("finished_at"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -283,7 +283,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("usage"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -292,7 +292,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("input_quality_warnings"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -304,7 +304,7 @@ namespace Azure.AI.Projects.Evaluation
                     inputQualityWarnings = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -314,7 +314,7 @@ namespace Azure.AI.Projects.Evaluation
                 result,
                 status,
                 error,
-                sources ?? new ChangeTrackingList<EvaluatorGenerationJobSource>(),
+                (sources ?? new ChangeTrackingList<EvaluatorGenerationJobSource>()),
                 model,
                 evaluatorName,
                 evaluatorDisplayName,
@@ -322,7 +322,7 @@ namespace Azure.AI.Projects.Evaluation
                 createdAt,
                 finishedAt,
                 usage,
-                inputQualityWarnings ?? new ChangeTrackingList<RubricGenerationInputQualityWarning>(),
+                (inputQualityWarnings ?? new ChangeTrackingList<RubricGenerationInputQualityWarning>()),
                 additionalBinaryDataProperties);
         }
     }

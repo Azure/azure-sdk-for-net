@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace _Type.Model.Inheritance.NestedDiscriminator
 {
-    public partial class Salmon : Fish
+    public partial class Salmon : NestedDiscriminator.Fish
     {
         public Salmon(int age) : base("salmon", age) => throw null;
 

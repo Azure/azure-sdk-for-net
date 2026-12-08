@@ -8,7 +8,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Projects
 {
     /// <summary> CosmosDB Vector Store Index Definition. </summary>
-    public partial class AIProjectCosmosDBIndex : AIProjectIndex
+    public partial class AIProjectCosmosDBIndex : Projects.AIProjectIndex
     {
         /// <summary> Initializes a new instance of <see cref="AIProjectCosmosDBIndex"/>. </summary>
         public AIProjectCosmosDBIndex() : base(IndexType.CosmosDB)

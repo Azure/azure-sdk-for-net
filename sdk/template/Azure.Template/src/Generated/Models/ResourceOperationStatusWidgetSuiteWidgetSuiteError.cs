@@ -17,7 +17,7 @@ namespace Azure.Template
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ResourceOperationStatusWidgetSuiteWidgetSuiteError"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Template.ResourceOperationStatusWidgetSuiteWidgetSuiteError"/>. </summary>
         /// <param name="id"> The unique ID of the operation. </param>
         /// <param name="status"> The status of the operation. </param>
         internal ResourceOperationStatusWidgetSuiteWidgetSuiteError(string id, OperationState status)
@@ -26,7 +26,7 @@ namespace Azure.Template
             Status = status;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ResourceOperationStatusWidgetSuiteWidgetSuiteError"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Template.ResourceOperationStatusWidgetSuiteWidgetSuiteError"/>. </summary>
         /// <param name="id"> The unique ID of the operation. </param>
         /// <param name="status"> The status of the operation. </param>
         /// <param name="error"> Error object that describes the error when status is "Failed". </param>

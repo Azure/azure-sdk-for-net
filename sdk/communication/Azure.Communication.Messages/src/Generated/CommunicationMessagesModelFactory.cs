@@ -72,7 +72,7 @@ namespace Azure.Communication.Messages
 
         /// <summary>
         /// The message content object used to create interactive messages components.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Messages.ActionGroupContent"/>, <see cref="Messages.ButtonSetContent"/>, <see cref="Messages.DocumentMessageContent"/>, <see cref="Messages.ImageMessageContent"/>, <see cref="Messages.LinkContent"/>, <see cref="Messages.TextMessageContent"/>, and <see cref="Messages.VideoMessageContent"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.ActionGroupContent"/>, <see cref="Azure.Communication.Messages.ButtonSetContent"/>, <see cref="Azure.Communication.Messages.DocumentMessageContent"/>, <see cref="Azure.Communication.Messages.ImageMessageContent"/>, <see cref="Azure.Communication.Messages.LinkContent"/>, <see cref="Azure.Communication.Messages.TextMessageContent"/>, and <see cref="Azure.Communication.Messages.VideoMessageContent"/>.
         /// </summary>
         /// <param name="kind"> Kind of MessageContent. </param>
         /// <returns> A new <see cref="Messages.MessageContent"/> instance for mocking. </returns>
@@ -175,7 +175,7 @@ namespace Azure.Communication.Messages
 
         /// <summary>
         /// Binding actions to the interactive message.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.Channels.WhatsAppButtonActionBindings"/>, <see cref="Models.Channels.WhatsAppListActionBindings"/>, and <see cref="Models.Channels.WhatsAppUrlActionBindings"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.Models.Channels.WhatsAppButtonActionBindings"/>, <see cref="Azure.Communication.Messages.Models.Channels.WhatsAppListActionBindings"/>, and <see cref="Azure.Communication.Messages.Models.Channels.WhatsAppUrlActionBindings"/>.
         /// </summary>
         /// <param name="kind"> Kind of the MessageActionBinding. </param>
         /// <returns> A new <see cref="Messages.ActionBindings"/> instance for mocking. </returns>
@@ -186,7 +186,7 @@ namespace Azure.Communication.Messages
 
         /// <summary> WhatsApp List Binding actions to the interactive message. </summary>
         /// <param name="content"> Action content of Interactive message. </param>
-        /// <returns> A new <see cref="Models.Channels.WhatsAppListActionBindings"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Communication.Messages.Models.Channels.WhatsAppListActionBindings"/> instance for mocking. </returns>
         public static WhatsAppListActionBindings WhatsAppListActionBindings(ActionGroupContent content = default)
         {
             return new WhatsAppListActionBindings(MessageActionBindingKind.WhatsAppListAction, additionalBinaryDataProperties: null, content);
@@ -194,7 +194,7 @@ namespace Azure.Communication.Messages
 
         /// <summary> WhatsApp Binding actions to the interactive message. </summary>
         /// <param name="content"> Action content of Interactive message. </param>
-        /// <returns> A new <see cref="Models.Channels.WhatsAppButtonActionBindings"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Communication.Messages.Models.Channels.WhatsAppButtonActionBindings"/> instance for mocking. </returns>
         public static WhatsAppButtonActionBindings WhatsAppButtonActionBindings(ButtonSetContent content = default)
         {
             return new WhatsAppButtonActionBindings(MessageActionBindingKind.WhatsAppButtonAction, additionalBinaryDataProperties: null, content);
@@ -202,7 +202,7 @@ namespace Azure.Communication.Messages
 
         /// <summary> WhatsApp Binding actions to the interactive message. </summary>
         /// <param name="content"> Action content of Interactive message. </param>
-        /// <returns> A new <see cref="Models.Channels.WhatsAppUrlActionBindings"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Communication.Messages.Models.Channels.WhatsAppUrlActionBindings"/> instance for mocking. </returns>
         public static WhatsAppUrlActionBindings WhatsAppUrlActionBindings(LinkContent content = default)
         {
             return new WhatsAppUrlActionBindings(MessageActionBindingKind.WhatsAppUrlAction, additionalBinaryDataProperties: null, content);
@@ -210,7 +210,7 @@ namespace Azure.Communication.Messages
 
         /// <summary>
         /// The binding object to link values to the template specific locations
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.Channels.WhatsAppMessageTemplateBindings"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.Models.Channels.WhatsAppMessageTemplateBindings"/>.
         /// </summary>
         /// <param name="kind"> The type discriminator describing a template bindings type. </param>
         /// <returns> A new <see cref="Messages.MessageTemplateBindings"/> instance for mocking. </returns>
@@ -224,7 +224,7 @@ namespace Azure.Communication.Messages
         /// <param name="body"> The body template bindings. </param>
         /// <param name="footer"> The footer template bindings. </param>
         /// <param name="buttons"> The button template bindings. </param>
-        /// <returns> A new <see cref="Models.Channels.WhatsAppMessageTemplateBindings"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Communication.Messages.Models.Channels.WhatsAppMessageTemplateBindings"/> instance for mocking. </returns>
         public static WhatsAppMessageTemplateBindings WhatsAppMessageTemplateBindings(IEnumerable<WhatsAppMessageTemplateBindingsComponent> header = default, IEnumerable<WhatsAppMessageTemplateBindingsComponent> body = default, IEnumerable<WhatsAppMessageTemplateBindingsComponent> footer = default, IEnumerable<WhatsAppMessageTemplateBindingsButton> buttons = default)
         {
             header ??= new ChangeTrackingList<WhatsAppMessageTemplateBindingsComponent>();
@@ -243,7 +243,7 @@ namespace Azure.Communication.Messages
 
         /// <summary> The template bindings component for WhatsApp. </summary>
         /// <param name="refValue"> The name of the referenced item in the template values. </param>
-        /// <returns> A new <see cref="Models.Channels.WhatsAppMessageTemplateBindingsComponent"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Communication.Messages.Models.Channels.WhatsAppMessageTemplateBindingsComponent"/> instance for mocking. </returns>
         public static WhatsAppMessageTemplateBindingsComponent WhatsAppMessageTemplateBindingsComponent(string refValue = default)
         {
             return new WhatsAppMessageTemplateBindingsComponent(refValue, additionalBinaryDataProperties: null);
@@ -252,7 +252,7 @@ namespace Azure.Communication.Messages
         /// <summary> The template bindings component button for WhatsApp. </summary>
         /// <param name="subType"> The WhatsApp button sub type. </param>
         /// <param name="refValue"> The name of the referenced item in the template values. </param>
-        /// <returns> A new <see cref="Models.Channels.WhatsAppMessageTemplateBindingsButton"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Communication.Messages.Models.Channels.WhatsAppMessageTemplateBindingsButton"/> instance for mocking. </returns>
         public static WhatsAppMessageTemplateBindingsButton WhatsAppMessageTemplateBindingsButton(string subType = default, string refValue = default)
         {
             return new WhatsAppMessageTemplateBindingsButton(subType, refValue, additionalBinaryDataProperties: null);
@@ -291,7 +291,7 @@ namespace Azure.Communication.Messages
 
         /// <summary>
         /// Advanced Messaging conversation participant.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Messages.ExternalConversationParticipant"/> and <see cref="Messages.InternalConversationParticipant"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.ExternalConversationParticipant"/> and <see cref="Azure.Communication.Messages.InternalConversationParticipant"/>.
         /// </summary>
         /// <param name="id"> Participant Identifier. </param>
         /// <param name="displayName"> Participant display name. </param>
@@ -314,7 +314,7 @@ namespace Azure.Communication.Messages
 
         /// <summary>
         /// Details of an external platform contact.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Messages.BotContact"/>, <see cref="Messages.CommunicationContact"/>, and <see cref="Models.Channels.WhatsAppContact"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.BotContact"/>, <see cref="Azure.Communication.Messages.CommunicationContact"/>, and <see cref="Azure.Communication.Messages.Models.Channels.WhatsAppContact"/>.
         /// </summary>
         /// <param name="id"> External platform identifier. </param>
         /// <param name="kind"> Type of message platform (e.g., WhatsApp). </param>
@@ -343,7 +343,7 @@ namespace Azure.Communication.Messages
 
         /// <summary> WhatsApp Contact. </summary>
         /// <param name="id"> External platform identifier. </param>
-        /// <returns> A new <see cref="Models.Channels.WhatsAppContact"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="global::Azure.Communication.Messages.Models.Channels.WhatsAppContact"/> instance for mocking. </returns>
         public static WhatsAppContact WhatsAppContact(string id = default)
         {
             return new WhatsAppContact(id, MessagePlatformKind.WhatsApp, additionalBinaryDataProperties: null);
@@ -391,7 +391,7 @@ namespace Azure.Communication.Messages
 
         /// <summary>
         /// Details of the conversation message content.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Messages.AudioConversationMessageContent"/>, <see cref="Messages.DocumentConversationMessageContent"/>, <see cref="Messages.ImageConversationMessageContent"/>, <see cref="Messages.TemplateConversationMessageContent"/>, <see cref="Messages.TextConversationMessageContent"/>, and <see cref="Messages.VideoConversationMessageContent"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.AudioConversationMessageContent"/>, <see cref="Azure.Communication.Messages.DocumentConversationMessageContent"/>, <see cref="Azure.Communication.Messages.ImageConversationMessageContent"/>, <see cref="Azure.Communication.Messages.TemplateConversationMessageContent"/>, <see cref="Azure.Communication.Messages.TextConversationMessageContent"/>, and <see cref="Azure.Communication.Messages.VideoConversationMessageContent"/>.
         /// </summary>
         /// <param name="kind"> The type discriminator describing a message type. </param>
         /// <returns> A new <see cref="Messages.ConversationMessageContent"/> instance for mocking. </returns>

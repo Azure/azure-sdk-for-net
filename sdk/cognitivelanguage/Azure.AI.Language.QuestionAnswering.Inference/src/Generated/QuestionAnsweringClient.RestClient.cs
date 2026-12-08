@@ -23,7 +23,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             uri.Reset(_endpoint);
             uri.AppendPath("/language", false);
             uri.AppendPath("/:query-knowledgebases", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -45,7 +45,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             uri.Reset(_endpoint);
             uri.AppendPath("/language", false);
             uri.AppendPath("/:query-text", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

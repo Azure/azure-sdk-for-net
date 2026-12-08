@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Analytics.Purview.DataMap
 {
     /// <summary> Represents the settings used to configure a <see cref="DataMapClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class DataMapClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>
@@ -28,12 +28,12 @@ namespace Azure.Analytics.Purview.DataMap
         {
             if (Uri.TryCreate(section["Endpoint"], UriKind.Absolute, out Uri endpoint))
             {
-                Endpoint = endpoint;
+                this.Endpoint = endpoint;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new DataMapClientOptions(optionsSection);
+                this.Options = new DataMapClientOptions(optionsSection);
             }
         }
     }

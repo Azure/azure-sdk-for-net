@@ -27,8 +27,8 @@ namespace _Type.Property.ValueTypes
 
         string IPersistableModel<BooleanProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="booleanProperty"> The <see cref="BooleanProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(BooleanProperty booleanProperty) => throw null;
+        /// <param name="booleanProperty"> The <see cref="ValueTypes.BooleanProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(BooleanProperty booleanProperty) => throw null;
 
         public static explicit operator BooleanProperty(Response response) => throw null;
 

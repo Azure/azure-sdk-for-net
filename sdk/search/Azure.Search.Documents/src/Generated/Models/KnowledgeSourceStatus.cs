@@ -25,14 +25,14 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         private KnowledgeSourceStatistics _statistics;
         private bool _statisticsIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeSourceStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.KnowledgeSourceStatus"/>. </summary>
         /// <param name="synchronizationStatus"> The current synchronization status. </param>
         public KnowledgeSourceStatus(KnowledgeSourceSynchronizationStatus synchronizationStatus)
         {
             SynchronizationStatus = synchronizationStatus;
         }
 
-        /// <summary> Initializes a new instance of <see cref="KnowledgeSourceStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.KnowledgeSourceStatus"/>. </summary>
         /// <param name="kind"> Identifies the Knowledge Source kind directly from the Status response. </param>
         /// <param name="synchronizationStatus"> The current synchronization status. </param>
         /// <param name="synchronizationInterval"> The synchronization interval (e.g., '1d' for daily). Null if no schedule is configured. </param>

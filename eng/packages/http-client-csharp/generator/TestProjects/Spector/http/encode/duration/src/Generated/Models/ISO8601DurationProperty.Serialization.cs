@@ -27,8 +27,8 @@ namespace Encode.Duration._Property
 
         string IPersistableModel<ISO8601DurationProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="isO8601DurationProperty"> The <see cref="ISO8601DurationProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ISO8601DurationProperty isO8601DurationProperty) => throw null;
+        /// <param name="isO8601DurationProperty"> The <see cref="_Property.ISO8601DurationProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ISO8601DurationProperty isO8601DurationProperty) => throw null;
 
         public static explicit operator ISO8601DurationProperty(Response response) => throw null;
 

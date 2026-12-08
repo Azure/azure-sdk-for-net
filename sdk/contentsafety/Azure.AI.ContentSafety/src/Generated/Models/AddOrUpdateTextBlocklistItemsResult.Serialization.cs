@@ -16,7 +16,7 @@ namespace Azure.AI.ContentSafety
     /// <summary> The response of adding blocklistItems to the text blocklist. </summary>
     public partial class AddOrUpdateTextBlocklistItemsResult : IJsonModel<AddOrUpdateTextBlocklistItemsResult>
     {
-        /// <summary> Initializes a new instance of <see cref="AddOrUpdateTextBlocklistItemsResult"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContentSafety.AddOrUpdateTextBlocklistItemsResult"/> for deserialization. </summary>
         internal AddOrUpdateTextBlocklistItemsResult()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.AI.ContentSafety
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AddOrUpdateTextBlocklistItemsResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AddOrUpdateTextBlocklistItemsResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AddOrUpdateTextBlocklistItemsResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAddOrUpdateTextBlocklistItemsResult(document.RootElement, options);
+                        return ContentSafety.AddOrUpdateTextBlocklistItemsResult.DeserializeAddOrUpdateTextBlocklistItemsResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AddOrUpdateTextBlocklistItemsResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ContentSafety.AddOrUpdateTextBlocklistItemsResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AddOrUpdateTextBlocklistItemsResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AddOrUpdateTextBlocklistItemsResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIContentSafetyContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AddOrUpdateTextBlocklistItemsResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ContentSafety.AddOrUpdateTextBlocklistItemsResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AddOrUpdateTextBlocklistItemsResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AddOrUpdateTextBlocklistItemsResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AddOrUpdateTextBlocklistItemsResult IPersistableModel<AddOrUpdateTextBlocklistItemsResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AddOrUpdateTextBlocklistItemsResult IPersistableModel<AddOrUpdateTextBlocklistItemsResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AddOrUpdateTextBlocklistItemsResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AddOrUpdateTextBlocklistItemsResult"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ContentSafety.AddOrUpdateTextBlocklistItemsResult"/> from. </param>
         public static explicit operator AddOrUpdateTextBlocklistItemsResult(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAddOrUpdateTextBlocklistItemsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return ContentSafety.AddOrUpdateTextBlocklistItemsResult.DeserializeAddOrUpdateTextBlocklistItemsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.AI.ContentSafety
         void IJsonModel<AddOrUpdateTextBlocklistItemsResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,19 +81,19 @@ namespace Azure.AI.ContentSafety
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AddOrUpdateTextBlocklistItemsResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AddOrUpdateTextBlocklistItemsResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AddOrUpdateTextBlocklistItemsResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ContentSafety.AddOrUpdateTextBlocklistItemsResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("blocklistItems"u8);
             writer.WriteStartArray();
             foreach (TextBlocklistItem item in BlocklistItems)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<TextBlocklistItem>(item, options);
             }
             writer.WriteEndArray();
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -112,26 +112,26 @@ namespace Azure.AI.ContentSafety
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AddOrUpdateTextBlocklistItemsResult IJsonModel<AddOrUpdateTextBlocklistItemsResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AddOrUpdateTextBlocklistItemsResult IJsonModel<AddOrUpdateTextBlocklistItemsResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AddOrUpdateTextBlocklistItemsResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AddOrUpdateTextBlocklistItemsResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AddOrUpdateTextBlocklistItemsResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(AddOrUpdateTextBlocklistItemsResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ContentSafety.AddOrUpdateTextBlocklistItemsResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAddOrUpdateTextBlocklistItemsResult(document.RootElement, options);
+            return ContentSafety.AddOrUpdateTextBlocklistItemsResult.DeserializeAddOrUpdateTextBlocklistItemsResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AddOrUpdateTextBlocklistItemsResult DeserializeAddOrUpdateTextBlocklistItemsResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -149,12 +149,12 @@ namespace Azure.AI.ContentSafety
                     blocklistItems = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AddOrUpdateTextBlocklistItemsResult(blocklistItems ?? new ChangeTrackingList<TextBlocklistItem>(), additionalBinaryDataProperties);
+            return new AddOrUpdateTextBlocklistItemsResult((blocklistItems ?? new ChangeTrackingList<TextBlocklistItem>()), additionalBinaryDataProperties);
         }
     }
 }

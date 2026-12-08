@@ -16,7 +16,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="Device"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.Device"/>. </summary>
         /// <param name="deviceId"> Device identity. </param>
         /// <param name="deviceClassId"> Device class identity. </param>
         /// <param name="onLatestUpdate">
@@ -30,7 +30,7 @@ namespace Azure.IoT.DeviceUpdate
             OnLatestUpdate = onLatestUpdate;
         }
 
-        /// <summary> Initializes a new instance of <see cref="Device"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceUpdate.Device"/>. </summary>
         /// <param name="deviceId"> Device identity. </param>
         /// <param name="moduleId"> Device module identity. </param>
         /// <param name="deviceClassId"> Device class identity. </param>

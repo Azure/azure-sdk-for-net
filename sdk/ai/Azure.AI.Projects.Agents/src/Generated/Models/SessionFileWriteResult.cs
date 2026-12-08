@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SessionFileWriteResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.SessionFileWriteResult"/>. </summary>
         /// <param name="path"> The path where the file was written, relative to the session home directory. </param>
         /// <param name="bytesWritten"> Number of bytes written. </param>
         internal SessionFileWriteResult(string path, long bytesWritten)
@@ -22,7 +22,7 @@ namespace Azure.AI.Projects.Agents
             BytesWritten = bytesWritten;
         }
 
-        /// <summary> Initializes a new instance of <see cref="SessionFileWriteResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.SessionFileWriteResult"/>. </summary>
         /// <param name="path"> The path where the file was written, relative to the session home directory. </param>
         /// <param name="bytesWritten"> Number of bytes written. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

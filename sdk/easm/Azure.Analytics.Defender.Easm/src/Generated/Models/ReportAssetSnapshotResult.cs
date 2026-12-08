@@ -16,12 +16,12 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ReportAssetSnapshotResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.ReportAssetSnapshotResult"/>. </summary>
         internal ReportAssetSnapshotResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ReportAssetSnapshotResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.ReportAssetSnapshotResult"/>. </summary>
         /// <param name="displayName"> The name of the metric. </param>
         /// <param name="metric"> The unique metric name. </param>
         /// <param name="labelName"> The customer label that was filtered on, if one was provided. </param>

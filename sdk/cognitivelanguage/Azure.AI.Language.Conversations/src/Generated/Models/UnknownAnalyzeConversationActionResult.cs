@@ -10,12 +10,12 @@ using System.Collections.Generic;
 
 namespace Azure.AI.Language.Conversations.Models
 {
-    internal partial class UnknownAnalyzeConversationActionResult : AnalyzeConversationActionResult
+    internal partial class UnknownAnalyzeConversationActionResult : Models.AnalyzeConversationActionResult
     {
         /// <summary> Initializes a new instance of <see cref="UnknownAnalyzeConversationActionResult"/>. </summary>
         /// <param name="kind"> The base class of a conversation input task result. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownAnalyzeConversationActionResult(AnalyzeConversationResultKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownAnalyzeConversationActionResult(AnalyzeConversationResultKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

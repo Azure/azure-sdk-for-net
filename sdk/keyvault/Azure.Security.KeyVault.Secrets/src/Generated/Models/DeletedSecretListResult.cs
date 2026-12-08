@@ -16,13 +16,13 @@ namespace Azure.Security.KeyVault.Secrets.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DeletedSecretListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DeletedSecretListResult"/>. </summary>
         internal DeletedSecretListResult()
         {
             Value = new ChangeTrackingList<DeletedSecretItem>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="DeletedSecretListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.DeletedSecretListResult"/>. </summary>
         /// <param name="value"> A response message containing a list of deleted secrets in the key vault along with a link to the next page of deleted secrets. </param>
         /// <param name="nextLink"> The URL to get the next set of deleted secrets. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

@@ -14,36 +14,36 @@ namespace Azure.Communication.Identity
 {
     internal partial class IdentityClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.Vc2026_09_23;
+        private const global::Azure.Communication.Identity.IdentityClientOptions.ServiceVersion LatestVersion = global::Azure.Communication.Identity.IdentityClientOptions.ServiceVersion.Vc2026_09_23;
 
         /// <summary> Initializes a new instance of IdentityClientOptions. </summary>
         /// <param name="version"> The service version. </param>
-        public IdentityClientOptions(ServiceVersion version = LatestVersion)
+        public IdentityClientOptions(global::Azure.Communication.Identity.IdentityClientOptions.ServiceVersion version = LatestVersion)
         {
             Version = version switch
             {
-                ServiceVersion.Vc2025_06_30 => "2025-06-30",
-                ServiceVersion.Vc2026_09_23 => "2026-09-23",
+                global::Azure.Communication.Identity.IdentityClientOptions.ServiceVersion.Vc2025_06_30 => "2025-06-30",
+                global::Azure.Communication.Identity.IdentityClientOptions.ServiceVersion.Vc2026_09_23 => "2026-09-23",
                 _ => throw new NotSupportedException()
             };
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Initializes a new instance of IdentityClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal IdentityClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2026-09-23";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Gets the Version. </summary>

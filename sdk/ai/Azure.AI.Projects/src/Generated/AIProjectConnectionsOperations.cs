@@ -58,7 +58,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetConnectionRequest(name, options);
+                using PipelineMessage message = this.CreateGetConnectionRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -86,7 +86,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetConnectionRequest(name, options);
+                using PipelineMessage message = this.CreateGetConnectionRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -102,8 +102,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<AIProjectConnection> GetConnection(string name, CancellationToken cancellationToken = default)
         {
-            ClientResult result = GetConnection(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AIProjectConnection)result, result.GetRawResponse());
+            ClientResult result = this.GetConnection(name, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AIProjectConnection)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified connection and its configuration details without including credential values. </summary>
@@ -112,8 +112,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<AIProjectConnection>> GetConnectionAsync(string name, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await GetConnectionAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AIProjectConnection)result, result.GetRawResponse());
+            ClientResult result = await this.GetConnectionAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AIProjectConnection)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -134,7 +134,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetConnectionWithCredentialsRequest(name, options);
+                using PipelineMessage message = this.CreateGetConnectionWithCredentialsRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -162,7 +162,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetConnectionWithCredentialsRequest(name, options);
+                using PipelineMessage message = this.CreateGetConnectionWithCredentialsRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -178,8 +178,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<AIProjectConnection> GetConnectionWithCredentials(string name, CancellationToken cancellationToken = default)
         {
-            ClientResult result = GetConnectionWithCredentials(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AIProjectConnection)result, result.GetRawResponse());
+            ClientResult result = this.GetConnectionWithCredentials(name, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AIProjectConnection)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified connection together with its credential values. </summary>
@@ -188,8 +188,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<AIProjectConnection>> GetConnectionWithCredentialsAsync(string name, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await GetConnectionWithCredentialsAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AIProjectConnection)result, result.GetRawResponse());
+            ClientResult result = await this.GetConnectionWithCredentialsAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AIProjectConnection)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -211,7 +211,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetConnectionsCollectionResult(this, connectionType, defaultConnection, options);
+                return new global::Azure.AI.Projects.AIProjectConnectionsOperations.GetConnectionsCollectionResult(this, connectionType, defaultConnection, options);
             }
             catch (Exception e)
             {
@@ -239,7 +239,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetConnectionsAsyncCollectionResult(this, connectionType, defaultConnection, options);
+                return new global::Azure.AI.Projects.AIProjectConnectionsOperations.GetConnectionsAsyncCollectionResult(this, connectionType, defaultConnection, options);
             }
             catch (Exception e)
             {
@@ -255,7 +255,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<AIProjectConnection> GetConnections(ConnectionType? connectionType = default, bool? defaultConnection = default, CancellationToken cancellationToken = default)
         {
-            return new GetConnectionsCollectionResultOfT(this, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.AIProjectConnectionsOperations.GetConnectionsCollectionResultOfT(this, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the connections available in the current project, optionally filtered by type or default status. </summary>
@@ -265,7 +265,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<AIProjectConnection> GetConnectionsAsync(ConnectionType? connectionType = default, bool? defaultConnection = default, CancellationToken cancellationToken = default)
         {
-            return new GetConnectionsAsyncCollectionResultOfT(this, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
+            return new global::Azure.AI.Projects.AIProjectConnectionsOperations.GetConnectionsAsyncCollectionResultOfT(this, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
         }
     }
 }

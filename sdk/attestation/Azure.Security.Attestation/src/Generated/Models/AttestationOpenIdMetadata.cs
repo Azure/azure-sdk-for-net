@@ -16,7 +16,7 @@ namespace Azure.Security.Attestation
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AttestationOpenIdMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Attestation.AttestationOpenIdMetadata"/>. </summary>
         internal AttestationOpenIdMetadata()
         {
             ResponseTypesSupported = new ChangeTrackingList<string>();
@@ -24,7 +24,7 @@ namespace Azure.Security.Attestation
             SupportedClaims = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AttestationOpenIdMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Attestation.AttestationOpenIdMetadata"/>. </summary>
         /// <param name="responseTypesSupported"> Types supported in the OpenID metadata API. </param>
         /// <param name="tokenSigningAlgorithmsSupported"> List of the supported signing algorithms. </param>
         /// <param name="revocationEndpoint"> Revocation endpoint. </param>

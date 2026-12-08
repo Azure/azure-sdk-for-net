@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace Specs.Azure.ClientGenerator.Core.Access._RelativeModelInOperation
 {
-    public partial class RealModel : AbstractModel
+    public partial class RealModel : _RelativeModelInOperation.AbstractModel
     {
         internal RealModel(string name) : base("real", name) => throw null;
 

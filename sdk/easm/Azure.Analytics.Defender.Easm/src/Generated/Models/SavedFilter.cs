@@ -16,12 +16,12 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SavedFilter"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.SavedFilter"/>. </summary>
         internal SavedFilter()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="SavedFilter"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.SavedFilter"/>. </summary>
         /// <param name="id"> This is typically the same as the name but might be different for different models. </param>
         /// <param name="name"> The caller provided unique name for the resource. </param>
         /// <param name="displayName"> The name that can be used for display purposes. </param>

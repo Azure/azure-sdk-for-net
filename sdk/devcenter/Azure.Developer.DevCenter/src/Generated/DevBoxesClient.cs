@@ -47,7 +47,7 @@ namespace Azure.Developer.DevCenter
             options ??= new DevCenterClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -70,7 +70,7 @@ namespace Azure.Developer.DevCenter
 
         /// <summary> Initializes a new instance of DevBoxesClient from a <see cref="DevBoxesClientSettings"/>. </summary>
         /// <param name="settings"> The settings for DevBoxesClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public DevBoxesClient(DevBoxesClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -99,7 +99,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetPoolsCollectionResult(this, projectName, context, "DevBoxesClient.GetPools");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetPoolsCollectionResult(this, projectName, context, "DevBoxesClient.GetPools");
         }
 
         /// <summary>
@@ -120,7 +120,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetPoolsAsyncCollectionResult(this, projectName, context, "DevBoxesClient.GetPools");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetPoolsAsyncCollectionResult(this, projectName, context, "DevBoxesClient.GetPools");
         }
 
         /// <summary> Lists available pools. </summary>
@@ -133,7 +133,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetPoolsCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetPools");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetPoolsCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetPools");
         }
 
         /// <summary> Lists available pools. </summary>
@@ -146,7 +146,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetPoolsAsyncCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetPools");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetPoolsAsyncCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetPools");
         }
 
         /// <summary>
@@ -173,7 +173,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-                using HttpMessage message = CreateGetPoolRequest(projectName, poolName, context);
+                using HttpMessage message = this.CreateGetPoolRequest(projectName, poolName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -207,7 +207,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-                using HttpMessage message = CreateGetPoolRequest(projectName, poolName, context);
+                using HttpMessage message = this.CreateGetPoolRequest(projectName, poolName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -229,8 +229,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-            Response result = GetPool(projectName, poolName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevBoxPool)result, result);
+            Response result = this.GetPool(projectName, poolName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DevBoxPool)result), result);
         }
 
         /// <summary> Gets a pool. </summary>
@@ -245,8 +245,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-            Response result = await GetPoolAsync(projectName, poolName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevBoxPool)result, result);
+            Response result = await this.GetPoolAsync(projectName, poolName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DevBoxPool)result), result);
         }
 
         /// <summary>
@@ -269,7 +269,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-            return new GetSchedulesCollectionResult(this, projectName, poolName, context, "DevBoxesClient.GetSchedules");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetSchedulesCollectionResult(this, projectName, poolName, context, "DevBoxesClient.GetSchedules");
         }
 
         /// <summary>
@@ -292,7 +292,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-            return new GetSchedulesAsyncCollectionResult(this, projectName, poolName, context, "DevBoxesClient.GetSchedules");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetSchedulesAsyncCollectionResult(this, projectName, poolName, context, "DevBoxesClient.GetSchedules");
         }
 
         /// <summary> Lists all schedules within a pool that are configured by your project administrator. </summary>
@@ -307,7 +307,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-            return new GetSchedulesCollectionResultOfT(this, projectName, poolName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetSchedules");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetSchedulesCollectionResultOfT(this, projectName, poolName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetSchedules");
         }
 
         /// <summary> Lists all schedules within a pool that are configured by your project administrator. </summary>
@@ -322,7 +322,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-            return new GetSchedulesAsyncCollectionResultOfT(this, projectName, poolName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetSchedules");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetSchedulesAsyncCollectionResultOfT(this, projectName, poolName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetSchedules");
         }
 
         /// <summary>
@@ -351,7 +351,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
                 Argument.AssertNotNullOrEmpty(scheduleName, nameof(scheduleName));
 
-                using HttpMessage message = CreateGetScheduleRequest(projectName, poolName, scheduleName, context);
+                using HttpMessage message = this.CreateGetScheduleRequest(projectName, poolName, scheduleName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -387,7 +387,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
                 Argument.AssertNotNullOrEmpty(scheduleName, nameof(scheduleName));
 
-                using HttpMessage message = CreateGetScheduleRequest(projectName, poolName, scheduleName, context);
+                using HttpMessage message = this.CreateGetScheduleRequest(projectName, poolName, scheduleName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -411,8 +411,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
             Argument.AssertNotNullOrEmpty(scheduleName, nameof(scheduleName));
 
-            Response result = GetSchedule(projectName, poolName, scheduleName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevBoxSchedule)result, result);
+            Response result = this.GetSchedule(projectName, poolName, scheduleName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DevBoxSchedule)result), result);
         }
 
         /// <summary> Gets a schedule. </summary>
@@ -429,8 +429,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
             Argument.AssertNotNullOrEmpty(scheduleName, nameof(scheduleName));
 
-            Response result = await GetScheduleAsync(projectName, poolName, scheduleName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevBoxSchedule)result, result);
+            Response result = await this.GetScheduleAsync(projectName, poolName, scheduleName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DevBoxSchedule)result), result);
         }
 
         /// <summary>
@@ -446,7 +446,7 @@ namespace Azure.Developer.DevCenter
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAllDevBoxes(RequestContext context)
         {
-            return new GetAllDevBoxesCollectionResult(this, context, "DevBoxesClient.GetAllDevBoxes");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetAllDevBoxesCollectionResult(this, context, "DevBoxesClient.GetAllDevBoxes");
         }
 
         /// <summary>
@@ -462,7 +462,7 @@ namespace Azure.Developer.DevCenter
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAllDevBoxesAsync(RequestContext context)
         {
-            return new GetAllDevBoxesAsyncCollectionResult(this, context, "DevBoxesClient.GetAllDevBoxes");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetAllDevBoxesAsyncCollectionResult(this, context, "DevBoxesClient.GetAllDevBoxes");
         }
 
         /// <summary> Lists Dev Boxes that the caller has access to in the DevCenter. </summary>
@@ -470,7 +470,7 @@ namespace Azure.Developer.DevCenter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DevBox> GetAllDevBoxes(CancellationToken cancellationToken = default)
         {
-            return new GetAllDevBoxesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxes");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetAllDevBoxesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxes");
         }
 
         /// <summary> Lists Dev Boxes that the caller has access to in the DevCenter. </summary>
@@ -478,7 +478,7 @@ namespace Azure.Developer.DevCenter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DevBox> GetAllDevBoxesAsync(CancellationToken cancellationToken = default)
         {
-            return new GetAllDevBoxesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxes");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetAllDevBoxesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxes");
         }
 
         /// <summary>
@@ -499,7 +499,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetAllDevBoxesByUserCollectionResult(this, userId, context, "DevBoxesClient.GetAllDevBoxesByUser");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetAllDevBoxesByUserCollectionResult(this, userId, context, "DevBoxesClient.GetAllDevBoxesByUser");
         }
 
         /// <summary>
@@ -520,7 +520,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetAllDevBoxesByUserAsyncCollectionResult(this, userId, context, "DevBoxesClient.GetAllDevBoxesByUser");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetAllDevBoxesByUserAsyncCollectionResult(this, userId, context, "DevBoxesClient.GetAllDevBoxesByUser");
         }
 
         /// <summary> Lists Dev Boxes in the Dev Center for a particular user. </summary>
@@ -533,7 +533,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetAllDevBoxesByUserCollectionResultOfT(this, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxesByUser");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetAllDevBoxesByUserCollectionResultOfT(this, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxesByUser");
         }
 
         /// <summary> Lists Dev Boxes in the Dev Center for a particular user. </summary>
@@ -546,7 +546,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetAllDevBoxesByUserAsyncCollectionResultOfT(this, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxesByUser");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetAllDevBoxesByUserAsyncCollectionResultOfT(this, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxesByUser");
         }
 
         /// <summary>
@@ -569,7 +569,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetDevBoxesCollectionResult(this, projectName, userId, context, "DevBoxesClient.GetDevBoxes");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetDevBoxesCollectionResult(this, projectName, userId, context, "DevBoxesClient.GetDevBoxes");
         }
 
         /// <summary>
@@ -592,7 +592,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetDevBoxesAsyncCollectionResult(this, projectName, userId, context, "DevBoxesClient.GetDevBoxes");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetDevBoxesAsyncCollectionResult(this, projectName, userId, context, "DevBoxesClient.GetDevBoxes");
         }
 
         /// <summary> Lists Dev Boxes in the project for a particular user. </summary>
@@ -607,7 +607,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetDevBoxesCollectionResultOfT(this, projectName, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetDevBoxes");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetDevBoxesCollectionResultOfT(this, projectName, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetDevBoxes");
         }
 
         /// <summary> Lists Dev Boxes in the project for a particular user. </summary>
@@ -622,7 +622,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetDevBoxesAsyncCollectionResultOfT(this, projectName, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetDevBoxes");
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetDevBoxesAsyncCollectionResultOfT(this, projectName, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetDevBoxes");
         }
 
         /// <summary>
@@ -651,7 +651,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateGetDevBoxRequest(projectName, userId, devBoxName, context);
+                using HttpMessage message = this.CreateGetDevBoxRequest(projectName, userId, devBoxName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -687,7 +687,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateGetDevBoxRequest(projectName, userId, devBoxName, context);
+                using HttpMessage message = this.CreateGetDevBoxRequest(projectName, userId, devBoxName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -711,8 +711,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            Response result = GetDevBox(projectName, userId, devBoxName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevBox)result, result);
+            Response result = this.GetDevBox(projectName, userId, devBoxName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DevBox)result), result);
         }
 
         /// <summary> Gets a Dev Box. </summary>
@@ -729,8 +729,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            Response result = await GetDevBoxAsync(projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevBox)result, result);
+            Response result = await this.GetDevBoxAsync(projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DevBox)result), result);
         }
 
         /// <summary> Creates or replaces a Dev Box. </summary>
@@ -754,7 +754,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateDevBoxRequest(projectName, userId, devBoxName, content, context);
+                using HttpMessage message = this.CreateCreateDevBoxRequest(projectName, userId, devBoxName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DevBoxesClient.CreateDevBox", OperationFinalStateVia.OriginalUri, context, waitUntil);
             }
             catch (Exception e)
@@ -785,7 +785,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateDevBoxRequest(projectName, userId, devBoxName, content, context);
+                using HttpMessage message = this.CreateCreateDevBoxRequest(projectName, userId, devBoxName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DevBoxesClient.CreateDevBox", OperationFinalStateVia.OriginalUri, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -814,7 +814,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateDeleteDevBoxRequest(projectName, userId, devBoxName, context);
+                using HttpMessage message = this.CreateDeleteDevBoxRequest(projectName, userId, devBoxName, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DevBoxesClient.DeleteDevBox", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -843,7 +843,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateDeleteDevBoxRequest(projectName, userId, devBoxName, context);
+                using HttpMessage message = this.CreateDeleteDevBoxRequest(projectName, userId, devBoxName, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DevBoxesClient.DeleteDevBox", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -867,7 +867,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return DeleteDevBox(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext());
+            return this.DeleteDevBox(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a Dev Box. </summary>
@@ -884,7 +884,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return await DeleteDevBoxAsync(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteDevBoxAsync(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Starts a Dev Box. </summary>
@@ -906,7 +906,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateStartDevBoxRequest(projectName, userId, devBoxName, context);
+                using HttpMessage message = this.CreateStartDevBoxRequest(projectName, userId, devBoxName, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DevBoxesClient.StartDevBox", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -935,7 +935,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateStartDevBoxRequest(projectName, userId, devBoxName, context);
+                using HttpMessage message = this.CreateStartDevBoxRequest(projectName, userId, devBoxName, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DevBoxesClient.StartDevBox", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -959,7 +959,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return StartDevBox(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext());
+            return this.StartDevBox(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Starts a Dev Box. </summary>
@@ -976,7 +976,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return await StartDevBoxAsync(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.StartDevBoxAsync(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Stops a Dev Box. </summary>
@@ -999,7 +999,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateStopDevBoxRequest(projectName, userId, devBoxName, hibernate, context);
+                using HttpMessage message = this.CreateStopDevBoxRequest(projectName, userId, devBoxName, hibernate, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DevBoxesClient.StopDevBox", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -1029,7 +1029,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateStopDevBoxRequest(projectName, userId, devBoxName, hibernate, context);
+                using HttpMessage message = this.CreateStopDevBoxRequest(projectName, userId, devBoxName, hibernate, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DevBoxesClient.StopDevBox", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1054,7 +1054,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return StopDevBox(waitUntil, projectName, userId, devBoxName, hibernate, cancellationToken.ToRequestContext());
+            return this.StopDevBox(waitUntil, projectName, userId, devBoxName, hibernate, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Stops a Dev Box. </summary>
@@ -1072,7 +1072,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return await StopDevBoxAsync(waitUntil, projectName, userId, devBoxName, hibernate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.StopDevBoxAsync(waitUntil, projectName, userId, devBoxName, hibernate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Restarts a Dev Box. </summary>
@@ -1094,7 +1094,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateRestartDevBoxRequest(projectName, userId, devBoxName, context);
+                using HttpMessage message = this.CreateRestartDevBoxRequest(projectName, userId, devBoxName, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DevBoxesClient.RestartDevBox", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -1123,7 +1123,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateRestartDevBoxRequest(projectName, userId, devBoxName, context);
+                using HttpMessage message = this.CreateRestartDevBoxRequest(projectName, userId, devBoxName, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DevBoxesClient.RestartDevBox", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1147,7 +1147,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return RestartDevBox(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext());
+            return this.RestartDevBox(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Restarts a Dev Box. </summary>
@@ -1164,7 +1164,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return await RestartDevBoxAsync(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RestartDevBoxAsync(waitUntil, projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1193,7 +1193,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateGetRemoteConnectionRequest(projectName, userId, devBoxName, context);
+                using HttpMessage message = this.CreateGetRemoteConnectionRequest(projectName, userId, devBoxName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1229,7 +1229,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(userId, nameof(userId));
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-                using HttpMessage message = CreateGetRemoteConnectionRequest(projectName, userId, devBoxName, context);
+                using HttpMessage message = this.CreateGetRemoteConnectionRequest(projectName, userId, devBoxName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1253,8 +1253,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            Response result = GetRemoteConnection(projectName, userId, devBoxName, cancellationToken.ToRequestContext());
-            return Response.FromValue((RemoteConnection)result, result);
+            Response result = this.GetRemoteConnection(projectName, userId, devBoxName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RemoteConnection)result), result);
         }
 
         /// <summary> Gets RDP Connection info. </summary>
@@ -1271,8 +1271,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            Response result = await GetRemoteConnectionAsync(projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RemoteConnection)result, result);
+            Response result = await this.GetRemoteConnectionAsync(projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RemoteConnection)result), result);
         }
 
         /// <summary>
@@ -1297,7 +1297,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return new GetDevBoxActionsCollectionResult(
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetDevBoxActionsCollectionResult(
                 this,
                 projectName,
                 userId,
@@ -1328,7 +1328,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return new GetDevBoxActionsAsyncCollectionResult(
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetDevBoxActionsAsyncCollectionResult(
                 this,
                 projectName,
                 userId,
@@ -1351,7 +1351,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return new GetDevBoxActionsCollectionResultOfT(
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetDevBoxActionsCollectionResultOfT(
                 this,
                 projectName,
                 userId,
@@ -1374,7 +1374,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return new GetDevBoxActionsAsyncCollectionResultOfT(
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.GetDevBoxActionsAsyncCollectionResultOfT(
                 this,
                 projectName,
                 userId,
@@ -1411,7 +1411,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
                 Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-                using HttpMessage message = CreateGetDevBoxActionRequest(projectName, userId, devBoxName, actionName, context);
+                using HttpMessage message = this.CreateGetDevBoxActionRequest(projectName, userId, devBoxName, actionName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1449,7 +1449,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
                 Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-                using HttpMessage message = CreateGetDevBoxActionRequest(projectName, userId, devBoxName, actionName, context);
+                using HttpMessage message = this.CreateGetDevBoxActionRequest(projectName, userId, devBoxName, actionName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1475,8 +1475,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
             Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-            Response result = GetDevBoxAction(projectName, userId, devBoxName, actionName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevBoxAction)result, result);
+            Response result = this.GetDevBoxAction(projectName, userId, devBoxName, actionName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DevBoxAction)result), result);
         }
 
         /// <summary> Gets an action. </summary>
@@ -1495,8 +1495,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
             Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-            Response result = await GetDevBoxActionAsync(projectName, userId, devBoxName, actionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevBoxAction)result, result);
+            Response result = await this.GetDevBoxActionAsync(projectName, userId, devBoxName, actionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DevBoxAction)result), result);
         }
 
         /// <summary>
@@ -1527,7 +1527,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
                 Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-                using HttpMessage message = CreateSkipActionRequest(projectName, userId, devBoxName, actionName, context);
+                using HttpMessage message = this.CreateSkipActionRequest(projectName, userId, devBoxName, actionName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1565,7 +1565,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
                 Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-                using HttpMessage message = CreateSkipActionRequest(projectName, userId, devBoxName, actionName, context);
+                using HttpMessage message = this.CreateSkipActionRequest(projectName, userId, devBoxName, actionName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1591,7 +1591,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
             Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-            return SkipAction(projectName, userId, devBoxName, actionName, cancellationToken.ToRequestContext());
+            return this.SkipAction(projectName, userId, devBoxName, actionName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Skips an occurrence of an action. </summary>
@@ -1610,7 +1610,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
             Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-            return await SkipActionAsync(projectName, userId, devBoxName, actionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SkipActionAsync(projectName, userId, devBoxName, actionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1642,7 +1642,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
                 Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-                using HttpMessage message = CreateDelayActionRequest(projectName, userId, devBoxName, actionName, delayUntil, context);
+                using HttpMessage message = this.CreateDelayActionRequest(projectName, userId, devBoxName, actionName, delayUntil, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1681,7 +1681,7 @@ namespace Azure.Developer.DevCenter
                 Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
                 Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-                using HttpMessage message = CreateDelayActionRequest(projectName, userId, devBoxName, actionName, delayUntil, context);
+                using HttpMessage message = this.CreateDelayActionRequest(projectName, userId, devBoxName, actionName, delayUntil, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1708,8 +1708,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
             Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-            Response result = DelayAction(projectName, userId, devBoxName, actionName, delayUntil, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevBoxAction)result, result);
+            Response result = this.DelayAction(projectName, userId, devBoxName, actionName, delayUntil, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DevBoxAction)result), result);
         }
 
         /// <summary> Delays the occurrence of an action. </summary>
@@ -1729,8 +1729,8 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
             Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
-            Response result = await DelayActionAsync(projectName, userId, devBoxName, actionName, delayUntil, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevBoxAction)result, result);
+            Response result = await this.DelayActionAsync(projectName, userId, devBoxName, actionName, delayUntil, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DevBoxAction)result), result);
         }
 
         /// <summary>
@@ -1756,7 +1756,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return new DelayAllActionsCollectionResult(
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.DelayAllActionsCollectionResult(
                 this,
                 projectName,
                 userId,
@@ -1789,7 +1789,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return new DelayAllActionsAsyncCollectionResult(
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.DelayAllActionsAsyncCollectionResult(
                 this,
                 projectName,
                 userId,
@@ -1814,7 +1814,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return new DelayAllActionsCollectionResultOfT(
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.DelayAllActionsCollectionResultOfT(
                 this,
                 projectName,
                 userId,
@@ -1839,7 +1839,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
-            return new DelayAllActionsAsyncCollectionResultOfT(
+            return new global::Azure.Developer.DevCenter.DevBoxesClient.DelayAllActionsAsyncCollectionResultOfT(
                 this,
                 projectName,
                 userId,

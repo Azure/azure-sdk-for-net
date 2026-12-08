@@ -16,7 +16,7 @@ namespace Azure.Communication.JobRouter
     /// <summary> Statistics for the queue. </summary>
     public partial class RouterQueueStatistics : IJsonModel<RouterQueueStatistics>
     {
-        /// <summary> Initializes a new instance of <see cref="RouterQueueStatistics"/> for deserialization. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.RouterQueueStatistics"/> for deserialization. </summary>
         internal RouterQueueStatistics()
         {
         }
@@ -25,47 +25,47 @@ namespace Azure.Communication.JobRouter
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RouterQueueStatistics PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RouterQueueStatistics>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RouterQueueStatistics>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeRouterQueueStatistics(document.RootElement, options);
+                        return JobRouter.RouterQueueStatistics.DeserializeRouterQueueStatistics(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(RouterQueueStatistics)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(JobRouter.RouterQueueStatistics)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RouterQueueStatistics>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RouterQueueStatistics>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureCommunicationJobRouterContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(RouterQueueStatistics)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(JobRouter.RouterQueueStatistics)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<RouterQueueStatistics>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RouterQueueStatistics>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RouterQueueStatistics IPersistableModel<RouterQueueStatistics>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        RouterQueueStatistics IPersistableModel<RouterQueueStatistics>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<RouterQueueStatistics>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RouterQueueStatistics"/> from. </param>
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="JobRouter.RouterQueueStatistics"/> from. </param>
         public static explicit operator RouterQueueStatistics(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeRouterQueueStatistics(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return JobRouter.RouterQueueStatistics.DeserializeRouterQueueStatistics(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -73,7 +73,7 @@ namespace Azure.Communication.JobRouter
         void IJsonModel<RouterQueueStatistics>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -81,10 +81,10 @@ namespace Azure.Communication.JobRouter
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RouterQueueStatistics>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RouterQueueStatistics>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(RouterQueueStatistics)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(JobRouter.RouterQueueStatistics)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("queueId"u8);
             writer.WriteStringValue(QueueId);
@@ -93,14 +93,14 @@ namespace Azure.Communication.JobRouter
             if (Optional.IsCollectionDefined(EstimatedWaitTimes))
             {
                 writer.WritePropertyName("estimatedWaitTimeMinutes"u8);
-                WriteEstimatedWaitTimes(writer, options);
+                this.WriteEstimatedWaitTimes(writer, options);
             }
             if (Optional.IsDefined(LongestJobWaitTimeMinutes))
             {
                 writer.WritePropertyName("longestJobWaitTimeMinutes"u8);
                 writer.WriteNumberValue(LongestJobWaitTimeMinutes.Value);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -119,26 +119,26 @@ namespace Azure.Communication.JobRouter
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RouterQueueStatistics IJsonModel<RouterQueueStatistics>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        RouterQueueStatistics IJsonModel<RouterQueueStatistics>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RouterQueueStatistics JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RouterQueueStatistics>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RouterQueueStatistics>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
-                throw new FormatException($"The model {nameof(RouterQueueStatistics)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(JobRouter.RouterQueueStatistics)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeRouterQueueStatistics(document.RootElement, options);
+            return JobRouter.RouterQueueStatistics.DeserializeRouterQueueStatistics(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static RouterQueueStatistics DeserializeRouterQueueStatistics(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -166,19 +166,19 @@ namespace Azure.Communication.JobRouter
                 }
                 if (prop.NameEquals("longestJobWaitTimeMinutes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     longestJobWaitTimeMinutes = prop.Value.GetDouble();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RouterQueueStatistics(queueId, length, estimatedWaitTimes ?? new ChangeTrackingDictionary<int, TimeSpan>(), longestJobWaitTimeMinutes, additionalBinaryDataProperties);
+            return new RouterQueueStatistics(queueId, length, (estimatedWaitTimes ?? new ChangeTrackingDictionary<int, TimeSpan>()), longestJobWaitTimeMinutes, additionalBinaryDataProperties);
         }
     }
 }

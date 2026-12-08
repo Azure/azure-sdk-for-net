@@ -10,12 +10,12 @@ namespace Azure.Storage.Blobs.Models
     /// <summary> Stats for the storage service. </summary>
     public partial class BlobServiceStatistics
     {
-        /// <summary> Initializes a new instance of <see cref="BlobServiceStatistics"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BlobServiceStatistics"/>. </summary>
         internal BlobServiceStatistics()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="BlobServiceStatistics"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.BlobServiceStatistics"/>. </summary>
         /// <param name="geoReplication"> The geo-replication stats. </param>
         internal BlobServiceStatistics(BlobGeoReplication geoReplication)
         {

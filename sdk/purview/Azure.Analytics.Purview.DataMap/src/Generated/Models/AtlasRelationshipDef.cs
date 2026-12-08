@@ -51,14 +51,14 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AtlasRelationshipDef"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasRelationshipDef"/>. </summary>
         public AtlasRelationshipDef()
         {
             Options = new ChangeTrackingDictionary<string, string>();
             AttributeDefs = new ChangeTrackingList<AtlasAttributeDef>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AtlasRelationshipDef"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasRelationshipDef"/>. </summary>
         /// <param name="category"> The enum of type category. </param>
         /// <param name="createTime"> The created time of the record. </param>
         /// <param name="createdBy"> The user who created the record. </param>

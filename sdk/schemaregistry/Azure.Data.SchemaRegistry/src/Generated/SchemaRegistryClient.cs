@@ -34,7 +34,7 @@ namespace Azure.Data.SchemaRegistry
             options ??= new SchemaRegistryClientOptions();
 
             _endpoint = new Uri($"https://{fullyQualifiedNamespace}");
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -48,8 +48,8 @@ namespace Azure.Data.SchemaRegistry
 
         /// <summary> Initializes a new instance of SchemaRegistryClient from a <see cref="SchemaRegistryClientSettings"/>. </summary>
         /// <param name="settings"> The settings for SchemaRegistryClient. </param>
-        [Experimental("SCME0002")]
-        public SchemaRegistryClient(SchemaRegistryClientSettings settings) : this(null, settings?.FullyQualifiedNamespace, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public SchemaRegistryClient(SchemaRegistryClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.FullyQualifiedNamespace, settings?.Options)
         {
         }
 
@@ -72,7 +72,7 @@ namespace Azure.Data.SchemaRegistry
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetSchemaGroups(RequestContext context)
         {
-            return new GetSchemaGroupsCollectionResult(this, context, "SchemaRegistryClient.GetSchemaGroups");
+            return new global::Azure.Data.SchemaRegistry.SchemaRegistryClient.GetSchemaGroupsCollectionResult(this, context, "SchemaRegistryClient.GetSchemaGroups");
         }
 
         /// <summary>
@@ -88,7 +88,7 @@ namespace Azure.Data.SchemaRegistry
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetSchemaGroupsAsync(RequestContext context)
         {
-            return new GetSchemaGroupsAsyncCollectionResult(this, context, "SchemaRegistryClient.GetSchemaGroups");
+            return new global::Azure.Data.SchemaRegistry.SchemaRegistryClient.GetSchemaGroupsAsyncCollectionResult(this, context, "SchemaRegistryClient.GetSchemaGroups");
         }
 
         /// <summary> Gets the list of schema groups user is authorized to access. </summary>
@@ -96,7 +96,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<string> GetSchemaGroups(CancellationToken cancellationToken = default)
         {
-            return new GetSchemaGroupsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaGroups");
+            return new global::Azure.Data.SchemaRegistry.SchemaRegistryClient.GetSchemaGroupsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaGroups");
         }
 
         /// <summary> Gets the list of schema groups user is authorized to access. </summary>
@@ -104,7 +104,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<string> GetSchemaGroupsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetSchemaGroupsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaGroups");
+            return new global::Azure.Data.SchemaRegistry.SchemaRegistryClient.GetSchemaGroupsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaGroups");
         }
 
         /// <summary>
@@ -122,7 +122,7 @@ namespace Azure.Data.SchemaRegistry
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetSchemaVersions(string groupName, string schemaName, RequestContext context)
         {
-            return new GetSchemaVersionsCollectionResult(this, groupName, schemaName, context, "SchemaRegistryClient.GetSchemaVersions");
+            return new global::Azure.Data.SchemaRegistry.SchemaRegistryClient.GetSchemaVersionsCollectionResult(this, groupName, schemaName, context, "SchemaRegistryClient.GetSchemaVersions");
         }
 
         /// <summary>
@@ -140,7 +140,7 @@ namespace Azure.Data.SchemaRegistry
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetSchemaVersionsAsync(string groupName, string schemaName, RequestContext context)
         {
-            return new GetSchemaVersionsAsyncCollectionResult(this, groupName, schemaName, context, "SchemaRegistryClient.GetSchemaVersions");
+            return new global::Azure.Data.SchemaRegistry.SchemaRegistryClient.GetSchemaVersionsAsyncCollectionResult(this, groupName, schemaName, context, "SchemaRegistryClient.GetSchemaVersions");
         }
 
         /// <summary> Gets the list of all versions of one schema. </summary>
@@ -150,7 +150,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<int> GetSchemaVersions(string groupName, string schemaName, CancellationToken cancellationToken = default)
         {
-            return new GetSchemaVersionsCollectionResultOfT(this, groupName, schemaName, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaVersions");
+            return new global::Azure.Data.SchemaRegistry.SchemaRegistryClient.GetSchemaVersionsCollectionResultOfT(this, groupName, schemaName, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaVersions");
         }
 
         /// <summary> Gets the list of all versions of one schema. </summary>
@@ -160,7 +160,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<int> GetSchemaVersionsAsync(string groupName, string schemaName, CancellationToken cancellationToken = default)
         {
-            return new GetSchemaVersionsAsyncCollectionResultOfT(this, groupName, schemaName, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaVersions");
+            return new global::Azure.Data.SchemaRegistry.SchemaRegistryClient.GetSchemaVersionsAsyncCollectionResultOfT(this, groupName, schemaName, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaVersions");
         }
 
         /// <summary>
@@ -181,7 +181,7 @@ namespace Azure.Data.SchemaRegistry
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSchemaByIdRequest(id, context);
+                using HttpMessage message = this.CreateGetSchemaByIdRequest(id, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -209,7 +209,7 @@ namespace Azure.Data.SchemaRegistry
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSchemaByIdRequest(id, context);
+                using HttpMessage message = this.CreateGetSchemaByIdRequest(id, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -225,7 +225,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<BinaryData> GetSchemaById(string id, CancellationToken cancellationToken = default)
         {
-            Response result = GetSchemaById(id, cancellationToken.ToRequestContext());
+            Response result = this.GetSchemaById(id, cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
@@ -235,7 +235,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<BinaryData>> GetSchemaByIdAsync(string id, CancellationToken cancellationToken = default)
         {
-            Response result = await GetSchemaByIdAsync(id, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetSchemaByIdAsync(id, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
 
@@ -259,7 +259,7 @@ namespace Azure.Data.SchemaRegistry
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSchemaByVersionRequest(groupName, schemaName, schemaVersion, context);
+                using HttpMessage message = this.CreateGetSchemaByVersionRequest(groupName, schemaName, schemaVersion, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -289,7 +289,7 @@ namespace Azure.Data.SchemaRegistry
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSchemaByVersionRequest(groupName, schemaName, schemaVersion, context);
+                using HttpMessage message = this.CreateGetSchemaByVersionRequest(groupName, schemaName, schemaVersion, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -307,7 +307,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<BinaryData> GetSchemaByVersion(string groupName, string schemaName, int schemaVersion, CancellationToken cancellationToken = default)
         {
-            Response result = GetSchemaByVersion(groupName, schemaName, schemaVersion, cancellationToken.ToRequestContext());
+            Response result = this.GetSchemaByVersion(groupName, schemaName, schemaVersion, cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
@@ -319,7 +319,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<BinaryData>> GetSchemaByVersionAsync(string groupName, string schemaName, int schemaVersion, CancellationToken cancellationToken = default)
         {
-            Response result = await GetSchemaByVersionAsync(groupName, schemaName, schemaVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetSchemaByVersionAsync(groupName, schemaName, schemaVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
 
@@ -344,7 +344,7 @@ namespace Azure.Data.SchemaRegistry
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSchemaPropertiesByContentRequest(groupName, schemaName, content, contentType, context);
+                using HttpMessage message = this.CreateGetSchemaPropertiesByContentRequest(groupName, schemaName, content, contentType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -375,7 +375,7 @@ namespace Azure.Data.SchemaRegistry
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSchemaPropertiesByContentRequest(groupName, schemaName, content, contentType, context);
+                using HttpMessage message = this.CreateGetSchemaPropertiesByContentRequest(groupName, schemaName, content, contentType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -394,7 +394,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response GetSchemaPropertiesByContent(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
         {
-            return GetSchemaPropertiesByContent(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext());
+            return this.GetSchemaPropertiesByContent(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Gets the properties referencing an existing schema within the specified schema group, as matched by schema content comparison. </summary>
@@ -406,7 +406,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> GetSchemaPropertiesByContentAsync(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
         {
-            return await GetSchemaPropertiesByContentAsync(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.GetSchemaPropertiesByContentAsync(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -430,7 +430,7 @@ namespace Azure.Data.SchemaRegistry
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRegisterSchemaRequest(groupName, schemaName, content, contentType, context);
+                using HttpMessage message = this.CreateRegisterSchemaRequest(groupName, schemaName, content, contentType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -461,7 +461,7 @@ namespace Azure.Data.SchemaRegistry
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRegisterSchemaRequest(groupName, schemaName, content, contentType, context);
+                using HttpMessage message = this.CreateRegisterSchemaRequest(groupName, schemaName, content, contentType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -480,7 +480,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response RegisterSchema(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
         {
-            return RegisterSchema(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext());
+            return this.RegisterSchema(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Register new schema. If schema of specified name does not exist in specified group, schema is created at version 1. If schema of specified name exists already in specified group, schema is created at latest version + 1. </summary>
@@ -492,7 +492,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> RegisterSchemaAsync(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
         {
-            return await RegisterSchemaAsync(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RegisterSchemaAsync(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

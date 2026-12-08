@@ -27,8 +27,8 @@ namespace Encode.Numeric._Property
 
         string IPersistableModel<Uint8AsStringProperty>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="uint8AsStringProperty"> The <see cref="Uint8AsStringProperty"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Uint8AsStringProperty uint8AsStringProperty) => throw null;
+        /// <param name="uint8AsStringProperty"> The <see cref="_Property.Uint8AsStringProperty"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Uint8AsStringProperty uint8AsStringProperty) => throw null;
 
         public static explicit operator Uint8AsStringProperty(Response response) => throw null;
 

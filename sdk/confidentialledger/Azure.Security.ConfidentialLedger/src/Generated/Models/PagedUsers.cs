@@ -17,13 +17,13 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedUsers"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PagedUsers"/>. </summary>
         internal PagedUsers()
         {
             LedgerUsers = new ChangeTrackingList<LedgerUser>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedUsers"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PagedUsers"/>. </summary>
         /// <param name="ledgerUsers"> Ledger users. </param>
         /// <param name="nextLink"> Path from which to retrieve the next page of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

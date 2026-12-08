@@ -16,7 +16,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ConfidentialLedgerEnclaves"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ConfidentialLedgerEnclaves"/>. </summary>
         /// <param name="currentNodeId"> Id of the Confidential Ledger node responding to the request. </param>
         /// <param name="enclaveQuotes"> Dictionary of enclave quotes, indexed by node id. </param>
         internal ConfidentialLedgerEnclaves(string currentNodeId, IDictionary<string, EnclaveQuote> enclaveQuotes)
@@ -25,7 +25,7 @@ namespace Azure.Security.ConfidentialLedger.Models
             EnclaveQuotes = enclaveQuotes;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ConfidentialLedgerEnclaves"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ConfidentialLedgerEnclaves"/>. </summary>
         /// <param name="currentNodeId"> Id of the Confidential Ledger node responding to the request. </param>
         /// <param name="enclaveQuotes"> Dictionary of enclave quotes, indexed by node id. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

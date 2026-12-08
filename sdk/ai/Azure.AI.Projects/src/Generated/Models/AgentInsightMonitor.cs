@@ -9,18 +9,18 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> A per-agent Agent Insights monitor that owns configuration, runs, and discovered insights. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class AgentInsightMonitor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentInsightMonitor"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AgentInsightMonitor"/>. </summary>
         internal AgentInsightMonitor()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AgentInsightMonitor"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Projects.AgentInsightMonitor"/>. </summary>
         /// <param name="id"> The monitor identifier. </param>
         /// <param name="agentName"> The agent this monitor analyzes. There can be only one monitor per agent. </param>
         /// <param name="enabled"> Whether scheduled insight generation is armed for the monitor. </param>

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Specs.Azure.ClientGenerator.Core.ClientLocation._MoveMethodParameterToClient
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class MoveMethodParameterToClientSettings : ClientSettings
     {
         public Uri Endpoint

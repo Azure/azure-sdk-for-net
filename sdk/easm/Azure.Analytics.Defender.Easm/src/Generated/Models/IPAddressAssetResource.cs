@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Analytics.Defender.Easm
 {
     /// <summary> The IPAddressAssetResource. </summary>
-    public partial class IPAddressAssetResource : AssetResource
+    public partial class IPAddressAssetResource : Easm.AssetResource
     {
         /// <summary> Initializes a new instance of <see cref="IPAddressAssetResource"/>. </summary>
         /// <param name="asset"> asset. </param>

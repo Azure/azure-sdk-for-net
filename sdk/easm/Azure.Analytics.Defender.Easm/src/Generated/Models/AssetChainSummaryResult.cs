@@ -17,7 +17,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AssetChainSummaryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.AssetChainSummaryResult"/>. </summary>
         /// <param name="affectedAssetsSummary"> A list of asset chain summaries per asset kind. </param>
         /// <param name="affectedGroupsSummary"> A list of disco group summaries. </param>
         internal AssetChainSummaryResult(IEnumerable<AssetChainKindSummaryResult> affectedAssetsSummary, IEnumerable<DiscoveryGroupSummaryResult> affectedGroupsSummary)
@@ -27,7 +27,7 @@ namespace Azure.Analytics.Defender.Easm
             Errors = new ChangeTrackingList<ErrorResult>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AssetChainSummaryResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Easm.AssetChainSummaryResult"/>. </summary>
         /// <param name="affectedAssetsSummary"> A list of asset chain summaries per asset kind. </param>
         /// <param name="affectedGroupsSummary"> A list of disco group summaries. </param>
         /// <param name="errors"> The list of exceptions. </param>

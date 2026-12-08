@@ -10,8 +10,8 @@ using System.Collections.Generic;
 
 namespace _Type.Property.AdditionalProperties
 {
-    internal partial class UnknownExtendsUnknownAdditionalPropertiesDiscriminated : ExtendsUnknownAdditionalPropertiesDiscriminated
+    internal partial class UnknownExtendsUnknownAdditionalPropertiesDiscriminated : global::_Type.Property.AdditionalProperties.ExtendsUnknownAdditionalPropertiesDiscriminated
     {
-        internal UnknownExtendsUnknownAdditionalPropertiesDiscriminated(string name, string kind, IDictionary<string, BinaryData> additionalProperties) : base(name, kind ?? "unknown", additionalProperties) => throw null;
+        internal UnknownExtendsUnknownAdditionalPropertiesDiscriminated(string name, string kind, IDictionary<string, BinaryData> additionalProperties) : base(name, (kind ?? "unknown"), additionalProperties) => throw null;
     }
 }

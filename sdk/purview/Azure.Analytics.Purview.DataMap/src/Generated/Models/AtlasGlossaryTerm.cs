@@ -17,7 +17,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AtlasGlossaryTerm"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasGlossaryTerm"/>. </summary>
         public AtlasGlossaryTerm()
         {
             Classifications = new ChangeTrackingList<AtlasClassification>();
@@ -44,7 +44,7 @@ namespace Azure.Analytics.Purview.DataMap
             ValidValuesFor = new ChangeTrackingList<AtlasRelatedTermHeader>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AtlasGlossaryTerm"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataMap.AtlasGlossaryTerm"/>. </summary>
         /// <param name="guid"> The GUID of the object. </param>
         /// <param name="classifications"> An array of classifications. </param>
         /// <param name="longDescription"> The long version description. </param>

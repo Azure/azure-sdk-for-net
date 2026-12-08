@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Model.Inheritance.SingleDiscriminator
 {
-    [PersistableModelProxy(typeof(UnknownBird))]
+    [PersistableModelProxyAttribute(typeof(UnknownBird))]
     public abstract partial class Bird : IJsonModel<Bird>
     {
         internal Bird() => throw null;
@@ -28,8 +28,8 @@ namespace _Type.Model.Inheritance.SingleDiscriminator
 
         string IPersistableModel<Bird>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="bird"> The <see cref="Bird"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(Bird bird) => throw null;
+        /// <param name="bird"> The <see cref="SingleDiscriminator.Bird"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(Bird bird) => throw null;
 
         public static explicit operator Bird(Response response) => throw null;
 

@@ -17,7 +17,7 @@ namespace Azure.Communication.JobRouter
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="RouterJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.RouterJob"/>. </summary>
         internal RouterJob()
         {
             RequestedWorkerSelectors = new ChangeTrackingList<RouterWorkerSelector>();
@@ -28,7 +28,7 @@ namespace Azure.Communication.JobRouter
             Notes = new ChangeTrackingList<RouterJobNote>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="RouterJob"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="JobRouter.RouterJob"/>. </summary>
         /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="id"> Id of a job. </param>
         /// <param name="channelReference"> Reference to an external parent context, eg. call ID. </param>

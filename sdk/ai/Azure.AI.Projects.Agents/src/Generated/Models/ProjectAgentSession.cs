@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ProjectAgentSession"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.ProjectAgentSession"/>. </summary>
         /// <param name="agentSessionId"> The session identifier. </param>
         /// <param name="versionIndicator"> The version indicator determining which agent version backs this session. </param>
         /// <param name="status"> The current status of the session. </param>
@@ -24,7 +24,7 @@ namespace Azure.AI.Projects.Agents
             Status = status;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ProjectAgentSession"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.ProjectAgentSession"/>. </summary>
         /// <param name="agentSessionId"> The session identifier. </param>
         /// <param name="versionIndicator"> The version indicator determining which agent version backs this session. </param>
         /// <param name="status"> The current status of the session. </param>

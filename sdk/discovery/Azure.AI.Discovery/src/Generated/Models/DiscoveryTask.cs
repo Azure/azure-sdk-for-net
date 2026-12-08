@@ -17,7 +17,7 @@ namespace Azure.AI.Discovery
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="DiscoveryTask"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.DiscoveryTask"/>. </summary>
         public DiscoveryTask()
         {
             ValidationRequirements = new ChangeTrackingList<string>();
@@ -28,7 +28,7 @@ namespace Azure.AI.Discovery
             StorageAssetIds = new ChangeTrackingList<ResourceIdentifier>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="DiscoveryTask"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.DiscoveryTask"/>. </summary>
         /// <param name="name"> The unique identifier of the task. </param>
         /// <param name="title"> The title of the task. </param>
         /// <param name="priority"> The priority of the task. </param>

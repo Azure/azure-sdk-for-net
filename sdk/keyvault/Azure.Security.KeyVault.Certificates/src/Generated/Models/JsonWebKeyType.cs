@@ -67,18 +67,18 @@ namespace Azure.Security.KeyVault.Certificates.Models
 
         /// <summary> Converts a string to a <see cref="JsonWebKeyType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator JsonWebKeyType?(string value) => value == null ? (JsonWebKeyType?)null : new JsonWebKeyType(value);
+        public static implicit operator JsonWebKeyType?(string value) => (value == null) ? ((JsonWebKeyType?)null) : new JsonWebKeyType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is JsonWebKeyType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is JsonWebKeyType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(JsonWebKeyType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

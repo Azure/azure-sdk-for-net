@@ -19,12 +19,12 @@ namespace Azure.Security.KeyVault.Administration.Models
         private DateTimeOffset? _endsOn;
         private bool _endsOnIsDefined;
 
-        /// <summary> Initializes a new instance of <see cref="SelectiveKeyRestoreDetailsInternal"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SelectiveKeyRestoreDetailsInternal"/>. </summary>
         internal SelectiveKeyRestoreDetailsInternal()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="SelectiveKeyRestoreDetailsInternal"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.SelectiveKeyRestoreDetailsInternal"/>. </summary>
         /// <param name="status"> Status of the restore operation. </param>
         /// <param name="statusDetails"> The status details of restore operation. </param>
         /// <param name="error"> Error encountered, if any, during the selective key restore operation. </param>

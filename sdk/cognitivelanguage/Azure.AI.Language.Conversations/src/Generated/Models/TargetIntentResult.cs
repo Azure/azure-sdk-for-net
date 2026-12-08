@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary>
     /// This is the base class of an intent prediction
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ConversationTargetIntentResult"/>, <see cref="LuisTargetIntentResult"/>, <see cref="NoneLinkedTargetIntentResult"/>, and <see cref="QuestionAnsweringTargetIntentResult"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.ConversationTargetIntentResult"/>, <see cref="Azure.AI.Language.Conversations.Models.LuisTargetIntentResult"/>, <see cref="Azure.AI.Language.Conversations.Models.NoneLinkedTargetIntentResult"/>, and <see cref="Azure.AI.Language.Conversations.Models.QuestionAnsweringTargetIntentResult"/>.
     /// </summary>
     public abstract partial class TargetIntentResult
     {

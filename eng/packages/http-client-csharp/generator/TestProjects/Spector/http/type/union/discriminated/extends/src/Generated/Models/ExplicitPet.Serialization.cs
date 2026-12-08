@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Union.Discriminated.Extends._ExplicitDiscriminator
 {
-    [PersistableModelProxy(typeof(UnknownExplicitPet))]
+    [PersistableModelProxyAttribute(typeof(UnknownExplicitPet))]
     public abstract partial class ExplicitPet : IJsonModel<ExplicitPet>
     {
         internal ExplicitPet() => throw null;
@@ -28,8 +28,8 @@ namespace _Type.Union.Discriminated.Extends._ExplicitDiscriminator
 
         string IPersistableModel<ExplicitPet>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="explicitPet"> The <see cref="ExplicitPet"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ExplicitPet explicitPet) => throw null;
+        /// <param name="explicitPet"> The <see cref="_ExplicitDiscriminator.ExplicitPet"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ExplicitPet explicitPet) => throw null;
 
         public static explicit operator ExplicitPet(Response response) => throw null;
 

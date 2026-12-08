@@ -16,7 +16,7 @@ namespace Azure.AI.Discovery
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ComputeUsage"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.ComputeUsage"/>. </summary>
         /// <param name="supercomputers">
         /// Index of information for each supercomputer in the workspace of a project.
         /// Indexed by the (short) name of the supercomputer.
@@ -26,7 +26,7 @@ namespace Azure.AI.Discovery
             Supercomputers = supercomputers;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ComputeUsage"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.ComputeUsage"/>. </summary>
         /// <param name="supercomputers">
         /// Index of information for each supercomputer in the workspace of a project.
         /// Indexed by the (short) name of the supercomputer.

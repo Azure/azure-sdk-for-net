@@ -10,9 +10,9 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// A tool usable by a voice agent.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentFunctionTool"/>, <see cref="VoiceAgentMcpTool"/>, <see cref="VoiceAgentSystemTool"/>, and <see cref="VoiceAgentToolboxTool"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.VoiceAgentFunctionTool"/>, <see cref="Azure.AI.Projects.Agents.VoiceAgentMcpTool"/>, <see cref="Azure.AI.Projects.Agents.VoiceAgentSystemTool"/>, and <see cref="Azure.AI.Projects.Agents.VoiceAgentToolboxTool"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class VoiceAgentTool
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

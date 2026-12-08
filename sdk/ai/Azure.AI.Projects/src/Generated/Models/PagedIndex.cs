@@ -15,14 +15,14 @@ namespace Azure.Core
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedIndex"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Core.PagedIndex"/>. </summary>
         /// <param name="value"> The Index items on this page. </param>
         internal PagedIndex(IEnumerable<AIProjectIndex> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedIndex"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Core.PagedIndex"/>. </summary>
         /// <param name="value"> The Index items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

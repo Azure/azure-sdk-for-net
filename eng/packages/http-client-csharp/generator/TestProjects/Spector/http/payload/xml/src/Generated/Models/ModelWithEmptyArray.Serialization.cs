@@ -27,8 +27,8 @@ namespace Payload.Xml
 
         string IPersistableModel<ModelWithEmptyArray>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        /// <param name="modelWithEmptyArray"> The <see cref="ModelWithEmptyArray"/> to serialize into <see cref="RequestContent"/>. </param>
-        public static implicit operator RequestContent(ModelWithEmptyArray modelWithEmptyArray) => throw null;
+        /// <param name="modelWithEmptyArray"> The <see cref="Xml.ModelWithEmptyArray"/> to serialize into <see cref="global::Azure.Core.RequestContent"/>. </param>
+        public static implicit operator global::Azure.Core.RequestContent(ModelWithEmptyArray modelWithEmptyArray) => throw null;
 
         public static explicit operator ModelWithEmptyArray(Response response) => throw null;
 

@@ -41,7 +41,7 @@ namespace Azure.AI.Agents.Persistent
         {
             foreach (var header in value)
             {
-                headers.Add(prefix + header.Key, header.Value);
+                headers.Add((prefix + header.Key), header.Value);
             }
         }
     }

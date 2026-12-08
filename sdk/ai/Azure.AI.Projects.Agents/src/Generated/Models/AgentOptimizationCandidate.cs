@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AgentOptimizationCandidate"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentOptimizationCandidate"/>. </summary>
         /// <param name="candidateId"> Server-assigned candidate identifier. </param>
         /// <param name="jobId"> Identifier of the parent optimization job. </param>
         /// <param name="name"> Display name of the candidate (e.g., 'baseline', 'instruction-v2'). </param>
@@ -28,7 +28,7 @@ namespace Azure.AI.Projects.Agents
             StartedOn = startedOn;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AgentOptimizationCandidate"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Agents.AgentOptimizationCandidate"/>. </summary>
         /// <param name="candidateId"> Server-assigned candidate identifier. </param>
         /// <param name="jobId"> Identifier of the parent optimization job. </param>
         /// <param name="name"> Display name of the candidate (e.g., 'baseline', 'instruction-v2'). </param>

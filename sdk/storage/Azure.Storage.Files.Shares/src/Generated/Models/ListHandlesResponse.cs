@@ -12,7 +12,7 @@ namespace Azure.Storage.Files.Shares.Models
 {
     internal partial class ListHandlesResponse
     {
-        /// <summary> Initializes a new instance of <see cref="ListHandlesResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListHandlesResponse"/>. </summary>
         /// <param name="nextMarker"> The next marker. </param>
         internal ListHandlesResponse(string nextMarker)
         {
@@ -20,7 +20,7 @@ namespace Azure.Storage.Files.Shares.Models
             NextMarker = nextMarker;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ListHandlesResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.ListHandlesResponse"/>. </summary>
         /// <param name="handleList"> The handle list. </param>
         /// <param name="nextMarker"> The next marker. </param>
         internal ListHandlesResponse(IList<HandleItem> handleList, string nextMarker)

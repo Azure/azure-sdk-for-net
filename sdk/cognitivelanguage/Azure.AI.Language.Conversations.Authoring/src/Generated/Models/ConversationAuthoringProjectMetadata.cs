@@ -16,7 +16,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ConversationAuthoringProjectMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ConversationAuthoringProjectMetadata"/>. </summary>
         /// <param name="createdOn"> Represents the project creation datetime. </param>
         /// <param name="lastModifiedOn"> Represents the project creation datetime. </param>
         /// <param name="projectKind"> Represents the project kind. </param>
@@ -31,7 +31,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Language = language;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ConversationAuthoringProjectMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Authoring.ConversationAuthoringProjectMetadata"/>. </summary>
         /// <param name="createdOn"> Represents the project creation datetime. </param>
         /// <param name="lastModifiedOn"> Represents the project creation datetime. </param>
         /// <param name="lastTrainedOn"> Represents the project last trained datetime. </param>
