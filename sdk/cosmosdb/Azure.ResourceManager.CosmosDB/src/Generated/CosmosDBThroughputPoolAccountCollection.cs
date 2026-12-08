@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBThroughputPoolAccountData, CosmosDBThroughputPoolAccountResource>(new CosmosDBThroughputPoolAccountDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CosmosDBThroughputPoolAccountData, CosmosDBThroughputPoolAccountResource>(new ThroughputPoolAccounts.GetAllAsyncCollectionResultOfT(
                 _throughputPoolAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBThroughputPoolAccountData, CosmosDBThroughputPoolAccountResource>(new CosmosDBThroughputPoolAccountDataCollectionResultOfT(
+            return new PageableWrapper<CosmosDBThroughputPoolAccountData, CosmosDBThroughputPoolAccountResource>(new ThroughputPoolAccounts.GetAllCollectionResultOfT(
                 _throughputPoolAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

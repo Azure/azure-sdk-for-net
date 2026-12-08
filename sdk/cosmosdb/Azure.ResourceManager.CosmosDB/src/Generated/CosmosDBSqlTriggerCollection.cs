@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBSqlTriggerData, CosmosDBSqlTriggerResource>(new CosmosDBSqlTriggerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CosmosDBSqlTriggerData, CosmosDBSqlTriggerResource>(new SqlResources.GetSqlTriggersAsyncCollectionResultOfT(
                 _sqlResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBSqlTriggerData, CosmosDBSqlTriggerResource>(new CosmosDBSqlTriggerDataCollectionResultOfT(
+            return new PageableWrapper<CosmosDBSqlTriggerData, CosmosDBSqlTriggerResource>(new SqlResources.GetSqlTriggersCollectionResultOfT(
                 _sqlResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
