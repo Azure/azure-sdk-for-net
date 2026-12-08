@@ -15,7 +15,9 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(CapabilityUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(ExecutionIdentity))]
+    [ModelReaderWriterBuildable(typeof(ExecutionIdentityUpdate))]
     [ModelReaderWriterBuildable(typeof(ManagedRuntimeBindingProperties))]
     [ModelReaderWriterBuildable(typeof(ManagedRuntimeProfile))]
     [ModelReaderWriterBuildable(typeof(ReferencedExecutionIdentity))]
@@ -25,12 +27,16 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
     [ModelReaderWriterBuildable(typeof(RuntimeBindingProperties))]
     [ModelReaderWriterBuildable(typeof(RuntimeBindingResource))]
     [ModelReaderWriterBuildable(typeof(RuntimeBindingUpdateProperties))]
+    [ModelReaderWriterBuildable(typeof(RuntimeIdentityProfile))]
+    [ModelReaderWriterBuildable(typeof(RuntimeIdentityProfileUpdate))]
     [ModelReaderWriterBuildable(typeof(RuntimeLinkCapacityProfile))]
     [ModelReaderWriterBuildable(typeof(RuntimeLinkCapacityProfilePatch))]
     [ModelReaderWriterBuildable(typeof(RuntimeLinkData))]
+    [ModelReaderWriterBuildable(typeof(RuntimeLinkIntegrationProfile))]
     [ModelReaderWriterBuildable(typeof(RuntimeLinkPatch))]
     [ModelReaderWriterBuildable(typeof(RuntimeLinkProperties))]
     [ModelReaderWriterBuildable(typeof(RuntimeLinkResource))]
+    [ModelReaderWriterBuildable(typeof(RuntimeLinkUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(RuntimeNetworkProfile))]
     [ModelReaderWriterBuildable(typeof(ServiceManagedExecutionIdentity))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
@@ -40,6 +46,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
     [ModelReaderWriterBuildable(typeof(WorkloadCapabilityResource))]
     [ModelReaderWriterBuildable(typeof(WorkloadSpaceData))]
     [ModelReaderWriterBuildable(typeof(WorkloadSpacePatch))]
+    [ModelReaderWriterBuildable(typeof(WorkloadSpaceProperties))]
     [ModelReaderWriterBuildable(typeof(WorkloadSpaceResource))]
     public partial class AzureResourceManagerComputeWorkloadManagerContext : ModelReaderWriterContext
     {
