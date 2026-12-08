@@ -171,6 +171,7 @@ namespace Azure.ResourceManager.Compute
     [ModelReaderWriterBuildable(typeof(ExtendedLocation))]
     [ModelReaderWriterBuildable(typeof(ExtensionFeatureMetadata))]
     [ModelReaderWriterBuildable(typeof(ExtensionFeatureTag))]
+    [ModelReaderWriterBuildable(typeof(FlexProfile))]
     [ModelReaderWriterBuildable(typeof(GalleryApplicationCustomAction))]
     [ModelReaderWriterBuildable(typeof(GalleryApplicationCustomActionParameter))]
     [ModelReaderWriterBuildable(typeof(GalleryApplicationData))]

@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.OperationTemplates
             {
                 CancellationToken = cancellationToken
             };
-            return new CollectionAsyncCollectionResultOfT(
+            return new Paging.MarkAsPageableAsyncCollectionResultOfT(
                 _pagingRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.OperationTemplates
             {
                 CancellationToken = cancellationToken
             };
-            return new CollectionCollectionResultOfT(
+            return new Paging.MarkAsPageableCollectionResultOfT(
                 _pagingRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.OperationTemplates
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitoredResourceAsyncCollectionResultOfT(
+            return new Paging.PostActionPagingAsyncCollectionResultOfT(
                 _pagingRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -334,7 +334,7 @@ namespace Azure.ResourceManager.OperationTemplates
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitoredResourceCollectionResultOfT(
+            return new Paging.PostActionPagingCollectionResultOfT(
                 _pagingRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

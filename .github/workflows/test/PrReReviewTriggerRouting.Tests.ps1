@@ -298,22 +298,6 @@ Describe 'pr-re-review trigger routing' {
         }
     }
 
-    It 'reopens review threads only for a pull request with successful detection (<EventName>, <DetectionResult>)' -ForEach @(
-        @{ EventName = 'pull_request'; DetectionResult = 'success'; Runs = $true }
-        @{ EventName = 'workflow_dispatch'; DetectionResult = 'success'; Runs = $false }
-        @{ EventName = 'pull_request'; DetectionResult = 'failure'; Runs = $false }
-        @{ EventName = 'pull_request'; DetectionResult = 'skipped'; Runs = $false }
-    ) {
-        $condition = Get-JobCondition 'unresolve_review_thread'
-        # Stand in for the two functions the evaluator does not support: the run is not cancelled, and the agent asked to reopen a thread.
-        foreach ($call in '!cancelled()', "contains(needs.agent.outputs.output_types, 'unresolve_review_thread')") {
-            $condition.Contains($call, [StringComparison]::Ordinal) | Should -BeTrue -Because 'a changed condition shape means this test needs revisiting'
-            $condition = $condition.Replace($call, 'true')
-        }
-        $needs = @{ agent = @{ result = 'success' }; detection = @{ result = $DetectionResult }; safe_outputs = @{ result = 'success' } }
-        Test-WorkflowCondition $condition @{ github = @{ event_name = $EventName }; needs = $needs } | Should -Be $Runs
-    }
-
     It 'starts the agent only when the size gate measured a read set within the limit (within_cap ''<WithinCap>'')' -ForEach @(
         @{ WithinCap = 'true'; Runs = $true }
         @{ WithinCap = 'false'; Runs = $false }
