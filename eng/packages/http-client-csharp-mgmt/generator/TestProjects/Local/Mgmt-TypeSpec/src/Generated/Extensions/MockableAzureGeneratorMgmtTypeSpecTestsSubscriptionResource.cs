@@ -203,6 +203,33 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         }
 
         /// <summary>
+        /// Get a singleton under a subscription location.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/MgmtTypeSpec/locations/{location}/locationSingletons/current. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> LocationSingletonOperations_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-05-01. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="LocationSingletonResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <returns> Returns a <see cref="LocationSingletonResource"/> object. </returns>
+        public virtual LocationSingletonResource GetLocationSingleton()
+        {
+            return new LocationSingletonResource(Client, Id.AppendProviderResource("MgmtTypeSpec", "locations", "current"));
+        }
+
+        /// <summary>
         /// List Foo resources by subscription ID
         /// <list type="bullet">
         /// <item>
@@ -617,7 +644,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<SAPAvailabilityZoneDetailsResult>> GetAvailabilityZoneDetailsAsync(AzureLocation location, SAPAvailabilityZoneDetailsRequest content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SAPAvailabilityZoneDetailsResult>> GetAvailabilityZoneDetailsAsync(AzureLocation location, SAPAvailabilityZoneDetailsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -629,7 +656,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetAvailabilityZoneDetailsRequest(Guid.Parse(Id.SubscriptionId), location, SAPAvailabilityZoneDetailsRequest.ToRequestContent(content), context);
+                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetAvailabilityZoneDetailsRequest(Guid.Parse(Id.SubscriptionId), location, SAPAvailabilityZoneDetailsContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<SAPAvailabilityZoneDetailsResult> response = Response.FromValue(SAPAvailabilityZoneDetailsResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -666,7 +693,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<SAPAvailabilityZoneDetailsResult> GetAvailabilityZoneDetails(AzureLocation location, SAPAvailabilityZoneDetailsRequest content, CancellationToken cancellationToken = default)
+        public virtual Response<SAPAvailabilityZoneDetailsResult> GetAvailabilityZoneDetails(AzureLocation location, SAPAvailabilityZoneDetailsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -678,7 +705,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetAvailabilityZoneDetailsRequest(Guid.Parse(Id.SubscriptionId), location, SAPAvailabilityZoneDetailsRequest.ToRequestContent(content), context);
+                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetAvailabilityZoneDetailsRequest(Guid.Parse(Id.SubscriptionId), location, SAPAvailabilityZoneDetailsContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<SAPAvailabilityZoneDetailsResult> response = Response.FromValue(SAPAvailabilityZoneDetailsResult.FromResponse(result), result);
                 if (response.Value == null)

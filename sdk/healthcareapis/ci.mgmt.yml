@@ -9,6 +9,7 @@ trigger:
   paths:
     include:
     - sdk/healthcareapis/Azure.ResourceManager.HealthcareApis
+    - sdk/healthcareapis/Azure.Provisioning.HealthcareApis
 extends:
   template: /eng/pipelines/templates/stages/archetype-sdk-client.yml
   parameters:

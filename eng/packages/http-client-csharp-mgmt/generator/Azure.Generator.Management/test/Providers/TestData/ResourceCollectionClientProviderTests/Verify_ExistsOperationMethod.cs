@@ -8,8 +8,8 @@ try
     {
         CancellationToken = cancellationToken
     };
-    global::Azure.Core.HttpMessage message = _testClientRestClient.CreateGetRequest(global::System.Guid.Parse(this.Id.SubscriptionId), this.Id.ResourceGroupName, testName, context);
-    this.Pipeline.Send(message, context.CancellationToken);
+    global::Azure.Core.HttpMessage message = _testClientRestClient.CreateGetRequest(global::System.Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, testName, context);
+    Pipeline.Send(message, context.CancellationToken);
     global::Azure.Response result = message.Response;
     global::Azure.Response<global::Samples.ResponseTypeData> response = default;
     switch (result.Status)

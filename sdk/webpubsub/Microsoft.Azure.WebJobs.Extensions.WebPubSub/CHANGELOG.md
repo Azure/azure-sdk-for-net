@@ -1,6 +1,14 @@
 # Release History
 
-## 1.10.3 (2026-11-23)
+## 1.11.0-beta.1 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+
+- Fix trigger routing for hub and event names containing periods.
 
 ### Other Changes
 
