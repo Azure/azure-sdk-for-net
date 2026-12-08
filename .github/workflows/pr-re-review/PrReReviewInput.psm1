@@ -97,7 +97,7 @@ function Get-PrReReviewHeadContent {
     param([Parameter(Mandatory)][string]$Repository, [Parameter(Mandatory)][string]$HeadSha, [Parameter(Mandatory)][string]$Path)
 
     $encodedPath = ($Path -split '/' | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
-    $content = Invoke-PrReReviewGhApi -Raw -Arguments @('-H', 'Accept: application/vnd.github.raw+json', "repos/$Repository/contents/${encodedPath}?ref=$HeadSha")
+    $content = Invoke-PrReReviewGhApi -Raw -Arguments @('-H', 'Accept: application/vnd.github.raw', "repos/$Repository/contents/${encodedPath}?ref=$HeadSha")
     if ($null -eq $content -or $content.Contains([char]0)) {
         return $null
     }

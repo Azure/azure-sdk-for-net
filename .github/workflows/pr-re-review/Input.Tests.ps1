@@ -315,6 +315,14 @@ Describe 'Get-PrReReviewHeadContent' {
         Get-PrReReviewHeadContent -Repository 'Azure/azure-sdk-for-net' -HeadSha 'abc1234' -Path 'binary.dat' | Should -BeNullOrEmpty
     }
 
+    # For a +json content type, gh sanitizes the body as JSON text and exits 1 on binary bytes
+    # ("transform: short source buffer"), which failed every re-review of #64917 on a .wav file.
+    It 'asks for the plain raw media type, which gh writes out byte for byte' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw "gh api $($Arguments -join ' ') failed with exit code 1." }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Raw -and $Arguments -ccontains 'Accept: application/vnd.github.raw' } { $null }
+        Get-PrReReviewHeadContent -Repository 'Azure/azure-sdk-for-net' -HeadSha 'abc1234' -Path 'tests/TestData/conversation.wav' | Should -BeNullOrEmpty
+    }
+
     It 'fails closed for NUL-free native output containing invalid UTF-8' -ForEach @(
         @{ Encoded = 'YYBi'; Label = '0x80' }
         @{ Encoded = 'YYFi'; Label = '0x81' }
