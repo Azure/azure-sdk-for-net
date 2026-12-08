@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OracleDnsPrivateZoneData, OracleDnsPrivateZoneResource>(new OracleDnsPrivateZoneDataAsyncCollectionResultOfT(_dnsPrivateZonesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OracleDnsPrivateZoneCollection.GetAll"), data => new OracleDnsPrivateZoneResource(Client, data));
+            return new AsyncPageableWrapper<OracleDnsPrivateZoneData, OracleDnsPrivateZoneResource>(new DnsPrivateZones.GetByLocationAsyncCollectionResultOfT(_dnsPrivateZonesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OracleDnsPrivateZoneCollection.GetAll"), data => new OracleDnsPrivateZoneResource(Client, data));
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OracleDnsPrivateZoneData, OracleDnsPrivateZoneResource>(new OracleDnsPrivateZoneDataCollectionResultOfT(_dnsPrivateZonesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OracleDnsPrivateZoneCollection.GetAll"), data => new OracleDnsPrivateZoneResource(Client, data));
+            return new PageableWrapper<OracleDnsPrivateZoneData, OracleDnsPrivateZoneResource>(new DnsPrivateZones.GetByLocationCollectionResultOfT(_dnsPrivateZonesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OracleDnsPrivateZoneCollection.GetAll"), data => new OracleDnsPrivateZoneResource(Client, data));
         }
 
         /// <summary>

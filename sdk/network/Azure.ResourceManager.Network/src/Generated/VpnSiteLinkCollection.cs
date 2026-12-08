@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VpnSiteLinkData, VpnSiteLinkResource>(new VpnSiteLinkDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VpnSiteLinkData, VpnSiteLinkResource>(new VpnSiteLinks.GetByVpnSiteAsyncCollectionResultOfT(
                 _vpnSiteLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VpnSiteLinkData, VpnSiteLinkResource>(new VpnSiteLinkDataCollectionResultOfT(
+            return new PageableWrapper<VpnSiteLinkData, VpnSiteLinkResource>(new VpnSiteLinks.GetByVpnSiteCollectionResultOfT(
                 _vpnSiteLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

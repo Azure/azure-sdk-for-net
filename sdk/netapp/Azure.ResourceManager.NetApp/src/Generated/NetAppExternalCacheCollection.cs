@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppExternalCacheData, NetAppExternalCacheResource>(new NetAppExternalCacheDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetAppExternalCacheData, NetAppExternalCacheResource>(new ExternalCaches.GetByParentAsyncCollectionResultOfT(
                 _externalCachesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppExternalCacheData, NetAppExternalCacheResource>(new NetAppExternalCacheDataCollectionResultOfT(
+            return new PageableWrapper<NetAppExternalCacheData, NetAppExternalCacheResource>(new ExternalCaches.GetByParentCollectionResultOfT(
                 _externalCachesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

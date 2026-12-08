@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppSubscriptionQuotaItemData, NetAppResourceQuotaLimitsAccountResource>(new NetAppSubscriptionQuotaItemDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetAppSubscriptionQuotaItemData, NetAppResourceQuotaLimitsAccountResource>(new NetAppResourceQuotaLimitsAccount.GetAllAsyncCollectionResultOfT(
                 _netAppResourceQuotaLimitsAccountRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppSubscriptionQuotaItemData, NetAppResourceQuotaLimitsAccountResource>(new NetAppSubscriptionQuotaItemDataCollectionResultOfT(
+            return new PageableWrapper<NetAppSubscriptionQuotaItemData, NetAppResourceQuotaLimitsAccountResource>(new NetAppResourceQuotaLimitsAccount.GetAllCollectionResultOfT(
                 _netAppResourceQuotaLimitsAccountRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
