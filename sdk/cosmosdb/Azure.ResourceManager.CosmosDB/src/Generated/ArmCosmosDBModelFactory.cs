@@ -4255,19 +4255,6 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
-        /// <summary>
-        /// The object representing the policy for taking backups on an account.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ContinuousModeBackupPolicy"/> and <see cref="Models.PeriodicModeBackupPolicy"/>.
-        /// </summary>
-        /// <param name="backupPolicyType"></param>
-        /// <param name="migrationState"> The object representing the state of the migration between the backup policies. </param>
-        /// <returns> A new <see cref="Models.CosmosDBAccountBackupPolicy"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static CosmosDBAccountBackupPolicy CosmosDBAccountBackupPolicy(string backupPolicyType, BackupPolicyMigrationState migrationState)
-        {
-            return new Models.CosmosDBAccountBackupPolicy(backupPolicyType is null ? default : new BackupPolicyType(backupPolicyType), migrationState, default, default);
-        }
-
         /// <summary> The object representing periodic mode backup policy. </summary>
         /// <param name="migrationState"> The object representing the state of the migration between the backup policies. </param>
         /// <param name="periodicModeProperties"> Configuration values for periodic mode backup. </param>

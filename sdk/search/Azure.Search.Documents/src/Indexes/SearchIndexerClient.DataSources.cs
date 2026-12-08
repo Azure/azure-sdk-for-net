@@ -36,13 +36,11 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="dataSourceConnection"/> is null.</exception>
         /// <exception cref="RequestFailedException">Thrown when a failure is returned by the Search service.</exception>
         [ForwardsClientCalls]
-        [EditorBrowsable(EditorBrowsableState.Never)]
-#pragma warning disable AZC0002 // CancellationToken is intentionally required to preserve the existing overload.
+        // Keep ordinary calls bound to the GA virtual overload; cache settings require explicit arguments.
         public virtual Response<SearchIndexerDataSourceConnection> CreateOrUpdateDataSourceConnection(
-#pragma warning restore AZC0002
             SearchIndexerDataSourceConnection dataSourceConnection,
-            bool onlyIfUnchanged,
-            CancellationToken cancellationToken) => CreateOrUpdateDataSourceConnection(
+            bool onlyIfUnchanged = false,
+            CancellationToken cancellationToken = default) => CreateOrUpdateDataSourceConnection(
                 dataSourceConnection,
                 onlyIfUnchanged,
                 ignoreCacheResetRequirements: null,
@@ -65,11 +63,13 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="dataSourceConnection"/> is null.</exception>
         /// <exception cref="RequestFailedException">Thrown when a failure is returned by the Search service.</exception>
         [ForwardsClientCalls]
+#pragma warning disable AZC0002 // Required token keeps GA calls with a trailing default literal unambiguous.
         public virtual Response<SearchIndexerDataSourceConnection> CreateOrUpdateDataSourceConnection(
             SearchIndexerDataSourceConnection dataSourceConnection,
-            bool onlyIfUnchanged = false,
-            bool? ignoreCacheResetRequirements = null,
-            CancellationToken cancellationToken = default)
+            bool onlyIfUnchanged,
+            bool? ignoreCacheResetRequirements,
+            CancellationToken cancellationToken)
+#pragma warning restore AZC0002
         {
             Argument.AssertNotNull(dataSourceConnection, nameof(dataSourceConnection));
 
@@ -98,13 +98,10 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="dataSourceConnection"/> is null.</exception>
         /// <exception cref="RequestFailedException">Thrown when a failure is returned by the Search service.</exception>
         [ForwardsClientCalls]
-        [EditorBrowsable(EditorBrowsableState.Never)]
-#pragma warning disable AZC0002 // CancellationToken is intentionally required to preserve the existing overload.
         public virtual async Task<Response<SearchIndexerDataSourceConnection>> CreateOrUpdateDataSourceConnectionAsync(
-#pragma warning restore AZC0002
             SearchIndexerDataSourceConnection dataSourceConnection,
-            bool onlyIfUnchanged,
-            CancellationToken cancellationToken) => await CreateOrUpdateDataSourceConnectionAsync(
+            bool onlyIfUnchanged = false,
+            CancellationToken cancellationToken = default) => await CreateOrUpdateDataSourceConnectionAsync(
                 dataSourceConnection,
                 onlyIfUnchanged,
                 ignoreCacheResetRequirements: null,
@@ -128,11 +125,13 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="dataSourceConnection"/> is null.</exception>
         /// <exception cref="RequestFailedException">Thrown when a failure is returned by the Search service.</exception>
         [ForwardsClientCalls]
+#pragma warning disable AZC0002 // Required token keeps GA calls with a trailing default literal unambiguous.
         public virtual async Task<Response<SearchIndexerDataSourceConnection>> CreateOrUpdateDataSourceConnectionAsync(
             SearchIndexerDataSourceConnection dataSourceConnection,
-            bool onlyIfUnchanged = false,
-            bool? ignoreCacheResetRequirements = null,
-            CancellationToken cancellationToken = default)
+            bool onlyIfUnchanged,
+            bool? ignoreCacheResetRequirements,
+            CancellationToken cancellationToken)
+#pragma warning restore AZC0002
         {
             Argument.AssertNotNull(dataSourceConnection, nameof(dataSourceConnection));
 
@@ -238,10 +237,11 @@ namespace Azure.Search.Documents.Indexes
         /// <returns>The <see cref="Response{T}"/> from the server containing a list of <see cref="SearchIndexerDataSourceConnection"/>.</returns>
         /// <exception cref="RequestFailedException">Thrown when a failure is returned by the Search service.</exception>
         [ForwardsClientCalls]
+        [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual Response<IReadOnlyList<SearchIndexerDataSourceConnection>> GetDataSourceConnections(
             CancellationToken cancellationToken = default)
         {
-            return GetDataSourceConnections(new[] { Constants.All }, cancellationToken: cancellationToken).ToBufferedList();
+            return GetAllDataSourceConnections(new[] { Constants.All }, cancellationToken: cancellationToken).ToBufferedList();
         }
 
         /// <summary>
@@ -251,10 +251,11 @@ namespace Azure.Search.Documents.Indexes
         /// <returns>The <see cref="Response{T}"/> from the server containing a list of <see cref="SearchIndexerDataSourceConnection"/>.</returns>
         /// <exception cref="RequestFailedException">Thrown when a failure is returned by the Search service.</exception>
         [ForwardsClientCalls]
+        [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual async Task<Response<IReadOnlyList<SearchIndexerDataSourceConnection>>> GetDataSourceConnectionsAsync(
             CancellationToken cancellationToken = default)
         {
-            return await GetDataSourceConnectionsAsync(new[] { Constants.All }, cancellationToken: cancellationToken).ToBufferedListAsync().ConfigureAwait(false);
+            return await GetAllDataSourceConnectionsAsync(new[] { Constants.All }, cancellationToken: cancellationToken).ToBufferedListAsync().ConfigureAwait(false);
         }
 
         /// <summary>
@@ -267,7 +268,7 @@ namespace Azure.Search.Documents.Indexes
         public virtual Response<IReadOnlyList<string>> GetDataSourceConnectionNames(
             CancellationToken cancellationToken = default)
         {
-            Response<IReadOnlyList<SearchIndexerDataSourceConnection>> response = GetDataSourceConnections(new[] { Constants.NameKey }, cancellationToken: cancellationToken).ToBufferedList();
+            Response<IReadOnlyList<SearchIndexerDataSourceConnection>> response = GetAllDataSourceConnections(new[] { Constants.NameKey }, cancellationToken: cancellationToken).ToBufferedList();
             return Response.FromValue<IReadOnlyList<string>>(response.Value.Select(value => value.Name).ToArray(), response.GetRawResponse());
         }
 
@@ -281,7 +282,7 @@ namespace Azure.Search.Documents.Indexes
         public virtual async Task<Response<IReadOnlyList<string>>> GetDataSourceConnectionNamesAsync(
             CancellationToken cancellationToken = default)
         {
-            Response<IReadOnlyList<SearchIndexerDataSourceConnection>> response = await GetDataSourceConnectionsAsync(new[] { Constants.NameKey }, cancellationToken: cancellationToken).ToBufferedListAsync().ConfigureAwait(false);
+            Response<IReadOnlyList<SearchIndexerDataSourceConnection>> response = await GetAllDataSourceConnectionsAsync(new[] { Constants.NameKey }, cancellationToken: cancellationToken).ToBufferedListAsync().ConfigureAwait(false);
             return Response.FromValue<IReadOnlyList<string>>(response.Value.Select(value => value.Name).ToArray(), response.GetRawResponse());
         }
 

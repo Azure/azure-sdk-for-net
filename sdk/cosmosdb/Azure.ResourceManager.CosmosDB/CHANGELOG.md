@@ -1,6 +1,6 @@
 # Release History
 
-## 1.6.0-beta.2 (Unreleased)
+## 1.6.0-beta.2 (2026-12-08)
 
 ### Features Added
 
@@ -13,10 +13,6 @@
 - Removed preview-only APIs that are not available in API version `2026-07-15`, including Cassandra views and asynchronous commands/backups, chaos faults, copy and data transfer jobs, Cosmos DB graph resources, Garnet clusters, network security perimeter configurations, soft-deleted resources, throughput pools, fleet analytics, and partition merge/throughput redistribution operations.
 - Removed preview-only account capacity-mode, materialized-view, soft-delete, key-usage, and SQL container data-masking settings, and the `Continuous35Days` backup tier.
 - Replaced the preview `AccountKeyMetadata`-based model factory parameters with the flattened key-generation timestamp parameters.
-
-### Bugs Fixed
-
-### Other Changes
 
 ## 1.6.0-beta.1 (2026-09-22)
 

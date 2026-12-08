@@ -1,8 +1,10 @@
 # Release History
 
-## 1.2.0-beta.1 (Unreleased)
+## 1.2.0-beta.1 (2026-12-08)
 
 ### Features Added
+
+- Added support for management group scoped reservation recommendations, including management group and tenant identifiers and projected usage details.
 
 ### Breaking Changes
 
@@ -11,9 +13,12 @@
 
 ### Bugs Fixed
 
+- Preserved optional argument compatibility for the reservation recommendation details model factory.
+
 ### Other Changes
 
 - Migrated from AutoRest to TypeSpec-based code generation.
+- Updated to service API version `2026-06-01`.
 
 ## 1.1.0 (2026-04-21)
 
