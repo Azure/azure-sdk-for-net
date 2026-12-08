@@ -360,12 +360,11 @@ namespace Azure.Messaging.WebPubSub.Chat
     }
     public partial class WebPubSubChatServiceClientOptions : Azure.Core.ClientOptions
     {
-        public WebPubSubChatServiceClientOptions(Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion version = Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion.V2026_08_01_Preview) { }
+        public WebPubSubChatServiceClientOptions(Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion version = Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion.V2026_11_01) { }
         public System.Uri ReverseProxyEndpoint { get { throw null; } set { } }
         public enum ServiceVersion
         {
-            V2026_02_01_Preview = 1,
-            V2026_08_01_Preview = 2,
+            V2026_11_01 = 1,
         }
     }
     public partial class WebPubSubChatServiceClientSettings : System.ClientModel.Primitives.ClientSettings
