@@ -45,6 +45,8 @@ namespace Azure.Provisioning.Enclave
         /// <summary> Service identifier for Service Bus. </summary>
         ServiceBus = 13,
         /// <summary> Service identifier for Storage. </summary>
-        Storage = 14
+        Storage = 14,
+        /// <summary> Service identifier for Azure Local. </summary>
+        AzureLocal = 15
     }
 }
