@@ -65,6 +65,13 @@ namespace Azure.Provisioning.Search
         Disabled = 1,
         Enabled = 2,
     }
+    public enum SearchKnowledgeRetrieval
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="free")]
+        Free = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="standard")]
+        Standard = 1,
+    }
     [System.ObsoleteAttribute("This type is obsoleted and will be removed in a future versions, please use search service resource properties instead.")]
     public partial class SearchManagementRequestOptions : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -108,6 +115,7 @@ namespace Azure.Provisioning.Search
             public static readonly string V2024_03_01_Preview;
             public static readonly string V2024_06_01_Preview;
             public static readonly string V2025_05_01;
+            public static readonly string V2026_11_01;
         }
     }
     [System.ObsoleteAttribute("This type is obsoleted and will be removed in a future versions, please use SearchPrivateEndpointConnection instead.")]
@@ -155,6 +163,7 @@ namespace Azure.Provisioning.Search
         public Azure.Provisioning.BicepList<Azure.Provisioning.Search.SearchServiceIPRule> IPRules { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsLocalAuthDisabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Search.SearchServiceUpgradeAvailable> IsUpgradeAvailable { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Search.SearchKnowledgeRetrieval> KnowledgeRetrieval { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Search.SearchServiceNetworkRuleSet NetworkRuleSet { get { throw null; } set { } }
@@ -198,6 +207,7 @@ namespace Azure.Provisioning.Search
             public static readonly string V2024_03_01_Preview;
             public static readonly string V2024_06_01_Preview;
             public static readonly string V2025_05_01;
+            public static readonly string V2026_11_01;
         }
     }
     public enum SearchServiceComputeType
@@ -268,6 +278,7 @@ namespace Azure.Provisioning.Search
         public static partial class ResourceVersions
         {
             public static readonly string V2025_05_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class SearchServiceNetworkSecurityPerimeterConfigurationProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -416,6 +427,8 @@ namespace Azure.Provisioning.Search
         StorageOptimizedL1 = 5,
         [System.Runtime.Serialization.DataMemberAttribute(Name="storage_optimized_l2")]
         StorageOptimizedL2 = 6,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="serverless")]
+        Serverless = 7,
     }
     public enum SearchServiceStatus
     {
@@ -467,6 +480,7 @@ namespace Azure.Provisioning.Search
             public static readonly string V2024_03_01_Preview;
             public static readonly string V2024_06_01_Preview;
             public static readonly string V2025_05_01;
+            public static readonly string V2026_11_01;
         }
     }
     [System.ObsoleteAttribute("This type is obsoleted and will be removed in a future versions, please use SharedSearchServicePrivateLink instead.")]
