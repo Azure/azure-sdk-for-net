@@ -1,10 +1,11 @@
 # Release History
 
-## 1.19.1 (2026-12-05)
+## 1.20.0 (2026-12-08)
 
 ### Other Changes
 
 - Clarified that VM Agent platform updates are managed by the platform, cannot be modified through the API, and are planned for deprecation.
+- Added optional default parameter values to `ArmComputeModelFactory` methods.
 
 ## 1.19.0 (2026-10-30)
 
