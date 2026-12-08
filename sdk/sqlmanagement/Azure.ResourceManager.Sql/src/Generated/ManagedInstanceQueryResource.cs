@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new QueryStatisticsAsyncCollectionResultOfT(
+            return new ManagedDatabaseQueries.GetQueryStatisticsAsyncCollectionResultOfT(
                 _managedDatabaseQueriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -267,7 +267,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new QueryStatisticsCollectionResultOfT(
+            return new ManagedDatabaseQueries.GetQueryStatisticsCollectionResultOfT(
                 _managedDatabaseQueriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
