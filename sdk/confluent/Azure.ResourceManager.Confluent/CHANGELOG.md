@@ -11,6 +11,8 @@
 
 - Renamed preview connector models with Confluent-specific names.
 - Changed the preview `ActivateSaaSParameterContent.SaasGuid` property and its constructor and model factory parameters from `string` to `Guid`.
+- Renamed preview monitor and tag-rule resource types, patch models, and related methods with the `Confluent` prefix.
+- Renamed the preview `ConfluentMonitorProperties.Dictionary` property to `AdditionalProperties`; the JSON field remains `dictionary`.
 
 ### Bugs Fixed
 

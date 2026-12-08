@@ -12,30 +12,30 @@ using Azure.Core.Pipeline;
 
 namespace Azure.ResourceManager.Confluent
 {
-    internal partial class Monitor
+    internal partial class ConfluentMonitorTagRule
     {
         private readonly Uri _endpoint;
         private readonly string _apiVersion;
         private readonly TelemetryDetails _userAgent;
 
-        /// <summary> Initializes a new instance of Monitor for mocking. </summary>
-        protected Monitor()
+        /// <summary> Initializes a new instance of ConfluentMonitorTagRule for mocking. </summary>
+        protected ConfluentMonitorTagRule()
         {
         }
 
-        /// <summary> Initializes a new instance of Monitor. </summary>
+        /// <summary> Initializes a new instance of ConfluentMonitorTagRule. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="applicationId"> The application id to use for user agent. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal Monitor(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
+        internal ConfluentMonitorTagRule(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
-            _userAgent = new TelemetryDetails(typeof(Monitor).Assembly, applicationId);
+            _userAgent = new TelemetryDetails(typeof(ConfluentMonitorTagRule).Assembly, applicationId);
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Confluent
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetRequest(Guid subscriptionId, string resourceGroupName, string organizationName, string monitorName, RequestContext context)
+        internal HttpMessage CreateGetRequest(Guid subscriptionId, string resourceGroupName, string organizationName, string monitorName, string ruleSetName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -56,6 +56,8 @@ namespace Azure.ResourceManager.Confluent
             uri.AppendPath(organizationName, true);
             uri.AppendPath("/monitors/", false);
             uri.AppendPath(monitorName, true);
+            uri.AppendPath("/tagRules/", false);
+            uri.AppendPath(ruleSetName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -69,7 +71,7 @@ namespace Azure.ResourceManager.Confluent
             return message;
         }
 
-        internal HttpMessage CreateCreateOrUpdateRequest(Guid subscriptionId, string resourceGroupName, string organizationName, string monitorName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCreateOrUpdateRequest(Guid subscriptionId, string resourceGroupName, string organizationName, string monitorName, string ruleSetName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -81,6 +83,8 @@ namespace Azure.ResourceManager.Confluent
             uri.AppendPath(organizationName, true);
             uri.AppendPath("/monitors/", false);
             uri.AppendPath(monitorName, true);
+            uri.AppendPath("/tagRules/", false);
+            uri.AppendPath(ruleSetName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -96,7 +100,7 @@ namespace Azure.ResourceManager.Confluent
             return message;
         }
 
-        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string resourceGroupName, string organizationName, string monitorName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateDeleteRequest(Guid subscriptionId, string resourceGroupName, string organizationName, string monitorName, string ruleSetName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -108,33 +112,8 @@ namespace Azure.ResourceManager.Confluent
             uri.AppendPath(organizationName, true);
             uri.AppendPath("/monitors/", false);
             uri.AppendPath(monitorName, true);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
-            HttpMessage message = Pipeline.CreateMessage();
-            Request request = message.Request;
-            request.Uri = uri;
-            request.Method = RequestMethod.Patch;
-            _userAgent.Apply(message);
-            request.Headers.SetValue("Content-Type", "application/json");
-            request.Headers.SetValue("Accept", "application/json");
-            request.Content = content;
-            return message;
-        }
-
-        internal HttpMessage CreateDeleteRequest(Guid subscriptionId, string resourceGroupName, string organizationName, string monitorName, RequestContext context)
-        {
-            RawRequestUriBuilder uri = new RawRequestUriBuilder();
-            uri.Reset(_endpoint);
-            uri.AppendPath("/subscriptions/", false);
-            uri.AppendPath(subscriptionId.ToString(), true);
-            uri.AppendPath("/resourceGroups/", false);
-            uri.AppendPath(resourceGroupName, true);
-            uri.AppendPath("/providers/Microsoft.Confluent/organizations/", false);
-            uri.AppendPath(organizationName, true);
-            uri.AppendPath("/monitors/", false);
-            uri.AppendPath(monitorName, true);
+            uri.AppendPath("/tagRules/", false);
+            uri.AppendPath(ruleSetName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -147,7 +126,7 @@ namespace Azure.ResourceManager.Confluent
             return message;
         }
 
-        internal HttpMessage CreateGetByOrganizationRequest(Guid subscriptionId, string resourceGroupName, string organizationName, RequestContext context)
+        internal HttpMessage CreateGetByMonitorRequest(Guid subscriptionId, string resourceGroupName, string organizationName, string monitorName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -157,7 +136,9 @@ namespace Azure.ResourceManager.Confluent
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Confluent/organizations/", false);
             uri.AppendPath(organizationName, true);
-            uri.AppendPath("/monitors", false);
+            uri.AppendPath("/monitors/", false);
+            uri.AppendPath(monitorName, true);
+            uri.AppendPath("/tagRules", false);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -171,7 +152,7 @@ namespace Azure.ResourceManager.Confluent
             return message;
         }
 
-        internal HttpMessage CreateNextGetByOrganizationRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string organizationName, RequestContext context)
+        internal HttpMessage CreateNextGetByMonitorRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string organizationName, string monitorName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

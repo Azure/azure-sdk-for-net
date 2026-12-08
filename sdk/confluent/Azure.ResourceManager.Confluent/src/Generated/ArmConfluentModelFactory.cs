@@ -619,12 +619,12 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The configured Confluent log destination and current status of the monitor. </param>
-        /// <returns> A new <see cref="Confluent.MonitorData"/> instance for mocking. </returns>
-        public static MonitorData MonitorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ConfluentMonitorProperties properties = default)
+        /// <returns> A new <see cref="Confluent.ConfluentMonitorData"/> instance for mocking. </returns>
+        public static ConfluentMonitorData ConfluentMonitorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ConfluentMonitorProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new MonitorData(
+            return new ConfluentMonitorData(
                 id,
                 name,
                 resourceType,
@@ -652,13 +652,13 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="clusterName"> The display name of the Confluent cluster containing the destination topic. </param>
         /// <param name="topicId"> The identifier of the Confluent topic that receives the selected Azure logs. </param>
         /// <param name="topicName"> The name of the Confluent topic that receives the selected Azure logs. </param>
-        /// <param name="dictionary"> Additional key-value information associated with the monitor. </param>
+        /// <param name="additionalProperties"> Additional key-value information associated with the monitor. </param>
         /// <param name="provisioningState"> The status of the most recent operation performed on the monitor. </param>
         /// <param name="monitoringStatus"> Indicates whether the monitor is currently sending Azure logs to Confluent. </param>
         /// <returns> A new <see cref="Models.ConfluentMonitorProperties"/> instance for mocking. </returns>
-        public static ConfluentMonitorProperties ConfluentMonitorProperties(string organizationId = default, string environmentId = default, string environmentName = default, string clusterId = default, string clusterName = default, string topicId = default, string topicName = default, IEnumerable<ConfluentKeyValuePair> dictionary = default, ConfluentProvisionState? provisioningState = default, ConfluentMonitorStatus? monitoringStatus = default)
+        public static ConfluentMonitorProperties ConfluentMonitorProperties(string organizationId = default, string environmentId = default, string environmentName = default, string clusterId = default, string clusterName = default, string topicId = default, string topicName = default, IEnumerable<ConfluentKeyValuePair> additionalProperties = default, ConfluentProvisionState? provisioningState = default, ConfluentMonitorStatus? monitoringStatus = default)
         {
-            dictionary ??= new ChangeTrackingList<ConfluentKeyValuePair>();
+            additionalProperties ??= new ChangeTrackingList<ConfluentKeyValuePair>();
 
             return new ConfluentMonitorProperties(
                 organizationId,
@@ -668,7 +668,7 @@ namespace Azure.ResourceManager.Confluent.Models
                 clusterName,
                 topicId,
                 topicName,
-                (dictionary ?? new ChangeTrackingList<ConfluentKeyValuePair>()).ToList(),
+                (additionalProperties ?? new ChangeTrackingList<ConfluentKeyValuePair>()).ToList(),
                 provisioningState,
                 monitoringStatus,
                 default);
@@ -685,12 +685,12 @@ namespace Azure.ResourceManager.Confluent.Models
 
         /// <summary> The parameters for updating the Azure resource tags of a Confluent monitor. </summary>
         /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.MonitorPatch"/> instance for mocking. </returns>
-        public static MonitorPatch MonitorPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.ConfluentMonitorPatch"/> instance for mocking. </returns>
+        public static ConfluentMonitorPatch ConfluentMonitorPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new MonitorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new ConfluentMonitorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary>
@@ -702,10 +702,10 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The rules that select Azure logs and the current status of the rule set. </param>
-        /// <returns> A new <see cref="Confluent.MonitorTagRuleData"/> instance for mocking. </returns>
-        public static MonitorTagRuleData MonitorTagRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MonitorTagRuleProperties properties = default)
+        /// <returns> A new <see cref="Confluent.ConfluentMonitorTagRuleData"/> instance for mocking. </returns>
+        public static ConfluentMonitorTagRuleData ConfluentMonitorTagRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConfluentMonitorTagRuleProperties properties = default)
         {
-            return new MonitorTagRuleData(
+            return new ConfluentMonitorTagRuleData(
                 id,
                 name,
                 resourceType,
@@ -720,10 +720,10 @@ namespace Azure.ResourceManager.Confluent.Models
         /// Rules that specify which Azure logs are sent to the monitor's configured
         /// Confluent topic.
         /// </param>
-        /// <returns> A new <see cref="Models.MonitorTagRuleProperties"/> instance for mocking. </returns>
-        public static MonitorTagRuleProperties MonitorTagRuleProperties(ConfluentProvisionState? provisioningState = default, ConfluentLogRules logRules = default)
+        /// <returns> A new <see cref="Models.ConfluentMonitorTagRuleProperties"/> instance for mocking. </returns>
+        public static ConfluentMonitorTagRuleProperties ConfluentMonitorTagRuleProperties(ConfluentProvisionState? provisioningState = default, ConfluentLogRules logRules = default)
         {
-            return new MonitorTagRuleProperties(provisioningState, logRules, default);
+            return new ConfluentMonitorTagRuleProperties(provisioningState, logRules, default);
         }
 
         /// <summary>

@@ -7,9 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using System.Threading;
-using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
@@ -17,23 +14,23 @@ using Azure.ResourceManager.Confluent.Models;
 
 namespace Azure.ResourceManager.Confluent
 {
-    internal partial class MonitorDataAsyncCollectionResultOfT : AsyncPageable<MonitorData>
+    internal partial class ConfluentMonitorDataCollectionResultOfT : Pageable<ConfluentMonitorData>
     {
-        private readonly Monitor _client;
+        private readonly ConfluentMonitor _client;
         private readonly Guid _subscriptionId;
         private readonly string _resourceGroupName;
         private readonly string _organizationName;
         private readonly RequestContext _context;
         private readonly string _diagnosticScope;
 
-        /// <summary> Initializes a new instance of MonitorDataAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-        /// <param name="client"> The Monitor client used to send requests. </param>
+        /// <summary> Initializes a new instance of ConfluentMonitorDataCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+        /// <param name="client"> The ConfluentMonitor client used to send requests. </param>
         /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
         /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
         /// <param name="organizationName"> Organization resource name. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-        public MonitorDataAsyncCollectionResultOfT(Monitor client, Guid subscriptionId, string resourceGroupName, string organizationName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+        public ConfluentMonitorDataCollectionResultOfT(ConfluentMonitor client, Guid subscriptionId, string resourceGroupName, string organizationName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
         {
             _client = client;
             _subscriptionId = subscriptionId;
@@ -43,31 +40,23 @@ namespace Azure.ResourceManager.Confluent
             _diagnosticScope = diagnosticScope;
         }
 
-        /// <summary> Gets the pages of MonitorDataAsyncCollectionResultOfT as an enumerable collection. </summary>
+        /// <summary> Gets the pages of ConfluentMonitorDataCollectionResultOfT as an enumerable collection. </summary>
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
-        /// <returns> The pages of MonitorDataAsyncCollectionResultOfT as an enumerable collection. </returns>
-        public override IAsyncEnumerable<Page<MonitorData>> AsPages(string continuationToken, int? pageSizeHint)
-        {
-            return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
-        }
-
-        /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-        /// <param name="pageSizeHint"> The number of items per page. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        private async IAsyncEnumerable<Page<MonitorData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+        /// <returns> The pages of ConfluentMonitorDataCollectionResultOfT as an enumerable collection. </returns>
+        public override IEnumerable<Page<ConfluentMonitorData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
-                Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                Response response = GetNextResponse(pageSizeHint, nextPage);
                 if (response is null)
                 {
                     yield break;
                 }
                 MonitorResourceListResult result = MonitorResourceListResult.FromResponse(response);
                 nextPage = result.NextLink;
-                yield return Page<MonitorData>.FromValues((IReadOnlyList<MonitorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<ConfluentMonitorData>.FromValues((IReadOnlyList<ConfluentMonitorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 if (nextPage == null)
                 {
                     yield break;
@@ -78,23 +67,14 @@ namespace Azure.ResourceManager.Confluent
         /// <summary> Get next page. </summary>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+        private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
             HttpMessage message = nextLink != null ? _client.CreateNextGetByOrganizationRequest(nextLink, _subscriptionId, _resourceGroupName, _organizationName, _context) : _client.CreateGetByOrganizationRequest(_subscriptionId, _resourceGroupName, _organizationName, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try
             {
-                ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
-                await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
-
-                if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
-                {
-                    throw new RequestFailedException(message.Response);
-                }
-
-                return message.Response;
+                return _client.Pipeline.ProcessMessage(message, _context);
             }
             catch (Exception e)
             {

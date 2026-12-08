@@ -12,21 +12,21 @@ using Azure.ResourceManager.Confluent;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The parameters for updating the Azure resource tags of a Confluent monitor. </summary>
-    public partial class MonitorPatch
+    public partial class ConfluentMonitorPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MonitorPatch"/>. </summary>
-        public MonitorPatch()
+        /// <summary> Initializes a new instance of <see cref="ConfluentMonitorPatch"/>. </summary>
+        public ConfluentMonitorPatch()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="MonitorPatch"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentMonitorPatch"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MonitorPatch(IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentMonitorPatch(IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

@@ -19,28 +19,28 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.Confluent
 {
     /// <summary>
-    /// A class representing a collection of <see cref="MonitorTagRuleResource"/> and their operations.
-    /// Each <see cref="MonitorTagRuleResource"/> in the collection will belong to the same instance of <see cref="MonitorResource"/>.
-    /// To get a <see cref="MonitorTagRuleCollection"/> instance call the GetMonitorTagRules method from an instance of <see cref="MonitorResource"/>.
+    /// A class representing a collection of <see cref="ConfluentMonitorTagRuleResource"/> and their operations.
+    /// Each <see cref="ConfluentMonitorTagRuleResource"/> in the collection will belong to the same instance of <see cref="ConfluentMonitorResource"/>.
+    /// To get a <see cref="ConfluentMonitorTagRuleCollection"/> instance call the GetConfluentMonitorTagRules method from an instance of <see cref="ConfluentMonitorResource"/>.
     /// </summary>
-    public partial class MonitorTagRuleCollection : ArmCollection, IEnumerable<MonitorTagRuleResource>, IAsyncEnumerable<MonitorTagRuleResource>
+    public partial class ConfluentMonitorTagRuleCollection : ArmCollection, IEnumerable<ConfluentMonitorTagRuleResource>, IAsyncEnumerable<ConfluentMonitorTagRuleResource>
     {
-        private readonly ClientDiagnostics _monitorTagRulesClientDiagnostics;
-        private readonly MonitorTagRules _monitorTagRulesRestClient;
+        private readonly ClientDiagnostics _confluentMonitorTagRuleClientDiagnostics;
+        private readonly ConfluentMonitorTagRule _confluentMonitorTagRuleRestClient;
 
-        /// <summary> Initializes a new instance of MonitorTagRuleCollection for mocking. </summary>
-        protected MonitorTagRuleCollection()
+        /// <summary> Initializes a new instance of ConfluentMonitorTagRuleCollection for mocking. </summary>
+        protected ConfluentMonitorTagRuleCollection()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="MonitorTagRuleCollection"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentMonitorTagRuleCollection"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal MonitorTagRuleCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal ConfluentMonitorTagRuleCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(MonitorTagRuleResource.ResourceType, out string monitorTagRuleApiVersion);
-            _monitorTagRulesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Confluent", MonitorTagRuleResource.ResourceType.Namespace, Diagnostics);
-            _monitorTagRulesRestClient = new MonitorTagRules(_monitorTagRulesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, monitorTagRuleApiVersion ?? "2026-10-21-preview");
+            TryGetApiVersion(ConfluentMonitorTagRuleResource.ResourceType, out string confluentMonitorTagRuleApiVersion);
+            _confluentMonitorTagRuleClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Confluent", ConfluentMonitorTagRuleResource.ResourceType.Namespace, Diagnostics);
+            _confluentMonitorTagRuleRestClient = new ConfluentMonitorTagRule(_confluentMonitorTagRuleClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, confluentMonitorTagRuleApiVersion ?? "2026-10-21-preview");
             ValidateResourceId(id);
         }
 
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.Confluent
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != MonitorResource.ResourceType)
+            if (id.ResourceType != ConfluentMonitorResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, MonitorResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ConfluentMonitorResource.ResourceType), nameof(id));
             }
         }
 
@@ -78,12 +78,12 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ruleSetName"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ruleSetName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<MonitorTagRuleResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string ruleSetName, MonitorTagRuleData data, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ConfluentMonitorTagRuleResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string ruleSetName, ConfluentMonitorTagRuleData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ruleSetName, nameof(ruleSetName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("MonitorTagRuleCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -91,12 +91,12 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorTagRulesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, MonitorTagRuleData.ToRequestContent(data), context);
+                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, ConfluentMonitorTagRuleData.ToRequestContent(data), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<MonitorTagRuleData> response = Response.FromValue(MonitorTagRuleData.FromResponse(result), result);
+                Response<ConfluentMonitorTagRuleData> response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
-                ConfluentArmOperation<MonitorTagRuleResource> operation = new ConfluentArmOperation<MonitorTagRuleResource>(Response.FromValue(new MonitorTagRuleResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
+                ConfluentArmOperation<ConfluentMonitorTagRuleResource> operation = new ConfluentArmOperation<ConfluentMonitorTagRuleResource>(Response.FromValue(new ConfluentMonitorTagRuleResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
@@ -134,12 +134,12 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ruleSetName"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ruleSetName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<MonitorTagRuleResource> CreateOrUpdate(WaitUntil waitUntil, string ruleSetName, MonitorTagRuleData data, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ConfluentMonitorTagRuleResource> CreateOrUpdate(WaitUntil waitUntil, string ruleSetName, ConfluentMonitorTagRuleData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ruleSetName, nameof(ruleSetName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("MonitorTagRuleCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -147,12 +147,12 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorTagRulesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, MonitorTagRuleData.ToRequestContent(data), context);
+                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, ConfluentMonitorTagRuleData.ToRequestContent(data), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<MonitorTagRuleData> response = Response.FromValue(MonitorTagRuleData.FromResponse(result), result);
+                Response<ConfluentMonitorTagRuleData> response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
-                ConfluentArmOperation<MonitorTagRuleResource> operation = new ConfluentArmOperation<MonitorTagRuleResource>(Response.FromValue(new MonitorTagRuleResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
+                ConfluentArmOperation<ConfluentMonitorTagRuleResource> operation = new ConfluentArmOperation<ConfluentMonitorTagRuleResource>(Response.FromValue(new ConfluentMonitorTagRuleResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     operation.WaitForCompletion(cancellationToken);
@@ -187,11 +187,11 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ruleSetName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ruleSetName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<MonitorTagRuleResource>> GetAsync(string ruleSetName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ConfluentMonitorTagRuleResource>> GetAsync(string ruleSetName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ruleSetName, nameof(ruleSetName));
 
-            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("MonitorTagRuleCollection.Get");
+            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleCollection.Get");
             scope.Start();
             try
             {
@@ -199,14 +199,14 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorTagRulesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
+                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<MonitorTagRuleData> response = Response.FromValue(MonitorTagRuleData.FromResponse(result), result);
+                Response<ConfluentMonitorTagRuleData> response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new MonitorTagRuleResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ConfluentMonitorTagRuleResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -236,11 +236,11 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ruleSetName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ruleSetName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<MonitorTagRuleResource> Get(string ruleSetName, CancellationToken cancellationToken = default)
+        public virtual Response<ConfluentMonitorTagRuleResource> Get(string ruleSetName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ruleSetName, nameof(ruleSetName));
 
-            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("MonitorTagRuleCollection.Get");
+            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleCollection.Get");
             scope.Start();
             try
             {
@@ -248,14 +248,14 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorTagRulesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
+                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<MonitorTagRuleData> response = Response.FromValue(MonitorTagRuleData.FromResponse(result), result);
+                Response<ConfluentMonitorTagRuleData> response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new MonitorTagRuleResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ConfluentMonitorTagRuleResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -282,21 +282,21 @@ namespace Azure.ResourceManager.Confluent
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="MonitorTagRuleResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<MonitorTagRuleResource> GetAllAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ConfluentMonitorTagRuleResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ConfluentMonitorTagRuleResource> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MonitorTagRuleData, MonitorTagRuleResource>(new MonitorTagRuleDataAsyncCollectionResultOfT(
-                _monitorTagRulesRestClient,
+            return new AsyncPageableWrapper<ConfluentMonitorTagRuleData, ConfluentMonitorTagRuleResource>(new ConfluentMonitorTagRuleDataAsyncCollectionResultOfT(
+                _confluentMonitorTagRuleRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "MonitorTagRuleCollection.GetAll"), data => new MonitorTagRuleResource(Client, data));
+                "ConfluentMonitorTagRuleCollection.GetAll"), data => new ConfluentMonitorTagRuleResource(Client, data));
         }
 
         /// <summary>
@@ -317,21 +317,21 @@ namespace Azure.ResourceManager.Confluent
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="MonitorTagRuleResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<MonitorTagRuleResource> GetAll(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ConfluentMonitorTagRuleResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ConfluentMonitorTagRuleResource> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MonitorTagRuleData, MonitorTagRuleResource>(new MonitorTagRuleDataCollectionResultOfT(
-                _monitorTagRulesRestClient,
+            return new PageableWrapper<ConfluentMonitorTagRuleData, ConfluentMonitorTagRuleResource>(new ConfluentMonitorTagRuleDataCollectionResultOfT(
+                _confluentMonitorTagRuleRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "MonitorTagRuleCollection.GetAll"), data => new MonitorTagRuleResource(Client, data));
+                "ConfluentMonitorTagRuleCollection.GetAll"), data => new ConfluentMonitorTagRuleResource(Client, data));
         }
 
         /// <summary>
@@ -359,7 +359,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNullOrEmpty(ruleSetName, nameof(ruleSetName));
 
-            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("MonitorTagRuleCollection.Exists");
+            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleCollection.Exists");
             scope.Start();
             try
             {
@@ -367,17 +367,17 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorTagRulesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
+                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<MonitorTagRuleData> response = default;
+                Response<ConfluentMonitorTagRuleData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(MonitorTagRuleData.FromResponse(result), result);
+                        response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((MonitorTagRuleData)null, result);
+                        response = Response.FromValue((ConfluentMonitorTagRuleData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -416,7 +416,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNullOrEmpty(ruleSetName, nameof(ruleSetName));
 
-            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("MonitorTagRuleCollection.Exists");
+            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleCollection.Exists");
             scope.Start();
             try
             {
@@ -424,17 +424,17 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorTagRulesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
+                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<MonitorTagRuleData> response = default;
+                Response<ConfluentMonitorTagRuleData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(MonitorTagRuleData.FromResponse(result), result);
+                        response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((MonitorTagRuleData)null, result);
+                        response = Response.FromValue((ConfluentMonitorTagRuleData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -469,11 +469,11 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ruleSetName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ruleSetName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<NullableResponse<MonitorTagRuleResource>> GetIfExistsAsync(string ruleSetName, CancellationToken cancellationToken = default)
+        public virtual async Task<NullableResponse<ConfluentMonitorTagRuleResource>> GetIfExistsAsync(string ruleSetName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ruleSetName, nameof(ruleSetName));
 
-            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("MonitorTagRuleCollection.GetIfExists");
+            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -481,26 +481,26 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorTagRulesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
+                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<MonitorTagRuleData> response = default;
+                Response<ConfluentMonitorTagRuleData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(MonitorTagRuleData.FromResponse(result), result);
+                        response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((MonitorTagRuleData)null, result);
+                        response = Response.FromValue((ConfluentMonitorTagRuleData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<MonitorTagRuleResource>(response.GetRawResponse());
+                    return new NoValueResponse<ConfluentMonitorTagRuleResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new MonitorTagRuleResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ConfluentMonitorTagRuleResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -530,11 +530,11 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ruleSetName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ruleSetName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual NullableResponse<MonitorTagRuleResource> GetIfExists(string ruleSetName, CancellationToken cancellationToken = default)
+        public virtual NullableResponse<ConfluentMonitorTagRuleResource> GetIfExists(string ruleSetName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ruleSetName, nameof(ruleSetName));
 
-            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("MonitorTagRuleCollection.GetIfExists");
+            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -542,26 +542,26 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorTagRulesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
+                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ruleSetName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<MonitorTagRuleData> response = default;
+                Response<ConfluentMonitorTagRuleData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(MonitorTagRuleData.FromResponse(result), result);
+                        response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((MonitorTagRuleData)null, result);
+                        response = Response.FromValue((ConfluentMonitorTagRuleData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<MonitorTagRuleResource>(response.GetRawResponse());
+                    return new NoValueResponse<ConfluentMonitorTagRuleResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new MonitorTagRuleResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ConfluentMonitorTagRuleResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -570,7 +570,7 @@ namespace Azure.ResourceManager.Confluent
             }
         }
 
-        IEnumerator<MonitorTagRuleResource> IEnumerable<MonitorTagRuleResource>.GetEnumerator()
+        IEnumerator<ConfluentMonitorTagRuleResource> IEnumerable<ConfluentMonitorTagRuleResource>.GetEnumerator()
         {
             return GetAll().GetEnumerator();
         }
@@ -581,7 +581,7 @@ namespace Azure.ResourceManager.Confluent
         }
 
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        IAsyncEnumerator<MonitorTagRuleResource> IAsyncEnumerable<MonitorTagRuleResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
+        IAsyncEnumerator<ConfluentMonitorTagRuleResource> IAsyncEnumerable<ConfluentMonitorTagRuleResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
         {
             return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
         }

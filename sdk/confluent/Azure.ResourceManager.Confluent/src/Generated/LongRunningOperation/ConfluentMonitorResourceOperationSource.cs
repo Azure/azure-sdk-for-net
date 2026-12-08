@@ -15,13 +15,13 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.Confluent
 {
     /// <summary></summary>
-    internal partial class MonitorResourceOperationSource : IOperationSource<MonitorResource>
+    internal partial class ConfluentMonitorResourceOperationSource : IOperationSource<ConfluentMonitorResource>
     {
         private readonly ArmClient _client;
 
         /// <summary></summary>
         /// <param name="client"></param>
-        internal MonitorResourceOperationSource(ArmClient client)
+        internal ConfluentMonitorResourceOperationSource(ArmClient client)
         {
             _client = client;
         }
@@ -29,21 +29,21 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        MonitorResource IOperationSource<MonitorResource>.CreateResult(Response response, CancellationToken cancellationToken)
+        ConfluentMonitorResource IOperationSource<ConfluentMonitorResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            MonitorData data = MonitorData.DeserializeMonitorData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new MonitorResource(_client, data);
+            ConfluentMonitorData data = ConfluentMonitorData.DeserializeConfluentMonitorData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new ConfluentMonitorResource(_client, data);
         }
 
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        async ValueTask<MonitorResource> IOperationSource<MonitorResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
+        async ValueTask<ConfluentMonitorResource> IOperationSource<ConfluentMonitorResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            MonitorData data = MonitorData.DeserializeMonitorData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new MonitorResource(_client, data);
+            ConfluentMonitorData data = ConfluentMonitorData.DeserializeConfluentMonitorData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new ConfluentMonitorResource(_client, data);
         }
     }
 }

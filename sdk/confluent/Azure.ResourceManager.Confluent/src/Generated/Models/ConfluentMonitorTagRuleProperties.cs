@@ -11,24 +11,24 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The Azure log-selection rules and current status of a monitor rule set. </summary>
-    public partial class MonitorTagRuleProperties
+    public partial class ConfluentMonitorTagRuleProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MonitorTagRuleProperties"/>. </summary>
-        public MonitorTagRuleProperties()
+        /// <summary> Initializes a new instance of <see cref="ConfluentMonitorTagRuleProperties"/>. </summary>
+        public ConfluentMonitorTagRuleProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="MonitorTagRuleProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentMonitorTagRuleProperties"/>. </summary>
         /// <param name="provisioningState"> The status of the most recent operation performed on the rule set. </param>
         /// <param name="logRules">
         /// Rules that specify which Azure logs are sent to the monitor's configured
         /// Confluent topic.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MonitorTagRuleProperties(ConfluentProvisionState? provisioningState, ConfluentLogRules logRules, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentMonitorTagRuleProperties(ConfluentProvisionState? provisioningState, ConfluentLogRules logRules, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             LogRules = logRules;

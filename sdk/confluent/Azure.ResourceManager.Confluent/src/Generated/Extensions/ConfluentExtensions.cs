@@ -57,39 +57,39 @@ namespace Azure.ResourceManager.Confluent
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="MonitorResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ConfluentMonitorResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableConfluentArmClient.GetMonitorResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableConfluentArmClient.GetConfluentMonitorResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="MonitorResource"/> object. </returns>
-        public static MonitorResource GetMonitorResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ConfluentMonitorResource"/> object. </returns>
+        public static ConfluentMonitorResource GetConfluentMonitorResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableConfluentArmClient(client).GetMonitorResource(id);
+            return GetMockableConfluentArmClient(client).GetConfluentMonitorResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="MonitorTagRuleResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ConfluentMonitorTagRuleResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableConfluentArmClient.GetMonitorTagRuleResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableConfluentArmClient.GetConfluentMonitorTagRuleResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="MonitorTagRuleResource"/> object. </returns>
-        public static MonitorTagRuleResource GetMonitorTagRuleResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ConfluentMonitorTagRuleResource"/> object. </returns>
+        public static ConfluentMonitorTagRuleResource GetConfluentMonitorTagRuleResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableConfluentArmClient(client).GetMonitorTagRuleResource(id);
+            return GetMockableConfluentArmClient(client).GetConfluentMonitorTagRuleResource(id);
         }
 
         /// <summary>

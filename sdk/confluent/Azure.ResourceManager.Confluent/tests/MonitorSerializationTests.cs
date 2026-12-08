@@ -29,6 +29,27 @@ namespace Azure.ResourceManager.Confluent.Tests
             Assert.AreEqual("Exclude", document.RootElement.GetProperty("filteringTags")[0].GetProperty("action").GetString());
         }
 
+        [TestCase("J")]
+        [TestCase("W")]
+        public void AdditionalPropertiesPreservesDictionaryWireName(string format)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            var properties = new ConfluentMonitorProperties("env-opaque", "lkc-opaque", "logs");
+            properties.AdditionalProperties.Add(new ConfluentKeyValuePair("environment", "test"));
+
+            BinaryData json = ModelReaderWriter.Write(properties, options);
+            using JsonDocument document = JsonDocument.Parse(json);
+            Assert.AreEqual("environment", document.RootElement.GetProperty("dictionary")[0].GetProperty("key").GetString());
+            Assert.AreEqual("test", document.RootElement.GetProperty("dictionary")[0].GetProperty("value").GetString());
+            Assert.IsFalse(document.RootElement.TryGetProperty("additionalProperties", out _));
+
+            ConfluentMonitorProperties roundTrip = ModelReaderWriter.Read<ConfluentMonitorProperties>(
+                json, options, AzureResourceManagerConfluentContext.Default);
+            Assert.AreEqual(1, roundTrip.AdditionalProperties.Count);
+            Assert.AreEqual("environment", roundTrip.AdditionalProperties[0].Key);
+            Assert.AreEqual("test", roundTrip.AdditionalProperties[0].Value);
+        }
+
         [TestCase("J", true)]
         [TestCase("W", false)]
         public void MonitorStatusRemainsReadOnlyOnWire(string format, bool containsStatus)

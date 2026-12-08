@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Confluent.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (MonitorTagRuleData item in Value)
+            foreach (ConfluentMonitorTagRuleData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Confluent.Models
             {
                 return null;
             }
-            IList<MonitorTagRuleData> value = default;
+            IList<ConfluentMonitorTagRuleData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<MonitorTagRuleData> array = new List<MonitorTagRuleData>();
+                    List<ConfluentMonitorTagRuleData> array = new List<ConfluentMonitorTagRuleData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MonitorTagRuleData.DeserializeMonitorTagRuleData(item, options));
+                        array.Add(ConfluentMonitorTagRuleData.DeserializeConfluentMonitorTagRuleData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MonitorTagRuleListResult(value ?? new ChangeTrackingList<MonitorTagRuleData>(), nextLink, additionalBinaryDataProperties);
+            return new MonitorTagRuleListResult(value ?? new ChangeTrackingList<ConfluentMonitorTagRuleData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

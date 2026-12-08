@@ -18,76 +18,71 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.Confluent
 {
     /// <summary>
-    /// A monitor that defines the Confluent environment, cluster, and topic to which
-    /// selected Azure logs are sent.
+    /// A rule set that specifies which Azure logs are sent to a monitor's configured
+    /// Confluent topic.
     /// </summary>
-    public partial class MonitorData : TrackedResourceData, IJsonModel<MonitorData>
+    public partial class ConfluentMonitorTagRuleData : ResourceData, IJsonModel<ConfluentMonitorTagRuleData>
     {
-        /// <summary> Initializes a new instance of <see cref="MonitorData"/> for deserialization. </summary>
-        internal MonitorData()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MonitorData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentMonitorTagRuleData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeMonitorData(document.RootElement, options);
+                        return DeserializeConfluentMonitorTagRuleData(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(MonitorData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ConfluentMonitorTagRuleData)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MonitorData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentMonitorTagRuleData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerConfluentContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(MonitorData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ConfluentMonitorTagRuleData)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MonitorData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ConfluentMonitorTagRuleData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MonitorData IPersistableModel<MonitorData>.Create(BinaryData data, ModelReaderWriterOptions options) => (MonitorData)PersistableModelCreateCore(data, options);
+        ConfluentMonitorTagRuleData IPersistableModel<ConfluentMonitorTagRuleData>.Create(BinaryData data, ModelReaderWriterOptions options) => (ConfluentMonitorTagRuleData)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<MonitorData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ConfluentMonitorTagRuleData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="monitorData"> The <see cref="MonitorData"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(MonitorData monitorData)
+        /// <param name="confluentMonitorTagRuleData"> The <see cref="ConfluentMonitorTagRuleData"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(ConfluentMonitorTagRuleData confluentMonitorTagRuleData)
         {
-            if (monitorData == null)
+            if (confluentMonitorTagRuleData == null)
             {
                 return null;
             }
-            return RequestContent.Create(monitorData, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(confluentMonitorTagRuleData, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="MonitorData"/> from. </param>
-        internal static MonitorData FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ConfluentMonitorTagRuleData"/> from. </param>
+        internal static ConfluentMonitorTagRuleData FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeMonitorData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeConfluentMonitorTagRuleData(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<MonitorData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ConfluentMonitorTagRuleData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -98,14 +93,17 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MonitorData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentMonitorTagRuleData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(MonitorData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ConfluentMonitorTagRuleData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
-            writer.WritePropertyName("properties"u8);
-            writer.WriteObjectValue(Properties, options);
+            if (Optional.IsDefined(Properties))
+            {
+                writer.WritePropertyName("properties"u8);
+                writer.WriteObjectValue(Properties, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -125,24 +123,24 @@ namespace Azure.ResourceManager.Confluent
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MonitorData IJsonModel<MonitorData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (MonitorData)JsonModelCreateCore(ref reader, options);
+        ConfluentMonitorTagRuleData IJsonModel<ConfluentMonitorTagRuleData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ConfluentMonitorTagRuleData)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MonitorData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentMonitorTagRuleData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(MonitorData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ConfluentMonitorTagRuleData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeMonitorData(document.RootElement, options);
+            return DeserializeConfluentMonitorTagRuleData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static MonitorData DeserializeMonitorData(JsonElement element, ModelReaderWriterOptions options)
+        internal static ConfluentMonitorTagRuleData DeserializeConfluentMonitorTagRuleData(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -152,9 +150,7 @@ namespace Azure.ResourceManager.Confluent
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            IDictionary<string, string> tags = default;
-            AzureLocation location = default;
-            ConfluentMonitorProperties properties = default;
+            ConfluentMonitorTagRuleProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -190,35 +186,13 @@ namespace Azure.ResourceManager.Confluent
                     systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerConfluentContext.Default);
                     continue;
                 }
-                if (prop.NameEquals("tags"u8))
+                if (prop.NameEquals("properties"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    Dictionary<string, string> dictionary = new Dictionary<string, string>();
-                    foreach (var prop0 in prop.Value.EnumerateObject())
-                    {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
-                        {
-                            dictionary.Add(prop0.Name, null);
-                        }
-                        else
-                        {
-                            dictionary.Add(prop0.Name, prop0.Value.GetString());
-                        }
-                    }
-                    tags = dictionary;
-                    continue;
-                }
-                if (prop.NameEquals("location"u8))
-                {
-                    location = new AzureLocation(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("properties"u8))
-                {
-                    properties = ConfluentMonitorProperties.DeserializeConfluentMonitorProperties(prop.Value, options);
+                    properties = ConfluentMonitorTagRuleProperties.DeserializeConfluentMonitorTagRuleProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -226,13 +200,11 @@ namespace Azure.ResourceManager.Confluent
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MonitorData(
+            return new ConfluentMonitorTagRuleData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 properties,
                 additionalBinaryDataProperties);
         }
