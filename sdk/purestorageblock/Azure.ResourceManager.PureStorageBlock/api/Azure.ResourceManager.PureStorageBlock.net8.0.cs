@@ -1757,7 +1757,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         internal PureStorageVolumeGroupSnapshotPostListResult() { }
         public int? Count { get { throw null; } }
         public int? TotalCount { get { throw null; } }
-        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData> Value { get { throw null; } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData> Value { get { throw null; } }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }

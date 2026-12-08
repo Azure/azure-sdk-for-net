@@ -5,7 +5,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.PureStorageBlock.Models;
 using NUnit.Framework;
 
@@ -60,38 +59,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Tests
 
             PureStorageVolumePatch sizedPatch = ArmPureStorageBlockModelFactory.PureStorageVolumePatch(provisionedSize: 8192);
             Assert.AreEqual(8192, sizedPatch.ProvisionedSize);
-        }
-
-        [Test]
-        public void PureStorageVolumeGroupSnapshotPostListResult_Value_IsReadOnlyList()
-        {
-            PureStorageVolumeGroupSnapshotData snapshot = ArmPureStorageBlockModelFactory.PureStorageVolumeGroupSnapshotData(
-                id: new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/PureStorage.Block/storagePools/pool1/volumeGroups/vg1/snapshots/snap1"),
-                name: "snap1");
-
-            PureStorageVolumeGroupSnapshotPostListResult mocked = ArmPureStorageBlockModelFactory.PureStorageVolumeGroupSnapshotPostListResult(
-                value: new[] { snapshot },
-                count: 1,
-                totalCount: 1);
-
-            IReadOnlyList<PureStorageVolumeGroupSnapshotData> mockedValue = mocked.Value;
-            Assert.AreEqual(typeof(IReadOnlyList<PureStorageVolumeGroupSnapshotData>), typeof(PureStorageVolumeGroupSnapshotPostListResult).GetProperty(nameof(PureStorageVolumeGroupSnapshotPostListResult.Value)).PropertyType);
-            Assert.AreEqual(1, mockedValue.Count);
-            Assert.AreEqual("snap1", mockedValue[0].Name);
-            Assert.AreEqual(1, mocked.Count);
-            Assert.AreEqual(1, mocked.TotalCount);
-
-            BinaryData json = BinaryData.FromString("{\"value\":[{\"name\":\"snap2\"}],\"count\":1,\"totalCount\":2}");
-            PureStorageVolumeGroupSnapshotPostListResult deserialized = ModelReaderWriter.Read<PureStorageVolumeGroupSnapshotPostListResult>(
-                json,
-                ModelReaderWriterOptions.Json,
-                AzureResourceManagerPureStorageBlockContext.Default);
-
-            Assert.IsNotNull(deserialized);
-            Assert.AreEqual(1, deserialized.Value.Count);
-            Assert.AreEqual("snap2", deserialized.Value[0].Name);
-            Assert.AreEqual(1, deserialized.Count);
-            Assert.AreEqual(2, deserialized.TotalCount);
         }
 
         [Test]

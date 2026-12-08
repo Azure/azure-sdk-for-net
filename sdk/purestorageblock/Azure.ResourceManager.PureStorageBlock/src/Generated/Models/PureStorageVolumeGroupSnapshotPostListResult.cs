@@ -30,13 +30,16 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="count"> Number of snapshots in this response page. </param>
         /// <param name="totalCount"> Total number of snapshots. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PureStorageVolumeGroupSnapshotPostListResult(IReadOnlyList<PureStorageVolumeGroupSnapshotData> value, int? count, int? totalCount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStorageVolumeGroupSnapshotPostListResult(IList<PureStorageVolumeGroupSnapshotData> value, int? count, int? totalCount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             Count = count;
             TotalCount = totalCount;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Array of volume group snapshots. </summary>
+        public IList<PureStorageVolumeGroupSnapshotData> Value { get; }
 
         /// <summary> Number of snapshots in this response page. </summary>
         public int? Count { get; }

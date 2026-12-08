@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            IReadOnlyList<PureStorageVolumeGroupSnapshotData> value = default;
+            IList<PureStorageVolumeGroupSnapshotData> value = default;
             int? count = default;
             int? totalCount = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
