@@ -15,7 +15,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <summary> Initializes a new instance of <see cref="UnknownKnowledgeSource"/>. </summary>
         /// <param name="kind"> The kind of knowledge source. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownKnowledgeSource(KnowledgeSourceKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownKnowledgeSource(KnowledgeSourceKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

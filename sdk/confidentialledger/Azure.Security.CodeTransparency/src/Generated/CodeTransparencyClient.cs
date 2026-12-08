@@ -47,7 +47,7 @@ namespace Azure.Security.CodeTransparency
             options ??= new CodeTransparencyClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -61,8 +61,8 @@ namespace Azure.Security.CodeTransparency
 
         /// <summary> Initializes a new instance of CodeTransparencyClient from a <see cref="CodeTransparencyClientSettings"/>. </summary>
         /// <param name="settings"> The settings for CodeTransparencyClient. </param>
-        [Experimental("SCME0002")]
-        public CodeTransparencyClient(CodeTransparencyClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public CodeTransparencyClient(CodeTransparencyClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -89,7 +89,7 @@ namespace Azure.Security.CodeTransparency
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTransparencyConfigCborRequest(context);
+                using HttpMessage message = this.CreateGetTransparencyConfigCborRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -116,7 +116,7 @@ namespace Azure.Security.CodeTransparency
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTransparencyConfigCborRequest(context);
+                using HttpMessage message = this.CreateGetTransparencyConfigCborRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -131,7 +131,7 @@ namespace Azure.Security.CodeTransparency
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<BinaryData> GetTransparencyConfigCbor(CancellationToken cancellationToken = default)
         {
-            Response result = GetTransparencyConfigCbor(cancellationToken.ToRequestContext());
+            Response result = this.GetTransparencyConfigCbor(cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
@@ -140,7 +140,7 @@ namespace Azure.Security.CodeTransparency
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<BinaryData>> GetTransparencyConfigCborAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetTransparencyConfigCborAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetTransparencyConfigCborAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
 
@@ -166,7 +166,7 @@ namespace Azure.Security.CodeTransparency
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateEntryRequest(content, waitForCommit, context);
+                using HttpMessage message = this.CreateCreateEntryRequest(content, waitForCommit, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -198,7 +198,7 @@ namespace Azure.Security.CodeTransparency
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateEntryRequest(content, waitForCommit, context);
+                using HttpMessage message = this.CreateCreateEntryRequest(content, waitForCommit, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -217,8 +217,8 @@ namespace Azure.Security.CodeTransparency
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateEntry(RequestContent.Create(body), waitForCommit, cancellationToken.ToRequestContext());
-            if (result.Status == 303)
+            Response result = this.CreateEntry(RequestContent.Create(body), waitForCommit, cancellationToken.ToRequestContext());
+            if ((result.Status == 303))
             {
                 return new NoValueResponse<BinaryData>(result);
             }
@@ -234,8 +234,8 @@ namespace Azure.Security.CodeTransparency
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateEntryAsync(RequestContent.Create(body), waitForCommit, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            if (result.Status == 303)
+            Response result = await this.CreateEntryAsync(RequestContent.Create(body), waitForCommit, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            if ((result.Status == 303))
             {
                 return new NoValueResponse<BinaryData>(result);
             }
@@ -260,7 +260,7 @@ namespace Azure.Security.CodeTransparency
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetOperationV09Request(operationId, context);
+                using HttpMessage message = this.CreateGetOperationV09Request(operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -288,7 +288,7 @@ namespace Azure.Security.CodeTransparency
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetOperationV09Request(operationId, context);
+                using HttpMessage message = this.CreateGetOperationV09Request(operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -303,8 +303,8 @@ namespace Azure.Security.CodeTransparency
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual NullableResponse<BinaryData> GetOperationV09(string operationId, CancellationToken cancellationToken = default)
         {
-            Response result = GetOperationV09(operationId, cancellationToken.ToRequestContext());
-            if (result.Status == 202)
+            Response result = this.GetOperationV09(operationId, cancellationToken.ToRequestContext());
+            if ((result.Status == 202))
             {
                 return new NoValueResponse<BinaryData>(result);
             }
@@ -316,8 +316,8 @@ namespace Azure.Security.CodeTransparency
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual async Task<NullableResponse<BinaryData>> GetOperationV09Async(string operationId, CancellationToken cancellationToken = default)
         {
-            Response result = await GetOperationV09Async(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            if (result.Status == 202)
+            Response result = await this.GetOperationV09Async(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            if ((result.Status == 202))
             {
                 return new NoValueResponse<BinaryData>(result);
             }
@@ -346,7 +346,7 @@ namespace Azure.Security.CodeTransparency
             {
                 Argument.AssertNotNullOrEmpty(entryId, nameof(entryId));
 
-                using HttpMessage message = CreateGetEntryRequest(entryId, context);
+                using HttpMessage message = this.CreateGetEntryRequest(entryId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -378,7 +378,7 @@ namespace Azure.Security.CodeTransparency
             {
                 Argument.AssertNotNullOrEmpty(entryId, nameof(entryId));
 
-                using HttpMessage message = CreateGetEntryRequest(entryId, context);
+                using HttpMessage message = this.CreateGetEntryRequest(entryId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -397,8 +397,8 @@ namespace Azure.Security.CodeTransparency
         {
             Argument.AssertNotNullOrEmpty(entryId, nameof(entryId));
 
-            Response result = GetEntry(entryId, cancellationToken.ToRequestContext());
-            if (result.Status == 302)
+            Response result = this.GetEntry(entryId, cancellationToken.ToRequestContext());
+            if ((result.Status == 302))
             {
                 return new NoValueResponse<BinaryData>(result);
             }
@@ -414,8 +414,8 @@ namespace Azure.Security.CodeTransparency
         {
             Argument.AssertNotNullOrEmpty(entryId, nameof(entryId));
 
-            Response result = await GetEntryAsync(entryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            if (result.Status == 302)
+            Response result = await this.GetEntryAsync(entryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            if ((result.Status == 302))
             {
                 return new NoValueResponse<BinaryData>(result);
             }
@@ -444,7 +444,7 @@ namespace Azure.Security.CodeTransparency
             {
                 Argument.AssertNotNullOrEmpty(entryId, nameof(entryId));
 
-                using HttpMessage message = CreateGetEntryStatementRequest(entryId, context);
+                using HttpMessage message = this.CreateGetEntryStatementRequest(entryId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -476,7 +476,7 @@ namespace Azure.Security.CodeTransparency
             {
                 Argument.AssertNotNullOrEmpty(entryId, nameof(entryId));
 
-                using HttpMessage message = CreateGetEntryStatementRequest(entryId, context);
+                using HttpMessage message = this.CreateGetEntryStatementRequest(entryId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -496,7 +496,7 @@ namespace Azure.Security.CodeTransparency
         {
             Argument.AssertNotNullOrEmpty(entryId, nameof(entryId));
 
-            Response result = GetEntryStatement(entryId, cancellationToken.ToRequestContext());
+            Response result = this.GetEntryStatement(entryId, cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
@@ -510,7 +510,7 @@ namespace Azure.Security.CodeTransparency
         {
             Argument.AssertNotNullOrEmpty(entryId, nameof(entryId));
 
-            Response result = await GetEntryStatementAsync(entryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetEntryStatementAsync(entryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
     }

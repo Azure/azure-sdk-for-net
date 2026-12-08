@@ -27,17 +27,17 @@ namespace Azure.AI.Speech.Transcription
 
         /// <summary> Initializes a new instance of TranscriptionClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal TranscriptionClientOptions(IConfigurationSection section) : base(section)
         {
             Version = "2025-10-15";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
         }
 

@@ -27,7 +27,7 @@ namespace Azure.Search.Documents.KnowledgeBases
             uri.AppendPath("/knowledgebases('", false);
             uri.AppendPath(_knowledgeBaseName, true);
             uri.AppendPath("')/retrieve", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -35,15 +35,15 @@ namespace Azure.Search.Documents.KnowledgeBases
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if ("application/json;odata.metadata=minimal" != null)
+            if (("application/json;odata.metadata=minimal" != null))
             {
                 request.Headers.SetValue("Accept", "application/json;odata.metadata=minimal");
             }
-            if (querySourceAuthorization != null)
+            if ((querySourceAuthorization != null))
             {
                 request.Headers.SetValue("x-ms-query-source-authorization", querySourceAuthorization);
             }
-            if (queryWorkIQSourceAuthorization != null)
+            if ((queryWorkIQSourceAuthorization != null))
             {
                 request.Headers.SetValue("x-ms-query-work-iq-source-authorization", queryWorkIQSourceAuthorization);
             }
@@ -59,7 +59,7 @@ namespace Azure.Search.Documents.KnowledgeBases
             uri.AppendPath("/knowledgebases('", false);
             uri.AppendPath(_knowledgeBaseName, true);
             uri.AppendPath("')/retrieve", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -68,11 +68,11 @@ namespace Azure.Search.Documents.KnowledgeBases
             request.Uri = uri;
             request.Method = RequestMethod.Post;
             request.Headers.SetValue("Accept", "text/event-stream");
-            if (querySourceAuthorization != null)
+            if ((querySourceAuthorization != null))
             {
                 request.Headers.SetValue("x-ms-query-source-authorization", querySourceAuthorization);
             }
-            if (queryWorkIQSourceAuthorization != null)
+            if ((queryWorkIQSourceAuthorization != null))
             {
                 request.Headers.SetValue("x-ms-query-work-iq-source-authorization", queryWorkIQSourceAuthorization);
             }

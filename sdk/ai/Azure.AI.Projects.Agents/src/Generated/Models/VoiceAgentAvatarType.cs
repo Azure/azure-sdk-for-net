@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The avatar type. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct VoiceAgentAvatarType : IEquatable<VoiceAgentAvatarType>
     {
         private readonly string _value;
@@ -48,18 +48,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentAvatarType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentAvatarType?(string value) => value == null ? (VoiceAgentAvatarType?)null : new VoiceAgentAvatarType(value);
+        public static implicit operator VoiceAgentAvatarType?(string value) => (value == null) ? ((VoiceAgentAvatarType?)null) : new VoiceAgentAvatarType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VoiceAgentAvatarType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VoiceAgentAvatarType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VoiceAgentAvatarType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

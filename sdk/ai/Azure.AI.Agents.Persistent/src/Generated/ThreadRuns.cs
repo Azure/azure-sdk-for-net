@@ -101,8 +101,8 @@ namespace Azure.AI.Agents.Persistent
                 overrideModelName,
                 overrideInstructions,
                 additionalInstructions,
-                additionalMessages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>(),
-                overrideTools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
+                (additionalMessages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>()),
+                (overrideTools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>()),
                 toolResources,
                 stream,
                 temperature,
@@ -113,10 +113,10 @@ namespace Azure.AI.Agents.Persistent
                 toolChoice,
                 responseFormat,
                 parallelToolCalls,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
                 default);
-            Response result = InternalCreateRun(threadId, spreadModel, include, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThreadRun)result, result);
+            Response result = this.InternalCreateRun(threadId, spreadModel, include, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ThreadRun)result), result);
         }
 
         /// <summary> Creates a new run for an agent thread. </summary>
@@ -174,8 +174,8 @@ namespace Azure.AI.Agents.Persistent
                 overrideModelName,
                 overrideInstructions,
                 additionalInstructions,
-                additionalMessages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>(),
-                overrideTools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
+                (additionalMessages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>()),
+                (overrideTools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>()),
                 toolResources,
                 stream,
                 temperature,
@@ -186,10 +186,10 @@ namespace Azure.AI.Agents.Persistent
                 toolChoice,
                 responseFormat,
                 parallelToolCalls,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
                 default);
-            Response result = await InternalCreateRunAsync(threadId, spreadModel, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThreadRun)result, result);
+            Response result = await this.InternalCreateRunAsync(threadId, spreadModel, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ThreadRun)result), result);
         }
 
         /// <summary> Gets an existing run from an existing thread. </summary>
@@ -204,8 +204,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            Response result = GetRun(threadId, runId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThreadRun)result, result);
+            Response result = this.GetRun(threadId, runId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ThreadRun)result), result);
         }
 
         /// <summary> Gets an existing run from an existing thread. </summary>
@@ -220,8 +220,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            Response result = await GetRunAsync(threadId, runId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThreadRun)result, result);
+            Response result = await this.GetRunAsync(threadId, runId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ThreadRun)result), result);
         }
 
         /// <summary>
@@ -250,7 +250,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateRunRequest(threadId, runId, content, context);
+                using HttpMessage message = this.CreateUpdateRunRequest(threadId, runId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -286,7 +286,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateRunRequest(threadId, runId, content, context);
+                using HttpMessage message = this.CreateUpdateRunRequest(threadId, runId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -309,9 +309,9 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            UpdateRunContent spreadModel = new UpdateRunContent(metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = UpdateRun(threadId, runId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThreadRun)result, result);
+            UpdateRunContent spreadModel = new UpdateRunContent((metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            Response result = this.UpdateRun(threadId, runId, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ThreadRun)result), result);
         }
 
         /// <summary> Modifies an existing thread run. </summary>
@@ -327,9 +327,9 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            UpdateRunContent spreadModel = new UpdateRunContent(metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = await UpdateRunAsync(threadId, runId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThreadRun)result, result);
+            UpdateRunContent spreadModel = new UpdateRunContent((metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            Response result = await this.UpdateRunAsync(threadId, runId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ThreadRun)result), result);
         }
 
         /// <summary> Submits outputs from tools as requested by tool calls in a run. </summary>
@@ -347,9 +347,9 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            SubmitToolOutputsToRunContent spreadModel = new SubmitToolOutputsToRunContent(toolOutputs?.ToList() as IList<StructuredToolOutput> ?? new ChangeTrackingList<StructuredToolOutput>(), toolApprovals?.ToList() as IList<ToolApproval> ?? new ChangeTrackingList<ToolApproval>(), stream, default);
-            Response result = SubmitToolOutputsToRun(threadId, runId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThreadRun)result, result);
+            SubmitToolOutputsToRunContent spreadModel = new SubmitToolOutputsToRunContent((toolOutputs?.ToList() as IList<StructuredToolOutput> ?? new ChangeTrackingList<StructuredToolOutput>()), (toolApprovals?.ToList() as IList<ToolApproval> ?? new ChangeTrackingList<ToolApproval>()), stream, default);
+            Response result = this.SubmitToolOutputsToRun(threadId, runId, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ThreadRun)result), result);
         }
 
         /// <summary> Submits outputs from tools as requested by tool calls in a run. </summary>
@@ -367,9 +367,9 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            SubmitToolOutputsToRunContent spreadModel = new SubmitToolOutputsToRunContent(toolOutputs?.ToList() as IList<StructuredToolOutput> ?? new ChangeTrackingList<StructuredToolOutput>(), toolApprovals?.ToList() as IList<ToolApproval> ?? new ChangeTrackingList<ToolApproval>(), stream, default);
-            Response result = await SubmitToolOutputsToRunAsync(threadId, runId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThreadRun)result, result);
+            SubmitToolOutputsToRunContent spreadModel = new SubmitToolOutputsToRunContent((toolOutputs?.ToList() as IList<StructuredToolOutput> ?? new ChangeTrackingList<StructuredToolOutput>()), (toolApprovals?.ToList() as IList<ToolApproval> ?? new ChangeTrackingList<ToolApproval>()), stream, default);
+            Response result = await this.SubmitToolOutputsToRunAsync(threadId, runId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ThreadRun)result), result);
         }
 
         /// <summary>
@@ -396,7 +396,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-                using HttpMessage message = CreateCancelRunRequest(threadId, runId, context);
+                using HttpMessage message = this.CreateCancelRunRequest(threadId, runId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -430,7 +430,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-                using HttpMessage message = CreateCancelRunRequest(threadId, runId, context);
+                using HttpMessage message = this.CreateCancelRunRequest(threadId, runId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -452,8 +452,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            Response result = CancelRun(threadId, runId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThreadRun)result, result);
+            Response result = this.CancelRun(threadId, runId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ThreadRun)result), result);
         }
 
         /// <summary> Cancels a run of an in‐progress thread. </summary>
@@ -468,8 +468,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            Response result = await CancelRunAsync(threadId, runId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThreadRun)result, result);
+            Response result = await this.CancelRunAsync(threadId, runId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ThreadRun)result), result);
         }
     }
 }

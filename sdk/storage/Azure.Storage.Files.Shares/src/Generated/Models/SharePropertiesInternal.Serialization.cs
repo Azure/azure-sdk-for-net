@@ -27,13 +27,13 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SharePropertiesInternal PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SharePropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SharePropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeSharePropertiesInternal(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return SharePropertiesInternal.DeserializeSharePropertiesInternal(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SharePropertiesInternal)} does not support reading '{options.Format}' format.");
@@ -43,7 +43,7 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SharePropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SharePropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -51,15 +51,15 @@ namespace Azure.Storage.Files.Shares.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "SharePropertiesInternal");
+                            this.WriteXml(writer, options, "SharePropertiesInternal");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
@@ -68,11 +68,11 @@ namespace Azure.Storage.Files.Shares.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SharePropertiesInternal>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SharePropertiesInternal>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SharePropertiesInternal IPersistableModel<SharePropertiesInternal>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SharePropertiesInternal IPersistableModel<SharePropertiesInternal>.Create(BinaryData data, ModelReaderWriterOptions options) => ((SharePropertiesInternal)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SharePropertiesInternal>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
@@ -82,14 +82,14 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -99,8 +99,8 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SharePropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<SharePropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
                 throw new FormatException($"The model {nameof(SharePropertiesInternal)} does not support writing '{format}' format.");
             }
@@ -270,7 +270,7 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SharePropertiesInternal DeserializeSharePropertiesInternal(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -307,142 +307,142 @@ namespace Azure.Storage.Files.Shares.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "Last-Modified")
+                if ((localName == "Last-Modified"))
                 {
                     lastModified = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "Etag")
+                if ((localName == "Etag"))
                 {
                     eTag = new ETag(child.Value);
                     continue;
                 }
-                if (localName == "Quota")
+                if ((localName == "Quota"))
                 {
-                    quota = (int)child;
+                    quota = ((int)child);
                     continue;
                 }
-                if (localName == "ProvisionedIops")
+                if ((localName == "ProvisionedIops"))
                 {
-                    provisionedIops = (int?)child;
+                    provisionedIops = ((int?)child);
                     continue;
                 }
-                if (localName == "ProvisionedIngressMBps")
+                if ((localName == "ProvisionedIngressMBps"))
                 {
-                    provisionedIngressMBps = (int?)child;
+                    provisionedIngressMBps = ((int?)child);
                     continue;
                 }
-                if (localName == "ProvisionedEgressMBps")
+                if ((localName == "ProvisionedEgressMBps"))
                 {
-                    provisionedEgressMBps = (int?)child;
+                    provisionedEgressMBps = ((int?)child);
                     continue;
                 }
-                if (localName == "ProvisionedBandwidthMiBps")
+                if ((localName == "ProvisionedBandwidthMiBps"))
                 {
-                    provisionedBandwidthMiBps = (int?)child;
+                    provisionedBandwidthMiBps = ((int?)child);
                     continue;
                 }
-                if (localName == "NextAllowedQuotaDowngradeTime")
+                if ((localName == "NextAllowedQuotaDowngradeTime"))
                 {
                     nextAllowedQuotaDowngradeOn = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "DeletedTime")
+                if ((localName == "DeletedTime"))
                 {
                     deletedOn = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "RemainingRetentionDays")
+                if ((localName == "RemainingRetentionDays"))
                 {
-                    remainingRetentionDays = (int?)child;
+                    remainingRetentionDays = ((int?)child);
                     continue;
                 }
-                if (localName == "AccessTier")
+                if ((localName == "AccessTier"))
                 {
-                    accessTier = (string)child;
+                    accessTier = ((string)child);
                     continue;
                 }
-                if (localName == "AccessTierChangeTime")
+                if ((localName == "AccessTierChangeTime"))
                 {
                     accessTierChangedOn = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "AccessTierTransitionState")
+                if ((localName == "AccessTierTransitionState"))
                 {
-                    accessTierTransitionState = (string)child;
+                    accessTierTransitionState = ((string)child);
                     continue;
                 }
-                if (localName == "LeaseStatus")
+                if ((localName == "LeaseStatus"))
                 {
                     leaseStatus = ((string)child).ToShareLeaseStatus();
                     continue;
                 }
-                if (localName == "LeaseState")
+                if ((localName == "LeaseState"))
                 {
                     leaseState = ((string)child).ToShareLeaseState();
                     continue;
                 }
-                if (localName == "LeaseDuration")
+                if ((localName == "LeaseDuration"))
                 {
                     leaseDuration = ((string)child).ToShareLeaseDuration();
                     continue;
                 }
-                if (localName == "EnabledProtocols")
+                if ((localName == "EnabledProtocols"))
                 {
-                    enabledProtocols = (string)child;
+                    enabledProtocols = ((string)child);
                     continue;
                 }
-                if (localName == "RootSquash")
+                if ((localName == "RootSquash"))
                 {
                     rootSquash = ((string)child).ToShareRootSquash();
                     continue;
                 }
-                if (localName == "EnableSnapshotVirtualDirectoryAccess")
+                if ((localName == "EnableSnapshotVirtualDirectoryAccess"))
                 {
-                    enableSnapshotVirtualDirectoryAccess = (bool?)child;
+                    enableSnapshotVirtualDirectoryAccess = ((bool?)child);
                     continue;
                 }
-                if (localName == "PaidBurstingEnabled")
+                if ((localName == "PaidBurstingEnabled"))
                 {
-                    paidBurstingEnabled = (bool?)child;
+                    paidBurstingEnabled = ((bool?)child);
                     continue;
                 }
-                if (localName == "PaidBurstingMaxIops")
+                if ((localName == "PaidBurstingMaxIops"))
                 {
-                    paidBurstingMaxIops = (long?)child;
+                    paidBurstingMaxIops = ((long?)child);
                     continue;
                 }
-                if (localName == "PaidBurstingMaxBandwidthMibps")
+                if ((localName == "PaidBurstingMaxBandwidthMibps"))
                 {
-                    paidBurstingMaxBandwidthMibps = (long?)child;
+                    paidBurstingMaxBandwidthMibps = ((long?)child);
                     continue;
                 }
-                if (localName == "IncludedBurstIops")
+                if ((localName == "IncludedBurstIops"))
                 {
-                    includedBurstIops = (long?)child;
+                    includedBurstIops = ((long?)child);
                     continue;
                 }
-                if (localName == "MaxBurstCreditsForIops")
+                if ((localName == "MaxBurstCreditsForIops"))
                 {
-                    maxBurstCreditsForIops = (long?)child;
+                    maxBurstCreditsForIops = ((long?)child);
                     continue;
                 }
-                if (localName == "NextAllowedProvisionedIopsDowngradeTime")
+                if ((localName == "NextAllowedProvisionedIopsDowngradeTime"))
                 {
                     nextAllowedProvisionedIopsDowngradeOn = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "NextAllowedProvisionedBandwidthDowngradeTime")
+                if ((localName == "NextAllowedProvisionedBandwidthDowngradeTime"))
                 {
                     nextAllowedProvisionedBandwidthDowngradeOn = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "EnableSmbDirectoryLease")
+                if ((localName == "EnableSmbDirectoryLease"))
                 {
-                    enableSmbDirectoryLease = (bool?)child;
+                    enableSmbDirectoryLease = ((bool?)child);
                     continue;
                 }
-                if (localName == "Creation-Time")
+                if ((localName == "Creation-Time"))
                 {
                     createdOn = child.GetDateTimeOffset("R");
                     continue;
@@ -481,6 +481,6 @@ namespace Azure.Storage.Files.Shares.Models
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

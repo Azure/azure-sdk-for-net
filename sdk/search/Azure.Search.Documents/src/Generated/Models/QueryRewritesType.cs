@@ -52,18 +52,18 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Converts a string to a <see cref="QueryRewritesType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator QueryRewritesType?(string value) => value == null ? (QueryRewritesType?)null : new QueryRewritesType(value);
+        public static implicit operator QueryRewritesType?(string value) => (value == null) ? ((QueryRewritesType?)null) : new QueryRewritesType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is QueryRewritesType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is QueryRewritesType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(QueryRewritesType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

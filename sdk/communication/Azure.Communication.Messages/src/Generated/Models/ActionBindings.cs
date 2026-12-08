@@ -7,12 +7,13 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Communication.Messages.Models.Channels;
 
 namespace Azure.Communication.Messages
 {
     /// <summary>
     /// Binding actions to the interactive message.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.Channels.WhatsAppButtonActionBindings"/>, <see cref="Models.Channels.WhatsAppListActionBindings"/>, and <see cref="Models.Channels.WhatsAppUrlActionBindings"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="WhatsAppButtonActionBindings"/>, <see cref="WhatsAppListActionBindings"/>, and <see cref="WhatsAppUrlActionBindings"/>.
     /// </summary>
     public abstract partial class ActionBindings
     {

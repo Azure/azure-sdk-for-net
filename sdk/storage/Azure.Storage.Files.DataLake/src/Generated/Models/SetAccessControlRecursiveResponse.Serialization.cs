@@ -20,13 +20,13 @@ namespace Azure.Storage.Files.DataLake.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SetAccessControlRecursiveResponse PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SetAccessControlRecursiveResponse>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SetAccessControlRecursiveResponse>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSetAccessControlRecursiveResponse(document.RootElement, options);
+                        return SetAccessControlRecursiveResponse.DeserializeSetAccessControlRecursiveResponse(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SetAccessControlRecursiveResponse)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Storage.Files.DataLake.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SetAccessControlRecursiveResponse>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SetAccessControlRecursiveResponse>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Storage.Files.DataLake.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SetAccessControlRecursiveResponse>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SetAccessControlRecursiveResponse>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SetAccessControlRecursiveResponse IPersistableModel<SetAccessControlRecursiveResponse>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SetAccessControlRecursiveResponse IPersistableModel<SetAccessControlRecursiveResponse>.Create(BinaryData data, ModelReaderWriterOptions options) => ((SetAccessControlRecursiveResponse)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SetAccessControlRecursiveResponse>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Storage.Files.DataLake.Models
         public static explicit operator SetAccessControlRecursiveResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeSetAccessControlRecursiveResponse(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return SetAccessControlRecursiveResponse.DeserializeSetAccessControlRecursiveResponse(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -68,7 +68,7 @@ namespace Azure.Storage.Files.DataLake.Models
         void IJsonModel<SetAccessControlRecursiveResponse>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -76,8 +76,8 @@ namespace Azure.Storage.Files.DataLake.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SetAccessControlRecursiveResponse>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SetAccessControlRecursiveResponse>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SetAccessControlRecursiveResponse)} does not support writing '{format}' format.");
             }
@@ -102,11 +102,11 @@ namespace Azure.Storage.Files.DataLake.Models
                 writer.WriteStartArray();
                 foreach (AclFailedEntry item in FailedEntries)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AclFailedEntry>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -125,26 +125,26 @@ namespace Azure.Storage.Files.DataLake.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SetAccessControlRecursiveResponse IJsonModel<SetAccessControlRecursiveResponse>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SetAccessControlRecursiveResponse IJsonModel<SetAccessControlRecursiveResponse>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((SetAccessControlRecursiveResponse)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SetAccessControlRecursiveResponse JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SetAccessControlRecursiveResponse>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SetAccessControlRecursiveResponse>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SetAccessControlRecursiveResponse)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSetAccessControlRecursiveResponse(document.RootElement, options);
+            return SetAccessControlRecursiveResponse.DeserializeSetAccessControlRecursiveResponse(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SetAccessControlRecursiveResponse DeserializeSetAccessControlRecursiveResponse(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -157,7 +157,7 @@ namespace Azure.Storage.Files.DataLake.Models
             {
                 if (prop.NameEquals("directoriesSuccessful"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -166,7 +166,7 @@ namespace Azure.Storage.Files.DataLake.Models
                 }
                 if (prop.NameEquals("filesSuccessful"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -175,7 +175,7 @@ namespace Azure.Storage.Files.DataLake.Models
                 }
                 if (prop.NameEquals("failureCount"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -184,7 +184,7 @@ namespace Azure.Storage.Files.DataLake.Models
                 }
                 if (prop.NameEquals("failedEntries"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -196,12 +196,12 @@ namespace Azure.Storage.Files.DataLake.Models
                     failedEntries = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SetAccessControlRecursiveResponse(directoriesSuccessful, filesSuccessful, failureCount, failedEntries ?? new ChangeTrackingList<AclFailedEntry>(), additionalBinaryDataProperties);
+            return new SetAccessControlRecursiveResponse(directoriesSuccessful, filesSuccessful, failureCount, (failedEntries ?? new ChangeTrackingList<AclFailedEntry>()), additionalBinaryDataProperties);
         }
     }
 }

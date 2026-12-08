@@ -40,7 +40,7 @@ namespace Azure.Monitor.Ingestion
             options ??= new LogsIngestionClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -54,8 +54,8 @@ namespace Azure.Monitor.Ingestion
 
         /// <summary> Initializes a new instance of LogsIngestionClient from a <see cref="LogsIngestionClientSettings"/>. </summary>
         /// <param name="settings"> The settings for LogsIngestionClient. </param>
-        [Experimental("SCME0002")]
-        public LogsIngestionClient(LogsIngestionClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public LogsIngestionClient(LogsIngestionClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -92,7 +92,7 @@ namespace Azure.Monitor.Ingestion
                 Argument.AssertNotNullOrEmpty(streamName, nameof(streamName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUploadRequest(ruleId, streamName, content, contentEncoding, context);
+                using HttpMessage message = this.CreateUploadRequest(ruleId, streamName, content, contentEncoding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -129,7 +129,7 @@ namespace Azure.Monitor.Ingestion
                 Argument.AssertNotNullOrEmpty(streamName, nameof(streamName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUploadRequest(ruleId, streamName, content, contentEncoding, context);
+                using HttpMessage message = this.CreateUploadRequest(ruleId, streamName, content, contentEncoding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)

@@ -29,13 +29,13 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RoundTripModel PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RoundTripModel>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RoundTripModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeRoundTripModel(document.RootElement, data, options);
+                        return RoundTripModel.DeserializeRoundTripModel(document.RootElement, data, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(RoundTripModel)} does not support reading '{options.Format}' format.");
@@ -45,7 +45,7 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RoundTripModel>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RoundTripModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -56,11 +56,11 @@ namespace BasicTypeSpec
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<RoundTripModel>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RoundTripModel>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RoundTripModel IPersistableModel<RoundTripModel>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        RoundTripModel IPersistableModel<RoundTripModel>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<RoundTripModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -68,7 +68,7 @@ namespace BasicTypeSpec
         /// <param name="roundTripModel"> The <see cref="RoundTripModel"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(RoundTripModel roundTripModel)
         {
-            if (roundTripModel == null)
+            if ((roundTripModel == null))
             {
                 return null;
             }
@@ -80,7 +80,7 @@ namespace BasicTypeSpec
         {
             BinaryData data = response.Content;
             using JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeRoundTripModel(document.RootElement, data, ModelSerializationExtensions.WireOptions);
+            return RoundTripModel.DeserializeRoundTripModel(document.RootElement, data, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -96,7 +96,7 @@ namespace BasicTypeSpec
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -104,8 +104,8 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RoundTripModel>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RoundTripModel>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(RoundTripModel)} does not support writing '{format}' format.");
             }
@@ -133,9 +133,9 @@ namespace BasicTypeSpec
                 writer.WritePropertyName("requiredCollection"u8);
                 writer.WriteStartArray();
                 bool hasPatch = Patch.Contains("$"u8, "requiredCollection"u8);
-                for (int i = 0; i < RequiredCollection.Count; i++)
+                for (int i = 0; (i < RequiredCollection.Count); i++)
                 {
-                    if (hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.requiredCollection[{i}]")))
+                    if ((hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.requiredCollection[{i}]"))))
                     {
                         continue;
                     }
@@ -184,9 +184,9 @@ namespace BasicTypeSpec
             if (!Patch.Contains("$.requiredModel"u8))
             {
                 writer.WritePropertyName("requiredModel"u8);
-                writer.WriteObjectValue(RequiredModel, options);
+                writer.WriteObjectValue<ThingModel>(RequiredModel, options);
             }
-            if (Optional.IsDefined(IntExtensibleEnum) && !Patch.Contains("$.intExtensibleEnum"u8))
+            if ((Optional.IsDefined(IntExtensibleEnum) && !Patch.Contains("$.intExtensibleEnum"u8)))
             {
                 writer.WritePropertyName("intExtensibleEnum"u8);
                 writer.WriteNumberValue(IntExtensibleEnum.Value.ToSerialInt32());
@@ -204,9 +204,9 @@ namespace BasicTypeSpec
                 writer.WritePropertyName("intExtensibleEnumCollection"u8);
                 writer.WriteStartArray();
                 bool hasPatch = Patch.Contains("$"u8, "intExtensibleEnumCollection"u8);
-                for (int i = 0; i < IntExtensibleEnumCollection.Count; i++)
+                for (int i = 0; (i < IntExtensibleEnumCollection.Count); i++)
                 {
-                    if (hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.intExtensibleEnumCollection[{i}]")))
+                    if ((hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.intExtensibleEnumCollection[{i}]"))))
                     {
                         continue;
                     }
@@ -215,12 +215,12 @@ namespace BasicTypeSpec
                 Patch.WriteTo(writer, "$.intExtensibleEnumCollection"u8);
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(FloatExtensibleEnum) && !Patch.Contains("$.floatExtensibleEnum"u8))
+            if ((Optional.IsDefined(FloatExtensibleEnum) && !Patch.Contains("$.floatExtensibleEnum"u8)))
             {
                 writer.WritePropertyName("floatExtensibleEnum"u8);
                 writer.WriteNumberValue(FloatExtensibleEnum.Value.ToSerialSingle());
             }
-            if (Optional.IsDefined(FloatExtensibleEnumWithIntValue) && !Patch.Contains("$.floatExtensibleEnumWithIntValue"u8))
+            if ((Optional.IsDefined(FloatExtensibleEnumWithIntValue) && !Patch.Contains("$.floatExtensibleEnumWithIntValue"u8)))
             {
                 writer.WritePropertyName("floatExtensibleEnumWithIntValue"u8);
                 writer.WriteNumberValue(FloatExtensibleEnumWithIntValue.Value.ToSerialSingle());
@@ -238,9 +238,9 @@ namespace BasicTypeSpec
                 writer.WritePropertyName("floatExtensibleEnumCollection"u8);
                 writer.WriteStartArray();
                 bool hasPatch = Patch.Contains("$"u8, "floatExtensibleEnumCollection"u8);
-                for (int i = 0; i < FloatExtensibleEnumCollection.Count; i++)
+                for (int i = 0; (i < FloatExtensibleEnumCollection.Count); i++)
                 {
-                    if (hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.floatExtensibleEnumCollection[{i}]")))
+                    if ((hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.floatExtensibleEnumCollection[{i}]"))))
                     {
                         continue;
                     }
@@ -249,15 +249,15 @@ namespace BasicTypeSpec
                 Patch.WriteTo(writer, "$.floatExtensibleEnumCollection"u8);
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(FloatFixedEnum) && !Patch.Contains("$.floatFixedEnum"u8))
+            if ((Optional.IsDefined(FloatFixedEnum) && !Patch.Contains("$.floatFixedEnum"u8)))
             {
                 writer.WritePropertyName("floatFixedEnum"u8);
                 writer.WriteNumberValue(FloatFixedEnum.Value.ToSerialSingle());
             }
-            if (Optional.IsDefined(FloatFixedEnumWithIntValue) && !Patch.Contains("$.floatFixedEnumWithIntValue"u8))
+            if ((Optional.IsDefined(FloatFixedEnumWithIntValue) && !Patch.Contains("$.floatFixedEnumWithIntValue"u8)))
             {
                 writer.WritePropertyName("floatFixedEnumWithIntValue"u8);
-                writer.WriteNumberValue((int)FloatFixedEnumWithIntValue.Value);
+                writer.WriteNumberValue(((int)FloatFixedEnumWithIntValue.Value));
             }
             if (Patch.Contains("$.floatFixedEnumCollection"u8))
             {
@@ -272,9 +272,9 @@ namespace BasicTypeSpec
                 writer.WritePropertyName("floatFixedEnumCollection"u8);
                 writer.WriteStartArray();
                 bool hasPatch = Patch.Contains("$"u8, "floatFixedEnumCollection"u8);
-                for (int i = 0; i < FloatFixedEnumCollection.Count; i++)
+                for (int i = 0; (i < FloatFixedEnumCollection.Count); i++)
                 {
-                    if (hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.floatFixedEnumCollection[{i}]")))
+                    if ((hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.floatFixedEnumCollection[{i}]"))))
                     {
                         continue;
                     }
@@ -283,10 +283,10 @@ namespace BasicTypeSpec
                 Patch.WriteTo(writer, "$.floatFixedEnumCollection"u8);
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(IntFixedEnum) && !Patch.Contains("$.intFixedEnum"u8))
+            if ((Optional.IsDefined(IntFixedEnum) && !Patch.Contains("$.intFixedEnum"u8)))
             {
                 writer.WritePropertyName("intFixedEnum"u8);
-                writer.WriteNumberValue((int)IntFixedEnum.Value);
+                writer.WriteNumberValue(((int)IntFixedEnum.Value));
             }
             if (Patch.Contains("$.intFixedEnumCollection"u8))
             {
@@ -301,18 +301,18 @@ namespace BasicTypeSpec
                 writer.WritePropertyName("intFixedEnumCollection"u8);
                 writer.WriteStartArray();
                 bool hasPatch = Patch.Contains("$"u8, "intFixedEnumCollection"u8);
-                for (int i = 0; i < IntFixedEnumCollection.Count; i++)
+                for (int i = 0; (i < IntFixedEnumCollection.Count); i++)
                 {
-                    if (hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.intFixedEnumCollection[{i}]")))
+                    if ((hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.intFixedEnumCollection[{i}]"))))
                     {
                         continue;
                     }
-                    writer.WriteNumberValue((int)IntFixedEnumCollection[i]);
+                    writer.WriteNumberValue(((int)IntFixedEnumCollection[i]));
                 }
                 Patch.WriteTo(writer, "$.intFixedEnumCollection"u8);
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(StringFixedEnum) && !Patch.Contains("$.stringFixedEnum"u8))
+            if ((Optional.IsDefined(StringFixedEnum) && !Patch.Contains("$.stringFixedEnum"u8)))
             {
                 writer.WritePropertyName("stringFixedEnum"u8);
                 writer.WriteStringValue(StringFixedEnum.Value.ToSerialString());
@@ -329,7 +329,7 @@ namespace BasicTypeSpec
                 }
 #endif
             }
-            if (Optional.IsDefined(OptionalUnknown) && !Patch.Contains("$.optionalUnknown"u8))
+            if ((Optional.IsDefined(OptionalUnknown) && !Patch.Contains("$.optionalUnknown"u8)))
             {
                 writer.WritePropertyName("optionalUnknown"u8);
 #if NET6_0_OR_GREATER
@@ -362,7 +362,7 @@ namespace BasicTypeSpec
                         if (!patchContains)
                         {
                             writer.WritePropertyName(item.Key);
-                            if (item.Value == null)
+                            if ((item.Value == null))
                             {
                                 writer.WriteNullValue();
                                 continue;
@@ -385,7 +385,7 @@ namespace BasicTypeSpec
                     foreach (var item in RequiredRecordUnknown)
                     {
                         writer.WritePropertyName(item.Key);
-                        if (item.Value == null)
+                        if ((item.Value == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -402,7 +402,7 @@ namespace BasicTypeSpec
                 }
                 writer.WriteEndObject();
             }
-            if (Optional.IsCollectionDefined(OptionalRecordUnknown) && !Patch.Contains("$.optionalRecordUnknown"u8))
+            if ((Optional.IsCollectionDefined(OptionalRecordUnknown) && !Patch.Contains("$.optionalRecordUnknown"u8)))
             {
                 writer.WritePropertyName("optionalRecordUnknown"u8);
                 writer.WriteStartObject();
@@ -423,7 +423,7 @@ namespace BasicTypeSpec
                         if (!patchContains)
                         {
                             writer.WritePropertyName(item.Key);
-                            if (item.Value == null)
+                            if ((item.Value == null))
                             {
                                 writer.WriteNullValue();
                                 continue;
@@ -446,7 +446,7 @@ namespace BasicTypeSpec
                     foreach (var item in OptionalRecordUnknown)
                     {
                         writer.WritePropertyName(item.Key);
-                        if (item.Value == null)
+                        if ((item.Value == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -463,7 +463,7 @@ namespace BasicTypeSpec
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && !Patch.Contains("$.readOnlyRequiredRecordUnknown"u8))
+            if (((options.Format != "W") && !Patch.Contains("$.readOnlyRequiredRecordUnknown"u8)))
             {
                 writer.WritePropertyName("readOnlyRequiredRecordUnknown"u8);
                 writer.WriteStartObject();
@@ -484,7 +484,7 @@ namespace BasicTypeSpec
                         if (!patchContains)
                         {
                             writer.WritePropertyName(item.Key);
-                            if (item.Value == null)
+                            if ((item.Value == null))
                             {
                                 writer.WriteNullValue();
                                 continue;
@@ -507,7 +507,7 @@ namespace BasicTypeSpec
                     foreach (var item in ReadOnlyRequiredRecordUnknown)
                     {
                         writer.WritePropertyName(item.Key);
-                        if (item.Value == null)
+                        if ((item.Value == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -524,7 +524,7 @@ namespace BasicTypeSpec
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(ReadOnlyOptionalRecordUnknown) && !Patch.Contains("$.readOnlyOptionalRecordUnknown"u8))
+            if (((options.Format != "W") && (Optional.IsCollectionDefined(ReadOnlyOptionalRecordUnknown) && !Patch.Contains("$.readOnlyOptionalRecordUnknown"u8))))
             {
                 writer.WritePropertyName("readOnlyOptionalRecordUnknown"u8);
                 writer.WriteStartObject();
@@ -545,7 +545,7 @@ namespace BasicTypeSpec
                         if (!patchContains)
                         {
                             writer.WritePropertyName(item.Key);
-                            if (item.Value == null)
+                            if ((item.Value == null))
                             {
                                 writer.WriteNullValue();
                                 continue;
@@ -568,7 +568,7 @@ namespace BasicTypeSpec
                     foreach (var item in ReadOnlyOptionalRecordUnknown)
                     {
                         writer.WritePropertyName(item.Key);
-                        if (item.Value == null)
+                        if ((item.Value == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -588,7 +588,7 @@ namespace BasicTypeSpec
             if (!Patch.Contains("$.modelWithRequiredNullable"u8))
             {
                 writer.WritePropertyName("modelWithRequiredNullable"u8);
-                writer.WriteObjectValue(ModelWithRequiredNullable, options);
+                writer.WriteObjectValue<ModelWithRequiredNullableProperties>(ModelWithRequiredNullable, options);
             }
             if (!Patch.Contains("$.requiredBytes"u8))
             {
@@ -602,19 +602,19 @@ namespace BasicTypeSpec
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RoundTripModel IJsonModel<RoundTripModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        RoundTripModel IJsonModel<RoundTripModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RoundTripModel JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RoundTripModel>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RoundTripModel>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(RoundTripModel)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeRoundTripModel(document.RootElement, null, options);
+            return RoundTripModel.DeserializeRoundTripModel(document.RootElement, null, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
@@ -622,7 +622,7 @@ namespace BasicTypeSpec
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static RoundTripModel DeserializeRoundTripModel(JsonElement element, BinaryData data, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -651,7 +651,7 @@ namespace BasicTypeSpec
             ModelWithRequiredNullableProperties modelWithRequiredNullable = default;
             BinaryData requiredBytes = default;
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
-            JsonPatch patch = new JsonPatch(data is null ? ReadOnlyMemory<byte>.Empty : data.ToMemory());
+            JsonPatch patch = new JsonPatch((data is null) ? ReadOnlyMemory<byte>.Empty : data.ToMemory());
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
             foreach (var prop in element.EnumerateObject())
             {
@@ -692,7 +692,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("intExtensibleEnum"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -701,7 +701,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("intExtensibleEnumCollection"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -715,7 +715,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("floatExtensibleEnum"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -724,7 +724,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("floatExtensibleEnumWithIntValue"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -733,7 +733,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("floatExtensibleEnumCollection"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -747,7 +747,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("floatFixedEnum"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -756,7 +756,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("floatFixedEnumWithIntValue"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -765,7 +765,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("floatFixedEnumCollection"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -779,7 +779,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("intFixedEnum"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -788,7 +788,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("intFixedEnumCollection"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -802,7 +802,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("stringFixedEnum"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -816,7 +816,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("optionalUnknown"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -828,7 +828,7 @@ namespace BasicTypeSpec
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -842,14 +842,14 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("optionalRecordUnknown"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -866,7 +866,7 @@ namespace BasicTypeSpec
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -880,14 +880,14 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("readOnlyOptionalRecordUnknown"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -914,26 +914,26 @@ namespace BasicTypeSpec
             return new RoundTripModel(
                 requiredString,
                 requiredInt,
-                requiredCollection ?? new ChangeTrackingList<StringFixedEnum>(),
-                requiredDictionary ?? new ChangeTrackingDictionary<string, StringExtensibleEnum>(),
+                (requiredCollection ?? new ChangeTrackingList<StringFixedEnum>()),
+                (requiredDictionary ?? new ChangeTrackingDictionary<string, StringExtensibleEnum>()),
                 requiredModel,
                 intExtensibleEnum,
-                intExtensibleEnumCollection ?? new ChangeTrackingList<IntExtensibleEnum>(),
+                (intExtensibleEnumCollection ?? new ChangeTrackingList<IntExtensibleEnum>()),
                 floatExtensibleEnum,
                 floatExtensibleEnumWithIntValue,
-                floatExtensibleEnumCollection ?? new ChangeTrackingList<FloatExtensibleEnum>(),
+                (floatExtensibleEnumCollection ?? new ChangeTrackingList<FloatExtensibleEnum>()),
                 floatFixedEnum,
                 floatFixedEnumWithIntValue,
-                floatFixedEnumCollection ?? new ChangeTrackingList<FloatFixedEnum>(),
+                (floatFixedEnumCollection ?? new ChangeTrackingList<FloatFixedEnum>()),
                 intFixedEnum,
-                intFixedEnumCollection ?? new ChangeTrackingList<IntFixedEnum>(),
+                (intFixedEnumCollection ?? new ChangeTrackingList<IntFixedEnum>()),
                 stringFixedEnum,
                 requiredUnknown,
                 optionalUnknown,
-                requiredRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                optionalRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                readOnlyRequiredRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                readOnlyOptionalRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                (requiredRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>()),
+                (optionalRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>()),
+                (readOnlyRequiredRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>()),
+                (readOnlyOptionalRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>()),
                 modelWithRequiredNullable,
                 requiredBytes,
                 patch);
@@ -951,7 +951,7 @@ namespace BasicTypeSpec
 
             if (local.StartsWith("requiredModel"u8))
             {
-                if (RequiredModel == null)
+                if ((RequiredModel == null))
                 {
                     return false;
                 }
@@ -959,7 +959,7 @@ namespace BasicTypeSpec
             }
             if (local.StartsWith("modelWithRequiredNullable"u8))
             {
-                if (ModelWithRequiredNullable == null)
+                if ((ModelWithRequiredNullable == null))
                 {
                     return false;
                 }
@@ -980,7 +980,7 @@ namespace BasicTypeSpec
 
             if (local.StartsWith("requiredModel"u8))
             {
-                if (RequiredModel == null)
+                if ((RequiredModel == null))
                 {
                     return false;
                 }
@@ -989,7 +989,7 @@ namespace BasicTypeSpec
             }
             if (local.StartsWith("modelWithRequiredNullable"u8))
             {
-                if (ModelWithRequiredNullable == null)
+                if ((ModelWithRequiredNullable == null))
                 {
                     return false;
                 }

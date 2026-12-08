@@ -53,18 +53,18 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <summary> Converts a string to a <see cref="ReportBillableAssetBreakdownKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ReportBillableAssetBreakdownKind?(string value) => value == null ? (ReportBillableAssetBreakdownKind?)null : new ReportBillableAssetBreakdownKind(value);
+        public static implicit operator ReportBillableAssetBreakdownKind?(string value) => (value == null) ? ((ReportBillableAssetBreakdownKind?)null) : new ReportBillableAssetBreakdownKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ReportBillableAssetBreakdownKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ReportBillableAssetBreakdownKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ReportBillableAssetBreakdownKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

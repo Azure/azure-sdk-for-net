@@ -56,18 +56,18 @@ namespace Azure.Compute.Batch
 
         /// <summary> Converts a string to a <see cref="BatchNodeRebootKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BatchNodeRebootKind?(string value) => value == null ? (BatchNodeRebootKind?)null : new BatchNodeRebootKind(value);
+        public static implicit operator BatchNodeRebootKind?(string value) => (value == null) ? ((BatchNodeRebootKind?)null) : new BatchNodeRebootKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is BatchNodeRebootKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is BatchNodeRebootKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(BatchNodeRebootKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

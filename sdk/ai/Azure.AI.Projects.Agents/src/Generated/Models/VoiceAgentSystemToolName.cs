@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A service-managed voice-session control action. Known values are stable; additional values may be added over time. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct VoiceAgentSystemToolName : IEquatable<VoiceAgentSystemToolName>
     {
         private readonly string _value;
@@ -45,18 +45,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentSystemToolName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentSystemToolName?(string value) => value == null ? (VoiceAgentSystemToolName?)null : new VoiceAgentSystemToolName(value);
+        public static implicit operator VoiceAgentSystemToolName?(string value) => (value == null) ? ((VoiceAgentSystemToolName?)null) : new VoiceAgentSystemToolName(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VoiceAgentSystemToolName other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VoiceAgentSystemToolName other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VoiceAgentSystemToolName other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

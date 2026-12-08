@@ -36,7 +36,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsCollectionResult(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProjectsCollectionResult(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -52,23 +52,23 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetProjectsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectMetadata result = (PagedTextAnalysisAuthoringProjectMetadata)response;
+                    PagedTextAnalysisAuthoringProjectMetadata result = ((PagedTextAnalysisAuthoringProjectMetadata)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -81,7 +81,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProjectsRequest(nextLink, pageSize, _context) : _client.CreateGetProjectsRequest(_maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetProjectsRequest(nextLink, pageSize, _context) : _client.CreateGetProjectsRequest(_maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -112,7 +112,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsAsyncCollectionResult(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProjectsAsyncCollectionResult(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -128,31 +128,31 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetProjectsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectMetadata result = (PagedTextAnalysisAuthoringProjectMetadata)response;
+                    PagedTextAnalysisAuthoringProjectMetadata result = ((PagedTextAnalysisAuthoringProjectMetadata)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -166,15 +166,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProjectsRequest(nextLink, pageSize, _context) : _client.CreateGetProjectsRequest(_maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetProjectsRequest(nextLink, pageSize, _context) : _client.CreateGetProjectsRequest(_maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -205,7 +205,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsCollectionResultOfT(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProjectsCollectionResultOfT(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -221,18 +221,18 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetProjectsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TextAuthoringProjectMetadata>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectMetadata result = (PagedTextAnalysisAuthoringProjectMetadata)response;
+                    PagedTextAnalysisAuthoringProjectMetadata result = ((PagedTextAnalysisAuthoringProjectMetadata)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringProjectMetadata>.FromValues((IReadOnlyList<TextAuthoringProjectMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringProjectMetadata>.FromValues(((IReadOnlyList<TextAuthoringProjectMetadata>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -245,7 +245,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProjectsRequest(nextLink, pageSize, _context) : _client.CreateGetProjectsRequest(_maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetProjectsRequest(nextLink, pageSize, _context) : _client.CreateGetProjectsRequest(_maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -276,7 +276,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProjectsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -292,26 +292,26 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetProjectsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TextAuthoringProjectMetadata>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TextAuthoringProjectMetadata>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TextAuthoringProjectMetadata>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectMetadata result = (PagedTextAnalysisAuthoringProjectMetadata)response;
+                    PagedTextAnalysisAuthoringProjectMetadata result = ((PagedTextAnalysisAuthoringProjectMetadata)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringProjectMetadata>.FromValues((IReadOnlyList<TextAuthoringProjectMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringProjectMetadata>.FromValues(((IReadOnlyList<TextAuthoringProjectMetadata>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -325,15 +325,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProjectsRequest(nextLink, pageSize, _context) : _client.CreateGetProjectsRequest(_maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetProjectsRequest(nextLink, pageSize, _context) : _client.CreateGetProjectsRequest(_maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -366,7 +366,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentsCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -383,23 +383,23 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetDeploymentsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectDeployment result = (PagedTextAnalysisAuthoringProjectDeployment)response;
+                    PagedTextAnalysisAuthoringProjectDeployment result = ((PagedTextAnalysisAuthoringProjectDeployment)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -412,7 +412,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -445,7 +445,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentsAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -462,31 +462,31 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetDeploymentsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectDeployment result = (PagedTextAnalysisAuthoringProjectDeployment)response;
+                    PagedTextAnalysisAuthoringProjectDeployment result = ((PagedTextAnalysisAuthoringProjectDeployment)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -500,15 +500,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -541,7 +541,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentsCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -558,18 +558,18 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetDeploymentsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TextAuthoringProjectDeployment>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectDeployment result = (PagedTextAnalysisAuthoringProjectDeployment)response;
+                    PagedTextAnalysisAuthoringProjectDeployment result = ((PagedTextAnalysisAuthoringProjectDeployment)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringProjectDeployment>.FromValues((IReadOnlyList<TextAuthoringProjectDeployment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringProjectDeployment>.FromValues(((IReadOnlyList<TextAuthoringProjectDeployment>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -582,7 +582,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -615,7 +615,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -632,26 +632,26 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetDeploymentsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TextAuthoringProjectDeployment>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TextAuthoringProjectDeployment>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TextAuthoringProjectDeployment>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectDeployment result = (PagedTextAnalysisAuthoringProjectDeployment)response;
+                    PagedTextAnalysisAuthoringProjectDeployment result = ((PagedTextAnalysisAuthoringProjectDeployment)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringProjectDeployment>.FromValues((IReadOnlyList<TextAuthoringProjectDeployment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringProjectDeployment>.FromValues(((IReadOnlyList<TextAuthoringProjectDeployment>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -665,15 +665,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -706,7 +706,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExportedModelsCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetExportedModelsCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -723,23 +723,23 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetExportedModelsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringExportedTrainedModel result = (PagedTextAnalysisAuthoringExportedTrainedModel)response;
+                    PagedTextAnalysisAuthoringExportedTrainedModel result = ((PagedTextAnalysisAuthoringExportedTrainedModel)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -752,7 +752,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetExportedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetExportedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetExportedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetExportedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -785,7 +785,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExportedModelsAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetExportedModelsAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -802,31 +802,31 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetExportedModelsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringExportedTrainedModel result = (PagedTextAnalysisAuthoringExportedTrainedModel)response;
+                    PagedTextAnalysisAuthoringExportedTrainedModel result = ((PagedTextAnalysisAuthoringExportedTrainedModel)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -840,15 +840,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetExportedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetExportedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetExportedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetExportedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -881,7 +881,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExportedModelsCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetExportedModelsCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -898,18 +898,18 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetExportedModelsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TextAuthoringExportedTrainedModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringExportedTrainedModel result = (PagedTextAnalysisAuthoringExportedTrainedModel)response;
+                    PagedTextAnalysisAuthoringExportedTrainedModel result = ((PagedTextAnalysisAuthoringExportedTrainedModel)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringExportedTrainedModel>.FromValues((IReadOnlyList<TextAuthoringExportedTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringExportedTrainedModel>.FromValues(((IReadOnlyList<TextAuthoringExportedTrainedModel>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -922,7 +922,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetExportedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetExportedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetExportedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetExportedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -955,7 +955,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExportedModelsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetExportedModelsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -972,26 +972,26 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetExportedModelsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TextAuthoringExportedTrainedModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TextAuthoringExportedTrainedModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TextAuthoringExportedTrainedModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringExportedTrainedModel result = (PagedTextAnalysisAuthoringExportedTrainedModel)response;
+                    PagedTextAnalysisAuthoringExportedTrainedModel result = ((PagedTextAnalysisAuthoringExportedTrainedModel)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringExportedTrainedModel>.FromValues((IReadOnlyList<TextAuthoringExportedTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringExportedTrainedModel>.FromValues(((IReadOnlyList<TextAuthoringExportedTrainedModel>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1005,15 +1005,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetExportedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetExportedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetExportedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetExportedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1046,7 +1046,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainedModelsCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainedModelsCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1063,23 +1063,23 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainedModelsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectTrainedModel result = (PagedTextAnalysisAuthoringProjectTrainedModel)response;
+                    PagedTextAnalysisAuthoringProjectTrainedModel result = ((PagedTextAnalysisAuthoringProjectTrainedModel)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1092,7 +1092,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1125,7 +1125,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainedModelsAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainedModelsAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1142,31 +1142,31 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainedModelsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectTrainedModel result = (PagedTextAnalysisAuthoringProjectTrainedModel)response;
+                    PagedTextAnalysisAuthoringProjectTrainedModel result = ((PagedTextAnalysisAuthoringProjectTrainedModel)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1180,15 +1180,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1221,7 +1221,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainedModelsCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainedModelsCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1238,18 +1238,18 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainedModelsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TextAuthoringProjectTrainedModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectTrainedModel result = (PagedTextAnalysisAuthoringProjectTrainedModel)response;
+                    PagedTextAnalysisAuthoringProjectTrainedModel result = ((PagedTextAnalysisAuthoringProjectTrainedModel)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringProjectTrainedModel>.FromValues((IReadOnlyList<TextAuthoringProjectTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringProjectTrainedModel>.FromValues(((IReadOnlyList<TextAuthoringProjectTrainedModel>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1262,7 +1262,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1295,7 +1295,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainedModelsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainedModelsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1312,26 +1312,26 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainedModelsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TextAuthoringProjectTrainedModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TextAuthoringProjectTrainedModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TextAuthoringProjectTrainedModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectTrainedModel result = (PagedTextAnalysisAuthoringProjectTrainedModel)response;
+                    PagedTextAnalysisAuthoringProjectTrainedModel result = ((PagedTextAnalysisAuthoringProjectTrainedModel)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringProjectTrainedModel>.FromValues((IReadOnlyList<TextAuthoringProjectTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringProjectTrainedModel>.FromValues(((IReadOnlyList<TextAuthoringProjectTrainedModel>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1345,15 +1345,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainedModelsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainedModelsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1386,7 +1386,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentResourcesCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentResourcesCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1403,23 +1403,23 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetDeploymentResourcesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = (PagedTextAnalysisAuthoringAssignedDeploymentResource)response;
+                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = ((PagedTextAnalysisAuthoringAssignedDeploymentResource)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1432,7 +1432,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeploymentResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentResourcesRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeploymentResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentResourcesRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1465,7 +1465,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentResourcesAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentResourcesAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1482,31 +1482,31 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetDeploymentResourcesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = (PagedTextAnalysisAuthoringAssignedDeploymentResource)response;
+                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = ((PagedTextAnalysisAuthoringAssignedDeploymentResource)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1520,15 +1520,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeploymentResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentResourcesRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeploymentResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentResourcesRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1561,7 +1561,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentResourcesCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentResourcesCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1578,18 +1578,18 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetDeploymentResourcesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TextAuthoringAssignedDeploymentResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = (PagedTextAnalysisAuthoringAssignedDeploymentResource)response;
+                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = ((PagedTextAnalysisAuthoringAssignedDeploymentResource)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringAssignedDeploymentResource>.FromValues((IReadOnlyList<TextAuthoringAssignedDeploymentResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringAssignedDeploymentResource>.FromValues(((IReadOnlyList<TextAuthoringAssignedDeploymentResource>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1602,7 +1602,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeploymentResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentResourcesRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeploymentResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentResourcesRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1635,7 +1635,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentResourcesAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentResourcesAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1652,26 +1652,26 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetDeploymentResourcesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TextAuthoringAssignedDeploymentResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TextAuthoringAssignedDeploymentResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TextAuthoringAssignedDeploymentResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = (PagedTextAnalysisAuthoringAssignedDeploymentResource)response;
+                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = ((PagedTextAnalysisAuthoringAssignedDeploymentResource)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringAssignedDeploymentResource>.FromValues((IReadOnlyList<TextAuthoringAssignedDeploymentResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringAssignedDeploymentResource>.FromValues(((IReadOnlyList<TextAuthoringAssignedDeploymentResource>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1685,15 +1685,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeploymentResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentResourcesRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeploymentResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetDeploymentResourcesRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1726,7 +1726,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingJobsCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainingJobsCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1743,23 +1743,23 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainingJobsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingJobState result = (PagedTextAnalysisAuthoringTrainingJobState)response;
+                    PagedTextAnalysisAuthoringTrainingJobState result = ((PagedTextAnalysisAuthoringTrainingJobState)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1772,7 +1772,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainingJobsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingJobsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainingJobsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingJobsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1805,7 +1805,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingJobsAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainingJobsAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1822,31 +1822,31 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainingJobsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingJobState result = (PagedTextAnalysisAuthoringTrainingJobState)response;
+                    PagedTextAnalysisAuthoringTrainingJobState result = ((PagedTextAnalysisAuthoringTrainingJobState)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1860,15 +1860,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainingJobsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingJobsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainingJobsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingJobsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1901,7 +1901,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingJobsCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainingJobsCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1918,18 +1918,18 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainingJobsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TextAuthoringTrainingState>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingJobState result = (PagedTextAnalysisAuthoringTrainingJobState)response;
+                    PagedTextAnalysisAuthoringTrainingJobState result = ((PagedTextAnalysisAuthoringTrainingJobState)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringTrainingState>.FromValues((IReadOnlyList<TextAuthoringTrainingState>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringTrainingState>.FromValues(((IReadOnlyList<TextAuthoringTrainingState>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1942,7 +1942,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainingJobsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingJobsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainingJobsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingJobsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1975,7 +1975,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingJobsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainingJobsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1992,26 +1992,26 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainingJobsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TextAuthoringTrainingState>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TextAuthoringTrainingState>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TextAuthoringTrainingState>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingJobState result = (PagedTextAnalysisAuthoringTrainingJobState)response;
+                    PagedTextAnalysisAuthoringTrainingJobState result = ((PagedTextAnalysisAuthoringTrainingJobState)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringTrainingState>.FromValues((IReadOnlyList<TextAuthoringTrainingState>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringTrainingState>.FromValues(((IReadOnlyList<TextAuthoringTrainingState>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2025,15 +2025,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainingJobsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingJobsRequest(_projectName, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainingJobsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingJobsRequest(_projectName, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2064,7 +2064,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssignedResourceDeploymentsCollectionResult(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssignedResourceDeploymentsCollectionResult(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -2080,23 +2080,23 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetAssignedResourceDeploymentsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = ((PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2109,7 +2109,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssignedResourceDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetAssignedResourceDeploymentsRequest(_maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAssignedResourceDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetAssignedResourceDeploymentsRequest(_maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2140,7 +2140,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssignedResourceDeploymentsAsyncCollectionResult(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssignedResourceDeploymentsAsyncCollectionResult(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -2156,31 +2156,31 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetAssignedResourceDeploymentsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = ((PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2194,15 +2194,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssignedResourceDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetAssignedResourceDeploymentsRequest(_maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAssignedResourceDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetAssignedResourceDeploymentsRequest(_maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2233,7 +2233,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssignedResourceDeploymentsCollectionResultOfT(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssignedResourceDeploymentsCollectionResultOfT(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -2249,18 +2249,18 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetAssignedResourceDeploymentsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TextAuthoringAssignedProjectDeploymentsMetadata>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = ((PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringAssignedProjectDeploymentsMetadata>.FromValues((IReadOnlyList<TextAuthoringAssignedProjectDeploymentsMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringAssignedProjectDeploymentsMetadata>.FromValues(((IReadOnlyList<TextAuthoringAssignedProjectDeploymentsMetadata>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2273,7 +2273,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssignedResourceDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetAssignedResourceDeploymentsRequest(_maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAssignedResourceDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetAssignedResourceDeploymentsRequest(_maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2304,7 +2304,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssignedResourceDeploymentsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssignedResourceDeploymentsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -2320,26 +2320,26 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetAssignedResourceDeploymentsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TextAuthoringAssignedProjectDeploymentsMetadata>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TextAuthoringAssignedProjectDeploymentsMetadata>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TextAuthoringAssignedProjectDeploymentsMetadata>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = ((PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringAssignedProjectDeploymentsMetadata>.FromValues((IReadOnlyList<TextAuthoringAssignedProjectDeploymentsMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringAssignedProjectDeploymentsMetadata>.FromValues(((IReadOnlyList<TextAuthoringAssignedProjectDeploymentsMetadata>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2353,15 +2353,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssignedResourceDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetAssignedResourceDeploymentsRequest(_maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAssignedResourceDeploymentsRequest(nextLink, pageSize, _context) : _client.CreateGetAssignedResourceDeploymentsRequest(_maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2394,7 +2394,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedLanguagesCollectionResult(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedLanguagesCollectionResult(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectKind = projectKind;
@@ -2411,23 +2411,23 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetSupportedLanguagesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringSupportedLanguage result = (PagedTextAnalysisAuthoringSupportedLanguage)response;
+                    PagedTextAnalysisAuthoringSupportedLanguage result = ((PagedTextAnalysisAuthoringSupportedLanguage)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2440,7 +2440,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedLanguagesRequest(nextLink, pageSize, _context) : _client.CreateGetSupportedLanguagesRequest(_projectKind, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedLanguagesRequest(nextLink, pageSize, _context) : _client.CreateGetSupportedLanguagesRequest(_projectKind, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2473,7 +2473,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedLanguagesAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedLanguagesAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectKind = projectKind;
@@ -2490,31 +2490,31 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetSupportedLanguagesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringSupportedLanguage result = (PagedTextAnalysisAuthoringSupportedLanguage)response;
+                    PagedTextAnalysisAuthoringSupportedLanguage result = ((PagedTextAnalysisAuthoringSupportedLanguage)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2528,15 +2528,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedLanguagesRequest(nextLink, pageSize, _context) : _client.CreateGetSupportedLanguagesRequest(_projectKind, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedLanguagesRequest(nextLink, pageSize, _context) : _client.CreateGetSupportedLanguagesRequest(_projectKind, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2569,7 +2569,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedLanguagesCollectionResultOfT(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedLanguagesCollectionResultOfT(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectKind = projectKind;
@@ -2586,18 +2586,18 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetSupportedLanguagesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TextAuthoringSupportedLanguage>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringSupportedLanguage result = (PagedTextAnalysisAuthoringSupportedLanguage)response;
+                    PagedTextAnalysisAuthoringSupportedLanguage result = ((PagedTextAnalysisAuthoringSupportedLanguage)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringSupportedLanguage>.FromValues((IReadOnlyList<TextAuthoringSupportedLanguage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringSupportedLanguage>.FromValues(((IReadOnlyList<TextAuthoringSupportedLanguage>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2610,7 +2610,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedLanguagesRequest(nextLink, pageSize, _context) : _client.CreateGetSupportedLanguagesRequest(_projectKind, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedLanguagesRequest(nextLink, pageSize, _context) : _client.CreateGetSupportedLanguagesRequest(_projectKind, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2643,7 +2643,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedLanguagesAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedLanguagesAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectKind = projectKind;
@@ -2660,26 +2660,26 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetSupportedLanguagesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TextAuthoringSupportedLanguage>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TextAuthoringSupportedLanguage>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TextAuthoringSupportedLanguage>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringSupportedLanguage result = (PagedTextAnalysisAuthoringSupportedLanguage)response;
+                    PagedTextAnalysisAuthoringSupportedLanguage result = ((PagedTextAnalysisAuthoringSupportedLanguage)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringSupportedLanguage>.FromValues((IReadOnlyList<TextAuthoringSupportedLanguage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringSupportedLanguage>.FromValues(((IReadOnlyList<TextAuthoringSupportedLanguage>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2693,15 +2693,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedLanguagesRequest(nextLink, pageSize, _context) : _client.CreateGetSupportedLanguagesRequest(_projectKind, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedLanguagesRequest(nextLink, pageSize, _context) : _client.CreateGetSupportedLanguagesRequest(_projectKind, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2726,7 +2726,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="client"> The TextAnalysisAuthoringClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedPrebuiltEntitiesCollectionResult(TextAnalysisAuthoringClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedPrebuiltEntitiesCollectionResult(TextAnalysisAuthoringClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2739,23 +2739,23 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetSupportedPrebuiltEntitiesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringPrebuiltEntity result = (PagedTextAnalysisAuthoringPrebuiltEntity)response;
+                    PagedTextAnalysisAuthoringPrebuiltEntity result = ((PagedTextAnalysisAuthoringPrebuiltEntity)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2767,7 +2767,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedPrebuiltEntitiesRequest(nextLink, _context) : _client.CreateGetSupportedPrebuiltEntitiesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedPrebuiltEntitiesRequest(nextLink, _context) : _client.CreateGetSupportedPrebuiltEntitiesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2792,7 +2792,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="client"> The TextAnalysisAuthoringClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedPrebuiltEntitiesAsyncCollectionResult(TextAnalysisAuthoringClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedPrebuiltEntitiesAsyncCollectionResult(TextAnalysisAuthoringClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2805,31 +2805,31 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetSupportedPrebuiltEntitiesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringPrebuiltEntity result = (PagedTextAnalysisAuthoringPrebuiltEntity)response;
+                    PagedTextAnalysisAuthoringPrebuiltEntity result = ((PagedTextAnalysisAuthoringPrebuiltEntity)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2842,15 +2842,15 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedPrebuiltEntitiesRequest(nextLink, _context) : _client.CreateGetSupportedPrebuiltEntitiesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedPrebuiltEntitiesRequest(nextLink, _context) : _client.CreateGetSupportedPrebuiltEntitiesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2875,7 +2875,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="client"> The TextAnalysisAuthoringClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedPrebuiltEntitiesCollectionResultOfT(TextAnalysisAuthoringClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedPrebuiltEntitiesCollectionResultOfT(TextAnalysisAuthoringClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2888,18 +2888,18 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetSupportedPrebuiltEntitiesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TextAuthoringPrebuiltEntity>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringPrebuiltEntity result = (PagedTextAnalysisAuthoringPrebuiltEntity)response;
+                    PagedTextAnalysisAuthoringPrebuiltEntity result = ((PagedTextAnalysisAuthoringPrebuiltEntity)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringPrebuiltEntity>.FromValues((IReadOnlyList<TextAuthoringPrebuiltEntity>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringPrebuiltEntity>.FromValues(((IReadOnlyList<TextAuthoringPrebuiltEntity>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2911,7 +2911,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedPrebuiltEntitiesRequest(nextLink, _context) : _client.CreateGetSupportedPrebuiltEntitiesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedPrebuiltEntitiesRequest(nextLink, _context) : _client.CreateGetSupportedPrebuiltEntitiesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2936,7 +2936,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="client"> The TextAnalysisAuthoringClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2949,26 +2949,26 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TextAuthoringPrebuiltEntity>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TextAuthoringPrebuiltEntity>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TextAuthoringPrebuiltEntity>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringPrebuiltEntity result = (PagedTextAnalysisAuthoringPrebuiltEntity)response;
+                    PagedTextAnalysisAuthoringPrebuiltEntity result = ((PagedTextAnalysisAuthoringPrebuiltEntity)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringPrebuiltEntity>.FromValues((IReadOnlyList<TextAuthoringPrebuiltEntity>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringPrebuiltEntity>.FromValues(((IReadOnlyList<TextAuthoringPrebuiltEntity>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2981,15 +2981,15 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedPrebuiltEntitiesRequest(nextLink, _context) : _client.CreateGetSupportedPrebuiltEntitiesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedPrebuiltEntitiesRequest(nextLink, _context) : _client.CreateGetSupportedPrebuiltEntitiesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -3022,7 +3022,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingConfigVersionsCollectionResult(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainingConfigVersionsCollectionResult(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectKind = projectKind;
@@ -3039,23 +3039,23 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainingConfigVersionsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingConfigVersion result = (PagedTextAnalysisAuthoringTrainingConfigVersion)response;
+                    PagedTextAnalysisAuthoringTrainingConfigVersion result = ((PagedTextAnalysisAuthoringTrainingConfigVersion)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3068,7 +3068,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainingConfigVersionsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingConfigVersionsRequest(_projectKind, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainingConfigVersionsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingConfigVersionsRequest(_projectKind, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -3101,7 +3101,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingConfigVersionsAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainingConfigVersionsAsyncCollectionResult(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectKind = projectKind;
@@ -3118,31 +3118,31 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainingConfigVersionsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingConfigVersion result = (PagedTextAnalysisAuthoringTrainingConfigVersion)response;
+                    PagedTextAnalysisAuthoringTrainingConfigVersion result = ((PagedTextAnalysisAuthoringTrainingConfigVersion)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageTextAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3156,15 +3156,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainingConfigVersionsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingConfigVersionsRequest(_projectKind, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainingConfigVersionsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingConfigVersionsRequest(_projectKind, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -3197,7 +3197,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingConfigVersionsCollectionResultOfT(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainingConfigVersionsCollectionResultOfT(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectKind = projectKind;
@@ -3214,18 +3214,18 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainingConfigVersionsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TextAuthoringTrainingConfigVersion>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingConfigVersion result = (PagedTextAnalysisAuthoringTrainingConfigVersion)response;
+                    PagedTextAnalysisAuthoringTrainingConfigVersion result = ((PagedTextAnalysisAuthoringTrainingConfigVersion)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringTrainingConfigVersion>.FromValues((IReadOnlyList<TextAuthoringTrainingConfigVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringTrainingConfigVersion>.FromValues(((IReadOnlyList<TextAuthoringTrainingConfigVersion>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3238,7 +3238,7 @@ namespace Azure.AI.Language.Text.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainingConfigVersionsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingConfigVersionsRequest(_projectKind, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainingConfigVersionsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingConfigVersionsRequest(_projectKind, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -3271,7 +3271,7 @@ namespace Azure.AI.Language.Text.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingConfigVersionsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTrainingConfigVersionsAsyncCollectionResultOfT(TextAnalysisAuthoringClient client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectKind = projectKind;
@@ -3288,26 +3288,26 @@ namespace Azure.AI.Language.Text.Authoring
             /// <returns> The pages of GetTrainingConfigVersionsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TextAuthoringTrainingConfigVersion>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TextAuthoringTrainingConfigVersion>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TextAuthoringTrainingConfigVersion>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingConfigVersion result = (PagedTextAnalysisAuthoringTrainingConfigVersion)response;
+                    PagedTextAnalysisAuthoringTrainingConfigVersion result = ((PagedTextAnalysisAuthoringTrainingConfigVersion)response);
                     nextPage = result.NextLink;
-                    yield return Page<TextAuthoringTrainingConfigVersion>.FromValues((IReadOnlyList<TextAuthoringTrainingConfigVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TextAuthoringTrainingConfigVersion>.FromValues(((IReadOnlyList<TextAuthoringTrainingConfigVersion>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3321,15 +3321,15 @@ namespace Azure.AI.Language.Text.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTrainingConfigVersionsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingConfigVersionsRequest(_projectKind, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTrainingConfigVersionsRequest(nextLink, pageSize, _context) : _client.CreateGetTrainingConfigVersionsRequest(_projectKind, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

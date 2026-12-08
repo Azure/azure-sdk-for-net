@@ -20,13 +20,13 @@ namespace Azure.Search.Documents.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual GraphQueryEvidenceConfidence PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GraphQueryEvidenceConfidence>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<GraphQueryEvidenceConfidence>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeGraphQueryEvidenceConfidence(document.RootElement, options);
+                        return GraphQueryEvidenceConfidence.DeserializeGraphQueryEvidenceConfidence(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(GraphQueryEvidenceConfidence)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GraphQueryEvidenceConfidence>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<GraphQueryEvidenceConfidence>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Search.Documents.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<GraphQueryEvidenceConfidence>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<GraphQueryEvidenceConfidence>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GraphQueryEvidenceConfidence IPersistableModel<GraphQueryEvidenceConfidence>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        GraphQueryEvidenceConfidence IPersistableModel<GraphQueryEvidenceConfidence>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<GraphQueryEvidenceConfidence>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.Search.Documents.Models
         void IJsonModel<GraphQueryEvidenceConfidence>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,8 +69,8 @@ namespace Azure.Search.Documents.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GraphQueryEvidenceConfidence>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<GraphQueryEvidenceConfidence>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(GraphQueryEvidenceConfidence)} does not support writing '{format}' format.");
             }
@@ -89,12 +89,12 @@ namespace Azure.Search.Documents.Models
                 writer.WritePropertyName("predicate"u8);
                 writer.WriteNumberValue(Predicate.Value);
             }
-            if (Optional.IsDefined(Object))
+            if (Optional.IsDefined(this.Object))
             {
                 writer.WritePropertyName("object"u8);
-                writer.WriteNumberValue(Object.Value);
+                writer.WriteNumberValue(this.Object.Value);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -113,26 +113,26 @@ namespace Azure.Search.Documents.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GraphQueryEvidenceConfidence IJsonModel<GraphQueryEvidenceConfidence>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        GraphQueryEvidenceConfidence IJsonModel<GraphQueryEvidenceConfidence>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual GraphQueryEvidenceConfidence JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GraphQueryEvidenceConfidence>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<GraphQueryEvidenceConfidence>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(GraphQueryEvidenceConfidence)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeGraphQueryEvidenceConfidence(document.RootElement, options);
+            return GraphQueryEvidenceConfidence.DeserializeGraphQueryEvidenceConfidence(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static GraphQueryEvidenceConfidence DeserializeGraphQueryEvidenceConfidence(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -145,7 +145,7 @@ namespace Azure.Search.Documents.Models
             {
                 if (prop.NameEquals("edge"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -154,7 +154,7 @@ namespace Azure.Search.Documents.Models
                 }
                 if (prop.NameEquals("subject"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -163,7 +163,7 @@ namespace Azure.Search.Documents.Models
                 }
                 if (prop.NameEquals("predicate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -172,14 +172,14 @@ namespace Azure.Search.Documents.Models
                 }
                 if (prop.NameEquals("object"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     @object = prop.Value.GetDouble();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

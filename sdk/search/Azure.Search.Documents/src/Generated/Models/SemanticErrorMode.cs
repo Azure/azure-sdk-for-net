@@ -52,18 +52,18 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Converts a string to a <see cref="SemanticErrorMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SemanticErrorMode?(string value) => value == null ? (SemanticErrorMode?)null : new SemanticErrorMode(value);
+        public static implicit operator SemanticErrorMode?(string value) => (value == null) ? ((SemanticErrorMode?)null) : new SemanticErrorMode(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SemanticErrorMode other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is SemanticErrorMode other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(SemanticErrorMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

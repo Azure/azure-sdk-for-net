@@ -92,7 +92,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(resource, mode, continuation, cacheControl, contentEncoding, contentLanguage, contentDisposition, contentType, renameSource, leaseId, sourceLeaseId, properties, permissions, umask, requestConditions, sourceIfMatch, sourceIfNoneMatch, sourceIfModifiedSince, sourceIfUnmodifiedSince, encryptionKey, encryptionKeySha256, encryptionAlgorithm, owner, @group, acl, proposedLeaseId, leaseDuration, expiryOptions, expiresOn, encryptionContext, timeout, context);
+                using HttpMessage message = this.CreateCreateRequest(resource, mode, continuation, cacheControl, contentEncoding, contentLanguage, contentDisposition, contentType, renameSource, leaseId, sourceLeaseId, properties, permissions, umask, requestConditions, sourceIfMatch, sourceIfNoneMatch, sourceIfModifiedSince, sourceIfUnmodifiedSince, encryptionKey, encryptionKeySha256, encryptionAlgorithm, owner, @group, acl, proposedLeaseId, leaseDuration, expiryOptions, expiresOn, encryptionContext, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -150,7 +150,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(resource, mode, continuation, cacheControl, contentEncoding, contentLanguage, contentDisposition, contentType, renameSource, leaseId, sourceLeaseId, properties, permissions, umask, requestConditions, sourceIfMatch, sourceIfNoneMatch, sourceIfModifiedSince, sourceIfUnmodifiedSince, encryptionKey, encryptionKeySha256, encryptionAlgorithm, owner, @group, acl, proposedLeaseId, leaseDuration, expiryOptions, expiresOn, encryptionContext, timeout, context);
+                using HttpMessage message = this.CreateCreateRequest(resource, mode, continuation, cacheControl, contentEncoding, contentLanguage, contentDisposition, contentType, renameSource, leaseId, sourceLeaseId, properties, permissions, umask, requestConditions, sourceIfMatch, sourceIfNoneMatch, sourceIfModifiedSince, sourceIfUnmodifiedSince, encryptionKey, encryptionKeySha256, encryptionAlgorithm, owner, @group, acl, proposedLeaseId, leaseDuration, expiryOptions, expiresOn, encryptionContext, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -196,7 +196,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Create(PathResourceType? resource = default, PathRenameMode? mode = default, string continuation = default, string cacheControl = default, string contentEncoding = default, string contentLanguage = default, string contentDisposition = default, string contentType = default, string renameSource = default, string leaseId = default, string sourceLeaseId = default, string properties = default, string permissions = default, string umask = default, RequestConditions requestConditions = default, string sourceIfMatch = default, string sourceIfNoneMatch = default, DateTimeOffset? sourceIfModifiedSince = default, DateTimeOffset? sourceIfUnmodifiedSince = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string owner = default, string @group = default, string acl = default, string proposedLeaseId = default, long? leaseDuration = default, PathExpiryOptions? expiryOptions = default, string expiresOn = default, string encryptionContext = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Create(resource?.ToSerialString(), mode?.ToSerialString(), continuation, cacheControl, contentEncoding, contentLanguage, contentDisposition, contentType, renameSource, leaseId, sourceLeaseId, properties, permissions, umask, requestConditions, sourceIfMatch, sourceIfNoneMatch, sourceIfModifiedSince, sourceIfUnmodifiedSince, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), owner, @group, acl, proposedLeaseId, leaseDuration, expiryOptions?.ToString(), expiresOn, encryptionContext, timeout, cancellationToken.ToRequestContext());
+            return this.Create(resource?.ToSerialString(), mode?.ToSerialString(), continuation, cacheControl, contentEncoding, contentLanguage, contentDisposition, contentType, renameSource, leaseId, sourceLeaseId, properties, permissions, umask, requestConditions, sourceIfMatch, sourceIfNoneMatch, sourceIfModifiedSince, sourceIfUnmodifiedSince, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), owner, @group, acl, proposedLeaseId, leaseDuration, expiryOptions?.ToString(), expiresOn, encryptionContext, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Create or rename a file or directory. By default, the destination is overwritten and if the destination already exists and has a lease the lease is broken. This operation supports conditional HTTP requests. For more information, see [Specifying Conditional Headers for Blob Service Operations](https://learn.microsoft.com/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations). To fail if the destination already exists, use a conditional request with If-None-Match: "*". </summary>
@@ -235,7 +235,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CreateAsync(PathResourceType? resource = default, PathRenameMode? mode = default, string continuation = default, string cacheControl = default, string contentEncoding = default, string contentLanguage = default, string contentDisposition = default, string contentType = default, string renameSource = default, string leaseId = default, string sourceLeaseId = default, string properties = default, string permissions = default, string umask = default, RequestConditions requestConditions = default, string sourceIfMatch = default, string sourceIfNoneMatch = default, DateTimeOffset? sourceIfModifiedSince = default, DateTimeOffset? sourceIfUnmodifiedSince = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string owner = default, string @group = default, string acl = default, string proposedLeaseId = default, long? leaseDuration = default, PathExpiryOptions? expiryOptions = default, string expiresOn = default, string encryptionContext = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await CreateAsync(resource?.ToSerialString(), mode?.ToSerialString(), continuation, cacheControl, contentEncoding, contentLanguage, contentDisposition, contentType, renameSource, leaseId, sourceLeaseId, properties, permissions, umask, requestConditions, sourceIfMatch, sourceIfNoneMatch, sourceIfModifiedSince, sourceIfUnmodifiedSince, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), owner, @group, acl, proposedLeaseId, leaseDuration, expiryOptions?.ToString(), expiresOn, encryptionContext, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateAsync(resource?.ToSerialString(), mode?.ToSerialString(), continuation, cacheControl, contentEncoding, contentLanguage, contentDisposition, contentType, renameSource, leaseId, sourceLeaseId, properties, permissions, umask, requestConditions, sourceIfMatch, sourceIfNoneMatch, sourceIfModifiedSince, sourceIfUnmodifiedSince, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), owner, @group, acl, proposedLeaseId, leaseDuration, expiryOptions?.ToString(), expiresOn, encryptionContext, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -280,7 +280,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateRequest(action, content, maxRecords, continuation, mode, forceFlag, position, retainUncommittedData, close, contentLength, contentMD5, leaseId, cacheControl, contentDisposition, contentEncoding, contentLanguage, properties, owner, @group, permissions, acl, requestConditions, structuredBodyType, structuredContentLength, timeout, context);
+                using HttpMessage message = this.CreateUpdateRequest(action, content, maxRecords, continuation, mode, forceFlag, position, retainUncommittedData, close, contentLength, contentMD5, leaseId, cacheControl, contentDisposition, contentEncoding, contentLanguage, properties, owner, @group, permissions, acl, requestConditions, structuredBodyType, structuredContentLength, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -332,7 +332,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateRequest(action, content, maxRecords, continuation, mode, forceFlag, position, retainUncommittedData, close, contentLength, contentMD5, leaseId, cacheControl, contentDisposition, contentEncoding, contentLanguage, properties, owner, @group, permissions, acl, requestConditions, structuredBodyType, structuredContentLength, timeout, context);
+                using HttpMessage message = this.CreateUpdateRequest(action, content, maxRecords, continuation, mode, forceFlag, position, retainUncommittedData, close, contentLength, contentMD5, leaseId, cacheControl, contentDisposition, contentEncoding, contentLanguage, properties, owner, @group, permissions, acl, requestConditions, structuredBodyType, structuredContentLength, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -366,7 +366,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateLeaseRequest(leaseAction, leaseDuration, leaseBreakPeriod, leaseId, proposedLeaseId, requestConditions, timeout, context);
+                using HttpMessage message = this.CreateLeaseRequest(leaseAction, leaseDuration, leaseBreakPeriod, leaseId, proposedLeaseId, requestConditions, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -400,7 +400,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateLeaseRequest(leaseAction, leaseDuration, leaseBreakPeriod, leaseId, proposedLeaseId, requestConditions, timeout, context);
+                using HttpMessage message = this.CreateLeaseRequest(leaseAction, leaseDuration, leaseBreakPeriod, leaseId, proposedLeaseId, requestConditions, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -422,7 +422,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Lease(PathLeaseAction leaseAction, int? leaseDuration = default, int? leaseBreakPeriod = default, string leaseId = default, string proposedLeaseId = default, RequestConditions requestConditions = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Lease(leaseAction.ToSerialString(), leaseDuration, leaseBreakPeriod, leaseId, proposedLeaseId, requestConditions, timeout, cancellationToken.ToRequestContext());
+            return this.Lease(leaseAction.ToSerialString(), leaseDuration, leaseBreakPeriod, leaseId, proposedLeaseId, requestConditions, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Create and manage a lease to restrict write and delete access to the path. This operation supports conditional HTTP requests. For more information, see [Specifying Conditional Headers for Blob Service Operations](https://learn.microsoft.com/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations). </summary>
@@ -437,7 +437,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> LeaseAsync(PathLeaseAction leaseAction, int? leaseDuration = default, int? leaseBreakPeriod = default, string leaseId = default, string proposedLeaseId = default, RequestConditions requestConditions = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await LeaseAsync(leaseAction.ToSerialString(), leaseDuration, leaseBreakPeriod, leaseId, proposedLeaseId, requestConditions, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.LeaseAsync(leaseAction.ToSerialString(), leaseDuration, leaseBreakPeriod, leaseId, proposedLeaseId, requestConditions, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -465,7 +465,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReadRequest(range, leaseId, rangeGetContentMD5, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, timeout, context);
+                using HttpMessage message = this.CreateReadRequest(range, leaseId, rangeGetContentMD5, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -500,7 +500,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReadRequest(range, leaseId, rangeGetContentMD5, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, timeout, context);
+                using HttpMessage message = this.CreateReadRequest(range, leaseId, rangeGetContentMD5, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -523,7 +523,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<BinaryData> Read(string range = default, string leaseId = default, bool? rangeGetContentMD5 = default, RequestConditions requestConditions = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = Read(range, leaseId, rangeGetContentMD5, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), timeout, cancellationToken.ToRequestContext());
+            Response result = this.Read(range, leaseId, rangeGetContentMD5, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), timeout, cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
@@ -540,7 +540,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<BinaryData>> ReadAsync(string range = default, string leaseId = default, bool? rangeGetContentMD5 = default, RequestConditions requestConditions = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await ReadAsync(range, leaseId, rangeGetContentMD5, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.ReadAsync(range, leaseId, rangeGetContentMD5, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
 
@@ -566,7 +566,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(action, upn, leaseId, requestConditions, timeout, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(action, upn, leaseId, requestConditions, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -598,7 +598,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(action, upn, leaseId, requestConditions, timeout, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(action, upn, leaseId, requestConditions, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -618,7 +618,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response GetProperties(PathGetPropertiesAction? action = default, bool? upn = default, string leaseId = default, RequestConditions requestConditions = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return GetProperties(action?.ToSerialString(), upn, leaseId, requestConditions, timeout, cancellationToken.ToRequestContext());
+            return this.GetProperties(action?.ToSerialString(), upn, leaseId, requestConditions, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Get Properties returns all system and user defined properties for a path. Get Status returns all system defined properties for a path. Get Access Control List returns the access control list for a path. This operation supports conditional HTTP requests. For more information, see [Specifying Conditional Headers for Blob Service Operations](https://learn.microsoft.com/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations). </summary>
@@ -631,7 +631,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> GetPropertiesAsync(PathGetPropertiesAction? action = default, bool? upn = default, string leaseId = default, RequestConditions requestConditions = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await GetPropertiesAsync(action?.ToSerialString(), upn, leaseId, requestConditions, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.GetPropertiesAsync(action?.ToSerialString(), upn, leaseId, requestConditions, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -657,7 +657,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(recursive, continuation, leaseId, requestConditions, paginated, timeout, context);
+                using HttpMessage message = this.CreateDeleteRequest(recursive, continuation, leaseId, requestConditions, paginated, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -690,7 +690,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(recursive, continuation, leaseId, requestConditions, paginated, timeout, context);
+                using HttpMessage message = this.CreateDeleteRequest(recursive, continuation, leaseId, requestConditions, paginated, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -711,7 +711,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Delete(bool? recursive = default, string continuation = default, string leaseId = default, RequestConditions requestConditions = default, bool? paginated = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Delete(recursive, continuation, leaseId, requestConditions, paginated, timeout, cancellationToken.ToRequestContext());
+            return this.Delete(recursive, continuation, leaseId, requestConditions, paginated, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete the file or directory. This operation supports conditional HTTP requests. For more information, see [Specifying Conditional Headers for Blob Service Operations](https://learn.microsoft.com/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations). </summary>
@@ -725,7 +725,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> DeleteAsync(bool? recursive = default, string continuation = default, string leaseId = default, RequestConditions requestConditions = default, bool? paginated = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteAsync(recursive, continuation, leaseId, requestConditions, paginated, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(recursive, continuation, leaseId, requestConditions, paginated, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -752,7 +752,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetAccessControlRequest(leaseId, owner, @group, permissions, acl, requestConditions, timeout, context);
+                using HttpMessage message = this.CreateSetAccessControlRequest(leaseId, owner, @group, permissions, acl, requestConditions, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -786,7 +786,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetAccessControlRequest(leaseId, owner, @group, permissions, acl, requestConditions, timeout, context);
+                using HttpMessage message = this.CreateSetAccessControlRequest(leaseId, owner, @group, permissions, acl, requestConditions, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -819,7 +819,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetAccessControlRecursiveRequest(mode, continuation, forceFlag, maxRecords, acl, timeout, context);
+                using HttpMessage message = this.CreateSetAccessControlRecursiveRequest(mode, continuation, forceFlag, maxRecords, acl, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -852,7 +852,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetAccessControlRecursiveRequest(mode, continuation, forceFlag, maxRecords, acl, timeout, context);
+                using HttpMessage message = this.CreateSetAccessControlRecursiveRequest(mode, continuation, forceFlag, maxRecords, acl, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -898,7 +898,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateFlushDataRequest(position, retainUncommittedData, close, contentLength, contentMD5, leaseId, leaseAction, leaseDuration, proposedLeaseId, cacheControl, contentType, contentDisposition, contentEncoding, contentLanguage, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, timeout, context);
+                using HttpMessage message = this.CreateFlushDataRequest(position, retainUncommittedData, close, contentLength, contentMD5, leaseId, leaseAction, leaseDuration, proposedLeaseId, cacheControl, contentType, contentDisposition, contentEncoding, contentLanguage, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -944,7 +944,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateFlushDataRequest(position, retainUncommittedData, close, contentLength, contentMD5, leaseId, leaseAction, leaseDuration, proposedLeaseId, cacheControl, contentType, contentDisposition, contentEncoding, contentLanguage, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, timeout, context);
+                using HttpMessage message = this.CreateFlushDataRequest(position, retainUncommittedData, close, contentLength, contentMD5, leaseId, leaseAction, leaseDuration, proposedLeaseId, cacheControl, contentType, contentDisposition, contentEncoding, contentLanguage, requestConditions, encryptionKey, encryptionKeySha256, encryptionAlgorithm, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -987,7 +987,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAppendDataRequest(content, position, contentLength, transactionalContentHash, transactionalContentCrc64, leaseId, leaseAction, leaseDuration, proposedLeaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, flush, structuredBodyType, structuredContentLength, timeout, context);
+                using HttpMessage message = this.CreateAppendDataRequest(content, position, contentLength, transactionalContentHash, transactionalContentCrc64, leaseId, leaseAction, leaseDuration, proposedLeaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, flush, structuredBodyType, structuredContentLength, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1030,7 +1030,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAppendDataRequest(content, position, contentLength, transactionalContentHash, transactionalContentCrc64, leaseId, leaseAction, leaseDuration, proposedLeaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, flush, structuredBodyType, structuredContentLength, timeout, context);
+                using HttpMessage message = this.CreateAppendDataRequest(content, position, contentLength, transactionalContentHash, transactionalContentCrc64, leaseId, leaseAction, leaseDuration, proposedLeaseId, encryptionKey, encryptionKeySha256, encryptionAlgorithm, flush, structuredBodyType, structuredContentLength, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1060,7 +1060,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetExpiryRequest(expiryOptions, expiresOn, timeout, context);
+                using HttpMessage message = this.CreateSetExpiryRequest(expiryOptions, expiresOn, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1090,7 +1090,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetExpiryRequest(expiryOptions, expiresOn, timeout, context);
+                using HttpMessage message = this.CreateSetExpiryRequest(expiryOptions, expiresOn, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1108,7 +1108,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetExpiry(PathExpiryOptions expiryOptions, string expiresOn = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return SetExpiry(expiryOptions.ToString(), expiresOn, timeout, cancellationToken.ToRequestContext());
+            return this.SetExpiry(expiryOptions.ToString(), expiresOn, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets the time a blob will expire and be deleted. </summary>
@@ -1119,7 +1119,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetExpiryAsync(PathExpiryOptions expiryOptions, string expiresOn = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await SetExpiryAsync(expiryOptions.ToString(), expiresOn, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetExpiryAsync(expiryOptions.ToString(), expiresOn, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1141,7 +1141,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUndeleteRequest(undeleteSource, timeout, context);
+                using HttpMessage message = this.CreateUndeleteRequest(undeleteSource, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1170,7 +1170,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUndeleteRequest(undeleteSource, timeout, context);
+                using HttpMessage message = this.CreateUndeleteRequest(undeleteSource, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1187,7 +1187,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Undelete(string undeleteSource = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Undelete(undeleteSource, timeout, cancellationToken.ToRequestContext());
+            return this.Undelete(undeleteSource, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Undelete a path that was previously soft deleted. </summary>
@@ -1197,7 +1197,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> UndeleteAsync(string undeleteSource = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await UndeleteAsync(undeleteSource, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.UndeleteAsync(undeleteSource, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

@@ -46,7 +46,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         internal StateStoreItemKey(string id, string @object, string key, IDictionary<string, string> tags, ETag etag, long createdAt, long updatedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Key = key;
             Tags = tags;
             Etag = etag;

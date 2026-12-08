@@ -15,26 +15,26 @@ namespace Payload.MultiPart
 {
     public partial class ComplexPartsContent
     {
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public ComplexPartsContent(string id, Address address, string profileImagePath, IEnumerable<FileBinaryContent> pictures) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public ComplexPartsContent(string id, Address address, Stream profileImage, IEnumerable<FileBinaryContent> pictures) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public ComplexPartsContent(string id, Address address, BinaryData profileImage, IEnumerable<FileBinaryContent> pictures) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public ComplexPartsContent(string id, Address address, FileBinaryContent profileImage, IEnumerable<FileBinaryContent> pictures) => throw null;
 
         public string Id => throw null;
 
         public Address Address => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent ProfileImage => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public IList<FileBinaryContent> Pictures => throw null;
     }
 }

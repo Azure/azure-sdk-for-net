@@ -10,7 +10,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> Provides the status of a memory store update operation. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MemoryUpdateResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

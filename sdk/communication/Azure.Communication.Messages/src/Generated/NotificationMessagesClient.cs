@@ -35,7 +35,7 @@ namespace Azure.Communication.Messages
             options ??= new CommunicationMessagesClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -49,8 +49,8 @@ namespace Azure.Communication.Messages
 
         /// <summary> Initializes a new instance of NotificationMessagesClient from a <see cref="NotificationMessagesClientSettings"/>. </summary>
         /// <param name="settings"> The settings for NotificationMessagesClient. </param>
-        [Experimental("SCME0002")]
-        public NotificationMessagesClient(NotificationMessagesClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public NotificationMessagesClient(NotificationMessagesClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -81,7 +81,7 @@ namespace Azure.Communication.Messages
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSendRequest(content, context);
+                using HttpMessage message = this.CreateSendRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -112,7 +112,7 @@ namespace Azure.Communication.Messages
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSendRequest(content, context);
+                using HttpMessage message = this.CreateSendRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -131,8 +131,8 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNull(notificationContent, nameof(notificationContent));
 
-            Response result = Send(notificationContent, cancellationToken.ToRequestContext());
-            return Response.FromValue((SendMessageResult)result, result);
+            Response result = this.Send(notificationContent, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SendMessageResult)result), result);
         }
 
         /// <summary> Sends a notification message from Business to User. </summary>
@@ -144,8 +144,8 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNull(notificationContent, nameof(notificationContent));
 
-            Response result = await SendAsync(notificationContent, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SendMessageResult)result, result);
+            Response result = await this.SendAsync(notificationContent, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SendMessageResult)result), result);
         }
 
         /// <summary>
@@ -166,7 +166,7 @@ namespace Azure.Communication.Messages
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDownloadMediaInternalRequest(id, context);
+                using HttpMessage message = this.CreateDownloadMediaInternalRequest(id, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -194,7 +194,7 @@ namespace Azure.Communication.Messages
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDownloadMediaInternalRequest(id, context);
+                using HttpMessage message = this.CreateDownloadMediaInternalRequest(id, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -210,7 +210,7 @@ namespace Azure.Communication.Messages
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<BinaryData> DownloadMediaInternal(string id, CancellationToken cancellationToken = default)
         {
-            Response result = DownloadMediaInternal(id, cancellationToken.ToRequestContext());
+            Response result = this.DownloadMediaInternal(id, cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
@@ -220,7 +220,7 @@ namespace Azure.Communication.Messages
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<BinaryData>> DownloadMediaInternalAsync(string id, CancellationToken cancellationToken = default)
         {
-            Response result = await DownloadMediaInternalAsync(id, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.DownloadMediaInternalAsync(id, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
 
@@ -245,7 +245,7 @@ namespace Azure.Communication.Messages
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSendReadReceiptRequest(content, context);
+                using HttpMessage message = this.CreateSendReadReceiptRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -276,7 +276,7 @@ namespace Azure.Communication.Messages
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSendReadReceiptRequest(content, context);
+                using HttpMessage message = this.CreateSendReadReceiptRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -295,7 +295,7 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNull(readReceiptContent, nameof(readReceiptContent));
 
-            return SendReadReceipt(readReceiptContent, cancellationToken.ToRequestContext());
+            return this.SendReadReceipt(readReceiptContent, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sends a read receipt update from Business to User. </summary>
@@ -307,7 +307,7 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNull(readReceiptContent, nameof(readReceiptContent));
 
-            return await SendReadReceiptAsync(readReceiptContent, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SendReadReceiptAsync(readReceiptContent, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

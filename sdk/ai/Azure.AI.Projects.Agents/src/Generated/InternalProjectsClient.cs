@@ -50,7 +50,7 @@ namespace Azure.AI.Projects.Agents
             options ??= new AgentAdministrationClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(InternalProjectsClient).Assembly), authenticationPolicy }, Array.Empty<PipelinePolicy>());
             }
@@ -79,19 +79,19 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of AgentAdministrationClient. </summary>
         public virtual AgentAdministrationClient GetAgentAdministrationClient()
         {
-            return Volatile.Read(ref _cachedAgentAdministrationClient) ?? Interlocked.CompareExchange(ref _cachedAgentAdministrationClient, new AgentAdministrationClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentAdministrationClient;
+            return (Volatile.Read(ref _cachedAgentAdministrationClient) ?? (Interlocked.CompareExchange(ref _cachedAgentAdministrationClient, new AgentAdministrationClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentAdministrationClient));
         }
 
         /// <summary> Initializes a new instance of AgentToolboxes. </summary>
         public virtual AgentToolboxes GetAgentToolboxesClient()
         {
-            return Volatile.Read(ref _cachedAgentToolboxes) ?? Interlocked.CompareExchange(ref _cachedAgentToolboxes, new AgentToolboxes(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentToolboxes;
+            return (Volatile.Read(ref _cachedAgentToolboxes) ?? (Interlocked.CompareExchange(ref _cachedAgentToolboxes, new AgentToolboxes(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentToolboxes));
         }
 
         /// <summary> Initializes a new instance of AgentSessionFiles. </summary>
         public virtual AgentSessionFiles GetAgentSessionFilesClient()
         {
-            return Volatile.Read(ref _cachedAgentSessionFiles) ?? Interlocked.CompareExchange(ref _cachedAgentSessionFiles, new AgentSessionFiles(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentSessionFiles;
+            return (Volatile.Read(ref _cachedAgentSessionFiles) ?? (Interlocked.CompareExchange(ref _cachedAgentSessionFiles, new AgentSessionFiles(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentSessionFiles));
         }
     }
 }

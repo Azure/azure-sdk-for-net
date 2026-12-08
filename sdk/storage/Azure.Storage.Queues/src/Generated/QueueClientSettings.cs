@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Storage.Queues
 {
     /// <summary> Represents the settings used to configure a <see cref="QueueClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class QueueClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Options. </summary>
@@ -23,24 +23,24 @@ namespace Azure.Storage.Queues
         /// <param name="section"> The configuration section. </param>
         protected override void BindCore(IConfigurationSection section)
         {
-            if (Uri.TryCreate(section["QueueUri"] ?? section["Url"], UriKind.Absolute, out Uri url))
+            if (Uri.TryCreate((section["QueueUri"] ?? section["Url"]), UriKind.Absolute, out Uri url))
             {
-                QueueUri = url;
+                this.QueueUri = url;
             }
             string connectionString = section["ConnectionString"];
             if (!string.IsNullOrEmpty(connectionString))
             {
-                ConnectionString = connectionString;
+                this.ConnectionString = connectionString;
             }
             string queueName = section["QueueName"];
             if (!string.IsNullOrEmpty(queueName))
             {
-                QueueName = queueName;
+                this.QueueName = queueName;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new QueueClientOptions(optionsSection);
+                this.Options = new QueueClientOptions(optionsSection);
             }
         }
     }

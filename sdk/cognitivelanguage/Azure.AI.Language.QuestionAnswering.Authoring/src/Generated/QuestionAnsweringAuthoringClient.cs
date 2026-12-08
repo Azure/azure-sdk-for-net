@@ -48,7 +48,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             options ??= new QuestionAnsweringAuthoringClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -71,7 +71,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
         /// <summary> Initializes a new instance of QuestionAnsweringAuthoringClient from a <see cref="QuestionAnsweringAuthoringClientSettings"/>. </summary>
         /// <param name="settings"> The settings for QuestionAnsweringAuthoringClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public QuestionAnsweringAuthoringClient(QuestionAnsweringAuthoringClientSettings settings) : this(settings?.Endpoint, string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredential(settings.Credential.Key) : null, settings?.Options)
         {
         }
@@ -188,7 +188,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateGetProjectDetailsRequest(projectName, context);
+                using HttpMessage message = this.CreateGetProjectDetailsRequest(projectName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -220,7 +220,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateGetProjectDetailsRequest(projectName, context);
+                using HttpMessage message = this.CreateGetProjectDetailsRequest(projectName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -240,8 +240,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            Response result = GetProjectDetails(projectName, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringProject)result, result);
+            Response result = this.GetProjectDetails(projectName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((QuestionAnsweringProject)result), result);
         }
 
         /// <summary> Get the requested project metadata. </summary>
@@ -254,8 +254,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            Response result = await GetProjectDetailsAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringProject)result, result);
+            Response result = await this.GetProjectDetailsAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QuestionAnsweringProject)result), result);
         }
 
         /// <summary>
@@ -282,7 +282,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateProjectRequest(projectName, content, context);
+                using HttpMessage message = this.CreateCreateProjectRequest(projectName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -316,7 +316,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateProjectRequest(projectName, content, context);
+                using HttpMessage message = this.CreateCreateProjectRequest(projectName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -341,7 +341,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateDeleteProjectRequest(projectName, context);
+                using HttpMessage message = this.CreateDeleteProjectRequest(projectName, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.DeleteProject", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -366,7 +366,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateDeleteProjectRequest(projectName, context);
+                using HttpMessage message = this.CreateDeleteProjectRequest(projectName, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.DeleteProject", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -386,7 +386,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return DeleteProject(waitUntil, projectName, cancellationToken.ToRequestContext());
+            return this.DeleteProject(waitUntil, projectName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete the project. </summary>
@@ -399,7 +399,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return await DeleteProjectAsync(waitUntil, projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteProjectAsync(waitUntil, projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -424,7 +424,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetDeleteStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateGetDeleteStatusRequest(jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -456,7 +456,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetDeleteStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateGetDeleteStatusRequest(jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -476,8 +476,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetDeleteStatus(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringProjectDeletionJobState)result, result);
+            Response result = this.GetDeleteStatus(jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((QuestionAnsweringAuthoringProjectDeletionJobState)result), result);
         }
 
         /// <summary> Gets the status of a Project delete job. </summary>
@@ -490,8 +490,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetDeleteStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringProjectDeletionJobState)result, result);
+            Response result = await this.GetDeleteStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QuestionAnsweringAuthoringProjectDeletionJobState)result), result);
         }
 
         /// <summary> Export project metadata and assets. </summary>
@@ -511,7 +511,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateExportRequest(projectName, format, assetKind, context);
+                using HttpMessage message = this.CreateExportRequest(projectName, format, assetKind, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.Export", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -538,7 +538,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateExportRequest(projectName, format, assetKind, context);
+                using HttpMessage message = this.CreateExportRequest(projectName, format, assetKind, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.Export", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -560,7 +560,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return Export(waitUntil, projectName, format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext());
+            return this.Export(waitUntil, projectName, format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Export project metadata and assets. </summary>
@@ -575,7 +575,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return await ExportAsync(waitUntil, projectName, format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ExportAsync(waitUntil, projectName, format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -603,7 +603,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetExportStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetExportStatusRequest(projectName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -638,7 +638,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetExportStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetExportStatusRequest(projectName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -663,8 +663,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetExportStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringExportJobState)result, result);
+            Response result = this.GetExportStatus(projectName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((QuestionAnsweringAuthoringExportJobState)result), result);
         }
 
         /// <summary>
@@ -682,8 +682,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetExportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringExportJobState)result, result);
+            Response result = await this.GetExportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QuestionAnsweringAuthoringExportJobState)result), result);
         }
 
         /// <summary> Import project assets. </summary>
@@ -704,7 +704,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateImportRequest(projectName, content, format, assetKind, context);
+                using HttpMessage message = this.CreateImportRequest(projectName, content, format, assetKind, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.Import", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -732,7 +732,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateImportRequest(projectName, content, format, assetKind, context);
+                using HttpMessage message = this.CreateImportRequest(projectName, content, format, assetKind, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.Import", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -755,7 +755,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return Import(waitUntil, projectName, body, format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext());
+            return this.Import(waitUntil, projectName, body, format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Import project assets. </summary>
@@ -771,7 +771,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return await ImportAsync(waitUntil, projectName, body, format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ImportAsync(waitUntil, projectName, body, format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Import project assets from file. </summary>
@@ -794,7 +794,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateImportFromFilesRequest(projectName, content, contentType, assetKind, context);
+                using HttpMessage message = this.CreateImportFromFilesRequest(projectName, content, contentType, assetKind, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.ImportFromFiles", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -824,7 +824,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateImportFromFilesRequest(projectName, content, contentType, assetKind, context);
+                using HttpMessage message = this.CreateImportFromFilesRequest(projectName, content, contentType, assetKind, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.ImportFromFiles", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -842,7 +842,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual Operation ImportFromFiles(WaitUntil waitUntil, string projectName, ImportFiles body, AssetKind? assetKind = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
@@ -850,7 +850,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            return ImportFromFiles(waitUntil, projectName, requestContent, content.MediaType, assetKind?.ToString(), cancellationToken.ToRequestContext());
+            return this.ImportFromFiles(waitUntil, projectName, requestContent, content.MediaType, assetKind?.ToString(), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Import project assets from file. </summary>
@@ -861,7 +861,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual async Task<Operation> ImportFromFilesAsync(WaitUntil waitUntil, string projectName, ImportFiles body, AssetKind? assetKind = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
@@ -869,7 +869,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            return await ImportFromFilesAsync(waitUntil, projectName, requestContent, content.MediaType, assetKind?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ImportFromFilesAsync(waitUntil, projectName, requestContent, content.MediaType, assetKind?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -896,7 +896,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetImportStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetImportStatusRequest(projectName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -930,7 +930,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetImportStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetImportStatusRequest(projectName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -952,8 +952,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetImportStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringImportJobState)result, result);
+            Response result = this.GetImportStatus(projectName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((QuestionAnsweringAuthoringImportJobState)result), result);
         }
 
         /// <summary> Gets the status of an Import job. </summary>
@@ -968,8 +968,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetImportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringImportJobState)result, result);
+            Response result = await this.GetImportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QuestionAnsweringAuthoringImportJobState)result), result);
         }
 
         /// <summary> Deploy project to production. </summary>
@@ -989,7 +989,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
 
-                using HttpMessage message = CreateDeployProjectRequest(projectName, deploymentName, context);
+                using HttpMessage message = this.CreateDeployProjectRequest(projectName, deploymentName, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.DeployProject", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -1016,7 +1016,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
 
-                using HttpMessage message = CreateDeployProjectRequest(projectName, deploymentName, context);
+                using HttpMessage message = this.CreateDeployProjectRequest(projectName, deploymentName, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.DeployProject", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1038,7 +1038,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
 
-            return DeployProject(waitUntil, projectName, deploymentName, cancellationToken.ToRequestContext());
+            return this.DeployProject(waitUntil, projectName, deploymentName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deploy project to production. </summary>
@@ -1053,7 +1053,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
 
-            return await DeployProjectAsync(waitUntil, projectName, deploymentName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeployProjectAsync(waitUntil, projectName, deploymentName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1082,7 +1082,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetDeployStatusRequest(projectName, deploymentName, jobId, context);
+                using HttpMessage message = this.CreateGetDeployStatusRequest(projectName, deploymentName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1118,7 +1118,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetDeployStatusRequest(projectName, deploymentName, jobId, context);
+                using HttpMessage message = this.CreateGetDeployStatusRequest(projectName, deploymentName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1142,8 +1142,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetDeployStatus(projectName, deploymentName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringProjectDeploymentJobState)result, result);
+            Response result = this.GetDeployStatus(projectName, deploymentName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((QuestionAnsweringAuthoringProjectDeploymentJobState)result), result);
         }
 
         /// <summary> Gets the status of a Deploy job. </summary>
@@ -1160,8 +1160,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetDeployStatusAsync(projectName, deploymentName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringProjectDeploymentJobState)result, result);
+            Response result = await this.GetDeployStatusAsync(projectName, deploymentName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QuestionAnsweringAuthoringProjectDeploymentJobState)result), result);
         }
 
         /// <summary>
@@ -1404,7 +1404,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateSynonymsRequest(projectName, content, context);
+                using HttpMessage message = this.CreateUpdateSynonymsRequest(projectName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1438,7 +1438,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateSynonymsRequest(projectName, content, context);
+                using HttpMessage message = this.CreateUpdateSynonymsRequest(projectName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1460,7 +1460,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return UpdateSynonyms(projectName, body, cancellationToken.ToRequestContext());
+            return this.UpdateSynonyms(projectName, body, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Updates all the synonyms of a project. </summary>
@@ -1475,7 +1475,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await UpdateSynonymsAsync(projectName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.UpdateSynonymsAsync(projectName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1603,7 +1603,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateSourcesRequest(projectName, content, context);
+                using HttpMessage message = this.CreateUpdateSourcesRequest(projectName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.UpdateSources", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -1630,7 +1630,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateSourcesRequest(projectName, content, context);
+                using HttpMessage message = this.CreateUpdateSourcesRequest(projectName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.UpdateSources", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1659,7 +1659,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateUpdateSourcesFromFilesRequest(projectName, content, contentType, context);
+                using HttpMessage message = this.CreateUpdateSourcesFromFilesRequest(projectName, content, contentType, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.UpdateSourcesFromFiles", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -1688,7 +1688,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateUpdateSourcesFromFilesRequest(projectName, content, contentType, context);
+                using HttpMessage message = this.CreateUpdateSourcesFromFilesRequest(projectName, content, contentType, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.UpdateSourcesFromFiles", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1722,7 +1722,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetUpdateSourcesStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetUpdateSourcesStatusRequest(projectName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1756,7 +1756,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetUpdateSourcesStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetUpdateSourcesStatusRequest(projectName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1778,8 +1778,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetUpdateSourcesStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringUpdateSourcesJobState)result, result);
+            Response result = this.GetUpdateSourcesStatus(projectName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((QuestionAnsweringAuthoringUpdateSourcesJobState)result), result);
         }
 
         /// <summary> Gets the status of update sources job. </summary>
@@ -1794,8 +1794,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetUpdateSourcesStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringUpdateSourcesJobState)result, result);
+            Response result = await this.GetUpdateSourcesStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QuestionAnsweringAuthoringUpdateSourcesJobState)result), result);
         }
 
         /// <summary>
@@ -1931,7 +1931,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateQnasRequest(projectName, content, context);
+                using HttpMessage message = this.CreateUpdateQnasRequest(projectName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.UpdateQnas", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -1958,7 +1958,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateQnasRequest(projectName, content, context);
+                using HttpMessage message = this.CreateUpdateQnasRequest(projectName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "QuestionAnsweringAuthoringClient.UpdateQnas", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1992,7 +1992,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetUpdateQnasStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetUpdateQnasStatusRequest(projectName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2026,7 +2026,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetUpdateQnasStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetUpdateQnasStatusRequest(projectName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2048,8 +2048,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetUpdateQnasStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringUpdateQnasJobState)result, result);
+            Response result = this.GetUpdateQnasStatus(projectName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((QuestionAnsweringAuthoringUpdateQnasJobState)result), result);
         }
 
         /// <summary> Gets the status of update QnAs job. </summary>
@@ -2064,8 +2064,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetUpdateQnasStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringUpdateQnasJobState)result, result);
+            Response result = await this.GetUpdateQnasStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QuestionAnsweringAuthoringUpdateQnasJobState)result), result);
         }
 
         /// <summary>
@@ -2092,7 +2092,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddFeedbackRequest(projectName, content, context);
+                using HttpMessage message = this.CreateAddFeedbackRequest(projectName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2126,7 +2126,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddFeedbackRequest(projectName, content, context);
+                using HttpMessage message = this.CreateAddFeedbackRequest(projectName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2148,7 +2148,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return AddFeedback(projectName, body, cancellationToken.ToRequestContext());
+            return this.AddFeedback(projectName, body, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Update Active Learning feedback. </summary>
@@ -2163,7 +2163,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await AddFeedbackAsync(projectName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AddFeedbackAsync(projectName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

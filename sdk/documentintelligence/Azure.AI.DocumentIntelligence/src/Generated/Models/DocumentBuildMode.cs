@@ -51,18 +51,18 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <summary> Converts a string to a <see cref="DocumentBuildMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DocumentBuildMode?(string value) => value == null ? (DocumentBuildMode?)null : new DocumentBuildMode(value);
+        public static implicit operator DocumentBuildMode?(string value) => (value == null) ? ((DocumentBuildMode?)null) : new DocumentBuildMode(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DocumentBuildMode other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is DocumentBuildMode other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(DocumentBuildMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

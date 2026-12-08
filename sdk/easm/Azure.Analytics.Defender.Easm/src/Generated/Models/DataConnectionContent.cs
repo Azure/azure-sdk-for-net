@@ -49,18 +49,18 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <summary> Converts a string to a <see cref="DataConnectionContent"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DataConnectionContent?(string value) => value == null ? (DataConnectionContent?)null : new DataConnectionContent(value);
+        public static implicit operator DataConnectionContent?(string value) => (value == null) ? ((DataConnectionContent?)null) : new DataConnectionContent(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DataConnectionContent other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is DataConnectionContent other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(DataConnectionContent other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

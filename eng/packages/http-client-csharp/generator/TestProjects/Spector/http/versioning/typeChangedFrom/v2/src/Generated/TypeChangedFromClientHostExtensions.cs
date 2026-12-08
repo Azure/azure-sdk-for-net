@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Versioning.TypeChangedFrom
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class TypeChangedFromClientHostExtensions
     {
         public static IClientBuilder AddTypeChangedFromClient(this IHostApplicationBuilder host, string sectionName) => throw null;

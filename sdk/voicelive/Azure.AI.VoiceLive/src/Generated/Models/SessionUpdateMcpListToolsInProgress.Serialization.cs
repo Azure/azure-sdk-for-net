@@ -24,13 +24,13 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SessionUpdate PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdateMcpListToolsInProgress>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdateMcpListToolsInProgress>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSessionUpdateMcpListToolsInProgress(document.RootElement, options);
+                        return SessionUpdateMcpListToolsInProgress.DeserializeSessionUpdateMcpListToolsInProgress(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SessionUpdateMcpListToolsInProgress)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdateMcpListToolsInProgress>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdateMcpListToolsInProgress>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,11 +51,11 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SessionUpdateMcpListToolsInProgress>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SessionUpdateMcpListToolsInProgress>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SessionUpdateMcpListToolsInProgress IPersistableModel<SessionUpdateMcpListToolsInProgress>.Create(BinaryData data, ModelReaderWriterOptions options) => (SessionUpdateMcpListToolsInProgress)PersistableModelCreateCore(data, options);
+        SessionUpdateMcpListToolsInProgress IPersistableModel<SessionUpdateMcpListToolsInProgress>.Create(BinaryData data, ModelReaderWriterOptions options) => ((SessionUpdateMcpListToolsInProgress)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SessionUpdateMcpListToolsInProgress>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.AI.VoiceLive
         void IJsonModel<SessionUpdateMcpListToolsInProgress>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,8 +73,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdateMcpListToolsInProgress>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdateMcpListToolsInProgress>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SessionUpdateMcpListToolsInProgress)} does not support writing '{format}' format.");
             }
@@ -85,26 +85,26 @@ namespace Azure.AI.VoiceLive
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SessionUpdateMcpListToolsInProgress IJsonModel<SessionUpdateMcpListToolsInProgress>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (SessionUpdateMcpListToolsInProgress)JsonModelCreateCore(ref reader, options);
+        SessionUpdateMcpListToolsInProgress IJsonModel<SessionUpdateMcpListToolsInProgress>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((SessionUpdateMcpListToolsInProgress)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SessionUpdate JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdateMcpListToolsInProgress>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdateMcpListToolsInProgress>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SessionUpdateMcpListToolsInProgress)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSessionUpdateMcpListToolsInProgress(document.RootElement, options);
+            return SessionUpdateMcpListToolsInProgress.DeserializeSessionUpdateMcpListToolsInProgress(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SessionUpdateMcpListToolsInProgress DeserializeSessionUpdateMcpListToolsInProgress(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -129,7 +129,7 @@ namespace Azure.AI.VoiceLive
                     itemId = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

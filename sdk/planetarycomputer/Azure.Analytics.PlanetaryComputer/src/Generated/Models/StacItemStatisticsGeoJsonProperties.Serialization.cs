@@ -25,13 +25,13 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual StacItemStatisticsGeoJsonProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacItemStatisticsGeoJsonProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<StacItemStatisticsGeoJsonProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeStacItemStatisticsGeoJsonProperties(document.RootElement, options);
+                        return StacItemStatisticsGeoJsonProperties.DeserializeStacItemStatisticsGeoJsonProperties(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(StacItemStatisticsGeoJsonProperties)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacItemStatisticsGeoJsonProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<StacItemStatisticsGeoJsonProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.Analytics.PlanetaryComputer
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<StacItemStatisticsGeoJsonProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<StacItemStatisticsGeoJsonProperties>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StacItemStatisticsGeoJsonProperties IPersistableModel<StacItemStatisticsGeoJsonProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        StacItemStatisticsGeoJsonProperties IPersistableModel<StacItemStatisticsGeoJsonProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<StacItemStatisticsGeoJsonProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.Analytics.PlanetaryComputer
         void IJsonModel<StacItemStatisticsGeoJsonProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,8 +74,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacItemStatisticsGeoJsonProperties>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<StacItemStatisticsGeoJsonProperties>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(StacItemStatisticsGeoJsonProperties)} does not support writing '{format}' format.");
             }
@@ -84,7 +84,7 @@ namespace Azure.Analytics.PlanetaryComputer
             foreach (var item in Statistics)
             {
                 writer.WritePropertyName(item.Key);
-                writer.WriteObjectValue(item.Value, options);
+                writer.WriteObjectValue<BandStatistics>(item.Value, options);
             }
             writer.WriteEndObject();
             foreach (var item in AdditionalProperties)
@@ -103,26 +103,26 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StacItemStatisticsGeoJsonProperties IJsonModel<StacItemStatisticsGeoJsonProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        StacItemStatisticsGeoJsonProperties IJsonModel<StacItemStatisticsGeoJsonProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual StacItemStatisticsGeoJsonProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StacItemStatisticsGeoJsonProperties>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<StacItemStatisticsGeoJsonProperties>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(StacItemStatisticsGeoJsonProperties)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeStacItemStatisticsGeoJsonProperties(document.RootElement, options);
+            return StacItemStatisticsGeoJsonProperties.DeserializeStacItemStatisticsGeoJsonProperties(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static StacItemStatisticsGeoJsonProperties DeserializeStacItemStatisticsGeoJsonProperties(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -142,7 +142,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 additionalProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
             }
-            return new StacItemStatisticsGeoJsonProperties(statistics ?? new ChangeTrackingDictionary<string, BandStatistics>(), new ReadOnlyDictionary<string, BinaryData>(additionalProperties));
+            return new StacItemStatisticsGeoJsonProperties((statistics ?? new ChangeTrackingDictionary<string, BandStatistics>()), new ReadOnlyDictionary<string, BinaryData>(additionalProperties));
         }
     }
 }

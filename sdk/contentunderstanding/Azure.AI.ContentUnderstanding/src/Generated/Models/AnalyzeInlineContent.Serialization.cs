@@ -25,13 +25,13 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnalyzeInlineContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeInlineContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeInlineContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAnalyzeInlineContent(document.RootElement, options);
+                        return AnalyzeInlineContent.DeserializeAnalyzeInlineContent(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AnalyzeInlineContent)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeInlineContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeInlineContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.AI.ContentUnderstanding
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AnalyzeInlineContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AnalyzeInlineContent>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnalyzeInlineContent IPersistableModel<AnalyzeInlineContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AnalyzeInlineContent IPersistableModel<AnalyzeInlineContent>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AnalyzeInlineContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -64,7 +64,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="analyzeInlineContent"> The <see cref="AnalyzeInlineContent"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(AnalyzeInlineContent analyzeInlineContent)
         {
-            if (analyzeInlineContent == null)
+            if ((analyzeInlineContent == null))
             {
                 return null;
             }
@@ -76,7 +76,7 @@ namespace Azure.AI.ContentUnderstanding
         void IJsonModel<AnalyzeInlineContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -84,8 +84,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeInlineContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeInlineContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnalyzeInlineContent)} does not support writing '{format}' format.");
             }
@@ -93,7 +93,7 @@ namespace Azure.AI.ContentUnderstanding
             writer.WriteStartArray();
             foreach (AnalysisInput item in Inputs)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<AnalysisInput>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsCollectionDefined(ModelDeployments))
@@ -103,7 +103,7 @@ namespace Azure.AI.ContentUnderstanding
                 foreach (var item in ModelDeployments)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -112,7 +112,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -131,26 +131,26 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnalyzeInlineContent IJsonModel<AnalyzeInlineContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AnalyzeInlineContent IJsonModel<AnalyzeInlineContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnalyzeInlineContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeInlineContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeInlineContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnalyzeInlineContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAnalyzeInlineContent(document.RootElement, options);
+            return AnalyzeInlineContent.DeserializeAnalyzeInlineContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AnalyzeInlineContent DeserializeAnalyzeInlineContent(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -171,14 +171,14 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("modelDeployments"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -190,12 +190,12 @@ namespace Azure.AI.ContentUnderstanding
                     modelDeployments = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AnalyzeInlineContent(inputs ?? new ChangeTrackingList<AnalysisInput>(), modelDeployments ?? new ChangeTrackingDictionary<string, string>(), additionalBinaryDataProperties);
+            return new AnalyzeInlineContent((inputs ?? new ChangeTrackingList<AnalysisInput>()), (modelDeployments ?? new ChangeTrackingDictionary<string, string>()), additionalBinaryDataProperties);
         }
     }
 }

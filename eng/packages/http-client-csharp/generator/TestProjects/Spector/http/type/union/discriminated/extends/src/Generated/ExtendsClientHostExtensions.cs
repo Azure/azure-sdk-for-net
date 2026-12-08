@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type.Union.Discriminated.Extends
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ExtendsClientHostExtensions
     {
         public static IClientBuilder AddExtendsClient(this IHostApplicationBuilder host, string sectionName) => throw null;

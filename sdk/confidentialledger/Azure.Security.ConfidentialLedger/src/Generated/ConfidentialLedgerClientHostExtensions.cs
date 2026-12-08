@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Security.ConfidentialLedger
 {
     /// <summary> Extension methods to add <see cref="ConfidentialLedgerClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ConfidentialLedgerClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="ConfidentialLedgerClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

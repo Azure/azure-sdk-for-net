@@ -10,7 +10,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> A memory store that can store and retrieve user memories. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MemoryStore
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -44,7 +44,7 @@ namespace Azure.AI.Projects.Memory
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal MemoryStore(string @object, string id, DateTimeOffset createdAt, DateTimeOffset updatedAt, string name, string description, IDictionary<string, string> metadata, MemoryStoreDefinition definition, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Object = @object;
+            this.Object = @object;
             Id = id;
             CreatedAt = createdAt;
             UpdatedAt = updatedAt;

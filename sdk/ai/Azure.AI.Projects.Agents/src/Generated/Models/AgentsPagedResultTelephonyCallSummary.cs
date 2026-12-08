@@ -10,7 +10,7 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The response data for a requested list of items. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class AgentsPagedResultTelephonyCallSummary
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

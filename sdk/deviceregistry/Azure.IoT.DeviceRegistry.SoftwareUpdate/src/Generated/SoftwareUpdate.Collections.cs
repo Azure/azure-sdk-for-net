@@ -34,7 +34,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUpdatesCollectionResult(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetUpdatesCollectionResult(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -49,23 +49,23 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetUpdatesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    UpdateList result = (UpdateList)response;
+                    UpdateList result = ((UpdateList)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -77,7 +77,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetUpdatesRequest(nextLink, _search, _filter, _context) : _client.CreateGetUpdatesRequest(_search, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetUpdatesRequest(nextLink, _search, _filter, _context) : _client.CreateGetUpdatesRequest(_search, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -106,7 +106,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUpdatesAsyncCollectionResult(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetUpdatesAsyncCollectionResult(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -121,31 +121,31 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetUpdatesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    UpdateList result = (UpdateList)response;
+                    UpdateList result = ((UpdateList)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -158,15 +158,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetUpdatesRequest(nextLink, _search, _filter, _context) : _client.CreateGetUpdatesRequest(_search, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetUpdatesRequest(nextLink, _search, _filter, _context) : _client.CreateGetUpdatesRequest(_search, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -195,7 +195,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUpdatesCollectionResultOfT(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetUpdatesCollectionResultOfT(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -210,18 +210,18 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetUpdatesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<UpdateContent>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    UpdateList result = (UpdateList)response;
+                    UpdateList result = ((UpdateList)response);
                     nextPage = result.NextLink;
-                    yield return Page<UpdateContent>.FromValues((IReadOnlyList<UpdateContent>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<UpdateContent>.FromValues(((IReadOnlyList<UpdateContent>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -233,7 +233,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetUpdatesRequest(nextLink, _search, _filter, _context) : _client.CreateGetUpdatesRequest(_search, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetUpdatesRequest(nextLink, _search, _filter, _context) : _client.CreateGetUpdatesRequest(_search, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -262,7 +262,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUpdatesAsyncCollectionResultOfT(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetUpdatesAsyncCollectionResultOfT(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -277,26 +277,26 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetUpdatesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<UpdateContent>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<UpdateContent>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<UpdateContent>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    UpdateList result = (UpdateList)response;
+                    UpdateList result = ((UpdateList)response);
                     nextPage = result.NextLink;
-                    yield return Page<UpdateContent>.FromValues((IReadOnlyList<UpdateContent>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<UpdateContent>.FromValues(((IReadOnlyList<UpdateContent>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -309,15 +309,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetUpdatesRequest(nextLink, _search, _filter, _context) : _client.CreateGetUpdatesRequest(_search, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetUpdatesRequest(nextLink, _search, _filter, _context) : _client.CreateGetUpdatesRequest(_search, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -342,7 +342,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="client"> The SoftwareUpdate client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProvidersCollectionResult(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProvidersCollectionResult(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -355,15 +355,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetProvidersCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -371,8 +371,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -384,7 +384,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProvidersRequest(nextLink, _context) : _client.CreateGetProvidersRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetProvidersRequest(nextLink, _context) : _client.CreateGetProvidersRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -409,7 +409,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="client"> The SoftwareUpdate client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProvidersAsyncCollectionResult(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProvidersAsyncCollectionResult(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -422,23 +422,23 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetProvidersAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -446,8 +446,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -460,15 +460,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProvidersRequest(nextLink, _context) : _client.CreateGetProvidersRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetProvidersRequest(nextLink, _context) : _client.CreateGetProvidersRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -493,7 +493,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="client"> The SoftwareUpdate client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProvidersCollectionResultOfT(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProvidersCollectionResultOfT(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -506,19 +506,19 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetProvidersCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<string>.FromValues(((IReadOnlyList<string>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -530,7 +530,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProvidersRequest(nextLink, _context) : _client.CreateGetProvidersRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetProvidersRequest(nextLink, _context) : _client.CreateGetProvidersRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -555,7 +555,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="client"> The SoftwareUpdate client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProvidersAsyncCollectionResultOfT(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProvidersAsyncCollectionResultOfT(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -568,27 +568,27 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetProvidersAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<string>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<string>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<string>.FromValues(((IReadOnlyList<string>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -601,15 +601,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetProvidersRequest(nextLink, _context) : _client.CreateGetProvidersRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetProvidersRequest(nextLink, _context) : _client.CreateGetProvidersRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -636,7 +636,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="provider"> Update provider. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNamesCollectionResult(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNamesCollectionResult(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -650,15 +650,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetNamesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -666,8 +666,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -679,7 +679,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNamesRequest(nextLink, _provider, _context) : _client.CreateGetNamesRequest(_provider, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNamesRequest(nextLink, _provider, _context) : _client.CreateGetNamesRequest(_provider, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -706,7 +706,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="provider"> Update provider. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNamesAsyncCollectionResult(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNamesAsyncCollectionResult(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -720,23 +720,23 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetNamesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -744,8 +744,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -758,15 +758,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNamesRequest(nextLink, _provider, _context) : _client.CreateGetNamesRequest(_provider, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNamesRequest(nextLink, _provider, _context) : _client.CreateGetNamesRequest(_provider, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -793,7 +793,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="provider"> Update provider. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNamesCollectionResultOfT(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNamesCollectionResultOfT(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -807,19 +807,19 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetNamesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<string>.FromValues(((IReadOnlyList<string>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -831,7 +831,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNamesRequest(nextLink, _provider, _context) : _client.CreateGetNamesRequest(_provider, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNamesRequest(nextLink, _provider, _context) : _client.CreateGetNamesRequest(_provider, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -858,7 +858,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="provider"> Update provider. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNamesAsyncCollectionResultOfT(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNamesAsyncCollectionResultOfT(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -872,27 +872,27 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetNamesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<string>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<string>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<string>.FromValues(((IReadOnlyList<string>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -905,15 +905,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNamesRequest(nextLink, _provider, _context) : _client.CreateGetNamesRequest(_provider, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNamesRequest(nextLink, _provider, _context) : _client.CreateGetNamesRequest(_provider, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -944,7 +944,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVersionsCollectionResult(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetVersionsCollectionResult(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -960,15 +960,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetVersionsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -976,8 +976,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -989,7 +989,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetVersionsRequest(nextLink, _provider, _name, _filter, _context) : _client.CreateGetVersionsRequest(_provider, _name, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetVersionsRequest(nextLink, _provider, _name, _filter, _context) : _client.CreateGetVersionsRequest(_provider, _name, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1020,7 +1020,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVersionsAsyncCollectionResult(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetVersionsAsyncCollectionResult(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -1036,23 +1036,23 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetVersionsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1060,8 +1060,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1074,15 +1074,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetVersionsRequest(nextLink, _provider, _name, _filter, _context) : _client.CreateGetVersionsRequest(_provider, _name, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetVersionsRequest(nextLink, _provider, _name, _filter, _context) : _client.CreateGetVersionsRequest(_provider, _name, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1113,7 +1113,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVersionsCollectionResultOfT(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetVersionsCollectionResultOfT(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -1129,19 +1129,19 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetVersionsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<string>.FromValues(((IReadOnlyList<string>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1153,7 +1153,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetVersionsRequest(nextLink, _provider, _name, _filter, _context) : _client.CreateGetVersionsRequest(_provider, _name, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetVersionsRequest(nextLink, _provider, _name, _filter, _context) : _client.CreateGetVersionsRequest(_provider, _name, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1184,7 +1184,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVersionsAsyncCollectionResultOfT(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetVersionsAsyncCollectionResultOfT(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -1200,27 +1200,27 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetVersionsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<string>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<string>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<string>.FromValues(((IReadOnlyList<string>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1233,15 +1233,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetVersionsRequest(nextLink, _provider, _name, _filter, _context) : _client.CreateGetVersionsRequest(_provider, _name, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetVersionsRequest(nextLink, _provider, _name, _filter, _context) : _client.CreateGetVersionsRequest(_provider, _name, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1272,7 +1272,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="version"> Update version. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetFilesCollectionResult(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetFilesCollectionResult(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -1288,15 +1288,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetFilesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1304,8 +1304,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1317,7 +1317,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetFilesRequest(nextLink, _provider, _name, _version, _context) : _client.CreateGetFilesRequest(_provider, _name, _version, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetFilesRequest(nextLink, _provider, _name, _version, _context) : _client.CreateGetFilesRequest(_provider, _name, _version, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1348,7 +1348,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="version"> Update version. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetFilesAsyncCollectionResult(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetFilesAsyncCollectionResult(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -1364,23 +1364,23 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetFilesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1388,8 +1388,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1402,15 +1402,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetFilesRequest(nextLink, _provider, _name, _version, _context) : _client.CreateGetFilesRequest(_provider, _name, _version, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetFilesRequest(nextLink, _provider, _name, _version, _context) : _client.CreateGetFilesRequest(_provider, _name, _version, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1441,7 +1441,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="version"> Update version. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetFilesCollectionResultOfT(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetFilesCollectionResultOfT(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -1457,19 +1457,19 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetFilesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<string>.FromValues(((IReadOnlyList<string>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1481,7 +1481,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetFilesRequest(nextLink, _provider, _name, _version, _context) : _client.CreateGetFilesRequest(_provider, _name, _version, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetFilesRequest(nextLink, _provider, _name, _version, _context) : _client.CreateGetFilesRequest(_provider, _name, _version, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1512,7 +1512,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="version"> Update version. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetFilesAsyncCollectionResultOfT(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetFilesAsyncCollectionResultOfT(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _provider = provider;
@@ -1528,27 +1528,27 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetFilesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<string>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<string>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = ((StringsList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<string>.FromValues(((IReadOnlyList<string>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1561,15 +1561,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetFilesRequest(nextLink, _provider, _name, _version, _context) : _client.CreateGetFilesRequest(_provider, _name, _version, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetFilesRequest(nextLink, _provider, _name, _version, _context) : _client.CreateGetFilesRequest(_provider, _name, _version, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1605,7 +1605,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationStatusesCollectionResult(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationStatusesCollectionResult(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1620,23 +1620,23 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetOperationStatusesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    UpdateOperationsList result = (UpdateOperationsList)response;
+                    UpdateOperationsList result = ((UpdateOperationsList)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1648,7 +1648,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetOperationStatusesRequest(nextLink, _filter, _maxPageSize, _context) : _client.CreateGetOperationStatusesRequest(_filter, _maxPageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetOperationStatusesRequest(nextLink, _filter, _maxPageSize, _context) : _client.CreateGetOperationStatusesRequest(_filter, _maxPageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1684,7 +1684,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationStatusesAsyncCollectionResult(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationStatusesAsyncCollectionResult(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1699,31 +1699,31 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetOperationStatusesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    UpdateOperationsList result = (UpdateOperationsList)response;
+                    UpdateOperationsList result = ((UpdateOperationsList)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1736,15 +1736,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetOperationStatusesRequest(nextLink, _filter, _maxPageSize, _context) : _client.CreateGetOperationStatusesRequest(_filter, _maxPageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetOperationStatusesRequest(nextLink, _filter, _maxPageSize, _context) : _client.CreateGetOperationStatusesRequest(_filter, _maxPageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1780,7 +1780,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationStatusesCollectionResultOfT(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationStatusesCollectionResultOfT(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1795,18 +1795,18 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetOperationStatusesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<UpdateOperation>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    UpdateOperationsList result = (UpdateOperationsList)response;
+                    UpdateOperationsList result = ((UpdateOperationsList)response);
                     nextPage = result.NextLink;
-                    yield return Page<UpdateOperation>.FromValues((IReadOnlyList<UpdateOperation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<UpdateOperation>.FromValues(((IReadOnlyList<UpdateOperation>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1818,7 +1818,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetOperationStatusesRequest(nextLink, _filter, _maxPageSize, _context) : _client.CreateGetOperationStatusesRequest(_filter, _maxPageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetOperationStatusesRequest(nextLink, _filter, _maxPageSize, _context) : _client.CreateGetOperationStatusesRequest(_filter, _maxPageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1854,7 +1854,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationStatusesAsyncCollectionResultOfT(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationStatusesAsyncCollectionResultOfT(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1869,26 +1869,26 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <returns> The pages of GetOperationStatusesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<UpdateOperation>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<UpdateOperation>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<UpdateOperation>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    UpdateOperationsList result = (UpdateOperationsList)response;
+                    UpdateOperationsList result = ((UpdateOperationsList)response);
                     nextPage = result.NextLink;
-                    yield return Page<UpdateOperation>.FromValues((IReadOnlyList<UpdateOperation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<UpdateOperation>.FromValues(((IReadOnlyList<UpdateOperation>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1901,15 +1901,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetOperationStatusesRequest(nextLink, _filter, _maxPageSize, _context) : _client.CreateGetOperationStatusesRequest(_filter, _maxPageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetOperationStatusesRequest(nextLink, _filter, _maxPageSize, _context) : _client.CreateGetOperationStatusesRequest(_filter, _maxPageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

@@ -14,16 +14,16 @@ namespace Payload.MultiPart._FormData.File
 {
     public partial class UploadFileRequiredFilenameContent
     {
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UploadFileRequiredFilenameContent(string fileFilename, string filePath) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UploadFileRequiredFilenameContent(string fileFilename, Stream @file) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UploadFileRequiredFilenameContent(string fileFilename, BinaryData @file) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent File => throw null;
     }
 }

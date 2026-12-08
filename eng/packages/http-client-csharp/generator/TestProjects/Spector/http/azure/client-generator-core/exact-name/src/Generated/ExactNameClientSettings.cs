@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Specs.Azure.ClientGenerator.Core.ExactName
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ExactNameClientSettings : ClientSettings
     {
         public Uri Endpoint

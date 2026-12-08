@@ -19,7 +19,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <param name="nickname"> User's display nickname. </param>
         /// <param name="etag"> The entity tag for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownWebPubSubChatUser(WebPubSubChatUserKind kind, string id, string nickname, ETag etag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", id, nickname, etag, additionalBinaryDataProperties)
+        internal UnknownWebPubSubChatUser(WebPubSubChatUserKind kind, string id, string nickname, ETag etag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", id, nickname, etag, additionalBinaryDataProperties)
         {
         }
     }

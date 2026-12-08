@@ -13,10 +13,10 @@ namespace Payload.MultiPart._FormData.File
 {
     public partial class UploadFileArrayContent
     {
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UploadFileArrayContent(IEnumerable<FileBinaryContent> files) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public IList<FileBinaryContent> Files => throw null;
     }
 }

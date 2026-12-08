@@ -61,18 +61,18 @@ namespace Azure.AI.VoiceLive
 
         /// <summary> Converts a string to a <see cref="AzureVoiceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureVoiceType?(string value) => value == null ? (AzureVoiceType?)null : new AzureVoiceType(value);
+        public static implicit operator AzureVoiceType?(string value) => (value == null) ? ((AzureVoiceType?)null) : new AzureVoiceType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AzureVoiceType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AzureVoiceType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AzureVoiceType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

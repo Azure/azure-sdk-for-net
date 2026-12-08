@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Service.MultipleServices.ServiceB
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ServiceBClientHostExtensions
     {
         public static IClientBuilder AddServiceBClient(this IHostApplicationBuilder host, string sectionName) => throw null;

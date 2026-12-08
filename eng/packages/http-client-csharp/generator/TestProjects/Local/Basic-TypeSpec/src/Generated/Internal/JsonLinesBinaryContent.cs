@@ -45,7 +45,7 @@ namespace BasicTypeSpec
                 }
                 using (Utf8JsonWriter writer = new Utf8JsonWriter(stream))
                 {
-                    if (_writeRawData && value is BinaryData data)
+                    if ((_writeRawData && (value is BinaryData data)))
                     {
 #if NET6_0_OR_GREATER
                         writer.WriteRawValue(data);
@@ -58,7 +58,7 @@ namespace BasicTypeSpec
                     }
                     else
                     {
-                        writer.WriteObjectValue(value, ModelSerializationExtensions.WireOptions);
+                        writer.WriteObjectValue<T>(value, ModelSerializationExtensions.WireOptions);
                     }
                     await writer.FlushAsync(cancellationToken).ConfigureAwait(false);
                 }

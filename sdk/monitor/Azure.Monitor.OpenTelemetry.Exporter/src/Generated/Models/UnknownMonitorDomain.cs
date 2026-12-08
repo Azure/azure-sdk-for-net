@@ -16,7 +16,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
         /// <param name="version"> Schema version. </param>
         /// <param name="kind"> Discriminator property to identify the specific telemetry data type. </param>
         /// <param name="additionalProperties"></param>
-        internal UnknownMonitorDomain(int version, MonitorDomainKind kind, IDictionary<string, BinaryData> additionalProperties) : base(version, kind != default ? kind : "unknown", additionalProperties)
+        internal UnknownMonitorDomain(int version, MonitorDomainKind kind, IDictionary<string, BinaryData> additionalProperties) : base(version, (kind != default) ? kind : "unknown", additionalProperties)
         {
         }
     }

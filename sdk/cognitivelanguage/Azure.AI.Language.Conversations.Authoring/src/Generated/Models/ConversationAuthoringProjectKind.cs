@@ -56,18 +56,18 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary> Converts a string to a <see cref="ConversationAuthoringProjectKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConversationAuthoringProjectKind?(string value) => value == null ? (ConversationAuthoringProjectKind?)null : new ConversationAuthoringProjectKind(value);
+        public static implicit operator ConversationAuthoringProjectKind?(string value) => (value == null) ? ((ConversationAuthoringProjectKind?)null) : new ConversationAuthoringProjectKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ConversationAuthoringProjectKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ConversationAuthoringProjectKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ConversationAuthoringProjectKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

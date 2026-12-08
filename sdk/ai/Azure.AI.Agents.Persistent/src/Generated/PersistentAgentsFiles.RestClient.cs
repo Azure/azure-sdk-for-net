@@ -22,11 +22,11 @@ namespace Azure.AI.Agents.Persistent
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/files", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (purpose != null)
+            if ((purpose != null))
             {
                 uri.AppendQuery("purpose", purpose, true);
             }
@@ -43,7 +43,7 @@ namespace Azure.AI.Agents.Persistent
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/files", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -63,7 +63,7 @@ namespace Azure.AI.Agents.Persistent
             uri.Reset(_endpoint);
             uri.AppendPath("/files/", false);
             uri.AppendPath(fileId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -81,7 +81,7 @@ namespace Azure.AI.Agents.Persistent
             uri.Reset(_endpoint);
             uri.AppendPath("/files/", false);
             uri.AppendPath(fileId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -100,7 +100,7 @@ namespace Azure.AI.Agents.Persistent
             uri.AppendPath("/files/", false);
             uri.AppendPath(fileId, true);
             uri.AppendPath("/content", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

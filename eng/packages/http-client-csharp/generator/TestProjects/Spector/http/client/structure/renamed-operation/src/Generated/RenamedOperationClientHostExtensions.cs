@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Client.Structure.RenamedOperation
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class RenamedOperationClientHostExtensions
     {
         public static IClientBuilder AddRenamedOperationClient(this IHostApplicationBuilder host, string sectionName) => throw null;

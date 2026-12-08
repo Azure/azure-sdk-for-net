@@ -36,15 +36,15 @@ namespace Azure.Compute.Batch
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/applications", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
@@ -52,7 +52,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -73,7 +73,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -93,11 +93,11 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/applications/", false);
             uri.AppendPath(applicationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -105,7 +105,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -120,11 +120,11 @@ namespace Azure.Compute.Batch
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/pools", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -132,7 +132,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -148,27 +148,27 @@ namespace Azure.Compute.Batch
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/pools", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("$filter", filter, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
-            if (expand != null && !(expand is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((expand != null) && !((expand is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$expand", expand, ",", escape: true);
             }
@@ -176,7 +176,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -197,7 +197,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -217,11 +217,11 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -229,11 +229,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -248,11 +248,11 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -260,11 +260,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -279,19 +279,19 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
-            if (expand != null && !(expand is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((expand != null) && !((expand is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$expand", expand, ",", escape: true);
             }
@@ -299,11 +299,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -319,11 +319,11 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -331,12 +331,12 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Patch;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
             request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -353,11 +353,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
             uri.AppendPath("/disableautoscale", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -365,7 +365,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -381,11 +381,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
             uri.AppendPath("/enableautoscale", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -393,12 +393,12 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
             request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -415,11 +415,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
             uri.AppendPath("/evaluateautoscale", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -427,7 +427,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -446,11 +446,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
             uri.AppendPath("/resize", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -458,12 +458,12 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
             request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -480,11 +480,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
             uri.AppendPath("/stopresize", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -492,11 +492,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -512,11 +512,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
             uri.AppendPath("/updateproperties", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -524,7 +524,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -542,11 +542,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
             uri.AppendPath("/removenodes", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -554,12 +554,12 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
             request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -574,19 +574,19 @@ namespace Azure.Compute.Batch
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/supportedimages", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("$filter", filter, true);
             }
@@ -594,7 +594,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -615,7 +615,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -634,19 +634,19 @@ namespace Azure.Compute.Batch
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/nodecounts", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("$filter", filter, true);
             }
@@ -654,7 +654,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -675,7 +675,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -695,15 +695,15 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (force != null)
+            if ((force != null))
             {
                 uri.AppendQuery("force", TypeFormatters.ConvertToString(force), true);
             }
@@ -711,11 +711,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -730,19 +730,19 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
-            if (expand != null && !(expand is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((expand != null) && !((expand is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$expand", expand, ",", escape: true);
             }
@@ -750,11 +750,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -770,11 +770,11 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -782,12 +782,12 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Patch;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
             request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -803,11 +803,11 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -815,12 +815,12 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
             request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -837,11 +837,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
             uri.AppendPath("/disable", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -849,12 +849,12 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
             request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -871,11 +871,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
             uri.AppendPath("/enable", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -883,11 +883,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -903,15 +903,15 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
             uri.AppendPath("/terminate", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (force != null)
+            if ((force != null))
             {
                 uri.AppendQuery("force", TypeFormatters.ConvertToString(force), true);
             }
@@ -919,15 +919,15 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -942,11 +942,11 @@ namespace Azure.Compute.Batch
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/jobs", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -954,7 +954,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -970,27 +970,27 @@ namespace Azure.Compute.Batch
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/jobs", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("$filter", filter, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
-            if (expand != null && !(expand is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((expand != null) && !((expand is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$expand", expand, ",", escape: true);
             }
@@ -998,7 +998,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -1019,7 +1019,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -1040,27 +1040,27 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobschedules/", false);
             uri.AppendPath(jobScheduleId, true);
             uri.AppendPath("/jobs", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("$filter", filter, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
-            if (expand != null && !(expand is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((expand != null) && !((expand is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$expand", expand, ",", escape: true);
             }
@@ -1068,7 +1068,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -1089,7 +1089,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -1110,23 +1110,23 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
             uri.AppendPath("/jobpreparationandreleasetaskstatus", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("$filter", filter, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
@@ -1134,7 +1134,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -1155,7 +1155,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -1176,11 +1176,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
             uri.AppendPath("/taskcounts", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1188,7 +1188,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -1204,11 +1204,11 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/jobschedules/", false);
             uri.AppendPath(jobScheduleId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1216,11 +1216,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1235,15 +1235,15 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/jobschedules/", false);
             uri.AppendPath(jobScheduleId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (force != null)
+            if ((force != null))
             {
                 uri.AppendQuery("force", TypeFormatters.ConvertToString(force), true);
             }
@@ -1251,11 +1251,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1270,19 +1270,19 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/jobschedules/", false);
             uri.AppendPath(jobScheduleId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
-            if (expand != null && !(expand is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((expand != null) && !((expand is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$expand", expand, ",", escape: true);
             }
@@ -1290,11 +1290,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1310,11 +1310,11 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/jobschedules/", false);
             uri.AppendPath(jobScheduleId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1322,12 +1322,12 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Patch;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
             request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1343,11 +1343,11 @@ namespace Azure.Compute.Batch
             uri.Reset(_endpoint);
             uri.AppendPath("/jobschedules/", false);
             uri.AppendPath(jobScheduleId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1355,12 +1355,12 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
             request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1377,11 +1377,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobschedules/", false);
             uri.AppendPath(jobScheduleId, true);
             uri.AppendPath("/disable", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1389,11 +1389,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1409,11 +1409,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobschedules/", false);
             uri.AppendPath(jobScheduleId, true);
             uri.AppendPath("/enable", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1421,11 +1421,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1441,15 +1441,15 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobschedules/", false);
             uri.AppendPath(jobScheduleId, true);
             uri.AppendPath("/terminate", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (force != null)
+            if ((force != null))
             {
                 uri.AppendQuery("force", TypeFormatters.ConvertToString(force), true);
             }
@@ -1457,11 +1457,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1475,11 +1475,11 @@ namespace Azure.Compute.Batch
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/jobschedules", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1487,7 +1487,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -1503,27 +1503,27 @@ namespace Azure.Compute.Batch
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/jobschedules", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("$filter", filter, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
-            if (expand != null && !(expand is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((expand != null) && !((expand is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$expand", expand, ",", escape: true);
             }
@@ -1531,7 +1531,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -1552,7 +1552,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -1573,11 +1573,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
             uri.AppendPath("/tasks", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1585,7 +1585,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -1603,27 +1603,27 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
             uri.AppendPath("/tasks", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("$filter", filter, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
-            if (expand != null && !(expand is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((expand != null) && !((expand is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$expand", expand, ",", escape: true);
             }
@@ -1631,7 +1631,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -1652,7 +1652,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -1673,11 +1673,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
             uri.AppendPath("/addtaskcollection", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1685,7 +1685,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -1705,11 +1705,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath(jobId, true);
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1717,11 +1717,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1738,19 +1738,19 @@ namespace Azure.Compute.Batch
             uri.AppendPath(jobId, true);
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
-            if (expand != null && !(expand is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((expand != null) && !((expand is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$expand", expand, ",", escape: true);
             }
@@ -1758,11 +1758,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1780,11 +1780,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath(jobId, true);
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1792,12 +1792,12 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
             request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1816,15 +1816,15 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskId, true);
             uri.AppendPath("/subtasksinfo", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
@@ -1832,7 +1832,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -1853,7 +1853,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -1876,11 +1876,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskId, true);
             uri.AppendPath("/terminate", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1888,11 +1888,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1910,11 +1910,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskId, true);
             uri.AppendPath("/reactivate", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1922,11 +1922,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -1945,15 +1945,15 @@ namespace Azure.Compute.Batch
             uri.AppendPath(taskId, true);
             uri.AppendPath("/files/", false);
             uri.AppendPath(filePath, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (recursive != null)
+            if ((recursive != null))
             {
                 uri.AppendQuery("recursive", TypeFormatters.ConvertToString(recursive), true);
             }
@@ -1961,7 +1961,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -1980,11 +1980,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath(taskId, true);
             uri.AppendPath("/files/", false);
             uri.AppendPath(filePath, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -1992,15 +1992,15 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
-            if (ocpRange != null)
+            if ((ocpRange != null))
             {
                 request.Headers.SetValue("ocp-range", ocpRange);
             }
@@ -2020,11 +2020,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath(taskId, true);
             uri.AppendPath("/files/", false);
             uri.AppendPath(filePath, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2032,11 +2032,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -2054,23 +2054,23 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/tasks/", false);
             uri.AppendPath(taskId, true);
             uri.AppendPath("/files", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("$filter", filter, true);
             }
-            if (recursive != null)
+            if ((recursive != null))
             {
                 uri.AppendQuery("recursive", TypeFormatters.ConvertToString(recursive), true);
             }
@@ -2078,7 +2078,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2099,7 +2099,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -2122,11 +2122,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/users", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2134,7 +2134,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2155,11 +2155,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/users/", false);
             uri.AppendPath(userName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2167,7 +2167,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2186,11 +2186,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/users/", false);
             uri.AppendPath(userName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2198,7 +2198,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2217,15 +2217,15 @@ namespace Azure.Compute.Batch
             uri.AppendPath(poolId, true);
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
@@ -2233,7 +2233,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2252,11 +2252,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/reboot", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2264,11 +2264,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
             }
@@ -2287,11 +2287,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/start", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2299,7 +2299,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2317,11 +2317,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/reimage", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2329,11 +2329,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
             }
@@ -2352,11 +2352,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/deallocate", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2364,11 +2364,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
             }
@@ -2387,11 +2387,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/disablescheduling", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2399,11 +2399,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json; odata=minimalmetadata");
             }
@@ -2422,11 +2422,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/enablescheduling", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2434,7 +2434,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2452,11 +2452,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/remoteloginsettings", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2464,7 +2464,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2483,11 +2483,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/uploadbatchservicelogs", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2495,7 +2495,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2514,23 +2514,23 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/pools/", false);
             uri.AppendPath(poolId, true);
             uri.AppendPath("/nodes", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("$filter", filter, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
@@ -2538,7 +2538,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2559,7 +2559,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -2583,15 +2583,15 @@ namespace Azure.Compute.Batch
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/extensions/", false);
             uri.AppendPath(extensionName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
@@ -2599,7 +2599,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2618,19 +2618,19 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/extensions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$select", @select, ",", escape: true);
             }
@@ -2638,7 +2638,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2659,7 +2659,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -2683,15 +2683,15 @@ namespace Azure.Compute.Batch
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/files/", false);
             uri.AppendPath(filePath, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (recursive != null)
+            if ((recursive != null))
             {
                 uri.AppendQuery("recursive", TypeFormatters.ConvertToString(recursive), true);
             }
@@ -2699,7 +2699,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2718,11 +2718,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/files/", false);
             uri.AppendPath(filePath, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2730,15 +2730,15 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
-            if (ocpRange != null)
+            if ((ocpRange != null))
             {
                 request.Headers.SetValue("ocp-range", ocpRange);
             }
@@ -2758,11 +2758,11 @@ namespace Azure.Compute.Batch
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/files/", false);
             uri.AppendPath(filePath, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
@@ -2770,11 +2770,11 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -2792,23 +2792,23 @@ namespace Azure.Compute.Batch
             uri.AppendPath("/nodes/", false);
             uri.AppendPath(nodeId, true);
             uri.AppendPath("/files", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("$filter", filter, true);
             }
-            if (recursive != null)
+            if ((recursive != null))
             {
                 uri.AppendQuery("recursive", TypeFormatters.ConvertToString(recursive), true);
             }
@@ -2816,7 +2816,7 @@ namespace Azure.Compute.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestOn != null)
+            if ((requestOn != null))
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
@@ -2837,7 +2837,7 @@ namespace Azure.Compute.Batch
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }

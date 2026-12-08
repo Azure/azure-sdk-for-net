@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The transport used to deliver the avatar video stream. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct VoiceAgentAvatarOutputProtocol : IEquatable<VoiceAgentAvatarOutputProtocol>
     {
         private readonly string _value;
@@ -48,18 +48,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentAvatarOutputProtocol"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentAvatarOutputProtocol?(string value) => value == null ? (VoiceAgentAvatarOutputProtocol?)null : new VoiceAgentAvatarOutputProtocol(value);
+        public static implicit operator VoiceAgentAvatarOutputProtocol?(string value) => (value == null) ? ((VoiceAgentAvatarOutputProtocol?)null) : new VoiceAgentAvatarOutputProtocol(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VoiceAgentAvatarOutputProtocol other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VoiceAgentAvatarOutputProtocol other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VoiceAgentAvatarOutputProtocol other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

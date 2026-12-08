@@ -25,13 +25,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexKnowledgeSourceBoost PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSearchIndexKnowledgeSourceMultiWordExpressionBoost(document.RootElement, options);
+                        return SearchIndexKnowledgeSourceMultiWordExpressionBoost.DeserializeSearchIndexKnowledgeSourceMultiWordExpressionBoost(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SearchIndexKnowledgeSourceMultiWordExpressionBoost)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchIndexKnowledgeSourceMultiWordExpressionBoost IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>.Create(BinaryData data, ModelReaderWriterOptions options) => (SearchIndexKnowledgeSourceMultiWordExpressionBoost)PersistableModelCreateCore(data, options);
+        SearchIndexKnowledgeSourceMultiWordExpressionBoost IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>.Create(BinaryData data, ModelReaderWriterOptions options) => ((SearchIndexKnowledgeSourceMultiWordExpressionBoost)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,8 +74,8 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchIndexKnowledgeSourceMultiWordExpressionBoost)} does not support writing '{format}' format.");
             }
@@ -86,7 +86,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteStartArray();
                 foreach (string item in FieldValues)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -101,26 +101,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchIndexKnowledgeSourceMultiWordExpressionBoost IJsonModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (SearchIndexKnowledgeSourceMultiWordExpressionBoost)JsonModelCreateCore(ref reader, options);
+        SearchIndexKnowledgeSourceMultiWordExpressionBoost IJsonModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((SearchIndexKnowledgeSourceMultiWordExpressionBoost)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexKnowledgeSourceBoost JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexKnowledgeSourceMultiWordExpressionBoost>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchIndexKnowledgeSourceMultiWordExpressionBoost)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSearchIndexKnowledgeSourceMultiWordExpressionBoost(document.RootElement, options);
+            return SearchIndexKnowledgeSourceMultiWordExpressionBoost.DeserializeSearchIndexKnowledgeSourceMultiWordExpressionBoost(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SearchIndexKnowledgeSourceMultiWordExpressionBoost DeserializeSearchIndexKnowledgeSourceMultiWordExpressionBoost(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -143,14 +143,14 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("fieldValues"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -167,12 +167,12 @@ namespace Azure.Search.Documents.Indexes.Models
                     boost = prop.Value.GetDouble();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SearchIndexKnowledgeSourceMultiWordExpressionBoost(kind, boostInstructions, additionalBinaryDataProperties, fieldValues ?? new ChangeTrackingList<string>(), boost);
+            return new SearchIndexKnowledgeSourceMultiWordExpressionBoost(kind, boostInstructions, additionalBinaryDataProperties, (fieldValues ?? new ChangeTrackingList<string>()), boost);
         }
     }
 }

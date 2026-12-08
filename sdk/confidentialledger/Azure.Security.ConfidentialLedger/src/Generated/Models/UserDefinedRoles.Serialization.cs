@@ -27,13 +27,13 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual UserDefinedRoles PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserDefinedRoles>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<UserDefinedRoles>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeUserDefinedRoles(document.RootElement, options);
+                        return UserDefinedRoles.DeserializeUserDefinedRoles(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(UserDefinedRoles)} does not support reading '{options.Format}' format.");
@@ -43,7 +43,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserDefinedRoles>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<UserDefinedRoles>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -54,11 +54,11 @@ namespace Azure.Security.ConfidentialLedger.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<UserDefinedRoles>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<UserDefinedRoles>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UserDefinedRoles IPersistableModel<UserDefinedRoles>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        UserDefinedRoles IPersistableModel<UserDefinedRoles>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<UserDefinedRoles>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <param name="userDefinedRoles"> The <see cref="UserDefinedRoles"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(UserDefinedRoles userDefinedRoles)
         {
-            if (userDefinedRoles == null)
+            if ((userDefinedRoles == null))
             {
                 return null;
             }
@@ -77,7 +77,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         public static explicit operator UserDefinedRoles(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeUserDefinedRoles(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return UserDefinedRoles.DeserializeUserDefinedRoles(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -85,7 +85,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         void IJsonModel<UserDefinedRoles>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -93,8 +93,8 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserDefinedRoles>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<UserDefinedRoles>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(UserDefinedRoles)} does not support writing '{format}' format.");
             }
@@ -102,10 +102,10 @@ namespace Azure.Security.ConfidentialLedger.Models
             writer.WriteStartArray();
             foreach (LedgerRole item in Roles)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<LedgerRole>(item, options);
             }
             writer.WriteEndArray();
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -124,26 +124,26 @@ namespace Azure.Security.ConfidentialLedger.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UserDefinedRoles IJsonModel<UserDefinedRoles>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        UserDefinedRoles IJsonModel<UserDefinedRoles>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual UserDefinedRoles JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserDefinedRoles>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<UserDefinedRoles>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(UserDefinedRoles)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeUserDefinedRoles(document.RootElement, options);
+            return UserDefinedRoles.DeserializeUserDefinedRoles(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static UserDefinedRoles DeserializeUserDefinedRoles(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -161,12 +161,12 @@ namespace Azure.Security.ConfidentialLedger.Models
                     roles = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UserDefinedRoles(roles ?? new ChangeTrackingList<LedgerRole>(), additionalBinaryDataProperties);
+            return new UserDefinedRoles((roles ?? new ChangeTrackingList<LedgerRole>()), additionalBinaryDataProperties);
         }
     }
 }

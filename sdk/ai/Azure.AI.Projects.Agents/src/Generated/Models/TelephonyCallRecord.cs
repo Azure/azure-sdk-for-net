@@ -10,7 +10,7 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Detailed diagnostics for a durable inbound call to a voice agent. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class TelephonyCallRecord
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

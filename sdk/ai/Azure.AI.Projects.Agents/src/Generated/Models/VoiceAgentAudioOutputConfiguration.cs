@@ -17,7 +17,7 @@ namespace Azure.AI.Projects.Agents
     /// <list type="bullet"><item><description>`azure-custom`: all `azure-standard` fields except `style`, plus `custom_voice_endpoint_id`.</description></item><item><description>`azure-personal`: all `azure-standard` fields except `style`, plus `personal_voice_model`.</description></item><item><description>`avatar-voice-sync`: all `azure-standard` fields except `voice` and `style`, plus `personal_voice_model`; the voice name is derived from the avatar.</description></item><item><description>`azure-realtime-native`: `voice` and `speed`.</description></item></list>
     /// `format` and `output_audio_timestamp_types` apply to every voice type.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentAudioOutputConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

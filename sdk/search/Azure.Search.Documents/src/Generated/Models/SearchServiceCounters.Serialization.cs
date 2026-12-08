@@ -25,13 +25,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchServiceCounters PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchServiceCounters>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchServiceCounters>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSearchServiceCounters(document.RootElement, options);
+                        return SearchServiceCounters.DeserializeSearchServiceCounters(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SearchServiceCounters)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchServiceCounters>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchServiceCounters>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SearchServiceCounters>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SearchServiceCounters>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchServiceCounters IPersistableModel<SearchServiceCounters>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SearchServiceCounters IPersistableModel<SearchServiceCounters>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SearchServiceCounters>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<SearchServiceCounters>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,34 +74,34 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchServiceCounters>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchServiceCounters>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchServiceCounters)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("aliasesCount"u8);
-            writer.WriteObjectValue(AliasCounter, options);
+            writer.WriteObjectValue<SearchResourceCounter>(AliasCounter, options);
             writer.WritePropertyName("documentCount"u8);
-            writer.WriteObjectValue(DocumentCounter, options);
+            writer.WriteObjectValue<SearchResourceCounter>(DocumentCounter, options);
             writer.WritePropertyName("indexesCount"u8);
-            writer.WriteObjectValue(IndexCounter, options);
+            writer.WriteObjectValue<SearchResourceCounter>(IndexCounter, options);
             writer.WritePropertyName("indexersCount"u8);
-            writer.WriteObjectValue(IndexerCounter, options);
+            writer.WriteObjectValue<SearchResourceCounter>(IndexerCounter, options);
             writer.WritePropertyName("dataSourcesCount"u8);
-            writer.WriteObjectValue(DataSourceCounter, options);
+            writer.WriteObjectValue<SearchResourceCounter>(DataSourceCounter, options);
             writer.WritePropertyName("storageSize"u8);
-            writer.WriteObjectValue(StorageSizeCounter, options);
+            writer.WriteObjectValue<SearchResourceCounter>(StorageSizeCounter, options);
             writer.WritePropertyName("synonymMaps"u8);
-            writer.WriteObjectValue(SynonymMapCounter, options);
+            writer.WriteObjectValue<SearchResourceCounter>(SynonymMapCounter, options);
             writer.WritePropertyName("skillsetCount"u8);
-            writer.WriteObjectValue(SkillsetCounter, options);
+            writer.WriteObjectValue<SearchResourceCounter>(SkillsetCounter, options);
             writer.WritePropertyName("vectorIndexSize"u8);
-            writer.WriteObjectValue(VectorIndexSizeCounter, options);
+            writer.WriteObjectValue<SearchResourceCounter>(VectorIndexSizeCounter, options);
             writer.WritePropertyName("knowledgeBasesCount"u8);
-            writer.WriteObjectValue(KnowledgeBaseCounter, options);
+            writer.WriteObjectValue<SearchResourceCounter>(KnowledgeBaseCounter, options);
             writer.WritePropertyName("knowledgeSourcesCount"u8);
-            writer.WriteObjectValue(KnowledgeSourceCounter, options);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            writer.WriteObjectValue<SearchResourceCounter>(KnowledgeSourceCounter, options);
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -120,26 +120,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchServiceCounters IJsonModel<SearchServiceCounters>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SearchServiceCounters IJsonModel<SearchServiceCounters>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchServiceCounters JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchServiceCounters>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchServiceCounters>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchServiceCounters)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSearchServiceCounters(document.RootElement, options);
+            return SearchServiceCounters.DeserializeSearchServiceCounters(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SearchServiceCounters DeserializeSearchServiceCounters(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -212,7 +212,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     knowledgeSourceCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

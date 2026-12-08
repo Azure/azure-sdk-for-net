@@ -18,7 +18,7 @@ namespace Azure.Communication.Messages
         /// <param name="status"> The aggregated template status. </param>
         /// <param name="kind"> The type discriminator describing a template type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownMessageTemplateItem(string name, string language, MessageTemplateStatus status, CommunicationMessagesChannel kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(name, language, status, kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownMessageTemplateItem(string name, string language, MessageTemplateStatus status, CommunicationMessagesChannel kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(name, language, status, (kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

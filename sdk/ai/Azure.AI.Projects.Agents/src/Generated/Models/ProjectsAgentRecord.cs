@@ -42,7 +42,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal ProjectsAgentRecord(string @object, string id, string name, AgentState state, AgentState configurationState, AgentStateSource? stateSource, AgentObjectVersions versions, AgentEndpointConfiguration agentEndpoint, DigitalWorkerType? digitalWorkerType, AgentIdentity instanceIdentity, AgentIdentity blueprint, AgentBlueprintReference blueprintReference, AgentCard agentCard, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Object = @object;
+            this.Object = @object;
             Id = id;
             Name = name;
             State = state;
@@ -77,7 +77,7 @@ namespace Azure.AI.Projects.Agents
         public AgentEndpointConfiguration AgentEndpoint { get; }
 
         /// <summary> (Preview) The type of digital worker (previously known as `autopilot`). If omitted, it is not a digital worker. </summary>
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         public DigitalWorkerType? DigitalWorkerType { get; }
 
         /// <summary> The instance identity of the agent. </summary>

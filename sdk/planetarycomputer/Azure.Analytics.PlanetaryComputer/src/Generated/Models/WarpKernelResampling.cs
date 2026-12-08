@@ -111,18 +111,18 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary> Converts a string to a <see cref="WarpKernelResampling"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator WarpKernelResampling?(string value) => value == null ? (WarpKernelResampling?)null : new WarpKernelResampling(value);
+        public static implicit operator WarpKernelResampling?(string value) => (value == null) ? ((WarpKernelResampling?)null) : new WarpKernelResampling(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is WarpKernelResampling other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is WarpKernelResampling other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(WarpKernelResampling other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

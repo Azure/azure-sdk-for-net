@@ -12,9 +12,9 @@ using Specs.Azure.ClientGenerator.Core.ExactName._Property;
 
 namespace Specs.Azure.ClientGenerator.Core.ExactName
 {
-    [ModelReaderWriterBuildable(typeof(EndpointConfig))]
-    [ModelReaderWriterBuildable(typeof(my_model))]
-    [ModelReaderWriterBuildable(typeof(ScopedModel))]
+    [ModelReaderWriterBuildableAttribute(typeof(EndpointConfig))]
+    [ModelReaderWriterBuildableAttribute(typeof(my_model))]
+    [ModelReaderWriterBuildableAttribute(typeof(ScopedModel))]
     public partial class SpecsAzureClientGeneratorCoreExactNameContext : ModelReaderWriterContext
     {
     }

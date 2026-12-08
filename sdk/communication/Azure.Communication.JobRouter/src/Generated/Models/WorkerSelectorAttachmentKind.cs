@@ -66,18 +66,18 @@ namespace Azure.Communication.JobRouter
 
         /// <summary> Converts a string to a <see cref="WorkerSelectorAttachmentKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator WorkerSelectorAttachmentKind?(string value) => value == null ? (WorkerSelectorAttachmentKind?)null : new WorkerSelectorAttachmentKind(value);
+        public static implicit operator WorkerSelectorAttachmentKind?(string value) => (value == null) ? ((WorkerSelectorAttachmentKind?)null) : new WorkerSelectorAttachmentKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is WorkerSelectorAttachmentKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is WorkerSelectorAttachmentKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(WorkerSelectorAttachmentKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

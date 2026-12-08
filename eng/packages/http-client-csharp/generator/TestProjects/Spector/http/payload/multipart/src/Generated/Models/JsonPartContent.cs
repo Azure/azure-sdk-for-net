@@ -14,21 +14,21 @@ namespace Payload.MultiPart
 {
     public partial class JsonPartContent
     {
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public JsonPartContent(Address address, string profileImagePath) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public JsonPartContent(Address address, Stream profileImage) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public JsonPartContent(Address address, BinaryData profileImage) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public JsonPartContent(Address address, FileBinaryContent profileImage) => throw null;
 
         public Address Address => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent ProfileImage => throw null;
     }
 }

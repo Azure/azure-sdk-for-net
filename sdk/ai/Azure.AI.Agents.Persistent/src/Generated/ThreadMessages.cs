@@ -71,9 +71,9 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNull(content, nameof(content));
 
-            CreateMessageContent spreadModel = new CreateMessageContent(role, content, attachments?.ToList() as IList<MessageAttachment> ?? new ChangeTrackingList<MessageAttachment>(), metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = CreateMessage(threadId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            CreateMessageContent spreadModel = new CreateMessageContent(role, content, (attachments?.ToList() as IList<MessageAttachment> ?? new ChangeTrackingList<MessageAttachment>()), (metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            Response result = this.CreateMessage(threadId, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PersistentThreadMessage)result), result);
         }
 
         /// <summary> Creates a new message on a specified thread. </summary>
@@ -101,9 +101,9 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNull(content, nameof(content));
 
-            CreateMessageContent spreadModel = new CreateMessageContent(role, content, attachments?.ToList() as IList<MessageAttachment> ?? new ChangeTrackingList<MessageAttachment>(), metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = await CreateMessageAsync(threadId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            CreateMessageContent spreadModel = new CreateMessageContent(role, content, (attachments?.ToList() as IList<MessageAttachment> ?? new ChangeTrackingList<MessageAttachment>()), (metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            Response result = await this.CreateMessageAsync(threadId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PersistentThreadMessage)result), result);
         }
 
         /// <summary>
@@ -130,7 +130,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
                 Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
-                using HttpMessage message = CreateGetMessageRequest(threadId, messageId, context);
+                using HttpMessage message = this.CreateGetMessageRequest(threadId, messageId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -164,7 +164,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
                 Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
-                using HttpMessage message = CreateGetMessageRequest(threadId, messageId, context);
+                using HttpMessage message = this.CreateGetMessageRequest(threadId, messageId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -186,8 +186,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
-            Response result = GetMessage(threadId, messageId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            Response result = this.GetMessage(threadId, messageId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PersistentThreadMessage)result), result);
         }
 
         /// <summary> Retrieves an existing message. </summary>
@@ -202,8 +202,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
-            Response result = await GetMessageAsync(threadId, messageId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            Response result = await this.GetMessageAsync(threadId, messageId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PersistentThreadMessage)result), result);
         }
 
         /// <summary>
@@ -232,7 +232,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateMessageRequest(threadId, messageId, content, context);
+                using HttpMessage message = this.CreateUpdateMessageRequest(threadId, messageId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -268,7 +268,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateMessageRequest(threadId, messageId, content, context);
+                using HttpMessage message = this.CreateUpdateMessageRequest(threadId, messageId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -291,9 +291,9 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
-            UpdateMessageContent spreadModel = new UpdateMessageContent(metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = UpdateMessage(threadId, messageId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            UpdateMessageContent spreadModel = new UpdateMessageContent((metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            Response result = this.UpdateMessage(threadId, messageId, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PersistentThreadMessage)result), result);
         }
 
         /// <summary> Modifies an existing message on an existing thread. </summary>
@@ -309,9 +309,9 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
-            UpdateMessageContent spreadModel = new UpdateMessageContent(metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = await UpdateMessageAsync(threadId, messageId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            UpdateMessageContent spreadModel = new UpdateMessageContent((metadata ?? new ChangeTrackingDictionary<string, string>()), default);
+            Response result = await this.UpdateMessageAsync(threadId, messageId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PersistentThreadMessage)result), result);
         }
 
         /// <summary>
@@ -333,7 +333,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteMessageRequest(threadId, messageId, context);
+                using HttpMessage message = this.CreateInternalDeleteMessageRequest(threadId, messageId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -362,7 +362,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteMessageRequest(threadId, messageId, context);
+                using HttpMessage message = this.CreateInternalDeleteMessageRequest(threadId, messageId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -379,8 +379,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<MessageDeletionStatus> InternalDeleteMessage(string threadId, string messageId, CancellationToken cancellationToken = default)
         {
-            Response result = InternalDeleteMessage(threadId, messageId, cancellationToken.ToRequestContext());
-            return Response.FromValue((MessageDeletionStatus)result, result);
+            Response result = this.InternalDeleteMessage(threadId, messageId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((MessageDeletionStatus)result), result);
         }
 
         /// <summary> Deletes an existing message on an existing thread. </summary>
@@ -390,8 +390,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<MessageDeletionStatus>> InternalDeleteMessageAsync(string threadId, string messageId, CancellationToken cancellationToken = default)
         {
-            Response result = await InternalDeleteMessageAsync(threadId, messageId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MessageDeletionStatus)result, result);
+            Response result = await this.InternalDeleteMessageAsync(threadId, messageId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((MessageDeletionStatus)result), result);
         }
     }
 }

@@ -23,23 +23,23 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/agents/", false);
             uri.AppendPath(agentName, true);
             uri.AppendPath("/endpoint/protocols/voice/conversations", false);
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (order != null)
+            if ((order != null))
             {
                 uri.AppendQuery("order", order, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("after", after, true);
             }
-            if (before != null)
+            if ((before != null))
             {
                 uri.AppendQuery("before", before, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -58,7 +58,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath(agentName, true);
             uri.AppendPath("/endpoint/protocols/voice/conversations/", false);
             uri.AppendPath(conversationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -77,7 +77,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath(agentName, true);
             uri.AppendPath("/endpoint/protocols/voice/conversations/", false);
             uri.AppendPath(conversationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -96,23 +96,23 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/endpoint/protocols/voice/conversations/", false);
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/responses", false);
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (order != null)
+            if ((order != null))
             {
                 uri.AppendQuery("order", order, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("after", after, true);
             }
-            if (before != null)
+            if ((before != null))
             {
                 uri.AppendQuery("before", before, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -133,7 +133,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/responses/", false);
             uri.AppendPath(responseId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -155,23 +155,23 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/responses/", false);
             uri.AppendPath(responseId, true);
             uri.AppendPath("/items", false);
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (order != null)
+            if ((order != null))
             {
                 uri.AppendQuery("order", order, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("after", after, true);
             }
-            if (before != null)
+            if ((before != null))
             {
                 uri.AppendQuery("before", before, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -191,23 +191,23 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/endpoint/protocols/voice/conversations/", false);
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/items", false);
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (order != null)
+            if ((order != null))
             {
                 uri.AppendQuery("order", order, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("after", after, true);
             }
-            if (before != null)
+            if ((before != null))
             {
                 uri.AppendQuery("before", before, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -228,7 +228,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -250,7 +250,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/audio", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -272,7 +272,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/audio/content", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -294,7 +294,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/audio/generated", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -316,7 +316,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
             uri.AppendPath("/audio/generated/content", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -336,7 +336,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/endpoint/protocols/voice/conversations/", false);
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/audio", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -356,7 +356,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/endpoint/protocols/voice/conversations/", false);
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/audio/content", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

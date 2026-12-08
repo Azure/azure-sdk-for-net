@@ -10,7 +10,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Recurrence based trigger. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class RecurrenceTrigger : ScheduleTrigger
     {
         /// <summary> Initializes a new instance of <see cref="RecurrenceTrigger"/>. </summary>

@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Additional fields that a voice-agent session may include in service outputs. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct VoiceAgentSessionIncludeOption : IEquatable<VoiceAgentSessionIncludeOption>
     {
         private readonly string _value;
@@ -52,18 +52,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentSessionIncludeOption"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentSessionIncludeOption?(string value) => value == null ? (VoiceAgentSessionIncludeOption?)null : new VoiceAgentSessionIncludeOption(value);
+        public static implicit operator VoiceAgentSessionIncludeOption?(string value) => (value == null) ? ((VoiceAgentSessionIncludeOption?)null) : new VoiceAgentSessionIncludeOption(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VoiceAgentSessionIncludeOption other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VoiceAgentSessionIncludeOption other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VoiceAgentSessionIncludeOption other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

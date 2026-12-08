@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Data.SchemaRegistry
 {
     /// <summary> Extension methods to add <see cref="SchemaRegistryClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class SchemaRegistryClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="SchemaRegistryClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

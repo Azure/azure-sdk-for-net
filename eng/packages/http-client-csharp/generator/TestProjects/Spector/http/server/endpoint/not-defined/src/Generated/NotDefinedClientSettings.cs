@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Server.Endpoint.NotDefined
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class NotDefinedClientSettings : ClientSettings
     {
         public Uri Endpoint

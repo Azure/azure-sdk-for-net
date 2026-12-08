@@ -34,7 +34,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         internal DeletedStateStore(string id, string @object, string name, bool deleted, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Name = name;
             Deleted = deleted;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

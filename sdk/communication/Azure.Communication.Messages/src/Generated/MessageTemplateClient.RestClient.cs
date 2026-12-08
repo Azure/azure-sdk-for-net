@@ -25,11 +25,11 @@ namespace Azure.Communication.Messages
             uri.AppendPath("/messages/channels/", false);
             uri.AppendPath(channelId.ToString(), true);
             uri.AppendPath("/templates", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxpagesize != null)
+            if ((maxpagesize != null))
             {
                 uri.AppendQuery("maxPageSize", TypeFormatters.ConvertToString(maxpagesize), true);
             }
@@ -52,7 +52,7 @@ namespace Azure.Communication.Messages
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }

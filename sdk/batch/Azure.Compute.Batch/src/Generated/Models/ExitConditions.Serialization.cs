@@ -19,13 +19,13 @@ namespace Azure.Compute.Batch
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ExitConditions PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExitConditions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExitConditions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeExitConditions(document.RootElement, options);
+                        return ExitConditions.DeserializeExitConditions(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ExitConditions)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Compute.Batch
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExitConditions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExitConditions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Compute.Batch
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ExitConditions>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ExitConditions>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExitConditions IPersistableModel<ExitConditions>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ExitConditions IPersistableModel<ExitConditions>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ExitConditions>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Compute.Batch
         void IJsonModel<ExitConditions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.Compute.Batch
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExitConditions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExitConditions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ExitConditions)} does not support writing '{format}' format.");
             }
@@ -79,7 +79,7 @@ namespace Azure.Compute.Batch
                 writer.WriteStartArray();
                 foreach (ExitCodeMapping item in ExitCodes)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ExitCodeMapping>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -89,26 +89,26 @@ namespace Azure.Compute.Batch
                 writer.WriteStartArray();
                 foreach (ExitCodeRangeMapping item in ExitCodeRanges)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ExitCodeRangeMapping>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(PreProcessingError))
             {
                 writer.WritePropertyName("preProcessingError"u8);
-                writer.WriteObjectValue(PreProcessingError, options);
+                writer.WriteObjectValue<ExitOptions>(PreProcessingError, options);
             }
             if (Optional.IsDefined(FileUploadError))
             {
                 writer.WritePropertyName("fileUploadError"u8);
-                writer.WriteObjectValue(FileUploadError, options);
+                writer.WriteObjectValue<ExitOptions>(FileUploadError, options);
             }
             if (Optional.IsDefined(DefaultExitOptions))
             {
                 writer.WritePropertyName("default"u8);
-                writer.WriteObjectValue(DefaultExitOptions, options);
+                writer.WriteObjectValue<ExitOptions>(DefaultExitOptions, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -127,26 +127,26 @@ namespace Azure.Compute.Batch
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExitConditions IJsonModel<ExitConditions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ExitConditions IJsonModel<ExitConditions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ExitConditions JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExitConditions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExitConditions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ExitConditions)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeExitConditions(document.RootElement, options);
+            return ExitConditions.DeserializeExitConditions(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ExitConditions DeserializeExitConditions(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -160,7 +160,7 @@ namespace Azure.Compute.Batch
             {
                 if (prop.NameEquals("exitCodes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -174,7 +174,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("exitCodeRanges"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -188,7 +188,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("preProcessingError"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -197,7 +197,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("fileUploadError"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -206,21 +206,21 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("default"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     defaultExitOptions = ExitOptions.DeserializeExitOptions(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new ExitConditions(
-                exitCodes ?? new ChangeTrackingList<ExitCodeMapping>(),
-                exitCodeRanges ?? new ChangeTrackingList<ExitCodeRangeMapping>(),
+                (exitCodes ?? new ChangeTrackingList<ExitCodeMapping>()),
+                (exitCodeRanges ?? new ChangeTrackingList<ExitCodeRangeMapping>()),
                 preProcessingError,
                 fileUploadError,
                 defaultExitOptions,

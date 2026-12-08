@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.Language.Text.Authoring
 {
     /// <summary> Extension methods to add <see cref="TextAnalysisAuthoringClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class TextAnalysisAuthoringClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="TextAnalysisAuthoringClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

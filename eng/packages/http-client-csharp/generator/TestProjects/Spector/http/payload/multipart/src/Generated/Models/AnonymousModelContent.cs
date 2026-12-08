@@ -14,19 +14,19 @@ namespace Payload.MultiPart._FormData
 {
     public partial class AnonymousModelContent
     {
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public AnonymousModelContent(string profileImagePath) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public AnonymousModelContent(Stream profileImage) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public AnonymousModelContent(BinaryData profileImage) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public AnonymousModelContent(FileBinaryContent profileImage) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent ProfileImage => throw null;
     }
 }

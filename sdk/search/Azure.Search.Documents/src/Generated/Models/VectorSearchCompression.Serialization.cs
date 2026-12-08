@@ -16,7 +16,7 @@ namespace Azure.Search.Documents.Indexes.Models
     /// Contains configuration options specific to the compression method used during indexing or querying.
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="BinaryQuantizationCompression"/> and <see cref="ScalarQuantizationCompression"/>.
     /// </summary>
-    [PersistableModelProxy(typeof(UnknownVectorSearchCompression))]
+    [PersistableModelProxyAttribute(typeof(UnknownVectorSearchCompression))]
     public abstract partial class VectorSearchCompression : IJsonModel<VectorSearchCompression>
     {
         /// <summary> Initializes a new instance of <see cref="VectorSearchCompression"/> for deserialization. </summary>
@@ -28,13 +28,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual VectorSearchCompression PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VectorSearchCompression>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VectorSearchCompression>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeVectorSearchCompression(document.RootElement, options);
+                        return VectorSearchCompression.DeserializeVectorSearchCompression(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(VectorSearchCompression)} does not support reading '{options.Format}' format.");
@@ -44,7 +44,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VectorSearchCompression>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VectorSearchCompression>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -55,11 +55,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<VectorSearchCompression>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<VectorSearchCompression>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VectorSearchCompression IPersistableModel<VectorSearchCompression>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        VectorSearchCompression IPersistableModel<VectorSearchCompression>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<VectorSearchCompression>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -69,7 +69,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<VectorSearchCompression>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -77,8 +77,8 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VectorSearchCompression>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VectorSearchCompression>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VectorSearchCompression)} does not support writing '{format}' format.");
             }
@@ -86,10 +86,10 @@ namespace Azure.Search.Documents.Indexes.Models
             writer.WriteStringValue(CompressionName);
             if (Optional.IsDefined(RescoringOptions, _rescoringOptionsIsDefined))
             {
-                if (RescoringOptions != null)
+                if ((RescoringOptions != null))
                 {
                     writer.WritePropertyName("rescoringOptions"u8);
-                    writer.WriteObjectValue(RescoringOptions, options);
+                    writer.WriteObjectValue<RescoringOptions>(RescoringOptions, options);
                 }
                 else
                 {
@@ -98,7 +98,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(TruncationDimension, _truncationDimensionIsDefined))
             {
-                if (TruncationDimension != null)
+                if ((TruncationDimension != null))
                 {
                     writer.WritePropertyName("truncationDimension"u8);
                     writer.WriteNumberValue(TruncationDimension.Value);
@@ -110,7 +110,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             writer.WritePropertyName("kind"u8);
             writer.WriteStringValue(Kind.ToString());
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -129,26 +129,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VectorSearchCompression IJsonModel<VectorSearchCompression>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        VectorSearchCompression IJsonModel<VectorSearchCompression>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual VectorSearchCompression JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VectorSearchCompression>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VectorSearchCompression>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VectorSearchCompression)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeVectorSearchCompression(document.RootElement, options);
+            return VectorSearchCompression.DeserializeVectorSearchCompression(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static VectorSearchCompression DeserializeVectorSearchCompression(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }

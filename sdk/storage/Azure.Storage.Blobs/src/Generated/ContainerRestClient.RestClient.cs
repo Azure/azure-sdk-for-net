@@ -29,7 +29,7 @@ namespace Azure.Storage.Blobs
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -37,23 +37,23 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (metadata != null && !(metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary && changeTrackingDictionary.IsUndefined))
+            if (((metadata != null) && !((metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary) && changeTrackingDictionary.IsUndefined)))
             {
                 request.Headers.Add("x-ms-meta-", metadata);
             }
-            if (access != null)
+            if ((access != null))
             {
                 request.Headers.SetValue("x-ms-blob-public-access", access);
             }
-            if (defaultEncryptionScope != null)
+            if ((defaultEncryptionScope != null))
             {
                 request.Headers.SetValue("x-ms-default-encryption-scope", defaultEncryptionScope);
             }
-            if (preventEncryptionScopeOverride != null)
+            if ((preventEncryptionScopeOverride != null))
             {
                 request.Headers.SetValue("x-ms-deny-encryption-scope-override", TypeFormatters.ConvertToString(preventEncryptionScopeOverride));
             }
@@ -65,7 +65,7 @@ namespace Azure.Storage.Blobs
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -73,11 +73,11 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (leaseId != null)
+            if ((leaseId != null))
             {
                 request.Headers.SetValue("x-ms-lease-id", leaseId);
             }
@@ -89,7 +89,7 @@ namespace Azure.Storage.Blobs
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -97,15 +97,15 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (leaseId != null)
+            if ((leaseId != null))
             {
                 request.Headers.SetValue("x-ms-lease-id", leaseId);
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -118,7 +118,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "metadata", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -126,19 +126,19 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (leaseId != null)
+            if ((leaseId != null))
             {
                 request.Headers.SetValue("x-ms-lease-id", leaseId);
             }
-            if (metadata != null && !(metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary && changeTrackingDictionary.IsUndefined))
+            if (((metadata != null) && !((metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary) && changeTrackingDictionary.IsUndefined)))
             {
                 request.Headers.Add("x-ms-meta-", metadata);
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -151,7 +151,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "acl", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -159,11 +159,11 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (leaseId != null)
+            if ((leaseId != null))
             {
                 request.Headers.SetValue("x-ms-lease-id", leaseId);
             }
@@ -177,7 +177,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "acl", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -185,23 +185,23 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/xml");
             }
-            if (leaseId != null)
+            if ((leaseId != null))
             {
                 request.Headers.SetValue("x-ms-lease-id", leaseId);
             }
-            if (access != null)
+            if ((access != null))
             {
                 request.Headers.SetValue("x-ms-blob-public-access", access);
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -215,7 +215,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "undelete", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -223,15 +223,15 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (deletedContainerName != null)
+            if ((deletedContainerName != null))
             {
                 request.Headers.SetValue("x-ms-deleted-container-name", deletedContainerName);
             }
-            if (deletedContainerVersion != null)
+            if ((deletedContainerVersion != null))
             {
                 request.Headers.SetValue("x-ms-deleted-container-version", deletedContainerVersion);
             }
@@ -244,7 +244,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "rename", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -252,12 +252,12 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
             request.Headers.SetValue("x-ms-source-container-name", sourceContainerName);
-            if (sourceLeaseId != null)
+            if ((sourceLeaseId != null))
             {
                 request.Headers.SetValue("x-ms-source-lease-id", sourceLeaseId);
             }
@@ -270,7 +270,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "session", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -279,7 +279,7 @@ namespace Azure.Storage.Blobs
             request.Uri = uri;
             request.Method = RequestMethod.Post;
             request.Headers.SetValue("Content-Type", "application/xml");
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -294,7 +294,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "batch", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -303,7 +303,7 @@ namespace Azure.Storage.Blobs
             request.Uri = uri;
             request.Method = RequestMethod.Post;
             request.Headers.SetValue("Content-Type", contentType);
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -319,20 +319,20 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "blobs", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
             uri.AppendQuery("where", filterExpression, true);
-            if (marker != null)
+            if ((marker != null))
             {
                 uri.AppendQuery("marker", marker, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
-            if (include != null && !(include is ChangeTrackingList<FilterBlobsIncludeItem> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((include != null) && !((include is ChangeTrackingList<FilterBlobsIncludeItem> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("include", include, ",", escape: true);
             }
@@ -340,7 +340,7 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -354,7 +354,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "lease", true);
             uri.AppendQuery("restype", "container", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -362,16 +362,16 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
             request.Headers.SetValue("x-ms-lease-duration", TypeFormatters.ConvertToString(duration));
-            if (proposedLeaseId != null)
+            if ((proposedLeaseId != null))
             {
                 request.Headers.SetValue("x-ms-proposed-lease-id", proposedLeaseId);
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -385,7 +385,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "lease", true);
             uri.AppendQuery("restype", "container", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -393,12 +393,12 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
             request.Headers.SetValue("x-ms-lease-id", leaseId);
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -412,7 +412,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "lease", true);
             uri.AppendQuery("restype", "container", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -420,12 +420,12 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
             request.Headers.SetValue("x-ms-lease-id", leaseId);
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -439,7 +439,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "lease", true);
             uri.AppendQuery("restype", "container", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -447,15 +447,15 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
-            if (breakPeriod != null)
+            if ((breakPeriod != null))
             {
                 request.Headers.SetValue("x-ms-lease-break-period", TypeFormatters.ConvertToString(breakPeriod));
             }
@@ -469,7 +469,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "lease", true);
             uri.AppendQuery("restype", "container", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -477,13 +477,13 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
             request.Headers.SetValue("x-ms-lease-id", leaseId);
             request.Headers.SetValue("x-ms-proposed-lease-id", proposedLeaseId);
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -497,27 +497,27 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "list", true);
-            if (prefix != null)
+            if ((prefix != null))
             {
                 uri.AppendQuery("prefix", prefix, true);
             }
-            if (marker != null)
+            if ((marker != null))
             {
                 uri.AppendQuery("marker", marker, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
-            if (include != null && !(include is ChangeTrackingList<ListBlobsIncludeItem> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((include != null) && !((include is ChangeTrackingList<ListBlobsIncludeItem> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("include", include, ",", escape: true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
-            if (startFrom != null)
+            if ((startFrom != null))
             {
                 uri.AppendQuery("startFrom", startFrom, true);
             }
@@ -525,7 +525,7 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -539,31 +539,31 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "list", true);
-            if (prefix != null)
+            if ((prefix != null))
             {
                 uri.AppendQuery("prefix", prefix, true);
             }
-            if (marker != null)
+            if ((marker != null))
             {
                 uri.AppendQuery("marker", marker, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
-            if (include != null && !(include is ChangeTrackingList<ListBlobsIncludeItem> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((include != null) && !((include is ChangeTrackingList<ListBlobsIncludeItem> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("include", include, ",", escape: true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
-            if (startFrom != null)
+            if ((startFrom != null))
             {
                 uri.AppendQuery("startFrom", startFrom, true);
             }
-            if (endBefore != null)
+            if ((endBefore != null))
             {
                 uri.AppendQuery("endBefore", endBefore, true);
             }
@@ -571,7 +571,7 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -585,7 +585,7 @@ namespace Azure.Storage.Blobs
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "account", true);
             uri.AppendQuery("comp", "properties", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -593,7 +593,7 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }

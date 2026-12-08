@@ -18,7 +18,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="truncationDimension"> The number of dimensions to truncate the vectors to. Truncating the vectors reduces the size of the vectors and the amount of data that needs to be transferred during search. This can save storage cost and improve search performance at the expense of recall. It should be only used for embeddings trained with Matryoshka Representation Learning (MRL) such as OpenAI text-embedding-3-large (small). The default value is null, which means no truncation. </param>
         /// <param name="kind"> Type of VectorSearchCompression. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownVectorSearchCompression(string compressionName, RescoringOptions rescoringOptions, int? truncationDimension, VectorSearchCompressionKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(compressionName, rescoringOptions, truncationDimension, kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownVectorSearchCompression(string compressionName, RescoringOptions rescoringOptions, int? truncationDimension, VectorSearchCompressionKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(compressionName, rescoringOptions, truncationDimension, (kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

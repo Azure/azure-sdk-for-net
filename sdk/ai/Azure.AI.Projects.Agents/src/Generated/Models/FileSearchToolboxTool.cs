@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="rankingOptions"> Ranking options for search. </param>
         /// <param name="filters"></param>
         /// <param name="vectorStoreIds"> The IDs of the vector stores to search. </param>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         internal FileSearchToolboxTool(ToolboxToolType @type, string name, string description, IDictionary<string, ToolConfig> toolConfigs, IDictionary<string, BinaryData> additionalBinaryDataProperties, long? maxResultCount, FileSearchToolRankingOptions rankingOptions, BinaryData filters, IList<string> vectorStoreIds) : base(@type, name, description, toolConfigs, additionalBinaryDataProperties)
         {
             MaxResultCount = maxResultCount;
@@ -50,7 +50,7 @@ namespace Azure.AI.Projects.Agents
         public long? MaxResultCount { get; set; }
 
         /// <summary> Ranking options for search. </summary>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         public FileSearchToolRankingOptions RankingOptions { get; set; }
 
         /// <summary>

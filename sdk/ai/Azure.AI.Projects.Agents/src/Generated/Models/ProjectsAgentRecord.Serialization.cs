@@ -22,13 +22,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ProjectsAgentRecord PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProjectsAgentRecord>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ProjectsAgentRecord>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeProjectsAgentRecord(document.RootElement, options);
+                        return ProjectsAgentRecord.DeserializeProjectsAgentRecord(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ProjectsAgentRecord)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProjectsAgentRecord>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ProjectsAgentRecord>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -49,11 +49,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ProjectsAgentRecord>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ProjectsAgentRecord>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ProjectsAgentRecord IPersistableModel<ProjectsAgentRecord>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ProjectsAgentRecord IPersistableModel<ProjectsAgentRecord>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ProjectsAgentRecord>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Agents
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeProjectsAgentRecord(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return ProjectsAgentRecord.DeserializeProjectsAgentRecord(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -71,7 +71,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<ProjectsAgentRecord>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -79,65 +79,65 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProjectsAgentRecord>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ProjectsAgentRecord>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ProjectsAgentRecord)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("object"u8);
-            writer.WriteStringValue(Object);
+            writer.WriteStringValue(this.Object);
             writer.WritePropertyName("id"u8);
             writer.WriteStringValue(Id);
             writer.WritePropertyName("name"u8);
             writer.WriteStringValue(Name);
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("state"u8);
                 writer.WriteStringValue(State.ToString());
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("configuration_state"u8);
                 writer.WriteStringValue(ConfigurationState.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(StateSource))
+            if (((options.Format != "W") && Optional.IsDefined(StateSource)))
             {
                 writer.WritePropertyName("state_source"u8);
                 writer.WriteStringValue(StateSource.Value.ToString());
             }
             writer.WritePropertyName("versions"u8);
-            writer.WriteObjectValue(Versions, options);
+            writer.WriteObjectValue<AgentObjectVersions>(Versions, options);
             if (Optional.IsDefined(AgentEndpoint))
             {
                 writer.WritePropertyName("agent_endpoint"u8);
-                writer.WriteObjectValue(AgentEndpoint, options);
+                writer.WriteObjectValue<AgentEndpointConfiguration>(AgentEndpoint, options);
             }
             if (Optional.IsDefined(DigitalWorkerType))
             {
                 writer.WritePropertyName("digital_worker_type"u8);
                 writer.WriteStringValue(DigitalWorkerType.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(InstanceIdentity))
+            if (((options.Format != "W") && Optional.IsDefined(InstanceIdentity)))
             {
                 writer.WritePropertyName("instance_identity"u8);
-                writer.WriteObjectValue(InstanceIdentity, options);
+                writer.WriteObjectValue<AgentIdentity>(InstanceIdentity, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(Blueprint))
+            if (((options.Format != "W") && Optional.IsDefined(Blueprint)))
             {
                 writer.WritePropertyName("blueprint"u8);
-                writer.WriteObjectValue(Blueprint, options);
+                writer.WriteObjectValue<AgentIdentity>(Blueprint, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(BlueprintReference))
+            if (((options.Format != "W") && Optional.IsDefined(BlueprintReference)))
             {
                 writer.WritePropertyName("blueprint_reference"u8);
-                writer.WriteObjectValue(BlueprintReference, options);
+                writer.WriteObjectValue<AgentBlueprintReference>(BlueprintReference, options);
             }
             if (Optional.IsDefined(AgentCard))
             {
                 writer.WritePropertyName("agent_card"u8);
-                writer.WriteObjectValue(AgentCard, options);
+                writer.WriteObjectValue<AgentCard>(AgentCard, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -156,26 +156,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ProjectsAgentRecord IJsonModel<ProjectsAgentRecord>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ProjectsAgentRecord IJsonModel<ProjectsAgentRecord>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ProjectsAgentRecord JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProjectsAgentRecord>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ProjectsAgentRecord>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ProjectsAgentRecord)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeProjectsAgentRecord(document.RootElement, options);
+            return ProjectsAgentRecord.DeserializeProjectsAgentRecord(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ProjectsAgentRecord DeserializeProjectsAgentRecord(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -222,7 +222,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("state_source"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -236,7 +236,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("agent_endpoint"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -245,7 +245,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("digital_worker_type"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -254,7 +254,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("instance_identity"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -263,7 +263,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("blueprint"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -272,7 +272,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("blueprint_reference"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -281,14 +281,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("agent_card"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     agentCard = AgentCard.DeserializeAgentCard(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

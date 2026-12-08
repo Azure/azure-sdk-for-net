@@ -21,13 +21,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ProjectsAgentDefinition PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HostedAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<HostedAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeHostedAgentDefinition(document.RootElement, options);
+                        return HostedAgentDefinition.DeserializeHostedAgentDefinition(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(HostedAgentDefinition)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HostedAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<HostedAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<HostedAgentDefinition>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<HostedAgentDefinition>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        HostedAgentDefinition IPersistableModel<HostedAgentDefinition>.Create(BinaryData data, ModelReaderWriterOptions options) => (HostedAgentDefinition)PersistableModelCreateCore(data, options);
+        HostedAgentDefinition IPersistableModel<HostedAgentDefinition>.Create(BinaryData data, ModelReaderWriterOptions options) => ((HostedAgentDefinition)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<HostedAgentDefinition>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,7 +62,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<HostedAgentDefinition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -70,8 +70,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HostedAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<HostedAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(HostedAgentDefinition)} does not support writing '{format}' format.");
             }
@@ -87,7 +87,7 @@ namespace Azure.AI.Projects.Agents
                 foreach (var item in EnvironmentVariables)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -99,7 +99,7 @@ namespace Azure.AI.Projects.Agents
             if (Optional.IsDefined(ContainerConfiguration))
             {
                 writer.WritePropertyName("container_configuration"u8);
-                writer.WriteObjectValue(ContainerConfiguration, options);
+                writer.WriteObjectValue<ContainerConfiguration>(ContainerConfiguration, options);
             }
             if (Optional.IsCollectionDefined(Versions))
             {
@@ -107,24 +107,24 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (ProtocolVersionRecord item in Versions)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ProtocolVersionRecord>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(CodeConfiguration))
             {
                 writer.WritePropertyName("code_configuration"u8);
-                writer.WriteObjectValue(CodeConfiguration, options);
+                writer.WriteObjectValue<CodeConfiguration>(CodeConfiguration, options);
             }
             if (Optional.IsDefined(TelemetryConfig))
             {
                 writer.WritePropertyName("telemetry_config"u8);
-                writer.WriteObjectValue(TelemetryConfig, options);
+                writer.WriteObjectValue<TelemetryConfiguration>(TelemetryConfig, options);
             }
             if (Optional.IsDefined(SessionConfiguration))
             {
                 writer.WritePropertyName("session_configuration"u8);
-                writer.WriteObjectValue(SessionConfiguration, options);
+                writer.WriteObjectValue<SessionConfiguration>(SessionConfiguration, options);
             }
             if (Optional.IsDefined(EnableMemorySnapshot))
             {
@@ -135,26 +135,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        HostedAgentDefinition IJsonModel<HostedAgentDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (HostedAgentDefinition)JsonModelCreateCore(ref reader, options);
+        HostedAgentDefinition IJsonModel<HostedAgentDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((HostedAgentDefinition)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ProjectsAgentDefinition JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HostedAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<HostedAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(HostedAgentDefinition)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeHostedAgentDefinition(document.RootElement, options);
+            return HostedAgentDefinition.DeserializeHostedAgentDefinition(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static HostedAgentDefinition DeserializeHostedAgentDefinition(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -179,11 +179,11 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("rai_config"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
-                    contentFilterConfiguration = ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
+                    contentFilterConfiguration = Agents.ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("cpu"u8))
@@ -198,14 +198,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("environment_variables"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -219,7 +219,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("container_configuration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -228,7 +228,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("protocol_versions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -242,7 +242,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("code_configuration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -251,7 +251,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("telemetry_config"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -260,7 +260,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("session_configuration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -269,14 +269,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("enable_memory_snapshot"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     enableMemorySnapshot = prop.Value.GetBoolean();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -287,9 +287,9 @@ namespace Azure.AI.Projects.Agents
                 additionalBinaryDataProperties,
                 cpu,
                 memory,
-                environmentVariables ?? new ChangeTrackingDictionary<string, string>(),
+                (environmentVariables ?? new ChangeTrackingDictionary<string, string>()),
                 containerConfiguration,
-                versions ?? new ChangeTrackingList<ProtocolVersionRecord>(),
+                (versions ?? new ChangeTrackingList<ProtocolVersionRecord>()),
                 codeConfiguration,
                 telemetryConfig,
                 sessionConfiguration,

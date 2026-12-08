@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Compute.Batch
 {
     /// <summary> Extension methods to add <see cref="BatchClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class BatchClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="BatchClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

@@ -21,13 +21,13 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EvaluationTarget PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureAIAgentTarget>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureAIAgentTarget>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAzureAIAgentTarget(document.RootElement, options);
+                        return AzureAIAgentTarget.DeserializeAzureAIAgentTarget(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AzureAIAgentTarget)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureAIAgentTarget>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureAIAgentTarget>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Projects.Evaluation
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AzureAIAgentTarget>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AzureAIAgentTarget>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AzureAIAgentTarget IPersistableModel<AzureAIAgentTarget>.Create(BinaryData data, ModelReaderWriterOptions options) => (AzureAIAgentTarget)PersistableModelCreateCore(data, options);
+        AzureAIAgentTarget IPersistableModel<AzureAIAgentTarget>.Create(BinaryData data, ModelReaderWriterOptions options) => ((AzureAIAgentTarget)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AzureAIAgentTarget>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,7 +62,7 @@ namespace Azure.AI.Projects.Evaluation
         void IJsonModel<AzureAIAgentTarget>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -70,8 +70,8 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureAIAgentTarget>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureAIAgentTarget>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AzureAIAgentTarget)} does not support writing '{format}' format.");
             }
@@ -89,7 +89,7 @@ namespace Azure.AI.Projects.Evaluation
                 writer.WriteStartArray();
                 foreach (ToolDescription item in ToolDescriptions)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ToolDescription>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -99,12 +99,12 @@ namespace Azure.AI.Projects.Evaluation
                 writer.WriteStartArray();
                 foreach (ResponseTool item in Tools)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
                     }
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ResponseTool>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -112,26 +112,26 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AzureAIAgentTarget IJsonModel<AzureAIAgentTarget>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (AzureAIAgentTarget)JsonModelCreateCore(ref reader, options);
+        AzureAIAgentTarget IJsonModel<AzureAIAgentTarget>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((AzureAIAgentTarget)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EvaluationTarget JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureAIAgentTarget>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureAIAgentTarget>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AzureAIAgentTarget)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAzureAIAgentTarget(document.RootElement, options);
+            return AzureAIAgentTarget.DeserializeAzureAIAgentTarget(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AzureAIAgentTarget DeserializeAzureAIAgentTarget(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -160,7 +160,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("tool_descriptions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -177,7 +177,7 @@ namespace Azure.AI.Projects.Evaluation
                     DeserializeToolsValue(prop, ref tools);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -187,8 +187,8 @@ namespace Azure.AI.Projects.Evaluation
                 additionalBinaryDataProperties,
                 name,
                 version,
-                toolDescriptions ?? new ChangeTrackingList<ToolDescription>(),
-                tools ?? new ChangeTrackingList<ResponseTool>());
+                (toolDescriptions ?? new ChangeTrackingList<ToolDescription>()),
+                (tools ?? new ChangeTrackingList<ResponseTool>()));
         }
     }
 }

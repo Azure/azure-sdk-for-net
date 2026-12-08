@@ -19,13 +19,13 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SubjectAlternativeNamesProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SubjectAlternativeNamesProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SubjectAlternativeNamesProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSubjectAlternativeNamesProperties(document.RootElement, options);
+                        return SubjectAlternativeNamesProperties.DeserializeSubjectAlternativeNamesProperties(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SubjectAlternativeNamesProperties)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SubjectAlternativeNamesProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SubjectAlternativeNamesProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Security.KeyVault.Certificates.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SubjectAlternativeNamesProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SubjectAlternativeNamesProperties>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SubjectAlternativeNamesProperties IPersistableModel<SubjectAlternativeNamesProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SubjectAlternativeNamesProperties IPersistableModel<SubjectAlternativeNamesProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SubjectAlternativeNamesProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
         void IJsonModel<SubjectAlternativeNamesProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SubjectAlternativeNamesProperties>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SubjectAlternativeNamesProperties>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SubjectAlternativeNamesProperties)} does not support writing '{format}' format.");
             }
@@ -79,7 +79,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 writer.WriteStartArray();
                 foreach (string item in Emails)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -94,7 +94,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 writer.WriteStartArray();
                 foreach (string item in DnsNames)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -109,7 +109,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 writer.WriteStartArray();
                 foreach (string item in Upns)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -124,7 +124,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 writer.WriteStartArray();
                 foreach (string item in Uris)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -139,7 +139,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 writer.WriteStartArray();
                 foreach (string item in IPAddresses)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -148,7 +148,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -167,26 +167,26 @@ namespace Azure.Security.KeyVault.Certificates.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SubjectAlternativeNamesProperties IJsonModel<SubjectAlternativeNamesProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SubjectAlternativeNamesProperties IJsonModel<SubjectAlternativeNamesProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SubjectAlternativeNamesProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SubjectAlternativeNamesProperties>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SubjectAlternativeNamesProperties>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SubjectAlternativeNamesProperties)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSubjectAlternativeNamesProperties(document.RootElement, options);
+            return SubjectAlternativeNamesProperties.DeserializeSubjectAlternativeNamesProperties(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SubjectAlternativeNamesProperties DeserializeSubjectAlternativeNamesProperties(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -200,14 +200,14 @@ namespace Azure.Security.KeyVault.Certificates.Models
             {
                 if (prop.NameEquals("emails"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -221,14 +221,14 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 if (prop.NameEquals("dns_names"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -242,14 +242,14 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 if (prop.NameEquals("upns"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -263,14 +263,14 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 if (prop.NameEquals("uris"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -284,14 +284,14 @@ namespace Azure.Security.KeyVault.Certificates.Models
                 }
                 if (prop.NameEquals("ipAddresses"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -303,17 +303,17 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     ipAddresses = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new SubjectAlternativeNamesProperties(
-                emails ?? new ChangeTrackingList<string>(),
-                dnsNames ?? new ChangeTrackingList<string>(),
-                upns ?? new ChangeTrackingList<string>(),
-                uris ?? new ChangeTrackingList<string>(),
-                ipAddresses ?? new ChangeTrackingList<string>(),
+                (emails ?? new ChangeTrackingList<string>()),
+                (dnsNames ?? new ChangeTrackingList<string>()),
+                (upns ?? new ChangeTrackingList<string>()),
+                (uris ?? new ChangeTrackingList<string>()),
+                (ipAddresses ?? new ChangeTrackingList<string>()),
                 additionalBinaryDataProperties);
         }
     }

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace _Type.Model.Inheritance.SingleDiscriminator
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class SingleDiscriminatorClientSettings : ClientSettings
     {
         public Uri Endpoint

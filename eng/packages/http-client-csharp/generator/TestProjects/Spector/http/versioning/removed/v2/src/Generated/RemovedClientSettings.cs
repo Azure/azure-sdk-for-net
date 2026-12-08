@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Versioning.Removed
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class RemovedClientSettings : ClientSettings
     {
         public Uri Endpoint

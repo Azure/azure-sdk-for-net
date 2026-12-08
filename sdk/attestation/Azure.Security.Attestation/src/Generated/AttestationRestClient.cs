@@ -62,7 +62,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestOpenEnclaveRequest(content, context);
+                using HttpMessage message = this.CreateAttestOpenEnclaveRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -91,7 +91,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestOpenEnclaveRequest(content, context);
+                using HttpMessage message = this.CreateAttestOpenEnclaveRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -132,8 +132,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = AttestOpenEnclave(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = this.AttestOpenEnclave(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AttestationResponse)result), result);
         }
 
         /// <summary>
@@ -167,8 +167,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = await AttestOpenEnclaveAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = await this.AttestOpenEnclaveAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AttestationResponse)result), result);
         }
 
         /// <summary>
@@ -190,7 +190,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestSgxEnclaveRequest(content, context);
+                using HttpMessage message = this.CreateAttestSgxEnclaveRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -219,7 +219,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestSgxEnclaveRequest(content, context);
+                using HttpMessage message = this.CreateAttestSgxEnclaveRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -260,8 +260,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = AttestSgxEnclave(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = this.AttestSgxEnclave(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AttestationResponse)result), result);
         }
 
         /// <summary>
@@ -295,8 +295,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = await AttestSgxEnclaveAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = await this.AttestSgxEnclaveAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AttestationResponse)result), result);
         }
 
         /// <summary>
@@ -318,7 +318,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestAzureGuestRequest(content, context);
+                using HttpMessage message = this.CreateAttestAzureGuestRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -347,7 +347,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestAzureGuestRequest(content, context);
+                using HttpMessage message = this.CreateAttestAzureGuestRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -370,8 +370,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<SealedAttestationResult> AttestAzureGuest(string attestationInfo = default, CancellationToken cancellationToken = default)
         {
             AttestAzureGuestContent spreadModel = new AttestAzureGuestContent(attestationInfo, default);
-            Response result = AttestAzureGuest(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((SealedAttestationResult)result, result);
+            Response result = this.AttestAzureGuest(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SealedAttestationResult)result), result);
         }
 
         /// <summary>
@@ -387,8 +387,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<SealedAttestationResult>> AttestAzureGuestAsync(string attestationInfo = default, CancellationToken cancellationToken = default)
         {
             AttestAzureGuestContent spreadModel = new AttestAzureGuestContent(attestationInfo, default);
-            Response result = await AttestAzureGuestAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SealedAttestationResult)result, result);
+            Response result = await this.AttestAzureGuestAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SealedAttestationResult)result), result);
         }
 
         /// <summary>
@@ -411,7 +411,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestTpmRequest(content, context);
+                using HttpMessage message = this.CreateAttestTpmRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -441,7 +441,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestTpmRequest(content, context);
+                using HttpMessage message = this.CreateAttestTpmRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -462,8 +462,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<TpmAttestationResponse> AttestTpm(BinaryData data = default, CancellationToken cancellationToken = default)
         {
             AttestTpmContent spreadModel = new AttestTpmContent(data, default);
-            Response result = AttestTpm(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((TpmAttestationResponse)result, result);
+            Response result = this.AttestTpm(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TpmAttestationResponse)result), result);
         }
 
         /// <summary>
@@ -477,8 +477,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<TpmAttestationResponse>> AttestTpmAsync(BinaryData data = default, CancellationToken cancellationToken = default)
         {
             AttestTpmContent spreadModel = new AttestTpmContent(data, default);
-            Response result = await AttestTpmAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TpmAttestationResponse)result, result);
+            Response result = await this.AttestTpmAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TpmAttestationResponse)result), result);
         }
 
         /// <summary>
@@ -500,7 +500,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestSevSnpVmRequest(content, context);
+                using HttpMessage message = this.CreateAttestSevSnpVmRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -529,7 +529,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestSevSnpVmRequest(content, context);
+                using HttpMessage message = this.CreateAttestSevSnpVmRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -571,8 +571,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = AttestSevSnpVm(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = this.AttestSevSnpVm(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AttestationResponse)result), result);
         }
 
         /// <summary>
@@ -607,8 +607,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = await AttestSevSnpVmAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = await this.AttestSevSnpVmAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AttestationResponse)result), result);
         }
 
         /// <summary>
@@ -630,7 +630,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestTdxVmRequest(content, context);
+                using HttpMessage message = this.CreateAttestTdxVmRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -659,7 +659,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAttestTdxVmRequest(content, context);
+                using HttpMessage message = this.CreateAttestTdxVmRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -689,8 +689,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<AttestationResponse> AttestTdxVm(BinaryData quote = default, RuntimeData runtimeData = default, InitTimeData initTimeData = default, string nonce = default, CancellationToken cancellationToken = default)
         {
             AttestTdxVmContent spreadModel = new AttestTdxVmContent(quote, runtimeData, initTimeData, nonce, default);
-            Response result = AttestTdxVm(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = this.AttestTdxVm(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AttestationResponse)result), result);
         }
 
         /// <summary>
@@ -713,8 +713,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<AttestationResponse>> AttestTdxVmAsync(BinaryData quote = default, RuntimeData runtimeData = default, InitTimeData initTimeData = default, string nonce = default, CancellationToken cancellationToken = default)
         {
             AttestTdxVmContent spreadModel = new AttestTdxVmContent(quote, runtimeData, initTimeData, nonce, default);
-            Response result = await AttestTdxVmAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = await this.AttestTdxVmAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AttestationResponse)result), result);
         }
     }
 }

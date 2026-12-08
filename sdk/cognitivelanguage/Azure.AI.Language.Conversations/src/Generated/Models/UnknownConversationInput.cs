@@ -18,7 +18,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="modality"> modality. </param>
         /// <param name="domain"> domain. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownConversationInput(string id, string language, InputModality modality, ConversationDomain? domain, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, language, modality != default ? modality : "unknown", domain, additionalBinaryDataProperties)
+        internal UnknownConversationInput(string id, string language, InputModality modality, ConversationDomain? domain, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, language, (modality != default) ? modality : "unknown", domain, additionalBinaryDataProperties)
         {
         }
     }

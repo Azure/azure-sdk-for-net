@@ -18,19 +18,19 @@ namespace Azure.Data.SchemaRegistry
 
         /// <summary> Initializes a new instance of SchemaRegistryClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal SchemaRegistryClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2023-07-01";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Configures logging for the client options. </summary>

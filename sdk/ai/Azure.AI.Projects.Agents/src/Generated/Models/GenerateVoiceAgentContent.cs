@@ -14,7 +14,7 @@ namespace Azure.AI.Projects.Agents
     /// The generated `instructions` and audio/voice settings are stored as separate fields on the resulting agent
     /// definition, so the caller can edit or override any of them afterward via standard agent versioning.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class GenerateVoiceAgentContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

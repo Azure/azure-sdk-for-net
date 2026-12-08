@@ -17,7 +17,7 @@ namespace Azure.Data.AI
         /// <param name="promptTokens"> The number of input tokens. </param>
         /// <param name="totalTokens"> The total number of tokens. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownEmbeddingUsage(EmbeddingUsageKind kind, long? promptTokens, long? totalTokens, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", promptTokens, totalTokens, additionalBinaryDataProperties)
+        internal UnknownEmbeddingUsage(EmbeddingUsageKind kind, long? promptTokens, long? totalTokens, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", promptTokens, totalTokens, additionalBinaryDataProperties)
         {
         }
     }

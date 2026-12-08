@@ -19,7 +19,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="filePath"> The file path for the file file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="filePath"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="filePath"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public BusinessMetadataOptions(string filePath)
         {
             Argument.AssertNotNullOrEmpty(filePath, nameof(filePath));
@@ -30,7 +30,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Initializes a new instance of <see cref="BusinessMetadataOptions"/>. </summary>
         /// <param name="file"> The content for the file file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="file"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public BusinessMetadataOptions(Stream @file)
         {
             Argument.AssertNotNull(@file, nameof(@file));
@@ -41,7 +41,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Initializes a new instance of <see cref="BusinessMetadataOptions"/>. </summary>
         /// <param name="file"> The content for the file file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="file"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public BusinessMetadataOptions(BinaryData @file)
         {
             Argument.AssertNotNull(@file, nameof(@file));
@@ -52,7 +52,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Initializes a new instance of <see cref="BusinessMetadataOptions"/>. </summary>
         /// <param name="file"> InputStream of file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="file"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public BusinessMetadataOptions(FileBinaryContent @file)
         {
             Argument.AssertNotNull(@file, nameof(@file));
@@ -61,7 +61,7 @@ namespace Azure.Analytics.Purview.DataMap
         }
 
         /// <summary> InputStream of file. </summary>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent File { get; }
     }
 }

@@ -62,7 +62,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateVectorStoreFileRequest(vectorStoreId, content, context);
+                using HttpMessage message = this.CreateCreateVectorStoreFileRequest(vectorStoreId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -91,7 +91,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateVectorStoreFileRequest(vectorStoreId, content, context);
+                using HttpMessage message = this.CreateCreateVectorStoreFileRequest(vectorStoreId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -111,8 +111,8 @@ namespace Azure.AI.Agents.Persistent
         public virtual Response<VectorStoreFile> CreateVectorStoreFile(string vectorStoreId, string fileId = default, VectorStoreDataSource dataSource = default, VectorStoreChunkingStrategy chunkingStrategy = default, CancellationToken cancellationToken = default)
         {
             CreateVectorStoreFileContent spreadModel = new CreateVectorStoreFileContent(fileId, dataSource, chunkingStrategy, default);
-            Response result = CreateVectorStoreFile(vectorStoreId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((VectorStoreFile)result, result);
+            Response result = this.CreateVectorStoreFile(vectorStoreId, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((VectorStoreFile)result), result);
         }
 
         /// <summary> Create a vector store file by attaching a file to a vector store. </summary>
@@ -125,8 +125,8 @@ namespace Azure.AI.Agents.Persistent
         public virtual async Task<Response<VectorStoreFile>> CreateVectorStoreFileAsync(string vectorStoreId, string fileId = default, VectorStoreDataSource dataSource = default, VectorStoreChunkingStrategy chunkingStrategy = default, CancellationToken cancellationToken = default)
         {
             CreateVectorStoreFileContent spreadModel = new CreateVectorStoreFileContent(fileId, dataSource, chunkingStrategy, default);
-            Response result = await CreateVectorStoreFileAsync(vectorStoreId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((VectorStoreFile)result, result);
+            Response result = await this.CreateVectorStoreFileAsync(vectorStoreId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((VectorStoreFile)result), result);
         }
 
         /// <summary>
@@ -148,7 +148,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetVectorStoreFileRequest(vectorStoreId, fileId, context);
+                using HttpMessage message = this.CreateGetVectorStoreFileRequest(vectorStoreId, fileId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -177,7 +177,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetVectorStoreFileRequest(vectorStoreId, fileId, context);
+                using HttpMessage message = this.CreateGetVectorStoreFileRequest(vectorStoreId, fileId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -194,8 +194,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<VectorStoreFile> GetVectorStoreFile(string vectorStoreId, string fileId, CancellationToken cancellationToken = default)
         {
-            Response result = GetVectorStoreFile(vectorStoreId, fileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((VectorStoreFile)result, result);
+            Response result = this.GetVectorStoreFile(vectorStoreId, fileId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((VectorStoreFile)result), result);
         }
 
         /// <summary> Retrieves a vector store file. </summary>
@@ -205,8 +205,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<VectorStoreFile>> GetVectorStoreFileAsync(string vectorStoreId, string fileId, CancellationToken cancellationToken = default)
         {
-            Response result = await GetVectorStoreFileAsync(vectorStoreId, fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((VectorStoreFile)result, result);
+            Response result = await this.GetVectorStoreFileAsync(vectorStoreId, fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((VectorStoreFile)result), result);
         }
 
         /// <summary>
@@ -228,7 +228,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteVectorStoreFileRequest(vectorStoreId, fileId, context);
+                using HttpMessage message = this.CreateInternalDeleteVectorStoreFileRequest(vectorStoreId, fileId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -257,7 +257,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteVectorStoreFileRequest(vectorStoreId, fileId, context);
+                using HttpMessage message = this.CreateInternalDeleteVectorStoreFileRequest(vectorStoreId, fileId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -274,8 +274,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<InternalVectorStoreFileDeletionStatus> InternalDeleteVectorStoreFile(string vectorStoreId, string fileId, CancellationToken cancellationToken = default)
         {
-            Response result = InternalDeleteVectorStoreFile(vectorStoreId, fileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalVectorStoreFileDeletionStatus)result, result);
+            Response result = this.InternalDeleteVectorStoreFile(vectorStoreId, fileId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((InternalVectorStoreFileDeletionStatus)result), result);
         }
 
         /// <summary> Deletes a vector store file. This removes the file‐to‐store link (does not delete the file itself). </summary>
@@ -285,8 +285,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<InternalVectorStoreFileDeletionStatus>> InternalDeleteVectorStoreFileAsync(string vectorStoreId, string fileId, CancellationToken cancellationToken = default)
         {
-            Response result = await InternalDeleteVectorStoreFileAsync(vectorStoreId, fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalVectorStoreFileDeletionStatus)result, result);
+            Response result = await this.InternalDeleteVectorStoreFileAsync(vectorStoreId, fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((InternalVectorStoreFileDeletionStatus)result), result);
         }
     }
 }

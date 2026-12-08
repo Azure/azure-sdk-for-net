@@ -290,7 +290,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Business metadata to send to the service. </summary>
         /// <param name="file"> InputStream of file. </param>
         /// <returns> A new <see cref="DataMap.BusinessMetadataOptions"/> instance for mocking. </returns>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static BusinessMetadataOptions BusinessMetadataOptions(FileBinaryContent @file = default)
         {
             return new BusinessMetadataOptions(@file);

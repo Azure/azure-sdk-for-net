@@ -51,18 +51,18 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary> Converts a string to a <see cref="StacAssetUrlSigningMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator StacAssetUrlSigningMode?(string value) => value == null ? (StacAssetUrlSigningMode?)null : new StacAssetUrlSigningMode(value);
+        public static implicit operator StacAssetUrlSigningMode?(string value) => (value == null) ? ((StacAssetUrlSigningMode?)null) : new StacAssetUrlSigningMode(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is StacAssetUrlSigningMode other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is StacAssetUrlSigningMode other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(StacAssetUrlSigningMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

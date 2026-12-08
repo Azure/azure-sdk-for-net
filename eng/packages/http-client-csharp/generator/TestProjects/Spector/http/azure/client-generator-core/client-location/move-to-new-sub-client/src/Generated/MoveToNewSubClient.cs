@@ -19,8 +19,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientLocation._MoveToNewSubClient
 
         public MoveToNewSubClient(Uri endpoint, MoveToNewSubClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public MoveToNewSubClient(MoveToNewSubClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public MoveToNewSubClient(MoveToNewSubClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

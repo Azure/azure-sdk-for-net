@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Analytics.OnlineExperimentation
 {
     /// <summary> Extension methods to add <see cref="OnlineExperimentationClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class OnlineExperimentationClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="OnlineExperimentationClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type.Dictionary
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class DictionaryClientHostExtensions
     {
         public static IClientBuilder AddDictionaryClient(this IHostApplicationBuilder host, string sectionName) => throw null;

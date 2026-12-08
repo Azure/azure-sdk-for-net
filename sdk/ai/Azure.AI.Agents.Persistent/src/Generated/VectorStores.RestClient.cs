@@ -22,23 +22,23 @@ namespace Azure.AI.Agents.Persistent
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/vector_stores", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (order != null)
+            if ((order != null))
             {
                 uri.AppendQuery("order", order, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("after", after, true);
             }
-            if (before != null)
+            if ((before != null))
             {
                 uri.AppendQuery("before", before, true);
             }
@@ -55,7 +55,7 @@ namespace Azure.AI.Agents.Persistent
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/vector_stores", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -75,7 +75,7 @@ namespace Azure.AI.Agents.Persistent
             uri.Reset(_endpoint);
             uri.AppendPath("/vector_stores/", false);
             uri.AppendPath(vectorStoreId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -93,7 +93,7 @@ namespace Azure.AI.Agents.Persistent
             uri.Reset(_endpoint);
             uri.AppendPath("/vector_stores/", false);
             uri.AppendPath(vectorStoreId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -113,7 +113,7 @@ namespace Azure.AI.Agents.Persistent
             uri.Reset(_endpoint);
             uri.AppendPath("/vector_stores/", false);
             uri.AppendPath(vectorStoreId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

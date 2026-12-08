@@ -21,13 +21,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual InternalUpdateAgentRequest PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalUpdateAgentRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<InternalUpdateAgentRequest>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeInternalUpdateAgentRequest(document.RootElement, options);
+                        return InternalUpdateAgentRequest.DeserializeInternalUpdateAgentRequest(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(InternalUpdateAgentRequest)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalUpdateAgentRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<InternalUpdateAgentRequest>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<InternalUpdateAgentRequest>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<InternalUpdateAgentRequest>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        InternalUpdateAgentRequest IPersistableModel<InternalUpdateAgentRequest>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        InternalUpdateAgentRequest IPersistableModel<InternalUpdateAgentRequest>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<InternalUpdateAgentRequest>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="internalUpdateAgentRequest"> The <see cref="InternalUpdateAgentRequest"/> to serialize into <see cref="BinaryContent"/>. </param>
         public static implicit operator BinaryContent(InternalUpdateAgentRequest internalUpdateAgentRequest)
         {
-            if (internalUpdateAgentRequest == null)
+            if ((internalUpdateAgentRequest == null))
             {
                 return null;
             }
@@ -72,7 +72,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<InternalUpdateAgentRequest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -80,8 +80,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalUpdateAgentRequest>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<InternalUpdateAgentRequest>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(InternalUpdateAgentRequest)} does not support writing '{format}' format.");
             }
@@ -92,7 +92,7 @@ namespace Azure.AI.Projects.Agents
                 foreach (var item in Metadata)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -107,13 +107,13 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStringValue(Description);
             }
             writer.WritePropertyName("definition"u8);
-            writer.WriteObjectValue(Definition, options);
+            writer.WriteObjectValue<ProjectsAgentDefinition>(Definition, options);
             if (Optional.IsDefined(BlueprintReference))
             {
                 writer.WritePropertyName("blueprint_reference"u8);
-                writer.WriteObjectValue(BlueprintReference, options);
+                writer.WriteObjectValue<AgentBlueprintReference>(BlueprintReference, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -132,26 +132,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        InternalUpdateAgentRequest IJsonModel<InternalUpdateAgentRequest>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        InternalUpdateAgentRequest IJsonModel<InternalUpdateAgentRequest>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual InternalUpdateAgentRequest JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalUpdateAgentRequest>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<InternalUpdateAgentRequest>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(InternalUpdateAgentRequest)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeInternalUpdateAgentRequest(document.RootElement, options);
+            return InternalUpdateAgentRequest.DeserializeInternalUpdateAgentRequest(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static InternalUpdateAgentRequest DeserializeInternalUpdateAgentRequest(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -164,14 +164,14 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("metadata"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -195,19 +195,19 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("blueprint_reference"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     blueprintReference = AgentBlueprintReference.DeserializeAgentBlueprintReference(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new InternalUpdateAgentRequest(metadata ?? new ChangeTrackingDictionary<string, string>(), description, definition, blueprintReference, additionalBinaryDataProperties);
+            return new InternalUpdateAgentRequest((metadata ?? new ChangeTrackingDictionary<string, string>()), description, definition, blueprintReference, additionalBinaryDataProperties);
         }
     }
 }

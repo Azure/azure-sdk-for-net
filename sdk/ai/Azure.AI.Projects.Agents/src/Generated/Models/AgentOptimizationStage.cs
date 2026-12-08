@@ -53,18 +53,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationStage"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationStage?(string value) => value == null ? (AgentOptimizationStage?)null : new AgentOptimizationStage(value);
+        public static implicit operator AgentOptimizationStage?(string value) => (value == null) ? ((AgentOptimizationStage?)null) : new AgentOptimizationStage(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AgentOptimizationStage other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AgentOptimizationStage other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AgentOptimizationStage other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

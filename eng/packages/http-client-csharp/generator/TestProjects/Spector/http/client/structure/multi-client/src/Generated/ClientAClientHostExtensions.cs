@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Client.Structure.MultiClient
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ClientAClientHostExtensions
     {
         public static IClientBuilder AddClientAClient(this IHostApplicationBuilder host, string sectionName) => throw null;

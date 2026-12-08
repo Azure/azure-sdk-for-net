@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.Core.Lro.Rpc
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class RpcClientHostExtensions
     {
         public static IClientBuilder AddRpcClient(this IHostApplicationBuilder host, string sectionName) => throw null;

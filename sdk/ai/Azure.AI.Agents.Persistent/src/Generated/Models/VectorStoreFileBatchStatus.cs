@@ -61,18 +61,18 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> Converts a string to a <see cref="VectorStoreFileBatchStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VectorStoreFileBatchStatus?(string value) => value == null ? (VectorStoreFileBatchStatus?)null : new VectorStoreFileBatchStatus(value);
+        public static implicit operator VectorStoreFileBatchStatus?(string value) => (value == null) ? ((VectorStoreFileBatchStatus?)null) : new VectorStoreFileBatchStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VectorStoreFileBatchStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VectorStoreFileBatchStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VectorStoreFileBatchStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -25,13 +25,13 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnalyzeTextSubmitJobContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeTextSubmitJobContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeTextSubmitJobContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAnalyzeTextSubmitJobContent(document.RootElement, options);
+                        return AnalyzeTextSubmitJobContent.DeserializeAnalyzeTextSubmitJobContent(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AnalyzeTextSubmitJobContent)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeTextSubmitJobContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeTextSubmitJobContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.AI.Language.Text
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AnalyzeTextSubmitJobContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AnalyzeTextSubmitJobContent>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnalyzeTextSubmitJobContent IPersistableModel<AnalyzeTextSubmitJobContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AnalyzeTextSubmitJobContent IPersistableModel<AnalyzeTextSubmitJobContent>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AnalyzeTextSubmitJobContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -64,7 +64,7 @@ namespace Azure.AI.Language.Text
         /// <param name="analyzeTextSubmitJobContent"> The <see cref="AnalyzeTextSubmitJobContent"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(AnalyzeTextSubmitJobContent analyzeTextSubmitJobContent)
         {
-            if (analyzeTextSubmitJobContent == null)
+            if ((analyzeTextSubmitJobContent == null))
             {
                 return null;
             }
@@ -76,7 +76,7 @@ namespace Azure.AI.Language.Text
         void IJsonModel<AnalyzeTextSubmitJobContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -84,8 +84,8 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeTextSubmitJobContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeTextSubmitJobContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnalyzeTextSubmitJobContent)} does not support writing '{format}' format.");
             }
@@ -95,12 +95,12 @@ namespace Azure.AI.Language.Text
                 writer.WriteStringValue(DisplayName);
             }
             writer.WritePropertyName("analysisInput"u8);
-            writer.WriteObjectValue(TextInput, options);
+            writer.WriteObjectValue<MultiLanguageTextInput>(TextInput, options);
             writer.WritePropertyName("tasks"u8);
             writer.WriteStartArray();
             foreach (AnalyzeTextOperationAction item in Actions)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<AnalyzeTextOperationAction>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(DefaultLanguage))
@@ -113,7 +113,7 @@ namespace Azure.AI.Language.Text
                 writer.WritePropertyName("cancelAfter"u8);
                 writer.WriteNumberValue(CancelAfter.Value);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -132,26 +132,26 @@ namespace Azure.AI.Language.Text
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnalyzeTextSubmitJobContent IJsonModel<AnalyzeTextSubmitJobContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AnalyzeTextSubmitJobContent IJsonModel<AnalyzeTextSubmitJobContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnalyzeTextSubmitJobContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeTextSubmitJobContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeTextSubmitJobContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnalyzeTextSubmitJobContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAnalyzeTextSubmitJobContent(document.RootElement, options);
+            return AnalyzeTextSubmitJobContent.DeserializeAnalyzeTextSubmitJobContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AnalyzeTextSubmitJobContent DeserializeAnalyzeTextSubmitJobContent(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -190,14 +190,14 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("cancelAfter"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     cancelAfter = prop.Value.GetSingle();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -205,7 +205,7 @@ namespace Azure.AI.Language.Text
             return new AnalyzeTextSubmitJobContent(
                 displayName,
                 textInput,
-                actions ?? new ChangeTrackingList<AnalyzeTextOperationAction>(),
+                (actions ?? new ChangeTrackingList<AnalyzeTextOperationAction>()),
                 defaultLanguage,
                 cancelAfter,
                 additionalBinaryDataProperties);

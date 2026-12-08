@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Parameters.Basic
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class BasicClientSettings : ClientSettings
     {
         public Uri Endpoint

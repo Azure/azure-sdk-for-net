@@ -61,7 +61,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetRequest(attestationType, context);
+                using HttpMessage message = this.CreateGetRequest(attestationType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -89,7 +89,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetRequest(attestationType, context);
+                using HttpMessage message = this.CreateGetRequest(attestationType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -105,8 +105,8 @@ namespace Azure.Security.Attestation
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<PolicyResponse> Get(AttestationType attestationType, CancellationToken cancellationToken = default)
         {
-            Response result = Get(attestationType.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyResponse)result, result);
+            Response result = this.Get(attestationType.ToString(), cancellationToken.ToRequestContext());
+            return Response.FromValue(((PolicyResponse)result), result);
         }
 
         /// <summary> Retrieves the current policy for an attestation type. </summary>
@@ -115,8 +115,8 @@ namespace Azure.Security.Attestation
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<PolicyResponse>> GetAsync(AttestationType attestationType, CancellationToken cancellationToken = default)
         {
-            Response result = await GetAsync(attestationType.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyResponse)result, result);
+            Response result = await this.GetAsync(attestationType.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PolicyResponse)result), result);
         }
 
         /// <summary>
@@ -138,7 +138,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetRequest(attestationType, content, context);
+                using HttpMessage message = this.CreateSetRequest(attestationType, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -167,7 +167,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetRequest(attestationType, content, context);
+                using HttpMessage message = this.CreateSetRequest(attestationType, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -185,8 +185,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<PolicyResponse> Set(AttestationType attestationType, string newAttestationPolicy, CancellationToken cancellationToken = default)
         {
             using RequestContent content = RequestContent.Create(BinaryData.FromString(newAttestationPolicy));
-            Response result = Set(attestationType.ToString(), content, cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyResponse)result, result);
+            Response result = this.Set(attestationType.ToString(), content, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PolicyResponse)result), result);
         }
 
         /// <summary> Sets the policy for a given attestation type. </summary>
@@ -197,8 +197,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<PolicyResponse>> SetAsync(AttestationType attestationType, string newAttestationPolicy, CancellationToken cancellationToken = default)
         {
             using RequestContent content = RequestContent.Create(BinaryData.FromString(newAttestationPolicy));
-            Response result = await SetAsync(attestationType.ToString(), content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyResponse)result, result);
+            Response result = await this.SetAsync(attestationType.ToString(), content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PolicyResponse)result), result);
         }
 
         /// <summary>
@@ -221,7 +221,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateResetRequest(attestationType, content, context);
+                using HttpMessage message = this.CreateResetRequest(attestationType, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -251,7 +251,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateResetRequest(attestationType, content, context);
+                using HttpMessage message = this.CreateResetRequest(attestationType, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -272,8 +272,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<PolicyResponse> Reset(AttestationType attestationType, string policyJws, CancellationToken cancellationToken = default)
         {
             using RequestContent content = RequestContent.Create(BinaryData.FromString(policyJws));
-            Response result = Reset(attestationType.ToString(), content, cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyResponse)result, result);
+            Response result = this.Reset(attestationType.ToString(), content, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PolicyResponse)result), result);
         }
 
         /// <summary>
@@ -287,8 +287,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<PolicyResponse>> ResetAsync(AttestationType attestationType, string policyJws, CancellationToken cancellationToken = default)
         {
             using RequestContent content = RequestContent.Create(BinaryData.FromString(policyJws));
-            Response result = await ResetAsync(attestationType.ToString(), content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyResponse)result, result);
+            Response result = await this.ResetAsync(attestationType.ToString(), content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PolicyResponse)result), result);
         }
     }
 }

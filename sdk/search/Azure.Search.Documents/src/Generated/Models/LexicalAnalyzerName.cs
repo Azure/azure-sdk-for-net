@@ -507,18 +507,18 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a string to a <see cref="LexicalAnalyzerName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LexicalAnalyzerName?(string value) => value == null ? (LexicalAnalyzerName?)null : new LexicalAnalyzerName(value);
+        public static implicit operator LexicalAnalyzerName?(string value) => (value == null) ? ((LexicalAnalyzerName?)null) : new LexicalAnalyzerName(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is LexicalAnalyzerName other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is LexicalAnalyzerName other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(LexicalAnalyzerName other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

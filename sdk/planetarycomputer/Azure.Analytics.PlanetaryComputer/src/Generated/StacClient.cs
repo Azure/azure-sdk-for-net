@@ -75,7 +75,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateCreateCollectionAssetRequest(collectionId, content, contentType, context);
+                using HttpMessage message = this.CreateCreateCollectionAssetRequest(collectionId, content, contentType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -112,7 +112,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateCreateCollectionAssetRequest(collectionId, content, contentType, context);
+                using HttpMessage message = this.CreateCreateCollectionAssetRequest(collectionId, content, contentType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -132,7 +132,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="ArgumentNullException"> <paramref name="collectionId"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="collectionId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual Response<StacCollection> CreateCollectionAsset(string collectionId, StacAssetData body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
@@ -140,8 +140,8 @@ namespace Azure.Analytics.PlanetaryComputer
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Response result = CreateCollectionAsset(collectionId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCollection)result, result);
+            Response result = this.CreateCollectionAsset(collectionId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacCollection)result), result);
         }
 
         /// <summary>
@@ -154,7 +154,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="ArgumentNullException"> <paramref name="collectionId"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="collectionId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual async Task<Response<StacCollection>> CreateCollectionAssetAsync(string collectionId, StacAssetData body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
@@ -162,8 +162,8 @@ namespace Azure.Analytics.PlanetaryComputer
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Response result = await CreateCollectionAssetAsync(collectionId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCollection)result, result);
+            Response result = await this.CreateCollectionAssetAsync(collectionId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacCollection)result), result);
         }
 
         /// <summary>
@@ -194,7 +194,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateReplaceCollectionAssetRequest(collectionId, assetId, content, contentType, context);
+                using HttpMessage message = this.CreateReplaceCollectionAssetRequest(collectionId, assetId, content, contentType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -232,7 +232,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateReplaceCollectionAssetRequest(collectionId, assetId, content, contentType, context);
+                using HttpMessage message = this.CreateReplaceCollectionAssetRequest(collectionId, assetId, content, contentType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -250,7 +250,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="ArgumentNullException"> <paramref name="collectionId"/>, <paramref name="assetId"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="collectionId"/> or <paramref name="assetId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual Response<StacCollection> ReplaceCollectionAsset(string collectionId, string assetId, StacAssetData body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
@@ -259,8 +259,8 @@ namespace Azure.Analytics.PlanetaryComputer
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Response result = ReplaceCollectionAsset(collectionId, assetId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCollection)result, result);
+            Response result = this.ReplaceCollectionAsset(collectionId, assetId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacCollection)result), result);
         }
 
         /// <summary> Update an existing asset in a given collection. </summary>
@@ -271,7 +271,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="ArgumentNullException"> <paramref name="collectionId"/>, <paramref name="assetId"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="collectionId"/> or <paramref name="assetId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual async Task<Response<StacCollection>> ReplaceCollectionAssetAsync(string collectionId, string assetId, StacAssetData body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
@@ -280,8 +280,8 @@ namespace Azure.Analytics.PlanetaryComputer
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Response result = await ReplaceCollectionAssetAsync(collectionId, assetId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCollection)result, result);
+            Response result = await this.ReplaceCollectionAssetAsync(collectionId, assetId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacCollection)result), result);
         }
 
         /// <summary>
@@ -308,7 +308,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-                using HttpMessage message = CreateDeleteCollectionAssetRequest(collectionId, assetId, context);
+                using HttpMessage message = this.CreateDeleteCollectionAssetRequest(collectionId, assetId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -342,7 +342,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-                using HttpMessage message = CreateDeleteCollectionAssetRequest(collectionId, assetId, context);
+                using HttpMessage message = this.CreateDeleteCollectionAssetRequest(collectionId, assetId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -364,8 +364,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-            Response result = DeleteCollectionAsset(collectionId, assetId, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCollection)result, result);
+            Response result = this.DeleteCollectionAsset(collectionId, assetId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacCollection)result), result);
         }
 
         /// <summary> Delete an asset from a given collection. </summary>
@@ -380,8 +380,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
-            Response result = await DeleteCollectionAssetAsync(collectionId, assetId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCollection)result, result);
+            Response result = await this.DeleteCollectionAssetAsync(collectionId, assetId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacCollection)result), result);
         }
 
         /// <summary>
@@ -406,7 +406,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetCollectionConfigurationRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetCollectionConfigurationRequest(collectionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -438,7 +438,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetCollectionConfigurationRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetCollectionConfigurationRequest(collectionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -458,8 +458,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = GetCollectionConfiguration(collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserCollectionSettings)result, result);
+            Response result = this.GetCollectionConfiguration(collectionId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((UserCollectionSettings)result), result);
         }
 
         /// <summary> Get the complete user configuration for a given collection. </summary>
@@ -472,8 +472,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await GetCollectionConfigurationAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserCollectionSettings)result, result);
+            Response result = await this.GetCollectionConfigurationAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((UserCollectionSettings)result), result);
         }
 
         /// <summary>
@@ -500,7 +500,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddMosaicRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateAddMosaicRequest(collectionId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -534,7 +534,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddMosaicRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateAddMosaicRequest(collectionId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -556,8 +556,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = AddMosaic(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacMosaic)result, result);
+            Response result = this.AddMosaic(collectionId, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacMosaic)result), result);
         }
 
         /// <summary> Add a mosaic definition to a given collection. </summary>
@@ -572,8 +572,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await AddMosaicAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacMosaic)result, result);
+            Response result = await this.AddMosaicAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacMosaic)result), result);
         }
 
         /// <summary>
@@ -602,7 +602,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceMosaicRequest(collectionId, mosaicId, content, context);
+                using HttpMessage message = this.CreateReplaceMosaicRequest(collectionId, mosaicId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -638,7 +638,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceMosaicRequest(collectionId, mosaicId, content, context);
+                using HttpMessage message = this.CreateReplaceMosaicRequest(collectionId, mosaicId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -662,8 +662,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceMosaic(collectionId, mosaicId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacMosaic)result, result);
+            Response result = this.ReplaceMosaic(collectionId, mosaicId, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacMosaic)result), result);
         }
 
         /// <summary> Update a mosaic definition from a given collection. </summary>
@@ -680,8 +680,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceMosaicAsync(collectionId, mosaicId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacMosaic)result, result);
+            Response result = await this.ReplaceMosaicAsync(collectionId, mosaicId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacMosaic)result), result);
         }
 
         /// <summary>
@@ -708,7 +708,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
 
-                using HttpMessage message = CreateDeleteMosaicRequest(collectionId, mosaicId, context);
+                using HttpMessage message = this.CreateDeleteMosaicRequest(collectionId, mosaicId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -742,7 +742,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
 
-                using HttpMessage message = CreateDeleteMosaicRequest(collectionId, mosaicId, context);
+                using HttpMessage message = this.CreateDeleteMosaicRequest(collectionId, mosaicId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -764,7 +764,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
 
-            return DeleteMosaic(collectionId, mosaicId, cancellationToken.ToRequestContext());
+            return this.DeleteMosaic(collectionId, mosaicId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a mosaic definition from a given collection. </summary>
@@ -779,7 +779,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
 
-            return await DeleteMosaicAsync(collectionId, mosaicId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteMosaicAsync(collectionId, mosaicId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -806,7 +806,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
 
-                using HttpMessage message = CreateGetMosaicRequest(collectionId, mosaicId, context);
+                using HttpMessage message = this.CreateGetMosaicRequest(collectionId, mosaicId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -840,7 +840,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
 
-                using HttpMessage message = CreateGetMosaicRequest(collectionId, mosaicId, context);
+                using HttpMessage message = this.CreateGetMosaicRequest(collectionId, mosaicId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -862,8 +862,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
 
-            Response result = GetMosaic(collectionId, mosaicId, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacMosaic)result, result);
+            Response result = this.GetMosaic(collectionId, mosaicId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacMosaic)result), result);
         }
 
         /// <summary> Get a mosaic definition from a given collection. </summary>
@@ -878,8 +878,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
 
-            Response result = await GetMosaicAsync(collectionId, mosaicId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacMosaic)result, result);
+            Response result = await this.GetMosaicAsync(collectionId, mosaicId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacMosaic)result), result);
         }
 
         /// <summary>
@@ -904,7 +904,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetMosaicsRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetMosaicsRequest(collectionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -936,7 +936,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetMosaicsRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetMosaicsRequest(collectionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -956,7 +956,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = GetMosaics(collectionId, cancellationToken.ToRequestContext());
+            Response result = this.GetMosaics(collectionId, cancellationToken.ToRequestContext());
             List<StacMosaic> value = new List<StacMosaic>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -964,7 +964,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(StacMosaic.DeserializeStacMosaic(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<StacMosaic>)value, result);
+            return Response.FromValue(((IReadOnlyList<StacMosaic>)value), result);
         }
 
         /// <summary> Get the mosaic definitions for a given collection. </summary>
@@ -977,7 +977,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await GetMosaicsAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetMosaicsAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<StacMosaic> value = new List<StacMosaic>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -985,7 +985,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(StacMosaic.DeserializeStacMosaic(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<StacMosaic>)value, result);
+            return Response.FromValue(((IReadOnlyList<StacMosaic>)value), result);
         }
 
         /// <summary> Create a new collection in the GeoCatalog instance. </summary>
@@ -1002,7 +1002,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateCollectionRequest(content, context);
+                using HttpMessage message = this.CreateCreateCollectionRequest(content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "StacClient.CreateCollection", OperationFinalStateVia.Location, context, waitUntil);
             }
             catch (Exception e)
@@ -1026,7 +1026,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateCollectionRequest(content, context);
+                using HttpMessage message = this.CreateCreateCollectionRequest(content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "StacClient.CreateCollection", OperationFinalStateVia.Location, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1045,7 +1045,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return CreateCollection(waitUntil, body, cancellationToken.ToRequestContext());
+            return this.CreateCollection(waitUntil, body, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Create a new collection in the GeoCatalog instance. </summary>
@@ -1057,7 +1057,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return await CreateCollectionAsync(waitUntil, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateCollectionAsync(waitUntil, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1084,7 +1084,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceCollectionRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateReplaceCollectionRequest(collectionId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1118,7 +1118,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceCollectionRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateReplaceCollectionRequest(collectionId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1140,8 +1140,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceCollection(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCollection)result, result);
+            Response result = this.ReplaceCollection(collectionId, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacCollection)result), result);
         }
 
         /// <summary> Replace an existing collection in the GeoCatalog instance. </summary>
@@ -1156,8 +1156,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceCollectionAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCollection)result, result);
+            Response result = await this.ReplaceCollectionAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacCollection)result), result);
         }
 
         /// <summary> Delete a collection in the GeoCatalog instance. </summary>
@@ -1175,7 +1175,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateDeleteCollectionRequest(collectionId, context);
+                using HttpMessage message = this.CreateDeleteCollectionRequest(collectionId, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "StacClient.DeleteCollection", OperationFinalStateVia.Location, context, waitUntil);
             }
             catch (Exception e)
@@ -1200,7 +1200,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateDeleteCollectionRequest(collectionId, context);
+                using HttpMessage message = this.CreateDeleteCollectionRequest(collectionId, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "StacClient.DeleteCollection", OperationFinalStateVia.Location, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1220,7 +1220,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return DeleteCollection(waitUntil, collectionId, cancellationToken.ToRequestContext());
+            return this.DeleteCollection(waitUntil, collectionId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a collection in the GeoCatalog instance. </summary>
@@ -1233,7 +1233,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            return await DeleteCollectionAsync(waitUntil, collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteCollectionAsync(waitUntil, collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1260,7 +1260,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetCollectionRequest(collectionId, sign, durationInMinutes, context);
+                using HttpMessage message = this.CreateGetCollectionRequest(collectionId, sign, durationInMinutes, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1294,7 +1294,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetCollectionRequest(collectionId, sign, durationInMinutes, context);
+                using HttpMessage message = this.CreateGetCollectionRequest(collectionId, sign, durationInMinutes, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1316,8 +1316,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = GetCollection(collectionId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCollection)result, result);
+            Response result = this.GetCollection(collectionId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacCollection)result), result);
         }
 
         /// <summary> Get a collection in the GeoCatalog instance. </summary>
@@ -1332,8 +1332,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await GetCollectionAsync(collectionId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCollection)result, result);
+            Response result = await this.GetCollectionAsync(collectionId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacCollection)result), result);
         }
 
         /// <summary>
@@ -1355,7 +1355,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionsRequest(sign, durationInMinutes, context);
+                using HttpMessage message = this.CreateGetCollectionsRequest(sign, durationInMinutes, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1384,7 +1384,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionsRequest(sign, durationInMinutes, context);
+                using HttpMessage message = this.CreateGetCollectionsRequest(sign, durationInMinutes, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1401,8 +1401,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<StacCatalogCollections> GetCollections(StacAssetUrlSigningMode? sign = default, int? durationInMinutes = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetCollections(sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCatalogCollections)result, result);
+            Response result = this.GetCollections(sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacCatalogCollections)result), result);
         }
 
         /// <summary> List all collections in the GeoCatalog instance. </summary>
@@ -1412,8 +1412,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<StacCatalogCollections>> GetCollectionsAsync(StacAssetUrlSigningMode? sign = default, int? durationInMinutes = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetCollectionsAsync(sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCatalogCollections)result, result);
+            Response result = await this.GetCollectionsAsync(sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacCatalogCollections)result), result);
         }
 
         /// <summary>
@@ -1438,7 +1438,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetPartitionTypeRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetPartitionTypeRequest(collectionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1470,7 +1470,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetPartitionTypeRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetPartitionTypeRequest(collectionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1490,8 +1490,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = GetPartitionType(collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PartitionKind)result, result);
+            Response result = this.GetPartitionType(collectionId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PartitionKind)result), result);
         }
 
         /// <summary> Get the partitiontype for a GeoCatalog Collection. </summary>
@@ -1504,8 +1504,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await GetPartitionTypeAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PartitionKind)result, result);
+            Response result = await this.GetPartitionTypeAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PartitionKind)result), result);
         }
 
         /// <summary>
@@ -1536,7 +1536,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplacePartitionTypeRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateReplacePartitionTypeRequest(collectionId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1574,7 +1574,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplacePartitionTypeRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateReplacePartitionTypeRequest(collectionId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1602,7 +1602,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return ReplacePartitionType(collectionId, body, cancellationToken.ToRequestContext());
+            return this.ReplacePartitionType(collectionId, body, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1623,7 +1623,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await ReplacePartitionTypeAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReplacePartitionTypeAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1650,7 +1650,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRenderOptionRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateCreateRenderOptionRequest(collectionId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1684,7 +1684,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRenderOptionRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateCreateRenderOptionRequest(collectionId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1706,8 +1706,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateRenderOption(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((RenderConfiguration)result, result);
+            Response result = this.CreateRenderOption(collectionId, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RenderConfiguration)result), result);
         }
 
         /// <summary> Add a render option for a given collection. </summary>
@@ -1722,8 +1722,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateRenderOptionAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RenderConfiguration)result, result);
+            Response result = await this.CreateRenderOptionAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RenderConfiguration)result), result);
         }
 
         /// <summary>
@@ -1752,7 +1752,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceRenderOptionRequest(collectionId, renderOptionId, content, context);
+                using HttpMessage message = this.CreateReplaceRenderOptionRequest(collectionId, renderOptionId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1788,7 +1788,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceRenderOptionRequest(collectionId, renderOptionId, content, context);
+                using HttpMessage message = this.CreateReplaceRenderOptionRequest(collectionId, renderOptionId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1812,8 +1812,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceRenderOption(collectionId, renderOptionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((RenderConfiguration)result, result);
+            Response result = this.ReplaceRenderOption(collectionId, renderOptionId, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RenderConfiguration)result), result);
         }
 
         /// <summary> Update a render option for a given collection. </summary>
@@ -1830,8 +1830,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceRenderOptionAsync(collectionId, renderOptionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RenderConfiguration)result, result);
+            Response result = await this.ReplaceRenderOptionAsync(collectionId, renderOptionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RenderConfiguration)result), result);
         }
 
         /// <summary>
@@ -1858,7 +1858,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
 
-                using HttpMessage message = CreateDeleteRenderOptionRequest(collectionId, renderOptionId, context);
+                using HttpMessage message = this.CreateDeleteRenderOptionRequest(collectionId, renderOptionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1892,7 +1892,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
 
-                using HttpMessage message = CreateDeleteRenderOptionRequest(collectionId, renderOptionId, context);
+                using HttpMessage message = this.CreateDeleteRenderOptionRequest(collectionId, renderOptionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1914,7 +1914,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
 
-            return DeleteRenderOption(collectionId, renderOptionId, cancellationToken.ToRequestContext());
+            return this.DeleteRenderOption(collectionId, renderOptionId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a render option for a given collection. </summary>
@@ -1929,7 +1929,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
 
-            return await DeleteRenderOptionAsync(collectionId, renderOptionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteRenderOptionAsync(collectionId, renderOptionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1956,7 +1956,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
 
-                using HttpMessage message = CreateGetRenderOptionRequest(collectionId, renderOptionId, context);
+                using HttpMessage message = this.CreateGetRenderOptionRequest(collectionId, renderOptionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1990,7 +1990,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
 
-                using HttpMessage message = CreateGetRenderOptionRequest(collectionId, renderOptionId, context);
+                using HttpMessage message = this.CreateGetRenderOptionRequest(collectionId, renderOptionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2012,8 +2012,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
 
-            Response result = GetRenderOption(collectionId, renderOptionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RenderConfiguration)result, result);
+            Response result = this.GetRenderOption(collectionId, renderOptionId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RenderConfiguration)result), result);
         }
 
         /// <summary> Get a render option for a given collection. </summary>
@@ -2028,8 +2028,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
 
-            Response result = await GetRenderOptionAsync(collectionId, renderOptionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RenderConfiguration)result, result);
+            Response result = await this.GetRenderOptionAsync(collectionId, renderOptionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RenderConfiguration)result), result);
         }
 
         /// <summary>
@@ -2054,7 +2054,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetRenderOptionsRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetRenderOptionsRequest(collectionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2086,7 +2086,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetRenderOptionsRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetRenderOptionsRequest(collectionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2106,7 +2106,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = GetRenderOptions(collectionId, cancellationToken.ToRequestContext());
+            Response result = this.GetRenderOptions(collectionId, cancellationToken.ToRequestContext());
             List<RenderConfiguration> value = new List<RenderConfiguration>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -2114,7 +2114,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(RenderConfiguration.DeserializeRenderConfiguration(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<RenderConfiguration>)value, result);
+            return Response.FromValue(((IReadOnlyList<RenderConfiguration>)value), result);
         }
 
         /// <summary> Get all render options for a given collection. </summary>
@@ -2127,7 +2127,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await GetRenderOptionsAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetRenderOptionsAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<RenderConfiguration> value = new List<RenderConfiguration>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -2135,7 +2135,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(RenderConfiguration.DeserializeRenderConfiguration(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<RenderConfiguration>)value, result);
+            return Response.FromValue(((IReadOnlyList<RenderConfiguration>)value), result);
         }
 
         /// <summary>
@@ -2159,7 +2159,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionThumbnailRequest(options.CollectionId, context);
+                using HttpMessage message = this.CreateGetCollectionThumbnailRequest(options.CollectionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2190,7 +2190,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionThumbnailRequest(options.CollectionId, context);
+                using HttpMessage message = this.CreateGetCollectionThumbnailRequest(options.CollectionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2222,7 +2222,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetTileSettingsRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetTileSettingsRequest(collectionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2254,7 +2254,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetTileSettingsRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetTileSettingsRequest(collectionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2274,8 +2274,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = GetTileSettings(collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSettings)result, result);
+            Response result = this.GetTileSettings(collectionId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileSettings)result), result);
         }
 
         /// <summary> Get the tile settings for a given collection. </summary>
@@ -2288,8 +2288,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await GetTileSettingsAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSettings)result, result);
+            Response result = await this.GetTileSettingsAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileSettings)result), result);
         }
 
         /// <summary>
@@ -2316,7 +2316,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceTileSettingsRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateReplaceTileSettingsRequest(collectionId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2350,7 +2350,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceTileSettingsRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateReplaceTileSettingsRequest(collectionId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2372,8 +2372,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceTileSettings(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSettings)result, result);
+            Response result = this.ReplaceTileSettings(collectionId, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileSettings)result), result);
         }
 
         /// <summary> Update the tile settings for a given collection. </summary>
@@ -2388,8 +2388,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceTileSettingsAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSettings)result, result);
+            Response result = await this.ReplaceTileSettingsAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileSettings)result), result);
         }
 
         /// <summary>
@@ -2409,7 +2409,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetConformanceClassesRequest(context);
+                using HttpMessage message = this.CreateGetConformanceClassesRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2436,7 +2436,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetConformanceClassesRequest(context);
+                using HttpMessage message = this.CreateGetConformanceClassesRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2451,8 +2451,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<StacConformanceClasses> GetConformanceClasses(CancellationToken cancellationToken = default)
         {
-            Response result = GetConformanceClasses(cancellationToken.ToRequestContext());
-            return Response.FromValue((StacConformanceClasses)result, result);
+            Response result = this.GetConformanceClasses(cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacConformanceClasses)result), result);
         }
 
         /// <summary> Returns the STAC conformance classes. </summary>
@@ -2460,8 +2460,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<StacConformanceClasses>> GetConformanceClassesAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetConformanceClassesAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacConformanceClasses)result, result);
+            Response result = await this.GetConformanceClassesAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacConformanceClasses)result), result);
         }
 
         /// <summary>
@@ -2481,7 +2481,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetLandingPageRequest(context);
+                using HttpMessage message = this.CreateGetLandingPageRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2508,7 +2508,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetLandingPageRequest(context);
+                using HttpMessage message = this.CreateGetLandingPageRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2523,8 +2523,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<StacLandingPage> GetLandingPage(CancellationToken cancellationToken = default)
         {
-            Response result = GetLandingPage(cancellationToken.ToRequestContext());
-            return Response.FromValue((StacLandingPage)result, result);
+            Response result = this.GetLandingPage(cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacLandingPage)result), result);
         }
 
         /// <summary> Return the STAC landing page. </summary>
@@ -2532,8 +2532,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<StacLandingPage>> GetLandingPageAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetLandingPageAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacLandingPage)result, result);
+            Response result = await this.GetLandingPageAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacLandingPage)result), result);
         }
 
         /// <summary> Create a new STAC item or a set of items in a collection. </summary>
@@ -2553,7 +2553,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateItemRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateCreateItemRequest(collectionId, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "StacClient.CreateItem", OperationFinalStateVia.Location, context, waitUntil);
             }
             catch (Exception e)
@@ -2580,7 +2580,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateItemRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateCreateItemRequest(collectionId, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "StacClient.CreateItem", OperationFinalStateVia.Location, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2611,7 +2611,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return CreateItem(waitUntil, collectionId, body, cancellationToken.ToRequestContext());
+            return this.CreateItem(waitUntil, collectionId, body, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Create a new STAC item or a set of items in a collection. </summary>
@@ -2635,7 +2635,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await CreateItemAsync(waitUntil, collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateItemAsync(waitUntil, collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Replace a STAC item in a collection. </summary>
@@ -2657,7 +2657,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceItemRequest(collectionId, itemId, content, context);
+                using HttpMessage message = this.CreateReplaceItemRequest(collectionId, itemId, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "StacClient.ReplaceItem", OperationFinalStateVia.Location, context, waitUntil);
             }
             catch (Exception e)
@@ -2686,7 +2686,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceItemRequest(collectionId, itemId, content, context);
+                using HttpMessage message = this.CreateReplaceItemRequest(collectionId, itemId, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "StacClient.ReplaceItem", OperationFinalStateVia.Location, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2710,7 +2710,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return ReplaceItem(waitUntil, collectionId, itemId, body, cancellationToken.ToRequestContext());
+            return this.ReplaceItem(waitUntil, collectionId, itemId, body, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Replace a STAC item in a collection. </summary>
@@ -2727,7 +2727,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await ReplaceItemAsync(waitUntil, collectionId, itemId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReplaceItemAsync(waitUntil, collectionId, itemId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Delete a STAC item from a collection. </summary>
@@ -2747,7 +2747,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using HttpMessage message = CreateDeleteItemRequest(collectionId, itemId, context);
+                using HttpMessage message = this.CreateDeleteItemRequest(collectionId, itemId, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "StacClient.DeleteItem", OperationFinalStateVia.Location, context, waitUntil);
             }
             catch (Exception e)
@@ -2774,7 +2774,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using HttpMessage message = CreateDeleteItemRequest(collectionId, itemId, context);
+                using HttpMessage message = this.CreateDeleteItemRequest(collectionId, itemId, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "StacClient.DeleteItem", OperationFinalStateVia.Location, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2796,7 +2796,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            return DeleteItem(waitUntil, collectionId, itemId, cancellationToken.ToRequestContext());
+            return this.DeleteItem(waitUntil, collectionId, itemId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a STAC item from a collection. </summary>
@@ -2811,7 +2811,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            return await DeleteItemAsync(waitUntil, collectionId, itemId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteItemAsync(waitUntil, collectionId, itemId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2840,7 +2840,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using HttpMessage message = CreateGetItemRequest(collectionId, itemId, sign, durationInMinutes, context);
+                using HttpMessage message = this.CreateGetItemRequest(collectionId, itemId, sign, durationInMinutes, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2876,7 +2876,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using HttpMessage message = CreateGetItemRequest(collectionId, itemId, sign, durationInMinutes, context);
+                using HttpMessage message = this.CreateGetItemRequest(collectionId, itemId, sign, durationInMinutes, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2900,8 +2900,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            Response result = GetItem(collectionId, itemId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacItem)result, result);
+            Response result = this.GetItem(collectionId, itemId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacItem)result), result);
         }
 
         /// <summary> Fetch a single STAC Item. </summary>
@@ -2918,8 +2918,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            Response result = await GetItemAsync(collectionId, itemId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacItem)result, result);
+            Response result = await this.GetItemAsync(collectionId, itemId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacItem)result), result);
         }
 
         /// <summary>
@@ -2946,7 +2946,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemCollectionRequest(options.CollectionId, options.Limit, options.BoundingBox, options.Datetime, options.Sign?.ToString(), options.DurationInMinutes, options.Token, context);
+                using HttpMessage message = this.CreateGetItemCollectionRequest(options.CollectionId, options.Limit, options.BoundingBox, options.Datetime, options.Sign?.ToString(), options.DurationInMinutes, options.Token, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2980,7 +2980,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemCollectionRequest(options.CollectionId, options.Limit, options.BoundingBox, options.Datetime, options.Sign?.ToString(), options.DurationInMinutes, options.Token, context);
+                using HttpMessage message = this.CreateGetItemCollectionRequest(options.CollectionId, options.Limit, options.BoundingBox, options.Datetime, options.Sign?.ToString(), options.DurationInMinutes, options.Token, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3004,8 +3004,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemCollection(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacItemCollection)result, result);
+            Response result = this.GetItemCollection(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacItemCollection)result), result);
         }
 
         /// <summary>
@@ -3022,8 +3022,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemCollectionAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacItemCollection)result, result);
+            Response result = await this.GetItemCollectionAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacItemCollection)result), result);
         }
 
         /// <summary> Update a STAC item in a collection. </summary>
@@ -3045,7 +3045,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateItemRequest(collectionId, itemId, content, context);
+                using HttpMessage message = this.CreateUpdateItemRequest(collectionId, itemId, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "StacClient.UpdateItem", OperationFinalStateVia.Location, context, waitUntil);
             }
             catch (Exception e)
@@ -3074,7 +3074,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateItemRequest(collectionId, itemId, content, context);
+                using HttpMessage message = this.CreateUpdateItemRequest(collectionId, itemId, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "StacClient.UpdateItem", OperationFinalStateVia.Location, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3108,7 +3108,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateQueryablesRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateCreateQueryablesRequest(collectionId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3142,7 +3142,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateQueryablesRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateCreateQueryablesRequest(collectionId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3165,7 +3165,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            Response result = CreateQueryables(collectionId, content, cancellationToken.ToRequestContext());
+            Response result = this.CreateQueryables(collectionId, content, cancellationToken.ToRequestContext());
             List<StacQueryable> value = new List<StacQueryable>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -3173,7 +3173,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(StacQueryable.DeserializeStacQueryable(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<StacQueryable>)value, result);
+            return Response.FromValue(((IReadOnlyList<StacQueryable>)value), result);
         }
 
         /// <summary> Set queryables for a collection given a list of queryable definitions. </summary>
@@ -3189,7 +3189,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            Response result = await CreateQueryablesAsync(collectionId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.CreateQueryablesAsync(collectionId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<StacQueryable> value = new List<StacQueryable>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -3197,7 +3197,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(StacQueryable.DeserializeStacQueryable(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<StacQueryable>)value, result);
+            return Response.FromValue(((IReadOnlyList<StacQueryable>)value), result);
         }
 
         /// <summary>
@@ -3227,7 +3227,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(queryableName, nameof(queryableName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceQueryableRequest(collectionId, queryableName, content, context);
+                using HttpMessage message = this.CreateReplaceQueryableRequest(collectionId, queryableName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3264,7 +3264,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(queryableName, nameof(queryableName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateReplaceQueryableRequest(collectionId, queryableName, content, context);
+                using HttpMessage message = this.CreateReplaceQueryableRequest(collectionId, queryableName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3291,8 +3291,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(queryableName, nameof(queryableName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceQueryable(collectionId, queryableName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacQueryable)result, result);
+            Response result = this.ReplaceQueryable(collectionId, queryableName, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacQueryable)result), result);
         }
 
         /// <summary>
@@ -3312,8 +3312,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(queryableName, nameof(queryableName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceQueryableAsync(collectionId, queryableName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacQueryable)result, result);
+            Response result = await this.ReplaceQueryableAsync(collectionId, queryableName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacQueryable)result), result);
         }
 
         /// <summary>
@@ -3340,7 +3340,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(queryableName, nameof(queryableName));
 
-                using HttpMessage message = CreateDeleteQueryableRequest(collectionId, queryableName, context);
+                using HttpMessage message = this.CreateDeleteQueryableRequest(collectionId, queryableName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3374,7 +3374,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNullOrEmpty(queryableName, nameof(queryableName));
 
-                using HttpMessage message = CreateDeleteQueryableRequest(collectionId, queryableName, context);
+                using HttpMessage message = this.CreateDeleteQueryableRequest(collectionId, queryableName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3396,7 +3396,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(queryableName, nameof(queryableName));
 
-            return DeleteQueryable(collectionId, queryableName, cancellationToken.ToRequestContext());
+            return this.DeleteQueryable(collectionId, queryableName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete queryables by name for specified collection. </summary>
@@ -3411,7 +3411,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNullOrEmpty(queryableName, nameof(queryableName));
 
-            return await DeleteQueryableAsync(collectionId, queryableName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteQueryableAsync(collectionId, queryableName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3431,7 +3431,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetQueryablesRequest(context);
+                using HttpMessage message = this.CreateGetQueryablesRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3458,7 +3458,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetQueryablesRequest(context);
+                using HttpMessage message = this.CreateGetQueryablesRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3473,8 +3473,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<QueryableDefinitionsResult> GetQueryables(CancellationToken cancellationToken = default)
         {
-            Response result = GetQueryables(cancellationToken.ToRequestContext());
-            return Response.FromValue((QueryableDefinitionsResult)result, result);
+            Response result = this.GetQueryables(cancellationToken.ToRequestContext());
+            return Response.FromValue(((QueryableDefinitionsResult)result), result);
         }
 
         /// <summary> List all queryables in the GeoCatalog instance. </summary>
@@ -3482,8 +3482,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<QueryableDefinitionsResult>> GetQueryablesAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetQueryablesAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QueryableDefinitionsResult)result, result);
+            Response result = await this.GetQueryablesAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QueryableDefinitionsResult)result), result);
         }
 
         /// <summary>
@@ -3508,7 +3508,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetCollectionQueryablesRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetCollectionQueryablesRequest(collectionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3540,7 +3540,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetCollectionQueryablesRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetCollectionQueryablesRequest(collectionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3560,8 +3560,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = GetCollectionQueryables(collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QueryableDefinitionsResult)result, result);
+            Response result = this.GetCollectionQueryables(collectionId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((QueryableDefinitionsResult)result), result);
         }
 
         /// <summary> List all queryables in a given collection. </summary>
@@ -3574,8 +3574,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await GetCollectionQueryablesAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QueryableDefinitionsResult)result, result);
+            Response result = await this.GetCollectionQueryablesAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QueryableDefinitionsResult)result), result);
         }
 
         /// <summary>
@@ -3601,7 +3601,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSearchRequest(content, sign, durationInMinutes, context);
+                using HttpMessage message = this.CreateSearchRequest(content, sign, durationInMinutes, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3634,7 +3634,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSearchRequest(content, sign, durationInMinutes, context);
+                using HttpMessage message = this.CreateSearchRequest(content, sign, durationInMinutes, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3655,8 +3655,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Search(body, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacItemCollection)result, result);
+            Response result = this.Search(body, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacItemCollection)result), result);
         }
 
         /// <summary> STAC search operation. </summary>
@@ -3670,8 +3670,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await SearchAsync(body, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacItemCollection)result, result);
+            Response result = await this.SearchAsync(body, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacItemCollection)result), result);
         }
     }
 }

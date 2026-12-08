@@ -56,18 +56,18 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary> Converts a string to a <see cref="PartitionKindScheme"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PartitionKindScheme?(string value) => value == null ? (PartitionKindScheme?)null : new PartitionKindScheme(value);
+        public static implicit operator PartitionKindScheme?(string value) => (value == null) ? ((PartitionKindScheme?)null) : new PartitionKindScheme(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is PartitionKindScheme other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is PartitionKindScheme other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(PartitionKindScheme other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

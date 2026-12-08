@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Server-side voice activity detection. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentServerVadTurnDetection : VoiceAgentTurnDetectionConfiguration
     {
         private VoiceAgentEndOfUtteranceDetection _endOfUtteranceDetection;

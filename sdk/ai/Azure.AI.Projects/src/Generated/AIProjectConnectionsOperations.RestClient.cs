@@ -20,7 +20,7 @@ namespace Azure.AI.Projects
             uri.Reset(_endpoint);
             uri.AppendPath("/connections/", false);
             uri.AppendPath(name, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -39,7 +39,7 @@ namespace Azure.AI.Projects
             uri.AppendPath("/connections/", false);
             uri.AppendPath(name, true);
             uri.AppendPath("/getConnectionWithCredentials", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -56,15 +56,15 @@ namespace Azure.AI.Projects
             ClientUriBuilder uri = new ClientUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/connections", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (connectionType != null)
+            if ((connectionType != null))
             {
                 uri.AppendQuery("connectionType", connectionType, true);
             }
-            if (defaultConnection != null)
+            if ((defaultConnection != null))
             {
                 uri.AppendQuery("defaultConnection", TypeFormatters.ConvertToString(defaultConnection), true);
             }
@@ -87,7 +87,7 @@ namespace Azure.AI.Projects
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }

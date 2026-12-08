@@ -19,13 +19,13 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TestRunInputArtifacts PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestRunInputArtifacts>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TestRunInputArtifacts>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTestRunInputArtifacts(document.RootElement, options);
+                        return TestRunInputArtifacts.DeserializeTestRunInputArtifacts(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(TestRunInputArtifacts)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestRunInputArtifacts>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TestRunInputArtifacts>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Developer.LoadTesting
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TestRunInputArtifacts>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TestRunInputArtifacts>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TestRunInputArtifacts IPersistableModel<TestRunInputArtifacts>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        TestRunInputArtifacts IPersistableModel<TestRunInputArtifacts>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TestRunInputArtifacts>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Developer.LoadTesting
         void IJsonModel<TestRunInputArtifacts>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,47 +68,47 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestRunInputArtifacts>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TestRunInputArtifacts>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TestRunInputArtifacts)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(ConfigFileInfo))
             {
                 writer.WritePropertyName("configFileInfo"u8);
-                writer.WriteObjectValue(ConfigFileInfo, options);
+                writer.WriteObjectValue<TestRunFileInfo>(ConfigFileInfo, options);
             }
             if (Optional.IsDefined(TestScriptFileInfo))
             {
                 writer.WritePropertyName("testScriptFileInfo"u8);
-                writer.WriteObjectValue(TestScriptFileInfo, options);
+                writer.WriteObjectValue<TestRunFileInfo>(TestScriptFileInfo, options);
             }
             if (Optional.IsDefined(UserPropertyFileInfo))
             {
                 writer.WritePropertyName("userPropFileInfo"u8);
-                writer.WriteObjectValue(UserPropertyFileInfo, options);
+                writer.WriteObjectValue<TestRunFileInfo>(UserPropertyFileInfo, options);
             }
             if (Optional.IsDefined(InputArtifactsZipFileInfo))
             {
                 writer.WritePropertyName("inputArtifactsZipFileInfo"u8);
-                writer.WriteObjectValue(InputArtifactsZipFileInfo, options);
+                writer.WriteObjectValue<TestRunFileInfo>(InputArtifactsZipFileInfo, options);
             }
             if (Optional.IsDefined(UrlTestConfigFileInfo))
             {
                 writer.WritePropertyName("urlTestConfigFileInfo"u8);
-                writer.WriteObjectValue(UrlTestConfigFileInfo, options);
+                writer.WriteObjectValue<TestRunFileInfo>(UrlTestConfigFileInfo, options);
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(AdditionalFileInfo))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(AdditionalFileInfo)))
             {
                 writer.WritePropertyName("additionalFileInfo"u8);
                 writer.WriteStartArray();
                 foreach (TestRunFileInfo item in AdditionalFileInfo)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<TestRunFileInfo>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -127,26 +127,26 @@ namespace Azure.Developer.LoadTesting
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TestRunInputArtifacts IJsonModel<TestRunInputArtifacts>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        TestRunInputArtifacts IJsonModel<TestRunInputArtifacts>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TestRunInputArtifacts JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TestRunInputArtifacts>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TestRunInputArtifacts>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TestRunInputArtifacts)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTestRunInputArtifacts(document.RootElement, options);
+            return TestRunInputArtifacts.DeserializeTestRunInputArtifacts(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TestRunInputArtifacts DeserializeTestRunInputArtifacts(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -161,7 +161,7 @@ namespace Azure.Developer.LoadTesting
             {
                 if (prop.NameEquals("configFileInfo"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -170,7 +170,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("testScriptFileInfo"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -179,7 +179,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("userPropFileInfo"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -188,7 +188,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("inputArtifactsZipFileInfo"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -197,7 +197,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("urlTestConfigFileInfo"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -206,7 +206,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("additionalFileInfo"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -218,7 +218,7 @@ namespace Azure.Developer.LoadTesting
                     additionalFileInfo = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -229,7 +229,7 @@ namespace Azure.Developer.LoadTesting
                 userPropertyFileInfo,
                 inputArtifactsZipFileInfo,
                 urlTestConfigFileInfo,
-                additionalFileInfo ?? new ChangeTrackingList<TestRunFileInfo>(),
+                (additionalFileInfo ?? new ChangeTrackingList<TestRunFileInfo>()),
                 additionalBinaryDataProperties);
         }
     }

@@ -1341,18 +1341,18 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary> Converts a string to a <see cref="ColorMapNames"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ColorMapNames?(string value) => value == null ? (ColorMapNames?)null : new ColorMapNames(value);
+        public static implicit operator ColorMapNames?(string value) => (value == null) ? ((ColorMapNames?)null) : new ColorMapNames(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ColorMapNames other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ColorMapNames other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ColorMapNames other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

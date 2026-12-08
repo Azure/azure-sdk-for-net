@@ -27,11 +27,11 @@ namespace Azure.AI.Language.Text
             uri.Reset(_endpoint);
             uri.AppendPath("/language", false);
             uri.AppendPath("/:analyze-text", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (showStatistics != null)
+            if ((showStatistics != null))
             {
                 uri.AppendQuery("showStats", TypeFormatters.ConvertToString(showStatistics), true);
             }
@@ -52,19 +52,19 @@ namespace Azure.AI.Language.Text
             uri.AppendPath("/language", false);
             uri.AppendPath("/analyze-text/jobs/", false);
             uri.AppendPath(jobId.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (showStats != null)
+            if ((showStats != null))
             {
                 uri.AppendQuery("showStats", TypeFormatters.ConvertToString(showStats), true);
             }
-            if (top != null)
+            if ((top != null))
             {
                 uri.AppendQuery("top", TypeFormatters.ConvertToString(top), true);
             }
-            if (skip != null)
+            if ((skip != null))
             {
                 uri.AppendQuery("skip", TypeFormatters.ConvertToString(skip), true);
             }
@@ -82,7 +82,7 @@ namespace Azure.AI.Language.Text
             uri.Reset(_endpoint);
             uri.AppendPath("/language", false);
             uri.AppendPath("/analyze-text/jobs", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -103,7 +103,7 @@ namespace Azure.AI.Language.Text
             uri.AppendPath("/analyze-text/jobs/", false);
             uri.AppendPath(jobId.ToString(), true);
             uri.AppendPath(":cancel", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

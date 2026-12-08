@@ -52,18 +52,18 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a string to a <see cref="VectorSearchCompressionRescoreStorageMethod"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VectorSearchCompressionRescoreStorageMethod?(string value) => value == null ? (VectorSearchCompressionRescoreStorageMethod?)null : new VectorSearchCompressionRescoreStorageMethod(value);
+        public static implicit operator VectorSearchCompressionRescoreStorageMethod?(string value) => (value == null) ? ((VectorSearchCompressionRescoreStorageMethod?)null) : new VectorSearchCompressionRescoreStorageMethod(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VectorSearchCompressionRescoreStorageMethod other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VectorSearchCompressionRescoreStorageMethod other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VectorSearchCompressionRescoreStorageMethod other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

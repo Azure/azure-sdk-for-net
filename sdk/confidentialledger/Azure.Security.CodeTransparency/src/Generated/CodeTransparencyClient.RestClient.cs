@@ -31,7 +31,7 @@ namespace Azure.Security.CodeTransparency
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/jwks", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -48,7 +48,7 @@ namespace Azure.Security.CodeTransparency
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/.well-known/scitt-keys", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -66,7 +66,7 @@ namespace Azure.Security.CodeTransparency
             uri.Reset(_endpoint);
             uri.AppendPath("/.well-known/scitt-keys/", false);
             uri.AppendPath(kid, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -83,11 +83,11 @@ namespace Azure.Security.CodeTransparency
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/entries", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (waitForCommit != null)
+            if ((waitForCommit != null))
             {
                 uri.AppendQuery("waitForCommit", TypeFormatters.ConvertToString(waitForCommit), true);
             }
@@ -107,7 +107,7 @@ namespace Azure.Security.CodeTransparency
             uri.Reset(_endpoint);
             uri.AppendPath("/operations/", false);
             uri.AppendPath(operationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -125,7 +125,7 @@ namespace Azure.Security.CodeTransparency
             uri.Reset(_endpoint);
             uri.AppendPath("/entries/", false);
             uri.AppendPath(entryId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -144,7 +144,7 @@ namespace Azure.Security.CodeTransparency
             uri.AppendPath("/entries/", false);
             uri.AppendPath(entryId, true);
             uri.AppendPath("/statement", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

@@ -4672,7 +4672,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="properties"> The thread properties. </param>
         /// <param name="participants"> The list of properties of participants who are part of the thread. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatThreadCreatedWithUserEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatThreadCreatedWithUserEventData AcsChatThreadCreatedWithUserEventData(CommunicationIdentifierModel recipientCommunicationIdentifier, string transactionId, string threadId, DateTimeOffset? createTime, long? version, CommunicationIdentifierModel createdByCommunicationIdentifier, IReadOnlyDictionary<string, object> properties, IReadOnlyList<AcsChatThreadParticipantProperties> participants)
         {
             properties ??= new ChangeTrackingDictionary<string, object>();
@@ -4702,7 +4702,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="properties"> The thread properties. </param>
         /// <param name="participants"> The list of properties of participants who are part of the thread. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatThreadCreatedWithUserEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatThreadCreatedWithUserEventData AcsChatThreadCreatedWithUserEventData(CommunicationIdentifierModel recipientCommunicationIdentifier, string transactionId, string threadId, DateTimeOffset? createTime, long? version, CommunicationIdentifierModel createdByCommunicationIdentifier, IReadOnlyDictionary<string, object> properties, IEnumerable<AcsChatThreadParticipantProperties> participants)
         {
             return AcsChatThreadCreatedWithUserEventData(recipientCommunicationIdentifier: recipientCommunicationIdentifier, transactionId: transactionId, threadId: threadId, createTime: createTime, version: version, createdByCommunicationIdentifier: createdByCommunicationIdentifier, properties: properties, metadata: default, participants: participants, retentionPolicy: default);
@@ -4712,7 +4712,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="displayName"> The name of the user. </param>
         /// <param name="participantCommunicationIdentifier"> The communication identifier of the user. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatThreadParticipantProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatThreadParticipantProperties AcsChatThreadParticipantProperties(string displayName, CommunicationIdentifierModel participantCommunicationIdentifier)
         {
             return AcsChatThreadParticipantProperties(displayName: displayName, participantCommunicationIdentifier: participantCommunicationIdentifier, metadata: default);
@@ -4727,7 +4727,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="editTime"> The time at which the properties of the thread were updated. </param>
         /// <param name="properties"> The updated thread properties. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatThreadPropertiesUpdatedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatThreadPropertiesUpdatedEventData AcsChatThreadPropertiesUpdatedEventData(string transactionId, string threadId, DateTimeOffset? createTime, long? version, CommunicationIdentifierModel editedByCommunicationIdentifier, DateTimeOffset? editTime, IReadOnlyDictionary<string, object> properties)
         {
             return AcsChatThreadPropertiesUpdatedEventData(transactionId: transactionId, threadId: threadId, createTime: createTime, version: version, editedByCommunicationIdentifier: editedByCommunicationIdentifier, editTime: editTime, properties: properties, metadata: default, retentionPolicy: default);
@@ -4745,7 +4745,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="version"> The version of the message. </param>
         /// <param name="messageBody"> The body of the chat message. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageReceivedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageReceivedEventData AcsChatMessageReceivedEventData(CommunicationIdentifierModel recipientCommunicationIdentifier, string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, string messageBody)
         {
             return AcsChatMessageReceivedEventData(recipientCommunicationIdentifier: recipientCommunicationIdentifier, transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, messageBody: messageBody, metadata: default);
@@ -4762,7 +4762,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="version"> The version of the message. </param>
         /// <param name="messageBody"> The body of the chat message. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageReceivedInThreadEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageReceivedInThreadEventData AcsChatMessageReceivedInThreadEventData(string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, string messageBody)
         {
             return AcsChatMessageReceivedInThreadEventData(transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, messageBody: messageBody, metadata: default);
@@ -4781,7 +4781,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="messageBody"> The body of the chat message. </param>
         /// <param name="editTime"> The time at which the message was edited. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageEditedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageEditedEventData AcsChatMessageEditedEventData(CommunicationIdentifierModel recipientCommunicationIdentifier, string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, string messageBody, DateTimeOffset? editTime)
         {
             return AcsChatMessageEditedEventData(recipientCommunicationIdentifier: recipientCommunicationIdentifier, transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, messageBody: messageBody, metadata: default, editTime: editTime);
@@ -4799,7 +4799,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="messageBody"> The body of the chat message. </param>
         /// <param name="editTime"> The time at which the message was edited. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageEditedInThreadEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageEditedInThreadEventData AcsChatMessageEditedInThreadEventData(string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, string messageBody, DateTimeOffset? editTime)
         {
             return AcsChatMessageEditedInThreadEventData(transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, messageBody: messageBody, metadata: default, editTime: editTime);
@@ -4812,7 +4812,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="metadataLocation"> The location of the metadata for this chunk. </param>
         /// <param name="contentLocation"> The location of the content for this chunk. </param>
         /// <returns> A new <see cref="SystemEvents.AcsRecordingChunkInfoProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsRecordingChunkInfoProperties AcsRecordingChunkInfoProperties(string documentId, long? index, string endReason, string metadataLocation, string contentLocation)
         {
             return AcsRecordingChunkInfoProperties(documentId: documentId, index: index, endReason: endReason, metadataLocation: metadataLocation, contentLocation: contentLocation, deleteLocation: default);
@@ -4827,7 +4827,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="actor"> The agent that initiated the event. For most situations, this could be from the authorization context of the request. </param>
         /// <param name="source"> The registry node that generated the event. Put differently, while the actor initiates the event, the source generates it. </param>
         /// <returns> A new <see cref="SystemEvents.ContainerRegistryEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static ContainerRegistryEventData ContainerRegistryEventData(string id, DateTimeOffset? timestamp, string action, ContainerRegistryEventTarget target, ContainerRegistryEventRequest request, ContainerRegistryEventActor actor, ContainerRegistryEventSource source)
         {
             return ContainerRegistryEventData(id: id, timestamp: timestamp, action: action, location: default, target: target, request: request, actor: actor, source: source, connectedRegistry: default);
@@ -4841,7 +4841,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="userAgent"> The user agent interacting with the email. </param>
         /// <param name="engagement"> The type of engagement user have with email. </param>
         /// <returns> A new <see cref="SystemEvents.AcsEmailEngagementTrackingReportReceivedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsEmailEngagementTrackingReportReceivedEventData AcsEmailEngagementTrackingReportReceivedEventData(string sender, string messageId, DateTimeOffset? userActionTimestamp, string engagementContext, string userAgent, AcsUserEngagement? engagement)
         {
             return AcsEmailEngagementTrackingReportReceivedEventData(sender: sender, recipient: default, messageId: messageId, userActionTimestamp: userActionTimestamp, engagementContext: engagementContext, userAgent: userAgent, engagement: engagement);
@@ -4856,7 +4856,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="incomingCallContext"> Signed incoming call context. </param>
         /// <param name="correlationId"> CorrelationId (CallId). </param>
         /// <returns> A new <see cref="SystemEvents.AcsIncomingCallEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsIncomingCallEventData AcsIncomingCallEventData(CommunicationIdentifierModel toCommunicationIdentifier, CommunicationIdentifierModel fromCommunicationIdentifier, string serverCallId, string callerDisplayName, AcsIncomingCallCustomContext customContext, string incomingCallContext, string correlationId)
         {
             return AcsIncomingCallEventData(toCommunicationIdentifier: toCommunicationIdentifier, fromCommunicationIdentifier: fromCommunicationIdentifier, serverCallId: serverCallId, callerDisplayName: callerDisplayName, customContext: customContext, incomingCallContext: incomingCallContext, onBehalfOfCallee: default, onBehalfOf: default, correlationId: correlationId);
@@ -4868,7 +4868,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="phoneNumber"> The phone number. </param>
         /// <param name="microsoftTeamsUser"> The Microsoft Teams user. </param>
         /// <returns> A new <see cref="SystemEvents.CommunicationIdentifierModel"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static CommunicationIdentifierModel CommunicationIdentifierModel(string rawId, CommunicationUserIdentifierModel communicationUser, PhoneNumberIdentifierModel phoneNumber, MicrosoftTeamsUserIdentifierModel microsoftTeamsUser)
         {
             return CommunicationIdentifierModel(kind: default, rawId: rawId, communicationUser: communicationUser, phoneNumber: phoneNumber, microsoftTeamsUser: microsoftTeamsUser, microsoftTeamsApp: default);
@@ -4880,7 +4880,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="tierToCoolSummary"> Execution statistics of a specific policy action in a Blob Management cycle. </param>
         /// <param name="tierToArchiveSummary"> Execution statistics of a specific policy action in a Blob Management cycle. </param>
         /// <returns> A new <see cref="SystemEvents.StorageLifecyclePolicyCompletedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static StorageLifecyclePolicyCompletedEventData StorageLifecyclePolicyCompletedEventData(string scheduleTime, StorageLifecyclePolicyActionSummaryDetail deleteSummary, StorageLifecyclePolicyActionSummaryDetail tierToCoolSummary, StorageLifecyclePolicyActionSummaryDetail tierToArchiveSummary)
         {
             return StorageLifecyclePolicyCompletedEventData(scheduleTime: scheduleTime, policyRunSummary: default, deleteSummary: deleteSummary, tierToCoolSummary: tierToCoolSummary, tierToArchiveSummary: tierToArchiveSummary, tierToColdSummary: default);
@@ -4893,7 +4893,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="tierToColdSummary"> Execution statistics of a specific policy action in a Blob Management cycle. </param>
         /// <param name="tierToArchiveSummary"> Execution statistics of a specific policy action in a Blob Management cycle. </param>
         /// <returns> A new <see cref="SystemEvents.StorageLifecyclePolicyCompletedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static StorageLifecyclePolicyCompletedEventData StorageLifecyclePolicyCompletedEventData(string scheduleTime, StorageLifecyclePolicyActionSummaryDetail deleteSummary, StorageLifecyclePolicyActionSummaryDetail tierToCoolSummary, StorageLifecyclePolicyActionSummaryDetail tierToColdSummary, StorageLifecyclePolicyActionSummaryDetail tierToArchiveSummary)
         {
             return StorageLifecyclePolicyCompletedEventData(scheduleTime: scheduleTime, policyRunSummary: default, deleteSummary: deleteSummary, tierToCoolSummary: tierToCoolSummary, tierToArchiveSummary: tierToArchiveSummary, tierToColdSummary: tierToColdSummary);
@@ -4906,7 +4906,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="message"> The SMS content. </param>
         /// <param name="receivedTimestamp"> The time at which the SMS was received. </param>
         /// <returns> A new <see cref="SystemEvents.AcsSmsReceivedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsSmsReceivedEventData AcsSmsReceivedEventData(string messageId, string @from, string to, string message, DateTimeOffset? receivedTimestamp)
         {
             return AcsSmsReceivedEventData(messageId: messageId, @from: @from, to: to, message: message, receivedTimestamp: receivedTimestamp, segmentCount: default);
@@ -4915,7 +4915,7 @@ namespace Azure.Messaging.EventGrid
         /// <summary> Initializes a new instance of <see cref="SystemEvents.AcsEmailDeliveryReportStatusDetails"/>. </summary>
         /// <param name="statusMessage"> Detailed status message. </param>
         /// <returns> A new <see cref="SystemEvents.AcsEmailDeliveryReportStatusDetails"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsEmailDeliveryReportStatusDetails AcsEmailDeliveryReportStatusDetails(string statusMessage)
         {
             return AcsEmailDeliveryReportStatusDetails(statusMessage: statusMessage, recipientMailServerHostName: default);
@@ -4927,7 +4927,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="fileName"> The filename of the underlying media file as specified when uploaded. </param>
         /// <param name="caption"> The caption for the media object, if supported and provided. </param>
         /// <returns> A new <see cref="SystemEvents.AcsMessageMediaContent"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsMessageMediaContent AcsMessageMediaContent(string mimeType, string mediaId, string fileName, string caption)
         {
             return AcsMessageMediaContent(mimeType: mimeType, mediaId: mediaId, fileName: fileName, caption: caption, animated: default);
@@ -4943,7 +4943,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="onBehalfOfCallee"> The communication identifier of the user on behalf of whom the call is made. </param>
         /// <param name="correlationId"> CorrelationId (CallId). </param>
         /// <returns> A new <see cref="SystemEvents.AcsIncomingCallEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsIncomingCallEventData AcsIncomingCallEventData(CommunicationIdentifierModel toCommunicationIdentifier, CommunicationIdentifierModel fromCommunicationIdentifier, string serverCallId, string callerDisplayName, AcsIncomingCallCustomContext customContext, string incomingCallContext, CommunicationIdentifierModel onBehalfOfCallee, string correlationId)
         {
             return AcsIncomingCallEventData(toCommunicationIdentifier: toCommunicationIdentifier, fromCommunicationIdentifier: fromCommunicationIdentifier, serverCallId: serverCallId, callerDisplayName: callerDisplayName, customContext: customContext, incomingCallContext: incomingCallContext, onBehalfOfCallee: onBehalfOfCallee, onBehalfOf: default, correlationId: correlationId);
@@ -4960,7 +4960,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="type"> The type of the message. </param>
         /// <param name="version"> The version of the message. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageEventBaseProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageEventBaseProperties AcsChatMessageEventBaseProperties(CommunicationIdentifierModel recipientCommunicationIdentifier, string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version)
         {
             return AcsChatMessageEventBaseProperties(recipientCommunicationIdentifier: recipientCommunicationIdentifier, transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version);
@@ -4979,7 +4979,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="messageBody"> The body of the chat message. </param>
         /// <param name="metadata"> The chat message metadata. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageReceivedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageReceivedEventData AcsChatMessageReceivedEventData(CommunicationIdentifierModel recipientCommunicationIdentifier, string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, string messageBody, IReadOnlyDictionary<string, string> metadata)
         {
             return AcsChatMessageReceivedEventData(recipientCommunicationIdentifier: recipientCommunicationIdentifier, transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, messageBody: messageBody, metadata: metadata);
@@ -4995,7 +4995,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="type"> The type of the message. </param>
         /// <param name="version"> The version of the message. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageEventInThreadBaseProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageEventInThreadBaseProperties AcsChatMessageEventInThreadBaseProperties(string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version)
         {
             return AcsChatMessageEventInThreadBaseProperties(transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version);
@@ -5013,7 +5013,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="messageBody"> The body of the chat message. </param>
         /// <param name="metadata"> The chat message metadata. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatAzureBotCommandReceivedInThreadEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatAzureBotCommandReceivedInThreadEventData AcsChatAzureBotCommandReceivedInThreadEventData(string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, string messageBody, IReadOnlyDictionary<string, string> metadata)
         {
             return AcsChatAzureBotCommandReceivedInThreadEventData(transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, messageBody: messageBody, metadata: metadata);
@@ -5031,7 +5031,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="messageBody"> The body of the chat message. </param>
         /// <param name="metadata"> The chat message metadata. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatTypingIndicatorReceivedInThreadEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatTypingIndicatorReceivedInThreadEventData AcsChatTypingIndicatorReceivedInThreadEventData(string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, string messageBody, IReadOnlyDictionary<string, string> metadata)
         {
             return AcsChatTypingIndicatorReceivedInThreadEventData(transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, messageBody: messageBody, metadata: metadata);
@@ -5049,7 +5049,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="messageBody"> The body of the chat message. </param>
         /// <param name="metadata"> The chat message metadata. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageReceivedInThreadEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageReceivedInThreadEventData AcsChatMessageReceivedInThreadEventData(string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, string messageBody, IReadOnlyDictionary<string, string> metadata)
         {
             return AcsChatMessageReceivedInThreadEventData(transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, messageBody: messageBody, metadata: metadata);
@@ -5069,7 +5069,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="metadata"> The chat message metadata. </param>
         /// <param name="editTime"> The time at which the message was edited. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageEditedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageEditedEventData AcsChatMessageEditedEventData(CommunicationIdentifierModel recipientCommunicationIdentifier, string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, string messageBody, IReadOnlyDictionary<string, string> metadata, DateTimeOffset? editTime)
         {
             return AcsChatMessageEditedEventData(recipientCommunicationIdentifier: recipientCommunicationIdentifier, transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, messageBody: messageBody, metadata: metadata, editTime: editTime);
@@ -5088,7 +5088,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="metadata"> The chat message metadata. </param>
         /// <param name="editTime"> The time at which the message was edited. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageEditedInThreadEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageEditedInThreadEventData AcsChatMessageEditedInThreadEventData(string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, string messageBody, IReadOnlyDictionary<string, string> metadata, DateTimeOffset? editTime)
         {
             return AcsChatMessageEditedInThreadEventData(transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, messageBody: messageBody, metadata: metadata, editTime: editTime);
@@ -5106,7 +5106,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="version"> The version of the message. </param>
         /// <param name="deleteTime"> The time at which the message was deleted. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageDeletedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageDeletedEventData AcsChatMessageDeletedEventData(CommunicationIdentifierModel recipientCommunicationIdentifier, string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, DateTimeOffset? deleteTime)
         {
             return AcsChatMessageDeletedEventData(recipientCommunicationIdentifier: recipientCommunicationIdentifier, transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, deleteTime: deleteTime);
@@ -5123,7 +5123,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="version"> The version of the message. </param>
         /// <param name="deleteTime"> The time at which the message was deleted. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatMessageDeletedInThreadEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatMessageDeletedInThreadEventData AcsChatMessageDeletedInThreadEventData(string transactionId, string threadId, string messageId, CommunicationIdentifierModel senderCommunicationIdentifier, string senderDisplayName, DateTimeOffset? composeTime, string @type, long? version, DateTimeOffset? deleteTime)
         {
             return AcsChatMessageDeletedInThreadEventData(transactionId: transactionId, threadId: threadId, messageId: messageId, senderCommunicationIdentifier: senderCommunicationIdentifier, senderDisplayName: senderDisplayName, sequenceId: default, composeTime: composeTime, @type: @type, version: version, deleteTime: deleteTime);
@@ -5140,7 +5140,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="metadata"> The thread metadata. </param>
         /// <param name="participants"> The list of properties of participants who are part of the thread. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatThreadCreatedWithUserEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatThreadCreatedWithUserEventData AcsChatThreadCreatedWithUserEventData(CommunicationIdentifierModel recipientCommunicationIdentifier, string transactionId, string threadId, DateTimeOffset? createTime, long? version, CommunicationIdentifierModel createdByCommunicationIdentifier, IReadOnlyDictionary<string, object> properties, IReadOnlyDictionary<string, string> metadata, IEnumerable<AcsChatThreadParticipantProperties> participants)
         {
             return AcsChatThreadCreatedWithUserEventData(recipientCommunicationIdentifier: recipientCommunicationIdentifier, transactionId: transactionId, threadId: threadId, createTime: createTime, version: version, createdByCommunicationIdentifier: createdByCommunicationIdentifier, properties: properties, metadata: metadata, participants: participants, retentionPolicy: default);
@@ -5156,7 +5156,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="metadata"> The thread metadata. </param>
         /// <param name="participants"> The list of properties of participants who are part of the thread. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatThreadCreatedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatThreadCreatedEventData AcsChatThreadCreatedEventData(string transactionId, string threadId, DateTimeOffset? createTime, long? version, CommunicationIdentifierModel createdByCommunicationIdentifier, IReadOnlyDictionary<string, object> properties, IReadOnlyDictionary<string, string> metadata, IEnumerable<AcsChatThreadParticipantProperties> participants)
         {
             return AcsChatThreadCreatedEventData(transactionId: transactionId, threadId: threadId, createTime: createTime, version: version, createdByCommunicationIdentifier: createdByCommunicationIdentifier, properties: properties, metadata: metadata, participants: participants, retentionPolicy: default);
@@ -5170,7 +5170,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="deletedByCommunicationIdentifier"> The communication identifier of the user who deleted the thread. </param>
         /// <param name="deleteTime"> The deletion time of the thread. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatThreadDeletedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatThreadDeletedEventData AcsChatThreadDeletedEventData(string transactionId, string threadId, DateTimeOffset? createTime, long? version, CommunicationIdentifierModel deletedByCommunicationIdentifier, DateTimeOffset? deleteTime)
         {
             return AcsChatThreadDeletedEventData(transactionId: transactionId, threadId: threadId, createTime: createTime, version: version, deletedByCommunicationIdentifier: deletedByCommunicationIdentifier, deleteTime: deleteTime, reason: default);
@@ -5187,7 +5187,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="metadata"> The thread metadata. </param>
         /// <param name="properties"> The updated thread properties. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatThreadPropertiesUpdatedPerUserEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatThreadPropertiesUpdatedPerUserEventData AcsChatThreadPropertiesUpdatedPerUserEventData(CommunicationIdentifierModel recipientCommunicationIdentifier, string transactionId, string threadId, DateTimeOffset? createTime, long? version, CommunicationIdentifierModel editedByCommunicationIdentifier, DateTimeOffset? editTime, IReadOnlyDictionary<string, string> metadata, IReadOnlyDictionary<string, object> properties)
         {
             return AcsChatThreadPropertiesUpdatedPerUserEventData(recipientCommunicationIdentifier: recipientCommunicationIdentifier, transactionId: transactionId, threadId: threadId, createTime: createTime, version: version, editedByCommunicationIdentifier: editedByCommunicationIdentifier, editTime: editTime, metadata: metadata, properties: properties, retentionPolicy: default);
@@ -5203,7 +5203,7 @@ namespace Azure.Messaging.EventGrid
         /// <param name="properties"> The updated thread properties. </param>
         /// <param name="metadata"> The thread metadata. </param>
         /// <returns> A new <see cref="SystemEvents.AcsChatThreadPropertiesUpdatedEventData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AcsChatThreadPropertiesUpdatedEventData AcsChatThreadPropertiesUpdatedEventData(string transactionId, string threadId, DateTimeOffset? createTime, long? version, CommunicationIdentifierModel editedByCommunicationIdentifier, DateTimeOffset? editTime, IReadOnlyDictionary<string, object> properties, IReadOnlyDictionary<string, string> metadata)
         {
             return AcsChatThreadPropertiesUpdatedEventData(transactionId: transactionId, threadId: threadId, createTime: createTime, version: version, editedByCommunicationIdentifier: editedByCommunicationIdentifier, editTime: editTime, properties: properties, metadata: metadata, retentionPolicy: default);

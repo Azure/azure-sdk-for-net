@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Security.ConfidentialLedger
 {
     /// <summary> Represents the settings used to configure a <see cref="ConfidentialLedgerClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ConfidentialLedgerClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the LedgerEndpoint. </summary>
@@ -28,12 +28,12 @@ namespace Azure.Security.ConfidentialLedger
         {
             if (Uri.TryCreate(section["LedgerEndpoint"], UriKind.Absolute, out Uri ledgerEndpoint))
             {
-                LedgerEndpoint = ledgerEndpoint;
+                this.LedgerEndpoint = ledgerEndpoint;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new ConfidentialLedgerClientOptions(optionsSection);
+                this.Options = new ConfidentialLedgerClientOptions(optionsSection);
             }
         }
     }

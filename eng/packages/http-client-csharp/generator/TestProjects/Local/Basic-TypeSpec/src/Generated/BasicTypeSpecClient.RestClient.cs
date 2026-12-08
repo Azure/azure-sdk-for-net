@@ -30,7 +30,7 @@ namespace BasicTypeSpec
             uri.Reset(_endpoint);
             uri.AppendPath("/hello", false);
             uri.AppendQuery("queryParameter", queryParameter, true);
-            if (optionalQuery != null)
+            if ((optionalQuery != null))
             {
                 uri.AppendQuery("optionalQuery", optionalQuery, true);
             }
@@ -422,7 +422,7 @@ namespace BasicTypeSpec
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/continuation", false);
-            if (token != null)
+            if ((token != null))
             {
                 uri.AppendQuery("token", token, true);
             }
@@ -439,7 +439,7 @@ namespace BasicTypeSpec
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/continuationWithMaxPage", false);
-            if (token != null)
+            if ((token != null))
             {
                 uri.AppendQuery("token", token, true);
             }
@@ -457,7 +457,7 @@ namespace BasicTypeSpec
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/continuation/header", false);
-            if (token != null)
+            if ((token != null))
             {
                 uri.AppendQuery("token", token, true);
             }
@@ -491,7 +491,7 @@ namespace BasicTypeSpec
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -507,7 +507,7 @@ namespace BasicTypeSpec
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions);
             }
@@ -658,7 +658,7 @@ namespace BasicTypeSpec
             uri.Reset(_endpoint);
             uri.AppendPath("/resource-identifiers/", false);
             uri.AppendPath(resourceId.ToString(), true);
-            if (queryId != null)
+            if ((queryId != null))
             {
                 uri.AppendQuery("queryId", TypeFormatters.ConvertToString(queryId), true);
             }
@@ -666,7 +666,7 @@ namespace BasicTypeSpec
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (headerId != null)
+            if ((headerId != null))
             {
                 request.Headers.SetValue("x-resource-id", TypeFormatters.ConvertToString(headerId));
             }

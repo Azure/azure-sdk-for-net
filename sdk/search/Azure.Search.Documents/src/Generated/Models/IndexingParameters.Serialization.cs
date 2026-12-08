@@ -20,13 +20,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual IndexingParameters PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IndexingParameters>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<IndexingParameters>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeIndexingParameters(document.RootElement, options);
+                        return IndexingParameters.DeserializeIndexingParameters(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(IndexingParameters)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IndexingParameters>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<IndexingParameters>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<IndexingParameters>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<IndexingParameters>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        IndexingParameters IPersistableModel<IndexingParameters>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        IndexingParameters IPersistableModel<IndexingParameters>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<IndexingParameters>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<IndexingParameters>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,14 +69,14 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IndexingParameters>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<IndexingParameters>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(IndexingParameters)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(BatchSize, _batchSizeIsDefined))
             {
-                if (BatchSize != null)
+                if ((BatchSize != null))
                 {
                     writer.WritePropertyName("batchSize"u8);
                     writer.WriteNumberValue(BatchSize.Value);
@@ -88,7 +88,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaxFailedItems, _maxFailedItemsIsDefined))
             {
-                if (MaxFailedItems != null)
+                if ((MaxFailedItems != null))
                 {
                     writer.WritePropertyName("maxFailedItems"u8);
                     writer.WriteNumberValue(MaxFailedItems.Value);
@@ -100,7 +100,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaxFailedItemsPerBatch, _maxFailedItemsPerBatchIsDefined))
             {
-                if (MaxFailedItemsPerBatch != null)
+                if ((MaxFailedItemsPerBatch != null))
                 {
                     writer.WritePropertyName("maxFailedItemsPerBatch"u8);
                     writer.WriteNumberValue(MaxFailedItemsPerBatch.Value);
@@ -113,9 +113,9 @@ namespace Azure.Search.Documents.Indexes.Models
             if (Optional.IsDefined(IndexingParametersConfiguration))
             {
                 writer.WritePropertyName("configuration"u8);
-                writer.WriteObjectValue(IndexingParametersConfiguration, options);
+                writer.WriteObjectValue<IndexingParametersConfiguration>(IndexingParametersConfiguration, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -134,26 +134,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        IndexingParameters IJsonModel<IndexingParameters>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        IndexingParameters IJsonModel<IndexingParameters>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual IndexingParameters JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IndexingParameters>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<IndexingParameters>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(IndexingParameters)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeIndexingParameters(document.RootElement, options);
+            return IndexingParameters.DeserializeIndexingParameters(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static IndexingParameters DeserializeIndexingParameters(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -170,7 +170,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("batchSize"u8))
                 {
                     batchSizeIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         batchSize = null;
                         continue;
@@ -181,7 +181,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maxFailedItems"u8))
                 {
                     maxFailedItemsIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxFailedItems = null;
                         continue;
@@ -192,7 +192,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maxFailedItemsPerBatch"u8))
                 {
                     maxFailedItemsPerBatchIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxFailedItemsPerBatch = null;
                         continue;
@@ -202,14 +202,14 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("configuration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     indexingParametersConfiguration = IndexingParametersConfiguration.DeserializeIndexingParametersConfiguration(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

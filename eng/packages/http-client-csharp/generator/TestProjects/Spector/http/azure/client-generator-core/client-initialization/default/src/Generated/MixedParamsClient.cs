@@ -27,8 +27,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization.DefaultClient
 
         public MixedParamsClient(Uri endpoint, string name, SpecsAzureTcgcClientInitDefaultClientOptions options) : this(null, endpoint, name, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public MixedParamsClient(MixedParamsClientSettings settings) : this(null, settings?.Endpoint, settings?.Name, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public MixedParamsClient(MixedParamsClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Name, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

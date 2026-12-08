@@ -32,7 +32,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretsCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretsCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -46,15 +46,15 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetSecretsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = ((SecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -62,8 +62,8 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultSecretsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -75,7 +75,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetSecretsRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetSecretsRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -102,7 +102,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretsAsyncCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretsAsyncCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -116,23 +116,23 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetSecretsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = ((SecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -140,8 +140,8 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultSecretsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -154,15 +154,15 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetSecretsRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetSecretsRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -189,7 +189,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretsCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretsCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -203,19 +203,19 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetSecretsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<SecretItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = ((SecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SecretItem>.FromValues(((IReadOnlyList<SecretItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -227,7 +227,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetSecretsRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetSecretsRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -254,7 +254,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretsAsyncCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretsAsyncCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -268,27 +268,27 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetSecretsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<SecretItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SecretItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SecretItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = ((SecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SecretItem>.FromValues(((IReadOnlyList<SecretItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -301,15 +301,15 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetSecretsRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetSecretsRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -338,7 +338,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretVersionsCollectionResult(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretVersionsCollectionResult(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _secretName = secretName;
@@ -353,15 +353,15 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetSecretVersionsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = ((SecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -369,8 +369,8 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultSecretsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -382,7 +382,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSecretVersionsRequest(nextLink, _secretName, _maxresults, _context) : _client.CreateGetSecretVersionsRequest(_secretName, _maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSecretVersionsRequest(nextLink, _secretName, _maxresults, _context) : _client.CreateGetSecretVersionsRequest(_secretName, _maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -411,7 +411,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretVersionsAsyncCollectionResult(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretVersionsAsyncCollectionResult(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _secretName = secretName;
@@ -426,23 +426,23 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetSecretVersionsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = ((SecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -450,8 +450,8 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultSecretsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -464,15 +464,15 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSecretVersionsRequest(nextLink, _secretName, _maxresults, _context) : _client.CreateGetSecretVersionsRequest(_secretName, _maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSecretVersionsRequest(nextLink, _secretName, _maxresults, _context) : _client.CreateGetSecretVersionsRequest(_secretName, _maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -501,7 +501,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretVersionsCollectionResultOfT(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretVersionsCollectionResultOfT(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _secretName = secretName;
@@ -516,19 +516,19 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetSecretVersionsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<SecretItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = ((SecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SecretItem>.FromValues(((IReadOnlyList<SecretItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -540,7 +540,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSecretVersionsRequest(nextLink, _secretName, _maxresults, _context) : _client.CreateGetSecretVersionsRequest(_secretName, _maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSecretVersionsRequest(nextLink, _secretName, _maxresults, _context) : _client.CreateGetSecretVersionsRequest(_secretName, _maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -569,7 +569,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretVersionsAsyncCollectionResultOfT(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretVersionsAsyncCollectionResultOfT(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _secretName = secretName;
@@ -584,27 +584,27 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetSecretVersionsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<SecretItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SecretItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SecretItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = ((SecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SecretItem>.FromValues(((IReadOnlyList<SecretItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -617,15 +617,15 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSecretVersionsRequest(nextLink, _secretName, _maxresults, _context) : _client.CreateGetSecretVersionsRequest(_secretName, _maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSecretVersionsRequest(nextLink, _secretName, _maxresults, _context) : _client.CreateGetSecretVersionsRequest(_secretName, _maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -652,7 +652,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedSecretsCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedSecretsCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -666,15 +666,15 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetDeletedSecretsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeletedSecretListResult result = (DeletedSecretListResult)response;
+                    DeletedSecretListResult result = ((DeletedSecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -682,8 +682,8 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultSecretsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -695,7 +695,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeletedSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetDeletedSecretsRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeletedSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetDeletedSecretsRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -722,7 +722,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedSecretsAsyncCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedSecretsAsyncCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -736,23 +736,23 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetDeletedSecretsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeletedSecretListResult result = (DeletedSecretListResult)response;
+                    DeletedSecretListResult result = ((DeletedSecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -760,8 +760,8 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultSecretsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -774,15 +774,15 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeletedSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetDeletedSecretsRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeletedSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetDeletedSecretsRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -809,7 +809,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedSecretsCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedSecretsCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -823,19 +823,19 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetDeletedSecretsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DeletedSecretItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeletedSecretListResult result = (DeletedSecretListResult)response;
+                    DeletedSecretListResult result = ((DeletedSecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DeletedSecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DeletedSecretItem>.FromValues(((IReadOnlyList<DeletedSecretItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -847,7 +847,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeletedSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetDeletedSecretsRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeletedSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetDeletedSecretsRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -874,7 +874,7 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedSecretsAsyncCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedSecretsAsyncCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -888,27 +888,27 @@ namespace Azure.Security.KeyVault.Secrets
             /// <returns> The pages of GetDeletedSecretsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DeletedSecretItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DeletedSecretItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DeletedSecretItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeletedSecretListResult result = (DeletedSecretListResult)response;
+                    DeletedSecretListResult result = ((DeletedSecretListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DeletedSecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DeletedSecretItem>.FromValues(((IReadOnlyList<DeletedSecretItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -921,15 +921,15 @@ namespace Azure.Security.KeyVault.Secrets
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeletedSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetDeletedSecretsRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeletedSecretsRequest(nextLink, _maxresults, _context) : _client.CreateGetDeletedSecretsRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

@@ -21,13 +21,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EvaluationVoiceModelConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeEvaluationAzureStandardVoiceModelConfiguration(document.RootElement, options);
+                        return EvaluationAzureStandardVoiceModelConfiguration.DeserializeEvaluationAzureStandardVoiceModelConfiguration(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(EvaluationAzureStandardVoiceModelConfiguration)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EvaluationAzureStandardVoiceModelConfiguration IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => (EvaluationAzureStandardVoiceModelConfiguration)PersistableModelCreateCore(data, options);
+        EvaluationAzureStandardVoiceModelConfiguration IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => ((EvaluationAzureStandardVoiceModelConfiguration)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,7 +62,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<EvaluationAzureStandardVoiceModelConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -70,8 +70,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(EvaluationAzureStandardVoiceModelConfiguration)} does not support writing '{format}' format.");
             }
@@ -87,26 +87,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EvaluationAzureStandardVoiceModelConfiguration IJsonModel<EvaluationAzureStandardVoiceModelConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (EvaluationAzureStandardVoiceModelConfiguration)JsonModelCreateCore(ref reader, options);
+        EvaluationAzureStandardVoiceModelConfiguration IJsonModel<EvaluationAzureStandardVoiceModelConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((EvaluationAzureStandardVoiceModelConfiguration)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EvaluationVoiceModelConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(EvaluationAzureStandardVoiceModelConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeEvaluationAzureStandardVoiceModelConfiguration(document.RootElement, options);
+            return EvaluationAzureStandardVoiceModelConfiguration.DeserializeEvaluationAzureStandardVoiceModelConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static EvaluationAzureStandardVoiceModelConfiguration DeserializeEvaluationAzureStandardVoiceModelConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -128,14 +128,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("temperature"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     temperature = prop.Value.GetSingle();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

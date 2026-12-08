@@ -16,13 +16,13 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ResponseItem PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentWorkflowPreviewActionResponseItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentWorkflowPreviewActionResponseItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAgentWorkflowPreviewActionResponseItem(document.RootElement, data, options);
+                        return AgentWorkflowPreviewActionResponseItem.DeserializeAgentWorkflowPreviewActionResponseItem(document.RootElement, data, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AgentWorkflowPreviewActionResponseItem)} does not support reading '{options.Format}' format.");
@@ -32,7 +32,7 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentWorkflowPreviewActionResponseItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentWorkflowPreviewActionResponseItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -43,11 +43,11 @@ namespace Azure.AI.Extensions.OpenAI
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AgentWorkflowPreviewActionResponseItem>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AgentWorkflowPreviewActionResponseItem>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentWorkflowPreviewActionResponseItem IPersistableModel<AgentWorkflowPreviewActionResponseItem>.Create(BinaryData data, ModelReaderWriterOptions options) => (AgentWorkflowPreviewActionResponseItem)PersistableModelCreateCore(data, options);
+        AgentWorkflowPreviewActionResponseItem IPersistableModel<AgentWorkflowPreviewActionResponseItem>.Create(BinaryData data, ModelReaderWriterOptions options) => ((AgentWorkflowPreviewActionResponseItem)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AgentWorkflowPreviewActionResponseItem>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.AI.Extensions.OpenAI
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,8 +73,8 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentWorkflowPreviewActionResponseItem>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentWorkflowPreviewActionResponseItem>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentWorkflowPreviewActionResponseItem)} does not support writing '{format}' format.");
             }
@@ -90,12 +90,12 @@ namespace Azure.AI.Extensions.OpenAI
                 writer.WritePropertyName("action_id"u8);
                 writer.WriteStringValue(ActionId);
             }
-            if (Optional.IsDefined(ParentActionId) && !Patch.Contains("$.parent_action_id"u8))
+            if ((Optional.IsDefined(ParentActionId) && !Patch.Contains("$.parent_action_id"u8)))
             {
                 writer.WritePropertyName("parent_action_id"u8);
                 writer.WriteStringValue(ParentActionId);
             }
-            if (Optional.IsDefined(PreviousActionId) && !Patch.Contains("$.previous_action_id"u8))
+            if ((Optional.IsDefined(PreviousActionId) && !Patch.Contains("$.previous_action_id"u8)))
             {
                 writer.WritePropertyName("previous_action_id"u8);
                 writer.WriteStringValue(PreviousActionId);
@@ -112,19 +112,19 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentWorkflowPreviewActionResponseItem IJsonModel<AgentWorkflowPreviewActionResponseItem>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (AgentWorkflowPreviewActionResponseItem)JsonModelCreateCore(ref reader, options);
+        AgentWorkflowPreviewActionResponseItem IJsonModel<AgentWorkflowPreviewActionResponseItem>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((AgentWorkflowPreviewActionResponseItem)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ResponseItem JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentWorkflowPreviewActionResponseItem>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentWorkflowPreviewActionResponseItem>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentWorkflowPreviewActionResponseItem)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAgentWorkflowPreviewActionResponseItem(document.RootElement, null, options);
+            return AgentWorkflowPreviewActionResponseItem.DeserializeAgentWorkflowPreviewActionResponseItem(document.RootElement, null, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
@@ -132,7 +132,7 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AgentWorkflowPreviewActionResponseItem DeserializeAgentWorkflowPreviewActionResponseItem(JsonElement element, BinaryData data, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -146,7 +146,7 @@ namespace Azure.AI.Extensions.OpenAI
             string previousActionId = default;
             AgentWorkflowPreviewActionStatus? status = default;
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
-            JsonPatch patch = new JsonPatch(data is null ? ReadOnlyMemory<byte>.Empty : data.ToMemory());
+            JsonPatch patch = new JsonPatch((data is null) ? ReadOnlyMemory<byte>.Empty : data.ToMemory());
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
             foreach (var prop in element.EnumerateObject())
             {
@@ -162,7 +162,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("agent_reference"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }

@@ -71,18 +71,18 @@ namespace Azure.Messaging.EventGrid.SystemEvents
 
         /// <summary> Converts a string to a <see cref="AcsRouterUpdatedWorkerProperty"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AcsRouterUpdatedWorkerProperty?(string value) => value == null ? (AcsRouterUpdatedWorkerProperty?)null : new AcsRouterUpdatedWorkerProperty(value);
+        public static implicit operator AcsRouterUpdatedWorkerProperty?(string value) => (value == null) ? ((AcsRouterUpdatedWorkerProperty?)null) : new AcsRouterUpdatedWorkerProperty(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AcsRouterUpdatedWorkerProperty other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AcsRouterUpdatedWorkerProperty other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AcsRouterUpdatedWorkerProperty other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

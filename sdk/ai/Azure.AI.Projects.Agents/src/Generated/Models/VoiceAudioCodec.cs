@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> An audio codec. Additional values may be added over time. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct VoiceAudioCodec : IEquatable<VoiceAudioCodec>
     {
         private readonly string _value;
@@ -55,18 +55,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAudioCodec"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAudioCodec?(string value) => value == null ? (VoiceAudioCodec?)null : new VoiceAudioCodec(value);
+        public static implicit operator VoiceAudioCodec?(string value) => (value == null) ? ((VoiceAudioCodec?)null) : new VoiceAudioCodec(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VoiceAudioCodec other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VoiceAudioCodec other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VoiceAudioCodec other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

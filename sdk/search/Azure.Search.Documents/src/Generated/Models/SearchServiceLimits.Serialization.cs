@@ -20,13 +20,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchServiceLimits PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchServiceLimits>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchServiceLimits>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSearchServiceLimits(document.RootElement, options);
+                        return SearchServiceLimits.DeserializeSearchServiceLimits(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SearchServiceLimits)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchServiceLimits>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchServiceLimits>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SearchServiceLimits>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SearchServiceLimits>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchServiceLimits IPersistableModel<SearchServiceLimits>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SearchServiceLimits IPersistableModel<SearchServiceLimits>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SearchServiceLimits>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<SearchServiceLimits>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,14 +69,14 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchServiceLimits>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchServiceLimits>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchServiceLimits)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(MaxFieldsPerIndex, _maxFieldsPerIndexIsDefined))
             {
-                if (MaxFieldsPerIndex != null)
+                if ((MaxFieldsPerIndex != null))
                 {
                     writer.WritePropertyName("maxFieldsPerIndex"u8);
                     writer.WriteNumberValue(MaxFieldsPerIndex.Value);
@@ -88,7 +88,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaxFieldNestingDepthPerIndex, _maxFieldNestingDepthPerIndexIsDefined))
             {
-                if (MaxFieldNestingDepthPerIndex != null)
+                if ((MaxFieldNestingDepthPerIndex != null))
                 {
                     writer.WritePropertyName("maxFieldNestingDepthPerIndex"u8);
                     writer.WriteNumberValue(MaxFieldNestingDepthPerIndex.Value);
@@ -100,7 +100,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaxComplexCollectionFieldsPerIndex, _maxComplexCollectionFieldsPerIndexIsDefined))
             {
-                if (MaxComplexCollectionFieldsPerIndex != null)
+                if ((MaxComplexCollectionFieldsPerIndex != null))
                 {
                     writer.WritePropertyName("maxComplexCollectionFieldsPerIndex"u8);
                     writer.WriteNumberValue(MaxComplexCollectionFieldsPerIndex.Value);
@@ -112,7 +112,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaxComplexObjectsInCollectionsPerDocument, _maxComplexObjectsInCollectionsPerDocumentIsDefined))
             {
-                if (MaxComplexObjectsInCollectionsPerDocument != null)
+                if ((MaxComplexObjectsInCollectionsPerDocument != null))
                 {
                     writer.WritePropertyName("maxComplexObjectsInCollectionsPerDocument"u8);
                     writer.WriteNumberValue(MaxComplexObjectsInCollectionsPerDocument.Value);
@@ -124,7 +124,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaxStoragePerIndexInBytes, _maxStoragePerIndexInBytesIsDefined))
             {
-                if (MaxStoragePerIndexInBytes != null)
+                if ((MaxStoragePerIndexInBytes != null))
                 {
                     writer.WritePropertyName("maxStoragePerIndex"u8);
                     writer.WriteNumberValue(MaxStoragePerIndexInBytes.Value);
@@ -136,7 +136,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaxCumulativeIndexerRuntimeSeconds, _maxCumulativeIndexerRuntimeSecondsIsDefined))
             {
-                if (MaxCumulativeIndexerRuntimeSeconds != null)
+                if ((MaxCumulativeIndexerRuntimeSeconds != null))
                 {
                     writer.WritePropertyName("maxCumulativeIndexerRuntimeSeconds"u8);
                     writer.WriteNumberValue(MaxCumulativeIndexerRuntimeSeconds.Value);
@@ -148,7 +148,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaxVectorIndexSizePerIndexInBytes, _maxVectorIndexSizePerIndexInBytesIsDefined))
             {
-                if (MaxVectorIndexSizePerIndexInBytes != null)
+                if ((MaxVectorIndexSizePerIndexInBytes != null))
                 {
                     writer.WritePropertyName("maxVectorIndexSizePerIndexInBytes"u8);
                     writer.WriteNumberValue(MaxVectorIndexSizePerIndexInBytes.Value);
@@ -158,7 +158,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     writer.WriteNull("maxVectorIndexSizePerIndexInBytes"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -177,26 +177,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchServiceLimits IJsonModel<SearchServiceLimits>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SearchServiceLimits IJsonModel<SearchServiceLimits>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchServiceLimits JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchServiceLimits>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchServiceLimits>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchServiceLimits)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSearchServiceLimits(document.RootElement, options);
+            return SearchServiceLimits.DeserializeSearchServiceLimits(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SearchServiceLimits DeserializeSearchServiceLimits(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -220,7 +220,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maxFieldsPerIndex"u8))
                 {
                     maxFieldsPerIndexIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxFieldsPerIndex = null;
                         continue;
@@ -231,7 +231,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maxFieldNestingDepthPerIndex"u8))
                 {
                     maxFieldNestingDepthPerIndexIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxFieldNestingDepthPerIndex = null;
                         continue;
@@ -242,7 +242,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maxComplexCollectionFieldsPerIndex"u8))
                 {
                     maxComplexCollectionFieldsPerIndexIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxComplexCollectionFieldsPerIndex = null;
                         continue;
@@ -253,7 +253,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maxComplexObjectsInCollectionsPerDocument"u8))
                 {
                     maxComplexObjectsInCollectionsPerDocumentIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxComplexObjectsInCollectionsPerDocument = null;
                         continue;
@@ -264,7 +264,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maxStoragePerIndex"u8))
                 {
                     maxStoragePerIndexInBytesIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxStoragePerIndexInBytes = null;
                         continue;
@@ -275,7 +275,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maxCumulativeIndexerRuntimeSeconds"u8))
                 {
                     maxCumulativeIndexerRuntimeSecondsIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxCumulativeIndexerRuntimeSeconds = null;
                         continue;
@@ -286,7 +286,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maxVectorIndexSizePerIndexInBytes"u8))
                 {
                     maxVectorIndexSizePerIndexInBytesIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxVectorIndexSizePerIndexInBytes = null;
                         continue;
@@ -294,7 +294,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     maxVectorIndexSizePerIndexInBytes = prop.Value.GetInt64();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

@@ -10,7 +10,7 @@ namespace Azure.AI.Extensions.OpenAI
     internal static partial class MicrosoftCopilotBuiltInToolExtensions
     {
         /// <param name="value"> The value to serialize. </param>
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         public static string ToSerialString(this MicrosoftCopilotBuiltInTool value) => value switch
         {
             MicrosoftCopilotBuiltInTool.FilesystemRead => "filesystem_read",
@@ -22,7 +22,7 @@ namespace Azure.AI.Extensions.OpenAI
         };
 
         /// <param name="value"> The value to deserialize. </param>
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         public static MicrosoftCopilotBuiltInTool ToMicrosoftCopilotBuiltInTool(this string value)
         {
             if (StringComparer.OrdinalIgnoreCase.Equals(value, "filesystem_read"))

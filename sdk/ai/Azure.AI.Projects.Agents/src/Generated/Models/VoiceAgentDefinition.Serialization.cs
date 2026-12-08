@@ -20,13 +20,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ProjectsAgentDefinition PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeVoiceAgentDefinition(document.RootElement, options);
+                        return VoiceAgentDefinition.DeserializeVoiceAgentDefinition(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(VoiceAgentDefinition)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<VoiceAgentDefinition>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<VoiceAgentDefinition>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentDefinition IPersistableModel<VoiceAgentDefinition>.Create(BinaryData data, ModelReaderWriterOptions options) => (VoiceAgentDefinition)PersistableModelCreateCore(data, options);
+        VoiceAgentDefinition IPersistableModel<VoiceAgentDefinition>.Create(BinaryData data, ModelReaderWriterOptions options) => ((VoiceAgentDefinition)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<VoiceAgentDefinition>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<VoiceAgentDefinition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,8 +69,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentDefinition)} does not support writing '{format}' format.");
             }
@@ -88,7 +88,7 @@ namespace Azure.AI.Projects.Agents
             if (Optional.IsDefined(ConversationEngine))
             {
                 writer.WritePropertyName("conversation_engine"u8);
-                writer.WriteObjectValue(ConversationEngine, options);
+                writer.WriteObjectValue<VoiceConversationEngine>(ConversationEngine, options);
             }
             if (Optional.IsDefined(Instructions))
             {
@@ -98,17 +98,17 @@ namespace Azure.AI.Projects.Agents
             if (Optional.IsDefined(Greeting))
             {
                 writer.WritePropertyName("greeting"u8);
-                writer.WriteObjectValue(Greeting, options);
+                writer.WriteObjectValue<VoiceAgentGreetingConfiguration>(Greeting, options);
             }
             if (Optional.IsDefined(Audio))
             {
                 writer.WritePropertyName("audio"u8);
-                writer.WriteObjectValue(Audio, options);
+                writer.WriteObjectValue<VoiceAgentAudioConfiguration>(Audio, options);
             }
             if (Optional.IsDefined(Soundscape))
             {
                 writer.WritePropertyName("soundscape"u8);
-                writer.WriteObjectValue(Soundscape, options);
+                writer.WriteObjectValue<VoiceAgentSoundscapeConfiguration>(Soundscape, options);
             }
             if (Optional.IsCollectionDefined(OutputModalities))
             {
@@ -145,12 +145,12 @@ namespace Azure.AI.Projects.Agents
             if (Optional.IsDefined(InterimResponse))
             {
                 writer.WritePropertyName("interim_response"u8);
-                writer.WriteObjectValue(InterimResponse, options);
+                writer.WriteObjectValue<VoiceAgentInterimResponseConfiguration>(InterimResponse, options);
             }
             if (Optional.IsDefined(Avatar))
             {
                 writer.WritePropertyName("avatar"u8);
-                writer.WriteObjectValue(Avatar, options);
+                writer.WriteObjectValue<VoiceAgentAvatarConfiguration>(Avatar, options);
             }
             if (Optional.IsCollectionDefined(Tools))
             {
@@ -158,7 +158,7 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (VoiceAgentTool item in Tools)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<VoiceAgentTool>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -186,19 +186,19 @@ namespace Azure.AI.Projects.Agents
                 foreach (var item in StructuredInputs)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<StructuredInputDefinition>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
             if (Optional.IsDefined(SubagentConfig))
             {
                 writer.WritePropertyName("subagent_config"u8);
-                writer.WriteObjectValue(SubagentConfig, options);
+                writer.WriteObjectValue<VoiceAgentSubagentConfiguration>(SubagentConfig, options);
             }
             if (Optional.IsDefined(PostCall))
             {
                 writer.WritePropertyName("post_call"u8);
-                writer.WriteObjectValue(PostCall, options);
+                writer.WriteObjectValue<VoiceAgentPostCallConfiguration>(PostCall, options);
             }
             if (Optional.IsDefined(Store))
             {
@@ -209,26 +209,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentDefinition IJsonModel<VoiceAgentDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (VoiceAgentDefinition)JsonModelCreateCore(ref reader, options);
+        VoiceAgentDefinition IJsonModel<VoiceAgentDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((VoiceAgentDefinition)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ProjectsAgentDefinition JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentDefinition)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeVoiceAgentDefinition(document.RootElement, options);
+            return VoiceAgentDefinition.DeserializeVoiceAgentDefinition(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static VoiceAgentDefinition DeserializeVoiceAgentDefinition(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -263,16 +263,16 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("rai_config"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
-                    contentFilterConfiguration = ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
+                    contentFilterConfiguration = Agents.ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("model_type"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -286,7 +286,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("conversation_engine"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -300,7 +300,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("greeting"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -309,7 +309,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("audio"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -318,7 +318,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("soundscape"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -327,7 +327,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("output_modalities"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -341,7 +341,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("max_output_tokens"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -350,7 +350,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("include"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -364,7 +364,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("interim_response"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -373,7 +373,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("avatar"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -382,7 +382,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("tools"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -396,7 +396,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("tool_choice"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -405,7 +405,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("parallel_tool_calls"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -414,7 +414,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("structured_inputs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -428,7 +428,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("subagent_config"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -437,7 +437,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("post_call"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -446,14 +446,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("store"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     store = prop.Value.GetBoolean();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -469,15 +469,15 @@ namespace Azure.AI.Projects.Agents
                 greeting,
                 audio,
                 soundscape,
-                outputModalities ?? new ChangeTrackingList<VoiceOutputModality>(),
+                (outputModalities ?? new ChangeTrackingList<VoiceOutputModality>()),
                 internalMaxOutputTokens,
-                include ?? new ChangeTrackingList<VoiceAgentSessionIncludeOption>(),
+                (include ?? new ChangeTrackingList<VoiceAgentSessionIncludeOption>()),
                 interimResponse,
                 avatar,
-                tools ?? new ChangeTrackingList<VoiceAgentTool>(),
+                (tools ?? new ChangeTrackingList<VoiceAgentTool>()),
                 internalToolChoice,
                 parallelToolCalls,
-                structuredInputs ?? new ChangeTrackingDictionary<string, StructuredInputDefinition>(),
+                (structuredInputs ?? new ChangeTrackingDictionary<string, StructuredInputDefinition>()),
                 subagentConfig,
                 postCall,
                 store);

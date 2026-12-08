@@ -25,27 +25,27 @@ namespace Azure.AI.Projects
             ClientUriBuilder uri = new ClientUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/agent_insight_monitors", false);
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("after", after, true);
             }
-            if (before != null)
+            if ((before != null))
             {
                 uri.AppendQuery("before", before, true);
             }
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (order != null)
+            if ((order != null))
             {
                 uri.AppendQuery("order", order, true);
             }
-            if (agentName != null)
+            if ((agentName != null))
             {
                 uri.AppendQuery("agent_name", agentName, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -61,7 +61,7 @@ namespace Azure.AI.Projects
             ClientUriBuilder uri = new ClientUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/agent_insight_monitors", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -80,7 +80,7 @@ namespace Azure.AI.Projects
             uri.Reset(_endpoint);
             uri.AppendPath("/agent_insight_monitors/", false);
             uri.AppendPath(monitorId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -97,7 +97,7 @@ namespace Azure.AI.Projects
             uri.Reset(_endpoint);
             uri.AppendPath("/agent_insight_monitors/", false);
             uri.AppendPath(monitorId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -113,7 +113,7 @@ namespace Azure.AI.Projects
             uri.Reset(_endpoint);
             uri.AppendPath("/agent_insight_monitors/", false);
             uri.AppendPath(monitorId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -133,7 +133,7 @@ namespace Azure.AI.Projects
             uri.AppendPath("/agent_insight_monitors/", false);
             uri.AppendPath(monitorId, true);
             uri.AppendPath(":reset", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -150,13 +150,13 @@ namespace Azure.AI.Projects
             uri.AppendPath("/agent_insight_monitors/", false);
             uri.AppendPath(monitorId, true);
             uri.AppendPath("/runs", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
             PipelineMessage message = Pipeline.CreateMessage(uri.ToUri(), "POST", PipelineMessageClassifier201);
             PipelineRequest request = message.Request;
-            if (operationId != null)
+            if ((operationId != null))
             {
                 request.Headers.Set("Operation-Id", operationId);
             }
@@ -174,31 +174,31 @@ namespace Azure.AI.Projects
             uri.AppendPath("/agent_insight_monitors/", false);
             uri.AppendPath(monitorId, true);
             uri.AppendPath("/runs", false);
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("after", after, true);
             }
-            if (before != null)
+            if ((before != null))
             {
                 uri.AppendQuery("before", before, true);
             }
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (order != null)
+            if ((order != null))
             {
                 uri.AppendQuery("order", order, true);
             }
-            if (status != null)
+            if ((status != null))
             {
                 uri.AppendQuery("status", status, true);
             }
-            if (trigger != null)
+            if ((trigger != null))
             {
                 uri.AppendQuery("trigger", trigger, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -217,7 +217,7 @@ namespace Azure.AI.Projects
             uri.AppendPath(monitorId, true);
             uri.AppendPath("/runs/", false);
             uri.AppendPath(runId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -237,7 +237,7 @@ namespace Azure.AI.Projects
             uri.AppendPath("/runs/", false);
             uri.AppendPath(runId, true);
             uri.AppendPath(":cancel", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -255,39 +255,39 @@ namespace Azure.AI.Projects
             uri.AppendPath("/agent_insight_monitors/", false);
             uri.AppendPath(monitorId, true);
             uri.AppendPath("/insights", false);
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("after", after, true);
             }
-            if (before != null)
+            if ((before != null))
             {
                 uri.AppendQuery("before", before, true);
             }
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (order != null)
+            if ((order != null))
             {
                 uri.AppendQuery("order", order, true);
             }
-            if (category != null)
+            if ((category != null))
             {
                 uri.AppendQuery("category", category, true);
             }
-            if (severity != null)
+            if ((severity != null))
             {
                 uri.AppendQuery("severity", severity, true);
             }
-            if (status != null)
+            if ((status != null))
             {
                 uri.AppendQuery("status", status, true);
             }
-            if (includeDetails != null)
+            if ((includeDetails != null))
             {
                 uri.AppendQuery("include_details", TypeFormatters.ConvertToString(includeDetails), true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -306,11 +306,11 @@ namespace Azure.AI.Projects
             uri.AppendPath(monitorId, true);
             uri.AppendPath("/insights/", false);
             uri.AppendPath(insightId, true);
-            if (includeDetails != null)
+            if ((includeDetails != null))
             {
                 uri.AppendQuery("include_details", TypeFormatters.ConvertToString(includeDetails), true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -329,7 +329,7 @@ namespace Azure.AI.Projects
             uri.AppendPath(monitorId, true);
             uri.AppendPath("/insights/", false);
             uri.AppendPath(insightId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

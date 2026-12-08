@@ -14,21 +14,21 @@ namespace Payload.MultiPart
 {
     public partial class MultiPartRequestWithWireName
     {
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public MultiPartRequestWithWireName(string identifier, string imagePath) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public MultiPartRequestWithWireName(string identifier, Stream image) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public MultiPartRequestWithWireName(string identifier, BinaryData image) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public MultiPartRequestWithWireName(string identifier, FileBinaryContent image) => throw null;
 
         public string Identifier => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent Image => throw null;
     }
 }

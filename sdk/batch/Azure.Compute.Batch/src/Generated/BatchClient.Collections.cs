@@ -43,7 +43,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApplicationsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetApplicationsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -59,23 +59,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetApplicationsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchApplicationListResult result = (BatchApplicationListResult)response;
+                    BatchApplicationListResult result = ((BatchApplicationListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -87,7 +87,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetApplicationsRequest(nextLink, _timeout, _requestOn, _maxResults, _context) : _client.CreateGetApplicationsRequest(_timeout, _requestOn, _maxResults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetApplicationsRequest(nextLink, _timeout, _requestOn, _maxResults, _context) : _client.CreateGetApplicationsRequest(_timeout, _requestOn, _maxResults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -125,7 +125,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApplicationsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetApplicationsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -141,31 +141,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetApplicationsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchApplicationListResult result = (BatchApplicationListResult)response;
+                    BatchApplicationListResult result = ((BatchApplicationListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -178,15 +178,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetApplicationsRequest(nextLink, _timeout, _requestOn, _maxResults, _context) : _client.CreateGetApplicationsRequest(_timeout, _requestOn, _maxResults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetApplicationsRequest(nextLink, _timeout, _requestOn, _maxResults, _context) : _client.CreateGetApplicationsRequest(_timeout, _requestOn, _maxResults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -224,7 +224,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApplicationsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetApplicationsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -240,18 +240,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetApplicationsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchApplication>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchApplicationListResult result = (BatchApplicationListResult)response;
+                    BatchApplicationListResult result = ((BatchApplicationListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchApplication>.FromValues((IReadOnlyList<BatchApplication>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchApplication>.FromValues(((IReadOnlyList<BatchApplication>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -263,7 +263,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetApplicationsRequest(nextLink, _timeout, _requestOn, _maxResults, _context) : _client.CreateGetApplicationsRequest(_timeout, _requestOn, _maxResults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetApplicationsRequest(nextLink, _timeout, _requestOn, _maxResults, _context) : _client.CreateGetApplicationsRequest(_timeout, _requestOn, _maxResults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -301,7 +301,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApplicationsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetApplicationsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -317,26 +317,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetApplicationsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchApplication>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchApplication>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchApplication>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchApplicationListResult result = (BatchApplicationListResult)response;
+                    BatchApplicationListResult result = ((BatchApplicationListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchApplication>.FromValues((IReadOnlyList<BatchApplication>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchApplication>.FromValues(((IReadOnlyList<BatchApplication>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -349,15 +349,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetApplicationsRequest(nextLink, _timeout, _requestOn, _maxResults, _context) : _client.CreateGetApplicationsRequest(_timeout, _requestOn, _maxResults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetApplicationsRequest(nextLink, _timeout, _requestOn, _maxResults, _context) : _client.CreateGetApplicationsRequest(_timeout, _requestOn, _maxResults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -404,7 +404,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -423,23 +423,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetPoolsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchPoolListResult result = (BatchPoolListResult)response;
+                    BatchPoolListResult result = ((BatchPoolListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -451,7 +451,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetPoolsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetPoolsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -498,7 +498,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -517,31 +517,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetPoolsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchPoolListResult result = (BatchPoolListResult)response;
+                    BatchPoolListResult result = ((BatchPoolListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -554,15 +554,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetPoolsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetPoolsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -609,7 +609,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -628,18 +628,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetPoolsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchPool>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchPoolListResult result = (BatchPoolListResult)response;
+                    BatchPoolListResult result = ((BatchPoolListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchPool>.FromValues((IReadOnlyList<BatchPool>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchPool>.FromValues(((IReadOnlyList<BatchPool>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -651,7 +651,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetPoolsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetPoolsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -698,7 +698,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -717,26 +717,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetPoolsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchPool>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchPool>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchPool>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchPoolListResult result = (BatchPoolListResult)response;
+                    BatchPoolListResult result = ((BatchPoolListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchPool>.FromValues((IReadOnlyList<BatchPool>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchPool>.FromValues(((IReadOnlyList<BatchPool>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -749,15 +749,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetPoolsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetPoolsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -800,7 +800,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedImagesCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedImagesCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -817,23 +817,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetSupportedImagesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchAccountListSupportedImagesResult result = (BatchAccountListSupportedImagesResult)response;
+                    BatchAccountListSupportedImagesResult result = ((BatchAccountListSupportedImagesResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -845,7 +845,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedImagesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetSupportedImagesRequest(_timeout, _requestOn, _maxResults, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedImagesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetSupportedImagesRequest(_timeout, _requestOn, _maxResults, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -888,7 +888,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedImagesAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedImagesAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -905,31 +905,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetSupportedImagesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchAccountListSupportedImagesResult result = (BatchAccountListSupportedImagesResult)response;
+                    BatchAccountListSupportedImagesResult result = ((BatchAccountListSupportedImagesResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -942,15 +942,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedImagesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetSupportedImagesRequest(_timeout, _requestOn, _maxResults, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedImagesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetSupportedImagesRequest(_timeout, _requestOn, _maxResults, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -993,7 +993,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedImagesCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedImagesCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -1010,18 +1010,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetSupportedImagesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchSupportedImage>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchAccountListSupportedImagesResult result = (BatchAccountListSupportedImagesResult)response;
+                    BatchAccountListSupportedImagesResult result = ((BatchAccountListSupportedImagesResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchSupportedImage>.FromValues((IReadOnlyList<BatchSupportedImage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchSupportedImage>.FromValues(((IReadOnlyList<BatchSupportedImage>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1033,7 +1033,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedImagesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetSupportedImagesRequest(_timeout, _requestOn, _maxResults, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedImagesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetSupportedImagesRequest(_timeout, _requestOn, _maxResults, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1076,7 +1076,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedImagesAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSupportedImagesAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -1093,26 +1093,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetSupportedImagesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchSupportedImage>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchSupportedImage>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchSupportedImage>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchAccountListSupportedImagesResult result = (BatchAccountListSupportedImagesResult)response;
+                    BatchAccountListSupportedImagesResult result = ((BatchAccountListSupportedImagesResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchSupportedImage>.FromValues((IReadOnlyList<BatchSupportedImage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchSupportedImage>.FromValues(((IReadOnlyList<BatchSupportedImage>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1125,15 +1125,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSupportedImagesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetSupportedImagesRequest(_timeout, _requestOn, _maxResults, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSupportedImagesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetSupportedImagesRequest(_timeout, _requestOn, _maxResults, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1176,7 +1176,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolNodeCountsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolNodeCountsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -1193,23 +1193,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetPoolNodeCountsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchPoolNodeCountsListResult result = (BatchPoolNodeCountsListResult)response;
+                    BatchPoolNodeCountsListResult result = ((BatchPoolNodeCountsListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1221,7 +1221,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolNodeCountsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetPoolNodeCountsRequest(_timeout, _requestOn, _maxResults, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolNodeCountsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetPoolNodeCountsRequest(_timeout, _requestOn, _maxResults, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1264,7 +1264,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolNodeCountsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolNodeCountsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -1281,31 +1281,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetPoolNodeCountsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchPoolNodeCountsListResult result = (BatchPoolNodeCountsListResult)response;
+                    BatchPoolNodeCountsListResult result = ((BatchPoolNodeCountsListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1318,15 +1318,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolNodeCountsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetPoolNodeCountsRequest(_timeout, _requestOn, _maxResults, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolNodeCountsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetPoolNodeCountsRequest(_timeout, _requestOn, _maxResults, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1369,7 +1369,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolNodeCountsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolNodeCountsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -1386,18 +1386,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetPoolNodeCountsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchPoolNodeCounts>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchPoolNodeCountsListResult result = (BatchPoolNodeCountsListResult)response;
+                    BatchPoolNodeCountsListResult result = ((BatchPoolNodeCountsListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchPoolNodeCounts>.FromValues((IReadOnlyList<BatchPoolNodeCounts>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchPoolNodeCounts>.FromValues(((IReadOnlyList<BatchPoolNodeCounts>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1409,7 +1409,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolNodeCountsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetPoolNodeCountsRequest(_timeout, _requestOn, _maxResults, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolNodeCountsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetPoolNodeCountsRequest(_timeout, _requestOn, _maxResults, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1452,7 +1452,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolNodeCountsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolNodeCountsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -1469,26 +1469,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetPoolNodeCountsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchPoolNodeCounts>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchPoolNodeCounts>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchPoolNodeCounts>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchPoolNodeCountsListResult result = (BatchPoolNodeCountsListResult)response;
+                    BatchPoolNodeCountsListResult result = ((BatchPoolNodeCountsListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchPoolNodeCounts>.FromValues((IReadOnlyList<BatchPoolNodeCounts>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchPoolNodeCounts>.FromValues(((IReadOnlyList<BatchPoolNodeCounts>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1501,15 +1501,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolNodeCountsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetPoolNodeCountsRequest(_timeout, _requestOn, _maxResults, _filter, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolNodeCountsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _context) : _client.CreateGetPoolNodeCountsRequest(_timeout, _requestOn, _maxResults, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1556,7 +1556,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -1575,23 +1575,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = ((BatchJobListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1603,7 +1603,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1650,7 +1650,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -1669,31 +1669,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = ((BatchJobListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1706,15 +1706,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1761,7 +1761,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -1780,18 +1780,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchJob>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = ((BatchJobListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchJob>.FromValues((IReadOnlyList<BatchJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchJob>.FromValues(((IReadOnlyList<BatchJob>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1803,7 +1803,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1850,7 +1850,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -1869,26 +1869,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchJob>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchJob>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchJob>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = ((BatchJobListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchJob>.FromValues((IReadOnlyList<BatchJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchJob>.FromValues(((IReadOnlyList<BatchJob>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1901,15 +1901,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobsRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1958,7 +1958,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsFromScheduleCollectionResult(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsFromScheduleCollectionResult(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobScheduleId = jobScheduleId;
@@ -1978,23 +1978,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobsFromScheduleCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = ((BatchJobListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2006,7 +2006,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobsFromScheduleRequest(nextLink, _jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsFromScheduleRequest(_jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobsFromScheduleRequest(nextLink, _jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsFromScheduleRequest(_jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2055,7 +2055,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsFromScheduleAsyncCollectionResult(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsFromScheduleAsyncCollectionResult(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobScheduleId = jobScheduleId;
@@ -2075,31 +2075,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobsFromScheduleAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = ((BatchJobListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2112,15 +2112,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobsFromScheduleRequest(nextLink, _jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsFromScheduleRequest(_jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobsFromScheduleRequest(nextLink, _jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsFromScheduleRequest(_jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2169,7 +2169,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsFromScheduleCollectionResultOfT(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsFromScheduleCollectionResultOfT(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobScheduleId = jobScheduleId;
@@ -2189,18 +2189,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobsFromScheduleCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchJob>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = ((BatchJobListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchJob>.FromValues((IReadOnlyList<BatchJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchJob>.FromValues(((IReadOnlyList<BatchJob>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2212,7 +2212,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobsFromScheduleRequest(nextLink, _jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsFromScheduleRequest(_jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobsFromScheduleRequest(nextLink, _jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsFromScheduleRequest(_jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2261,7 +2261,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsFromScheduleAsyncCollectionResultOfT(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsFromScheduleAsyncCollectionResultOfT(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobScheduleId = jobScheduleId;
@@ -2281,26 +2281,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobsFromScheduleAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchJob>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchJob>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchJob>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = ((BatchJobListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchJob>.FromValues((IReadOnlyList<BatchJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchJob>.FromValues(((IReadOnlyList<BatchJob>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2313,15 +2313,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobsFromScheduleRequest(nextLink, _jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsFromScheduleRequest(_jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobsFromScheduleRequest(nextLink, _jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobsFromScheduleRequest(_jobScheduleId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2368,7 +2368,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobPreparationAndReleaseTaskStatusesCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobPreparationAndReleaseTaskStatusesCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -2387,23 +2387,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobPreparationAndReleaseTaskStatusesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobPreparationAndReleaseTaskStatusListResult result = (BatchJobPreparationAndReleaseTaskStatusListResult)response;
+                    BatchJobPreparationAndReleaseTaskStatusListResult result = ((BatchJobPreparationAndReleaseTaskStatusListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2415,7 +2415,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobPreparationAndReleaseTaskStatusesRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetJobPreparationAndReleaseTaskStatusesRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobPreparationAndReleaseTaskStatusesRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetJobPreparationAndReleaseTaskStatusesRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2462,7 +2462,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -2481,31 +2481,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobPreparationAndReleaseTaskStatusListResult result = (BatchJobPreparationAndReleaseTaskStatusListResult)response;
+                    BatchJobPreparationAndReleaseTaskStatusListResult result = ((BatchJobPreparationAndReleaseTaskStatusListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2518,15 +2518,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobPreparationAndReleaseTaskStatusesRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetJobPreparationAndReleaseTaskStatusesRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobPreparationAndReleaseTaskStatusesRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetJobPreparationAndReleaseTaskStatusesRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2573,7 +2573,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobPreparationAndReleaseTaskStatusesCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobPreparationAndReleaseTaskStatusesCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -2592,18 +2592,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobPreparationAndReleaseTaskStatusesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchJobPreparationAndReleaseTaskStatus>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobPreparationAndReleaseTaskStatusListResult result = (BatchJobPreparationAndReleaseTaskStatusListResult)response;
+                    BatchJobPreparationAndReleaseTaskStatusListResult result = ((BatchJobPreparationAndReleaseTaskStatusListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchJobPreparationAndReleaseTaskStatus>.FromValues((IReadOnlyList<BatchJobPreparationAndReleaseTaskStatus>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchJobPreparationAndReleaseTaskStatus>.FromValues(((IReadOnlyList<BatchJobPreparationAndReleaseTaskStatus>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2615,7 +2615,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobPreparationAndReleaseTaskStatusesRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetJobPreparationAndReleaseTaskStatusesRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobPreparationAndReleaseTaskStatusesRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetJobPreparationAndReleaseTaskStatusesRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2662,7 +2662,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -2681,26 +2681,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchJobPreparationAndReleaseTaskStatus>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchJobPreparationAndReleaseTaskStatus>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchJobPreparationAndReleaseTaskStatus>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobPreparationAndReleaseTaskStatusListResult result = (BatchJobPreparationAndReleaseTaskStatusListResult)response;
+                    BatchJobPreparationAndReleaseTaskStatusListResult result = ((BatchJobPreparationAndReleaseTaskStatusListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchJobPreparationAndReleaseTaskStatus>.FromValues((IReadOnlyList<BatchJobPreparationAndReleaseTaskStatus>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchJobPreparationAndReleaseTaskStatus>.FromValues(((IReadOnlyList<BatchJobPreparationAndReleaseTaskStatus>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2713,15 +2713,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobPreparationAndReleaseTaskStatusesRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetJobPreparationAndReleaseTaskStatusesRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobPreparationAndReleaseTaskStatusesRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetJobPreparationAndReleaseTaskStatusesRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2768,7 +2768,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobSchedulesCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobSchedulesCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -2787,23 +2787,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobSchedulesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobScheduleListResult result = (BatchJobScheduleListResult)response;
+                    BatchJobScheduleListResult result = ((BatchJobScheduleListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2815,7 +2815,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobSchedulesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobSchedulesRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobSchedulesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobSchedulesRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2862,7 +2862,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobSchedulesAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobSchedulesAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -2881,31 +2881,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobSchedulesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobScheduleListResult result = (BatchJobScheduleListResult)response;
+                    BatchJobScheduleListResult result = ((BatchJobScheduleListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2918,15 +2918,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobSchedulesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobSchedulesRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobSchedulesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobSchedulesRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2973,7 +2973,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobSchedulesCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobSchedulesCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -2992,18 +2992,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobSchedulesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchJobSchedule>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobScheduleListResult result = (BatchJobScheduleListResult)response;
+                    BatchJobScheduleListResult result = ((BatchJobScheduleListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchJobSchedule>.FromValues((IReadOnlyList<BatchJobSchedule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchJobSchedule>.FromValues(((IReadOnlyList<BatchJobSchedule>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3015,7 +3015,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobSchedulesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobSchedulesRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobSchedulesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobSchedulesRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -3062,7 +3062,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobSchedulesAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobSchedulesAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _timeout = timeout;
@@ -3081,26 +3081,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetJobSchedulesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchJobSchedule>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchJobSchedule>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchJobSchedule>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchJobScheduleListResult result = (BatchJobScheduleListResult)response;
+                    BatchJobScheduleListResult result = ((BatchJobScheduleListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchJobSchedule>.FromValues((IReadOnlyList<BatchJobSchedule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchJobSchedule>.FromValues(((IReadOnlyList<BatchJobSchedule>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3113,15 +3113,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetJobSchedulesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobSchedulesRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetJobSchedulesRequest(nextLink, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetJobSchedulesRequest(_timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -3170,7 +3170,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -3190,23 +3190,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetTasksCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchTaskListResult result = (BatchTaskListResult)response;
+                    BatchTaskListResult result = ((BatchTaskListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3218,7 +3218,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTasksRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetTasksRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTasksRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetTasksRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -3267,7 +3267,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksAsyncCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksAsyncCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -3287,31 +3287,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetTasksAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchTaskListResult result = (BatchTaskListResult)response;
+                    BatchTaskListResult result = ((BatchTaskListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3324,15 +3324,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTasksRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetTasksRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTasksRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetTasksRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -3381,7 +3381,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -3401,18 +3401,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetTasksCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchTask>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchTaskListResult result = (BatchTaskListResult)response;
+                    BatchTaskListResult result = ((BatchTaskListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchTask>.FromValues((IReadOnlyList<BatchTask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchTask>.FromValues(((IReadOnlyList<BatchTask>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3424,7 +3424,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTasksRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetTasksRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTasksRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetTasksRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -3473,7 +3473,7 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksAsyncCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksAsyncCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -3493,26 +3493,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetTasksAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchTask>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchTask>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchTask>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchTaskListResult result = (BatchTaskListResult)response;
+                    BatchTaskListResult result = ((BatchTaskListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchTask>.FromValues((IReadOnlyList<BatchTask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchTask>.FromValues(((IReadOnlyList<BatchTask>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3525,15 +3525,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTasksRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetTasksRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTasksRequest(nextLink, _jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context) : _client.CreateGetTasksRequest(_jobId, _timeout, _requestOn, _maxResults, _filter, _select, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -3572,7 +3572,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSubTasksCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSubTasksCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -3590,23 +3590,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetSubTasksCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchTaskListSubtasksResult result = (BatchTaskListSubtasksResult)response;
+                    BatchTaskListSubtasksResult result = ((BatchTaskListSubtasksResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3618,7 +3618,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSubTasksRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _select, _context) : _client.CreateGetSubTasksRequest(_jobId, _taskId, _timeout, _requestOn, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSubTasksRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _select, _context) : _client.CreateGetSubTasksRequest(_jobId, _taskId, _timeout, _requestOn, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -3657,7 +3657,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSubTasksAsyncCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSubTasksAsyncCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -3675,31 +3675,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetSubTasksAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchTaskListSubtasksResult result = (BatchTaskListSubtasksResult)response;
+                    BatchTaskListSubtasksResult result = ((BatchTaskListSubtasksResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3712,15 +3712,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSubTasksRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _select, _context) : _client.CreateGetSubTasksRequest(_jobId, _taskId, _timeout, _requestOn, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSubTasksRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _select, _context) : _client.CreateGetSubTasksRequest(_jobId, _taskId, _timeout, _requestOn, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -3759,7 +3759,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSubTasksCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSubTasksCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -3777,18 +3777,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetSubTasksCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchSubtask>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchTaskListSubtasksResult result = (BatchTaskListSubtasksResult)response;
+                    BatchTaskListSubtasksResult result = ((BatchTaskListSubtasksResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchSubtask>.FromValues((IReadOnlyList<BatchSubtask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchSubtask>.FromValues(((IReadOnlyList<BatchSubtask>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3800,7 +3800,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSubTasksRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _select, _context) : _client.CreateGetSubTasksRequest(_jobId, _taskId, _timeout, _requestOn, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSubTasksRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _select, _context) : _client.CreateGetSubTasksRequest(_jobId, _taskId, _timeout, _requestOn, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -3839,7 +3839,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSubTasksAsyncCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSubTasksAsyncCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -3857,26 +3857,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetSubTasksAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchSubtask>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchSubtask>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchSubtask>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchTaskListSubtasksResult result = (BatchTaskListSubtasksResult)response;
+                    BatchTaskListSubtasksResult result = ((BatchTaskListSubtasksResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchSubtask>.FromValues((IReadOnlyList<BatchSubtask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchSubtask>.FromValues(((IReadOnlyList<BatchSubtask>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3889,15 +3889,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSubTasksRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _select, _context) : _client.CreateGetSubTasksRequest(_jobId, _taskId, _timeout, _requestOn, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSubTasksRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _select, _context) : _client.CreateGetSubTasksRequest(_jobId, _taskId, _timeout, _requestOn, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -3949,7 +3949,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTaskFilesCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTaskFilesCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -3969,23 +3969,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetTaskFilesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = ((BatchNodeFileListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3997,7 +3997,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTaskFilesRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetTaskFilesRequest(_jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTaskFilesRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetTaskFilesRequest(_jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -4049,7 +4049,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTaskFilesAsyncCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTaskFilesAsyncCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -4069,31 +4069,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetTaskFilesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = ((BatchNodeFileListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -4106,15 +4106,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTaskFilesRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetTaskFilesRequest(_jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTaskFilesRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetTaskFilesRequest(_jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -4166,7 +4166,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTaskFilesCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTaskFilesCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -4186,18 +4186,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetTaskFilesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchNodeFile>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = ((BatchNodeFileListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchNodeFile>.FromValues((IReadOnlyList<BatchNodeFile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchNodeFile>.FromValues(((IReadOnlyList<BatchNodeFile>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -4209,7 +4209,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTaskFilesRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetTaskFilesRequest(_jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTaskFilesRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetTaskFilesRequest(_jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -4261,7 +4261,7 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTaskFilesAsyncCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTaskFilesAsyncCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _jobId = jobId;
@@ -4281,26 +4281,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetTaskFilesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchNodeFile>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchNodeFile>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchNodeFile>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = ((BatchNodeFileListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchNodeFile>.FromValues((IReadOnlyList<BatchNodeFile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchNodeFile>.FromValues(((IReadOnlyList<BatchNodeFile>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -4313,15 +4313,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTaskFilesRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetTaskFilesRequest(_jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTaskFilesRequest(nextLink, _jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetTaskFilesRequest(_jobId, _taskId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -4368,7 +4368,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodesCollectionResult(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodesCollectionResult(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -4387,23 +4387,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeListResult result = (BatchNodeListResult)response;
+                    BatchNodeListResult result = ((BatchNodeListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -4415,7 +4415,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodesRequest(nextLink, _poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetNodesRequest(_poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodesRequest(nextLink, _poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetNodesRequest(_poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -4462,7 +4462,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodesAsyncCollectionResult(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodesAsyncCollectionResult(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -4481,31 +4481,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeListResult result = (BatchNodeListResult)response;
+                    BatchNodeListResult result = ((BatchNodeListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -4518,15 +4518,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodesRequest(nextLink, _poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetNodesRequest(_poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodesRequest(nextLink, _poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetNodesRequest(_poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -4573,7 +4573,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodesCollectionResultOfT(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodesCollectionResultOfT(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -4592,18 +4592,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchNode>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeListResult result = (BatchNodeListResult)response;
+                    BatchNodeListResult result = ((BatchNodeListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchNode>.FromValues((IReadOnlyList<BatchNode>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchNode>.FromValues(((IReadOnlyList<BatchNode>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -4615,7 +4615,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodesRequest(nextLink, _poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetNodesRequest(_poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodesRequest(nextLink, _poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetNodesRequest(_poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -4662,7 +4662,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodesAsyncCollectionResultOfT(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodesAsyncCollectionResultOfT(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -4681,26 +4681,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchNode>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchNode>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchNode>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeListResult result = (BatchNodeListResult)response;
+                    BatchNodeListResult result = ((BatchNodeListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchNode>.FromValues((IReadOnlyList<BatchNode>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchNode>.FromValues(((IReadOnlyList<BatchNode>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -4713,15 +4713,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodesRequest(nextLink, _poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetNodesRequest(_poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodesRequest(nextLink, _poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context) : _client.CreateGetNodesRequest(_poolId, _timeout, _requestOn, _maxResults, _filter, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -4765,7 +4765,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeExtensionsCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodeExtensionsCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -4784,23 +4784,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodeExtensionsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeVMExtensionListResult result = (BatchNodeVMExtensionListResult)response;
+                    BatchNodeVMExtensionListResult result = ((BatchNodeVMExtensionListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -4812,7 +4812,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodeExtensionsRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context) : _client.CreateGetNodeExtensionsRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodeExtensionsRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context) : _client.CreateGetNodeExtensionsRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -4856,7 +4856,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeExtensionsAsyncCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodeExtensionsAsyncCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -4875,31 +4875,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodeExtensionsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeVMExtensionListResult result = (BatchNodeVMExtensionListResult)response;
+                    BatchNodeVMExtensionListResult result = ((BatchNodeVMExtensionListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -4912,15 +4912,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodeExtensionsRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context) : _client.CreateGetNodeExtensionsRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodeExtensionsRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context) : _client.CreateGetNodeExtensionsRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -4964,7 +4964,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeExtensionsCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodeExtensionsCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -4983,18 +4983,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodeExtensionsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchNodeVMExtension>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeVMExtensionListResult result = (BatchNodeVMExtensionListResult)response;
+                    BatchNodeVMExtensionListResult result = ((BatchNodeVMExtensionListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchNodeVMExtension>.FromValues((IReadOnlyList<BatchNodeVMExtension>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchNodeVMExtension>.FromValues(((IReadOnlyList<BatchNodeVMExtension>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -5006,7 +5006,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodeExtensionsRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context) : _client.CreateGetNodeExtensionsRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodeExtensionsRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context) : _client.CreateGetNodeExtensionsRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -5050,7 +5050,7 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeExtensionsAsyncCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodeExtensionsAsyncCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -5069,26 +5069,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodeExtensionsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchNodeVMExtension>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchNodeVMExtension>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchNodeVMExtension>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeVMExtensionListResult result = (BatchNodeVMExtensionListResult)response;
+                    BatchNodeVMExtensionListResult result = ((BatchNodeVMExtensionListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchNodeVMExtension>.FromValues((IReadOnlyList<BatchNodeVMExtension>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchNodeVMExtension>.FromValues(((IReadOnlyList<BatchNodeVMExtension>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -5101,15 +5101,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodeExtensionsRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context) : _client.CreateGetNodeExtensionsRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodeExtensionsRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context) : _client.CreateGetNodeExtensionsRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _select, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -5158,7 +5158,7 @@ namespace Azure.Compute.Batch
             /// <param name="recursive"> Whether to list children of a directory. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeFilesCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodeFilesCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -5178,23 +5178,23 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodeFilesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = ((BatchNodeFileListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -5206,7 +5206,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodeFilesRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetNodeFilesRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodeFilesRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetNodeFilesRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -5255,7 +5255,7 @@ namespace Azure.Compute.Batch
             /// <param name="recursive"> Whether to list children of a directory. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeFilesAsyncCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodeFilesAsyncCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -5275,31 +5275,31 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodeFilesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = ((BatchNodeFileListResult)response);
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureComputeBatchContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -5312,15 +5312,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodeFilesRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetNodeFilesRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodeFilesRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetNodeFilesRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -5369,7 +5369,7 @@ namespace Azure.Compute.Batch
             /// <param name="recursive"> Whether to list children of a directory. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeFilesCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodeFilesCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -5389,18 +5389,18 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodeFilesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BatchNodeFile>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = ((BatchNodeFileListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchNodeFile>.FromValues((IReadOnlyList<BatchNodeFile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchNodeFile>.FromValues(((IReadOnlyList<BatchNodeFile>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -5412,7 +5412,7 @@ namespace Azure.Compute.Batch
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodeFilesRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetNodeFilesRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodeFilesRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetNodeFilesRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -5461,7 +5461,7 @@ namespace Azure.Compute.Batch
             /// <param name="recursive"> Whether to list children of a directory. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeFilesAsyncCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetNodeFilesAsyncCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _poolId = poolId;
@@ -5481,26 +5481,26 @@ namespace Azure.Compute.Batch
             /// <returns> The pages of GetNodeFilesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BatchNodeFile>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BatchNodeFile>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BatchNodeFile>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = ((BatchNodeFileListResult)response);
                     nextPage = result.OdataNextLink;
-                    yield return Page<BatchNodeFile>.FromValues((IReadOnlyList<BatchNodeFile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BatchNodeFile>.FromValues(((IReadOnlyList<BatchNodeFile>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -5513,15 +5513,15 @@ namespace Azure.Compute.Batch
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetNodeFilesRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetNodeFilesRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetNodeFilesRequest(nextLink, _poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context) : _client.CreateGetNodeFilesRequest(_poolId, _nodeId, _timeout, _requestOn, _maxResults, _filter, _recursive, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

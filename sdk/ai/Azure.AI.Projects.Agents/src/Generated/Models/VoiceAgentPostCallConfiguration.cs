@@ -10,7 +10,7 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Post-call delivery configuration. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentPostCallConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

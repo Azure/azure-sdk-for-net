@@ -23,8 +23,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientLocation._MoveMethodParameterTo
 
         public MoveMethodParameterToClient(Uri endpoint, string storageAccount, MoveMethodParameterToClientOptions options) : this(null, endpoint, storageAccount, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public MoveMethodParameterToClient(MoveMethodParameterToClientSettings settings) : this(null, settings?.Endpoint, settings?.StorageAccount, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public MoveMethodParameterToClient(MoveMethodParameterToClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.StorageAccount, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

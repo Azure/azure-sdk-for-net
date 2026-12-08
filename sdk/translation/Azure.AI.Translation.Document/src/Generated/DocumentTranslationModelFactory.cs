@@ -126,7 +126,7 @@ namespace Azure.AI.Translation.Document
         /// <param name="glossaries"> List of Glossary. </param>
         /// <param name="storageSource"> Storage Source. </param>
         /// <returns> A new <see cref="Document.TranslationTarget"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static TranslationTarget TranslationTarget(Uri targetUri, string categoryId, string languageCode, IEnumerable<TranslationGlossary> glossaries, TranslationStorageSource? storageSource)
         {
             return TranslationTarget(targetUri: targetUri, categoryId: categoryId, deploymentName: default, languageCode: languageCode, glossaries: glossaries, storageSource: storageSource);

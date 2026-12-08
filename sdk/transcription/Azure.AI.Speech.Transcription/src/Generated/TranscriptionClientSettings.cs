@@ -10,7 +10,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.AI.Speech.Transcription
 {
     /// <summary> Represents the settings used to configure a <see cref="TranscriptionClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class TranscriptionClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>
@@ -25,12 +25,12 @@ namespace Azure.AI.Speech.Transcription
         {
             if (Uri.TryCreate(section["Endpoint"], UriKind.Absolute, out Uri endpoint))
             {
-                Endpoint = endpoint;
+                this.Endpoint = endpoint;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new TranscriptionClientOptions(optionsSection);
+                this.Options = new TranscriptionClientOptions(optionsSection);
             }
         }
     }

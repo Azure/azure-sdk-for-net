@@ -76,7 +76,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderBy"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTranslationsStatusCollectionResult(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTranslationsStatusCollectionResult(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -97,15 +97,15 @@ namespace Azure.AI.Translation.Document
             /// <returns> The pages of GetTranslationsStatusCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    TranslationsStatus result = (TranslationsStatus)response;
+                    TranslationsStatus result = ((TranslationsStatus)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -113,8 +113,8 @@ namespace Azure.AI.Translation.Document
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAITranslationDocumentContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -126,7 +126,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTranslationsStatusRequest(nextLink, _maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context) : _client.CreateGetTranslationsStatusRequest(_maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTranslationsStatusRequest(nextLink, _maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context) : _client.CreateGetTranslationsStatusRequest(_maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -197,7 +197,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderBy"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTranslationsStatusAsyncCollectionResult(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTranslationsStatusAsyncCollectionResult(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -218,23 +218,23 @@ namespace Azure.AI.Translation.Document
             /// <returns> The pages of GetTranslationsStatusAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    TranslationsStatus result = (TranslationsStatus)response;
+                    TranslationsStatus result = ((TranslationsStatus)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -242,8 +242,8 @@ namespace Azure.AI.Translation.Document
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAITranslationDocumentContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -256,15 +256,15 @@ namespace Azure.AI.Translation.Document
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTranslationsStatusRequest(nextLink, _maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context) : _client.CreateGetTranslationsStatusRequest(_maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTranslationsStatusRequest(nextLink, _maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context) : _client.CreateGetTranslationsStatusRequest(_maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -335,7 +335,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderBy"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTranslationsStatusCollectionResultOfT(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTranslationsStatusCollectionResultOfT(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -356,19 +356,19 @@ namespace Azure.AI.Translation.Document
             /// <returns> The pages of GetTranslationsStatusCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TranslationStatusResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    TranslationsStatus result = (TranslationsStatus)response;
+                    TranslationsStatus result = ((TranslationsStatus)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<TranslationStatusResult>.FromValues((IReadOnlyList<TranslationStatusResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TranslationStatusResult>.FromValues(((IReadOnlyList<TranslationStatusResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -380,7 +380,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTranslationsStatusRequest(nextLink, _maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context) : _client.CreateGetTranslationsStatusRequest(_maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTranslationsStatusRequest(nextLink, _maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context) : _client.CreateGetTranslationsStatusRequest(_maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -451,7 +451,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderBy"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTranslationsStatusAsyncCollectionResultOfT(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTranslationsStatusAsyncCollectionResultOfT(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxCount = maxCount;
@@ -472,27 +472,27 @@ namespace Azure.AI.Translation.Document
             /// <returns> The pages of GetTranslationsStatusAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TranslationStatusResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TranslationStatusResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TranslationStatusResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    TranslationsStatus result = (TranslationsStatus)response;
+                    TranslationsStatus result = ((TranslationsStatus)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<TranslationStatusResult>.FromValues((IReadOnlyList<TranslationStatusResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TranslationStatusResult>.FromValues(((IReadOnlyList<TranslationStatusResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -505,15 +505,15 @@ namespace Azure.AI.Translation.Document
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTranslationsStatusRequest(nextLink, _maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context) : _client.CreateGetTranslationsStatusRequest(_maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTranslationsStatusRequest(nextLink, _maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context) : _client.CreateGetTranslationsStatusRequest(_maxCount, _skip, _maxpagesize, _translationIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderBy, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -586,7 +586,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderby"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDocumentsStatusCollectionResult(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDocumentsStatusCollectionResult(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _translationId = translationId;
@@ -608,15 +608,15 @@ namespace Azure.AI.Translation.Document
             /// <returns> The pages of GetDocumentsStatusCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DocumentsStatus result = (DocumentsStatus)response;
+                    DocumentsStatus result = ((DocumentsStatus)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -624,8 +624,8 @@ namespace Azure.AI.Translation.Document
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAITranslationDocumentContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -637,7 +637,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDocumentsStatusRequest(nextLink, _translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context) : _client.CreateGetDocumentsStatusRequest(_translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDocumentsStatusRequest(nextLink, _translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context) : _client.CreateGetDocumentsStatusRequest(_translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -710,7 +710,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderby"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDocumentsStatusAsyncCollectionResult(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDocumentsStatusAsyncCollectionResult(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _translationId = translationId;
@@ -732,23 +732,23 @@ namespace Azure.AI.Translation.Document
             /// <returns> The pages of GetDocumentsStatusAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DocumentsStatus result = (DocumentsStatus)response;
+                    DocumentsStatus result = ((DocumentsStatus)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -756,8 +756,8 @@ namespace Azure.AI.Translation.Document
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAITranslationDocumentContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -770,15 +770,15 @@ namespace Azure.AI.Translation.Document
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDocumentsStatusRequest(nextLink, _translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context) : _client.CreateGetDocumentsStatusRequest(_translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDocumentsStatusRequest(nextLink, _translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context) : _client.CreateGetDocumentsStatusRequest(_translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -851,7 +851,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderby"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDocumentsStatusCollectionResultOfT(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDocumentsStatusCollectionResultOfT(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _translationId = translationId;
@@ -873,19 +873,19 @@ namespace Azure.AI.Translation.Document
             /// <returns> The pages of GetDocumentsStatusCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DocumentStatusResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DocumentsStatus result = (DocumentsStatus)response;
+                    DocumentsStatus result = ((DocumentsStatus)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DocumentStatusResult>.FromValues((IReadOnlyList<DocumentStatusResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DocumentStatusResult>.FromValues(((IReadOnlyList<DocumentStatusResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -897,7 +897,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDocumentsStatusRequest(nextLink, _translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context) : _client.CreateGetDocumentsStatusRequest(_translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDocumentsStatusRequest(nextLink, _translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context) : _client.CreateGetDocumentsStatusRequest(_translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -970,7 +970,7 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderby"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDocumentsStatusAsyncCollectionResultOfT(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDocumentsStatusAsyncCollectionResultOfT(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _translationId = translationId;
@@ -992,27 +992,27 @@ namespace Azure.AI.Translation.Document
             /// <returns> The pages of GetDocumentsStatusAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DocumentStatusResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DocumentStatusResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DocumentStatusResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DocumentsStatus result = (DocumentsStatus)response;
+                    DocumentsStatus result = ((DocumentsStatus)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DocumentStatusResult>.FromValues((IReadOnlyList<DocumentStatusResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DocumentStatusResult>.FromValues(((IReadOnlyList<DocumentStatusResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1025,15 +1025,15 @@ namespace Azure.AI.Translation.Document
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDocumentsStatusRequest(nextLink, _translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context) : _client.CreateGetDocumentsStatusRequest(_translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDocumentsStatusRequest(nextLink, _translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context) : _client.CreateGetDocumentsStatusRequest(_translationId, _maxCount, _skip, _maxpagesize, _documentIds, _statuses, _createdDateTimeUtcStart, _createdDateTimeUtcEnd, _orderby, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

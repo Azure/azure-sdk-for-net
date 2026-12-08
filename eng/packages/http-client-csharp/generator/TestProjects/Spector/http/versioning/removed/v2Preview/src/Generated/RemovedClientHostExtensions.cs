@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Versioning.Removed
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class RemovedClientHostExtensions
     {
         public static IClientBuilder AddRemovedClient(this IHostApplicationBuilder host, string sectionName) => throw null;

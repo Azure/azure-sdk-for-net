@@ -67,7 +67,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(properties, timeout, context);
+                using HttpMessage message = this.CreateCreateRequest(properties, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -96,7 +96,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(properties, timeout, context);
+                using HttpMessage message = this.CreateCreateRequest(properties, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -113,7 +113,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Create(string properties = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Create(properties, timeout, cancellationToken.ToRequestContext());
+            return this.Create(properties, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Create a FileSystem rooted at the specified location. If the FileSystem already exists, the operation fails. This operation does not support conditional HTTP requests. </summary>
@@ -123,7 +123,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CreateAsync(string properties = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await CreateAsync(properties, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateAsync(properties, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -146,16 +146,16 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateSetPropertiesRequest(properties, requestConditions, timeout, context);
+                using HttpMessage message = this.CreateSetPropertiesRequest(properties, requestConditions, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -185,16 +185,16 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateSetPropertiesRequest(properties, requestConditions, timeout, context);
+                using HttpMessage message = this.CreateSetPropertiesRequest(properties, requestConditions, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -222,7 +222,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(timeout, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -250,7 +250,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(timeout, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -266,7 +266,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response GetProperties(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return GetProperties(timeout, cancellationToken.ToRequestContext());
+            return this.GetProperties(timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> All system and user-defined filesystem properties are specified in the response headers. </summary>
@@ -275,7 +275,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> GetPropertiesAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await GetPropertiesAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.GetPropertiesAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -297,16 +297,16 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateDeleteRequest(requestConditions, timeout, context);
+                using HttpMessage message = this.CreateDeleteRequest(requestConditions, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -335,16 +335,16 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateDeleteRequest(requestConditions, timeout, context);
+                using HttpMessage message = this.CreateDeleteRequest(requestConditions, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -361,7 +361,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Delete(RequestConditions requestConditions = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Delete(requestConditions, timeout, cancellationToken.ToRequestContext());
+            return this.Delete(requestConditions, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Marks the FileSystem for deletion. When a FileSystem is deleted, a FileSystem with the same identifier cannot be created for at least 30 seconds. While the filesystem is being deleted, attempts to create a filesystem with the same identifier will fail with status code 409 (Conflict), with the service returning additional error information indicating that the filesystem is being deleted. All other operations, including operations on any files or directories within the filesystem, will fail with status code 404 (Not Found) while the filesystem is being deleted. This operation supports conditional HTTP requests. For more information, see [Specifying Conditional Headers for Blob Service Operations](https://learn.microsoft.com/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations). </summary>
@@ -371,7 +371,7 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> DeleteAsync(RequestConditions requestConditions = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteAsync(requestConditions, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(requestConditions, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -398,7 +398,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPathsRequest(recursive, continuation, path, maxResults, upn, beginFrom, timeout, context);
+                using HttpMessage message = this.CreateGetPathsRequest(recursive, continuation, path, maxResults, upn, beginFrom, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -432,7 +432,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPathsRequest(recursive, continuation, path, maxResults, upn, beginFrom, timeout, context);
+                using HttpMessage message = this.CreateGetPathsRequest(recursive, continuation, path, maxResults, upn, beginFrom, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -454,8 +454,8 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<PathList> GetPaths(bool recursive, string continuation = default, string path = default, int? maxResults = default, bool? upn = default, string beginFrom = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetPaths(recursive, continuation, path, maxResults, upn, beginFrom, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((PathList)result, result);
+            Response result = this.GetPaths(recursive, continuation, path, maxResults, upn, beginFrom, timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PathList)result), result);
         }
 
         /// <summary> List FileSystem paths and their properties. </summary>
@@ -470,8 +470,8 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<PathList>> GetPathsAsync(bool recursive, string continuation = default, string path = default, int? maxResults = default, bool? upn = default, string beginFrom = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetPathsAsync(recursive, continuation, path, maxResults, upn, beginFrom, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PathList)result, result);
+            Response result = await this.GetPathsAsync(recursive, continuation, path, maxResults, upn, beginFrom, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PathList)result), result);
         }
 
         /// <summary>
@@ -498,7 +498,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBlobHierarchySegmentRequest(prefix, delimiter, marker, maxResults, include, showonly, timeout, context);
+                using HttpMessage message = this.CreateGetBlobHierarchySegmentRequest(prefix, delimiter, marker, maxResults, include, showonly, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -532,7 +532,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBlobHierarchySegmentRequest(prefix, delimiter, marker, maxResults, include, showonly, timeout, context);
+                using HttpMessage message = this.CreateGetBlobHierarchySegmentRequest(prefix, delimiter, marker, maxResults, include, showonly, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -554,8 +554,8 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ListBlobsHierarchySegmentResult> GetBlobHierarchySegment(string prefix = default, string delimiter = default, string marker = default, int? maxResults = default, IEnumerable<ListBlobsIncludeItem> include = default, ListBlobsShowOnly? showonly = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetBlobHierarchySegment(prefix, delimiter, marker, maxResults, include, showonly?.ToString(), timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListBlobsHierarchySegmentResult)result, result);
+            Response result = this.GetBlobHierarchySegment(prefix, delimiter, marker, maxResults, include, showonly?.ToString(), timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ListBlobsHierarchySegmentResult)result), result);
         }
 
         /// <summary> The List Blobs operation returns a list of the blobs under the specified container. </summary>
@@ -570,8 +570,8 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ListBlobsHierarchySegmentResult>> GetBlobHierarchySegmentAsync(string prefix = default, string delimiter = default, string marker = default, int? maxResults = default, IEnumerable<ListBlobsIncludeItem> include = default, ListBlobsShowOnly? showonly = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetBlobHierarchySegmentAsync(prefix, delimiter, marker, maxResults, include, showonly?.ToString(), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListBlobsHierarchySegmentResult)result, result);
+            Response result = await this.GetBlobHierarchySegmentAsync(prefix, delimiter, marker, maxResults, include, showonly?.ToString(), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ListBlobsHierarchySegmentResult)result), result);
         }
     }
 }

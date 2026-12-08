@@ -44,7 +44,7 @@ namespace Azure.Security.KeyVault.Secrets
             options ??= new KeyVaultSecretsClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -89,7 +89,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetSecretRequest(secretName, content, context);
+                using HttpMessage message = this.CreateSetSecretRequest(secretName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -118,7 +118,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetSecretRequest(secretName, content, context);
+                using HttpMessage message = this.CreateSetSecretRequest(secretName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -135,8 +135,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SecretBundle> SetSecret(string secretName, SecretSetParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = SetSecret(secretName, parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = this.SetSecret(secretName, parameters, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SecretBundle)result), result);
         }
 
         /// <summary> The SET operation adds a secret to the Azure Key Vault. If the named secret already exists, Azure Key Vault creates a new version of that secret. This operation requires the secrets/set permission. </summary>
@@ -146,8 +146,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SecretBundle>> SetSecretAsync(string secretName, SecretSetParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await SetSecretAsync(secretName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = await this.SetSecretAsync(secretName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SecretBundle)result), result);
         }
 
         /// <summary>
@@ -168,7 +168,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteSecretRequest(secretName, context);
+                using HttpMessage message = this.CreateDeleteSecretRequest(secretName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -196,7 +196,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteSecretRequest(secretName, context);
+                using HttpMessage message = this.CreateDeleteSecretRequest(secretName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -212,8 +212,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<DeletedSecretBundle> DeleteSecret(string secretName, CancellationToken cancellationToken = default)
         {
-            Response result = DeleteSecret(secretName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeletedSecretBundle)result, result);
+            Response result = this.DeleteSecret(secretName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DeletedSecretBundle)result), result);
         }
 
         /// <summary> The DELETE operation applies to any secret stored in Azure Key Vault. DELETE cannot be applied to an individual version of a secret. This operation requires the secrets/delete permission. </summary>
@@ -222,8 +222,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<DeletedSecretBundle>> DeleteSecretAsync(string secretName, CancellationToken cancellationToken = default)
         {
-            Response result = await DeleteSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeletedSecretBundle)result, result);
+            Response result = await this.DeleteSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DeletedSecretBundle)result), result);
         }
 
         /// <summary>
@@ -246,7 +246,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateSecretRequest(secretName, secretVersion, content, context);
+                using HttpMessage message = this.CreateUpdateSecretRequest(secretName, secretVersion, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -276,7 +276,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateSecretRequest(secretName, secretVersion, content, context);
+                using HttpMessage message = this.CreateUpdateSecretRequest(secretName, secretVersion, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -306,7 +306,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSecretRequest(secretName, secretVersion, outContentType, context);
+                using HttpMessage message = this.CreateGetSecretRequest(secretName, secretVersion, outContentType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -336,7 +336,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSecretRequest(secretName, secretVersion, outContentType, context);
+                using HttpMessage message = this.CreateGetSecretRequest(secretName, secretVersion, outContentType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -354,8 +354,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SecretBundle> GetSecret(string secretName, string secretVersion, Models.ContentType? outContentType = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetSecret(secretName, secretVersion, outContentType?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = this.GetSecret(secretName, secretVersion, outContentType?.ToString(), cancellationToken.ToRequestContext());
+            return Response.FromValue(((SecretBundle)result), result);
         }
 
         /// <summary> The GET operation is applicable to any secret stored in Azure Key Vault. This operation requires the secrets/get permission. </summary>
@@ -366,8 +366,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SecretBundle>> GetSecretAsync(string secretName, string secretVersion, Models.ContentType? outContentType = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetSecretAsync(secretName, secretVersion, outContentType?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = await this.GetSecretAsync(secretName, secretVersion, outContentType?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SecretBundle)result), result);
         }
 
         /// <summary>
@@ -548,7 +548,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetDeletedSecretRequest(secretName, context);
+                using HttpMessage message = this.CreateGetDeletedSecretRequest(secretName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -576,7 +576,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetDeletedSecretRequest(secretName, context);
+                using HttpMessage message = this.CreateGetDeletedSecretRequest(secretName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -592,8 +592,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<DeletedSecretBundle> GetDeletedSecret(string secretName, CancellationToken cancellationToken = default)
         {
-            Response result = GetDeletedSecret(secretName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeletedSecretBundle)result, result);
+            Response result = this.GetDeletedSecret(secretName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DeletedSecretBundle)result), result);
         }
 
         /// <summary> The Get Deleted Secret operation returns the specified deleted secret along with its attributes. This operation requires the secrets/get permission. </summary>
@@ -602,8 +602,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<DeletedSecretBundle>> GetDeletedSecretAsync(string secretName, CancellationToken cancellationToken = default)
         {
-            Response result = await GetDeletedSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeletedSecretBundle)result, result);
+            Response result = await this.GetDeletedSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DeletedSecretBundle)result), result);
         }
 
         /// <summary>
@@ -624,7 +624,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePurgeDeletedSecretRequest(secretName, context);
+                using HttpMessage message = this.CreatePurgeDeletedSecretRequest(secretName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -652,7 +652,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePurgeDeletedSecretRequest(secretName, context);
+                using HttpMessage message = this.CreatePurgeDeletedSecretRequest(secretName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -668,7 +668,7 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response PurgeDeletedSecret(string secretName, CancellationToken cancellationToken = default)
         {
-            return PurgeDeletedSecret(secretName, cancellationToken.ToRequestContext());
+            return this.PurgeDeletedSecret(secretName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> The purge deleted secret operation removes the secret permanently, without the possibility of recovery. This operation can only be enabled on a soft-delete enabled vault. This operation requires the secrets/purge permission. </summary>
@@ -677,7 +677,7 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> PurgeDeletedSecretAsync(string secretName, CancellationToken cancellationToken = default)
         {
-            return await PurgeDeletedSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.PurgeDeletedSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -698,7 +698,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRecoverDeletedSecretRequest(secretName, context);
+                using HttpMessage message = this.CreateRecoverDeletedSecretRequest(secretName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -726,7 +726,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRecoverDeletedSecretRequest(secretName, context);
+                using HttpMessage message = this.CreateRecoverDeletedSecretRequest(secretName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -742,8 +742,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SecretBundle> RecoverDeletedSecret(string secretName, CancellationToken cancellationToken = default)
         {
-            Response result = RecoverDeletedSecret(secretName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = this.RecoverDeletedSecret(secretName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SecretBundle)result), result);
         }
 
         /// <summary> Recovers the deleted secret in the specified vault. This operation can only be performed on a soft-delete enabled vault. This operation requires the secrets/recover permission. </summary>
@@ -752,8 +752,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SecretBundle>> RecoverDeletedSecretAsync(string secretName, CancellationToken cancellationToken = default)
         {
-            Response result = await RecoverDeletedSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = await this.RecoverDeletedSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SecretBundle)result), result);
         }
 
         /// <summary>
@@ -774,7 +774,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBackupSecretRequest(secretName, context);
+                using HttpMessage message = this.CreateBackupSecretRequest(secretName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -802,7 +802,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBackupSecretRequest(secretName, context);
+                using HttpMessage message = this.CreateBackupSecretRequest(secretName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -818,8 +818,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<BackupSecretResult> BackupSecret(string secretName, CancellationToken cancellationToken = default)
         {
-            Response result = BackupSecret(secretName, cancellationToken.ToRequestContext());
-            return Response.FromValue((BackupSecretResult)result, result);
+            Response result = this.BackupSecret(secretName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BackupSecretResult)result), result);
         }
 
         /// <summary> Requests that a backup of the specified secret be downloaded to the client. All versions of the secret will be downloaded. This operation requires the secrets/backup permission. </summary>
@@ -828,8 +828,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<BackupSecretResult>> BackupSecretAsync(string secretName, CancellationToken cancellationToken = default)
         {
-            Response result = await BackupSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BackupSecretResult)result, result);
+            Response result = await this.BackupSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BackupSecretResult)result), result);
         }
 
         /// <summary>
@@ -850,7 +850,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRestoreSecretRequest(content, context);
+                using HttpMessage message = this.CreateRestoreSecretRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -878,7 +878,7 @@ namespace Azure.Security.KeyVault.Secrets
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRestoreSecretRequest(content, context);
+                using HttpMessage message = this.CreateRestoreSecretRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -894,8 +894,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SecretBundle> RestoreSecret(SecretRestoreParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = RestoreSecret(parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = this.RestoreSecret(parameters, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SecretBundle)result), result);
         }
 
         /// <summary> Restores a backed up secret, and all its versions, to a vault. This operation requires the secrets/restore permission. </summary>
@@ -904,8 +904,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SecretBundle>> RestoreSecretAsync(SecretRestoreParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await RestoreSecretAsync(parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = await this.RestoreSecretAsync(parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SecretBundle)result), result);
         }
     }
 }

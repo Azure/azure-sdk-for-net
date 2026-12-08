@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Union.Discriminated.Extends._Recursive
 {
-    [PersistableModelProxy(typeof(UnknownRecursivePet))]
+    [PersistableModelProxyAttribute(typeof(UnknownRecursivePet))]
     public abstract partial class RecursivePet : IJsonModel<RecursivePet>
     {
         internal RecursivePet() => throw null;

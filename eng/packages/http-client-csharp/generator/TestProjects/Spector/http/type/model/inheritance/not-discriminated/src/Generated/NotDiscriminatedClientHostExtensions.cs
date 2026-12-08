@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type.Model.Inheritance.NotDiscriminated
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class NotDiscriminatedClientHostExtensions
     {
         public static IClientBuilder AddNotDiscriminatedClient(this IHostApplicationBuilder host, string sectionName) => throw null;

@@ -25,13 +25,13 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override PredictionBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OrchestrationPrediction>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<OrchestrationPrediction>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeOrchestrationPrediction(document.RootElement, options);
+                        return OrchestrationPrediction.DeserializeOrchestrationPrediction(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(OrchestrationPrediction)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OrchestrationPrediction>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<OrchestrationPrediction>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.AI.Language.Conversations.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<OrchestrationPrediction>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<OrchestrationPrediction>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        OrchestrationPrediction IPersistableModel<OrchestrationPrediction>.Create(BinaryData data, ModelReaderWriterOptions options) => (OrchestrationPrediction)PersistableModelCreateCore(data, options);
+        OrchestrationPrediction IPersistableModel<OrchestrationPrediction>.Create(BinaryData data, ModelReaderWriterOptions options) => ((OrchestrationPrediction)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<OrchestrationPrediction>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.AI.Language.Conversations.Models
         void IJsonModel<OrchestrationPrediction>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,8 +74,8 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OrchestrationPrediction>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<OrchestrationPrediction>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(OrchestrationPrediction)} does not support writing '{format}' format.");
             }
@@ -85,33 +85,33 @@ namespace Azure.AI.Language.Conversations.Models
             foreach (var item in Intents)
             {
                 writer.WritePropertyName(item.Key);
-                writer.WriteObjectValue(item.Value, options);
+                writer.WriteObjectValue<TargetIntentResult>(item.Value, options);
             }
             writer.WriteEndObject();
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        OrchestrationPrediction IJsonModel<OrchestrationPrediction>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (OrchestrationPrediction)JsonModelCreateCore(ref reader, options);
+        OrchestrationPrediction IJsonModel<OrchestrationPrediction>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((OrchestrationPrediction)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override PredictionBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OrchestrationPrediction>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<OrchestrationPrediction>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(OrchestrationPrediction)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeOrchestrationPrediction(document.RootElement, options);
+            return OrchestrationPrediction.DeserializeOrchestrationPrediction(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static OrchestrationPrediction DeserializeOrchestrationPrediction(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -141,12 +141,12 @@ namespace Azure.AI.Language.Conversations.Models
                     intents = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new OrchestrationPrediction(projectKind, topIntent, additionalBinaryDataProperties, intents ?? new ChangeTrackingDictionary<string, TargetIntentResult>());
+            return new OrchestrationPrediction(projectKind, topIntent, additionalBinaryDataProperties, (intents ?? new ChangeTrackingDictionary<string, TargetIntentResult>()));
         }
     }
 }

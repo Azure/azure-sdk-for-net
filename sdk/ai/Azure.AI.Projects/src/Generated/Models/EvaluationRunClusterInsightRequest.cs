@@ -11,7 +11,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Insights on set of Evaluation Results. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class EvaluationRunClusterInsightRequest : InsightRequest
     {
         /// <summary> Initializes a new instance of <see cref="EvaluationRunClusterInsightRequest"/>. </summary>

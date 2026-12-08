@@ -9,8 +9,8 @@ using System.ClientModel.Primitives;
 
 namespace Specs.Azure.Core.Lro.Rpc
 {
-    [ModelReaderWriterBuildable(typeof(GenerationOptions))]
-    [ModelReaderWriterBuildable(typeof(GenerationResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(GenerationOptions))]
+    [ModelReaderWriterBuildableAttribute(typeof(GenerationResult))]
     public partial class SpecsAzureCoreLroRpcContext : ModelReaderWriterContext
     {
     }

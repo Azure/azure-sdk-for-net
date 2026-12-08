@@ -25,13 +25,13 @@ namespace Azure.Security.KeyVault.Administration.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SelectiveKeyRestoreOperationParameters PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SelectiveKeyRestoreOperationParameters>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SelectiveKeyRestoreOperationParameters>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSelectiveKeyRestoreOperationParameters(document.RootElement, options);
+                        return SelectiveKeyRestoreOperationParameters.DeserializeSelectiveKeyRestoreOperationParameters(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SelectiveKeyRestoreOperationParameters)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Security.KeyVault.Administration.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SelectiveKeyRestoreOperationParameters>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SelectiveKeyRestoreOperationParameters>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.Security.KeyVault.Administration.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SelectiveKeyRestoreOperationParameters>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SelectiveKeyRestoreOperationParameters>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SelectiveKeyRestoreOperationParameters IPersistableModel<SelectiveKeyRestoreOperationParameters>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SelectiveKeyRestoreOperationParameters IPersistableModel<SelectiveKeyRestoreOperationParameters>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SelectiveKeyRestoreOperationParameters>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -64,7 +64,7 @@ namespace Azure.Security.KeyVault.Administration.Models
         /// <param name="selectiveKeyRestoreOperationParameters"> The <see cref="SelectiveKeyRestoreOperationParameters"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(SelectiveKeyRestoreOperationParameters selectiveKeyRestoreOperationParameters)
         {
-            if (selectiveKeyRestoreOperationParameters == null)
+            if ((selectiveKeyRestoreOperationParameters == null))
             {
                 return null;
             }
@@ -76,7 +76,7 @@ namespace Azure.Security.KeyVault.Administration.Models
         void IJsonModel<SelectiveKeyRestoreOperationParameters>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -84,16 +84,16 @@ namespace Azure.Security.KeyVault.Administration.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SelectiveKeyRestoreOperationParameters>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SelectiveKeyRestoreOperationParameters>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SelectiveKeyRestoreOperationParameters)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("sasTokenParameters"u8);
-            writer.WriteObjectValue(SasTokenParameters, options);
+            writer.WriteObjectValue<SASTokenParameter>(SasTokenParameters, options);
             writer.WritePropertyName("folder"u8);
             writer.WriteStringValue(Folder);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -112,26 +112,26 @@ namespace Azure.Security.KeyVault.Administration.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SelectiveKeyRestoreOperationParameters IJsonModel<SelectiveKeyRestoreOperationParameters>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SelectiveKeyRestoreOperationParameters IJsonModel<SelectiveKeyRestoreOperationParameters>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SelectiveKeyRestoreOperationParameters JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SelectiveKeyRestoreOperationParameters>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SelectiveKeyRestoreOperationParameters>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SelectiveKeyRestoreOperationParameters)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSelectiveKeyRestoreOperationParameters(document.RootElement, options);
+            return SelectiveKeyRestoreOperationParameters.DeserializeSelectiveKeyRestoreOperationParameters(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SelectiveKeyRestoreOperationParameters DeserializeSelectiveKeyRestoreOperationParameters(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -150,7 +150,7 @@ namespace Azure.Security.KeyVault.Administration.Models
                     folder = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

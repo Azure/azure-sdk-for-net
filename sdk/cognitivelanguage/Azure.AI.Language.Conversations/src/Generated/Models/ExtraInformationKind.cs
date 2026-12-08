@@ -57,18 +57,18 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <summary> Converts a string to a <see cref="ExtraInformationKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ExtraInformationKind?(string value) => value == null ? (ExtraInformationKind?)null : new ExtraInformationKind(value);
+        public static implicit operator ExtraInformationKind?(string value) => (value == null) ? ((ExtraInformationKind?)null) : new ExtraInformationKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ExtraInformationKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ExtraInformationKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ExtraInformationKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

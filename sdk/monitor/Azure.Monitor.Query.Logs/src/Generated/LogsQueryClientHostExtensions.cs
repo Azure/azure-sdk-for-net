@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Monitor.Query.Logs
 {
     /// <summary> Extension methods to add <see cref="LogsQueryClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class LogsQueryClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="LogsQueryClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

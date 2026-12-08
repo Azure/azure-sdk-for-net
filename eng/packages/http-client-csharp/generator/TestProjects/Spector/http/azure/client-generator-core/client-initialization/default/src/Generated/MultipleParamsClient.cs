@@ -27,8 +27,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization.DefaultClient
 
         public MultipleParamsClient(Uri endpoint, string name, string region, SpecsAzureTcgcClientInitDefaultClientOptions options) : this(null, endpoint, name, region, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public MultipleParamsClient(MultipleParamsClientSettings settings) : this(null, settings?.Endpoint, settings?.Name, settings?.Region, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public MultipleParamsClient(MultipleParamsClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Name, settings?.Region, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

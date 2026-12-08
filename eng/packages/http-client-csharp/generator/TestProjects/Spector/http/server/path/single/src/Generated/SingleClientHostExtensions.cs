@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Server.Path.Single
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class SingleClientHostExtensions
     {
         public static IClientBuilder AddSingleClient(this IHostApplicationBuilder host, string sectionName) => throw null;

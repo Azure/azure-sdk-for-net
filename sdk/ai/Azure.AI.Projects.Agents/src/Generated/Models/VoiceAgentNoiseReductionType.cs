@@ -12,7 +12,7 @@ namespace Azure.AI.Projects.Agents
     /// The input audio noise reduction mode.
     /// <list type="bullet"><item><description>`azure_deep_noise_suppression_headset`: Azure headset-optimized noise suppression for local voice activity detection. Optimized for low-sample-rate audio, including 8 kHz telephony audio. Enhances detection audio without changing the audio used for recognition. The mode is not restricted to headset devices.</description></item><item><description>`azure_personal_noise_suppression`: Azure personalized noise suppression for local voice activity detection. Starts with headset suppression and personalizes detection after automatic speaker enrollment. Recognition audio is unchanged; headset suppression remains active when personalization is unavailable.</description></item></list>
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct VoiceAgentNoiseReductionType : IEquatable<VoiceAgentNoiseReductionType>
     {
         private readonly string _value;
@@ -66,18 +66,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentNoiseReductionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentNoiseReductionType?(string value) => value == null ? (VoiceAgentNoiseReductionType?)null : new VoiceAgentNoiseReductionType(value);
+        public static implicit operator VoiceAgentNoiseReductionType?(string value) => (value == null) ? ((VoiceAgentNoiseReductionType?)null) : new VoiceAgentNoiseReductionType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VoiceAgentNoiseReductionType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VoiceAgentNoiseReductionType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VoiceAgentNoiseReductionType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

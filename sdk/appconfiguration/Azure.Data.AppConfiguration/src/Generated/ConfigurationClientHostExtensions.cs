@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Data.AppConfiguration
 {
     /// <summary> Extension methods to add <see cref="ConfigurationClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ConfigurationClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="ConfigurationClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

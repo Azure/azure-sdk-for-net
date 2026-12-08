@@ -62,7 +62,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRequest(content, context);
+                using HttpMessage message = this.CreateCreateRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -93,7 +93,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRequest(content, context);
+                using HttpMessage message = this.CreateCreateRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -112,8 +112,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Create(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasRelationship)result, result);
+            Response result = this.Create(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasRelationship)result), result);
         }
 
         /// <summary> Create a new relationship between entities. </summary>
@@ -125,8 +125,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasRelationship)result, result);
+            Response result = await this.CreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasRelationship)result), result);
         }
 
         /// <summary>
@@ -150,7 +150,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateRequest(content, context);
+                using HttpMessage message = this.CreateUpdateRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -181,7 +181,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateRequest(content, context);
+                using HttpMessage message = this.CreateUpdateRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -200,8 +200,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Update(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasRelationship)result, result);
+            Response result = this.Update(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasRelationship)result), result);
         }
 
         /// <summary> Update an existing relationship between entities. </summary>
@@ -213,8 +213,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasRelationship)result, result);
+            Response result = await this.UpdateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasRelationship)result), result);
         }
 
         /// <summary>
@@ -240,7 +240,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetRelationshipRequest(guid, extendedInfo, context);
+                using HttpMessage message = this.CreateGetRelationshipRequest(guid, extendedInfo, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -273,7 +273,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetRelationshipRequest(guid, extendedInfo, context);
+                using HttpMessage message = this.CreateGetRelationshipRequest(guid, extendedInfo, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -294,8 +294,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetRelationship(guid, extendedInfo, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasRelationshipWithExtInfo)result, result);
+            Response result = this.GetRelationship(guid, extendedInfo, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasRelationshipWithExtInfo)result), result);
         }
 
         /// <summary> Get relationship information between entities by its GUID. </summary>
@@ -309,8 +309,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetRelationshipAsync(guid, extendedInfo, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasRelationshipWithExtInfo)result, result);
+            Response result = await this.GetRelationshipAsync(guid, extendedInfo, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasRelationshipWithExtInfo)result), result);
         }
 
         /// <summary>
@@ -335,7 +335,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateDeleteRequest(guid, context);
+                using HttpMessage message = this.CreateDeleteRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -367,7 +367,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateDeleteRequest(guid, context);
+                using HttpMessage message = this.CreateDeleteRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -387,7 +387,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            return Delete(guid, cancellationToken.ToRequestContext());
+            return this.Delete(guid, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a relationship between entities by its GUID. </summary>
@@ -400,7 +400,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            return await DeleteAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

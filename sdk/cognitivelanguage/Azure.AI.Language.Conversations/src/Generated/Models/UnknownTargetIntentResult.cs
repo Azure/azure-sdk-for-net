@@ -17,7 +17,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="apiVersion"> The API version used to call a target service. </param>
         /// <param name="confidence"> The prediction score and it ranges from 0.0 to 1.0. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownTargetIntentResult(TargetProjectKind targetProjectKind, string apiVersion, double confidence, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(targetProjectKind != default ? targetProjectKind : "unknown", apiVersion, confidence, additionalBinaryDataProperties)
+        internal UnknownTargetIntentResult(TargetProjectKind targetProjectKind, string apiVersion, double confidence, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((targetProjectKind != default) ? targetProjectKind : "unknown", apiVersion, confidence, additionalBinaryDataProperties)
         {
         }
     }

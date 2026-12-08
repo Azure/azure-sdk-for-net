@@ -72,18 +72,18 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a string to a <see cref="MarkdownHeaderDepth"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MarkdownHeaderDepth?(string value) => value == null ? (MarkdownHeaderDepth?)null : new MarkdownHeaderDepth(value);
+        public static implicit operator MarkdownHeaderDepth?(string value) => (value == null) ? ((MarkdownHeaderDepth?)null) : new MarkdownHeaderDepth(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is MarkdownHeaderDepth other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is MarkdownHeaderDepth other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(MarkdownHeaderDepth other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

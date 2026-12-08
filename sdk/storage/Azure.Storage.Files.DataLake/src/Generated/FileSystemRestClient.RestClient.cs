@@ -29,7 +29,7 @@ namespace Azure.Storage.Files.DataLake
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("resource", TypeFormatters.ConvertToString(_resource.ToSerialString()), true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -37,11 +37,11 @@ namespace Azure.Storage.Files.DataLake
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (properties != null)
+            if ((properties != null))
             {
                 request.Headers.SetValue("x-ms-properties", properties);
             }
@@ -53,7 +53,7 @@ namespace Azure.Storage.Files.DataLake
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("resource", TypeFormatters.ConvertToString(_resource.ToSerialString()), true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -61,15 +61,15 @@ namespace Azure.Storage.Files.DataLake
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Patch;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (properties != null)
+            if ((properties != null))
             {
                 request.Headers.SetValue("x-ms-properties", properties);
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -81,7 +81,7 @@ namespace Azure.Storage.Files.DataLake
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("resource", TypeFormatters.ConvertToString(_resource.ToSerialString()), true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -89,7 +89,7 @@ namespace Azure.Storage.Files.DataLake
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -101,7 +101,7 @@ namespace Azure.Storage.Files.DataLake
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("resource", TypeFormatters.ConvertToString(_resource.ToSerialString()), true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -109,11 +109,11 @@ namespace Azure.Storage.Files.DataLake
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -125,28 +125,28 @@ namespace Azure.Storage.Files.DataLake
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("resource", "filesystem", true);
-            if (continuation != null)
+            if ((continuation != null))
             {
                 uri.AppendQuery("continuation", continuation, true);
             }
-            if (path != null)
+            if ((path != null))
             {
                 uri.AppendQuery("directory", path, true);
             }
             uri.AppendQuery("recursive", TypeFormatters.ConvertToString(recursive), true);
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxResults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (upn != null)
+            if ((upn != null))
             {
                 uri.AppendQuery("upn", TypeFormatters.ConvertToString(upn), true);
             }
-            if (beginFrom != null)
+            if ((beginFrom != null))
             {
                 uri.AppendQuery("beginFrom", beginFrom, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -154,7 +154,7 @@ namespace Azure.Storage.Files.DataLake
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -168,31 +168,31 @@ namespace Azure.Storage.Files.DataLake
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "list", true);
-            if (prefix != null)
+            if ((prefix != null))
             {
                 uri.AppendQuery("prefix", prefix, true);
             }
-            if (delimiter != null)
+            if ((delimiter != null))
             {
                 uri.AppendQuery("delimiter", delimiter, true);
             }
-            if (marker != null)
+            if ((marker != null))
             {
                 uri.AppendQuery("marker", marker, true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxResults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (include != null && !(include is ChangeTrackingList<ListBlobsIncludeItem> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((include != null) && !((include is ChangeTrackingList<ListBlobsIncludeItem> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("include", include, ",", escape: true);
             }
-            if (showonly != null)
+            if ((showonly != null))
             {
                 uri.AppendQuery("showonly", showonly, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -200,7 +200,7 @@ namespace Azure.Storage.Files.DataLake
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }

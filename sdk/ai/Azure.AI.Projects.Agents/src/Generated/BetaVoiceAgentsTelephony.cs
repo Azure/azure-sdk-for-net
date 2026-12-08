@@ -62,7 +62,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCreateTelephonyBindingRequest(agentName, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCreateTelephonyBindingRequest(agentName, content, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -92,7 +92,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCreateTelephonyBindingRequest(agentName, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCreateTelephonyBindingRequest(agentName, content, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -110,8 +110,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyBinding> CreateTelephonyBinding(string agentName, CreateTelephonyBindingContent telephonyBinding, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = CreateTelephonyBinding(agentName, telephonyBinding, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyBinding)result, result.GetRawResponse());
+            ClientResult result = this.CreateTelephonyBinding(agentName, telephonyBinding, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((TelephonyBinding)result), result.GetRawResponse());
         }
 
         /// <summary> Creates a telephony binding for the voice agent named in the path. </summary>
@@ -122,8 +122,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyBinding>> CreateTelephonyBindingAsync(string agentName, CreateTelephonyBindingContent telephonyBinding, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await CreateTelephonyBindingAsync(agentName, telephonyBinding, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyBinding)result, result.GetRawResponse());
+            ClientResult result = await this.CreateTelephonyBindingAsync(agentName, telephonyBinding, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((TelephonyBinding)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -146,7 +146,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetTelephonyBindingRequest(agentName, bindingId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetTelephonyBindingRequest(agentName, bindingId, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -176,7 +176,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetTelephonyBindingRequest(agentName, bindingId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetTelephonyBindingRequest(agentName, bindingId, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -194,8 +194,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyBinding> GetTelephonyBinding(string agentName, string bindingId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = GetTelephonyBinding(agentName, bindingId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyBinding)result, result.GetRawResponse());
+            ClientResult result = this.GetTelephonyBinding(agentName, bindingId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((TelephonyBinding)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a telephony binding owned by the voice agent named in the path. </summary>
@@ -206,8 +206,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyBinding>> GetTelephonyBindingAsync(string agentName, string bindingId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await GetTelephonyBindingAsync(agentName, bindingId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyBinding)result, result.GetRawResponse());
+            ClientResult result = await this.GetTelephonyBindingAsync(agentName, bindingId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((TelephonyBinding)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -232,7 +232,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateUpdateTelephonyBindingRequest(agentName, bindingId, ifMatch, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateUpdateTelephonyBindingRequest(agentName, bindingId, ifMatch, content, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -264,7 +264,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateUpdateTelephonyBindingRequest(agentName, bindingId, ifMatch, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateUpdateTelephonyBindingRequest(agentName, bindingId, ifMatch, content, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -295,7 +295,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDeleteTelephonyBindingRequest(agentName, bindingId, ifMatch, foundryFeatures, options);
+                using PipelineMessage message = this.CreateDeleteTelephonyBindingRequest(agentName, bindingId, ifMatch, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -326,7 +326,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDeleteTelephonyBindingRequest(agentName, bindingId, ifMatch, foundryFeatures, options);
+                using PipelineMessage message = this.CreateDeleteTelephonyBindingRequest(agentName, bindingId, ifMatch, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -345,7 +345,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult DeleteTelephonyBinding(string agentName, string bindingId, string ifMatch, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            return DeleteTelephonyBinding(agentName, bindingId, ifMatch, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return this.DeleteTelephonyBinding(agentName, bindingId, ifMatch, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Deletes a telephony binding owned by the voice agent named in the path. </summary>
@@ -357,7 +357,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult> DeleteTelephonyBindingAsync(string agentName, string bindingId, string ifMatch, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteTelephonyBindingAsync(agentName, bindingId, ifMatch, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteTelephonyBindingAsync(agentName, bindingId, ifMatch, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -592,7 +592,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetTelephonyCallRequest(agentName, callId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetTelephonyCallRequest(agentName, callId, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -622,7 +622,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetTelephonyCallRequest(agentName, callId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetTelephonyCallRequest(agentName, callId, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -640,8 +640,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyCallRecord> GetTelephonyCall(string agentName, string callId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = GetTelephonyCall(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            ClientResult result = this.GetTelephonyCall(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((TelephonyCallRecord)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a durable inbound call record owned by the voice agent named in the path. </summary>
@@ -652,8 +652,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyCallRecord>> GetTelephonyCallAsync(string agentName, string callId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await GetTelephonyCallAsync(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            ClientResult result = await this.GetTelephonyCallAsync(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((TelephonyCallRecord)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -677,7 +677,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateTransferTelephonyCallRequest(agentName, callId, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateTransferTelephonyCallRequest(agentName, callId, content, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -708,7 +708,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateTransferTelephonyCallRequest(agentName, callId, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateTransferTelephonyCallRequest(agentName, callId, content, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -728,8 +728,8 @@ namespace Azure.AI.Projects.Agents
         internal virtual ClientResult<TelephonyCallRecord> TransferTelephonyCall(string agentName, string callId, string target, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             TransferTelephonyCallContent spreadModel = new TransferTelephonyCallContent(target, default);
-            ClientResult result = TransferTelephonyCall(agentName, callId, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            ClientResult result = this.TransferTelephonyCall(agentName, callId, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((TelephonyCallRecord)result), result.GetRawResponse());
         }
 
         /// <summary> Transfers an active inbound call to a configured target for the voice agent named in the path. </summary>
@@ -742,8 +742,8 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult<TelephonyCallRecord>> TransferTelephonyCallAsync(string agentName, string callId, string target, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             TransferTelephonyCallContent spreadModel = new TransferTelephonyCallContent(target, default);
-            ClientResult result = await TransferTelephonyCallAsync(agentName, callId, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            ClientResult result = await this.TransferTelephonyCallAsync(agentName, callId, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((TelephonyCallRecord)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -766,7 +766,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateEndTelephonyCallRequest(agentName, callId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateEndTelephonyCallRequest(agentName, callId, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -796,7 +796,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateEndTelephonyCallRequest(agentName, callId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateEndTelephonyCallRequest(agentName, callId, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -814,8 +814,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyCallRecord> EndTelephonyCall(string agentName, string callId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = EndTelephonyCall(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            ClientResult result = this.EndTelephonyCall(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((TelephonyCallRecord)result), result.GetRawResponse());
         }
 
         /// <summary> Ends an active inbound call owned by the voice agent named in the path. </summary>
@@ -826,8 +826,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyCallRecord>> EndTelephonyCallAsync(string agentName, string callId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await EndTelephonyCallAsync(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            ClientResult result = await this.EndTelephonyCallAsync(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((TelephonyCallRecord)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -849,7 +849,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetTelephonyTransferTargetsRequest(agentName, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetTelephonyTransferTargetsRequest(agentName, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -878,7 +878,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetTelephonyTransferTargetsRequest(agentName, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetTelephonyTransferTargetsRequest(agentName, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -895,8 +895,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyTransferTargets> GetTelephonyTransferTargets(string agentName, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = GetTelephonyTransferTargets(agentName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyTransferTargets)result, result.GetRawResponse());
+            ClientResult result = this.GetTelephonyTransferTargets(agentName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((TelephonyTransferTargets)result), result.GetRawResponse());
         }
 
         /// <summary> Returns all transfer targets configured for the voice agent named in the path. </summary>
@@ -906,8 +906,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyTransferTargets>> GetTelephonyTransferTargetsAsync(string agentName, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await GetTelephonyTransferTargetsAsync(agentName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyTransferTargets)result, result.GetRawResponse());
+            ClientResult result = await this.GetTelephonyTransferTargetsAsync(agentName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((TelephonyTransferTargets)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -931,7 +931,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateReplaceTelephonyTransferTargetsRequest(agentName, ifMatch, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateReplaceTelephonyTransferTargetsRequest(agentName, ifMatch, content, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -962,7 +962,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateReplaceTelephonyTransferTargetsRequest(agentName, ifMatch, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateReplaceTelephonyTransferTargetsRequest(agentName, ifMatch, content, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -981,9 +981,9 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyTransferTargets> ReplaceTelephonyTransferTargets(string agentName, string ifMatch, IEnumerable<TelephonyTransferTarget> transferTargets, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ReplaceTelephonyTransferTargetsContent spreadModel = new ReplaceTelephonyTransferTargetsContent(transferTargets?.ToList() as IList<TelephonyTransferTarget> ?? new ChangeTrackingList<TelephonyTransferTarget>(), default);
-            ClientResult result = ReplaceTelephonyTransferTargets(agentName, ifMatch, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyTransferTargets)result, result.GetRawResponse());
+            ReplaceTelephonyTransferTargetsContent spreadModel = new ReplaceTelephonyTransferTargetsContent((transferTargets?.ToList() as IList<TelephonyTransferTarget> ?? new ChangeTrackingList<TelephonyTransferTarget>()), default);
+            ClientResult result = this.ReplaceTelephonyTransferTargets(agentName, ifMatch, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((TelephonyTransferTargets)result), result.GetRawResponse());
         }
 
         /// <summary> Replaces all transfer targets configured for the voice agent named in the path. </summary>
@@ -995,9 +995,9 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyTransferTargets>> ReplaceTelephonyTransferTargetsAsync(string agentName, string ifMatch, IEnumerable<TelephonyTransferTarget> transferTargets, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ReplaceTelephonyTransferTargetsContent spreadModel = new ReplaceTelephonyTransferTargetsContent(transferTargets?.ToList() as IList<TelephonyTransferTarget> ?? new ChangeTrackingList<TelephonyTransferTarget>(), default);
-            ClientResult result = await ReplaceTelephonyTransferTargetsAsync(agentName, ifMatch, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyTransferTargets)result, result.GetRawResponse());
+            ReplaceTelephonyTransferTargetsContent spreadModel = new ReplaceTelephonyTransferTargetsContent((transferTargets?.ToList() as IList<TelephonyTransferTarget> ?? new ChangeTrackingList<TelephonyTransferTarget>()), default);
+            ClientResult result = await this.ReplaceTelephonyTransferTargetsAsync(agentName, ifMatch, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((TelephonyTransferTargets)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1021,7 +1021,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCreateTelephonyCallJobRequest(agentName, idempotencyKey, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCreateTelephonyCallJobRequest(agentName, idempotencyKey, content, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -1052,7 +1052,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCreateTelephonyCallJobRequest(agentName, idempotencyKey, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCreateTelephonyCallJobRequest(agentName, idempotencyKey, content, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -1071,8 +1071,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyCallJob> CreateTelephonyCallJob(string agentName, string idempotencyKey, CreateTelephonyCallJobContent body, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = CreateTelephonyCallJob(agentName, idempotencyKey, body, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            ClientResult result = this.CreateTelephonyCallJob(agentName, idempotencyKey, body, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((TelephonyCallJob)result), result.GetRawResponse());
         }
 
         /// <summary> Creates one durable direct outbound call job. The latest agent definition is resolved when each attempt executes. </summary>
@@ -1084,8 +1084,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyCallJob>> CreateTelephonyCallJobAsync(string agentName, string idempotencyKey, CreateTelephonyCallJobContent body, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await CreateTelephonyCallJobAsync(agentName, idempotencyKey, body, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            ClientResult result = await this.CreateTelephonyCallJobAsync(agentName, idempotencyKey, body, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((TelephonyCallJob)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1108,7 +1108,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetTelephonyCallJobRequest(agentName, callJobId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetTelephonyCallJobRequest(agentName, callJobId, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -1138,7 +1138,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetTelephonyCallJobRequest(agentName, callJobId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetTelephonyCallJobRequest(agentName, callJobId, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -1156,8 +1156,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyCallJob> GetTelephonyCallJob(string agentName, string callJobId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = GetTelephonyCallJob(agentName, callJobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            ClientResult result = this.GetTelephonyCallJob(agentName, callJobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((TelephonyCallJob)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a durable direct or campaign-created outbound call job. </summary>
@@ -1168,8 +1168,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyCallJob>> GetTelephonyCallJobAsync(string agentName, string callJobId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await GetTelephonyCallJobAsync(agentName, callJobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            ClientResult result = await this.GetTelephonyCallJobAsync(agentName, callJobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((TelephonyCallJob)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1193,7 +1193,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCancelTelephonyCallJobRequest(agentName, callJobId, ifMatch, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCancelTelephonyCallJobRequest(agentName, callJobId, ifMatch, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -1224,7 +1224,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCancelTelephonyCallJobRequest(agentName, callJobId, ifMatch, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCancelTelephonyCallJobRequest(agentName, callJobId, ifMatch, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -1243,8 +1243,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyCallJob> CancelTelephonyCallJob(string agentName, string callJobId, string ifMatch, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = CancelTelephonyCallJob(agentName, callJobId, ifMatch, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            ClientResult result = this.CancelTelephonyCallJob(agentName, callJobId, ifMatch, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((TelephonyCallJob)result), result.GetRawResponse());
         }
 
         /// <summary> Requests cancellation of a durable outbound call job. A connected call is allowed to finish. </summary>
@@ -1256,8 +1256,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyCallJob>> CancelTelephonyCallJobAsync(string agentName, string callJobId, string ifMatch, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await CancelTelephonyCallJobAsync(agentName, callJobId, ifMatch, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            ClientResult result = await this.CancelTelephonyCallJobAsync(agentName, callJobId, ifMatch, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((TelephonyCallJob)result), result.GetRawResponse());
         }
     }
 }

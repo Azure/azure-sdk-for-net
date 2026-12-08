@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Serialization.EncodedName.Json
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class JsonClientHostExtensions
     {
         public static IClientBuilder AddJsonClient(this IHostApplicationBuilder host, string sectionName) => throw null;

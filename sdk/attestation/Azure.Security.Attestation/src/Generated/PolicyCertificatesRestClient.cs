@@ -60,7 +60,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetRequest(context);
+                using HttpMessage message = this.CreateGetRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -87,7 +87,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetRequest(context);
+                using HttpMessage message = this.CreateGetRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -102,8 +102,8 @@ namespace Azure.Security.Attestation
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<PolicyCertificatesResponse> Get(CancellationToken cancellationToken = default)
         {
-            Response result = Get(cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyCertificatesResponse)result, result);
+            Response result = this.Get(cancellationToken.ToRequestContext());
+            return Response.FromValue(((PolicyCertificatesResponse)result), result);
         }
 
         /// <summary> Retrieves the set of certificates used to express policy for the current tenant. </summary>
@@ -111,8 +111,8 @@ namespace Azure.Security.Attestation
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<PolicyCertificatesResponse>> GetAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyCertificatesResponse)result, result);
+            Response result = await this.GetAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PolicyCertificatesResponse)result), result);
         }
 
         /// <summary>
@@ -134,7 +134,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAddRequest(content, context);
+                using HttpMessage message = this.CreateAddRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -163,7 +163,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAddRequest(content, context);
+                using HttpMessage message = this.CreateAddRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -183,8 +183,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<PolicyCertificatesModifyResponse> Add(string policyCertificateToAdd, CancellationToken cancellationToken = default)
         {
             AddContent spreadModel = new AddContent(policyCertificateToAdd, default);
-            Response result = Add(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyCertificatesModifyResponse)result, result);
+            Response result = this.Add(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PolicyCertificatesModifyResponse)result), result);
         }
 
         /// <summary>
@@ -197,8 +197,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<PolicyCertificatesModifyResponse>> AddAsync(string policyCertificateToAdd, CancellationToken cancellationToken = default)
         {
             AddContent spreadModel = new AddContent(policyCertificateToAdd, default);
-            Response result = await AddAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyCertificatesModifyResponse)result, result);
+            Response result = await this.AddAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PolicyCertificatesModifyResponse)result), result);
         }
 
         /// <summary>
@@ -220,7 +220,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRemoveRequest(content, context);
+                using HttpMessage message = this.CreateRemoveRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -249,7 +249,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRemoveRequest(content, context);
+                using HttpMessage message = this.CreateRemoveRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -269,8 +269,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<PolicyCertificatesModifyResponse> Remove(string policyCertificateToRemove, CancellationToken cancellationToken = default)
         {
             RemoveContent spreadModel = new RemoveContent(policyCertificateToRemove, default);
-            Response result = Remove(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyCertificatesModifyResponse)result, result);
+            Response result = this.Remove(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PolicyCertificatesModifyResponse)result), result);
         }
 
         /// <summary>
@@ -283,8 +283,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<PolicyCertificatesModifyResponse>> RemoveAsync(string policyCertificateToRemove, CancellationToken cancellationToken = default)
         {
             RemoveContent spreadModel = new RemoveContent(policyCertificateToRemove, default);
-            Response result = await RemoveAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyCertificatesModifyResponse)result, result);
+            Response result = await this.RemoveAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PolicyCertificatesModifyResponse)result), result);
         }
     }
 }

@@ -50,18 +50,18 @@ namespace Azure.Security.KeyVault.Administration
 
         /// <summary> Converts a string to a <see cref="KeyVaultRoleScope"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator KeyVaultRoleScope?(string value) => value == null ? (KeyVaultRoleScope?)null : new KeyVaultRoleScope(value);
+        public static implicit operator KeyVaultRoleScope?(string value) => (value == null) ? ((KeyVaultRoleScope?)null) : new KeyVaultRoleScope(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is KeyVaultRoleScope other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is KeyVaultRoleScope other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(KeyVaultRoleScope other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

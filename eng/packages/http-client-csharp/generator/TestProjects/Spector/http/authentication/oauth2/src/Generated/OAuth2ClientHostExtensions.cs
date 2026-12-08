@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Authentication.OAuth2
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class OAuth2ClientHostExtensions
     {
         public static IClientBuilder AddOAuth2Client(this IHostApplicationBuilder host, string sectionName) => throw null;
