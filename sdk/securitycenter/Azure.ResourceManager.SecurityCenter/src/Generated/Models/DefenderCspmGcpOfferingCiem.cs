@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <summary> Initializes a new instance of <see cref="DefenderCspmGcpOfferingCiem"/>. </summary>
         /// <param name="ciemOidc"> The GCP Permissions Management OIDC (open id connect) connection configuration. </param>
         /// <param name="logCollectionOidc"> The GCP log collection OIDC (open id connect) connection configuration. </param>
-        /// <param name="gcpAuditLogIngestion"> The GCP audit log ingestion configuration. </param>
+        /// <param name="auditLogIngestion"> The GCP audit log ingestion configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DefenderCspmGcpOfferingCiem(DefenderCspmGcpOfferingCiemOidc ciemOidc, DefenderCspmGcpOfferingCiemOidc logCollectionOidc, GcpAuditLogConfiguration gcpAuditLogIngestion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DefenderCspmGcpOfferingCiem(DefenderCspmGcpOfferingCiemOidc ciemOidc, DefenderCspmGcpOfferingCiemOidc logCollectionOidc, GcpAuditLogConfiguration auditLogIngestion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CiemOidc = ciemOidc;
             LogCollectionOidc = logCollectionOidc;
-            GcpAuditLogIngestion = gcpAuditLogIngestion;
+            AuditLogIngestion = auditLogIngestion;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public DefenderCspmGcpOfferingCiemOidc LogCollectionOidc { get; set; }
 
         /// <summary> The GCP audit log ingestion configuration. </summary>
-        public GcpAuditLogConfiguration GcpAuditLogIngestion { get; set; }
+        public GcpAuditLogConfiguration AuditLogIngestion { get; set; }
     }
 }

@@ -79,11 +79,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 writer.WritePropertyName("provisioningType"u8);
                 writer.WriteStringValue(ProvisioningType.Value.ToString());
             }
-            if (Optional.IsCollectionDefined(CloudTrailResourceSets))
+            if (Optional.IsCollectionDefined(ResourceSets))
             {
                 writer.WritePropertyName("cloudTrailResourceSets"u8);
                 writer.WriteStartArray();
-                foreach (AwsCloudTrailResourceSet item in CloudTrailResourceSets)
+                foreach (AwsCloudTrailResourceSet item in ResourceSets)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 return null;
             }
             AwsCloudTrailProvisioningType? provisioningType = default;
-            IList<AwsCloudTrailResourceSet> cloudTrailResourceSets = default;
+            IList<AwsCloudTrailResourceSet> resourceSets = default;
             string resourceNamePrefix = default;
             string deploymentRegion = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         array.Add(AwsCloudTrailResourceSet.DeserializeAwsCloudTrailResourceSet(item, options));
                     }
-                    cloudTrailResourceSets = array;
+                    resourceSets = array;
                     continue;
                 }
                 if (prop.NameEquals("resourceNamePrefix"u8))
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AwsCloudTrailConfiguration(provisioningType, cloudTrailResourceSets ?? new ChangeTrackingList<AwsCloudTrailResourceSet>(), resourceNamePrefix, deploymentRegion, additionalBinaryDataProperties);
+            return new AwsCloudTrailConfiguration(provisioningType, resourceSets ?? new ChangeTrackingList<AwsCloudTrailResourceSet>(), resourceNamePrefix, deploymentRegion, additionalBinaryDataProperties);
         }
     }
 }

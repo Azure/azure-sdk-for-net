@@ -1,5 +1,5 @@
 directory: specification/security/resource-manager/Microsoft.Security/Security
-commit: 7d9277e09c247209b3868af25265b99856e914c9
+commit: d2eb25781f2b01dd2f74a431a4c41a04a1e296db
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

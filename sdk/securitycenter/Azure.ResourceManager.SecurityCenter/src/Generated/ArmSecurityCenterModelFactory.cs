@@ -2459,18 +2459,18 @@ namespace Azure.ResourceManager.SecurityCenter.Models
 
         /// <summary> The configuration for AWS CloudTrail audit log ingestion. </summary>
         /// <param name="provisioningType"> The provisioning type for the CloudTrail resources. </param>
-        /// <param name="cloudTrailResourceSets"> The existing CloudTrail resource sets. Required when provisioningType is BringYourOwn. </param>
+        /// <param name="resourceSets"> The existing CloudTrail resource sets. Required when provisioningType is BringYourOwn. </param>
         /// <param name="resourceNamePrefix"> The resource name prefix used when provisioning the CloudTrail resources. </param>
         /// <param name="deploymentRegion">
         /// The AWS region in which the CloudTrail resources are provisioned. Required when
         /// provisioningType is ManualProvisioning or AutoProvisioning.
         /// </param>
         /// <returns> A new <see cref="Models.AwsCloudTrailConfiguration"/> instance for mocking. </returns>
-        public static AwsCloudTrailConfiguration AwsCloudTrailConfiguration(AwsCloudTrailProvisioningType? provisioningType = default, IEnumerable<AwsCloudTrailResourceSet> cloudTrailResourceSets = default, string resourceNamePrefix = default, string deploymentRegion = default)
+        public static AwsCloudTrailConfiguration AwsCloudTrailConfiguration(AwsCloudTrailProvisioningType? provisioningType = default, IEnumerable<AwsCloudTrailResourceSet> resourceSets = default, string resourceNamePrefix = default, string deploymentRegion = default)
         {
-            cloudTrailResourceSets ??= new ChangeTrackingList<AwsCloudTrailResourceSet>();
+            resourceSets ??= new ChangeTrackingList<AwsCloudTrailResourceSet>();
 
-            return new AwsCloudTrailConfiguration(provisioningType, (cloudTrailResourceSets ?? new ChangeTrackingList<AwsCloudTrailResourceSet>()).ToList(), resourceNamePrefix, deploymentRegion, default);
+            return new AwsCloudTrailConfiguration(provisioningType, (resourceSets ?? new ChangeTrackingList<AwsCloudTrailResourceSet>()).ToList(), resourceNamePrefix, deploymentRegion, default);
         }
 
         /// <summary> A resource set describing existing AWS CloudTrail audit log resources. </summary>
@@ -2549,11 +2549,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <summary> The GCP Defender CSPM Permissions Management configurations. </summary>
         /// <param name="ciemOidc"> The GCP Permissions Management OIDC (open id connect) connection configuration. </param>
         /// <param name="logCollectionOidc"> The GCP log collection OIDC (open id connect) connection configuration. </param>
-        /// <param name="gcpAuditLogIngestion"> The GCP audit log ingestion configuration. </param>
+        /// <param name="auditLogIngestion"> The GCP audit log ingestion configuration. </param>
         /// <returns> A new <see cref="Models.DefenderCspmGcpOfferingCiem"/> instance for mocking. </returns>
-        public static DefenderCspmGcpOfferingCiem DefenderCspmGcpOfferingCiem(DefenderCspmGcpOfferingCiemOidc ciemOidc = default, DefenderCspmGcpOfferingCiemOidc logCollectionOidc = default, GcpAuditLogConfiguration gcpAuditLogIngestion = default)
+        public static DefenderCspmGcpOfferingCiem DefenderCspmGcpOfferingCiem(DefenderCspmGcpOfferingCiemOidc ciemOidc = default, DefenderCspmGcpOfferingCiemOidc logCollectionOidc = default, GcpAuditLogConfiguration auditLogIngestion = default)
         {
-            return new DefenderCspmGcpOfferingCiem(ciemOidc, logCollectionOidc, gcpAuditLogIngestion, default);
+            return new DefenderCspmGcpOfferingCiem(ciemOidc, logCollectionOidc, auditLogIngestion, default);
         }
 
         /// <summary> A GCP OIDC (open id connect) connection configuration. </summary>

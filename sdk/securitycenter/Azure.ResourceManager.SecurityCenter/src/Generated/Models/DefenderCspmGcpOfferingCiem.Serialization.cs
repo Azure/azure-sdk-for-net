@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 writer.WritePropertyName("logCollectionOidc"u8);
                 writer.WriteObjectValue(LogCollectionOidc, options);
             }
-            if (Optional.IsDefined(GcpAuditLogIngestion))
+            if (Optional.IsDefined(AuditLogIngestion))
             {
                 writer.WritePropertyName("gcpAuditLogIngestion"u8);
-                writer.WriteObjectValue(GcpAuditLogIngestion, options);
+                writer.WriteObjectValue(AuditLogIngestion, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             }
             DefenderCspmGcpOfferingCiemOidc ciemOidc = default;
             DefenderCspmGcpOfferingCiemOidc logCollectionOidc = default;
-            GcpAuditLogConfiguration gcpAuditLogIngestion = default;
+            GcpAuditLogConfiguration auditLogIngestion = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    gcpAuditLogIngestion = GcpAuditLogConfiguration.DeserializeGcpAuditLogConfiguration(prop.Value, options);
+                    auditLogIngestion = GcpAuditLogConfiguration.DeserializeGcpAuditLogConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DefenderCspmGcpOfferingCiem(ciemOidc, logCollectionOidc, gcpAuditLogIngestion, additionalBinaryDataProperties);
+            return new DefenderCspmGcpOfferingCiem(ciemOidc, logCollectionOidc, auditLogIngestion, additionalBinaryDataProperties);
         }
     }
 }

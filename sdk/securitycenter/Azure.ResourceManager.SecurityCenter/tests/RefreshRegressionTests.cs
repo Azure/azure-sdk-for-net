@@ -137,6 +137,41 @@ namespace Azure.ResourceManager.SecurityCenter.Tests
         }
 
         [Test]
+        public void CloudTrailResourceSetsPreserveWireName()
+        {
+            var configuration = new AwsCloudTrailConfiguration
+            {
+                ResourceSets = { new AwsCloudTrailResourceSet { S3BucketArn = "arn:aws:s3:::audit-logs" } }
+            };
+
+            BinaryData payload = ModelReaderWriter.Write(configuration, new ModelReaderWriterOptions("W"));
+            using var document = JsonDocument.Parse(payload);
+            Assert.That(document.RootElement.GetProperty("cloudTrailResourceSets")[0].GetProperty("s3BucketArn").GetString(), Is.EqualTo("arn:aws:s3:::audit-logs"));
+            Assert.That(document.RootElement.TryGetProperty("resourceSets", out _), Is.False);
+
+            var result = ModelReaderWriter.Read<AwsCloudTrailConfiguration>(payload, new ModelReaderWriterOptions("W"));
+            Assert.That(result.ResourceSets.Count, Is.EqualTo(1));
+            Assert.That(result.ResourceSets[0].S3BucketArn, Is.EqualTo("arn:aws:s3:::audit-logs"));
+        }
+
+        [Test]
+        public void CiemAuditLogIngestionPreservesWireName()
+        {
+            var configuration = new DefenderCspmGcpOfferingCiem
+            {
+                AuditLogIngestion = new GcpAuditLogConfiguration { ResourceNamePrefix = "audit" }
+            };
+
+            BinaryData payload = ModelReaderWriter.Write(configuration, new ModelReaderWriterOptions("W"));
+            using var document = JsonDocument.Parse(payload);
+            Assert.That(document.RootElement.GetProperty("gcpAuditLogIngestion").GetProperty("resourceNamePrefix").GetString(), Is.EqualTo("audit"));
+            Assert.That(document.RootElement.TryGetProperty("auditLogIngestion", out _), Is.False);
+
+            var result = ModelReaderWriter.Read<DefenderCspmGcpOfferingCiem>(payload, new ModelReaderWriterOptions("W"));
+            Assert.That(result.AuditLogIngestion.ResourceNamePrefix, Is.EqualTo("audit"));
+        }
+
+        [Test]
         public void MalwareScanTimestampsPreserveWireNames()
         {
             BinaryData payload = BinaryData.FromString("{\"scanStartTime\":\"2026-12-08T01:02:03Z\",\"scanEndTime\":\"2026-12-08T01:03:04Z\"}");

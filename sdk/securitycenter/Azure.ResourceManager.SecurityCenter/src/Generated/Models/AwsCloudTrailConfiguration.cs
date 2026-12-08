@@ -20,22 +20,22 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <summary> Initializes a new instance of <see cref="AwsCloudTrailConfiguration"/>. </summary>
         public AwsCloudTrailConfiguration()
         {
-            CloudTrailResourceSets = new ChangeTrackingList<AwsCloudTrailResourceSet>();
+            ResourceSets = new ChangeTrackingList<AwsCloudTrailResourceSet>();
         }
 
         /// <summary> Initializes a new instance of <see cref="AwsCloudTrailConfiguration"/>. </summary>
         /// <param name="provisioningType"> The provisioning type for the CloudTrail resources. </param>
-        /// <param name="cloudTrailResourceSets"> The existing CloudTrail resource sets. Required when provisioningType is BringYourOwn. </param>
+        /// <param name="resourceSets"> The existing CloudTrail resource sets. Required when provisioningType is BringYourOwn. </param>
         /// <param name="resourceNamePrefix"> The resource name prefix used when provisioning the CloudTrail resources. </param>
         /// <param name="deploymentRegion">
         /// The AWS region in which the CloudTrail resources are provisioned. Required when
         /// provisioningType is ManualProvisioning or AutoProvisioning.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AwsCloudTrailConfiguration(AwsCloudTrailProvisioningType? provisioningType, IList<AwsCloudTrailResourceSet> cloudTrailResourceSets, string resourceNamePrefix, string deploymentRegion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AwsCloudTrailConfiguration(AwsCloudTrailProvisioningType? provisioningType, IList<AwsCloudTrailResourceSet> resourceSets, string resourceNamePrefix, string deploymentRegion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningType = provisioningType;
-            CloudTrailResourceSets = cloudTrailResourceSets;
+            ResourceSets = resourceSets;
             ResourceNamePrefix = resourceNamePrefix;
             DeploymentRegion = deploymentRegion;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public AwsCloudTrailProvisioningType? ProvisioningType { get; set; }
 
         /// <summary> The existing CloudTrail resource sets. Required when provisioningType is BringYourOwn. </summary>
-        public IList<AwsCloudTrailResourceSet> CloudTrailResourceSets { get; }
+        public IList<AwsCloudTrailResourceSet> ResourceSets { get; }
 
         /// <summary> The resource name prefix used when provisioning the CloudTrail resources. </summary>
         public string ResourceNamePrefix { get; set; }

@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.SecurityCenter
             return message;
         }
 
-        internal HttpMessage CreateCancelMalwareScanRequest(string resourceId, string settingName, string scanId, RequestContext context)
+        internal HttpMessage CreateCancelRequest(string resourceId, string settingName, string scanId, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
