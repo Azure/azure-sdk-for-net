@@ -36,13 +36,9 @@ namespace Azure.Provisioning.IotHub
         private BicepValue<bool> _enableFileUploadNotifications;
         private CloudToDeviceProperties _cloudToDevice;
         private BicepValue<string> _comments;
-        private IotHubPropertiesDeviceStreams _deviceStreams;
         private BicepValue<IotHubCapability> _features;
-        private IotHubEncryptionProperties _encryption;
         private BicepList<IotHubLocationDescription> _locations;
         private BicepValue<bool> _enableDataResidency;
-        private IotHubRootCertificateProperties _rootCertificate;
-        private BicepValue<IotHubIPVersion> _ipVersion;
         private IotHubDeviceRegistry _deviceRegistry;
         private IotHubDetails _iotHubDetails;
 
@@ -371,21 +367,6 @@ namespace Azure.Provisioning.IotHub
             }
         }
 
-        /// <summary> Gets or sets the DeviceStreams. </summary>
-        internal IotHubPropertiesDeviceStreams DeviceStreams
-        {
-            get
-            {
-                Initialize();
-                return _deviceStreams;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _deviceStreams, value);
-            }
-        }
-
         /// <summary> Gets or sets the Features. </summary>
         public BicepValue<IotHubCapability> Features
         {
@@ -398,21 +379,6 @@ namespace Azure.Provisioning.IotHub
             {
                 Initialize();
                 _features.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the Encryption. </summary>
-        public IotHubEncryptionProperties Encryption
-        {
-            get
-            {
-                Initialize();
-                return _encryption;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _encryption, value);
             }
         }
 
@@ -441,48 +407,13 @@ namespace Azure.Provisioning.IotHub
             }
         }
 
-        /// <summary> Gets or sets the RootCertificate. </summary>
-        public IotHubRootCertificateProperties RootCertificate
-        {
-            get
-            {
-                Initialize();
-                return _rootCertificate;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _rootCertificate, value);
-            }
-        }
-
-        /// <summary> Gets or sets the IPVersion. </summary>
-        public BicepValue<IotHubIPVersion> IPVersion
-        {
-            get
-            {
-                Initialize();
-                return _ipVersion;
-            }
-            set
-            {
-                Initialize();
-                _ipVersion.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the DeviceRegistry. </summary>
+        /// <summary> Gets the DeviceRegistry. </summary>
         public IotHubDeviceRegistry DeviceRegistry
         {
             get
             {
                 Initialize();
                 return _deviceRegistry;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _deviceRegistry, value);
             }
         }
 
@@ -493,23 +424,6 @@ namespace Azure.Provisioning.IotHub
             {
                 Initialize();
                 return _iotHubDetails;
-            }
-        }
-
-        /// <summary> Gets or sets the StreamingEndpoints. </summary>
-        public BicepList<string> DeviceStreamsStreamingEndpoints
-        {
-            get
-            {
-                return DeviceStreams is null ? default : DeviceStreams.StreamingEndpoints;
-            }
-            set
-            {
-                if (DeviceStreams is null)
-                {
-                    DeviceStreams = new IotHubPropertiesDeviceStreams();
-                }
-                DeviceStreams.StreamingEndpoints = value;
             }
         }
 
@@ -549,14 +463,10 @@ namespace Azure.Provisioning.IotHub
             _enableFileUploadNotifications = DefineProperty<bool>(nameof(EnableFileUploadNotifications), new string[] { "enableFileUploadNotifications" });
             _cloudToDevice = DefineModelProperty<CloudToDeviceProperties>(nameof(CloudToDevice), new string[] { "cloudToDevice" });
             _comments = DefineProperty<string>(nameof(Comments), new string[] { "comments" });
-            _deviceStreams = DefineModelProperty<IotHubPropertiesDeviceStreams>(nameof(DeviceStreams), new string[] { "deviceStreams" });
             _features = DefineProperty<IotHubCapability>(nameof(Features), new string[] { "features" });
-            _encryption = DefineModelProperty<IotHubEncryptionProperties>(nameof(Encryption), new string[] { "encryption" });
             _locations = DefineListProperty<IotHubLocationDescription>(nameof(Locations), new string[] { "locations" }, isOutput: true);
             _enableDataResidency = DefineProperty<bool>(nameof(EnableDataResidency), new string[] { "enableDataResidency" });
-            _rootCertificate = DefineModelProperty<IotHubRootCertificateProperties>(nameof(RootCertificate), new string[] { "rootCertificate" });
-            _ipVersion = DefineProperty<IotHubIPVersion>(nameof(IPVersion), new string[] { "ipVersion" });
-            _deviceRegistry = DefineModelProperty<IotHubDeviceRegistry>(nameof(DeviceRegistry), new string[] { "deviceRegistry" });
+            _deviceRegistry = DefineModelProperty<IotHubDeviceRegistry>(nameof(DeviceRegistry), new string[] { "deviceRegistry" }, isOutput: true);
             _iotHubDetails = DefineModelProperty<IotHubDetails>(nameof(IotHubDetails), new string[] { "iotHubDetails" }, isOutput: true);
             DefineAdditionalProperties();
         }
