@@ -3,6 +3,7 @@
     <Description>This is the Azure.ResourceManager.AIGateway client library for developing .NET applications with rich experience.</Description>
     <AssemblyTitle>SDK Code Generation Azure.ResourceManager.AIGateway</AssemblyTitle>
     <Version>1.0.0-beta.1</Version>
+    <TypespecAdditionalOptions>api-version=2026-09-01-preview</TypespecAdditionalOptions>
     <PackageTags>Azure.ResourceManager.AIGateway</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>

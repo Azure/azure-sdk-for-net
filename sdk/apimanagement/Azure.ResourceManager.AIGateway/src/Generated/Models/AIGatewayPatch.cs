@@ -13,23 +13,23 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.AIGateway.Models
 {
     /// <summary> Parameters for updating an AI Gateway. </summary>
-    public partial class AiGatewayResourcePatch
+    public partial class AIGatewayPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayResourcePatch"/>. </summary>
-        public AiGatewayResourcePatch()
+        /// <summary> Initializes a new instance of <see cref="AIGatewayPatch"/>. </summary>
+        public AIGatewayPatch()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayResourcePatch"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayPatch"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiGatewayResourcePatch(IDictionary<string, string> tags, ManagedServiceIdentity identity, AiGatewaySkuUpdate sku, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIGatewayPatch(IDictionary<string, string> tags, ManagedServiceIdentity identity, AIGatewaySkuPatch sku, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Identity = identity;
@@ -44,6 +44,6 @@ namespace Azure.ResourceManager.AIGateway.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The SKU (Stock Keeping Unit) assigned to this resource. </summary>
-        public AiGatewaySkuUpdate Sku { get; set; }
+        public AIGatewaySkuPatch Sku { get; set; }
     }
 }

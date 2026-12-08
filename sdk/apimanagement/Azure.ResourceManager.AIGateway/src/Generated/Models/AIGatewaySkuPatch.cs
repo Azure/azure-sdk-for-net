@@ -11,24 +11,24 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.AIGateway.Models
 {
     /// <summary> SKU fields to update on an AI Gateway. </summary>
-    public partial class AiGatewaySkuUpdate
+    public partial class AIGatewaySkuPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewaySkuUpdate"/>. </summary>
-        public AiGatewaySkuUpdate()
+        /// <summary> Initializes a new instance of <see cref="AIGatewaySkuPatch"/>. </summary>
+        public AIGatewaySkuPatch()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewaySkuUpdate"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewaySkuPatch"/>. </summary>
         /// <param name="name"> The name of the SKU. Ex - P3. It is typically a letter+number code. </param>
         /// <param name="tier"> This field is required to be implemented by the Resource Provider if the service has more than one tier, but is not required on a PUT. </param>
         /// <param name="size"> The SKU size. When the name field is the combination of tier and some other value, this would be the standalone code. </param>
         /// <param name="family"> If the service has different generations of hardware, for the same SKU, then that can be captured here. </param>
         /// <param name="capacity"> If the SKU supports scale out/in then the capacity integer should be included. If scale out/in is not possible for the resource this may be omitted. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiGatewaySkuUpdate(string name, AIGatewaySkuTier? tier, string size, string family, int? capacity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIGatewaySkuPatch(string name, AIGatewaySkuTier? tier, string size, string family, int? capacity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Tier = tier;

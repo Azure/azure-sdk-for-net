@@ -12,7 +12,7 @@ using Azure.ResourceManager.AIGateway;
 namespace Azure.ResourceManager.AIGateway.Models
 {
     /// <summary> Provisioning state of an AI Gateway resource. </summary>
-    public readonly partial struct AiGatewayProvisioningState : IEquatable<AiGatewayProvisioningState>
+    public readonly partial struct AIGatewayProvisioningState : IEquatable<AIGatewayProvisioningState>
     {
         private readonly string _value;
         /// <summary> The resource is ready. </summary>
@@ -22,10 +22,10 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <summary> The resource operation was canceled. </summary>
         private const string CanceledValue = "Canceled";
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayProvisioningState"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public AiGatewayProvisioningState(string value)
+        public AIGatewayProvisioningState(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -33,38 +33,38 @@ namespace Azure.ResourceManager.AIGateway.Models
         }
 
         /// <summary> The resource is ready. </summary>
-        public static AiGatewayProvisioningState Succeeded { get; } = new AiGatewayProvisioningState(SucceededValue);
+        public static AIGatewayProvisioningState Succeeded { get; } = new AIGatewayProvisioningState(SucceededValue);
 
         /// <summary> The resource operation failed. </summary>
-        public static AiGatewayProvisioningState Failed { get; } = new AiGatewayProvisioningState(FailedValue);
+        public static AIGatewayProvisioningState Failed { get; } = new AIGatewayProvisioningState(FailedValue);
 
         /// <summary> The resource operation was canceled. </summary>
-        public static AiGatewayProvisioningState Canceled { get; } = new AiGatewayProvisioningState(CanceledValue);
+        public static AIGatewayProvisioningState Canceled { get; } = new AIGatewayProvisioningState(CanceledValue);
 
-        /// <summary> Determines if two <see cref="AiGatewayProvisioningState"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="AIGatewayProvisioningState"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(AiGatewayProvisioningState left, AiGatewayProvisioningState right) => left.Equals(right);
+        public static bool operator ==(AIGatewayProvisioningState left, AIGatewayProvisioningState right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="AiGatewayProvisioningState"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="AIGatewayProvisioningState"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(AiGatewayProvisioningState left, AiGatewayProvisioningState right) => !left.Equals(right);
+        public static bool operator !=(AIGatewayProvisioningState left, AIGatewayProvisioningState right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="AiGatewayProvisioningState"/>. </summary>
+        /// <summary> Converts a string to a <see cref="AIGatewayProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AiGatewayProvisioningState(string value) => new AiGatewayProvisioningState(value);
+        public static implicit operator AIGatewayProvisioningState(string value) => new AIGatewayProvisioningState(value);
 
-        /// <summary> Converts a string to a <see cref="AiGatewayProvisioningState"/>. </summary>
+        /// <summary> Converts a string to a <see cref="AIGatewayProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AiGatewayProvisioningState?(string value) => value == null ? null : new AiGatewayProvisioningState(value);
+        public static implicit operator AIGatewayProvisioningState?(string value) => value == null ? (AIGatewayProvisioningState?)null : new AIGatewayProvisioningState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AiGatewayProvisioningState other && Equals(other);
+        public override bool Equals(object obj) => obj is AIGatewayProvisioningState other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(AiGatewayProvisioningState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(AIGatewayProvisioningState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

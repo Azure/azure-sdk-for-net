@@ -26,13 +26,12 @@ namespace Azure.ResourceManager.AIGateway.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="AiGatewayResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AIGatewayResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AiGatewayResource"/> object. </returns>
-        public virtual AiGatewayResource GetAiGatewayResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AIGatewayResource"/> object. </returns>
+        public virtual AIGatewayResource GetAIGatewayResource(ResourceIdentifier id)
         {
-            AiGatewayResource.ValidateResourceId(id);
-            return new AiGatewayResource(Client, id);
+            return new AIGatewayResource(Client, id);
         }
     }
 }

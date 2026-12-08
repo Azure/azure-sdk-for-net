@@ -12,22 +12,22 @@ using Azure.Core;
 namespace Azure.ResourceManager.AIGateway.Models
 {
     /// <summary> Properties of an AI Gateway. </summary>
-    public partial class AiGatewayProperties
+    public partial class AIGatewayProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayProperties"/>. </summary>
-        public AiGatewayProperties()
+        /// <summary> Initializes a new instance of <see cref="AIGatewayProperties"/>. </summary>
+        public AIGatewayProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayProperties"/>. </summary>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="frontend"> Frontend configuration of the AI Gateway. </param>
-        /// <param name="backend"> Backend networking configuration. Can only be set when the AI Gateway is created. </param>
+        /// <param name="backend"> Backend networking configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiGatewayProperties(AiGatewayProvisioningState? provisioningState, AiGatewayFrontend frontend, AiGatewayBackend backend, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIGatewayProperties(AIGatewayProvisioningState? provisioningState, AiGatewayFrontend frontend, AiGatewayBackend backend, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             Frontend = frontend;
@@ -36,12 +36,12 @@ namespace Azure.ResourceManager.AIGateway.Models
         }
 
         /// <summary> Provisioning state of the resource. </summary>
-        public AiGatewayProvisioningState? ProvisioningState { get; }
+        public AIGatewayProvisioningState? ProvisioningState { get; }
 
         /// <summary> Frontend configuration of the AI Gateway. </summary>
         internal AiGatewayFrontend Frontend { get; }
 
-        /// <summary> Backend networking configuration. Can only be set when the AI Gateway is created. </summary>
+        /// <summary> Backend networking configuration. </summary>
         internal AiGatewayBackend Backend { get; set; }
 
         /// <summary> Default hostname used to invoke the AI Gateway. </summary>

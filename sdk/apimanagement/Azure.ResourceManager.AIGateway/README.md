@@ -1,4 +1,4 @@
-# Azure.ResourceManager.AIGateway management client library for .NET
+# Azure AIGateway management client library for .NET
 
 This library supports managing Microsoft Azure resources.
 

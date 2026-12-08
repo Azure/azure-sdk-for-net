@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.AIGateway.Mocking
 
         private ClientDiagnostics AiGatewayResourcesClientDiagnostics => _aiGatewayResourcesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AIGateway.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AiGatewayResources AiGatewayResourcesRestClient => _aiGatewayResourcesRestClient ??= new AiGatewayResources(AiGatewayResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-01-preview");
+        private AiGatewayResources AiGatewayResourcesRestClient => _aiGatewayResourcesRestClient ??= new AiGatewayResources(AiGatewayResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ApiManagement/aigateways", out string apiVersion) ? apiVersion : "2026-09-01-preview");
 
         /// <summary>
         /// List AiGatewayResource resources by subscription ID
@@ -56,14 +56,14 @@ namespace Azure.ResourceManager.AIGateway.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AiGatewayResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<AiGatewayResource> GetAiGatewayResourcesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AIGatewayResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<AIGatewayResource> GetAIGatewaysAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AiGatewayResourceData, AiGatewayResource>(new AiGatewayResourceDataAsync0CollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetAiGatewayResources"), data => new AiGatewayResource(Client, data));
+            return new AsyncPageableWrapper<AIGatewayData, AIGatewayResource>(new AIGatewayDataAsync0CollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -84,14 +84,14 @@ namespace Azure.ResourceManager.AIGateway.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AiGatewayResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<AiGatewayResource> GetAiGatewayResources(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AIGatewayResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<AIGatewayResource> GetAIGateways(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AiGatewayResourceData, AiGatewayResource>(new AiGatewayResourceData0CollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetAiGatewayResources"), data => new AiGatewayResource(Client, data));
+            return new PageableWrapper<AIGatewayData, AIGatewayResource>(new AIGatewayData0CollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
         }
     }
 }

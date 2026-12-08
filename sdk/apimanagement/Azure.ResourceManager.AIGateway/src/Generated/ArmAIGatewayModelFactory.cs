@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure;
 using Azure.Core;
 using Azure.ResourceManager.AIGateway;
 using Azure.ResourceManager.Models;
@@ -28,12 +29,12 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
         /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
-        /// <returns> A new <see cref="AIGateway.AiGatewayResourceData"/> instance for mocking. </returns>
-        public static AiGatewayResourceData AiGatewayResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AiGatewayProperties properties = default, ManagedServiceIdentity identity = default, AIGatewaySku sku = default, string eTag = default)
+        /// <returns> A new <see cref="AIGateway.AIGatewayData"/> instance for mocking. </returns>
+        public static AIGatewayData AIGatewayData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AIGatewayProperties properties = default, ManagedServiceIdentity identity = default, AIGatewaySku sku = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AiGatewayResourceData(
+            return new AIGatewayData(
                 id,
                 name,
                 resourceType,
@@ -50,10 +51,10 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="frontendDefaultHostname"> Default hostname used to invoke the AI Gateway. </param>
         /// <param name="backendSubnetId"> Resource identifier of the subnet. The subnet must be delegated to Microsoft.App/environments and be in the same region as the AI Gateway. </param>
-        /// <returns> A new <see cref="Models.AiGatewayProperties"/> instance for mocking. </returns>
-        public static AiGatewayProperties AiGatewayProperties(AiGatewayProvisioningState? provisioningState = default, string frontendDefaultHostname = default, ResourceIdentifier backendSubnetId = default)
+        /// <returns> A new <see cref="Models.AIGatewayProperties"/> instance for mocking. </returns>
+        public static AIGatewayProperties AIGatewayProperties(AIGatewayProvisioningState? provisioningState = default, string frontendDefaultHostname = default, ResourceIdentifier backendSubnetId = default)
         {
-            return new AiGatewayProperties(provisioningState, frontendDefaultHostname is null ? default : new AiGatewayFrontend(frontendDefaultHostname, default), backendSubnetId is null ? default : new AiGatewayBackend(backendSubnetId is null ? default : new AiGatewaySubnet(backendSubnetId, default), default), default);
+            return new AIGatewayProperties(provisioningState, frontendDefaultHostname is null ? default : new AiGatewayFrontend(frontendDefaultHostname, default), backendSubnetId is null ? default : new AiGatewayBackend(backendSubnetId is null ? default : new AiGatewaySubnet(backendSubnetId, default), default), default);
         }
 
         /// <summary> The resource model definition representing SKU. </summary>
@@ -78,12 +79,12 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
-        /// <returns> A new <see cref="Models.AiGatewayResourcePatch"/> instance for mocking. </returns>
-        public static AiGatewayResourcePatch AiGatewayResourcePatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, AiGatewaySkuUpdate sku = default)
+        /// <returns> A new <see cref="Models.AIGatewayPatch"/> instance for mocking. </returns>
+        public static AIGatewayPatch AIGatewayPatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, AIGatewaySkuPatch sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AiGatewayResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, sku, default);
+            return new AIGatewayPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, sku, default);
         }
 
         /// <summary> SKU fields to update on an AI Gateway. </summary>
@@ -92,10 +93,10 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="size"> The SKU size. When the name field is the combination of tier and some other value, this would be the standalone code. </param>
         /// <param name="family"> If the service has different generations of hardware, for the same SKU, then that can be captured here. </param>
         /// <param name="capacity"> If the SKU supports scale out/in then the capacity integer should be included. If scale out/in is not possible for the resource this may be omitted. </param>
-        /// <returns> A new <see cref="Models.AiGatewaySkuUpdate"/> instance for mocking. </returns>
-        public static AiGatewaySkuUpdate AiGatewaySkuUpdate(string name = default, AIGatewaySkuTier? tier = default, string size = default, string family = default, int? capacity = default)
+        /// <returns> A new <see cref="Models.AIGatewaySkuPatch"/> instance for mocking. </returns>
+        public static AIGatewaySkuPatch AIGatewaySkuPatch(string name = default, AIGatewaySkuTier? tier = default, string size = default, string family = default, int? capacity = default)
         {
-            return new AiGatewaySkuUpdate(
+            return new AIGatewaySkuPatch(
                 name,
                 tier,
                 size,
