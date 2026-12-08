@@ -8,12 +8,6 @@
 - Added model `MongoClusterServiceManagedFailoverMode` with `Enabled` and `Disabled` values.
 - Added property `ServiceManagedFailoverMode` to `MongoClusterProperties` and `MongoClusterUpdateProperties` to configure service-managed cross-region failover.
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
-
 ## 1.2.0 (2026-11-20)
 
 ### Features Added
