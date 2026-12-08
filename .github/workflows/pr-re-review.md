@@ -1,5 +1,5 @@
 ---
-run-name: "${{ inputs.pull_request && 'Replay' || 'Re-review' }} PR #${{ github.event.pull_request.number || inputs.pull_request }} at ${{ github.event.pull_request.head.sha || inputs.head_sha }}"
+run-name: "${{ inputs.pull_request && 'Replay' || 'Re-review' }} PR #${{ github.event.pull_request.number || inputs.pull_request }} at ${{ github.event.pull_request.head.sha || inputs.head_sha }} against ${{ github.event.pull_request.base.sha || inputs.base_sha }}"
 on:
   # The `if:` skips pushes to a draft, so ready_for_review re-reviews them unless size_gate finds another review covers them.
   pull_request:
@@ -217,7 +217,7 @@ jobs:
           exit 1
   agent:
     needs: [size_gate]
-    if: needs.size_gate.outputs.within_cap == 'true'
+    if: ${{ !cancelled() && needs.activation.result == 'success' && needs.size_gate.result == 'success' && needs.size_gate.outputs.within_cap == 'true' }}
   assess_publication:
     needs: [agent, safe_outputs]
     if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.agent.result != 'skipped' && needs.safe_outputs.result == 'success' }}
@@ -438,7 +438,10 @@ jobs:
             for (const comment of comments) {
               const marker = /^<!-- pr-re-review-manual-review:(?:\d+|pr-\d+) -->/.exec(comment.body || '')?.[0];
               const updatedAt = Date.parse(comment.updated_at);
-              if (comment.user?.login !== 'github-actions[bot]' || !marker || !comment.body.includes('Please request a manual review') || !Number.isFinite(updatedAt) || updatedAt > startedAt) continue;
+              // A companion notification can be delayed until after this successful run starts.
+              const detectionSource = /^<!-- pr-re-review-detection-source:(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z) -->$/m.exec(comment.body || '');
+              const sourceTime = detectionSource ? Date.parse(detectionSource[1]) : updatedAt;
+              if (comment.user?.login !== 'github-actions[bot]' || !marker || !comment.body.includes('Please request a manual review') || !Number.isFinite(sourceTime) || sourceTime > startedAt) continue;
               const body = `${marker}\nThe automated re-review of commit \`${eventPr.head.sha}\` completed in a later run or attempt. ${runLink}.\n\n&#45; by copilot`;
               await github.rest.issues.updateComment({ owner, repo, comment_id: comment.id, body });
             }
@@ -742,6 +745,10 @@ tools:
   github:
     toolsets: [context, repos, pull_requests, issues]
   bash: true
+sandbox:
+  mcp:
+    trusted-bots:
+      - azure-pipelines[bot]
 timeout-minutes: 25
 # Re-reviews read every changed file, so the gh-aw default of 5,000 credits a day ran out on busy days.
 max-daily-ai-credits: 10000
@@ -754,7 +761,7 @@ concurrency:
 
 # Pull Request Re-Review
 
-<!-- After editing this file, use gh-aw v0.93.2 to run 'gh aw compile pr-re-review' and regenerate the lock file. -->
+<!-- After editing this file, use gh-aw v0.93.2 to run 'gh aw compile pr-re-review --action-mode action --action-tag d9128eb3ea40c18b77c76184eda03c0ff2608d79' and regenerate the lock file. -->
 
 You are the automated re-review follow-up for `${{ github.repository }}`, running after every new commit pushed to a pull request. GitHub's native Copilot code review (configured via `.github/skills/code-review/SKILL.md`) already performs the first-pass review on this PR. Your job is different: verify what happened since the last review and catch anything that was missed. Do not treat this as a generic from-scratch review — it is a follow-up pass layered on top of the existing review history.
 
@@ -815,6 +822,8 @@ Read GitHub data with the GitHub MCP `pull_request_read` tool. Page every list t
 
 Read the conversation comments with the GitHub MCP `issue_read` tool: `get_comments` for the pull request number, paged with `page` and `perPage` until a page returns fewer comments than `perPage`.
 
+If `get_comments` is blocked specifically by the gateway's integrity filter, do not bypass the filter or trust additional authors. Keep any conversation comments already read, record the blocked page and the tool's reason, and continue Steps 2-4 using the available history. Strict filtering can block a whole page, so do not claim to know which comments or authors were withheld. This exception applies only to integrity-blocked conversation comments, not failed review-thread or review reads, other tool errors, or unread changed files. In the submitted review body, list the conversation-comment pages you could not read and state that concerns in those unread comments were not verified.
+
 `resolve_pull_request_review_thread` takes a thread's `id`. `reply_to_pull_request_review_comment` and `unresolve_review_thread` take the database ID of the thread's first comment, because GitHub accepts replies only to a thread's first comment. That ID is the number after `discussion_r` in the comment's `html_url`.
 
 When a response is too large to return inline, the tool saves it to a file and gives you the path; read the file from disk.
@@ -853,8 +862,8 @@ Before posting any new finding, confirm it is not already covered by an existing
 
 Submit a review only when the re-review is complete:
 
-- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, every `get_reviews` page, and every page of conversation comments.
-- Step 2 verified every unresolved thread and every concern raised outside threads against current file content.
+- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, every `get_reviews` page, and every page of conversation comments, except conversation comments blocked by the integrity filter as described in Step 1.
+- Step 2 verified every unresolved thread and every concern raised outside threads in the available history against current file content.
 - Step 3 read every changed file's `readFiles` in full and reviewed it.
 
 If any of these is not true, do not call `submit_pull_request_review`, `create_pull_request_review_comment`, or `noop`; call `report_incomplete` instead. Report incomplete only because of something that happened while you worked: a page failed to load, a tool was unavailable or returned an error, or the 25-minute limit is close while you are still reviewing. An estimate that the pull request is too large to finish is not a reason; keep reviewing until the work is done or one of those happens. In `report_incomplete`, give the counts you completed, list the files you reviewed, and state the work remaining and why. The publishing job blocks any review or inline comment from an incomplete re-review, and the run fails.
@@ -871,5 +880,6 @@ The rest of the review body should summarize:
 
 - What was verified from prior review threads (addressed / still open / reopened counts, and why any were reopened), and which concerns raised outside threads are still open
 - Any new findings from the fresh pass, or a clear statement that there are none
+- Any integrity-blocked conversation-comment pages and the tool's reason, explicitly noting that unread comments' concerns were not verified. Do not describe conversation-comment history as complete when any page was blocked.
 
 Use the same 🔴/🟡/ℹ️ severity markers and comment structure as the `code-review` skill. If there is nothing new to report and no action was taken in Steps 2-3, submit a short, compact body rather than a full repeated summary; it still includes the coverage line.

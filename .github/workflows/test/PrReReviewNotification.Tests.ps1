@@ -13,7 +13,7 @@ BeforeAll {
     function Get-NotificationJob {
         param([string]$Name, [string]$Text = $script:Source)
 
-        $match = [regex]::Match($Text, "(?ms)^  $([regex]::Escape($Name)):\r?\n(.*?)(?=^  [a-z_]+:|^[^ #\r\n])")
+        $match = [regex]::Match($Text, "(?ms)^  $([regex]::Escape($Name)):\r?\n(.*?)(?=^  [a-z_]+:|^[^ #\r\n]|\z)")
         if (!$match.Success) { throw "Missing $Name job." }
         return $match.Groups[1].Value
     }
@@ -29,35 +29,39 @@ BeforeAll {
     function Invoke-NotificationScript {
         param([hashtable]$Options = @{})
 
-        $job = if ($Options.completed) { 'update_manual_review' } elseif ($Options.ContainsKey('oversized') -and $Options.oversized) { 'notify_oversized_review' } else { 'notify_manual_review' }
-        $inputJson = ConvertTo-Json -Depth 30 -Compress -InputObject @{ script = (Get-NotificationScript $job); options = $Options }
+        $job = if ($Options.resolveTarget) { 'resolve_notification_target' } elseif ($Options.completed) { 'update_manual_review' } elseif ($Options.detectionFailure) { 'notify_detection_failure' } elseif ($Options.ContainsKey('oversized') -and $Options.oversized) { 'notify_oversized_review' } else { 'notify_manual_review' }
+        $text = if ($Options.detectionFailure -or $Options.resolveTarget) { [IO.File]::ReadAllText((Join-Path $PSScriptRoot '..' 'pr-re-review-detection-notification.yml')) } else { $script:Source }
+        $inputJson = ConvertTo-Json -Depth 30 -Compress -InputObject @{ script = (Get-NotificationScript $job $text); options = $Options }
         $runner = @'
 const fs = require('fs');
 const vm = require('vm');
 const { script, options } = JSON.parse(fs.readFileSync(0, 'utf8'));
 const head = 'a'.repeat(40), base = 'b'.repeat(40);
-const { oversized = false, reviewBlocked = false, output = { items: [{ type: 'report_incomplete' }], errors: [] }, outputTypes = 'report_incomplete', artifactFails = false, pr = { state: 'open', draft: false, head: { sha: head }, base: { sha: base } }, previous = [], failComment = false, attemptJobs = [{ name: 'agent', run_attempt: 2, conclusion: 'success' }, { name: 'size_gate', run_attempt: 2, conclusion: 'success' }, { name: 'safe_outputs', run_attempt: 2, conclusion: 'success' }] } = options;
+const { oversized = false, reviewBlocked = false, output = { items: [{ type: 'report_incomplete' }], errors: [] }, outputTypes = 'report_incomplete', artifactFails = false, pr = { state: 'open', draft: false, head: { sha: head, repo: { full_name: 'Azure/azure-sdk-for-net' }, ref: 'topic' }, base: { sha: base } }, previous = [], failComment = false, attemptJobs = [{ name: 'agent', run_attempt: 2, conclusion: 'success' }, { name: 'size_gate', run_attempt: 2, conclusion: 'success' }, { name: 'safe_outputs', run_attempt: 2, conclusion: 'success' }, { name: 'detection', run_attempt: 2, conclusion: 'failure' }], workflowRun = { id: 123, workflow_id: 321, run_attempt: 2, run_started_at: '2026-01-01T00:00:00Z', path: '.github/workflows/pr-re-review.lock.yml', event: 'pull_request', conclusion: 'success', display_title: `Re-review PR #42 at ${head}`, head_repository: { full_name: 'Azure/azure-sdk-for-net' }, head_branch: 'topic' }, newerRuns = [], newerJobs = [] } = options;
 const comments = [], updates = [], infos = [];
 const env = { REVIEW_OVERSIZED: String(oversized), REVIEW_BLOCKED: String(reviewBlocked), REVIEW_OUTPUT_TYPES: outputTypes, REVIEW_CHARACTERS: '700001', REVIEW_LIMIT: '700000', RUNNER_TEMP: '/tmp', GITHUB_SERVER_URL: 'https://github.com', GITHUB_REPOSITORY: 'Azure/azure-sdk-for-net', GITHUB_RUN_ID: '123', GITHUB_RUN_ATTEMPT: '2' };
 const sandbox = {
   process: { env },
   require: name => name === 'fs' ? { readFileSync: () => { if (artifactFails) throw new Error('artifact unavailable'); return JSON.stringify(output); } } : require(name),
-  context: { repo: { owner: 'Azure', repo: 'azure-sdk-for-net' }, payload: { pull_request: { number: 42, head: { sha: head }, base: { sha: base } } } },
+  context: { repo: { owner: 'Azure', repo: 'azure-sdk-for-net' }, payload: { workflow_run: workflowRun, pull_request: { number: 42, head: { sha: head }, base: { sha: base } } } },
   core: { info: message => infos.push(message), warning: message => infos.push(message) },
   github: {
     rest: {
       pulls: { get: async () => ({ data: pr }) },
-      actions: { getWorkflowRunAttempt: async () => ({ data: { run_started_at: '2026-01-02T00:00:00Z' } }), listJobsForWorkflowRunAttempt: () => {} },
+      actions: { getWorkflowRunAttempt: async () => ({ data: { run_started_at: '2026-01-02T00:00:00Z' } }), listJobsForWorkflowRunAttempt: () => {}, listWorkflowRuns: () => {} },
       issues: { listComments: () => {}, createComment: async args => { if (failComment) throw new Error('comment API failed'); comments.push(args); }, updateComment: async args => updates.push(args) },
     },
-    paginate: async endpoint => endpoint === sandbox.github.rest.actions.listJobsForWorkflowRunAttempt ? attemptJobs : previous,
+    paginate: async (endpoint, args) => endpoint === sandbox.github.rest.actions.listJobsForWorkflowRunAttempt
+      ? (args.run_id === workflowRun.id && args.attempt_number === workflowRun.run_attempt ? attemptJobs : newerJobs)
+      : endpoint === sandbox.github.rest.actions.listWorkflowRuns ? newerRuns.filter(run => !args.status || run.status === args.status) : previous,
   },
 };
 vm.createContext(sandbox);
 (async () => {
-  try { await vm.runInContext(`(async () => {\n${script}\n})()`, sandbox); }
+  let resolved;
+  try { resolved = await vm.runInContext(`(async () => {\n${script}\n})()`, sandbox); }
   catch (error) { return { comments, updates, infos, error: error.message }; }
-  return { comments, updates, infos };
+  return { comments, updates, infos, resolved };
 })().then(result => process.stdout.write(JSON.stringify(result))).catch(error => { console.error(error); process.exitCode = 1; });
 '@
         $result = $inputJson | & node -e $runner
@@ -98,7 +102,7 @@ vm.createContext(sandbox);
 
     function New-TestPullRequest {
         param([string]$State = 'open', [bool]$Draft = $false, [string]$HeadSha = $script:Head, [string]$BaseSha = $script:Base)
-        return @{ state = $State; draft = $Draft; head = @{ sha = $HeadSha }; base = @{ sha = $BaseSha } }
+        return @{ state = $State; draft = $Draft; head = @{ sha = $HeadSha; repo = @{ full_name = 'Azure/azure-sdk-for-net' }; ref = 'topic' }; base = @{ sha = $BaseSha } }
     }
 
     function New-TestComment {
@@ -148,6 +152,127 @@ Describe 'PR re-review manual-review notifications' {
         $result.comments[0].body | Should -Match '700,001'
         $result.comments[0].body | Should -Match '700,000'
         $result.comments[0].body | Should -Match 'manual review'
+    }
+
+    It 'notifies after detection failed without reading agent artifacts or copying agent output' {
+        $result = Invoke-NotificationScript @{ detectionFailure = $true; artifactFails = $true; outputTypes = 'untrusted agent text' }
+        $result.comments.Count | Should -Be 1
+        $result.comments[0].body | Should -Match 'threat detection did not succeed'
+        $result.comments[0].body | Should -Match 'Please request a manual review'
+        $result.comments[0].body | Should -Not -Match 'untrusted agent text'
+    }
+
+    It 'notifies for a tooling warning that leaves validation skipped' {
+        $result = Invoke-NotificationScript @{ detectionFailure = $true; attemptJobs = @(@{ name = 'detection'; run_attempt = 2; conclusion = 'success' }, @{ name = 'validate_agent_output'; run_attempt = 2; conclusion = 'skipped' }) }
+        $result.comments.Count | Should -Be 1
+    }
+
+    It 'does not resurrect a warning after a newer successful <Kind> reviewed the current head and base' -ForEach @(
+        @{ Kind = 'run'; RunId = 124; Attempt = 1; PriorNotice = $true }
+        @{ Kind = 'attempt'; RunId = 123; Attempt = 3; PriorNotice = $true }
+        @{ Kind = 'run without an earlier notice'; RunId = 124; Attempt = 1; PriorNotice = $false }
+    ) {
+        $candidate = @{ id = $RunId; run_attempt = $Attempt; run_started_at = '2026-01-02T00:00:00Z'; path = '.github/workflows/pr-re-review.lock.yml'; event = 'pull_request'; status = 'completed'; conclusion = 'success'; display_title = "Re-review PR #42 at $script:Head against $script:Base" }
+        $jobs = @('agent', 'detection', 'validate_agent_output', 'safe_outputs', 'assess_publication', 'update_manual_review') | ForEach-Object { @{ name = $_; run_attempt = $Attempt; conclusion = 'success' } }
+        $completed = New-TestComment -Id 10 -RunId 'pr-42' -Body "The automated re-review of commit ``$script:Head`` completed in a later run or attempt."
+        $previous = if ($PriorNotice) { @($completed) } else { @() }
+        $result = Invoke-NotificationScript @{ detectionFailure = $true; newerRuns = @($candidate); newerJobs = $jobs; previous = $previous }
+        $result.comments.Count | Should -Be 0
+        $result.updates.Count | Should -Be 0
+    }
+
+    It 'keeps warning when newer evidence <Label>' -ForEach @(
+        @{ Label = 'reviewed another head'; Head = 'c' * 40; Base = 'b' * 40; Started = '2026-01-02T00:00:00Z'; JobResult = 'success'; JobAttempt = 1 }
+        @{ Label = 'reviewed another base'; Head = 'a' * 40; Base = 'c' * 40; Started = '2026-01-02T00:00:00Z'; JobResult = 'success'; JobAttempt = 1 }
+        @{ Label = 'is older than the failed attempt'; Head = 'a' * 40; Base = 'b' * 40; Started = '2025-12-31T00:00:00Z'; JobResult = 'success'; JobAttempt = 1 }
+        @{ Label = 'did not confirm publication'; Head = 'a' * 40; Base = 'b' * 40; Started = '2026-01-02T00:00:00Z'; JobResult = 'skipped'; JobAttempt = 1 }
+        @{ Label = 'uses stale job results'; Head = 'a' * 40; Base = 'b' * 40; Started = '2026-01-02T00:00:00Z'; JobResult = 'success'; JobAttempt = 0 }
+    ) {
+        $candidate = @{ id = 124; run_attempt = 1; run_started_at = $Started; path = '.github/workflows/pr-re-review.lock.yml'; event = 'pull_request'; status = 'completed'; conclusion = 'success'; display_title = "Re-review PR #42 at $Head against $Base" }
+        $jobs = @('agent', 'detection', 'validate_agent_output', 'safe_outputs', 'assess_publication', 'update_manual_review') | ForEach-Object { @{ name = $_; run_attempt = $JobAttempt; conclusion = $JobResult } }
+        $result = Invoke-NotificationScript @{ detectionFailure = $true; newerRuns = @($candidate); newerJobs = $jobs }
+        $result.comments.Count | Should -Be 1
+    }
+
+    It 'handles a delayed failure while a newer <Kind> is still concluding (updater: <UpdateConclusion>)' -ForEach @(
+        @{ Kind = 'run'; RunId = 124; Attempt = 1; UpdateConclusion = 'success'; ExpectedWarnings = 0 }
+        @{ Kind = 'attempt'; RunId = 123; Attempt = 3; UpdateConclusion = 'success'; ExpectedWarnings = 0 }
+        @{ Kind = 'run'; RunId = 124; Attempt = 1; UpdateConclusion = $null; ExpectedWarnings = 1 }
+    ) {
+        $candidate = @{ id = $RunId; run_attempt = $Attempt; run_started_at = '2026-01-02T00:00:00Z'; path = '.github/workflows/pr-re-review.lock.yml'; event = 'pull_request'; status = 'in_progress'; conclusion = $null; display_title = "Re-review PR #42 at $script:Head against $script:Base" }
+        $jobs = @('agent', 'detection', 'validate_agent_output', 'safe_outputs', 'assess_publication') | ForEach-Object { @{ name = $_; run_attempt = $Attempt; conclusion = 'success' } }
+        $jobs += @{ name = 'update_manual_review'; run_attempt = $Attempt; conclusion = $UpdateConclusion }
+        $jobs += @{ name = 'conclusion'; run_attempt = $Attempt; conclusion = $null }
+        $completed = New-TestComment -Id 10 -RunId 'pr-42' -Body "The automated re-review of commit ``$script:Head`` completed in a later run or attempt."
+        $result = Invoke-NotificationScript @{ detectionFailure = $true; newerRuns = @($candidate); newerJobs = $jobs; previous = @($completed) }
+        $result.comments.Count | Should -Be $ExpectedWarnings
+        $result.updates.Count | Should -Be 0
+    }
+
+    It 'clears a delayed failure notice based on its source attempt rather than its posting time' {
+        $comment = New-TestComment -Id 10 -RunId 'pr-42' -UpdatedAt '2026-01-02T00:00:10Z' -Body "<!-- pr-re-review-detection-source:2026-01-01T00:00:00.000Z -->`nPlease request a manual review."
+        $result = Invoke-NotificationScript @{ completed = $true; previous = @($comment) }
+        $result.updates.Count | Should -Be 1
+        $result.updates[0].body | Should -Match 'completed in a later run or attempt'
+    }
+
+    It 'does not clear a detection failure from an attempt newer than the successful review' {
+        $comment = New-TestComment -Id 10 -RunId 'pr-42' -UpdatedAt '2026-01-02T00:00:10Z' -Body "<!-- pr-re-review-detection-source:2026-01-02T00:00:05.000Z -->`nPlease request a manual review."
+        $result = Invoke-NotificationScript @{ completed = $true; previous = @($comment) }
+        $result.updates.Count | Should -Be 0
+    }
+
+    It 'uses the resolved PR number for shared notification concurrency even without webhook PR metadata' {
+        $text = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '..' 'pr-re-review-detection-notification.yml'))
+        $job = Get-NotificationJob 'notify_detection_failure' $text
+        $job | Should -Match 'group: pr-re-review-notification-\$\{\{ needs\.resolve_notification_target\.outputs\.pull_request \}\}'
+        $job | Should -Not -Match 'workflow_run\.pull_requests'
+    }
+
+    It 'resolves fork notification targets from <Kind> run names without a pull_requests array' -ForEach @(
+        @{ Kind = 'historical'; Suffix = '' }
+        @{ Kind = 'base-pinned'; Suffix = " against $('b' * 40)" }
+    ) {
+        $run = @{ path = '.github/workflows/pr-re-review.lock.yml'; event = 'pull_request_target'; display_title = "Re-review PR #42 at $script:Head$Suffix" }
+        (Invoke-NotificationScript @{ resolveTarget = $true; workflowRun = $run }).resolved | Should -Be '42'
+    }
+
+    It 'does not treat an older run starting in the same second as newer success' {
+        $candidate = @{ id = 122; run_attempt = 1; run_started_at = '2026-01-01T00:00:00Z'; path = '.github/workflows/pr-re-review.lock.yml'; event = 'pull_request'; status = 'completed'; conclusion = 'success'; display_title = "Re-review PR #42 at $script:Head against $script:Base" }
+        $jobs = @('agent', 'detection', 'validate_agent_output', 'safe_outputs', 'assess_publication', 'update_manual_review') | ForEach-Object { @{ name = $_; run_attempt = 1; conclusion = 'success' } }
+        $result = Invoke-NotificationScript @{ detectionFailure = $true; newerRuns = @($candidate); newerJobs = $jobs }
+        $result.comments.Count | Should -Be 1
+    }
+
+    It 'does not notify for <Label>' -ForEach @(
+        @{ Label = 'successful detection'; Jobs = @(@{ name = 'detection'; run_attempt = 2; conclusion = 'success' }, @{ name = 'validate_agent_output'; run_attempt = 2; conclusion = 'success' }) }
+        @{ Label = 'skipped detection'; Jobs = @(@{ name = 'detection'; run_attempt = 2; conclusion = 'skipped' }) }
+        @{ Label = 'prior-attempt detection'; Jobs = @(@{ name = 'detection'; run_attempt = 1; conclusion = 'failure' }) }
+    ) {
+        $result = Invoke-NotificationScript @{ detectionFailure = $true; attemptJobs = $Jobs }
+        $result.comments.Count | Should -Be 0
+    }
+
+    It 'does not notify after detection failed for a stale head' {
+        $result = Invoke-NotificationScript @{ detectionFailure = $true; pr = (New-TestPullRequest -HeadSha ('c' * 40)) }
+        $result.comments.Count | Should -Be 0
+    }
+
+    It 'rejects a run name targeting an unrelated pull request' {
+        $pr = New-TestPullRequest
+        $pr.head.ref = 'different-topic'
+        $result = Invoke-NotificationScript @{ detectionFailure = $true; pr = $pr; expectError = $true }
+        $result.comments.Count | Should -Be 0
+        $result.error | Should -Match 'does not match the re-review run source branch'
+    }
+
+    It 'ignores replays and cancelled re-reviews (<Event>, <Conclusion>)' -ForEach @(
+        @{ Event = 'workflow_dispatch'; Conclusion = 'success' }
+        @{ Event = 'pull_request'; Conclusion = 'cancelled' }
+    ) {
+        $run = @{ id = 123; run_attempt = 2; path = '.github/workflows/pr-re-review.lock.yml'; event = $Event; conclusion = $Conclusion; display_title = "Re-review PR #42 at $script:Head" }
+        $result = Invoke-NotificationScript @{ detectionFailure = $true; workflowRun = $run }
+        $result.comments.Count | Should -Be 0
     }
 
     It 'does not mislabel a complete or malformed agent output' {

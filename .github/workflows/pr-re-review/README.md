@@ -13,7 +13,7 @@ gh workflow run pr-re-review.lock.yml --repo Azure/azure-sdk-for-net --ref <bran
 ```
 
 - `--ref` selects the workflow and helpers to test. A replay runs that branch's prompt and helpers, not the default branch's.
-- `head_sha` is the head in the original run's name, `Re-review PR #<number> at <head_sha>`.
+- `head_sha` is the head in the original run's name, `Re-review PR #<number> at <head_sha> against <base_sha>` (older run names omit the base).
 - `base_sha` is the `PR_BASE_SHA` value in the log of the original run's `Export changed-file patches for the re-review` step.
 - `history_cutoff` is when the original agent first read the review history: the timestamp of its first `pull_request_read` call in `events.jsonl` in the original run's `agent` artifact. If that artifact has expired, use the run's start time. Anything published after the cutoff, including the original run's own review, is hidden from the replay.
 
@@ -43,6 +43,45 @@ lowering the public-repository `approved` integrity requirement. Earlier gateway
 can classify the response envelope as `issue:<owner>/<repo>#unknown` and reject it
 before examining the comments. Keep strict mode enabled; it does not permit a
 workflow-level override of the gateway version.
+
+Preserve the immutable setup-action pin when recompiling:
+
+```powershell
+gh aw compile pr-re-review --action-mode action --action-tag d9128eb3ea40c18b77c76184eda03c0ff2608d79
+```
+
+Within-limit runs tolerate the skipped oversized-notification job, but still require
+successful activation and size measurement. Failed threat detection has a separate
+manual-review notification using trusted event metadata only, without reading or
+publishing agent output. It also covers tooling warnings when the original run
+ends green. `pr-re-review-detection-notification.yml` runs after a live re-review
+completes, because gh-aw gates in-workflow post-detection jobs on detection success.
+It identifies tooling warnings by the skipped validation job, and checks only jobs
+from the completed run's attempt. Replays and skipped detection jobs do not take
+this notification path. The companion workflow must be deployed to the default branch.
+Before posting a failure notice, it checks for a newer run or attempt
+whose name pins the current head and base and whose current-attempt jobs confirm
+review publication and successful notification cleanup, even while its final
+workflow job is still running. Such a run suppresses a stale warning, even if no earlier
+manual-review notification exists. Older successful runs without a base in their
+name cannot establish that coverage and do not suppress the notice.
+The companion resolves the PR number before acquiring the shared notification
+concurrency group, including for fork payloads without `pull_requests`. Its notice
+records the failed attempt's start time, so a newer successful run can clear a
+delayed notice even when the notice was posted after that successful run started.
+
+The envelope fix does not make every comment readable: the gateway also classifies
+comments by their author's integrity, and in strict mode one filtered comment
+blocks the whole response. `sandbox.mcp.trusted-bots` adds `azure-pipelines[bot]`
+to the gateway's trusted bots without lowering `min-integrity` or changing strict
+filtering. `azure-sdk-automation[bot]` is deliberately not trusted because its
+comments can include PR-supplied text, such as package names.
+
+When `get_comments` is blocked by integrity filtering, the agent finishes the code
+review using the available history and lists the unread conversation-comment pages
+and the tool's reason in its review. It does not bypass filtering or claim to have
+verified concerns in unread comments. All review threads, reviews, and changed files
+remain required; other read failures still make the re-review incomplete.
 
 An approving pull request review is not the guard's `approved` integrity level.
 Moving a branch out of a fork does not fix response-envelope classification either.

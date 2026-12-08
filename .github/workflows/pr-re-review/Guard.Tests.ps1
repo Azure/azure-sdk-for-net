@@ -939,6 +939,16 @@ Describe 'Re-review prompt' {
         $script:PromptBody | Should -Match '\bpull_request_read\b'
     }
 
+    It 'allows integrity-blocked conversation comments only with explicit disclosure and complete code coverage' {
+        $step1 = [regex]::Match($script:PromptBody, '(?ms)^## Step 1\b.*?(?=^## |\z)').Value
+        $step1 | Should -Match 'If `get_comments` is blocked specifically by the gateway''s integrity filter'
+        $step1 | Should -Match 'do not bypass the filter or trust additional authors'
+        $step1 | Should -Match 'not failed review-thread or review reads, other tool errors, or unread changed files'
+        $script:Step4 | Should -Match 'except conversation comments blocked by the integrity filter'
+        $script:Step4 | Should -Match 'unread comments'' concerns were not verified'
+        $script:Step4 | Should -Match 'Step 3 read every changed file''s `readFiles` in full and reviewed it'
+    }
+
     It 'points the agent at the patches the export step writes instead of get_files' {
         $steps = Get-CompiledSteps 'agent'
         $export = @($steps | Where-Object Name -ceq 'Export changed-file patches for the re-review')

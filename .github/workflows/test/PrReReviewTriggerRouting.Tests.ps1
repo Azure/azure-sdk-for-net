@@ -216,6 +216,13 @@ BeforeAll {
     function Test-WorkflowCondition {
         param([string]$Expression, [System.Collections.IDictionary]$Context)
 
+        $hasStatusCheck = $Expression -match '\b(?:always|cancelled|failure|success)\('
+        if (-not $hasStatusCheck -and $Context.Contains('needs')) {
+            foreach ($need in $Context.needs.Values) {
+                if ($need.Contains('result') -and $need.result -ne 'success') { return $false }
+            }
+        }
+        $Expression = $Expression.Replace('!cancelled()', 'true').Replace('always()', 'true')
         return Test-ExpressionTruthy (Resolve-WorkflowExpression $Expression $Context)
     }
 
@@ -235,6 +242,14 @@ BeforeAll {
 }
 
 Describe 'pr-re-review trigger routing' {
+    It 'keeps setup actions pinned to an immutable commit after regeneration' {
+        $refs = [regex]::Matches(($LockLines -join "`n"), 'uses: github/gh-aw-actions/setup@(\S+)')
+        $refs.Count | Should -BeGreaterThan 0
+        foreach ($reference in $refs) {
+            $reference.Groups[1].Value | Should -Match '^[0-9a-f]{40}$'
+        }
+    }
+
     It 'triggers only on synchronize and ready_for_review under <EventName>' -ForEach @(
         @{ EventName = 'pull_request' }
         @{ EventName = 'pull_request_target' }
@@ -283,16 +298,20 @@ Describe 'pr-re-review trigger routing' {
         }
     }
 
-    It 'reopens review threads for a pull request but never for a replay' {
+    It 'reopens review threads only for a pull request with successful detection (<EventName>, <DetectionResult>)' -ForEach @(
+        @{ EventName = 'pull_request'; DetectionResult = 'success'; Runs = $true }
+        @{ EventName = 'workflow_dispatch'; DetectionResult = 'success'; Runs = $false }
+        @{ EventName = 'pull_request'; DetectionResult = 'failure'; Runs = $false }
+        @{ EventName = 'pull_request'; DetectionResult = 'skipped'; Runs = $false }
+    ) {
         $condition = Get-JobCondition 'unresolve_review_thread'
         # Stand in for the two functions the evaluator does not support: the run is not cancelled, and the agent asked to reopen a thread.
         foreach ($call in '!cancelled()', "contains(needs.agent.outputs.output_types, 'unresolve_review_thread')") {
             $condition.Contains($call, [StringComparison]::Ordinal) | Should -BeTrue -Because 'a changed condition shape means this test needs revisiting'
             $condition = $condition.Replace($call, 'true')
         }
-        $needs = @{ agent = @{ result = 'success' }; safe_outputs = @{ result = 'success' } }
-        Test-WorkflowCondition $condition @{ github = @{ event_name = 'pull_request' }; needs = $needs } | Should -BeTrue
-        Test-WorkflowCondition $condition @{ github = @{ event_name = 'workflow_dispatch' }; needs = $needs } | Should -BeFalse
+        $needs = @{ agent = @{ result = 'success' }; detection = @{ result = $DetectionResult }; safe_outputs = @{ result = 'success' } }
+        Test-WorkflowCondition $condition @{ github = @{ event_name = $EventName }; needs = $needs } | Should -Be $Runs
     }
 
     It 'starts the agent only when the size gate measured a read set within the limit (within_cap ''<WithinCap>'')' -ForEach @(
@@ -301,8 +320,17 @@ Describe 'pr-re-review trigger routing' {
         # A failed or skipped gate leaves the output empty.
         @{ WithinCap = ''; Runs = $false }
     ) {
-        $needs = @{ activation = @{ outputs = @{ daily_ai_credits_exceeded = 'false' } }; size_gate = @{ outputs = @{ within_cap = $WithinCap } } }
+        $needs = @{ activation = @{ result = 'success'; outputs = @{ daily_ai_credits_exceeded = 'false' } }; notify_oversized_review = @{ result = 'skipped' }; size_gate = @{ result = 'success'; outputs = @{ within_cap = $WithinCap } } }
         Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -Be $Runs
+    }
+
+    It 'does not start the agent when <Job> did not succeed' -ForEach @(
+        @{ Job = 'activation' }
+        @{ Job = 'size_gate' }
+    ) {
+        $needs = @{ activation = @{ result = 'success'; outputs = @{ daily_ai_credits_exceeded = 'false' } }; notify_oversized_review = @{ result = 'skipped' }; size_gate = @{ result = 'success'; outputs = @{ within_cap = 'true' } } }
+        $needs[$Job].result = 'failure'
+        Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -BeFalse
     }
 
     It 'keys workflow concurrency by event so the skipped twin run never queues behind the real run' {
