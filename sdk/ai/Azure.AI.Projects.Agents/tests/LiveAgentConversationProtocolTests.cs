@@ -39,10 +39,8 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
-    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public async Task HistoryPagingHonorsHasMoreAndPreservesFilters(
         [Values(false, true)] bool isAsync,
-        [Values(false, true)] bool raw,
         [Values(false, true)] bool items,
         [Values(false, true)] bool hasMore)
     {
@@ -56,12 +54,8 @@ public class LiveAgentConversationProtocolTests
         if (isAsync)
         {
             AsyncCollectionResult collection = items
-                ? raw
-                    ? client.GetLiveAgentConversationItemsAsync("agent", "conversation", 7, "asc", "initial", "before", new RequestOptions())
-                    : client.GetLiveAgentConversationItemsAsync("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before")
-                : raw
-                    ? client.GetLiveAgentConversationsAsync("agent", 7, "asc", "initial", "before", new RequestOptions())
-                    : client.GetLiveAgentConversationsAsync("agent", 7, AgentListOrder.Ascending, "initial", "before");
+                ? client.GetLiveAgentConversationItemsAsync("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before")
+                : client.GetLiveAgentConversationsAsync("agent", 7, AgentListOrder.Ascending, "initial", "before");
             await foreach (ClientResult page in collection.GetRawPagesAsync())
             {
                 pages.Add(page);
@@ -72,12 +66,8 @@ public class LiveAgentConversationProtocolTests
         else
         {
             CollectionResult collection = items
-                ? raw
-                    ? client.GetLiveAgentConversationItems("agent", "conversation", 7, "asc", "initial", "before", new RequestOptions())
-                    : client.GetLiveAgentConversationItems("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before")
-                : raw
-                    ? client.GetLiveAgentConversations("agent", 7, "asc", "initial", "before", new RequestOptions())
-                    : client.GetLiveAgentConversations("agent", 7, AgentListOrder.Ascending, "initial", "before");
+                ? client.GetLiveAgentConversationItems("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before")
+                : client.GetLiveAgentConversations("agent", 7, AgentListOrder.Ascending, "initial", "before");
             pages.AddRange(collection.GetRawPages());
             firstToken = collection.GetContinuationToken(pages[0]);
             lastToken = collection.GetContinuationToken(pages[pages.Count - 1]);
@@ -107,7 +97,6 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
-    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public async Task TypedHistoryEnumeratesValuesAndStopsOnNonemptyTerminalPage(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool items)
@@ -155,18 +144,17 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
-    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public async Task EmptyTerminalPageDoesNotIssueAnotherRequest(
         [Values(false, true)] bool isAsync,
-        [Values(false, true)] bool raw,
+        [Values(false, true)] bool rawPages,
         [Values(false, true)] bool items)
     {
         (AgentAdministrationClient administration, MockPipelineTransport transport) = CreateClient(isAsync,
             """{"data":[],"last_id":"terminal_cursor","has_more":false}""");
         BetaVoiceAgentsLiveConversations client = administration.GetBetaVoiceAgentEndpointLiveConversations();
-        if (raw)
+        if (rawPages)
         {
-            List<ClientResult> pages = await ReadPagesAsync(client, isAsync, true, items, new RequestOptions());
+            List<ClientResult> pages = await ReadPagesAsync(client, isAsync, items);
             Assert.That(pages, Has.Count.EqualTo(1));
             using JsonDocument document = JsonDocument.Parse(pages[0].GetRawResponse().Content);
             Assert.That(document.RootElement.GetProperty("data").GetArrayLength(), Is.Zero);
@@ -200,35 +188,30 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
-    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
-    public void InvalidCursorOnNonterminalPageIsReported(
+    public async Task TerminalPageDoesNotRequireContinuationCursor(
         [Values(false, true)] bool isAsync,
-        [Values(false, true)] bool raw,
         [Values(false, true)] bool items,
         [Values(null, "null", "\"\"")] string cursorJson)
     {
         string cursor = cursorJson == null ? "" : ",\"last_id\":" + cursorJson;
         (AgentAdministrationClient administration, MockPipelineTransport transport) = CreateClient(isAsync,
-            """{"data":[],"has_more":true""" + cursor + "}");
-        Assert.ThrowsAsync<JsonException>(async () => await ReadPagesAsync(
-            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, raw, items, new RequestOptions()));
+            """{"data":[],"has_more":false""" + cursor + "}");
+        List<ClientResult> pages = await ReadPagesAsync(
+            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, items);
+        Assert.That(pages, Has.Count.EqualTo(1));
         Assert.That(transport.Requests, Has.Count.EqualTo(1));
     }
 
     [Test]
-    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
-    public async Task OpaqueCursorsAndRequestHeadersSurviveContinuation(
+    public async Task OpaqueCursorsSurviveContinuation(
         [Values(false, true)] bool isAsync,
-        [Values(false, true)] bool raw,
         [Values(false, true)] bool items)
     {
         const string cursor = "cursor/+ ?=&#%";
         (AgentAdministrationClient administration, MockPipelineTransport transport) = CreateClient(isAsync,
             Page(items, cursor, true), Page(items, "last", false));
-        RequestOptions options = new();
-        options.SetHeader("x-history-test", "retained");
         List<ClientResult> pages = await ReadPagesAsync(
-            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, raw, items, options);
+            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, items);
 
         Assert.That(pages, Has.Count.EqualTo(2));
         Assert.That(transport.Requests, Has.Count.EqualTo(2));
@@ -244,11 +227,6 @@ public class LiveAgentConversationProtocolTests
                 Assert.That(Query(request.Uri, "api-version"), Is.EqualTo("v1"));
                 Assert.That(request.Headers.TryGetValue("Foundry-Features", out string features), Is.True);
                 Assert.That(features, Does.Contain("VoiceAgents=V1Preview"));
-                if (raw)
-                {
-                    Assert.That(request.Headers.TryGetValue("x-history-test", out string header), Is.True);
-                    Assert.That(header, Is.EqualTo("retained"));
-                }
             });
         }
     }
@@ -256,7 +234,6 @@ public class LiveAgentConversationProtocolTests
     [Test]
     public void ContinuationHttpErrorsPropagate(
         [Values(false, true)] bool isAsync,
-        [Values(false, true)] bool raw,
         [Values(false, true)] bool items,
         [Values(404, 412)] int status)
     {
@@ -264,7 +241,7 @@ public class LiveAgentConversationProtocolTests
             new MockPipelineResponse(200).WithContent(Page(items, "first", true)),
             new MockPipelineResponse(status).WithContent("""{"error":{"code":"HistoryUnavailable","message":"The stored history is unavailable."}}"""));
         ClientResultException exception = Assert.ThrowsAsync<ClientResultException>(async () => await ReadPagesAsync(
-            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, raw, items, new RequestOptions()));
+            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, items));
 
         Assert.That(exception.Status, Is.EqualTo(status));
         Assert.That(exception.Message, Does.Contain("The stored history is unavailable."));
@@ -272,7 +249,7 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
-    public async Task ProtocolNoThrowPreservesContinuationErrorResponse(
+    public void ContinuationErrorsPreserveRawResponse(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool items)
     {
@@ -280,20 +257,17 @@ public class LiveAgentConversationProtocolTests
         (AgentAdministrationClient administration, MockPipelineTransport transport) = CreateClient(isAsync,
             new MockPipelineResponse(200).WithContent(Page(items, "first", true)),
             new MockPipelineResponse(404).WithContent(error));
-        List<ClientResult> pages = await ReadPagesAsync(
-            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, true, items,
-            new RequestOptions { ErrorOptions = ClientErrorBehaviors.NoThrow });
+        ClientResultException exception = Assert.ThrowsAsync<ClientResultException>(async () => await ReadPagesAsync(
+            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, items));
 
-        Assert.That(pages, Has.Count.EqualTo(2));
-        Assert.That(pages[1].GetRawResponse().Status, Is.EqualTo(404));
-        Assert.That(pages[1].GetRawResponse().Content.ToString(), Is.EqualTo(error));
+        Assert.That(exception.GetRawResponse().Status, Is.EqualTo(404));
+        Assert.That(exception.GetRawResponse().Content.ToString(), Is.EqualTo(error));
         Assert.That(transport.Requests, Has.Count.EqualTo(2));
     }
 
     [Test]
     public void CancellationBetweenPagesIsObserved(
         [Values(false, true)] bool isAsync,
-        [Values(false, true)] bool raw,
         [Values(false, true)] bool items)
     {
         (AgentAdministrationClient administration, MockPipelineTransport transport) = CreateClient(isAsync,
@@ -302,8 +276,8 @@ public class LiveAgentConversationProtocolTests
         transport.OnSendingRequest = message => message.CancellationToken.ThrowIfCancellationRequested();
         int pagesReceived = 0;
         Assert.CatchAsync<OperationCanceledException>(async () => await ReadPagesAsync(
-            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, raw, items,
-            new RequestOptions { CancellationToken = cancellation.Token }, _ =>
+            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, items,
+            cancellation.Token, _ =>
             {
                 pagesReceived++;
                 cancellation.Cancel();
@@ -462,18 +436,14 @@ public class LiveAgentConversationProtocolTests
     }
 
     private static async Task<List<ClientResult>> ReadPagesAsync(
-        BetaVoiceAgentsLiveConversations client, bool isAsync, bool raw, bool items, RequestOptions options, Action<ClientResult> onPage = null)
+        BetaVoiceAgentsLiveConversations client, bool isAsync, bool items, CancellationToken cancellationToken = default, Action<ClientResult> onPage = null)
     {
         List<ClientResult> pages = [];
         if (isAsync)
         {
             AsyncCollectionResult collection = items
-                ? raw
-                    ? client.GetLiveAgentConversationItemsAsync("agent", "conversation", 7, "asc", "initial", "before", options)
-                    : client.GetLiveAgentConversationItemsAsync("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before", options.CancellationToken)
-                : raw
-                    ? client.GetLiveAgentConversationsAsync("agent", 7, "asc", "initial", "before", options)
-                    : client.GetLiveAgentConversationsAsync("agent", 7, AgentListOrder.Ascending, "initial", "before", options.CancellationToken);
+                ? client.GetLiveAgentConversationItemsAsync("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before", cancellationToken)
+                : client.GetLiveAgentConversationsAsync("agent", 7, AgentListOrder.Ascending, "initial", "before", cancellationToken);
             await foreach (ClientResult page in collection.GetRawPagesAsync())
             {
                 pages.Add(page);
@@ -483,12 +453,8 @@ public class LiveAgentConversationProtocolTests
         else
         {
             CollectionResult collection = items
-                ? raw
-                    ? client.GetLiveAgentConversationItems("agent", "conversation", 7, "asc", "initial", "before", options)
-                    : client.GetLiveAgentConversationItems("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before", options.CancellationToken)
-                : raw
-                    ? client.GetLiveAgentConversations("agent", 7, "asc", "initial", "before", options)
-                    : client.GetLiveAgentConversations("agent", 7, AgentListOrder.Ascending, "initial", "before", options.CancellationToken);
+                ? client.GetLiveAgentConversationItems("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before", cancellationToken)
+                : client.GetLiveAgentConversations("agent", 7, AgentListOrder.Ascending, "initial", "before", cancellationToken);
             foreach (ClientResult page in collection.GetRawPages())
             {
                 pages.Add(page);

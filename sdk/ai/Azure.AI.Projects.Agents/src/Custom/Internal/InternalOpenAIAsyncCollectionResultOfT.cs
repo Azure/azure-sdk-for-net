@@ -40,6 +40,7 @@ internal partial class InternalOpenAIAsyncCollectionResultOfT<TData> : AsyncColl
         InternalOpenAIPaginatedListResultOfT<TData> page = GetPageFromResult(rawPage);
         if (page.HasMore)
         {
+            _resultOptions.ValidateContinuationCursor(page);
             return ContinuationToken.FromBytes(rawPage.GetRawResponse().Content);
         }
         return null;

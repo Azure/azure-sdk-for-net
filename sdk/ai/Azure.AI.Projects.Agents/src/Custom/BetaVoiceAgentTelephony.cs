@@ -320,21 +320,31 @@ public partial class BetaVoiceAgentsTelephony
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
     public virtual CollectionResult<TelephonyCallSummary> GetTelephonyCalls(string agentName, TelephonyProvider? provider = default, TelephonyCallStatus? status = default, DateTimeOffset? startedAfter = default, DateTimeOffset? startedBefore = default, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
     {
+        return CreateTelephonyCallsCollection(agentName, default, provider?.ToString(), status?.ToString(), startedAfter, startedBefore, limit, order?.ToString(), after, before, cancellationToken.ToRequestOptions());
+    }
+
+    internal CollectionResult<TelephonyCallSummary> CreateTelephonyCallsCollection(string agentName, string foundryFeatures, string provider, string status, DateTimeOffset? startedAfter, DateTimeOffset? startedBefore, int? limit, string order, string after, string before, RequestOptions options)
+    {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-        return new GetTelephonyCallsCollectionResultOfT(
-            client: this,
-            agentName: agentName,
-            foundryFeatures: default,
-            provider: provider?.ToString(),
-            status: status?.ToString(),
-            startedAfter: startedAfter,
-            startedBefore: startedBefore,
-            limit: limit,
-            order: order?.ToString(),
-            after: after,
-            before: before,
-            options: cancellationToken.ToRequestOptions());
+        return new InternalOpenAICollectionResultOfT<TelephonyCallSummary>(
+            Pipeline,
+            messageGenerator: (localCollectionOptions, localRequestOptions)
+                => CreateGetTelephonyCallsRequest(
+                    agentName: agentName,
+                    foundryFeatures: foundryFeatures,
+                    provider: provider,
+                    status: status,
+                    startedAfter: startedAfter,
+                    startedBefore: startedBefore,
+                    limit: localCollectionOptions.Limit,
+                    order: localCollectionOptions.Order,
+                    after: localCollectionOptions.AfterId,
+                    before: localCollectionOptions.BeforeId,
+                    options: localRequestOptions),
+            dataItemDeserializer: (e, o) => TelephonyCallSummary.DeserializeTelephonyCallSummary(e, o),
+            new InternalOpenAICollectionResultOptions(limit, order, after, before),
+            options);
     }
 
     /// <summary> Returns the durable inbound call history for the voice agent named in the path. </summary>
@@ -367,21 +377,31 @@ public partial class BetaVoiceAgentsTelephony
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
     public virtual AsyncCollectionResult<TelephonyCallSummary> GetTelephonyCallsAsync(string agentName, TelephonyProvider? provider = default, TelephonyCallStatus? status = default, DateTimeOffset? startedAfter = default, DateTimeOffset? startedBefore = default, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
     {
+        return CreateTelephonyCallsAsyncCollection(agentName, default, provider?.ToString(), status?.ToString(), startedAfter, startedBefore, limit, order?.ToString(), after, before, cancellationToken.ToRequestOptions());
+    }
+
+    internal AsyncCollectionResult<TelephonyCallSummary> CreateTelephonyCallsAsyncCollection(string agentName, string foundryFeatures, string provider, string status, DateTimeOffset? startedAfter, DateTimeOffset? startedBefore, int? limit, string order, string after, string before, RequestOptions options)
+    {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-        return new GetTelephonyCallsAsyncCollectionResultOfT(
-            client: this,
-            agentName: agentName,
-            foundryFeatures: default,
-            provider: provider?.ToString(),
-            status: status?.ToString(),
-            startedAfter: startedAfter,
-            startedBefore: startedBefore,
-            limit: limit,
-            order: order?.ToString(),
-            after: after,
-            before: before,
-            options: cancellationToken.ToRequestOptions());
+        return new InternalOpenAIAsyncCollectionResultOfT<TelephonyCallSummary>(
+            Pipeline,
+            messageGenerator: (localCollectionOptions, localRequestOptions)
+                => CreateGetTelephonyCallsRequest(
+                    agentName: agentName,
+                    foundryFeatures: foundryFeatures,
+                    provider: provider,
+                    status: status,
+                    startedAfter: startedAfter,
+                    startedBefore: startedBefore,
+                    limit: localCollectionOptions.Limit,
+                    order: localCollectionOptions.Order,
+                    after: localCollectionOptions.AfterId,
+                    before: localCollectionOptions.BeforeId,
+                    options: localRequestOptions),
+            dataItemDeserializer: (e, o) => TelephonyCallSummary.DeserializeTelephonyCallSummary(e, o),
+            new InternalOpenAICollectionResultOptions(limit, order, after, before),
+            options);
     }
 
     /// <summary> Retrieves a durable inbound call record owned by the voice agent named in the path. </summary>
