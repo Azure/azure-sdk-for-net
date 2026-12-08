@@ -115,11 +115,11 @@ namespace Azure.ResourceManager.Terraform.Models
                 writer.WritePropertyName("includeRoleAssignment"u8);
                 writer.WriteBooleanValue(IncludeRoleAssignment.Value);
             }
-            if (Optional.IsCollectionDefined(IncludeExtensions))
+            if (Optional.IsCollectionDefined(ExtensionsToInclude))
             {
                 writer.WritePropertyName("includeExtensions"u8);
                 writer.WriteStartArray();
-                foreach (AzureExtensionResourceType item in IncludeExtensions)
+                foreach (AzureExtensionResourceType item in ExtensionsToInclude)
                 {
                     writer.WriteStringValue(item.ToString());
                 }

@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.Terraform.Models
             bool? isOutputFullPropertiesEnabled = default;
             bool? isMaskSensitiveEnabled = default;
             bool? includeRoleAssignment = default;
-            IList<AzureExtensionResourceType> includeExtensions = default;
+            IList<AzureExtensionResourceType> extensionsToInclude = default;
             bool? includeManagedResource = default;
             IList<string> azureResourcesToExclude = default;
             IList<string> terraformResourcesToExclude = default;
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.Terraform.Models
                     {
                         array.Add(new AzureExtensionResourceType(item.GetString()));
                     }
-                    includeExtensions = array;
+                    extensionsToInclude = array;
                     continue;
                 }
                 if (prop.NameEquals("includeManagedResource"u8))
@@ -241,7 +241,7 @@ namespace Azure.ResourceManager.Terraform.Models
                 isOutputFullPropertiesEnabled,
                 isMaskSensitiveEnabled,
                 includeRoleAssignment,
-                includeExtensions ?? new ChangeTrackingList<AzureExtensionResourceType>(),
+                extensionsToInclude ?? new ChangeTrackingList<AzureExtensionResourceType>(),
                 includeManagedResource,
                 azureResourcesToExclude ?? new ChangeTrackingList<string>(),
                 terraformResourcesToExclude ?? new ChangeTrackingList<string>(),
