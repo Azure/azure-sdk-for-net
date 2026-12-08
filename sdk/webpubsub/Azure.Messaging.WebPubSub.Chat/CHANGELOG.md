@@ -1,14 +1,14 @@
 # Release History
 
-## 1.0.0-beta.3 (Unreleased)
+## 1.0.0 (2026-12-08)
 
 ### Features Added
 
+- First stable release of the Azure Web PubSub Chat client library for .NET, targeting service API version `2026-11-01` by default.
+
 ### Breaking Changes
 
-### Bugs Fixed
-
-### Other Changes
+- Removed preview service API versions `ServiceVersion.V2026_02_01_Preview` and `ServiceVersion.V2026_08_01_Preview` from `WebPubSubChatServiceClientOptions.ServiceVersion` in favor of `ServiceVersion.V2026_11_01`.
 
 ## 1.0.0-beta.2 (2026-11-25)
 

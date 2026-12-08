@@ -92,8 +92,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             Assert.That(uri.ToString(), Does.StartWith("ws://localhost:8080/client/hubs/hub?access_token="));
         }
 
-        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_02_01_Preview, "2026-02-01-preview")]
-        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_08_01_Preview, "2026-08-01-preview")]
+        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_11_01, "2026-11-01")]
         public void KeyCredentialRequest_ReverseProxyUsesOriginalEndpointForJwtAudience(
             WebPubSubChatServiceClientOptions.ServiceVersion version, string apiVersion)
         {
@@ -141,8 +140,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             Assert.That(authorization, Is.EqualTo("Bearer test-token"));
         }
 
-        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_02_01_Preview, "2026-02-01-preview")]
-        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_08_01_Preview, "2026-08-01-preview")]
+        [TestCase(WebPubSubChatServiceClientOptions.ServiceVersion.V2026_11_01, "2026-11-01")]
         public void GetMessages_MessageQueryOptions_AreAddedToRequest(
             WebPubSubChatServiceClientOptions.ServiceVersion version, string apiVersion)
         {

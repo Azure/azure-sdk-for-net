@@ -19,6 +19,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         public WebPubSubChatServiceClientLiveTests(bool isAsync) : base(isAsync)
         {
             ReplacementHost = "sanitized.webpubsub.azure.com";
+            IgnoredQueryParameters.Add("api-version");
         }
 
         [SetUp]
