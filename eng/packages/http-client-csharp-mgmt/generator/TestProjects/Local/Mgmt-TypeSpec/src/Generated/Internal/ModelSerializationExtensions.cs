@@ -423,5 +423,20 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
         {
             return index >= jsonPath.Length ? ReadOnlySpan<byte>.Empty : jsonPath[index] == '.' ? jsonPath.Slice(index) : jsonPath.Slice(index + 2);
         }
+
+        public static byte[] GetJsonPatchPath(this JsonProperty @property)
+        {
+            string name = @property.Name;
+            if (name.Length == 0 || name.IndexOf('[') >= 0 || name.IndexOf(']') >= 0)
+            {
+                return [.. "$."u8, .. Encoding.UTF8.GetBytes(name)];
+            }
+            if (name[0] == '$' && name.IndexOf('.') < 0)
+            {
+                return [.. "$."u8, .. Encoding.UTF8.GetBytes(name)];
+            }
+
+            return [.. "$['"u8, .. Encoding.UTF8.GetBytes(name), .. "']"u8];
+        }
     }
 }
