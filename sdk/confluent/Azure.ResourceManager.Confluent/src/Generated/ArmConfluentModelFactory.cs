@@ -585,7 +585,7 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="saasGuid"> SaaS guid for Activate and Validate SaaS Resource. </param>
         /// <param name="publisherId"> Publisher Id for Confluent resource. </param>
         /// <returns> A new <see cref="Models.ActivateSaaSParameterContent"/> instance for mocking. </returns>
-        public static ActivateSaaSParameterContent ActivateSaaSParameterContent(string saasGuid = default, string publisherId = default)
+        public static ActivateSaaSParameterContent ActivateSaaSParameterContent(Guid saasGuid = default, string publisherId = default)
         {
             return new ActivateSaaSParameterContent(saasGuid, publisherId, default);
         }

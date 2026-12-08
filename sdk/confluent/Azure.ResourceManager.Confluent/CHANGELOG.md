@@ -10,6 +10,7 @@
 ### Breaking Changes
 
 - Renamed preview connector models with Confluent-specific names.
+- Changed the preview `ActivateSaaSParameterContent.SaasGuid` property and its constructor and model factory parameters from `string` to `Guid`.
 
 ### Bugs Fixed
 
