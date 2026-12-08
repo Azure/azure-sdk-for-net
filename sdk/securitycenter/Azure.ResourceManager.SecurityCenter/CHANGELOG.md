@@ -15,7 +15,7 @@
 - Renamed the preview `PrivateLinkResource`, its collection, and its patch model to `SecurityCenterPrivateLinkResource`, `SecurityCenterPrivateLinkResourceCollection`, and `SecurityCenterPrivateLinkResourcePatch`.
 - Changed the setting-name parameters on `DefenderForStorageSettingCollection` and `DefenderForStorageSettingResource.CreateResourceIdentifier` from `SettingName` to `string`.
 - Replaced the preview `MalwareScan` response model with `MalwareScanData` and `MalwareScanResource`. Use the `GetMalwareScans()` collection and `MalwareScanResource` operations to retrieve or cancel scans. `StartMalwareScan` and `StartMalwareScanAsync` now accept optional `StartMalwareScanContent` before the cancellation token; pass the token by name when omitting the content.
-- Changed `MalwareScanProperties.ScanStatus` to `MalwareScanStatus?`, and replaced the string `ScanStartTime` and `ScanEndTime` properties with `DateTimeOffset?` properties `ScanStartsOn` and `ScanEndsOn`.
+- Changed `MalwareScanProperties.ScanStatus` to `MalwareScanStatus?`, and replaced the string `ScanStartTime` and `ScanEndTime` properties with `DateTimeOffset?` properties `ScanStartedOn` and `ScanEndedOn`.
 - Changed `OnUploadFilters.ExcludeBlobsLargerThan` from `BinaryData` to `long?`.
 - Replaced `DefenderCspmAwsOfferingCiem.CiemDiscoveryCloudRoleArn` with `LogCollectionOidcCloudRoleArn` and `CloudTrailAuditLogIngestion`.
 - Updated preview model-factory signatures for the new pricing, storage-scanning, and AWS/GCP configuration fields. Existing custom compatibility overloads are retained.

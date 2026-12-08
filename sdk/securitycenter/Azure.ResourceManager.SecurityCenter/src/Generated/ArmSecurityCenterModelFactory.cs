@@ -2539,11 +2539,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="workloadIdentityProviderId"> The GCP workload identity provider id for Permissions Management offering. </param>
         /// <param name="serviceAccountEmailAddress"> The service account email address in GCP for Permissions Management offering. </param>
         /// <param name="azureActiveDirectoryAppName"> the azure active directory app name used of authenticating against GCP workload identity federation. </param>
-        /// <param name="enableAuditLogIngestion"> Is audit log ingestion enabled for the Permissions Management offering. </param>
+        /// <param name="isAuditLogIngestionEnabled"> Is audit log ingestion enabled for the Permissions Management offering. </param>
         /// <returns> A new <see cref="Models.DefenderCspmGcpOfferingCiemDiscovery"/> instance for mocking. </returns>
-        public static DefenderCspmGcpOfferingCiemDiscovery DefenderCspmGcpOfferingCiemDiscovery(string workloadIdentityProviderId = default, string serviceAccountEmailAddress = default, string azureActiveDirectoryAppName = default, bool? enableAuditLogIngestion = default)
+        public static DefenderCspmGcpOfferingCiemDiscovery DefenderCspmGcpOfferingCiemDiscovery(string workloadIdentityProviderId = default, string serviceAccountEmailAddress = default, string azureActiveDirectoryAppName = default, bool? isAuditLogIngestionEnabled = default)
         {
-            return new DefenderCspmGcpOfferingCiemDiscovery(workloadIdentityProviderId, serviceAccountEmailAddress, azureActiveDirectoryAppName, enableAuditLogIngestion, default);
+            return new DefenderCspmGcpOfferingCiemDiscovery(workloadIdentityProviderId, serviceAccountEmailAddress, azureActiveDirectoryAppName, isAuditLogIngestionEnabled, default);
         }
 
         /// <summary> The GCP Defender CSPM Permissions Management configurations. </summary>
@@ -4583,18 +4583,18 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="scanId"> The identifier of the scan. </param>
         /// <param name="scanStatus"> A status code of the scan operation. </param>
         /// <param name="scanStatusMessage"> A description of the status of the scan. </param>
-        /// <param name="scanStartsOn"> The time at which the scan had been initiated. </param>
-        /// <param name="scanEndsOn"> The time at which the scan has ended. Only available for a scan which has terminated. </param>
+        /// <param name="scanStartedOn"> The time at which the scan had been initiated. </param>
+        /// <param name="scanEndedOn"> The time at which the scan has ended. Only available for a scan which has terminated. </param>
         /// <param name="scanSummary"> A summary of the scan results. </param>
         /// <returns> A new <see cref="Models.MalwareScanProperties"/> instance for mocking. </returns>
-        public static MalwareScanProperties MalwareScanProperties(string scanId = default, MalwareScanStatus? scanStatus = default, string scanStatusMessage = default, DateTimeOffset? scanStartsOn = default, DateTimeOffset? scanEndsOn = default, ScanSummary scanSummary = default)
+        public static MalwareScanProperties MalwareScanProperties(string scanId = default, MalwareScanStatus? scanStatus = default, string scanStatusMessage = default, DateTimeOffset? scanStartedOn = default, DateTimeOffset? scanEndedOn = default, ScanSummary scanSummary = default)
         {
             return new MalwareScanProperties(
                 scanId,
                 scanStatus,
                 scanStatusMessage,
-                scanStartsOn,
-                scanEndsOn,
+                scanStartedOn,
+                scanEndedOn,
                 scanSummary,
                 default);
         }

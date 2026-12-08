@@ -119,5 +119,38 @@ namespace Azure.ResourceManager.SecurityCenter.Tests
             Assert.That(filters.GetProperty("files").GetProperty("share").GetProperty("value").GetString(), Is.EqualTo("share"));
             Assert.That(filters.GetProperty("files").GetProperty("share").GetProperty("match").GetString(), Is.EqualTo("Exact"));
         }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void AuditLogIngestionFlagPreservesWireName(bool enabled)
+        {
+            var configuration = ArmSecurityCenterModelFactory.DefenderCspmGcpOfferingCiemDiscovery(
+                isAuditLogIngestionEnabled: enabled);
+
+            BinaryData payload = ModelReaderWriter.Write(configuration, new ModelReaderWriterOptions("W"));
+            using var document = JsonDocument.Parse(payload);
+            Assert.That(document.RootElement.GetProperty("enableAuditLogIngestion").GetBoolean(), Is.EqualTo(enabled));
+            Assert.That(document.RootElement.TryGetProperty("isAuditLogIngestionEnabled", out _), Is.False);
+
+            var result = ModelReaderWriter.Read<DefenderCspmGcpOfferingCiemDiscovery>(payload, new ModelReaderWriterOptions("W"));
+            Assert.That(result.IsAuditLogIngestionEnabled, Is.EqualTo(enabled));
+        }
+
+        [Test]
+        public void MalwareScanTimestampsPreserveWireNames()
+        {
+            BinaryData payload = BinaryData.FromString("{\"scanStartTime\":\"2026-12-08T01:02:03Z\",\"scanEndTime\":\"2026-12-08T01:03:04Z\"}");
+            var result = ModelReaderWriter.Read<MalwareScanProperties>(payload, new ModelReaderWriterOptions("W"));
+
+            Assert.That(result.ScanStartedOn, Is.EqualTo(new DateTimeOffset(2026, 12, 8, 1, 2, 3, TimeSpan.Zero)));
+            Assert.That(result.ScanEndedOn, Is.EqualTo(new DateTimeOffset(2026, 12, 8, 1, 3, 4, TimeSpan.Zero)));
+
+            BinaryData roundTrip = ModelReaderWriter.Write(result, new ModelReaderWriterOptions("W"));
+            using var document = JsonDocument.Parse(roundTrip);
+            Assert.That(document.RootElement.GetProperty("scanStartTime").GetDateTimeOffset(), Is.EqualTo(result.ScanStartedOn));
+            Assert.That(document.RootElement.GetProperty("scanEndTime").GetDateTimeOffset(), Is.EqualTo(result.ScanEndedOn));
+            Assert.That(document.RootElement.TryGetProperty("scanStartedOn", out _), Is.False);
+            Assert.That(document.RootElement.TryGetProperty("scanEndedOn", out _), Is.False);
+        }
     }
 }

@@ -89,10 +89,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 writer.WritePropertyName("azureActiveDirectoryAppName"u8);
                 writer.WriteStringValue(AzureActiveDirectoryAppName);
             }
-            if (Optional.IsDefined(EnableAuditLogIngestion))
+            if (Optional.IsDefined(IsAuditLogIngestionEnabled))
             {
                 writer.WritePropertyName("enableAuditLogIngestion"u8);
-                writer.WriteBooleanValue(EnableAuditLogIngestion.Value);
+                writer.WriteBooleanValue(IsAuditLogIngestionEnabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             string workloadIdentityProviderId = default;
             string serviceAccountEmailAddress = default;
             string azureActiveDirectoryAppName = default;
-            bool? enableAuditLogIngestion = default;
+            bool? isAuditLogIngestionEnabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    enableAuditLogIngestion = prop.Value.GetBoolean();
+                    isAuditLogIngestionEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DefenderCspmGcpOfferingCiemDiscovery(workloadIdentityProviderId, serviceAccountEmailAddress, azureActiveDirectoryAppName, enableAuditLogIngestion, additionalBinaryDataProperties);
+            return new DefenderCspmGcpOfferingCiemDiscovery(workloadIdentityProviderId, serviceAccountEmailAddress, azureActiveDirectoryAppName, isAuditLogIngestionEnabled, additionalBinaryDataProperties);
         }
     }
 }
