@@ -120,7 +120,7 @@ public class LiveAgentConversationProtocolTests
         {
             if (isAsync)
             {
-                await foreach (VoiceAgentLiveConversationItem item in client.GetLiveAgentConversationItemsAsync("agent", "conversation"))
+                await foreach (VoiceAgentLiveConversationItem item in client.GetLiveAgentConversationItemsAsync("agent", "conversation", cancellationToken: default))
                 {
                     Assert.That(item, Is.TypeOf<VoiceAgentLiveInputConversationItem>());
                     ids.Add(item.Id);
@@ -128,7 +128,7 @@ public class LiveAgentConversationProtocolTests
             }
             else
             {
-                foreach (VoiceAgentLiveConversationItem item in client.GetLiveAgentConversationItems("agent", "conversation"))
+                foreach (VoiceAgentLiveConversationItem item in client.GetLiveAgentConversationItems("agent", "conversation", cancellationToken: default))
                 {
                     Assert.That(item, Is.TypeOf<VoiceAgentLiveInputConversationItem>());
                     ids.Add(item.Id);
@@ -137,14 +137,14 @@ public class LiveAgentConversationProtocolTests
         }
         else if (isAsync)
         {
-            await foreach (VoiceAgentLiveConversation conversation in client.GetLiveAgentConversationsAsync("agent"))
+            await foreach (VoiceAgentLiveConversation conversation in client.GetLiveAgentConversationsAsync("agent", cancellationToken: default))
             {
                 ids.Add(conversation.Id);
             }
         }
         else
         {
-            ids.AddRange(client.GetLiveAgentConversations("agent").Select(conversation => conversation.Id));
+            ids.AddRange(client.GetLiveAgentConversations("agent", cancellationToken: default).Select(conversation => conversation.Id));
         }
 
         Assert.Multiple(() =>
@@ -175,14 +175,14 @@ public class LiveAgentConversationProtocolTests
         {
             if (items)
             {
-                await foreach (VoiceAgentLiveConversationItem _ in client.GetLiveAgentConversationItemsAsync("agent", "conversation"))
+                await foreach (VoiceAgentLiveConversationItem _ in client.GetLiveAgentConversationItemsAsync("agent", "conversation", cancellationToken: default))
                 {
                     Assert.Fail("An empty page must not produce an item.");
                 }
             }
             else
             {
-                await foreach (VoiceAgentLiveConversation _ in client.GetLiveAgentConversationsAsync("agent"))
+                await foreach (VoiceAgentLiveConversation _ in client.GetLiveAgentConversationsAsync("agent", cancellationToken: default))
                 {
                     Assert.Fail("An empty page must not produce a conversation.");
                 }
@@ -190,11 +190,11 @@ public class LiveAgentConversationProtocolTests
         }
         else if (items)
         {
-            Assert.That(client.GetLiveAgentConversationItems("agent", "conversation").ToList(), Is.Empty);
+            Assert.That(client.GetLiveAgentConversationItems("agent", "conversation", cancellationToken: default).ToList(), Is.Empty);
         }
         else
         {
-            Assert.That(client.GetLiveAgentConversations("agent").ToList(), Is.Empty);
+            Assert.That(client.GetLiveAgentConversations("agent", cancellationToken: default).ToList(), Is.Empty);
         }
         Assert.That(transport.Requests, Has.Count.EqualTo(1));
     }

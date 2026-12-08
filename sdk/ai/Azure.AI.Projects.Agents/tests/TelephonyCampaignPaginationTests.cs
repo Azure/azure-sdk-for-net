@@ -209,27 +209,27 @@ public class TelephonyCampaignPaginationTests
         {
             if (isAsync)
             {
-                await foreach (TelephonyCampaignValidationError error in client.GetValidationErrorsAsync("agent", "campaign", after: after, before: before))
+                await foreach (TelephonyCampaignValidationError error in client.GetValidationErrorsAsync("agent", "campaign", after: after, before: before, options: default))
                 {
                     values.Add(error.RowNumber.ToString(CultureInfo.InvariantCulture));
                 }
             }
             else
             {
-                values.AddRange(client.GetValidationErrors("agent", "campaign", after: after, before: before)
+                values.AddRange(client.GetValidationErrors("agent", "campaign", after: after, before: before, cancellationToken: default)
                     .Select(error => error.RowNumber.ToString(CultureInfo.InvariantCulture)));
             }
         }
         else if (isAsync)
         {
-            await foreach (TelephonyCampaign campaign in client.GetAllAsync("agent", after: after, before: before))
+            await foreach (TelephonyCampaign campaign in client.GetAllAsync("agent", after: after, before: before, cancellationToken: default))
             {
                 values.Add(campaign.Name);
             }
         }
         else
         {
-            values.AddRange(client.GetAll("agent", after: after, before: before).Select(campaign => campaign.Name));
+            values.AddRange(client.GetAll("agent", after: after, before: before, cancellationToken: default).Select(campaign => campaign.Name));
         }
         Assert.Multiple(() =>
         {

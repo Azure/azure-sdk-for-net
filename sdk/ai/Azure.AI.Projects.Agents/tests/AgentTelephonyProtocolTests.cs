@@ -410,8 +410,11 @@ public class AgentTelephonyProtocolTests
         }
         Assert.That(transport.Requests, Has.Count.EqualTo(2));
         Assert.That(Query(transport.Requests[0].Uri, "before"), Is.EqualTo("initial"));
-        Assert.That(Query(transport.Requests[1].Uri, "before"), Is.EqualTo("backward-first"));
-        Assert.That(Query(transport.Requests[1].Uri, "after"), Is.Null);
+        // We need to keep the same value for "before" to stop iteration at the right place.
+        Assert.That(Query(transport.Requests[1].Uri, "before"), Is.EqualTo("initial"));
+        // If we are iterating values till "initial", we need to keep updating after so that the server
+        // retrns us subsequent values.
+        Assert.That(Query(transport.Requests[1].Uri, "after"), Is.EqualTo("forward-last"));
     }
 
     [Test]

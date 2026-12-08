@@ -5,7 +5,6 @@ using System;
 using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -16,10 +15,10 @@ namespace Azure.AI.Projects.Agents;
 [CodeGenSuppress("GetTelephonyBindingsAsync", typeof(string), typeof(AgentDefinitionOptInKeys?), typeof(TelephonyProvider?), typeof(int?), typeof(AgentListOrder?), typeof(string), typeof(string), typeof(CancellationToken))]
 [CodeGenSuppress("GetTelephonyBindings", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]
 [CodeGenSuppress("GetTelephonyBindingsAsync", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]
-[CodeGenSuppress("GetTelephonyCalls", typeof(string), typeof(AgentDefinitionOptInKeys?), typeof(TelephonyProvider?), typeof(TelephonyCallStatus?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(AgentListOrder?), typeof(string), typeof(string), typeof(CancellationToken))]
-[CodeGenSuppress("GetTelephonyCallsAsync", typeof(string), typeof(AgentDefinitionOptInKeys?), typeof(TelephonyProvider?), typeof(TelephonyCallStatus?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(AgentListOrder?), typeof(string), typeof(string), typeof(CancellationToken))]
-[CodeGenSuppress("GetTelephonyCalls", typeof(string), typeof(string), typeof(string), typeof(string), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]
-[CodeGenSuppress("GetTelephonyCallsAsync", typeof(string), typeof(string), typeof(string), typeof(string), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]
+[CodeGenSuppress("GetTelephonyCalls", typeof(string), typeof(AgentDefinitionOptInKeys?), typeof(TelephonyProvider?), typeof(TelephonyCallStatus?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(int?), typeof(AgentListOrder?), typeof(string), typeof(string), typeof(CancellationToken))]
+[CodeGenSuppress("GetTelephonyCallsAsync", typeof(string), typeof(AgentDefinitionOptInKeys?), typeof(TelephonyProvider?), typeof(TelephonyCallStatus?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(int?), typeof(AgentListOrder?), typeof(string), typeof(string), typeof(CancellationToken))]
+[CodeGenSuppress("GetTelephonyCalls", typeof(string), typeof(string), typeof(string), typeof(string), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]
+[CodeGenSuppress("GetTelephonyCallsAsync", typeof(string), typeof(string), typeof(string), typeof(string), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]
 public partial class BetaVoiceAgentsTelephony
 {
     /// <summary> Creates a telephony binding for the voice agent named in the path. </summary>
@@ -322,19 +321,31 @@ public partial class BetaVoiceAgentsTelephony
     {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-        return new GetTelephonyCallsCollectionResultOfT(
-            client: this,
-            agentName: agentName,
-            foundryFeatures: default,
-            provider: provider?.ToString(),
-            status: status?.ToString(),
-            startedAfter: startedAfter,
-            startedBefore: startedBefore,
-            limit: limit,
-            order: order?.ToString(),
-            after: after,
-            before: before,
-            options: cancellationToken.ToRequestOptions());
+        return new InternalOpenAICollectionResultOfT<TelephonyCallSummary>(
+            Pipeline,
+            messageGenerator: (localCollectionOptions, localRequestOptions)
+                => CreateGetTelephonyCallsRequest(
+                    agentName: localCollectionOptions.ExtraQueryMap["agentName"],
+                    foundryFeatures: default,
+                    provider: localCollectionOptions.ExtraQueryMap.TryGetValue("provider", out string provider) ? provider : default,
+                    status: localCollectionOptions.ExtraQueryMap.TryGetValue("status", out string status) ? status : default,
+                    startedAfter: localCollectionOptions.ExtraQueryMap.TryGetValue("startedAfter", out string startedAfter) && !string.IsNullOrEmpty(startedAfter) ? DateTimeOffset.Parse(startedAfter) : default,
+                    startedBefore: localCollectionOptions.ExtraQueryMap.TryGetValue("startedBefore", out string startedBefore) && !string.IsNullOrEmpty(startedBefore) ? DateTimeOffset.Parse(startedBefore) : default,
+                    limit: localCollectionOptions.Limit,
+                    order: localCollectionOptions.Order,
+                    after: localCollectionOptions.AfterId,
+                    before: localCollectionOptions.BeforeId,
+                    options: localRequestOptions),
+            dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<TelephonyCallSummary>(e, o),
+            new InternalOpenAICollectionResultOptions(limit, order?.ToString(), after, before, extraQueryMap: new Dictionary<string, string>()
+            {
+                { "agentName", agentName},
+                { "provider",  provider?.ToString()},
+                { "status",  status?.ToString()},
+                { "startedAfter", startedAfter?.ToString() },
+                { "startedBefore", startedBefore?.ToString() }
+            }),
+            cancellationToken.ToRequestOptions());
     }
 
     /// <summary> Returns the durable inbound call history for the voice agent named in the path. </summary>
@@ -369,19 +380,31 @@ public partial class BetaVoiceAgentsTelephony
     {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-        return new GetTelephonyCallsAsyncCollectionResultOfT(
-            client: this,
-            agentName: agentName,
-            foundryFeatures: default,
-            provider: provider?.ToString(),
-            status: status?.ToString(),
-            startedAfter: startedAfter,
-            startedBefore: startedBefore,
-            limit: limit,
-            order: order?.ToString(),
-            after: after,
-            before: before,
-            options: cancellationToken.ToRequestOptions());
+        return new InternalOpenAIAsyncCollectionResultOfT<TelephonyCallSummary>(
+            Pipeline,
+            messageGenerator: (localCollectionOptions, localRequestOptions)
+                => CreateGetTelephonyCallsRequest(
+                    agentName: localCollectionOptions.ExtraQueryMap["agentName"],
+                    foundryFeatures: default,
+                    provider: localCollectionOptions.ExtraQueryMap.TryGetValue("provider", out string provider) ? provider : default,
+                    status: localCollectionOptions.ExtraQueryMap.TryGetValue("status", out string status) ? status : default,
+                    startedAfter: localCollectionOptions.ExtraQueryMap.TryGetValue("startedAfter", out string startedAfter) && !string.IsNullOrEmpty(startedAfter) ? DateTimeOffset.Parse(startedAfter) : default,
+                    startedBefore: localCollectionOptions.ExtraQueryMap.TryGetValue("startedBefore", out string startedBefore) && !string.IsNullOrEmpty(startedBefore) ? DateTimeOffset.Parse(startedBefore) : default,
+                    limit: localCollectionOptions.Limit,
+                    order: localCollectionOptions.Order,
+                    after: localCollectionOptions.AfterId,
+                    before: localCollectionOptions.BeforeId,
+                    options: localRequestOptions),
+            dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<TelephonyCallSummary>(e, o),
+            new InternalOpenAICollectionResultOptions(limit, order?.ToString(), after, before, extraQueryMap: new Dictionary<string, string>()
+            {
+                { "agentName", agentName},
+                { "provider",  provider?.ToString()},
+                { "status",  status?.ToString()},
+                { "startedAfter", startedAfter?.ToString() },
+                { "startedBefore", startedBefore?.ToString() }
+            }),
+            cancellationToken.ToRequestOptions());
     }
 
     /// <summary> Retrieves a durable inbound call record owned by the voice agent named in the path. </summary>
