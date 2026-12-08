@@ -10,8 +10,8 @@
 
 ### Breaking Changes
 
-- Changed `ContainerRegistryCacheRulePatch.AdditionalAuthenticationProperties` from `ContainerRegistryCacheAuthentication` to `AdditionalAuthenticationUpdateProperties`. For Google Artifact Registry authentication updates, replace `GoogleArtifactRegistryCacheAuthentication` with `GoogleArtifactRegistryCacheAuthenticationUpdateProperties`. Continue using the full authentication model for create/read operations.
-- Updated the corresponding cache-rule patch model-factory signature to use `AdditionalAuthenticationUpdateProperties`. Update affected factory calls to pass an authentication update model.
+- Changed `ContainerRegistryCacheRulePatch.AdditionalAuthenticationProperties` from `ContainerRegistryCacheAuthentication` to `ContainerRegistryCacheAuthenticationUpdateProperties`. For Google Artifact Registry authentication updates, replace `GoogleArtifactRegistryCacheAuthentication` with `GoogleArtifactRegistryCacheAuthenticationUpdateProperties`. Continue using the full authentication model for create/read operations.
+- Updated the corresponding cache-rule patch model-factory signature to use `ContainerRegistryCacheAuthenticationUpdateProperties`. Update affected factory calls to pass an authentication update model.
 
 ### Bugs Fixed
 
