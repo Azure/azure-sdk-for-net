@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="TlsInspectionRuleDestinationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TlsInspectionRuleDestinationType?(string value) => value == null ? null : new TlsInspectionRuleDestinationType(value);
+        public static implicit operator TlsInspectionRuleDestinationType?(string value) => value == null ? (TlsInspectionRuleDestinationType?)null : new TlsInspectionRuleDestinationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

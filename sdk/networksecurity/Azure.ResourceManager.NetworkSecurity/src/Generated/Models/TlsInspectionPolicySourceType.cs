@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="TlsInspectionPolicySourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TlsInspectionPolicySourceType?(string value) => value == null ? null : new TlsInspectionPolicySourceType(value);
+        public static implicit operator TlsInspectionPolicySourceType?(string value) => value == null ? (TlsInspectionPolicySourceType?)null : new TlsInspectionPolicySourceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

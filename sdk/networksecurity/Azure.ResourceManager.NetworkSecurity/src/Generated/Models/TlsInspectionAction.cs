@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="TlsInspectionAction"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TlsInspectionAction?(string value) => value == null ? null : new TlsInspectionAction(value);
+        public static implicit operator TlsInspectionAction?(string value) => value == null ? (TlsInspectionAction?)null : new TlsInspectionAction(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="McpMatchCase"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator McpMatchCase?(string value) => value == null ? null : new McpMatchCase(value);
+        public static implicit operator McpMatchCase?(string value) => value == null ? (McpMatchCase?)null : new McpMatchCase(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

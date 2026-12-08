@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="AgentFabricSandboxImagePullPolicy"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentFabricSandboxImagePullPolicy?(string value) => value == null ? null : new AgentFabricSandboxImagePullPolicy(value);
+        public static implicit operator AgentFabricSandboxImagePullPolicy?(string value) => value == null ? (AgentFabricSandboxImagePullPolicy?)null : new AgentFabricSandboxImagePullPolicy(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

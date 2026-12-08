@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="UrlFilteringHttpMethod"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator UrlFilteringHttpMethod?(string value) => value == null ? null : new UrlFilteringHttpMethod(value);
+        public static implicit operator UrlFilteringHttpMethod?(string value) => value == null ? (UrlFilteringHttpMethod?)null : new UrlFilteringHttpMethod(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

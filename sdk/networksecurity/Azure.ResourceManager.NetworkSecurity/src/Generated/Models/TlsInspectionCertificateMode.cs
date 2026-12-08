@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="TlsInspectionCertificateMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TlsInspectionCertificateMode?(string value) => value == null ? null : new TlsInspectionCertificateMode(value);
+        public static implicit operator TlsInspectionCertificateMode?(string value) => value == null ? (TlsInspectionCertificateMode?)null : new TlsInspectionCertificateMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

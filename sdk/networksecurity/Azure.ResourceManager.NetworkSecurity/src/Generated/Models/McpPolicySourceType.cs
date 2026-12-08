@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="McpPolicySourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator McpPolicySourceType?(string value) => value == null ? null : new McpPolicySourceType(value);
+        public static implicit operator McpPolicySourceType?(string value) => value == null ? (McpPolicySourceType?)null : new McpPolicySourceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

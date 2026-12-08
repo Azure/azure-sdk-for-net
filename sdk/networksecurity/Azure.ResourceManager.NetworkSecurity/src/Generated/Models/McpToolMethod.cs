@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="McpToolMethod"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator McpToolMethod?(string value) => value == null ? null : new McpToolMethod(value);
+        public static implicit operator McpToolMethod?(string value) => value == null ? (McpToolMethod?)null : new McpToolMethod(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

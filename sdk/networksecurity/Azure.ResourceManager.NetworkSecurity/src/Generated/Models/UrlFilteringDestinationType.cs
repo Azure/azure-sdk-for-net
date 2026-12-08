@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="UrlFilteringDestinationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator UrlFilteringDestinationType?(string value) => value == null ? null : new UrlFilteringDestinationType(value);
+        public static implicit operator UrlFilteringDestinationType?(string value) => value == null ? (UrlFilteringDestinationType?)null : new UrlFilteringDestinationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

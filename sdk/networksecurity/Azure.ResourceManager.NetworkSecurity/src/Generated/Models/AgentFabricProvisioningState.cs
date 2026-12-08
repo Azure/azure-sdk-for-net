@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="AgentFabricProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentFabricProvisioningState?(string value) => value == null ? null : new AgentFabricProvisioningState(value);
+        public static implicit operator AgentFabricProvisioningState?(string value) => value == null ? (AgentFabricProvisioningState?)null : new AgentFabricProvisioningState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

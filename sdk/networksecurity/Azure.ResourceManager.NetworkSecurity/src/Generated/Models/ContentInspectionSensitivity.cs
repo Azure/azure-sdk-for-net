@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="ContentInspectionSensitivity"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContentInspectionSensitivity?(string value) => value == null ? null : new ContentInspectionSensitivity(value);
+        public static implicit operator ContentInspectionSensitivity?(string value) => value == null ? (ContentInspectionSensitivity?)null : new ContentInspectionSensitivity(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

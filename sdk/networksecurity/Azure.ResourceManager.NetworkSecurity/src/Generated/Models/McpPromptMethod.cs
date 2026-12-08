@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="McpPromptMethod"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator McpPromptMethod?(string value) => value == null ? null : new McpPromptMethod(value);
+        public static implicit operator McpPromptMethod?(string value) => value == null ? (McpPromptMethod?)null : new McpPromptMethod(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

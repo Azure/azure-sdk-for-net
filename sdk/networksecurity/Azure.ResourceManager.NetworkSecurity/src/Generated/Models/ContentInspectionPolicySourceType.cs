@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="ContentInspectionPolicySourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContentInspectionPolicySourceType?(string value) => value == null ? null : new ContentInspectionPolicySourceType(value);
+        public static implicit operator ContentInspectionPolicySourceType?(string value) => value == null ? (ContentInspectionPolicySourceType?)null : new ContentInspectionPolicySourceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

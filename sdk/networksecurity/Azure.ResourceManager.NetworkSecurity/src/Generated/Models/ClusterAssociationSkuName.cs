@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="ClusterAssociationSkuName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ClusterAssociationSkuName?(string value) => value == null ? null : new ClusterAssociationSkuName(value);
+        public static implicit operator ClusterAssociationSkuName?(string value) => value == null ? (ClusterAssociationSkuName?)null : new ClusterAssociationSkuName(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

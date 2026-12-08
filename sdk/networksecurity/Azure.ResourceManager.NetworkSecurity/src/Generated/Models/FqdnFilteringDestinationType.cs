@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="FqdnFilteringDestinationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FqdnFilteringDestinationType?(string value) => value == null ? null : new FqdnFilteringDestinationType(value);
+        public static implicit operator FqdnFilteringDestinationType?(string value) => value == null ? (FqdnFilteringDestinationType?)null : new FqdnFilteringDestinationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

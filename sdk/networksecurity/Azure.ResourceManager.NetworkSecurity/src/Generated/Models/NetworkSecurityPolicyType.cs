@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="NetworkSecurityPolicyType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator NetworkSecurityPolicyType?(string value) => value == null ? null : new NetworkSecurityPolicyType(value);
+        public static implicit operator NetworkSecurityPolicyType?(string value) => value == null ? (NetworkSecurityPolicyType?)null : new NetworkSecurityPolicyType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

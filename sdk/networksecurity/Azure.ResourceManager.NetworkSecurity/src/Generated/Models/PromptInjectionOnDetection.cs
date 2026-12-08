@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
 
         /// <summary> Converts a string to a <see cref="PromptInjectionOnDetection"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PromptInjectionOnDetection?(string value) => value == null ? null : new PromptInjectionOnDetection(value);
+        public static implicit operator PromptInjectionOnDetection?(string value) => value == null ? (PromptInjectionOnDetection?)null : new PromptInjectionOnDetection(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
