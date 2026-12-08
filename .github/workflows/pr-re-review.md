@@ -524,7 +524,7 @@ You are the automated re-review follow-up for `${{ github.repository }}`, runnin
 
 Target pull request number: `${{ github.event.pull_request.number || github.event.inputs.pull_request }}`. Target head commit: `${{ github.event.pull_request.head.sha || github.event.inputs.head_sha }}`.
 
-${{ github.event.inputs.pull_request && '**Replay.** This run replays an earlier re-review to measure a change to this workflow, and nothing it submits is published. The pull request has changed since then, so `/tmp/gh-aw/pr-review-input/history/` holds its history as it stood at that time. Read `pull-request.json` instead of calling `get`, `review-threads.json` instead of every `get_review_comments` page, and `reviews.json` instead of every `get_reviews` page. If a step asks for the conversation comments, read `issue-comments.json` instead of calling `issue_read`. Do not read the pull request, its history, or its branches from GitHub in any other way. Read file contents only at the target head commit or at the `base.sha` in `pull-request.json`, and call no other GitHub tools. A run that reads anything else is discarded. Pass the target pull request number as `pull_request_number` whenever you call `reply_to_pull_request_review_comment`. Otherwise, follow Steps 1 to 4 exactly as written.' || '' }}
+${{ github.event.inputs.pull_request && '**Replay.** This run replays an earlier re-review to measure a change to this workflow, and nothing it submits is published. The pull request has changed since then, so `/tmp/gh-aw/pr-review-input/history/` holds its history as it stood at that time. Read `pull-request.json` instead of calling `get`, `review-threads.json` instead of every `get_review_comments` page, and `reviews.json` instead of every `get_reviews` page. Do not read the pull request, its history, or its branches from GitHub in any other way. Read file contents only at the target head commit or at the `base.sha` in `pull-request.json`, and call no other GitHub tools. A run that reads anything else is discarded. Pass the target pull request number as `pull_request_number` whenever you call `reply_to_pull_request_review_comment`. Otherwise, follow Steps 1 to 4 exactly as written.' || '' }}
 
 ## Security: Prompt Injection Defense
 
@@ -577,7 +577,7 @@ Read GitHub data with the GitHub MCP `pull_request_read` tool. Page every list t
 - `get_review_comments`: every review thread with its resolution state and comments. Request `perPage: 100` and, while `pageInfo.hasNextPage` is true, request the next page with `after` set to the previous `pageInfo.endCursor`. Record the response's `totalCount`. If a thread's `total_count` exceeds the comments returned for it, that thread's history is incomplete.
 - `get_reviews`: all prior reviews submitted on this PR, paged with `page` and `perPage`, to see what earlier passes (the native Copilot reviewer, human reviewers, and this workflow's own earlier runs) already said.
 
-Read the conversation comments with the GitHub MCP `issue_read` tool: `get_comments` for the pull request number, paged with `page` and `perPage` until a page returns fewer comments than `perPage`.
+`conversation-comments.json` in the same directory holds the conversation comments. `comments` has the text of each one whose author the integrity policy trusts, and `withheld` lists the others by author and link only. Read the file in full instead of calling `issue_read`, and don't try to read a withheld comment another way. If it is missing, read the conversation comments with the GitHub MCP `issue_read` tool: `get_comments` for the pull request number, paged with `page` and `perPage` until a page returns fewer comments than `perPage`.
 
 `resolve_pull_request_review_thread` takes a thread's `id`. `reply_to_pull_request_review_comment` takes the database ID of the thread's first comment, because GitHub accepts replies only to a thread's first comment. That ID is the number after `discussion_r` in the comment's `html_url`.
 
@@ -623,7 +623,7 @@ Before posting any new finding, confirm it is not already covered by an existing
 
 Submit a review only when the re-review is complete:
 
-- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, every `get_reviews` page, and every page of conversation comments.
+- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, and every `get_reviews` page, and read every conversation comment.
 - Step 2 verified every unresolved thread and every concern raised outside threads against current file content.
 - Step 3 read every changed file's `readFiles` in full and reviewed it.
 
