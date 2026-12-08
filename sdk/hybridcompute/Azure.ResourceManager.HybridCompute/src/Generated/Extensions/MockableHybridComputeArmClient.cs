@@ -75,7 +75,6 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
         /// <returns> Returns a <see cref="VmApplicationResource"/> object. </returns>
         public virtual VmApplicationResource GetVmApplicationResource(ResourceIdentifier id)
         {
-            VmApplicationResource.ValidateResourceId(id);
             return new VmApplicationResource(Client, id);
         }
 
