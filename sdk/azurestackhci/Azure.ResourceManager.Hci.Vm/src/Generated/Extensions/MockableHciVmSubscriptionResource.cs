@@ -402,14 +402,14 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SnapshotResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SnapshotResource> GetSnapshotsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="HciVmSnapshotResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<HciVmSnapshotResource> GetHciVmSnapshotsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SnapshotData, SnapshotResource>(new SnapshotDataAsync0CollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetSnapshots"), data => new SnapshotResource(Client, data));
+            return new AsyncPageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new HciVmSnapshotDataAsync0CollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmSnapshots"), data => new HciVmSnapshotResource(Client, data));
         }
 
         /// <summary>
@@ -430,14 +430,14 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SnapshotResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SnapshotResource> GetSnapshots(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="HciVmSnapshotResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<HciVmSnapshotResource> GetHciVmSnapshots(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SnapshotData, SnapshotResource>(new SnapshotData0CollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetSnapshots"), data => new SnapshotResource(Client, data));
+            return new PageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new HciVmSnapshotData0CollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmSnapshots"), data => new HciVmSnapshotResource(Client, data));
         }
 
         /// <summary>

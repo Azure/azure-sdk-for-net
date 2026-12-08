@@ -677,11 +677,11 @@ namespace Azure.ResourceManager.Hci.Vm
             }
         }
 
-        /// <summary> Gets a collection of InboundRules in the <see cref="HciVmNatGatewayResource"/>. </summary>
-        /// <returns> An object representing collection of InboundRules and their operations over a InboundRuleResource. </returns>
-        public virtual InboundRuleCollection GetInboundRules()
+        /// <summary> Gets a collection of HciVmInboundRules in the <see cref="HciVmNatGatewayResource"/>. </summary>
+        /// <returns> An object representing collection of HciVmInboundRules and their operations over a HciVmInboundRuleResource. </returns>
+        public virtual HciVmInboundRuleCollection GetHciVmInboundRules()
         {
-            return GetCachedClient(client => new InboundRuleCollection(client, Id));
+            return GetCachedClient(client => new HciVmInboundRuleCollection(client, Id));
         }
 
         /// <summary> The operation to get an inbound rule. </summary>
@@ -690,11 +690,11 @@ namespace Azure.ResourceManager.Hci.Vm
         /// <exception cref="ArgumentNullException"> <paramref name="inboundRuleName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="inboundRuleName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<InboundRuleResource>> GetInboundRuleAsync(string inboundRuleName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<HciVmInboundRuleResource>> GetHciVmInboundRuleAsync(string inboundRuleName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(inboundRuleName, nameof(inboundRuleName));
 
-            return await GetInboundRules().GetAsync(inboundRuleName, cancellationToken).ConfigureAwait(false);
+            return await GetHciVmInboundRules().GetAsync(inboundRuleName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> The operation to get an inbound rule. </summary>
@@ -703,11 +703,11 @@ namespace Azure.ResourceManager.Hci.Vm
         /// <exception cref="ArgumentNullException"> <paramref name="inboundRuleName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="inboundRuleName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<InboundRuleResource> GetInboundRule(string inboundRuleName, CancellationToken cancellationToken = default)
+        public virtual Response<HciVmInboundRuleResource> GetHciVmInboundRule(string inboundRuleName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(inboundRuleName, nameof(inboundRuleName));
 
-            return GetInboundRules().Get(inboundRuleName, cancellationToken);
+            return GetHciVmInboundRules().Get(inboundRuleName, cancellationToken);
         }
     }
 }

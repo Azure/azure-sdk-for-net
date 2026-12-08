@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (SnapshotData item in Value)
+            foreach (HciVmSnapshotData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             {
                 return null;
             }
-            IList<SnapshotData> value = default;
+            IList<HciVmSnapshotData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<SnapshotData> array = new List<SnapshotData>();
+                    List<HciVmSnapshotData> array = new List<HciVmSnapshotData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SnapshotData.DeserializeSnapshotData(item, options));
+                        array.Add(HciVmSnapshotData.DeserializeHciVmSnapshotData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SnapshotListResult(value ?? new ChangeTrackingList<SnapshotData>(), nextLink, additionalBinaryDataProperties);
+            return new SnapshotListResult(value ?? new ChangeTrackingList<HciVmSnapshotData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

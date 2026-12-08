@@ -146,21 +146,21 @@ namespace Azure.ResourceManager.Hci.Vm
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="SnapshotResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="HciVmSnapshotResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableHciVmArmClient.GetSnapshotResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableHciVmArmClient.GetHciVmSnapshotResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="SnapshotResource"/> object. </returns>
-        public static SnapshotResource GetSnapshotResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="HciVmSnapshotResource"/> object. </returns>
+        public static HciVmSnapshotResource GetHciVmSnapshotResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableHciVmArmClient(client).GetSnapshotResource(id);
+            return GetMockableHciVmArmClient(client).GetHciVmSnapshotResource(id);
         }
 
         /// <summary>
@@ -416,21 +416,21 @@ namespace Azure.ResourceManager.Hci.Vm
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="InboundRuleResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="HciVmInboundRuleResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableHciVmArmClient.GetInboundRuleResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableHciVmArmClient.GetHciVmInboundRuleResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="InboundRuleResource"/> object. </returns>
-        public static InboundRuleResource GetInboundRuleResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="HciVmInboundRuleResource"/> object. </returns>
+        public static HciVmInboundRuleResource GetHciVmInboundRuleResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableHciVmArmClient(client).GetInboundRuleResource(id);
+            return GetMockableHciVmArmClient(client).GetHciVmInboundRuleResource(id);
         }
 
         /// <summary>
@@ -727,27 +727,27 @@ namespace Azure.ResourceManager.Hci.Vm
         }
 
         /// <summary>
-        /// Gets a collection of Snapshots in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of HciVmSnapshots in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableHciVmResourceGroupResource.GetSnapshots()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableHciVmResourceGroupResource.GetHciVmSnapshots()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of Snapshots and their operations over a SnapshotResource. </returns>
-        public static SnapshotCollection GetSnapshots(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of HciVmSnapshots and their operations over a HciVmSnapshotResource. </returns>
+        public static HciVmSnapshotCollection GetHciVmSnapshots(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableHciVmResourceGroupResource(resourceGroupResource).GetSnapshots();
+            return GetMockableHciVmResourceGroupResource(resourceGroupResource).GetHciVmSnapshots();
         }
 
         /// <summary>
         /// Gets a snapshot
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableHciVmResourceGroupResource.GetSnapshotAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableHciVmResourceGroupResource.GetHciVmSnapshotAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -755,18 +755,18 @@ namespace Azure.ResourceManager.Hci.Vm
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<SnapshotResource>> GetSnapshotAsync(this ResourceGroupResource resourceGroupResource, string snapshotName, CancellationToken cancellationToken = default)
+        public static async Task<Response<HciVmSnapshotResource>> GetHciVmSnapshotAsync(this ResourceGroupResource resourceGroupResource, string snapshotName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableHciVmResourceGroupResource(resourceGroupResource).GetSnapshotAsync(snapshotName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableHciVmResourceGroupResource(resourceGroupResource).GetHciVmSnapshotAsync(snapshotName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Gets a snapshot
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableHciVmResourceGroupResource.GetSnapshot(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableHciVmResourceGroupResource.GetHciVmSnapshot(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -774,11 +774,11 @@ namespace Azure.ResourceManager.Hci.Vm
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<SnapshotResource> GetSnapshot(this ResourceGroupResource resourceGroupResource, string snapshotName, CancellationToken cancellationToken = default)
+        public static Response<HciVmSnapshotResource> GetHciVmSnapshot(this ResourceGroupResource resourceGroupResource, string snapshotName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableHciVmResourceGroupResource(resourceGroupResource).GetSnapshot(snapshotName, cancellationToken);
+            return GetMockableHciVmResourceGroupResource(resourceGroupResource).GetHciVmSnapshot(snapshotName, cancellationToken);
         }
 
         /// <summary>
@@ -1295,36 +1295,36 @@ namespace Azure.ResourceManager.Hci.Vm
         /// Lists all of the snapshots in the specified subscription. Use the nextLink property in the response to get the next page of snapshots.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableHciVmSubscriptionResource.GetSnapshotsAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableHciVmSubscriptionResource.GetHciVmSnapshotsAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="SnapshotResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<SnapshotResource> GetSnapshotsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="HciVmSnapshotResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<HciVmSnapshotResource> GetHciVmSnapshotsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableHciVmSubscriptionResource(subscriptionResource).GetSnapshotsAsync(cancellationToken);
+            return GetMockableHciVmSubscriptionResource(subscriptionResource).GetHciVmSnapshotsAsync(cancellationToken);
         }
 
         /// <summary>
         /// Lists all of the snapshots in the specified subscription. Use the nextLink property in the response to get the next page of snapshots.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableHciVmSubscriptionResource.GetSnapshots(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableHciVmSubscriptionResource.GetHciVmSnapshots(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="SnapshotResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<SnapshotResource> GetSnapshots(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="HciVmSnapshotResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<HciVmSnapshotResource> GetHciVmSnapshots(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableHciVmSubscriptionResource(subscriptionResource).GetSnapshots(cancellationToken);
+            return GetMockableHciVmSubscriptionResource(subscriptionResource).GetHciVmSnapshots(cancellationToken);
         }
 
         /// <summary>

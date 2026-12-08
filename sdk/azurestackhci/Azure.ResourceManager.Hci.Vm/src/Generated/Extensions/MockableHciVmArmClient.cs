@@ -75,13 +75,12 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             return new HciVmSecurityRuleResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="SnapshotResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="HciVmSnapshotResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SnapshotResource"/> object. </returns>
-        public virtual SnapshotResource GetSnapshotResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="HciVmSnapshotResource"/> object. </returns>
+        public virtual HciVmSnapshotResource GetHciVmSnapshotResource(ResourceIdentifier id)
         {
-            SnapshotResource.ValidateResourceId(id);
-            return new SnapshotResource(Client, id);
+            return new HciVmSnapshotResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="HciVmStorageContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -224,13 +223,12 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             return new HciVmNatGatewayResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="InboundRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="HciVmInboundRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="InboundRuleResource"/> object. </returns>
-        public virtual InboundRuleResource GetInboundRuleResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="HciVmInboundRuleResource"/> object. </returns>
+        public virtual HciVmInboundRuleResource GetHciVmInboundRuleResource(ResourceIdentifier id)
         {
-            InboundRuleResource.ValidateResourceId(id);
-            return new InboundRuleResource(Client, id);
+            return new HciVmInboundRuleResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="HciVmLoadBalancerResource"/> along with the instance operations that can be performed on it but with no data. </summary>

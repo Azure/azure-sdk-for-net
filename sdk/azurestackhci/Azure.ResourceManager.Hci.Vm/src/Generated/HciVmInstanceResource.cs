@@ -643,7 +643,7 @@ namespace Azure.ResourceManager.Hci.Vm
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<OperationStatusResult>> PowerOffAsync(WaitUntil waitUntil, PowerOffVirtualMachineOptions content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<OperationStatusResult>> PowerOffAsync(WaitUntil waitUntil, HciVmPowerOffContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -655,7 +655,7 @@ namespace Azure.ResourceManager.Hci.Vm
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _virtualMachineInstancesRestClient.CreatePowerOffRequest(Id.Parent.ToString(), PowerOffVirtualMachineOptions.ToRequestContent(content), context);
+                HttpMessage message = _virtualMachineInstancesRestClient.CreatePowerOffRequest(Id.Parent.ToString(), HciVmPowerOffContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 VmArmOperation<OperationStatusResult> operation = new VmArmOperation<OperationStatusResult>(
                     new OperationStatusResultOperationSource(),
@@ -702,7 +702,7 @@ namespace Azure.ResourceManager.Hci.Vm
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<OperationStatusResult> PowerOff(WaitUntil waitUntil, PowerOffVirtualMachineOptions content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<OperationStatusResult> PowerOff(WaitUntil waitUntil, HciVmPowerOffContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -714,7 +714,7 @@ namespace Azure.ResourceManager.Hci.Vm
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _virtualMachineInstancesRestClient.CreatePowerOffRequest(Id.Parent.ToString(), PowerOffVirtualMachineOptions.ToRequestContent(content), context);
+                HttpMessage message = _virtualMachineInstancesRestClient.CreatePowerOffRequest(Id.Parent.ToString(), HciVmPowerOffContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 VmArmOperation<OperationStatusResult> operation = new VmArmOperation<OperationStatusResult>(
                     new OperationStatusResultOperationSource(),

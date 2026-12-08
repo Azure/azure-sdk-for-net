@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             {
                 writer.WritePropertyName("operationDetails"u8);
                 writer.WriteStartArray();
-                foreach (OperationStepResult item in OperationDetails)
+                foreach (HciVmInstanceOperationStepResult item in OperationDetails)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             string errorMessage = default;
             HciVmPowerState? powerState = default;
             HciVmInstanceProvisioningStatus provisioningStatus = default;
-            IReadOnlyList<OperationStepResult> operationDetails = default;
+            IReadOnlyList<HciVmInstanceOperationStepResult> operationDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -188,10 +188,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     {
                         continue;
                     }
-                    List<OperationStepResult> array = new List<OperationStepResult>();
+                    List<HciVmInstanceOperationStepResult> array = new List<HciVmInstanceOperationStepResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OperationStepResult.DeserializeOperationStepResult(item, options));
+                        array.Add(HciVmInstanceOperationStepResult.DeserializeHciVmInstanceOperationStepResult(item, options));
                     }
                     operationDetails = array;
                     continue;
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 errorMessage,
                 powerState,
                 provisioningStatus,
-                operationDetails ?? new ChangeTrackingList<OperationStepResult>(),
+                operationDetails ?? new ChangeTrackingList<HciVmInstanceOperationStepResult>(),
                 additionalBinaryDataProperties);
         }
     }

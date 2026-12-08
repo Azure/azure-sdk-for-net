@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
 
         /// <summary> Initializes a new instance of <see cref="HciVmCreationContent"/>. </summary>
         /// <param name="createOption"> This enumerates the possible sources of a disk's creation. </param>
-        public HciVmCreationContent(DiskCreateOption createOption)
+        public HciVmCreationContent(HciVmDiskCreateOption createOption)
         {
             CreateOption = createOption;
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="sourceResourceId"> ARM ID of the source resource used for disk creation. Required when createOption is Copy. </param>
         /// <param name="sourceUniqueId"> Unique ID of the source resource used for disk creation. Read-only and not required for disk creation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HciVmCreationContent(DiskCreateOption createOption, ResourceIdentifier sourceResourceId, string sourceUniqueId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HciVmCreationContent(HciVmDiskCreateOption createOption, ResourceIdentifier sourceResourceId, string sourceUniqueId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CreateOption = createOption;
             SourceResourceId = sourceResourceId;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> This enumerates the possible sources of a disk's creation. </summary>
-        public DiskCreateOption CreateOption { get; set; }
+        public HciVmDiskCreateOption CreateOption { get; set; }
 
         /// <summary> ARM ID of the source resource used for disk creation. Required when createOption is Copy. </summary>
         public ResourceIdentifier SourceResourceId { get; set; }

@@ -1,6 +1,4 @@
 directory: specification/azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCIVM
-commit: c8190fb3d1d89e788cb5b36edbc386588521153c
+commit: 5e5e3cd38acd39e559f9f35c157080162b8cda8a
 repo: Azure/azure-rest-api-specs
-additionalDirectories: 
-
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

@@ -356,11 +356,11 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             return GetHciVmNetworkSecurityGroups().Get(networkSecurityGroupName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of Snapshots in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of Snapshots and their operations over a SnapshotResource. </returns>
-        public virtual SnapshotCollection GetSnapshots()
+        /// <summary> Gets a collection of HciVmSnapshots in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of HciVmSnapshots and their operations over a HciVmSnapshotResource. </returns>
+        public virtual HciVmSnapshotCollection GetHciVmSnapshots()
         {
-            return GetCachedClient(client => new SnapshotCollection(client, Id));
+            return GetCachedClient(client => new HciVmSnapshotCollection(client, Id));
         }
 
         /// <summary>
@@ -385,11 +385,11 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="snapshotName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="snapshotName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SnapshotResource>> GetSnapshotAsync(string snapshotName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<HciVmSnapshotResource>> GetHciVmSnapshotAsync(string snapshotName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(snapshotName, nameof(snapshotName));
 
-            return await GetSnapshots().GetAsync(snapshotName, cancellationToken).ConfigureAwait(false);
+            return await GetHciVmSnapshots().GetAsync(snapshotName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -414,11 +414,11 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="snapshotName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="snapshotName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SnapshotResource> GetSnapshot(string snapshotName, CancellationToken cancellationToken = default)
+        public virtual Response<HciVmSnapshotResource> GetHciVmSnapshot(string snapshotName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(snapshotName, nameof(snapshotName));
 
-            return GetSnapshots().Get(snapshotName, cancellationToken);
+            return GetHciVmSnapshots().Get(snapshotName, cancellationToken);
         }
 
         /// <summary> Gets a collection of HciVmStorageContainers in the <see cref="ResourceGroupResource"/>. </summary>

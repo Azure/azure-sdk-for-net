@@ -676,12 +676,12 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="extendedLocation"> The extendedLocation of the resource. </param>
-        /// <returns> A new <see cref="Vm.SnapshotData"/> instance for mocking. </returns>
-        public static SnapshotData SnapshotData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SnapshotProperties properties = default, HciVmExtendedLocation extendedLocation = default)
+        /// <returns> A new <see cref="Vm.HciVmSnapshotData"/> instance for mocking. </returns>
+        public static HciVmSnapshotData HciVmSnapshotData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, HciVmSnapshotProperties properties = default, HciVmExtendedLocation extendedLocation = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SnapshotData(
+            return new HciVmSnapshotData(
                 id,
                 name,
                 resourceType,
@@ -695,17 +695,17 @@ namespace Azure.ResourceManager.Hci.Vm.Models
 
         /// <summary> Properties under the snapshot resource. </summary>
         /// <param name="creationData"> Data used when creating a snapshot. </param>
-        /// <param name="timeCreated"> The time when the snapshot was created. </param>
+        /// <param name="createdOn"> The time when the snapshot was created. </param>
         /// <param name="diskSizeBytes"> The size of the disk in bytes. </param>
         /// <param name="uniqueId"> Unique identifier for the snapshot. </param>
         /// <param name="provisioningState"> Provisioning state of the snapshot. </param>
         /// <param name="status"> The observed state of snapshots. </param>
-        /// <returns> A new <see cref="Models.SnapshotProperties"/> instance for mocking. </returns>
-        public static SnapshotProperties SnapshotProperties(HciVmCreationContent creationData = default, DateTimeOffset? timeCreated = default, long? diskSizeBytes = default, string uniqueId = default, HciVmProvisioningState? provisioningState = default, SnapshotStatus status = default)
+        /// <returns> A new <see cref="Models.HciVmSnapshotProperties"/> instance for mocking. </returns>
+        public static HciVmSnapshotProperties HciVmSnapshotProperties(HciVmCreationContent creationData = default, DateTimeOffset? createdOn = default, long? diskSizeBytes = default, string uniqueId = default, HciVmProvisioningState? provisioningState = default, HciVmSnapshotStatus status = default)
         {
-            return new SnapshotProperties(
+            return new HciVmSnapshotProperties(
                 creationData,
-                timeCreated,
+                createdOn,
                 diskSizeBytes,
                 uniqueId,
                 provisioningState,
@@ -718,7 +718,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="sourceResourceId"> ARM ID of the source resource used for disk creation. Required when createOption is Copy. </param>
         /// <param name="sourceUniqueId"> Unique ID of the source resource used for disk creation. Read-only and not required for disk creation. </param>
         /// <returns> A new <see cref="Models.HciVmCreationContent"/> instance for mocking. </returns>
-        public static HciVmCreationContent HciVmCreationContent(DiskCreateOption createOption = default, ResourceIdentifier sourceResourceId = default, string sourceUniqueId = default)
+        public static HciVmCreationContent HciVmCreationContent(HciVmDiskCreateOption createOption = default, ResourceIdentifier sourceResourceId = default, string sourceUniqueId = default)
         {
             return new HciVmCreationContent(createOption, sourceResourceId, sourceUniqueId, default);
         }
@@ -727,29 +727,29 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="errorCode"> Snapshot provisioning error code. </param>
         /// <param name="errorMessage"> Descriptive error message. </param>
         /// <param name="provisioningStatus"> Provisioning status of the snapshot. </param>
-        /// <returns> A new <see cref="Models.SnapshotStatus"/> instance for mocking. </returns>
-        public static SnapshotStatus SnapshotStatus(string errorCode = default, string errorMessage = default, SnapshotStatusProvisioningStatus provisioningStatus = default)
+        /// <returns> A new <see cref="Models.HciVmSnapshotStatus"/> instance for mocking. </returns>
+        public static HciVmSnapshotStatus HciVmSnapshotStatus(string errorCode = default, string errorMessage = default, HciVmSnapshotProvisioningStatus provisioningStatus = default)
         {
-            return new SnapshotStatus(errorCode, errorMessage, provisioningStatus, default);
+            return new HciVmSnapshotStatus(errorCode, errorMessage, provisioningStatus, default);
         }
 
         /// <summary> Snapshot Status provisioning status. </summary>
         /// <param name="operationId"> The ID of the operation performed on the snapshot. </param>
         /// <param name="status"> The status of the operation performed on the snapshot [Succeeded, Failed, InProgress]. </param>
-        /// <returns> A new <see cref="Models.SnapshotStatusProvisioningStatus"/> instance for mocking. </returns>
-        public static SnapshotStatusProvisioningStatus SnapshotStatusProvisioningStatus(string operationId = default, HciVmOperationStatus? status = default)
+        /// <returns> A new <see cref="Models.HciVmSnapshotProvisioningStatus"/> instance for mocking. </returns>
+        public static HciVmSnapshotProvisioningStatus HciVmSnapshotProvisioningStatus(string operationId = default, HciVmOperationStatus? status = default)
         {
-            return new SnapshotStatusProvisioningStatus(operationId, status, default);
+            return new HciVmSnapshotProvisioningStatus(operationId, status, default);
         }
 
         /// <summary> The type used for updating tags in Snapshot resources. </summary>
         /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.SnapshotPatch"/> instance for mocking. </returns>
-        public static SnapshotPatch SnapshotPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.HciVmSnapshotPatch"/> instance for mocking. </returns>
+        public static HciVmSnapshotPatch HciVmSnapshotPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SnapshotPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new HciVmSnapshotPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> The storage container resource definition. </summary>
@@ -1233,16 +1233,16 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="provisioningStatus"> Provisioning status of the virtual machine instance. </param>
         /// <param name="operationDetails"> Ordered steps of the current operation on the virtual machine instance. Steps are replaced when a new operation begins and are omitted when no step details are available. </param>
         /// <returns> A new <see cref="Models.HciVmInstanceStatus"/> instance for mocking. </returns>
-        public static HciVmInstanceStatus HciVmInstanceStatus(string errorCode = default, string errorMessage = default, HciVmPowerState? powerState = default, HciVmInstanceProvisioningStatus provisioningStatus = default, IEnumerable<OperationStepResult> operationDetails = default)
+        public static HciVmInstanceStatus HciVmInstanceStatus(string errorCode = default, string errorMessage = default, HciVmPowerState? powerState = default, HciVmInstanceProvisioningStatus provisioningStatus = default, IEnumerable<HciVmInstanceOperationStepResult> operationDetails = default)
         {
-            operationDetails ??= new ChangeTrackingList<OperationStepResult>();
+            operationDetails ??= new ChangeTrackingList<HciVmInstanceOperationStepResult>();
 
             return new HciVmInstanceStatus(
                 errorCode,
                 errorMessage,
                 powerState,
                 provisioningStatus,
-                (operationDetails ?? new ChangeTrackingList<OperationStepResult>()).ToList(),
+                (operationDetails ?? new ChangeTrackingList<HciVmInstanceOperationStepResult>()).ToList(),
                 default);
         }
 
@@ -1260,10 +1260,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="status"> The current status of the step. </param>
         /// <param name="message"> Additional information about the step, such as the reason for a failure. </param>
         /// <param name="completedOn"> The time the step completed, in UTC. Omitted while the step is in progress. </param>
-        /// <returns> A new <see cref="Models.OperationStepResult"/> instance for mocking. </returns>
-        public static OperationStepResult OperationStepResult(string name = default, HciVmOperationStatus status = default, string message = default, DateTimeOffset? completedOn = default)
+        /// <returns> A new <see cref="Models.HciVmInstanceOperationStepResult"/> instance for mocking. </returns>
+        public static HciVmInstanceOperationStepResult HciVmInstanceOperationStepResult(string name = default, HciVmOperationStatus status = default, string message = default, DateTimeOffset? completedOn = default)
         {
-            return new OperationStepResult(name, status, message, completedOn, default);
+            return new HciVmInstanceOperationStepResult(name, status, message, completedOn, default);
         }
 
         /// <summary> Defines the status of a guest agent installation. </summary>
@@ -1354,11 +1354,11 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> The operation gracefully shuts down a virtual machine by requesting the operating system to shut down. The virtual machine can be restarted with the same provisioned resources. To force an immediate shut down, see the skipShutdown flag. </summary>
-        /// <param name="skipShutdown"> Indicates whether to perform an immediate shut down. When set to true, the VM is forcefully shut down. If not specified, the default value is false, and the operation attempts a graceful shut down of the VM. </param>
-        /// <returns> A new <see cref="Models.PowerOffVirtualMachineOptions"/> instance for mocking. </returns>
-        public static PowerOffVirtualMachineOptions PowerOffVirtualMachineOptions(bool? skipShutdown = default)
+        /// <param name="shouldSkipShutdown"> Indicates whether to perform an immediate shut down. When set to true, the VM is forcefully shut down. If not specified, the default value is false, and the operation attempts a graceful shut down of the VM. </param>
+        /// <returns> A new <see cref="Models.HciVmPowerOffContent"/> instance for mocking. </returns>
+        public static HciVmPowerOffContent HciVmPowerOffContent(bool? shouldSkipShutdown = default)
         {
-            return new PowerOffVirtualMachineOptions(skipShutdown, default);
+            return new HciVmPowerOffContent(shouldSkipShutdown, default);
         }
 
         /// <summary> Defines the HybridIdentityMetadata. </summary>
@@ -1772,10 +1772,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="extendedLocation"> The extendedLocation of the resource. </param>
-        /// <returns> A new <see cref="Vm.InboundRuleData"/> instance for mocking. </returns>
-        public static InboundRuleData InboundRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InboundRuleProperties properties = default, HciVmExtendedLocation extendedLocation = default)
+        /// <returns> A new <see cref="Vm.HciVmInboundRuleData"/> instance for mocking. </returns>
+        public static HciVmInboundRuleData HciVmInboundRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciVmInboundRuleProperties properties = default, HciVmExtendedLocation extendedLocation = default)
         {
-            return new InboundRuleData(
+            return new HciVmInboundRuleData(
                 id,
                 name,
                 resourceType,
@@ -1792,10 +1792,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="publicIPAddressResourceId"> The Azure Resource ID of a Public IP resource. </param>
         /// <param name="provisioningState"> Provisioning state of the inbound rule. </param>
         /// <param name="status"> The observed state of Inbound Rule. </param>
-        /// <returns> A new <see cref="Models.InboundRuleProperties"/> instance for mocking. </returns>
-        public static InboundRuleProperties InboundRuleProperties(HciVmInboundNatRuleProtocol protocol = default, int frontendPort = default, int backendPort = default, ResourceIdentifier backendIPResourceId = default, ResourceIdentifier publicIPAddressResourceId = default, HciVmProvisioningState? provisioningState = default, InboundRuleStatus status = default)
+        /// <returns> A new <see cref="Models.HciVmInboundRuleProperties"/> instance for mocking. </returns>
+        public static HciVmInboundRuleProperties HciVmInboundRuleProperties(HciVmInboundNatRuleProtocol protocol = default, int frontendPort = default, int backendPort = default, ResourceIdentifier backendIPResourceId = default, ResourceIdentifier publicIPAddressResourceId = default, HciVmProvisioningState? provisioningState = default, HciVmInboundRuleStatus status = default)
         {
-            return new InboundRuleProperties(
+            return new HciVmInboundRuleProperties(
                 protocol,
                 frontendPort,
                 backendPort,
@@ -1810,19 +1810,19 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="errorCode"> InboundRule provisioning error code. </param>
         /// <param name="errorMessage"> Descriptive error message. </param>
         /// <param name="provisioningStatus"> InboundRule provisioning status. </param>
-        /// <returns> A new <see cref="Models.InboundRuleStatus"/> instance for mocking. </returns>
-        public static InboundRuleStatus InboundRuleStatus(string errorCode = default, string errorMessage = default, InboundRuleStatusProvisioningStatus provisioningStatus = default)
+        /// <returns> A new <see cref="Models.HciVmInboundRuleStatus"/> instance for mocking. </returns>
+        public static HciVmInboundRuleStatus HciVmInboundRuleStatus(string errorCode = default, string errorMessage = default, HciVmInboundRuleProvisioningStatus provisioningStatus = default)
         {
-            return new InboundRuleStatus(errorCode, errorMessage, provisioningStatus, default);
+            return new HciVmInboundRuleStatus(errorCode, errorMessage, provisioningStatus, default);
         }
 
         /// <summary> Provisioning status of Inbound Rule. </summary>
         /// <param name="operationId"> The ID of the operation performed on the inbound rule. </param>
         /// <param name="status"> The status of the operation performed on the inbound rule [Succeeded, Failed, InProgress]. </param>
-        /// <returns> A new <see cref="Models.InboundRuleStatusProvisioningStatus"/> instance for mocking. </returns>
-        public static InboundRuleStatusProvisioningStatus InboundRuleStatusProvisioningStatus(string operationId = default, HciVmOperationStatus? status = default)
+        /// <returns> A new <see cref="Models.HciVmInboundRuleProvisioningStatus"/> instance for mocking. </returns>
+        public static HciVmInboundRuleProvisioningStatus HciVmInboundRuleProvisioningStatus(string operationId = default, HciVmOperationStatus? status = default)
         {
-            return new InboundRuleStatusProvisioningStatus(operationId, status, default);
+            return new HciVmInboundRuleProvisioningStatus(operationId, status, default);
         }
 
         /// <summary> The LoadBalancer resource definition. </summary>

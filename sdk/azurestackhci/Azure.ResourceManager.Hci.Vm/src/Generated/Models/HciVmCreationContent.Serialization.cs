@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             {
                 return null;
             }
-            DiskCreateOption createOption = default;
+            HciVmDiskCreateOption createOption = default;
             ResourceIdentifier sourceResourceId = default;
             string sourceUniqueId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             {
                 if (prop.NameEquals("createOption"u8))
                 {
-                    createOption = new DiskCreateOption(prop.Value.GetString());
+                    createOption = new HciVmDiskCreateOption(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("sourceResourceId"u8))

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (InboundRuleData item in Value)
+            foreach (HciVmInboundRuleData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             {
                 return null;
             }
-            IList<InboundRuleData> value = default;
+            IList<HciVmInboundRuleData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<InboundRuleData> array = new List<InboundRuleData>();
+                    List<HciVmInboundRuleData> array = new List<HciVmInboundRuleData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InboundRuleData.DeserializeInboundRuleData(item, options));
+                        array.Add(HciVmInboundRuleData.DeserializeHciVmInboundRuleData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new InboundRuleListResult(value ?? new ChangeTrackingList<InboundRuleData>(), nextLink, additionalBinaryDataProperties);
+            return new InboundRuleListResult(value ?? new ChangeTrackingList<HciVmInboundRuleData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
