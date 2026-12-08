@@ -10,6 +10,7 @@
     <CastleCoreVersion>5.1.0</CastleCoreVersion>
     <CloudNativeCloudEventsSystemTextJsonVersion>2.8.0</CloudNativeCloudEventsSystemTextJsonVersion>
     <MicrosoftAspNetCoreHttpVersion>2.3.0</MicrosoftAspNetCoreHttpVersion>
+    <MicrosoftAspNetCoreWebUtilitiesVersion>2.3.14</MicrosoftAspNetCoreWebUtilitiesVersion>
     <MicrosoftAspNetCoreVersion>2.3.0</MicrosoftAspNetCoreVersion>
     <MicrosoftExtensionsAzureVersion>1.13.1</MicrosoftExtensionsAzureVersion>
     <MicrosoftExtensionsConfigurationAbstractionsVersion>10.0.1</MicrosoftExtensionsConfigurationAbstractionsVersion>
@@ -312,6 +313,11 @@
     <PackageReference Update="Microsoft.AspNetCore.DataProtection" Version="10.0.1" />
     <PackageReference Update="Microsoft.AspNetCore.Http" Version="$(MicrosoftAspNetCoreHttpVersion)" />
     <PackageReference Update="Microsoft.AspNetCore.Http.Connections" Version="1.2.0" />
+    <!--
+      Remove once Microsoft.AspNetCore.WebUtilities >= 2.3.14 is guaranteed upstream by Microsoft.AspNetCore.Http:
+      https://github.com/Azure/azure-sdk-for-net/issues/64941
+    -->
+    <PackageReference Update="Microsoft.AspNetCore.WebUtilities" Version="$(MicrosoftAspNetCoreWebUtilitiesVersion)" />
     <PackageReference Update="Microsoft.Azure.Functions.Worker.Extensions.Abstractions" Version="1.3.0" />
     <PackageReference Update="Microsoft.Extensions.Azure" Version="$(MicrosoftExtensionsAzureVersion)" />
     <PackageReference Update="Microsoft.Extensions.Configuration" Version="$(MicrosoftExtensionsConfigurationVersion)" />

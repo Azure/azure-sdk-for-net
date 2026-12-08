@@ -1,5 +1,11 @@
 # Release History
 
+## 1.10.3 (Unreleased)
+
+### Other Changes
+
+- Updated `Microsoft.AspNetCore.WebUtilities` dependency to 2.3.14.
+
 ## 1.10.2 (2026-06-01)
 
 ### Features Added
