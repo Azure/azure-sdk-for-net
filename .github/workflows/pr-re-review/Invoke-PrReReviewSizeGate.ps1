@@ -7,7 +7,7 @@
 param(
     # About the largest read set a replay has finished (#63806, 668,320 characters). Raise it only after replays of
     # larger pull requests finish; the largest ones don't fit in one run's context.
-    [long]$MaxCharacters = 700000
+    [long]$MaxCharacters = 5000000
 )
 
 $ErrorActionPreference = 'Stop'

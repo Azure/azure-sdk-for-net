@@ -302,6 +302,36 @@ Describe 'Export-PrReReviewInput' {
         { Export-PrReReviewInput -Files @(New-ChangedFile 'a.cs') -Repository 'Azure/azure-sdk-for-net' -HeadSha 'abc1234' -InputDirectory $inputDirectory -MarkersPath (Join-Path $inputDirectory 'markers.json') } |
             Should -Throw -ExpectedMessage '*outside*'
     }
+
+    It 'exports each package''s API listing only for its newest target framework and notes the others' {
+        $api = 'sdk/widgets/Azure.Widgets/api/Azure.Widgets'
+        $export = Invoke-Export @(
+            (New-ChangedFile "$api.netstandard2.0.cs" -Patch "@@ -1 +1 @@`n-old`n+netstandard2.0 surface")
+            (New-ChangedFile "$api.net10.0.cs" -Patch "@@ -1 +1 @@`n-old`n+net10.0 surface")
+            (New-ChangedFile "$api.net8.0.cs" -Patch "@@ -1 +1 @@`n-old`n+net8.0 surface")
+            (New-ChangedFile "$api.net472.cs" -Patch "@@ -1 +1 @@`n-old`n+net472 surface")
+            (New-ChangedFile 'sdk/gadgets/Azure.Gadgets/api/Azure.Gadgets.netstandard2.0.cs' -Patch "@@ -1 +1 @@`n-old`n+gadgets surface")
+            (New-ChangedFile 'sdk/widgets/Azure.Widgets/src/WidgetClient.cs')
+        )
+        $text = @{}
+        foreach ($entry in $export.Files) { $text[$entry.path] = & $export.Read $entry }
+        $text.Count | Should -Be 6
+        $text["$api.net10.0.cs"] | Should -Match 'net10\.0 surface'
+        $text['sdk/gadgets/Azure.Gadgets/api/Azure.Gadgets.netstandard2.0.cs'] | Should -Match 'gadgets surface'
+        foreach ($older in 'netstandard2.0', 'net8.0', 'net472') {
+            $text["$api.$older.cs"] | Should -Not -Match 'surface'
+            $text["$api.$older.cs"] | Should -Match ([regex]::Escape("$api.net10.0.cs"))
+        }
+    }
+
+    It 'does not fetch an older framework''s API listing that GitHub listed without a patch' {
+        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { throw "Unexpected fetch of $Path" }
+        $export = Invoke-Export @(
+            (New-ChangedFile 'sdk/widgets/Azure.Widgets/api/Azure.Widgets.net10.0.cs')
+            (New-ChangedFile 'sdk/widgets/Azure.Widgets/api/Azure.Widgets.net8.0.cs' -Status 'added' -Patch $null)
+        )
+        & $export.Read $export.Files[1] | Should -Match 'Azure\.Widgets\.net10\.0\.cs'
+    }
 }
 
 Describe 'Get-PrReReviewHeadContent' {
