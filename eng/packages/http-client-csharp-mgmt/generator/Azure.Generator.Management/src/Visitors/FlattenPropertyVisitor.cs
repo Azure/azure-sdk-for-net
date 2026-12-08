@@ -697,6 +697,7 @@ namespace Azure.Generator.Management.Visitors
             }
             // make the internalized properties internal
             internalProperty.Update(modifiers: internalProperty.Modifiers & ~MethodSignatureModifiers.Public | MethodSignatureModifiers.Internal);
+            ManagementClientGenerator.Instance.OutputLibrary.RegisterFlattenedModel(propertyModel);
         }
 
         private static PropertyWireInformation? ConstructFlattenPropertyWireInfo(PropertyProvider internalProperty, PropertyProvider innerProperty)
@@ -767,6 +768,7 @@ namespace Azure.Generator.Management.Visitors
 
             // make the internalized properties internal
             internalProperty.Update(modifiers: internalProperty.Modifiers & ~MethodSignatureModifiers.Public | MethodSignatureModifiers.Internal);
+            ManagementClientGenerator.Instance.OutputLibrary.RegisterFlattenedModel(modelProvider);
             if (propertyMap.TryGetValue(internalProperty, out var value))
             {
                 value.Add(new(flattenedProperty, internalProperty));
