@@ -42,18 +42,18 @@ namespace Azure.Storage.Blobs.Models
 
         /// <summary> Converts a string to a <see cref="AuthenticationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AuthenticationType?(string value) => value == null ? (AuthenticationType?)null : new AuthenticationType(value);
+        public static implicit operator AuthenticationType?(string value) => (value == null) ? ((AuthenticationType?)null) : new AuthenticationType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AuthenticationType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AuthenticationType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AuthenticationType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

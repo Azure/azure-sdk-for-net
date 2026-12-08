@@ -50,14 +50,14 @@ namespace BasicTypeSpec
         public static implicit operator IntExtensibleEnum(int value) => new IntExtensibleEnum(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is IntExtensibleEnum other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is IntExtensibleEnum other) && this.Equals(other));
 
         /// <inheritdoc/>
-        public bool Equals(IntExtensibleEnum other) => Equals(_value, other._value);
+        public bool Equals(IntExtensibleEnum other) => int.Equals(_value, other._value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value.GetHashCode();
 
         /// <inheritdoc/>

@@ -24,13 +24,13 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TextAuthoringEvalSummary PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomTextSentimentEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomTextSentimentEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCustomTextSentimentEvalSummary(document.RootElement, options);
+                        return CustomTextSentimentEvalSummary.DeserializeCustomTextSentimentEvalSummary(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(CustomTextSentimentEvalSummary)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomTextSentimentEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomTextSentimentEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,11 +51,11 @@ namespace Azure.AI.Language.Text.Authoring
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CustomTextSentimentEvalSummary>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CustomTextSentimentEvalSummary>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CustomTextSentimentEvalSummary IPersistableModel<CustomTextSentimentEvalSummary>.Create(BinaryData data, ModelReaderWriterOptions options) => (CustomTextSentimentEvalSummary)PersistableModelCreateCore(data, options);
+        CustomTextSentimentEvalSummary IPersistableModel<CustomTextSentimentEvalSummary>.Create(BinaryData data, ModelReaderWriterOptions options) => ((CustomTextSentimentEvalSummary)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CustomTextSentimentEvalSummary>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.AI.Language.Text.Authoring
         void IJsonModel<CustomTextSentimentEvalSummary>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,38 +73,38 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomTextSentimentEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomTextSentimentEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CustomTextSentimentEvalSummary)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("customTextSentimentEvaluation"u8);
-            writer.WriteObjectValue(CustomTextSentimentEvaluation, options);
+            writer.WriteObjectValue<TextSentimentEvalSummary>(CustomTextSentimentEvaluation, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CustomTextSentimentEvalSummary IJsonModel<CustomTextSentimentEvalSummary>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (CustomTextSentimentEvalSummary)JsonModelCreateCore(ref reader, options);
+        CustomTextSentimentEvalSummary IJsonModel<CustomTextSentimentEvalSummary>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((CustomTextSentimentEvalSummary)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TextAuthoringEvalSummary JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomTextSentimentEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomTextSentimentEvalSummary>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CustomTextSentimentEvalSummary)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCustomTextSentimentEvalSummary(document.RootElement, options);
+            return CustomTextSentimentEvalSummary.DeserializeCustomTextSentimentEvalSummary(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static CustomTextSentimentEvalSummary DeserializeCustomTextSentimentEvalSummary(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -129,7 +129,7 @@ namespace Azure.AI.Language.Text.Authoring
                     customTextSentimentEvaluation = TextSentimentEvalSummary.DeserializeTextSentimentEvalSummary(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

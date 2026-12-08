@@ -50,18 +50,18 @@ namespace Azure.Security.ConfidentialLedger.Models
 
         /// <summary> Converts a string to a <see cref="ApplicationClaimProtocol"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ApplicationClaimProtocol?(string value) => value == null ? (ApplicationClaimProtocol?)null : new ApplicationClaimProtocol(value);
+        public static implicit operator ApplicationClaimProtocol?(string value) => (value == null) ? ((ApplicationClaimProtocol?)null) : new ApplicationClaimProtocol(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ApplicationClaimProtocol other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ApplicationClaimProtocol other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ApplicationClaimProtocol other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

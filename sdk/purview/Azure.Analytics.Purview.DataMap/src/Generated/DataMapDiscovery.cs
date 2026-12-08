@@ -65,7 +65,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateQueryRequest(content, context);
+                using HttpMessage message = this.CreateQueryRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -96,7 +96,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateQueryRequest(content, context);
+                using HttpMessage message = this.CreateQueryRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -115,8 +115,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Query(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((QueryResult)result, result);
+            Response result = this.Query(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((QueryResult)result), result);
         }
 
         /// <summary> Get data using search. </summary>
@@ -128,8 +128,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await QueryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QueryResult)result, result);
+            Response result = await this.QueryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((QueryResult)result), result);
         }
 
         /// <summary>
@@ -153,7 +153,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSuggestRequest(content, context);
+                using HttpMessage message = this.CreateSuggestRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -184,7 +184,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSuggestRequest(content, context);
+                using HttpMessage message = this.CreateSuggestRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -203,8 +203,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Suggest(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((SuggestResult)result, result);
+            Response result = this.Suggest(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SuggestResult)result), result);
         }
 
         /// <summary> Get search suggestions by query criteria. </summary>
@@ -216,8 +216,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await SuggestAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SuggestResult)result, result);
+            Response result = await this.SuggestAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SuggestResult)result), result);
         }
 
         /// <summary>
@@ -241,7 +241,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAutoCompleteRequest(content, context);
+                using HttpMessage message = this.CreateAutoCompleteRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -272,7 +272,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAutoCompleteRequest(content, context);
+                using HttpMessage message = this.CreateAutoCompleteRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -291,8 +291,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = AutoComplete(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AutoCompleteResult)result, result);
+            Response result = this.AutoComplete(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AutoCompleteResult)result), result);
         }
 
         /// <summary> Get auto complete options. </summary>
@@ -304,8 +304,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await AutoCompleteAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AutoCompleteResult)result, result);
+            Response result = await this.AutoCompleteAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AutoCompleteResult)result), result);
         }
     }
 }

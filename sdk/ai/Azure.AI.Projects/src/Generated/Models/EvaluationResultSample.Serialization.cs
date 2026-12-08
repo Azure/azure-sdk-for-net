@@ -22,13 +22,13 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override InsightSample PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationResultSample>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationResultSample>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeEvaluationResultSample(document.RootElement, options);
+                        return EvaluationResultSample.DeserializeEvaluationResultSample(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(EvaluationResultSample)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationResultSample>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationResultSample>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -49,11 +49,11 @@ namespace Azure.AI.Projects.Evaluation
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<EvaluationResultSample>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<EvaluationResultSample>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EvaluationResultSample IPersistableModel<EvaluationResultSample>.Create(BinaryData data, ModelReaderWriterOptions options) => (EvaluationResultSample)PersistableModelCreateCore(data, options);
+        EvaluationResultSample IPersistableModel<EvaluationResultSample>.Create(BinaryData data, ModelReaderWriterOptions options) => ((EvaluationResultSample)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<EvaluationResultSample>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Evaluation
         void IJsonModel<EvaluationResultSample>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -71,38 +71,38 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationResultSample>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationResultSample>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(EvaluationResultSample)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("evaluationResult"u8);
-            writer.WriteObjectValue(EvaluationResult, options);
+            writer.WriteObjectValue<EvalResult>(EvaluationResult, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        EvaluationResultSample IJsonModel<EvaluationResultSample>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (EvaluationResultSample)JsonModelCreateCore(ref reader, options);
+        EvaluationResultSample IJsonModel<EvaluationResultSample>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((EvaluationResultSample)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override InsightSample JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<EvaluationResultSample>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<EvaluationResultSample>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(EvaluationResultSample)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeEvaluationResultSample(document.RootElement, options);
+            return EvaluationResultSample.DeserializeEvaluationResultSample(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static EvaluationResultSample DeserializeEvaluationResultSample(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -129,7 +129,7 @@ namespace Azure.AI.Projects.Evaluation
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -146,7 +146,7 @@ namespace Azure.AI.Projects.Evaluation
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -163,7 +163,7 @@ namespace Azure.AI.Projects.Evaluation
                     evaluationResult = EvalResult.DeserializeEvalResult(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -171,8 +171,8 @@ namespace Azure.AI.Projects.Evaluation
             return new EvaluationResultSample(
                 id,
                 @type,
-                features ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                correlationInfo ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                (features ?? new ChangeTrackingDictionary<string, BinaryData>()),
+                (correlationInfo ?? new ChangeTrackingDictionary<string, BinaryData>()),
                 additionalBinaryDataProperties,
                 evaluationResult);
         }

@@ -21,7 +21,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
 
         public static string ToString(DateTime value, string format) => value.Kind switch
         {
-            DateTimeKind.Utc => ToString((DateTimeOffset)value, format),
+            DateTimeKind.Utc => TypeFormatters.ToString(((DateTimeOffset)value), format),
             _ => throw new NotSupportedException($"DateTime {value} has a Kind of {value.Kind}. Generated clients require it to be UTC. You can call DateTime.SpecifyKind to change Kind property value to DateTimeKind.Utc.")
         };
 
@@ -43,36 +43,36 @@ namespace Azure.Messaging.EventGrid.SystemEvents
 
         public static string ToString(byte[] value, string format) => format switch
         {
-            "U" => ToBase64UrlString(value),
+            "U" => TypeFormatters.ToBase64UrlString(value),
             "D" => Convert.ToBase64String(value),
             _ => throw new ArgumentException($"Format is not supported: '{format}'", nameof(format))
         };
 
         public static string ToBase64UrlString(byte[] value)
         {
-            int numWholeOrPartialInputBlocks = checked (value.Length + 2) / 3;
+            int numWholeOrPartialInputBlocks = (checked (value.Length + 2) / 3);
             int size = checked (numWholeOrPartialInputBlocks * 4);
             char[] output = new char[size];
 
             int numBase64Chars = Convert.ToBase64CharArray(value, 0, value.Length, output, 0);
 
             int i = 0;
-            for (; i < numBase64Chars; i++)
+            for (; (i < numBase64Chars); i++)
             {
                 char ch = output[i];
-                if (ch == '+')
+                if ((ch == '+'))
                 {
                     output[i] = '-';
                 }
                 else
                 {
-                    if (ch == '/')
+                    if ((ch == '/'))
                     {
                         output[i] = '_';
                     }
                     else
                     {
-                        if (ch == '=')
+                        if ((ch == '='))
                         {
                             break;
                         }
@@ -94,16 +94,16 @@ namespace Azure.Messaging.EventGrid.SystemEvents
             };
             char[] output = new char[(value.Length + paddingCharsToAdd)];
             int i = 0;
-            for (; i < value.Length; i++)
+            for (; (i < value.Length); i++)
             {
                 char ch = value[i];
-                if (ch == '-')
+                if ((ch == '-'))
                 {
                     output[i] = '+';
                 }
                 else
                 {
-                    if (ch == '_')
+                    if ((ch == '_'))
                     {
                         output[i] = '/';
                     }
@@ -114,7 +114,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
             }
 
-            for (; i < output.Length; i++)
+            for (; (i < output.Length); i++)
             {
                 output[i] = '=';
             }
@@ -155,27 +155,27 @@ namespace Azure.Messaging.EventGrid.SystemEvents
 
         public static string ConvertToString(object value, SerializationFormat format = SerializationFormat.Default)
         {
-            string formatSpecifier = ToFormatSpecifier(format);
+            string formatSpecifier = TypeFormatters.ToFormatSpecifier(format);
 
             return value switch
             {
                 null => "null",
                 string s => s,
-                bool b => ToString(b),
-                int  or  float  or  double  or  long  or  decimal => ((IFormattable)value).ToString(DefaultNumberFormat, CultureInfo.InvariantCulture),
-                byte[] b0 when formatSpecifier != null => ToString(b0, formatSpecifier),
+                bool b => TypeFormatters.ToString(b),
+                (int  or  (float  or  (double  or  (long  or  decimal)))) => ((IFormattable)value).ToString(DefaultNumberFormat, CultureInfo.InvariantCulture),
+                byte[] b0 when (formatSpecifier != null) => TypeFormatters.ToString(b0, formatSpecifier),
                 IEnumerable<string> s0 => string.Join(",", s0),
-                DateTimeOffset dateTime when formatSpecifier != null => ToString(dateTime, formatSpecifier),
-                TimeSpan timeSpan when format == SerializationFormat.Duration_Seconds => Convert.ToInt32(Math.Round(timeSpan.TotalSeconds)).ToString(CultureInfo.InvariantCulture),
-                TimeSpan timeSpan0 when format == SerializationFormat.Duration_Seconds_Int64 => Convert.ToInt64(Math.Round(timeSpan0.TotalSeconds)).ToString(CultureInfo.InvariantCulture),
-                TimeSpan timeSpan1 when format == SerializationFormat.Duration_Seconds_Float || format == SerializationFormat.Duration_Seconds_Double => timeSpan1.TotalSeconds.ToString(CultureInfo.InvariantCulture),
-                TimeSpan timeSpan2 when format == SerializationFormat.Duration_Milliseconds => Convert.ToInt32(Math.Round(timeSpan2.TotalMilliseconds)).ToString(CultureInfo.InvariantCulture),
-                TimeSpan timeSpan3 when format == SerializationFormat.Duration_Milliseconds_Int64 => Convert.ToInt64(Math.Round(timeSpan3.TotalMilliseconds)).ToString(CultureInfo.InvariantCulture),
-                TimeSpan timeSpan4 when format == SerializationFormat.Duration_Milliseconds_Float || format == SerializationFormat.Duration_Milliseconds_Double => timeSpan4.TotalMilliseconds.ToString(CultureInfo.InvariantCulture),
-                TimeSpan timeSpan5 when formatSpecifier != null => ToString(timeSpan5, formatSpecifier),
+                DateTimeOffset dateTime when (formatSpecifier != null) => TypeFormatters.ToString(dateTime, formatSpecifier),
+                TimeSpan timeSpan when (format == SerializationFormat.Duration_Seconds) => Convert.ToInt32(Math.Round(timeSpan.TotalSeconds)).ToString(CultureInfo.InvariantCulture),
+                TimeSpan timeSpan0 when (format == SerializationFormat.Duration_Seconds_Int64) => Convert.ToInt64(Math.Round(timeSpan0.TotalSeconds)).ToString(CultureInfo.InvariantCulture),
+                TimeSpan timeSpan1 when ((format == SerializationFormat.Duration_Seconds_Float) || (format == SerializationFormat.Duration_Seconds_Double)) => timeSpan1.TotalSeconds.ToString(CultureInfo.InvariantCulture),
+                TimeSpan timeSpan2 when (format == SerializationFormat.Duration_Milliseconds) => Convert.ToInt32(Math.Round(timeSpan2.TotalMilliseconds)).ToString(CultureInfo.InvariantCulture),
+                TimeSpan timeSpan3 when (format == SerializationFormat.Duration_Milliseconds_Int64) => Convert.ToInt64(Math.Round(timeSpan3.TotalMilliseconds)).ToString(CultureInfo.InvariantCulture),
+                TimeSpan timeSpan4 when ((format == SerializationFormat.Duration_Milliseconds_Float) || (format == SerializationFormat.Duration_Milliseconds_Double)) => timeSpan4.TotalMilliseconds.ToString(CultureInfo.InvariantCulture),
+                TimeSpan timeSpan5 when (formatSpecifier != null) => TypeFormatters.ToString(timeSpan5, formatSpecifier),
                 TimeSpan timeSpan6 => XmlConvert.ToString(timeSpan6),
                 Guid guid => guid.ToString(),
-                BinaryData binaryData => ConvertToString(binaryData.ToArray(), format),
+                BinaryData binaryData => TypeFormatters.ConvertToString(binaryData.ToArray(), format),
                 _ => value.ToString()
             };
         }

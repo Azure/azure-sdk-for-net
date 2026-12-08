@@ -8,14 +8,14 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class UnknownVoiceAgentTurnDetectionConfiguration : VoiceAgentTurnDetectionConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="UnknownVoiceAgentTurnDetectionConfiguration"/>. </summary>
         /// <param name="type"> The turn-detection strategy. </param>
         /// <param name="autoTruncate"> Whether the input audio buffer is truncated automatically when speech stops. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownVoiceAgentTurnDetectionConfiguration(VoiceAgentTurnDetectionType @type, bool? autoTruncate, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", autoTruncate, additionalBinaryDataProperties)
+        internal UnknownVoiceAgentTurnDetectionConfiguration(VoiceAgentTurnDetectionType @type, bool? autoTruncate, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type != default) ? @type : "unknown", autoTruncate, additionalBinaryDataProperties)
         {
         }
     }

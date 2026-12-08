@@ -8,13 +8,13 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class UnknownAgentHarness : AgentHarness
     {
         /// <summary> Initializes a new instance of <see cref="UnknownAgentHarness"/>. </summary>
         /// <param name="type"> The type of managed harness. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownAgentHarness(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type ?? "unknown", additionalBinaryDataProperties)
+        internal UnknownAgentHarness(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type ?? "unknown"), additionalBinaryDataProperties)
         {
         }
     }

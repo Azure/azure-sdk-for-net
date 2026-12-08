@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Health.Deidentification
 {
     /// <summary> Extension methods to add <see cref="DeidentificationClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class DeidentificationClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="DeidentificationClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

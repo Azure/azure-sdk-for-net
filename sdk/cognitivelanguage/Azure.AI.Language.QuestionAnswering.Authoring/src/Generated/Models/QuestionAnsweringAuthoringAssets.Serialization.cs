@@ -19,13 +19,13 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual QuestionAnsweringAuthoringAssets PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QuestionAnsweringAuthoringAssets>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<QuestionAnsweringAuthoringAssets>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeQuestionAnsweringAuthoringAssets(document.RootElement, options);
+                        return QuestionAnsweringAuthoringAssets.DeserializeQuestionAnsweringAuthoringAssets(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(QuestionAnsweringAuthoringAssets)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QuestionAnsweringAuthoringAssets>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<QuestionAnsweringAuthoringAssets>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<QuestionAnsweringAuthoringAssets>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<QuestionAnsweringAuthoringAssets>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        QuestionAnsweringAuthoringAssets IPersistableModel<QuestionAnsweringAuthoringAssets>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        QuestionAnsweringAuthoringAssets IPersistableModel<QuestionAnsweringAuthoringAssets>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<QuestionAnsweringAuthoringAssets>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         void IJsonModel<QuestionAnsweringAuthoringAssets>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QuestionAnsweringAuthoringAssets>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<QuestionAnsweringAuthoringAssets>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(QuestionAnsweringAuthoringAssets)} does not support writing '{format}' format.");
             }
@@ -79,7 +79,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 writer.WriteStartArray();
                 foreach (WordAlterations item in Synonyms)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<WordAlterations>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -89,11 +89,11 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 writer.WriteStartArray();
                 foreach (ImportQnaRecord item in Qnas)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ImportQnaRecord>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -112,26 +112,26 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        QuestionAnsweringAuthoringAssets IJsonModel<QuestionAnsweringAuthoringAssets>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        QuestionAnsweringAuthoringAssets IJsonModel<QuestionAnsweringAuthoringAssets>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual QuestionAnsweringAuthoringAssets JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QuestionAnsweringAuthoringAssets>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<QuestionAnsweringAuthoringAssets>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(QuestionAnsweringAuthoringAssets)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeQuestionAnsweringAuthoringAssets(document.RootElement, options);
+            return QuestionAnsweringAuthoringAssets.DeserializeQuestionAnsweringAuthoringAssets(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static QuestionAnsweringAuthoringAssets DeserializeQuestionAnsweringAuthoringAssets(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -142,7 +142,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 if (prop.NameEquals("synonyms"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -156,7 +156,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                 }
                 if (prop.NameEquals("qnas"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -168,12 +168,12 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     qnas = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new QuestionAnsweringAuthoringAssets(synonyms ?? new ChangeTrackingList<WordAlterations>(), qnas ?? new ChangeTrackingList<ImportQnaRecord>(), additionalBinaryDataProperties);
+            return new QuestionAnsweringAuthoringAssets((synonyms ?? new ChangeTrackingList<WordAlterations>()), (qnas ?? new ChangeTrackingList<ImportQnaRecord>()), additionalBinaryDataProperties);
         }
     }
 }

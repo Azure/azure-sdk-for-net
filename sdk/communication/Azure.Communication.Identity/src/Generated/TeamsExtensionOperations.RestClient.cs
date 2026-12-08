@@ -27,7 +27,7 @@ namespace Azure.Communication.Identity
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/access/teamsExtension/:exchangeAccessToken", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -49,7 +49,7 @@ namespace Azure.Communication.Identity
             uri.AppendPath(tenantId, true);
             uri.AppendPath("/assignments/", false);
             uri.AppendPath(objectId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -69,7 +69,7 @@ namespace Azure.Communication.Identity
             uri.AppendPath(tenantId, true);
             uri.AppendPath("/assignments/", false);
             uri.AppendPath(objectId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -91,7 +91,7 @@ namespace Azure.Communication.Identity
             uri.AppendPath(tenantId, true);
             uri.AppendPath("/assignments/", false);
             uri.AppendPath(objectId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

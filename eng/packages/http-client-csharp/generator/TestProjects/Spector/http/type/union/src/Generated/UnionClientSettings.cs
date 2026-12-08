@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace _Type.Union
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class UnionClientSettings : ClientSettings
     {
         public Uri Endpoint

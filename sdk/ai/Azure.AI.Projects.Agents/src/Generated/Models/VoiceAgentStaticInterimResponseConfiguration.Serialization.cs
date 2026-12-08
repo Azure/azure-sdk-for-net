@@ -16,13 +16,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VoiceAgentInterimResponseConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeVoiceAgentStaticInterimResponseConfiguration(document.RootElement, options);
+                        return VoiceAgentStaticInterimResponseConfiguration.DeserializeVoiceAgentStaticInterimResponseConfiguration(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(VoiceAgentStaticInterimResponseConfiguration)} does not support reading '{options.Format}' format.");
@@ -32,7 +32,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -43,11 +43,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentStaticInterimResponseConfiguration IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => (VoiceAgentStaticInterimResponseConfiguration)PersistableModelCreateCore(data, options);
+        VoiceAgentStaticInterimResponseConfiguration IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => ((VoiceAgentStaticInterimResponseConfiguration)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -57,7 +57,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<VoiceAgentStaticInterimResponseConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -65,8 +65,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentStaticInterimResponseConfiguration)} does not support writing '{format}' format.");
             }
@@ -77,7 +77,7 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (string item in Texts)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -90,26 +90,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentStaticInterimResponseConfiguration IJsonModel<VoiceAgentStaticInterimResponseConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (VoiceAgentStaticInterimResponseConfiguration)JsonModelCreateCore(ref reader, options);
+        VoiceAgentStaticInterimResponseConfiguration IJsonModel<VoiceAgentStaticInterimResponseConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((VoiceAgentStaticInterimResponseConfiguration)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VoiceAgentInterimResponseConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentStaticInterimResponseConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentStaticInterimResponseConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeVoiceAgentStaticInterimResponseConfiguration(document.RootElement, options);
+            return VoiceAgentStaticInterimResponseConfiguration.DeserializeVoiceAgentStaticInterimResponseConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static VoiceAgentStaticInterimResponseConfiguration DeserializeVoiceAgentStaticInterimResponseConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -127,7 +127,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("triggers"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -141,7 +141,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("latency_threshold_ms"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -150,14 +150,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("texts"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -169,12 +169,12 @@ namespace Azure.AI.Projects.Agents
                     texts = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VoiceAgentStaticInterimResponseConfiguration(@type, triggers ?? new ChangeTrackingList<VoiceAgentInterimResponseTrigger>(), latencyThreshold, additionalBinaryDataProperties, texts ?? new ChangeTrackingList<string>());
+            return new VoiceAgentStaticInterimResponseConfiguration(@type, (triggers ?? new ChangeTrackingList<VoiceAgentInterimResponseTrigger>()), latencyThreshold, additionalBinaryDataProperties, (texts ?? new ChangeTrackingList<string>()));
         }
     }
 }

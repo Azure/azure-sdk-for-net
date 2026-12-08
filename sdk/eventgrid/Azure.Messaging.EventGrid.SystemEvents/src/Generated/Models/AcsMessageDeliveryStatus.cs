@@ -71,18 +71,18 @@ namespace Azure.Messaging.EventGrid.SystemEvents
 
         /// <summary> Converts a string to a <see cref="AcsMessageDeliveryStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AcsMessageDeliveryStatus?(string value) => value == null ? (AcsMessageDeliveryStatus?)null : new AcsMessageDeliveryStatus(value);
+        public static implicit operator AcsMessageDeliveryStatus?(string value) => (value == null) ? ((AcsMessageDeliveryStatus?)null) : new AcsMessageDeliveryStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AcsMessageDeliveryStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AcsMessageDeliveryStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AcsMessageDeliveryStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

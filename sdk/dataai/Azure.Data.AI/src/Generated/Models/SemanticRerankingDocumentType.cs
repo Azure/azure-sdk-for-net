@@ -51,18 +51,18 @@ namespace Azure.Data.AI
 
         /// <summary> Converts a string to a <see cref="SemanticRerankingDocumentType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SemanticRerankingDocumentType?(string value) => value == null ? (SemanticRerankingDocumentType?)null : new SemanticRerankingDocumentType(value);
+        public static implicit operator SemanticRerankingDocumentType?(string value) => (value == null) ? ((SemanticRerankingDocumentType?)null) : new SemanticRerankingDocumentType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SemanticRerankingDocumentType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is SemanticRerankingDocumentType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(SemanticRerankingDocumentType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

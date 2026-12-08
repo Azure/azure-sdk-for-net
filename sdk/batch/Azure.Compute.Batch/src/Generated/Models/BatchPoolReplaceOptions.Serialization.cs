@@ -25,13 +25,13 @@ namespace Azure.Compute.Batch
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BatchPoolReplaceOptions PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchPoolReplaceOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BatchPoolReplaceOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeBatchPoolReplaceOptions(document.RootElement, options);
+                        return BatchPoolReplaceOptions.DeserializeBatchPoolReplaceOptions(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(BatchPoolReplaceOptions)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Compute.Batch
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchPoolReplaceOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BatchPoolReplaceOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.Compute.Batch
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BatchPoolReplaceOptions>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BatchPoolReplaceOptions>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BatchPoolReplaceOptions IPersistableModel<BatchPoolReplaceOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        BatchPoolReplaceOptions IPersistableModel<BatchPoolReplaceOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<BatchPoolReplaceOptions>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -64,7 +64,7 @@ namespace Azure.Compute.Batch
         /// <param name="batchPoolReplaceOptions"> The <see cref="BatchPoolReplaceOptions"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(BatchPoolReplaceOptions batchPoolReplaceOptions)
         {
-            if (batchPoolReplaceOptions == null)
+            if ((batchPoolReplaceOptions == null))
             {
                 return null;
             }
@@ -76,7 +76,7 @@ namespace Azure.Compute.Batch
         void IJsonModel<BatchPoolReplaceOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -84,31 +84,31 @@ namespace Azure.Compute.Batch
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchPoolReplaceOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<BatchPoolReplaceOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(BatchPoolReplaceOptions)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(StartTask))
             {
                 writer.WritePropertyName("startTask"u8);
-                writer.WriteObjectValue(StartTask, options);
+                writer.WriteObjectValue<BatchStartTask>(StartTask, options);
             }
             writer.WritePropertyName("applicationPackageReferences"u8);
             writer.WriteStartArray();
             foreach (BatchApplicationPackageReference item in ApplicationPackageReferences)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<BatchApplicationPackageReference>(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("metadata"u8);
             writer.WriteStartArray();
             foreach (BatchMetadataItem item in Metadata)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<BatchMetadataItem>(item, options);
             }
             writer.WriteEndArray();
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -127,26 +127,26 @@ namespace Azure.Compute.Batch
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BatchPoolReplaceOptions IJsonModel<BatchPoolReplaceOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        BatchPoolReplaceOptions IJsonModel<BatchPoolReplaceOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BatchPoolReplaceOptions JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchPoolReplaceOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<BatchPoolReplaceOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(BatchPoolReplaceOptions)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeBatchPoolReplaceOptions(document.RootElement, options);
+            return BatchPoolReplaceOptions.DeserializeBatchPoolReplaceOptions(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static BatchPoolReplaceOptions DeserializeBatchPoolReplaceOptions(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -158,7 +158,7 @@ namespace Azure.Compute.Batch
             {
                 if (prop.NameEquals("startTask"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -185,12 +185,12 @@ namespace Azure.Compute.Batch
                     metadata = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BatchPoolReplaceOptions(startTask, applicationPackageReferences ?? new ChangeTrackingList<BatchApplicationPackageReference>(), metadata ?? new ChangeTrackingList<BatchMetadataItem>(), additionalBinaryDataProperties);
+            return new BatchPoolReplaceOptions(startTask, (applicationPackageReferences ?? new ChangeTrackingList<BatchApplicationPackageReference>()), (metadata ?? new ChangeTrackingList<BatchMetadataItem>()), additionalBinaryDataProperties);
         }
     }
 }

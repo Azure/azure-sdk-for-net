@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Azure.SpecialHeaders.XmsClientRequestId
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class XmsClientRequestIdClientHostExtensions
     {
         public static IClientBuilder AddXmsClientRequestIdClient(this IHostApplicationBuilder host, string sectionName) => throw null;

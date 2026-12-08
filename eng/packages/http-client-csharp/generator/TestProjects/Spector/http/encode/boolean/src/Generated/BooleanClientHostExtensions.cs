@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Encode.Boolean
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class BooleanClientHostExtensions
     {
         public static IClientBuilder AddBooleanClient(this IHostApplicationBuilder host, string sectionName) => throw null;

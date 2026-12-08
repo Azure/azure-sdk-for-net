@@ -28,8 +28,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization._IndividuallyPar
 
         public NestedWithParamAliasClient(Uri endpoint, string blobName, IndividuallyParentClientOptions options) : this(null, endpoint, blobName, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public NestedWithParamAliasClient(NestedWithParamAliasClientSettings settings) : this(null, settings?.Endpoint, settings?.BlobName, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public NestedWithParamAliasClient(NestedWithParamAliasClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.BlobName, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.ContentUnderstanding
 {
     /// <summary> Extension methods to add <see cref="ContentUnderstandingClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ContentUnderstandingClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="ContentUnderstandingClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

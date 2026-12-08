@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Specs.Azure.Core.ApiVersionOverride
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ApiVersionOverrideClientSettings : ClientSettings
     {
         public Uri Endpoint

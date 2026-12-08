@@ -9,8 +9,8 @@ using System.ClientModel.Primitives;
 
 namespace Specs.Azure.Core.Lro.Standard
 {
-    [ModelReaderWriterBuildable(typeof(ExportedUser))]
-    [ModelReaderWriterBuildable(typeof(User))]
+    [ModelReaderWriterBuildableAttribute(typeof(ExportedUser))]
+    [ModelReaderWriterBuildableAttribute(typeof(User))]
     public partial class SpecsAzureCoreLroStandardContext : ModelReaderWriterContext
     {
     }

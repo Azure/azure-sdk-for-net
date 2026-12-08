@@ -30,7 +30,7 @@ namespace Azure.Analytics.OnlineExperimentation
             uri.Reset(_endpoint);
             uri.AppendPath("/experiment-metrics/", false);
             uri.AppendPath(experimentMetricId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -38,7 +38,7 @@ namespace Azure.Analytics.OnlineExperimentation
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -52,7 +52,7 @@ namespace Azure.Analytics.OnlineExperimentation
             uri.Reset(_endpoint);
             uri.AppendPath("/experiment-metrics/", false);
             uri.AppendPath(experimentMetricId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -61,7 +61,7 @@ namespace Azure.Analytics.OnlineExperimentation
             request.Uri = uri;
             request.Method = RequestMethod.Patch;
             request.Headers.SetValue("Content-Type", "application/merge-patch+json");
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -75,7 +75,7 @@ namespace Azure.Analytics.OnlineExperimentation
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/experiment-metrics:validate", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -95,7 +95,7 @@ namespace Azure.Analytics.OnlineExperimentation
             uri.Reset(_endpoint);
             uri.AppendPath("/experiment-metrics/", false);
             uri.AppendPath(experimentMetricId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -103,7 +103,7 @@ namespace Azure.Analytics.OnlineExperimentation
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
@@ -115,19 +115,19 @@ namespace Azure.Analytics.OnlineExperimentation
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/experiment-metrics", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxCount != null)
+            if ((maxCount != null))
             {
                 uri.AppendQuery("top", TypeFormatters.ConvertToString(maxCount), true);
             }
-            if (skip != null)
+            if ((skip != null))
             {
                 uri.AppendQuery("skip", TypeFormatters.ConvertToString(skip), true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
@@ -150,11 +150,11 @@ namespace Azure.Analytics.OnlineExperimentation
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.UpdateQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize));
             }

@@ -56,18 +56,18 @@ namespace Azure.Messaging.WebPubSub.Chat
 
         /// <summary> Converts a string to a <see cref="ChatTopicState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ChatTopicState?(string value) => value == null ? (ChatTopicState?)null : new ChatTopicState(value);
+        public static implicit operator ChatTopicState?(string value) => (value == null) ? ((ChatTopicState?)null) : new ChatTopicState(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ChatTopicState other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ChatTopicState other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ChatTopicState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

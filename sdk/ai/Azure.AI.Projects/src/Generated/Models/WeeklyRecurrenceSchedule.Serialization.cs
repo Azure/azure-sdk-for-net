@@ -21,13 +21,13 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override RecurrenceSchedule PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WeeklyRecurrenceSchedule>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<WeeklyRecurrenceSchedule>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeWeeklyRecurrenceSchedule(document.RootElement, options);
+                        return WeeklyRecurrenceSchedule.DeserializeWeeklyRecurrenceSchedule(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(WeeklyRecurrenceSchedule)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WeeklyRecurrenceSchedule>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<WeeklyRecurrenceSchedule>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Projects.Evaluation
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<WeeklyRecurrenceSchedule>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<WeeklyRecurrenceSchedule>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WeeklyRecurrenceSchedule IPersistableModel<WeeklyRecurrenceSchedule>.Create(BinaryData data, ModelReaderWriterOptions options) => (WeeklyRecurrenceSchedule)PersistableModelCreateCore(data, options);
+        WeeklyRecurrenceSchedule IPersistableModel<WeeklyRecurrenceSchedule>.Create(BinaryData data, ModelReaderWriterOptions options) => ((WeeklyRecurrenceSchedule)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<WeeklyRecurrenceSchedule>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,25 +62,25 @@ namespace Azure.AI.Projects.Evaluation
         void IJsonModel<WeeklyRecurrenceSchedule>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WeeklyRecurrenceSchedule IJsonModel<WeeklyRecurrenceSchedule>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (WeeklyRecurrenceSchedule)JsonModelCreateCore(ref reader, options);
+        WeeklyRecurrenceSchedule IJsonModel<WeeklyRecurrenceSchedule>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((WeeklyRecurrenceSchedule)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override RecurrenceSchedule JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WeeklyRecurrenceSchedule>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<WeeklyRecurrenceSchedule>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(WeeklyRecurrenceSchedule)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeWeeklyRecurrenceSchedule(document.RootElement, options);
+            return WeeklyRecurrenceSchedule.DeserializeWeeklyRecurrenceSchedule(document.RootElement, options);
         }
     }
 }

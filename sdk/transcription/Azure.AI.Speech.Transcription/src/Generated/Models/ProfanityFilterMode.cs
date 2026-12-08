@@ -58,18 +58,18 @@ namespace Azure.AI.Speech.Transcription
 
         /// <summary> Converts a string to a <see cref="ProfanityFilterMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProfanityFilterMode?(string value) => value == null ? (ProfanityFilterMode?)null : new ProfanityFilterMode(value);
+        public static implicit operator ProfanityFilterMode?(string value) => (value == null) ? ((ProfanityFilterMode?)null) : new ProfanityFilterMode(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ProfanityFilterMode other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ProfanityFilterMode other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ProfanityFilterMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

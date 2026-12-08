@@ -12,7 +12,7 @@ namespace Azure.AI.Projects.Evaluation
     /// Base model for Trigger of the schedule.
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CronTrigger"/>, <see cref="OneTimeTrigger"/>, and <see cref="RecurrenceTrigger"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class ScheduleTrigger
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

@@ -13,21 +13,21 @@ namespace BasicTypeSpec
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(DataFactoryElementModel))]
-    [ModelReaderWriterBuildable(typeof(FriendModel))]
-    [ModelReaderWriterBuildable(typeof(ModelWithRequiredNullableProperties))]
-    [ModelReaderWriterBuildable(typeof(Plant))]
-    [ModelReaderWriterBuildable(typeof(RenamedModel))]
-    [ModelReaderWriterBuildable(typeof(ResourceIdentifierModel))]
-    [ModelReaderWriterBuildable(typeof(ReturnsAnonymousModelResult))]
-    [ModelReaderWriterBuildable(typeof(RoundTripModel))]
-    [ModelReaderWriterBuildable(typeof(StreamingItem))]
-    [ModelReaderWriterBuildable(typeof(ThingModel))]
-    [ModelReaderWriterBuildable(typeof(Tree))]
-    [ModelReaderWriterBuildable(typeof(XmlAdvancedModel))]
-    [ModelReaderWriterBuildable(typeof(XmlItem))]
-    [ModelReaderWriterBuildable(typeof(XmlModelWithNamespace))]
-    [ModelReaderWriterBuildable(typeof(XmlNestedModel))]
+    [ModelReaderWriterBuildableAttribute(typeof(DataFactoryElementModel))]
+    [ModelReaderWriterBuildableAttribute(typeof(FriendModel))]
+    [ModelReaderWriterBuildableAttribute(typeof(ModelWithRequiredNullableProperties))]
+    [ModelReaderWriterBuildableAttribute(typeof(Plant))]
+    [ModelReaderWriterBuildableAttribute(typeof(RenamedModel))]
+    [ModelReaderWriterBuildableAttribute(typeof(ResourceIdentifierModel))]
+    [ModelReaderWriterBuildableAttribute(typeof(ReturnsAnonymousModelResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(RoundTripModel))]
+    [ModelReaderWriterBuildableAttribute(typeof(StreamingItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(ThingModel))]
+    [ModelReaderWriterBuildableAttribute(typeof(Tree))]
+    [ModelReaderWriterBuildableAttribute(typeof(XmlAdvancedModel))]
+    [ModelReaderWriterBuildableAttribute(typeof(XmlItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(XmlModelWithNamespace))]
+    [ModelReaderWriterBuildableAttribute(typeof(XmlNestedModel))]
     public partial class BasicTypeSpecContext : ModelReaderWriterContext
     {
     }

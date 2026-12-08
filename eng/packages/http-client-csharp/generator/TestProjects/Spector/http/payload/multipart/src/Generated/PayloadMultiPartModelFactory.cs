@@ -16,51 +16,51 @@ namespace Payload.MultiPart
 {
     public static partial class PayloadMultiPartModelFactory
     {
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static MultiPartContent MultiPartContent(string id = default, FileBinaryContent profileImage = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static MultiPartRequestWithWireName MultiPartRequestWithWireName(string identifier = default, FileBinaryContent image = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static MultiPartOptionalContent MultiPartOptionalContent(string id = default, FileBinaryContent profileImage = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static ComplexPartsContent ComplexPartsContent(string id = default, Address address = default, FileBinaryContent profileImage = default, IEnumerable<FileBinaryContent> pictures = default) => throw null;
 
         public static Address Address(string city = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static JsonPartContent JsonPartContent(Address address = default, FileBinaryContent profileImage = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static BinaryArrayPartsContent BinaryArrayPartsContent(string id = default, IEnumerable<FileBinaryContent> pictures = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static MultiBinaryPartsContent MultiBinaryPartsContent(FileBinaryContent profileImage = default, FileBinaryContent picture = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static AnonymousModelContent AnonymousModelContent(FileBinaryContent profileImage = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static ComplexHttpPartsModelContent ComplexHttpPartsModelContent(string id = default, Address address = default, FileBinaryContent profileImage = default, IEnumerable<Address> previousAddresses = default, IEnumerable<FileBinaryContent> pictures = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static UploadFileSpecificContentTypeContent UploadFileSpecificContentTypeContent(FileBinaryContent @file = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static UploadFileRequiredFilenameContent UploadFileRequiredFilenameContent(FileBinaryContent @file = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static UploadFileArrayContent UploadFileArrayContent(IEnumerable<FileBinaryContent> files = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static FileWithHttpPartSpecificContentTypeContent FileWithHttpPartSpecificContentTypeContent(FileBinaryContent profileImage = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static FileWithHttpPartRequiredContentTypeContent FileWithHttpPartRequiredContentTypeContent(FileBinaryContent profileImage = default) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static FileWithHttpPartOptionalContentTypeContent FileWithHttpPartOptionalContentTypeContent(FileBinaryContent profileImage = default) => throw null;
 
         public static FloatContent FloatContent(double temperature = default) => throw null;

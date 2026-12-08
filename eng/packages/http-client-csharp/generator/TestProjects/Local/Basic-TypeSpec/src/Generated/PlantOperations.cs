@@ -58,7 +58,7 @@ namespace BasicTypeSpec
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTreeRequest(context);
+                using HttpMessage message = this.CreateGetTreeRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -85,7 +85,7 @@ namespace BasicTypeSpec
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTreeRequest(context);
+                using HttpMessage message = this.CreateGetTreeRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -100,8 +100,8 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<Tree> GetTree(CancellationToken cancellationToken = default)
         {
-            Response result = GetTree(cancellationToken.ToRequestContext());
-            return Response.FromValue((Tree)result, result);
+            Response result = this.GetTree(cancellationToken.ToRequestContext());
+            return Response.FromValue(((Tree)result), result);
         }
 
         /// <summary> Get a tree as a plant. </summary>
@@ -109,8 +109,8 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<Tree>> GetTreeAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetTreeAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((Tree)result, result);
+            Response result = await this.GetTreeAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((Tree)result), result);
         }
 
         /// <summary>
@@ -130,7 +130,7 @@ namespace BasicTypeSpec
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTreeAsJsonRequest(context);
+                using HttpMessage message = this.CreateGetTreeAsJsonRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -157,7 +157,7 @@ namespace BasicTypeSpec
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTreeAsJsonRequest(context);
+                using HttpMessage message = this.CreateGetTreeAsJsonRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -172,8 +172,8 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<Tree> GetTreeAsJson(CancellationToken cancellationToken = default)
         {
-            Response result = GetTreeAsJson(cancellationToken.ToRequestContext());
-            return Response.FromValue((Tree)result, result);
+            Response result = this.GetTreeAsJson(cancellationToken.ToRequestContext());
+            return Response.FromValue(((Tree)result), result);
         }
 
         /// <summary> Get a tree as a plant. </summary>
@@ -181,8 +181,8 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<Tree>> GetTreeAsJsonAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetTreeAsJsonAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((Tree)result, result);
+            Response result = await this.GetTreeAsJsonAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((Tree)result), result);
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace BasicTypeSpec
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateTreeRequest(content, context);
+                using HttpMessage message = this.CreateUpdateTreeRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -237,7 +237,7 @@ namespace BasicTypeSpec
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateTreeRequest(content, context);
+                using HttpMessage message = this.CreateUpdateTreeRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -257,8 +257,8 @@ namespace BasicTypeSpec
             Argument.AssertNotNull(tree, nameof(tree));
 
             using RequestContent content = tree.ToRequestContent("X");
-            Response result = UpdateTree(content, cancellationToken.ToRequestContext());
-            return Response.FromValue((Tree)result, result);
+            Response result = this.UpdateTree(content, cancellationToken.ToRequestContext());
+            return Response.FromValue(((Tree)result), result);
         }
 
         /// <summary> Update a tree as a plant. </summary>
@@ -271,8 +271,8 @@ namespace BasicTypeSpec
             Argument.AssertNotNull(tree, nameof(tree));
 
             using RequestContent content = tree.ToRequestContent("X");
-            Response result = await UpdateTreeAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((Tree)result, result);
+            Response result = await this.UpdateTreeAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((Tree)result), result);
         }
 
         /// <summary>
@@ -296,7 +296,7 @@ namespace BasicTypeSpec
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateTreeAsJsonRequest(content, context);
+                using HttpMessage message = this.CreateUpdateTreeAsJsonRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -327,7 +327,7 @@ namespace BasicTypeSpec
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateTreeAsJsonRequest(content, context);
+                using HttpMessage message = this.CreateUpdateTreeAsJsonRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -347,8 +347,8 @@ namespace BasicTypeSpec
             Argument.AssertNotNull(tree, nameof(tree));
 
             using RequestContent content = tree.ToRequestContent("J");
-            Response result = UpdateTreeAsJson(content, cancellationToken.ToRequestContext());
-            return Response.FromValue((Tree)result, result);
+            Response result = this.UpdateTreeAsJson(content, cancellationToken.ToRequestContext());
+            return Response.FromValue(((Tree)result), result);
         }
 
         /// <summary> Update a tree as a plant. </summary>
@@ -361,8 +361,8 @@ namespace BasicTypeSpec
             Argument.AssertNotNull(tree, nameof(tree));
 
             using RequestContent content = tree.ToRequestContent("J");
-            Response result = await UpdateTreeAsJsonAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((Tree)result, result);
+            Response result = await this.UpdateTreeAsJsonAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((Tree)result), result);
         }
     }
 }

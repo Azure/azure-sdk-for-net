@@ -55,7 +55,7 @@ namespace Azure.AI.ContentSafety
             options ??= new ContentSafetyClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -87,8 +87,8 @@ namespace Azure.AI.ContentSafety
 
         /// <summary> Initializes a new instance of ContentSafetyClient from a <see cref="ContentSafetyClientSettings"/>. </summary>
         /// <param name="settings"> The settings for ContentSafetyClient. </param>
-        [Experimental("SCME0002")]
-        public ContentSafetyClient(ContentSafetyClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public ContentSafetyClient(ContentSafetyClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? ((HttpPipelinePolicy)new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader)) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -119,7 +119,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeImageRequest(content, context);
+                using HttpMessage message = this.CreateAnalyzeImageRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -150,7 +150,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeImageRequest(content, context);
+                using HttpMessage message = this.CreateAnalyzeImageRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -169,8 +169,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = AnalyzeImage(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeImageResult)result, result);
+            Response result = this.AnalyzeImage(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AnalyzeImageResult)result), result);
         }
 
         /// <summary> A synchronous API for the analysis of potentially harmful image content. Currently, it supports four categories: Hate, SelfHarm, Sexual, and Violence. </summary>
@@ -182,8 +182,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await AnalyzeImageAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeImageResult)result, result);
+            Response result = await this.AnalyzeImageAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AnalyzeImageResult)result), result);
         }
 
         /// <summary>
@@ -207,7 +207,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeTextRequest(content, context);
+                using HttpMessage message = this.CreateAnalyzeTextRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -238,7 +238,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeTextRequest(content, context);
+                using HttpMessage message = this.CreateAnalyzeTextRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -257,8 +257,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = AnalyzeText(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeTextResult)result, result);
+            Response result = this.AnalyzeText(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AnalyzeTextResult)result), result);
         }
 
         /// <summary> A synchronous API for the analysis of potentially harmful text content. Currently, it supports four categories: Hate, SelfHarm, Sexual, and Violence. </summary>
@@ -270,8 +270,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await AnalyzeTextAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeTextResult)result, result);
+            Response result = await this.AnalyzeTextAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AnalyzeTextResult)result), result);
         }
 
         /// <summary>
@@ -295,7 +295,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectTextProtectedMaterialRequest(content, context);
+                using HttpMessage message = this.CreateDetectTextProtectedMaterialRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -326,7 +326,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectTextProtectedMaterialRequest(content, context);
+                using HttpMessage message = this.CreateDetectTextProtectedMaterialRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -345,8 +345,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = DetectTextProtectedMaterial(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((DetectTextProtectedMaterialResult)result, result);
+            Response result = this.DetectTextProtectedMaterial(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DetectTextProtectedMaterialResult)result), result);
         }
 
         /// <summary> A synchronous API for detecting protected material in the given text. </summary>
@@ -358,8 +358,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await DetectTextProtectedMaterialAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DetectTextProtectedMaterialResult)result, result);
+            Response result = await this.DetectTextProtectedMaterialAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DetectTextProtectedMaterialResult)result), result);
         }
 
         /// <summary>
@@ -383,7 +383,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateShieldPromptRequest(content, context);
+                using HttpMessage message = this.CreateShieldPromptRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -414,7 +414,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateShieldPromptRequest(content, context);
+                using HttpMessage message = this.CreateShieldPromptRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -433,8 +433,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = ShieldPrompt(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((ShieldPromptResult)result, result);
+            Response result = this.ShieldPrompt(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ShieldPromptResult)result), result);
         }
 
         /// <summary> A synchronous API for shielding prompt from direct and indirect injection attacks. </summary>
@@ -446,8 +446,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await ShieldPromptAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ShieldPromptResult)result, result);
+            Response result = await this.ShieldPromptAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ShieldPromptResult)result), result);
         }
 
         /// <summary>
@@ -471,7 +471,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUnifiedModerateRequest(content, context);
+                using HttpMessage message = this.CreateUnifiedModerateRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -502,7 +502,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUnifiedModerateRequest(content, context);
+                using HttpMessage message = this.CreateUnifiedModerateRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -521,8 +521,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = UnifiedModerate(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((UnifiedModerateResult)result, result);
+            Response result = this.UnifiedModerate(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((UnifiedModerateResult)result), result);
         }
 
         /// <summary> A synchronous API that evaluates input, output, a proposed tool call, or a completed tool result against an applicable Agent Control Specification policy and returns the enforced content and policy verdict. </summary>
@@ -534,8 +534,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await UnifiedModerateAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UnifiedModerateResult)result, result);
+            Response result = await this.UnifiedModerateAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((UnifiedModerateResult)result), result);
         }
     }
 }

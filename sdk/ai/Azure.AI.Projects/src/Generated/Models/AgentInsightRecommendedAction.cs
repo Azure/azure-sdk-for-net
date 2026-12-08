@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> The recommended remediation for an agent insight. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class AgentInsightRecommendedAction
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

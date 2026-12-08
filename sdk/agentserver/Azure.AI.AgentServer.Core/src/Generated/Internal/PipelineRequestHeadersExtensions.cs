@@ -41,7 +41,7 @@ namespace Azure.AI.AgentServer.Core
         {
             foreach (var header in value)
             {
-                headers.Add(prefix + header.Key, header.Value);
+                headers.Add((prefix + header.Key), header.Value);
             }
         }
     }

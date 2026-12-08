@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.Language.QuestionAnswering.Inference
 {
     /// <summary> Extension methods to add <see cref="QuestionAnsweringClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class QuestionAnsweringClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="QuestionAnsweringClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

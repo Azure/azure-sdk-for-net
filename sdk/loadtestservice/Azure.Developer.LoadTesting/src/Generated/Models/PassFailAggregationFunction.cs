@@ -116,18 +116,18 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary> Converts a string to a <see cref="PassFailAggregationFunction"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PassFailAggregationFunction?(string value) => value == null ? (PassFailAggregationFunction?)null : new PassFailAggregationFunction(value);
+        public static implicit operator PassFailAggregationFunction?(string value) => (value == null) ? ((PassFailAggregationFunction?)null) : new PassFailAggregationFunction(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is PassFailAggregationFunction other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is PassFailAggregationFunction other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(PassFailAggregationFunction other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

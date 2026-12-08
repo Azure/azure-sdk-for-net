@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Security.KeyVault.Administration
 {
     /// <summary> Extension methods to add <see cref="KeyVaultEkmClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class KeyVaultEkmClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="KeyVaultEkmClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

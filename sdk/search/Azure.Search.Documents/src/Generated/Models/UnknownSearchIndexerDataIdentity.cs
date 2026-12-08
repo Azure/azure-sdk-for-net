@@ -15,7 +15,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Initializes a new instance of <see cref="UnknownSearchIndexerDataIdentity"/>. </summary>
         /// <param name="odataType"> A URI fragment specifying the type of identity. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownSearchIndexerDataIdentity(string odataType, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(odataType ?? "unknown", additionalBinaryDataProperties)
+        internal UnknownSearchIndexerDataIdentity(string odataType, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((odataType ?? "unknown"), additionalBinaryDataProperties)
         {
         }
     }

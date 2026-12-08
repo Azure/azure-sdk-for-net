@@ -42,7 +42,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelEvaluationResultsCollectionResult(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelEvaluationResultsCollectionResult(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -61,23 +61,23 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <returns> The pages of GetModelEvaluationResultsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = (PagedAnalyzeConversationAuthoringUtteranceEvaluationResult)response;
+                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = ((PagedAnalyzeConversationAuthoringUtteranceEvaluationResult)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageConversationsAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -90,7 +90,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetModelEvaluationResultsRequest(nextLink, pageSize, _context) : _client.CreateGetModelEvaluationResultsRequest(_projectName, _trainedModelLabel, _stringIndexType, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetModelEvaluationResultsRequest(nextLink, pageSize, _context) : _client.CreateGetModelEvaluationResultsRequest(_projectName, _trainedModelLabel, _stringIndexType, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -127,7 +127,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelEvaluationResultsAsyncCollectionResult(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelEvaluationResultsAsyncCollectionResult(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -146,31 +146,31 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <returns> The pages of GetModelEvaluationResultsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = (PagedAnalyzeConversationAuthoringUtteranceEvaluationResult)response;
+                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = ((PagedAnalyzeConversationAuthoringUtteranceEvaluationResult)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAILanguageConversationsAuthoringContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -184,15 +184,15 @@ namespace Azure.AI.Language.Conversations.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetModelEvaluationResultsRequest(nextLink, pageSize, _context) : _client.CreateGetModelEvaluationResultsRequest(_projectName, _trainedModelLabel, _stringIndexType, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetModelEvaluationResultsRequest(nextLink, pageSize, _context) : _client.CreateGetModelEvaluationResultsRequest(_projectName, _trainedModelLabel, _stringIndexType, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -229,7 +229,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelEvaluationResultsCollectionResultOfT(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelEvaluationResultsCollectionResultOfT(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -248,18 +248,18 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <returns> The pages of GetModelEvaluationResultsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<AnalyzeConversationAuthoringUtteranceEvaluationResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = (PagedAnalyzeConversationAuthoringUtteranceEvaluationResult)response;
+                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = ((PagedAnalyzeConversationAuthoringUtteranceEvaluationResult)response);
                     nextPage = result.NextLink;
-                    yield return Page<AnalyzeConversationAuthoringUtteranceEvaluationResult>.FromValues((IReadOnlyList<AnalyzeConversationAuthoringUtteranceEvaluationResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<AnalyzeConversationAuthoringUtteranceEvaluationResult>.FromValues(((IReadOnlyList<AnalyzeConversationAuthoringUtteranceEvaluationResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -272,7 +272,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetModelEvaluationResultsRequest(nextLink, pageSize, _context) : _client.CreateGetModelEvaluationResultsRequest(_projectName, _trainedModelLabel, _stringIndexType, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetModelEvaluationResultsRequest(nextLink, pageSize, _context) : _client.CreateGetModelEvaluationResultsRequest(_projectName, _trainedModelLabel, _stringIndexType, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -309,7 +309,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelEvaluationResultsAsyncCollectionResultOfT(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelEvaluationResultsAsyncCollectionResultOfT(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -328,26 +328,26 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <returns> The pages of GetModelEvaluationResultsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<AnalyzeConversationAuthoringUtteranceEvaluationResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<AnalyzeConversationAuthoringUtteranceEvaluationResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<AnalyzeConversationAuthoringUtteranceEvaluationResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = (PagedAnalyzeConversationAuthoringUtteranceEvaluationResult)response;
+                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = ((PagedAnalyzeConversationAuthoringUtteranceEvaluationResult)response);
                     nextPage = result.NextLink;
-                    yield return Page<AnalyzeConversationAuthoringUtteranceEvaluationResult>.FromValues((IReadOnlyList<AnalyzeConversationAuthoringUtteranceEvaluationResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<AnalyzeConversationAuthoringUtteranceEvaluationResult>.FromValues(((IReadOnlyList<AnalyzeConversationAuthoringUtteranceEvaluationResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -361,15 +361,15 @@ namespace Azure.AI.Language.Conversations.Authoring
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetModelEvaluationResultsRequest(nextLink, pageSize, _context) : _client.CreateGetModelEvaluationResultsRequest(_projectName, _trainedModelLabel, _stringIndexType, _maxCount, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetModelEvaluationResultsRequest(nextLink, pageSize, _context) : _client.CreateGetModelEvaluationResultsRequest(_projectName, _trainedModelLabel, _stringIndexType, _maxCount, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

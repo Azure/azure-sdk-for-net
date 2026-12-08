@@ -43,7 +43,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal PersistentAgentFileInfo(string @object, string id, int size, string filename, DateTimeOffset createdAt, PersistentAgentFilePurpose purpose, FileState? status, string statusDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Object = @object;
+            this.Object = @object;
             Id = id;
             Size = size;
             Filename = filename;

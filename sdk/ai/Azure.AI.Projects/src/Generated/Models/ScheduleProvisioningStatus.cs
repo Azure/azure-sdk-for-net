@@ -10,7 +10,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Schedule provisioning status. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct ScheduleProvisioningStatus : IEquatable<ScheduleProvisioningStatus>
     {
         private readonly string _value;
@@ -66,18 +66,18 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <summary> Converts a string to a <see cref="ScheduleProvisioningStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ScheduleProvisioningStatus?(string value) => value == null ? (ScheduleProvisioningStatus?)null : new ScheduleProvisioningStatus(value);
+        public static implicit operator ScheduleProvisioningStatus?(string value) => (value == null) ? ((ScheduleProvisioningStatus?)null) : new ScheduleProvisioningStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ScheduleProvisioningStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ScheduleProvisioningStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ScheduleProvisioningStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

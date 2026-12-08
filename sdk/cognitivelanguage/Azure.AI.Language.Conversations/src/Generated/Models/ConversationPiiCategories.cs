@@ -192,18 +192,18 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <summary> Converts a string to a <see cref="ConversationPiiCategories"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConversationPiiCategories?(string value) => value == null ? (ConversationPiiCategories?)null : new ConversationPiiCategories(value);
+        public static implicit operator ConversationPiiCategories?(string value) => (value == null) ? ((ConversationPiiCategories?)null) : new ConversationPiiCategories(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ConversationPiiCategories other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ConversationPiiCategories other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ConversationPiiCategories other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

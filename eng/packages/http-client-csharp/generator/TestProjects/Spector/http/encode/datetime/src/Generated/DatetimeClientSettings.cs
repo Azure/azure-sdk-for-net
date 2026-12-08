@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Encode.Datetime
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class DatetimeClientSettings : ClientSettings
     {
         public Uri Endpoint

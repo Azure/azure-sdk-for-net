@@ -26,7 +26,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/management/deviceClasses", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -49,7 +49,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -67,7 +67,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             uri.Reset(_endpoint);
             uri.AppendPath("/management/deviceClasses/", false);
             uri.AppendPath(deviceClassId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -85,7 +85,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             uri.Reset(_endpoint);
             uri.AppendPath("/management/deviceClasses/", false);
             uri.AppendPath(deviceClassId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Client.Structure.TwoOperationGroup
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class TwoOperationGroupClientSettings : ClientSettings
     {
         public Uri Endpoint

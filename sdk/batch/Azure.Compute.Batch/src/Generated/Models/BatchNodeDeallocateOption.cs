@@ -56,18 +56,18 @@ namespace Azure.Compute.Batch
 
         /// <summary> Converts a string to a <see cref="BatchNodeDeallocateOption"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BatchNodeDeallocateOption?(string value) => value == null ? (BatchNodeDeallocateOption?)null : new BatchNodeDeallocateOption(value);
+        public static implicit operator BatchNodeDeallocateOption?(string value) => (value == null) ? ((BatchNodeDeallocateOption?)null) : new BatchNodeDeallocateOption(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is BatchNodeDeallocateOption other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is BatchNodeDeallocateOption other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(BatchNodeDeallocateOption other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

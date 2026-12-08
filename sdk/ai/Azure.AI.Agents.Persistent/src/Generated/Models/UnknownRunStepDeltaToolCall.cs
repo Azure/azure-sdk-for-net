@@ -17,7 +17,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
         /// <param name="type"> The type of the tool call detail item in a streaming run step's details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownRunStepDeltaToolCall(int index, string id, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(index, id, @type ?? "unknown", additionalBinaryDataProperties)
+        internal UnknownRunStepDeltaToolCall(int index, string id, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(index, id, (@type ?? "unknown"), additionalBinaryDataProperties)
         {
         }
     }

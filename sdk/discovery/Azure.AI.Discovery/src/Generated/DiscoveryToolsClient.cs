@@ -71,7 +71,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetRunStatusRequest(projectName, operationId, logCount, context);
+                using HttpMessage message = this.CreateGetRunStatusRequest(projectName, operationId, logCount, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -106,7 +106,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetRunStatusRequest(projectName, operationId, logCount, context);
+                using HttpMessage message = this.CreateGetRunStatusRequest(projectName, operationId, logCount, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -129,8 +129,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = GetRunStatus(projectName, operationId, logCount, cancellationToken.ToRequestContext());
-            return Response.FromValue((RunOperationStatus)result, result);
+            Response result = this.GetRunStatus(projectName, operationId, logCount, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RunOperationStatus)result), result);
         }
 
         /// <summary> Used for to poll status of a Tool run. </summary>
@@ -146,8 +146,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = await GetRunStatusAsync(projectName, operationId, logCount, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RunOperationStatus)result, result);
+            Response result = await this.GetRunStatusAsync(projectName, operationId, logCount, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RunOperationStatus)result), result);
         }
 
         /// <summary> Run the specified tool in the context of the specified project. </summary>
@@ -167,7 +167,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRunRequest(projectName, content, context);
+                using HttpMessage message = this.CreateRunRequest(projectName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DiscoveryToolsClient.Run", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -194,7 +194,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRunRequest(projectName, content, context);
+                using HttpMessage message = this.CreateRunRequest(projectName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DiscoveryToolsClient.Run", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -244,14 +244,14 @@ namespace Azure.AI.Discovery
             RunContent spreadModel = new RunContent(
                 toolId,
                 command,
-                inlineFiles?.ToList() as IList<InlineFile> ?? new ChangeTrackingList<InlineFile>(),
-                inputData?.ToList() as IList<InputDataMount> ?? new ChangeTrackingList<InputDataMount>(),
-                outputData?.ToList() as IList<OutputDataMount> ?? new ChangeTrackingList<OutputDataMount>(),
-                nodePoolIds?.ToList() as IList<ResourceIdentifier> ?? new ChangeTrackingList<ResourceIdentifier>(),
+                (inlineFiles?.ToList() as IList<InlineFile> ?? new ChangeTrackingList<InlineFile>()),
+                (inputData?.ToList() as IList<InputDataMount> ?? new ChangeTrackingList<InputDataMount>()),
+                (outputData?.ToList() as IList<OutputDataMount> ?? new ChangeTrackingList<OutputDataMount>()),
+                (nodePoolIds?.ToList() as IList<ResourceIdentifier> ?? new ChangeTrackingList<ResourceIdentifier>()),
                 infraOverrides,
-                environmentVariables?.ToList() as IList<RunRequestEnvironmentVariable> ?? new ChangeTrackingList<RunRequestEnvironmentVariable>(),
+                (environmentVariables?.ToList() as IList<RunRequestEnvironmentVariable> ?? new ChangeTrackingList<RunRequestEnvironmentVariable>()),
                 default);
-            Operation<BinaryData> result = Run(waitUntil, projectName, spreadModel, cancellationToken.ToRequestContext());
+            Operation<BinaryData> result = this.Run(waitUntil, projectName, spreadModel, cancellationToken.ToRequestContext());
             return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response), ClientDiagnostics, "DiscoveryToolsClient.Run");
         }
 
@@ -295,14 +295,14 @@ namespace Azure.AI.Discovery
             RunContent spreadModel = new RunContent(
                 toolId,
                 command,
-                inlineFiles?.ToList() as IList<InlineFile> ?? new ChangeTrackingList<InlineFile>(),
-                inputData?.ToList() as IList<InputDataMount> ?? new ChangeTrackingList<InputDataMount>(),
-                outputData?.ToList() as IList<OutputDataMount> ?? new ChangeTrackingList<OutputDataMount>(),
-                nodePoolIds?.ToList() as IList<ResourceIdentifier> ?? new ChangeTrackingList<ResourceIdentifier>(),
+                (inlineFiles?.ToList() as IList<InlineFile> ?? new ChangeTrackingList<InlineFile>()),
+                (inputData?.ToList() as IList<InputDataMount> ?? new ChangeTrackingList<InputDataMount>()),
+                (outputData?.ToList() as IList<OutputDataMount> ?? new ChangeTrackingList<OutputDataMount>()),
+                (nodePoolIds?.ToList() as IList<ResourceIdentifier> ?? new ChangeTrackingList<ResourceIdentifier>()),
                 infraOverrides,
-                environmentVariables?.ToList() as IList<RunRequestEnvironmentVariable> ?? new ChangeTrackingList<RunRequestEnvironmentVariable>(),
+                (environmentVariables?.ToList() as IList<RunRequestEnvironmentVariable> ?? new ChangeTrackingList<RunRequestEnvironmentVariable>()),
                 default);
-            Operation<BinaryData> result = await RunAsync(waitUntil, projectName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Operation<BinaryData> result = await this.RunAsync(waitUntil, projectName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response), ClientDiagnostics, "DiscoveryToolsClient.Run");
         }
 
@@ -323,7 +323,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateCancelRunLroRequest(projectName, operationId, context);
+                using HttpMessage message = this.CreateCancelRunLroRequest(projectName, operationId, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DiscoveryToolsClient.CancelRunLro", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -350,7 +350,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateCancelRunLroRequest(projectName, operationId, context);
+                using HttpMessage message = this.CreateCancelRunLroRequest(projectName, operationId, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DiscoveryToolsClient.CancelRunLro", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -372,7 +372,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Operation<BinaryData> result = CancelRunLro(waitUntil, projectName, operationId, cancellationToken.ToRequestContext());
+            Operation<BinaryData> result = this.CancelRunLro(waitUntil, projectName, operationId, cancellationToken.ToRequestContext());
             return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response), ClientDiagnostics, "DiscoveryToolsClient.CancelRunLro");
         }
 
@@ -388,7 +388,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Operation<BinaryData> result = await CancelRunLroAsync(waitUntil, projectName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Operation<BinaryData> result = await this.CancelRunLroAsync(waitUntil, projectName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response), ClientDiagnostics, "DiscoveryToolsClient.CancelRunLro");
         }
 
@@ -417,7 +417,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateGetOperationsRequest(projectName, top, skip, maxpagesize, context);
+                using HttpMessage message = this.CreateGetOperationsRequest(projectName, top, skip, maxpagesize, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -452,7 +452,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateGetOperationsRequest(projectName, top, skip, maxpagesize, context);
+                using HttpMessage message = this.CreateGetOperationsRequest(projectName, top, skip, maxpagesize, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -475,8 +475,8 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            Response result = GetOperations(projectName, top, skip, maxpagesize, cancellationToken.ToRequestContext());
-            return Response.FromValue((PagedOperation)result, result);
+            Response result = this.GetOperations(projectName, top, skip, maxpagesize, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PagedOperation)result), result);
         }
 
         /// <summary> List tool runs. </summary>
@@ -492,8 +492,8 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            Response result = await GetOperationsAsync(projectName, top, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PagedOperation)result, result);
+            Response result = await this.GetOperationsAsync(projectName, top, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PagedOperation)result), result);
         }
 
         /// <summary>
@@ -518,7 +518,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateGetComputeUsageRequest(projectName, context);
+                using HttpMessage message = this.CreateGetComputeUsageRequest(projectName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -550,7 +550,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateGetComputeUsageRequest(projectName, context);
+                using HttpMessage message = this.CreateGetComputeUsageRequest(projectName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -570,8 +570,8 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            Response result = GetComputeUsage(projectName, cancellationToken.ToRequestContext());
-            return Response.FromValue((ComputeUsage)result, result);
+            Response result = this.GetComputeUsage(projectName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ComputeUsage)result), result);
         }
 
         /// <summary> Examine compute usage. </summary>
@@ -584,8 +584,8 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            Response result = await GetComputeUsageAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ComputeUsage)result, result);
+            Response result = await this.GetComputeUsageAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ComputeUsage)result), result);
         }
     }
 }

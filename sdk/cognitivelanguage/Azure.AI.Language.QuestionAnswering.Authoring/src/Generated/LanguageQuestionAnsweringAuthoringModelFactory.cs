@@ -280,7 +280,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <summary> Collection of files containing project assets that need to be imported. </summary>
         /// <param name="files"> Collection of files where the fileName is required. </param>
         /// <returns> A new <see cref="Authoring.ImportFiles"/> instance for mocking. </returns>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static ImportFiles ImportFiles(IEnumerable<FileBinaryContent> files = default)
         {
             files ??= new ChangeTrackingList<FileBinaryContent>();

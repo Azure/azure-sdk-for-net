@@ -51,7 +51,7 @@ namespace Azure.IoT.DeviceUpdate
 
             _endpoint = endpoint;
             _instanceId = instanceId;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -76,7 +76,7 @@ namespace Azure.IoT.DeviceUpdate
 
         /// <summary> Initializes a new instance of DeviceUpdateClient from a <see cref="DeviceUpdateClientSettings"/>. </summary>
         /// <param name="settings"> The settings for DeviceUpdateClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public DeviceUpdateClient(DeviceUpdateClientSettings settings) : this(settings?.Endpoint, settings?.InstanceId, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -140,7 +140,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStartImportUpdateRequest(content, context);
+                using HttpMessage message = this.CreateStartImportUpdateRequest(content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DeviceUpdateClient.StartImportUpdate", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -167,7 +167,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStartImportUpdateRequest(content, context);
+                using HttpMessage message = this.CreateStartImportUpdateRequest(content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DeviceUpdateClient.StartImportUpdate", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -207,7 +207,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using HttpMessage message = CreateGetUpdateRequest(provider, name, version, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetUpdateRequest(provider, name, version, ifNoneMatch, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -247,7 +247,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using HttpMessage message = CreateGetUpdateRequest(provider, name, version, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetUpdateRequest(provider, name, version, ifNoneMatch, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -279,7 +279,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using HttpMessage message = CreateDeleteUpdateRequest(provider, name, version, context);
+                using HttpMessage message = this.CreateDeleteUpdateRequest(provider, name, version, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DeviceUpdateClient.DeleteUpdate", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -311,7 +311,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using HttpMessage message = CreateDeleteUpdateRequest(provider, name, version, context);
+                using HttpMessage message = this.CreateDeleteUpdateRequest(provider, name, version, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DeviceUpdateClient.DeleteUpdate", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -551,7 +551,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-                using HttpMessage message = CreateGetFileRequest(provider, name, version, fileId, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetFileRequest(provider, name, version, fileId, ifNoneMatch, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -593,7 +593,7 @@ namespace Azure.IoT.DeviceUpdate
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-                using HttpMessage message = CreateGetFileRequest(provider, name, version, fileId, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetFileRequest(provider, name, version, fileId, ifNoneMatch, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -683,7 +683,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationStatusRequest(operationId, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(operationId, ifNoneMatch, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -719,7 +719,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationStatusRequest(operationId, ifNoneMatch, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(operationId, ifNoneMatch, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)

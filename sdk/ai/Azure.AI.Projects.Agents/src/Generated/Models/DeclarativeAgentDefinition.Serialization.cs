@@ -22,13 +22,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ProjectsAgentDefinition PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDeclarativeAgentDefinition(document.RootElement, options);
+                        return DeclarativeAgentDefinition.DeserializeDeclarativeAgentDefinition(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(DeclarativeAgentDefinition)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -49,11 +49,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DeclarativeAgentDefinition>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DeclarativeAgentDefinition>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DeclarativeAgentDefinition IPersistableModel<DeclarativeAgentDefinition>.Create(BinaryData data, ModelReaderWriterOptions options) => (DeclarativeAgentDefinition)PersistableModelCreateCore(data, options);
+        DeclarativeAgentDefinition IPersistableModel<DeclarativeAgentDefinition>.Create(BinaryData data, ModelReaderWriterOptions options) => ((DeclarativeAgentDefinition)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DeclarativeAgentDefinition>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<DeclarativeAgentDefinition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -71,8 +71,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DeclarativeAgentDefinition)} does not support writing '{format}' format.");
             }
@@ -80,13 +80,13 @@ namespace Azure.AI.Projects.Agents
             if (Optional.IsDefined(Harness))
             {
                 writer.WritePropertyName("harness"u8);
-                writer.WriteObjectValue(Harness, options);
+                writer.WriteObjectValue<AgentHarness>(Harness, options);
             }
             writer.WritePropertyName("model"u8);
             writer.WriteStringValue(Model);
             if (Optional.IsDefined(Instructions, _instructionsIsDefined))
             {
-                if (Instructions != null)
+                if ((Instructions != null))
                 {
                     writer.WritePropertyName("instructions"u8);
                     writer.WriteStringValue(Instructions);
@@ -102,13 +102,13 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (AgentSkillReference item in Skills)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AgentSkillReference>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(Temperature, _temperatureIsDefined))
             {
-                if (Temperature != null)
+                if ((Temperature != null))
                 {
                     writer.WritePropertyName("temperature"u8);
                     writer.WriteNumberValue(Temperature.Value);
@@ -120,7 +120,7 @@ namespace Azure.AI.Projects.Agents
             }
             if (Optional.IsDefined(TopP, _topPIsDefined))
             {
-                if (TopP != null)
+                if ((TopP != null))
                 {
                     writer.WritePropertyName("top_p"u8);
                     writer.WriteNumberValue(TopP.Value);
@@ -133,7 +133,7 @@ namespace Azure.AI.Projects.Agents
             if (Optional.IsDefined(ReasoningOptions))
             {
                 writer.WritePropertyName("reasoning"u8);
-                writer.WriteObjectValue(ReasoningOptions, options);
+                writer.WriteObjectValue<ResponseReasoningOptions>(ReasoningOptions, options);
             }
             if (Optional.IsCollectionDefined(Tools))
             {
@@ -141,12 +141,12 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (ResponseTool item in Tools)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
                     }
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ResponseTool>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -165,7 +165,7 @@ namespace Azure.AI.Projects.Agents
             if (Optional.IsDefined(TextOptions))
             {
                 writer.WritePropertyName("text"u8);
-                writer.WriteObjectValue(TextOptions, options);
+                writer.WriteObjectValue<ResponseTextOptions>(TextOptions, options);
             }
             if (Optional.IsCollectionDefined(StructuredInputs))
             {
@@ -174,7 +174,7 @@ namespace Azure.AI.Projects.Agents
                 foreach (var item in StructuredInputs)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<StructuredInputDefinition>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
@@ -182,26 +182,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DeclarativeAgentDefinition IJsonModel<DeclarativeAgentDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (DeclarativeAgentDefinition)JsonModelCreateCore(ref reader, options);
+        DeclarativeAgentDefinition IJsonModel<DeclarativeAgentDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((DeclarativeAgentDefinition)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ProjectsAgentDefinition JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DeclarativeAgentDefinition)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDeclarativeAgentDefinition(document.RootElement, options);
+            return DeclarativeAgentDefinition.DeserializeDeclarativeAgentDefinition(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static DeclarativeAgentDefinition DeserializeDeclarativeAgentDefinition(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -231,16 +231,16 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("rai_config"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
-                    contentFilterConfiguration = ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
+                    contentFilterConfiguration = Agents.ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("harness"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -255,7 +255,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("instructions"u8))
                 {
                     instructionsIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         instructions = null;
                         continue;
@@ -265,7 +265,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("skills"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -280,7 +280,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("temperature"u8))
                 {
                     temperatureIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         temperature = null;
                         continue;
@@ -291,7 +291,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("top_p"u8))
                 {
                     topPIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         topP = null;
                         continue;
@@ -311,7 +311,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("tool_choice"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -325,7 +325,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("structured_inputs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -337,7 +337,7 @@ namespace Azure.AI.Projects.Agents
                     structuredInputs = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -349,14 +349,14 @@ namespace Azure.AI.Projects.Agents
                 harness,
                 model,
                 instructions,
-                skills ?? new ChangeTrackingList<AgentSkillReference>(),
+                (skills ?? new ChangeTrackingList<AgentSkillReference>()),
                 temperature,
                 topP,
                 reasoningOptions,
-                tools ?? new ChangeTrackingList<ResponseTool>(),
+                (tools ?? new ChangeTrackingList<ResponseTool>()),
                 toolChoice,
                 textOptions,
-                structuredInputs ?? new ChangeTrackingDictionary<string, StructuredInputDefinition>())
+                (structuredInputs ?? new ChangeTrackingDictionary<string, StructuredInputDefinition>()))
             {
                 _instructionsIsDefined = instructionsIsDefined,
                 _temperatureIsDefined = temperatureIsDefined,

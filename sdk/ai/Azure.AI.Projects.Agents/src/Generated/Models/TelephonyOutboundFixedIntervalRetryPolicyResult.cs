@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The frozen fixed-interval retry policy returned for an outbound call or campaign. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class TelephonyOutboundFixedIntervalRetryPolicyResult : TelephonyOutboundRetryPolicy
     {
         /// <summary> Initializes a new instance of <see cref="TelephonyOutboundFixedIntervalRetryPolicyResult"/>. </summary>

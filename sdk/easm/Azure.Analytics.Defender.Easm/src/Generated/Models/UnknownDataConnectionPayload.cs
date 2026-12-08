@@ -19,7 +19,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="frequency"> The rate at which the data connection will receive updates. </param>
         /// <param name="frequencyOffset"> The day to update the data connection on. (1-7 for weekly, 1-31 for monthly). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownDataConnectionPayload(string kind, string name, DataConnectionContent? content, DataConnectionFrequency? frequency, int? frequencyOffset, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind ?? "unknown", name, content, frequency, frequencyOffset, additionalBinaryDataProperties)
+        internal UnknownDataConnectionPayload(string kind, string name, DataConnectionContent? content, DataConnectionFrequency? frequency, int? frequencyOffset, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind ?? "unknown"), name, content, frequency, frequencyOffset, additionalBinaryDataProperties)
         {
         }
     }

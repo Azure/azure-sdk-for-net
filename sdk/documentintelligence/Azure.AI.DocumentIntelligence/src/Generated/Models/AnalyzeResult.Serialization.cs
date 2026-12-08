@@ -25,13 +25,13 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnalyzeResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAnalyzeResult(document.RootElement, options);
+                        return AnalyzeResult.DeserializeAnalyzeResult(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AnalyzeResult)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.AI.DocumentIntelligence
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AnalyzeResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AnalyzeResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnalyzeResult IPersistableModel<AnalyzeResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AnalyzeResult IPersistableModel<AnalyzeResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AnalyzeResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.AI.DocumentIntelligence
         void IJsonModel<AnalyzeResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,8 +74,8 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnalyzeResult)} does not support writing '{format}' format.");
             }
@@ -96,7 +96,7 @@ namespace Azure.AI.DocumentIntelligence
             writer.WriteStartArray();
             foreach (DocumentPage item in Pages)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<DocumentPage>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsCollectionDefined(Paragraphs))
@@ -105,7 +105,7 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WriteStartArray();
                 foreach (DocumentParagraph item in Paragraphs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DocumentParagraph>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -115,7 +115,7 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WriteStartArray();
                 foreach (DocumentTable item in Tables)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DocumentTable>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -125,7 +125,7 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WriteStartArray();
                 foreach (DocumentFigure item in Figures)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DocumentFigure>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -135,7 +135,7 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WriteStartArray();
                 foreach (DocumentSection item in Sections)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DocumentSection>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -145,7 +145,7 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WriteStartArray();
                 foreach (DocumentKeyValuePair item in KeyValuePairs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DocumentKeyValuePair>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -155,7 +155,7 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WriteStartArray();
                 foreach (DocumentStyle item in Styles)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DocumentStyle>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -165,7 +165,7 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WriteStartArray();
                 foreach (DocumentLanguage item in Languages)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DocumentLanguage>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -175,7 +175,7 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WriteStartArray();
                 foreach (AnalyzedDocument item in Documents)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AnalyzedDocument>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -185,11 +185,11 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WriteStartArray();
                 foreach (DocumentIntelligenceWarning item in Warnings)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DocumentIntelligenceWarning>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -208,26 +208,26 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnalyzeResult IJsonModel<AnalyzeResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AnalyzeResult IJsonModel<AnalyzeResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnalyzeResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnalyzeResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAnalyzeResult(document.RootElement, options);
+            return AnalyzeResult.DeserializeAnalyzeResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AnalyzeResult DeserializeAnalyzeResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -266,7 +266,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("contentFormat"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -290,7 +290,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("paragraphs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -304,7 +304,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("tables"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -318,7 +318,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("figures"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -332,7 +332,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("sections"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -346,7 +346,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("keyValuePairs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -360,7 +360,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("styles"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -374,7 +374,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("languages"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -388,7 +388,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("documents"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -402,7 +402,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("warnings"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -414,7 +414,7 @@ namespace Azure.AI.DocumentIntelligence
                     warnings = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -425,16 +425,16 @@ namespace Azure.AI.DocumentIntelligence
                 stringIndexType,
                 contentFormat,
                 content,
-                pages ?? new ChangeTrackingList<DocumentPage>(),
-                paragraphs ?? new ChangeTrackingList<DocumentParagraph>(),
-                tables ?? new ChangeTrackingList<DocumentTable>(),
-                figures ?? new ChangeTrackingList<DocumentFigure>(),
-                sections ?? new ChangeTrackingList<DocumentSection>(),
-                keyValuePairs ?? new ChangeTrackingList<DocumentKeyValuePair>(),
-                styles ?? new ChangeTrackingList<DocumentStyle>(),
-                languages ?? new ChangeTrackingList<DocumentLanguage>(),
-                documents ?? new ChangeTrackingList<AnalyzedDocument>(),
-                warnings ?? new ChangeTrackingList<DocumentIntelligenceWarning>(),
+                (pages ?? new ChangeTrackingList<DocumentPage>()),
+                (paragraphs ?? new ChangeTrackingList<DocumentParagraph>()),
+                (tables ?? new ChangeTrackingList<DocumentTable>()),
+                (figures ?? new ChangeTrackingList<DocumentFigure>()),
+                (sections ?? new ChangeTrackingList<DocumentSection>()),
+                (keyValuePairs ?? new ChangeTrackingList<DocumentKeyValuePair>()),
+                (styles ?? new ChangeTrackingList<DocumentStyle>()),
+                (languages ?? new ChangeTrackingList<DocumentLanguage>()),
+                (documents ?? new ChangeTrackingList<AnalyzedDocument>()),
+                (warnings ?? new ChangeTrackingList<DocumentIntelligenceWarning>()),
                 additionalBinaryDataProperties);
         }
 
@@ -443,7 +443,7 @@ namespace Azure.AI.DocumentIntelligence
         internal static AnalyzeResult FromLroResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAnalyzeResult(document.RootElement.GetProperty("analyzeResult"), ModelSerializationExtensions.WireOptions);
+            return AnalyzeResult.DeserializeAnalyzeResult(document.RootElement.GetProperty("analyzeResult"), ModelSerializationExtensions.WireOptions);
         }
     }
 }

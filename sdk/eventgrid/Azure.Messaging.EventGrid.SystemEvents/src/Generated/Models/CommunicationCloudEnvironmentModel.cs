@@ -56,18 +56,18 @@ namespace Azure.Messaging.EventGrid.SystemEvents
 
         /// <summary> Converts a string to a <see cref="CommunicationCloudEnvironmentModel"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CommunicationCloudEnvironmentModel?(string value) => value == null ? (CommunicationCloudEnvironmentModel?)null : new CommunicationCloudEnvironmentModel(value);
+        public static implicit operator CommunicationCloudEnvironmentModel?(string value) => (value == null) ? ((CommunicationCloudEnvironmentModel?)null) : new CommunicationCloudEnvironmentModel(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is CommunicationCloudEnvironmentModel other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is CommunicationCloudEnvironmentModel other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(CommunicationCloudEnvironmentModel other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

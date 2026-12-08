@@ -17,7 +17,7 @@ namespace Azure.AI.VoiceLive
         /// <param name="id"></param>
         /// <param name="object"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownSessionResponseItem(ItemType @type, string id, string @object, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", id, @object, additionalBinaryDataProperties)
+        internal UnknownSessionResponseItem(ItemType @type, string id, string @object, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type != default) ? @type : "unknown", id, @object, additionalBinaryDataProperties)
         {
         }
     }

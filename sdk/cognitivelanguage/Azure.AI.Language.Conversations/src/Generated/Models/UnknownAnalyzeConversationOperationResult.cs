@@ -18,7 +18,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="name"> task name. </param>
         /// <param name="kind"> discriminator kind. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownAnalyzeConversationOperationResult(DateTimeOffset lastUpdateOn, ConversationActionState status, string name, AnalyzeConversationOperationResultsKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(lastUpdateOn, status, name, kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownAnalyzeConversationOperationResult(DateTimeOffset lastUpdateOn, ConversationActionState status, string name, AnalyzeConversationOperationResultsKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(lastUpdateOn, status, name, (kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

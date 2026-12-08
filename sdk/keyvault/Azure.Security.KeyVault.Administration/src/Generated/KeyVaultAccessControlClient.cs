@@ -25,8 +25,8 @@ namespace Azure.Security.KeyVault.Administration
 
         /// <summary> Initializes a new instance of KeyVaultAccessControlClient from a <see cref="KeyVaultAccessControlClientSettings"/>. </summary>
         /// <param name="settings"> The settings for KeyVaultAccessControlClient. </param>
-        [Experimental("SCME0002")]
-        public KeyVaultAccessControlClient(KeyVaultAccessControlClientSettings settings) : this(null, settings?.VaultBaseUrl, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public KeyVaultAccessControlClient(KeyVaultAccessControlClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.VaultBaseUrl, settings?.Options)
         {
         }
 
@@ -55,7 +55,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRoleDefinitionRequest(scope, roleDefinitionName, context);
+                using HttpMessage message = this.CreateDeleteRoleDefinitionRequest(scope, roleDefinitionName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -84,7 +84,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRoleDefinitionRequest(scope, roleDefinitionName, context);
+                using HttpMessage message = this.CreateDeleteRoleDefinitionRequest(scope, roleDefinitionName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -101,8 +101,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KeyVaultRoleDefinition> DeleteRoleDefinition(string scope, string roleDefinitionName, CancellationToken cancellationToken = default)
         {
-            Response result = DeleteRoleDefinition(scope, roleDefinitionName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            Response result = this.DeleteRoleDefinition(scope, roleDefinitionName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KeyVaultRoleDefinition)result), result);
         }
 
         /// <summary> Deletes a custom role definition. </summary>
@@ -112,8 +112,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KeyVaultRoleDefinition>> DeleteRoleDefinitionAsync(string scope, string roleDefinitionName, CancellationToken cancellationToken = default)
         {
-            Response result = await DeleteRoleDefinitionAsync(scope, roleDefinitionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            Response result = await this.DeleteRoleDefinitionAsync(scope, roleDefinitionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KeyVaultRoleDefinition)result), result);
         }
 
         /// <summary>
@@ -136,7 +136,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateRoleDefinitionRequest(scope, roleDefinitionName, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateRoleDefinitionRequest(scope, roleDefinitionName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -166,7 +166,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateRoleDefinitionRequest(scope, roleDefinitionName, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateRoleDefinitionRequest(scope, roleDefinitionName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -184,8 +184,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KeyVaultRoleDefinition> CreateOrUpdateRoleDefinition(string scope, string roleDefinitionName, RoleDefinitionCreateParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateRoleDefinition(scope, roleDefinitionName, parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            Response result = this.CreateOrUpdateRoleDefinition(scope, roleDefinitionName, parameters, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KeyVaultRoleDefinition)result), result);
         }
 
         /// <summary> Creates or updates a custom role definition. </summary>
@@ -196,8 +196,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KeyVaultRoleDefinition>> CreateOrUpdateRoleDefinitionAsync(string scope, string roleDefinitionName, RoleDefinitionCreateParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateRoleDefinitionAsync(scope, roleDefinitionName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            Response result = await this.CreateOrUpdateRoleDefinitionAsync(scope, roleDefinitionName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KeyVaultRoleDefinition)result), result);
         }
 
         /// <summary>
@@ -219,7 +219,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateGetRoleDefinitionRequest(scope, roleDefinitionName, context);
+                using HttpMessage message = this.CreateGetRoleDefinitionRequest(scope, roleDefinitionName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -248,7 +248,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateGetRoleDefinitionRequest(scope, roleDefinitionName, context);
+                using HttpMessage message = this.CreateGetRoleDefinitionRequest(scope, roleDefinitionName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -265,8 +265,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KeyVaultRoleDefinition> GetRoleDefinition(string scope, string roleDefinitionName, CancellationToken cancellationToken = default)
         {
-            Response result = GetRoleDefinition(scope, roleDefinitionName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            Response result = this.GetRoleDefinition(scope, roleDefinitionName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KeyVaultRoleDefinition)result), result);
         }
 
         /// <summary> Get the specified role definition. </summary>
@@ -276,8 +276,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KeyVaultRoleDefinition>> GetRoleDefinitionAsync(string scope, string roleDefinitionName, CancellationToken cancellationToken = default)
         {
-            Response result = await GetRoleDefinitionAsync(scope, roleDefinitionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            Response result = await this.GetRoleDefinitionAsync(scope, roleDefinitionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KeyVaultRoleDefinition)result), result);
         }
 
         /// <summary>
@@ -355,7 +355,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRoleAssignmentRequest(scope, roleAssignmentName, context);
+                using HttpMessage message = this.CreateDeleteRoleAssignmentRequest(scope, roleAssignmentName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -384,7 +384,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRoleAssignmentRequest(scope, roleAssignmentName, context);
+                using HttpMessage message = this.CreateDeleteRoleAssignmentRequest(scope, roleAssignmentName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -401,8 +401,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KeyVaultRoleAssignment> DeleteRoleAssignment(string scope, string roleAssignmentName, CancellationToken cancellationToken = default)
         {
-            Response result = DeleteRoleAssignment(scope, roleAssignmentName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            Response result = this.DeleteRoleAssignment(scope, roleAssignmentName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KeyVaultRoleAssignment)result), result);
         }
 
         /// <summary> Deletes a role assignment. </summary>
@@ -412,8 +412,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KeyVaultRoleAssignment>> DeleteRoleAssignmentAsync(string scope, string roleAssignmentName, CancellationToken cancellationToken = default)
         {
-            Response result = await DeleteRoleAssignmentAsync(scope, roleAssignmentName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            Response result = await this.DeleteRoleAssignmentAsync(scope, roleAssignmentName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KeyVaultRoleAssignment)result), result);
         }
 
         /// <summary>
@@ -436,7 +436,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateCreateRoleAssignmentRequest(scope, roleAssignmentName, content, context);
+                using HttpMessage message = this.CreateCreateRoleAssignmentRequest(scope, roleAssignmentName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -466,7 +466,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateCreateRoleAssignmentRequest(scope, roleAssignmentName, content, context);
+                using HttpMessage message = this.CreateCreateRoleAssignmentRequest(scope, roleAssignmentName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -484,8 +484,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KeyVaultRoleAssignment> CreateRoleAssignment(string scope, string roleAssignmentName, RoleAssignmentCreateParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = CreateRoleAssignment(scope, roleAssignmentName, parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            Response result = this.CreateRoleAssignment(scope, roleAssignmentName, parameters, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KeyVaultRoleAssignment)result), result);
         }
 
         /// <summary> Creates a role assignment. </summary>
@@ -496,8 +496,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KeyVaultRoleAssignment>> CreateRoleAssignmentAsync(string scope, string roleAssignmentName, RoleAssignmentCreateParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateRoleAssignmentAsync(scope, roleAssignmentName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            Response result = await this.CreateRoleAssignmentAsync(scope, roleAssignmentName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KeyVaultRoleAssignment)result), result);
         }
 
         /// <summary>
@@ -519,7 +519,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateGetRoleAssignmentRequest(scope, roleAssignmentName, context);
+                using HttpMessage message = this.CreateGetRoleAssignmentRequest(scope, roleAssignmentName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -548,7 +548,7 @@ namespace Azure.Security.KeyVault.Administration
             scope0.Start();
             try
             {
-                using HttpMessage message = CreateGetRoleAssignmentRequest(scope, roleAssignmentName, context);
+                using HttpMessage message = this.CreateGetRoleAssignmentRequest(scope, roleAssignmentName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -565,8 +565,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KeyVaultRoleAssignment> GetRoleAssignment(string scope, string roleAssignmentName, CancellationToken cancellationToken = default)
         {
-            Response result = GetRoleAssignment(scope, roleAssignmentName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            Response result = this.GetRoleAssignment(scope, roleAssignmentName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KeyVaultRoleAssignment)result), result);
         }
 
         /// <summary> Get the specified role assignment. </summary>
@@ -576,8 +576,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KeyVaultRoleAssignment>> GetRoleAssignmentAsync(string scope, string roleAssignmentName, CancellationToken cancellationToken = default)
         {
-            Response result = await GetRoleAssignmentAsync(scope, roleAssignmentName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            Response result = await this.GetRoleAssignmentAsync(scope, roleAssignmentName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KeyVaultRoleAssignment)result), result);
         }
 
         /// <summary>

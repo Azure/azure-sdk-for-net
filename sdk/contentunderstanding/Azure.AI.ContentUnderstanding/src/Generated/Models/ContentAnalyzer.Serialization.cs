@@ -22,13 +22,13 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ContentAnalyzer PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentAnalyzer>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentAnalyzer>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeContentAnalyzer(document.RootElement, options);
+                        return ContentAnalyzer.DeserializeContentAnalyzer(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ContentAnalyzer)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentAnalyzer>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentAnalyzer>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -49,11 +49,11 @@ namespace Azure.AI.ContentUnderstanding
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ContentAnalyzer>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ContentAnalyzer>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ContentAnalyzer IPersistableModel<ContentAnalyzer>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ContentAnalyzer IPersistableModel<ContentAnalyzer>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ContentAnalyzer>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="contentAnalyzer"> The <see cref="ContentAnalyzer"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(ContentAnalyzer contentAnalyzer)
         {
-            if (contentAnalyzer == null)
+            if ((contentAnalyzer == null))
             {
                 return null;
             }
@@ -72,7 +72,7 @@ namespace Azure.AI.ContentUnderstanding
         public static explicit operator ContentAnalyzer(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeContentAnalyzer(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return ContentAnalyzer.DeserializeContentAnalyzer(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -80,7 +80,7 @@ namespace Azure.AI.ContentUnderstanding
         void IJsonModel<ContentAnalyzer>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -88,12 +88,12 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentAnalyzer>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentAnalyzer>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ContentAnalyzer)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("analyzerId"u8);
                 writer.WriteStringValue(AnalyzerId);
@@ -110,7 +110,7 @@ namespace Azure.AI.ContentUnderstanding
                 foreach (var item in Tags)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -119,28 +119,28 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("status"u8);
                 writer.WriteStringValue(Status.ToString());
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("createdAt"u8);
                 writer.WriteStringValue(CreatedAt, "O");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("lastModifiedAt"u8);
                 writer.WriteStringValue(LastModifiedAt, "O");
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(Warnings))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(Warnings)))
             {
                 writer.WritePropertyName("warnings"u8);
                 writer.WriteStartArray();
                 foreach (ResponseError item in Warnings)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -157,12 +157,12 @@ namespace Azure.AI.ContentUnderstanding
             if (Optional.IsDefined(Config))
             {
                 writer.WritePropertyName("config"u8);
-                writer.WriteObjectValue(Config, options);
+                writer.WriteObjectValue<ContentAnalyzerConfig>(Config, options);
             }
             if (Optional.IsDefined(FieldSchema))
             {
                 writer.WritePropertyName("fieldSchema"u8);
-                writer.WriteObjectValue(FieldSchema, options);
+                writer.WriteObjectValue<ContentFieldSchema>(FieldSchema, options);
             }
             if (Optional.IsDefined(HasDynamicFieldSchema))
             {
@@ -180,7 +180,7 @@ namespace Azure.AI.ContentUnderstanding
                 writer.WriteStartArray();
                 foreach (KnowledgeSource item in KnowledgeSources)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<KnowledgeSource>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -191,7 +191,7 @@ namespace Azure.AI.ContentUnderstanding
                 foreach (var item in Models)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -200,12 +200,12 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && Optional.IsDefined(SupportedModels))
+            if (((options.Format != "W") && Optional.IsDefined(SupportedModels)))
             {
                 writer.WritePropertyName("supportedModels"u8);
-                writer.WriteObjectValue(SupportedModels, options);
+                writer.WriteObjectValue<SupportedModels>(SupportedModels, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -224,26 +224,26 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ContentAnalyzer IJsonModel<ContentAnalyzer>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ContentAnalyzer IJsonModel<ContentAnalyzer>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ContentAnalyzer JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentAnalyzer>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentAnalyzer>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ContentAnalyzer)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeContentAnalyzer(document.RootElement, options);
+            return ContentAnalyzer.DeserializeContentAnalyzer(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ContentAnalyzer DeserializeContentAnalyzer(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -277,14 +277,14 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("tags"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -313,14 +313,14 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("warnings"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<ResponseError> array = new List<ResponseError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -339,7 +339,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("config"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -348,7 +348,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("fieldSchema"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -357,7 +357,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("dynamicFieldSchema"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -366,7 +366,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("processingLocation"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -375,7 +375,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("knowledgeSources"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -389,14 +389,14 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("models"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -410,14 +410,14 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("supportedModels"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     supportedModels = SupportedModels.DeserializeSupportedModels(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -425,18 +425,18 @@ namespace Azure.AI.ContentUnderstanding
             return new ContentAnalyzer(
                 analyzerId,
                 description,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
+                (tags ?? new ChangeTrackingDictionary<string, string>()),
                 status,
                 createdAt,
                 lastModifiedAt,
-                warnings ?? new ChangeTrackingList<ResponseError>(),
+                (warnings ?? new ChangeTrackingList<ResponseError>()),
                 baseAnalyzerId,
                 config,
                 fieldSchema,
                 hasDynamicFieldSchema,
                 processingLocation,
-                knowledgeSources ?? new ChangeTrackingList<KnowledgeSource>(),
-                models ?? new ChangeTrackingDictionary<string, string>(),
+                (knowledgeSources ?? new ChangeTrackingList<KnowledgeSource>()),
+                (models ?? new ChangeTrackingDictionary<string, string>()),
                 supportedModels,
                 additionalBinaryDataProperties);
         }
@@ -446,7 +446,7 @@ namespace Azure.AI.ContentUnderstanding
         internal static ContentAnalyzer FromLroResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeContentAnalyzer(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            return ContentAnalyzer.DeserializeContentAnalyzer(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
         }
     }
 }

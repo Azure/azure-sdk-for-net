@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Monitor.Ingestion
 {
     /// <summary> Extension methods to add <see cref="LogsIngestionClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class LogsIngestionClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="LogsIngestionClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

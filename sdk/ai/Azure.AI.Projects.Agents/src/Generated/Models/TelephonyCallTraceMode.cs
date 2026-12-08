@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The mode used to expose a telephony call as a customer-facing Foundry trace. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct TelephonyCallTraceMode : IEquatable<TelephonyCallTraceMode>
     {
         private readonly string _value;
@@ -50,18 +50,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCallTraceMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCallTraceMode?(string value) => value == null ? (TelephonyCallTraceMode?)null : new TelephonyCallTraceMode(value);
+        public static implicit operator TelephonyCallTraceMode?(string value) => (value == null) ? ((TelephonyCallTraceMode?)null) : new TelephonyCallTraceMode(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TelephonyCallTraceMode other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TelephonyCallTraceMode other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TelephonyCallTraceMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

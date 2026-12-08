@@ -20,13 +20,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ChatCompletionCommonModelParameters PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ChatCompletionCommonModelParameters>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ChatCompletionCommonModelParameters>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeChatCompletionCommonModelParameters(document.RootElement, options);
+                        return ChatCompletionCommonModelParameters.DeserializeChatCompletionCommonModelParameters(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ChatCompletionCommonModelParameters)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ChatCompletionCommonModelParameters>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ChatCompletionCommonModelParameters>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ChatCompletionCommonModelParameters>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ChatCompletionCommonModelParameters>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ChatCompletionCommonModelParameters IPersistableModel<ChatCompletionCommonModelParameters>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ChatCompletionCommonModelParameters IPersistableModel<ChatCompletionCommonModelParameters>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ChatCompletionCommonModelParameters>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<ChatCompletionCommonModelParameters>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,14 +69,14 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ChatCompletionCommonModelParameters>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ChatCompletionCommonModelParameters>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ChatCompletionCommonModelParameters)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(ModelName, _modelNameIsDefined))
             {
-                if (ModelName != null)
+                if ((ModelName != null))
                 {
                     writer.WritePropertyName("model"u8);
                     writer.WriteStringValue(ModelName);
@@ -88,7 +88,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(FrequencyPenalty, _frequencyPenaltyIsDefined))
             {
-                if (FrequencyPenalty != null)
+                if ((FrequencyPenalty != null))
                 {
                     writer.WritePropertyName("frequencyPenalty"u8);
                     writer.WriteNumberValue(FrequencyPenalty.Value);
@@ -100,7 +100,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(PresencePenalty, _presencePenaltyIsDefined))
             {
-                if (PresencePenalty != null)
+                if ((PresencePenalty != null))
                 {
                     writer.WritePropertyName("presencePenalty"u8);
                     writer.WriteNumberValue(PresencePenalty.Value);
@@ -112,7 +112,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaxTokens, _maxTokensIsDefined))
             {
-                if (MaxTokens != null)
+                if ((MaxTokens != null))
                 {
                     writer.WritePropertyName("maxTokens"u8);
                     writer.WriteNumberValue(MaxTokens.Value);
@@ -124,7 +124,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(Temperature, _temperatureIsDefined))
             {
-                if (Temperature != null)
+                if ((Temperature != null))
                 {
                     writer.WritePropertyName("temperature"u8);
                     writer.WriteNumberValue(Temperature.Value);
@@ -136,7 +136,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(Seed, _seedIsDefined))
             {
-                if (Seed != null)
+                if ((Seed != null))
                 {
                     writer.WritePropertyName("seed"u8);
                     writer.WriteNumberValue(Seed.Value);
@@ -148,13 +148,13 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsCollectionDefined(Stop))
             {
-                if (Stop != null)
+                if ((Stop != null))
                 {
                     writer.WritePropertyName("stop"u8);
                     writer.WriteStartArray();
                     foreach (string item in Stop)
                     {
-                        if (item == null)
+                        if ((item == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -168,7 +168,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     writer.WriteNull("stop"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -187,26 +187,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ChatCompletionCommonModelParameters IJsonModel<ChatCompletionCommonModelParameters>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ChatCompletionCommonModelParameters IJsonModel<ChatCompletionCommonModelParameters>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ChatCompletionCommonModelParameters JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ChatCompletionCommonModelParameters>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ChatCompletionCommonModelParameters>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ChatCompletionCommonModelParameters)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeChatCompletionCommonModelParameters(document.RootElement, options);
+            return ChatCompletionCommonModelParameters.DeserializeChatCompletionCommonModelParameters(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ChatCompletionCommonModelParameters DeserializeChatCompletionCommonModelParameters(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -229,7 +229,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("model"u8))
                 {
                     modelNameIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         modelName = null;
                         continue;
@@ -240,7 +240,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("frequencyPenalty"u8))
                 {
                     frequencyPenaltyIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         frequencyPenalty = null;
                         continue;
@@ -251,7 +251,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("presencePenalty"u8))
                 {
                     presencePenaltyIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         presencePenalty = null;
                         continue;
@@ -262,7 +262,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maxTokens"u8))
                 {
                     maxTokensIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maxTokens = null;
                         continue;
@@ -273,7 +273,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("temperature"u8))
                 {
                     temperatureIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         temperature = null;
                         continue;
@@ -284,7 +284,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("seed"u8))
                 {
                     seedIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         seed = null;
                         continue;
@@ -294,7 +294,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("stop"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         stop = null;
                         continue;
@@ -302,7 +302,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -314,7 +314,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     stop = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

@@ -8,14 +8,14 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class UnknownTelephonyOutboundRetryPolicy : TelephonyOutboundRetryPolicy
     {
         /// <summary> Initializes a new instance of <see cref="UnknownTelephonyOutboundRetryPolicy"/>. </summary>
         /// <param name="type"> The retry strategy. Only fixed-interval retries are currently supported. </param>
         /// <param name="maxAttempts"> The maximum number of provider attempts, including the first attempt. Defaults to 1. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownTelephonyOutboundRetryPolicy(TelephonyOutboundRetryPolicyType @type, int? maxAttempts, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", maxAttempts, additionalBinaryDataProperties)
+        internal UnknownTelephonyOutboundRetryPolicy(TelephonyOutboundRetryPolicyType @type, int? maxAttempts, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type != default) ? @type : "unknown", maxAttempts, additionalBinaryDataProperties)
         {
         }
     }

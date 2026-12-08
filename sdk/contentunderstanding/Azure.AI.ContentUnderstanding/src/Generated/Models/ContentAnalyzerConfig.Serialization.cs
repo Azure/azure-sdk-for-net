@@ -19,13 +19,13 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ContentAnalyzerConfig PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentAnalyzerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentAnalyzerConfig>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeContentAnalyzerConfig(document.RootElement, options);
+                        return ContentAnalyzerConfig.DeserializeContentAnalyzerConfig(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ContentAnalyzerConfig)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentAnalyzerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentAnalyzerConfig>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.AI.ContentUnderstanding
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ContentAnalyzerConfig>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ContentAnalyzerConfig>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ContentAnalyzerConfig IPersistableModel<ContentAnalyzerConfig>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ContentAnalyzerConfig IPersistableModel<ContentAnalyzerConfig>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ContentAnalyzerConfig>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.ContentUnderstanding
         void IJsonModel<ContentAnalyzerConfig>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentAnalyzerConfig>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentAnalyzerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ContentAnalyzerConfig)} does not support writing '{format}' format.");
             }
@@ -84,7 +84,7 @@ namespace Azure.AI.ContentUnderstanding
                 writer.WriteStartArray();
                 foreach (string item in Locales)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -150,7 +150,7 @@ namespace Azure.AI.ContentUnderstanding
                 foreach (var item in ContentCategories)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<ContentCategoryDefinition>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
@@ -187,9 +187,9 @@ namespace Azure.AI.ContentUnderstanding
             if (Optional.IsDefined(ChunkingStrategy))
             {
                 writer.WritePropertyName("chunkingStrategy"u8);
-                writer.WriteObjectValue(ChunkingStrategy, options);
+                writer.WriteObjectValue<ChunkingStrategy>(ChunkingStrategy, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -208,26 +208,26 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ContentAnalyzerConfig IJsonModel<ContentAnalyzerConfig>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ContentAnalyzerConfig IJsonModel<ContentAnalyzerConfig>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ContentAnalyzerConfig JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentAnalyzerConfig>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentAnalyzerConfig>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ContentAnalyzerConfig)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeContentAnalyzerConfig(document.RootElement, options);
+            return ContentAnalyzerConfig.DeserializeContentAnalyzerConfig(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ContentAnalyzerConfig DeserializeContentAnalyzerConfig(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -256,7 +256,7 @@ namespace Azure.AI.ContentUnderstanding
             {
                 if (prop.NameEquals("returnDetails"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -265,14 +265,14 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("locales"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -286,7 +286,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("enableOcr"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -295,7 +295,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("enableLayout"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -304,7 +304,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("enableFigureDescription"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -313,7 +313,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("enableFigureAnalysis"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -322,7 +322,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("enableFormula"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -331,7 +331,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("tableFormat"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -340,7 +340,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("chartFormat"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -349,7 +349,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("annotationFormat"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -358,7 +358,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("disableFaceBlurring"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -367,7 +367,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("estimateFieldSourceAndConfidence"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -376,7 +376,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("contentCategories"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -390,7 +390,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("enableSegment"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -399,7 +399,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("segmentPerPage"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -408,7 +408,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("omitContent"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -417,7 +417,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("workflow"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -426,7 +426,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("allowInputTruncation"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -435,7 +435,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("allowInPageSegments"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -444,21 +444,21 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("chunkingStrategy"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     chunkingStrategy = ChunkingStrategy.DeserializeChunkingStrategy(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new ContentAnalyzerConfig(
                 shouldReturnDetails,
-                locales ?? new ChangeTrackingList<string>(),
+                (locales ?? new ChangeTrackingList<string>()),
                 enableOcr,
                 enableLayout,
                 enableFigureDescription,
@@ -469,7 +469,7 @@ namespace Azure.AI.ContentUnderstanding
                 annotationFormat,
                 disableFaceBlurring,
                 estimateFieldSourceAndConfidence,
-                contentCategories ?? new ChangeTrackingDictionary<string, ContentCategoryDefinition>(),
+                (contentCategories ?? new ChangeTrackingDictionary<string, ContentCategoryDefinition>()),
                 enableSegment,
                 segmentPerPage,
                 shouldOmitContent,

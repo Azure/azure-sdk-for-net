@@ -28,7 +28,7 @@ namespace Azure.Storage.Files.Shares
             uri.AppendPath("/", false);
             uri.AppendQuery("restype", "service", true);
             uri.AppendQuery("comp", "properties", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -36,12 +36,12 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
             request.Headers.SetValue("Content-Type", "application/xml");
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }
@@ -56,7 +56,7 @@ namespace Azure.Storage.Files.Shares
             uri.AppendPath("/", false);
             uri.AppendQuery("restype", "service", true);
             uri.AppendQuery("comp", "properties", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -64,11 +64,11 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }
@@ -82,23 +82,23 @@ namespace Azure.Storage.Files.Shares
             uri.Reset(_endpoint);
             uri.AppendPath("/", false);
             uri.AppendQuery("comp", "list", true);
-            if (prefix != null)
+            if ((prefix != null))
             {
                 uri.AppendQuery("prefix", prefix, true);
             }
-            if (marker != null)
+            if ((marker != null))
             {
                 uri.AppendQuery("marker", marker, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
-            if (include != null && !(include is ChangeTrackingList<ListSharesIncludeType> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((include != null) && !((include is ChangeTrackingList<ListSharesIncludeType> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("include", include, ",", escape: true);
             }
@@ -106,11 +106,11 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }
@@ -125,7 +125,7 @@ namespace Azure.Storage.Files.Shares
             uri.AppendPath("/", false);
             uri.AppendQuery("restype", "service", true);
             uri.AppendQuery("comp", "userdelegationkey", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -134,7 +134,7 @@ namespace Azure.Storage.Files.Shares
             request.Uri = uri;
             request.Method = RequestMethod.Post;
             request.Headers.SetValue("Content-Type", "application/xml");
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }

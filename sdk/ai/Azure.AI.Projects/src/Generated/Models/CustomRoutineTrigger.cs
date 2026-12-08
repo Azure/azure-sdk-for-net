@@ -10,7 +10,7 @@ using System.Text.Json;
 namespace Azure.AI.Projects
 {
     /// <summary> A custom event routine trigger. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class CustomRoutineTrigger : RoutineTrigger
     {
         /// <summary> Initializes a new instance of <see cref="CustomRoutineTrigger"/>. </summary>

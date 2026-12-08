@@ -64,7 +64,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateVectorStoreFileBatchRequest(vectorStoreId, content, context);
+                using HttpMessage message = this.CreateCreateVectorStoreFileBatchRequest(vectorStoreId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -93,7 +93,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateVectorStoreFileBatchRequest(vectorStoreId, content, context);
+                using HttpMessage message = this.CreateCreateVectorStoreFileBatchRequest(vectorStoreId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -112,9 +112,9 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<VectorStoreFileBatch> CreateVectorStoreFileBatch(string vectorStoreId, IEnumerable<string> fileIds = default, IEnumerable<VectorStoreDataSource> dataSources = default, VectorStoreChunkingStrategy chunkingStrategy = default, CancellationToken cancellationToken = default)
         {
-            CreateVectorStoreFileBatchContent spreadModel = new CreateVectorStoreFileBatchContent(fileIds?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), dataSources?.ToList() as IList<VectorStoreDataSource> ?? new ChangeTrackingList<VectorStoreDataSource>(), chunkingStrategy, default);
-            Response result = CreateVectorStoreFileBatch(vectorStoreId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            CreateVectorStoreFileBatchContent spreadModel = new CreateVectorStoreFileBatchContent((fileIds?.ToList() as IList<string> ?? new ChangeTrackingList<string>()), (dataSources?.ToList() as IList<VectorStoreDataSource> ?? new ChangeTrackingList<VectorStoreDataSource>()), chunkingStrategy, default);
+            Response result = this.CreateVectorStoreFileBatch(vectorStoreId, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((VectorStoreFileBatch)result), result);
         }
 
         /// <summary> Create a vector store file batch. </summary>
@@ -126,9 +126,9 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<VectorStoreFileBatch>> CreateVectorStoreFileBatchAsync(string vectorStoreId, IEnumerable<string> fileIds = default, IEnumerable<VectorStoreDataSource> dataSources = default, VectorStoreChunkingStrategy chunkingStrategy = default, CancellationToken cancellationToken = default)
         {
-            CreateVectorStoreFileBatchContent spreadModel = new CreateVectorStoreFileBatchContent(fileIds?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), dataSources?.ToList() as IList<VectorStoreDataSource> ?? new ChangeTrackingList<VectorStoreDataSource>(), chunkingStrategy, default);
-            Response result = await CreateVectorStoreFileBatchAsync(vectorStoreId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            CreateVectorStoreFileBatchContent spreadModel = new CreateVectorStoreFileBatchContent((fileIds?.ToList() as IList<string> ?? new ChangeTrackingList<string>()), (dataSources?.ToList() as IList<VectorStoreDataSource> ?? new ChangeTrackingList<VectorStoreDataSource>()), chunkingStrategy, default);
+            Response result = await this.CreateVectorStoreFileBatchAsync(vectorStoreId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((VectorStoreFileBatch)result), result);
         }
 
         /// <summary>
@@ -150,7 +150,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetVectorStoreFileBatchRequest(vectorStoreId, batchId, context);
+                using HttpMessage message = this.CreateGetVectorStoreFileBatchRequest(vectorStoreId, batchId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -179,7 +179,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetVectorStoreFileBatchRequest(vectorStoreId, batchId, context);
+                using HttpMessage message = this.CreateGetVectorStoreFileBatchRequest(vectorStoreId, batchId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -196,8 +196,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<VectorStoreFileBatch> GetVectorStoreFileBatch(string vectorStoreId, string batchId, CancellationToken cancellationToken = default)
         {
-            Response result = GetVectorStoreFileBatch(vectorStoreId, batchId, cancellationToken.ToRequestContext());
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            Response result = this.GetVectorStoreFileBatch(vectorStoreId, batchId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((VectorStoreFileBatch)result), result);
         }
 
         /// <summary> Retrieve a vector store file batch. </summary>
@@ -207,8 +207,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<VectorStoreFileBatch>> GetVectorStoreFileBatchAsync(string vectorStoreId, string batchId, CancellationToken cancellationToken = default)
         {
-            Response result = await GetVectorStoreFileBatchAsync(vectorStoreId, batchId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            Response result = await this.GetVectorStoreFileBatchAsync(vectorStoreId, batchId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((VectorStoreFileBatch)result), result);
         }
 
         /// <summary>
@@ -230,7 +230,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCancelVectorStoreFileBatchRequest(vectorStoreId, batchId, context);
+                using HttpMessage message = this.CreateCancelVectorStoreFileBatchRequest(vectorStoreId, batchId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -259,7 +259,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCancelVectorStoreFileBatchRequest(vectorStoreId, batchId, context);
+                using HttpMessage message = this.CreateCancelVectorStoreFileBatchRequest(vectorStoreId, batchId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -276,8 +276,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<VectorStoreFileBatch> CancelVectorStoreFileBatch(string vectorStoreId, string batchId, CancellationToken cancellationToken = default)
         {
-            Response result = CancelVectorStoreFileBatch(vectorStoreId, batchId, cancellationToken.ToRequestContext());
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            Response result = this.CancelVectorStoreFileBatch(vectorStoreId, batchId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((VectorStoreFileBatch)result), result);
         }
 
         /// <summary> Cancel a vector store file batch. This attempts to cancel the processing of files in this batch as soon as possible. </summary>
@@ -287,8 +287,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<VectorStoreFileBatch>> CancelVectorStoreFileBatchAsync(string vectorStoreId, string batchId, CancellationToken cancellationToken = default)
         {
-            Response result = await CancelVectorStoreFileBatchAsync(vectorStoreId, batchId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            Response result = await this.CancelVectorStoreFileBatchAsync(vectorStoreId, batchId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((VectorStoreFileBatch)result), result);
         }
     }
 }

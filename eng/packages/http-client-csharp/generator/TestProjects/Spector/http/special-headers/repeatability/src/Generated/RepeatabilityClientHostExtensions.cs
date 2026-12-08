@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace SpecialHeaders.Repeatability
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class RepeatabilityClientHostExtensions
     {
         public static IClientBuilder AddRepeatabilityClient(this IHostApplicationBuilder host, string sectionName) => throw null;

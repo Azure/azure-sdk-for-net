@@ -20,7 +20,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="filePath"> The file path for the file file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> or <paramref name="filePath"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="filePath"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public StacAssetData(AssetMetadata data, string filePath)
         {
             Argument.AssertNotNull(data, nameof(data));
@@ -34,7 +34,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="data"> Asset metadata. </param>
         /// <param name="file"> The content for the file file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> or <paramref name="file"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public StacAssetData(AssetMetadata data, Stream @file)
         {
             Argument.AssertNotNull(data, nameof(data));
@@ -48,7 +48,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="data"> Asset metadata. </param>
         /// <param name="file"> The content for the file file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> or <paramref name="file"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public StacAssetData(AssetMetadata data, BinaryData @file)
         {
             Argument.AssertNotNull(data, nameof(data));
@@ -62,7 +62,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="data"> Asset metadata. </param>
         /// <param name="file"> Binary file content to be uploaded. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> or <paramref name="file"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public StacAssetData(AssetMetadata data, FileBinaryContent @file)
         {
             Argument.AssertNotNull(data, nameof(data));
@@ -76,7 +76,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public AssetMetadata Data { get; }
 
         /// <summary> Binary file content to be uploaded. </summary>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent File { get; }
     }
 }

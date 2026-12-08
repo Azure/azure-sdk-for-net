@@ -20,13 +20,13 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override KnowledgeRetrievalReasoningEffort PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeKnowledgeRetrievalMinimalReasoningEffort(document.RootElement, options);
+                        return KnowledgeRetrievalMinimalReasoningEffort.DeserializeKnowledgeRetrievalMinimalReasoningEffort(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(KnowledgeRetrievalMinimalReasoningEffort)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        KnowledgeRetrievalMinimalReasoningEffort IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>.Create(BinaryData data, ModelReaderWriterOptions options) => (KnowledgeRetrievalMinimalReasoningEffort)PersistableModelCreateCore(data, options);
+        KnowledgeRetrievalMinimalReasoningEffort IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>.Create(BinaryData data, ModelReaderWriterOptions options) => ((KnowledgeRetrievalMinimalReasoningEffort)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         void IJsonModel<KnowledgeRetrievalMinimalReasoningEffort>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,8 +69,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(KnowledgeRetrievalMinimalReasoningEffort)} does not support writing '{format}' format.");
             }
@@ -79,26 +79,26 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        KnowledgeRetrievalMinimalReasoningEffort IJsonModel<KnowledgeRetrievalMinimalReasoningEffort>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (KnowledgeRetrievalMinimalReasoningEffort)JsonModelCreateCore(ref reader, options);
+        KnowledgeRetrievalMinimalReasoningEffort IJsonModel<KnowledgeRetrievalMinimalReasoningEffort>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((KnowledgeRetrievalMinimalReasoningEffort)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override KnowledgeRetrievalReasoningEffort JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<KnowledgeRetrievalMinimalReasoningEffort>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(KnowledgeRetrievalMinimalReasoningEffort)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeKnowledgeRetrievalMinimalReasoningEffort(document.RootElement, options);
+            return KnowledgeRetrievalMinimalReasoningEffort.DeserializeKnowledgeRetrievalMinimalReasoningEffort(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static KnowledgeRetrievalMinimalReasoningEffort DeserializeKnowledgeRetrievalMinimalReasoningEffort(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -111,7 +111,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     kind = new KnowledgeRetrievalReasoningEffortKind(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

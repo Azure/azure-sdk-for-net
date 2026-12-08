@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Search.Documents.Indexes
 {
     /// <summary> Extension methods to add <see cref="SearchIndexClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class SearchIndexClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="SearchIndexClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

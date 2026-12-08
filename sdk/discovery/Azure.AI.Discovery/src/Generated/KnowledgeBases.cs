@@ -66,7 +66,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-                using HttpMessage message = CreateGetRequest(knowledgeBaseName, context);
+                using HttpMessage message = this.CreateGetRequest(knowledgeBaseName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -98,7 +98,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-                using HttpMessage message = CreateGetRequest(knowledgeBaseName, context);
+                using HttpMessage message = this.CreateGetRequest(knowledgeBaseName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -118,8 +118,8 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-            Response result = Get(knowledgeBaseName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeBase)result, result);
+            Response result = this.Get(knowledgeBaseName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KnowledgeBase)result), result);
         }
 
         /// <summary> Fetch a KnowledgeBase by name. </summary>
@@ -132,8 +132,8 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-            Response result = await GetAsync(knowledgeBaseName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeBase)result, result);
+            Response result = await this.GetAsync(knowledgeBaseName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KnowledgeBase)result), result);
         }
 
         /// <summary>
@@ -208,7 +208,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationStatusRequest(knowledgeBaseName, operationId, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(knowledgeBaseName, operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -242,7 +242,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationStatusRequest(knowledgeBaseName, operationId, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(knowledgeBaseName, operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -264,8 +264,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = GetOperationStatus(knowledgeBaseName, operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeBaseOperationResult)result, result);
+            Response result = this.GetOperationStatus(knowledgeBaseName, operationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KnowledgeBaseOperationResult)result), result);
         }
 
         /// <summary> Get the status of a long-running operation. </summary>
@@ -280,8 +280,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = await GetOperationStatusAsync(knowledgeBaseName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeBaseOperationResult)result, result);
+            Response result = await this.GetOperationStatusAsync(knowledgeBaseName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KnowledgeBaseOperationResult)result), result);
         }
 
         /// <summary> Start indexing. </summary>
@@ -301,7 +301,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStartIndexingRequest(knowledgeBaseName, content, context);
+                using HttpMessage message = this.CreateStartIndexingRequest(knowledgeBaseName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "KnowledgeBases.StartIndexing", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -328,7 +328,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStartIndexingRequest(knowledgeBaseName, content, context);
+                using HttpMessage message = this.CreateStartIndexingRequest(knowledgeBaseName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "KnowledgeBases.StartIndexing", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -351,7 +351,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
             StartIndexingContent spreadModel = new StartIndexingContent(nodePoolId, projectId, default);
-            return StartIndexing(waitUntil, knowledgeBaseName, spreadModel, cancellationToken.ToRequestContext());
+            return this.StartIndexing(waitUntil, knowledgeBaseName, spreadModel, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Start indexing. </summary>
@@ -367,7 +367,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
             StartIndexingContent spreadModel = new StartIndexingContent(nodePoolId, projectId, default);
-            return await StartIndexingAsync(waitUntil, knowledgeBaseName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.StartIndexingAsync(waitUntil, knowledgeBaseName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Cancel indexing. </summary>
@@ -385,7 +385,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-                using HttpMessage message = CreateCancelIndexingRequest(knowledgeBaseName, context);
+                using HttpMessage message = this.CreateCancelIndexingRequest(knowledgeBaseName, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "KnowledgeBases.CancelIndexing", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -410,7 +410,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-                using HttpMessage message = CreateCancelIndexingRequest(knowledgeBaseName, context);
+                using HttpMessage message = this.CreateCancelIndexingRequest(knowledgeBaseName, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "KnowledgeBases.CancelIndexing", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -430,7 +430,7 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-            return CancelIndexing(waitUntil, knowledgeBaseName, cancellationToken.ToRequestContext());
+            return this.CancelIndexing(waitUntil, knowledgeBaseName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Cancel indexing. </summary>
@@ -443,7 +443,7 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-            return await CancelIndexingAsync(waitUntil, knowledgeBaseName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CancelIndexingAsync(waitUntil, knowledgeBaseName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Search the knowledge base. </summary>
@@ -463,7 +463,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSearchRequest(knowledgeBaseName, content, context);
+                using HttpMessage message = this.CreateSearchRequest(knowledgeBaseName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "KnowledgeBases.Search", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -490,7 +490,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSearchRequest(knowledgeBaseName, content, context);
+                using HttpMessage message = this.CreateSearchRequest(knowledgeBaseName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "KnowledgeBases.Search", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -512,7 +512,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return Search(waitUntil, knowledgeBaseName, body, cancellationToken.ToRequestContext());
+            return this.Search(waitUntil, knowledgeBaseName, body, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Search the knowledge base. </summary>
@@ -527,7 +527,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await SearchAsync(waitUntil, knowledgeBaseName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SearchAsync(waitUntil, knowledgeBaseName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Delete a KnowledgeBase. </summary>
@@ -540,7 +540,7 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-            return Delete(waitUntil, knowledgeBaseName, cancellationToken.ToRequestContext());
+            return this.Delete(waitUntil, knowledgeBaseName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a KnowledgeBase. </summary>
@@ -553,7 +553,7 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
-            return await DeleteAsync(waitUntil, knowledgeBaseName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(waitUntil, knowledgeBaseName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

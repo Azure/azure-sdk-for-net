@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> Known lifecycle phases recorded for a routine run. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct RoutineRunPhase : IEquatable<RoutineRunPhase>
     {
         private readonly string _value;
@@ -60,18 +60,18 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="RoutineRunPhase"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RoutineRunPhase?(string value) => value == null ? (RoutineRunPhase?)null : new RoutineRunPhase(value);
+        public static implicit operator RoutineRunPhase?(string value) => (value == null) ? ((RoutineRunPhase?)null) : new RoutineRunPhase(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is RoutineRunPhase other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is RoutineRunPhase other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(RoutineRunPhase other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

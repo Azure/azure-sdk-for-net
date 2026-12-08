@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Union.Discriminated.Extends._InjectedDiscriminator
 {
-    [PersistableModelProxy(typeof(UnknownInjectedPet))]
+    [PersistableModelProxyAttribute(typeof(UnknownInjectedPet))]
     public abstract partial class InjectedPet : IJsonModel<InjectedPet>
     {
         internal InjectedPet() => throw null;

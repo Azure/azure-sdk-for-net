@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="type"></param>
         /// <param name="agentVersion"> The agent version to route traffic to. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownVersionSelectionRule(VersionSelectorType @type, string agentVersion, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", agentVersion, additionalBinaryDataProperties)
+        internal UnknownVersionSelectionRule(VersionSelectorType @type, string agentVersion, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type != default) ? @type : "unknown", agentVersion, additionalBinaryDataProperties)
         {
         }
     }

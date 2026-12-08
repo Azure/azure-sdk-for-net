@@ -46,18 +46,18 @@ namespace Azure.AI.Discovery
 
         /// <summary> Converts a string to a <see cref="CitationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CitationType?(string value) => value == null ? (CitationType?)null : new CitationType(value);
+        public static implicit operator CitationType?(string value) => (value == null) ? ((CitationType?)null) : new CitationType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is CitationType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is CitationType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(CitationType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

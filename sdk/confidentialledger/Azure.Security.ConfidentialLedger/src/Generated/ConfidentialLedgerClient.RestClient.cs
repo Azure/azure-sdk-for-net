@@ -32,7 +32,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/governance/constitution", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -49,7 +49,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/governance/members", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -72,7 +72,7 @@ namespace Azure.Security.ConfidentialLedger
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -89,7 +89,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/enclaveQuotes", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -106,7 +106,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/collections", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -129,7 +129,7 @@ namespace Azure.Security.ConfidentialLedger
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -146,11 +146,11 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/collections/tags", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (collectionId != null)
+            if ((collectionId != null))
             {
                 uri.AppendQuery("collectionId", collectionId, true);
             }
@@ -173,7 +173,7 @@ namespace Azure.Security.ConfidentialLedger
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -190,23 +190,23 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/transactions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (collectionId != null)
+            if ((collectionId != null))
             {
                 uri.AppendQuery("collectionId", collectionId, true);
             }
-            if (fromTransactionId != null)
+            if ((fromTransactionId != null))
             {
                 uri.AppendQuery("fromTransactionId", fromTransactionId, true);
             }
-            if (toTransactionId != null)
+            if ((toTransactionId != null))
             {
                 uri.AppendQuery("toTransactionId", toTransactionId, true);
             }
-            if (tag != null)
+            if ((tag != null))
             {
                 uri.AppendQuery("tag", tag, true);
             }
@@ -229,7 +229,7 @@ namespace Azure.Security.ConfidentialLedger
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -246,15 +246,15 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/transactions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (collectionId != null)
+            if ((collectionId != null))
             {
                 uri.AppendQuery("collectionId", collectionId, true);
             }
-            if (tags != null)
+            if ((tags != null))
             {
                 uri.AppendQuery("tags", tags, true);
             }
@@ -274,11 +274,11 @@ namespace Azure.Security.ConfidentialLedger
             uri.Reset(_endpoint);
             uri.AppendPath("/app/transactions/", false);
             uri.AppendPath(transactionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (collectionId != null)
+            if ((collectionId != null))
             {
                 uri.AppendQuery("collectionId", collectionId, true);
             }
@@ -297,7 +297,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.AppendPath("/app/transactions/", false);
             uri.AppendPath(transactionId, true);
             uri.AppendPath("/receipt", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -316,7 +316,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.AppendPath("/app/transactions/", false);
             uri.AppendPath(transactionId, true);
             uri.AppendPath("/status", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -333,11 +333,11 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/transactions/current", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (collectionId != null)
+            if ((collectionId != null))
             {
                 uri.AppendQuery("collectionId", collectionId, true);
             }
@@ -354,7 +354,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/users", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -377,7 +377,7 @@ namespace Azure.Security.ConfidentialLedger
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -394,7 +394,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/ledgerUsers", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -417,7 +417,7 @@ namespace Azure.Security.ConfidentialLedger
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -435,7 +435,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.Reset(_endpoint);
             uri.AppendPath("/app/users/", false);
             uri.AppendPath(userId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -452,7 +452,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.Reset(_endpoint);
             uri.AppendPath("/app/users/", false);
             uri.AppendPath(userId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -470,7 +470,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.Reset(_endpoint);
             uri.AppendPath("/app/users/", false);
             uri.AppendPath(userId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -490,7 +490,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.Reset(_endpoint);
             uri.AppendPath("/app/ledgerUsers/", false);
             uri.AppendPath(userId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -507,7 +507,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.Reset(_endpoint);
             uri.AppendPath("/app/ledgerUsers/", false);
             uri.AppendPath(userId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -525,7 +525,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.Reset(_endpoint);
             uri.AppendPath("/app/ledgerUsers/", false);
             uri.AppendPath(userId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -544,7 +544,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/userDefinedEndpoints", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -561,7 +561,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/userDefinedEndpoints", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -579,7 +579,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/userDefinedEndpoints/runtimeOptions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -596,7 +596,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/userDefinedEndpoints/runtimeOptions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -615,7 +615,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/userDefinedEndpoints/modules", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -633,7 +633,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/userDefinedFunctions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -656,7 +656,7 @@ namespace Azure.Security.ConfidentialLedger
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -674,7 +674,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.Reset(_endpoint);
             uri.AppendPath("/app/userDefinedFunctions/", false);
             uri.AppendPath(functionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -691,7 +691,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.Reset(_endpoint);
             uri.AppendPath("/app/userDefinedFunctions/", false);
             uri.AppendPath(functionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -709,7 +709,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.Reset(_endpoint);
             uri.AppendPath("/app/userDefinedFunctions/", false);
             uri.AppendPath(functionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -730,7 +730,7 @@ namespace Azure.Security.ConfidentialLedger
             uri.AppendPath("/app/userDefinedFunctions/", false);
             uri.AppendPath(functionId, true);
             uri.AppendPath(":execute", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -738,7 +738,7 @@ namespace Azure.Security.ConfidentialLedger
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json");
             }
@@ -752,7 +752,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/roles", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -770,7 +770,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/roles", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -789,7 +789,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/roles", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -808,7 +808,7 @@ namespace Azure.Security.ConfidentialLedger
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/app/roles", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

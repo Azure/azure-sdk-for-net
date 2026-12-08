@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.ClientDoc
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ClientDocClientHostExtensions
     {
         public static IClientBuilder AddClientDocClient(this IHostApplicationBuilder host, string sectionName) => throw null;

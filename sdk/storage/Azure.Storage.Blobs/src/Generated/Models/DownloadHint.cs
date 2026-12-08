@@ -47,18 +47,18 @@ namespace Azure.Storage.Blobs.Models
 
         /// <summary> Converts a string to a <see cref="DownloadHint"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DownloadHint?(string value) => value == null ? (DownloadHint?)null : new DownloadHint(value);
+        public static implicit operator DownloadHint?(string value) => (value == null) ? ((DownloadHint?)null) : new DownloadHint(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DownloadHint other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is DownloadHint other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(DownloadHint other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

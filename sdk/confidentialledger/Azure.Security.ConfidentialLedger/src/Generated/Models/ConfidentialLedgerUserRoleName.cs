@@ -57,18 +57,18 @@ namespace Azure.Security.ConfidentialLedger.Models
 
         /// <summary> Converts a string to a <see cref="ConfidentialLedgerUserRoleName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConfidentialLedgerUserRoleName?(string value) => value == null ? (ConfidentialLedgerUserRoleName?)null : new ConfidentialLedgerUserRoleName(value);
+        public static implicit operator ConfidentialLedgerUserRoleName?(string value) => (value == null) ? ((ConfidentialLedgerUserRoleName?)null) : new ConfidentialLedgerUserRoleName(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ConfidentialLedgerUserRoleName other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ConfidentialLedgerUserRoleName other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ConfidentialLedgerUserRoleName other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

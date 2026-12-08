@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> Memory item kind. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal readonly partial struct MemoryItemKind : IEquatable<MemoryItemKind>
     {
         private readonly string _value;
@@ -55,18 +55,18 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <summary> Converts a string to a <see cref="MemoryItemKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MemoryItemKind?(string value) => value == null ? (MemoryItemKind?)null : new MemoryItemKind(value);
+        public static implicit operator MemoryItemKind?(string value) => (value == null) ? ((MemoryItemKind?)null) : new MemoryItemKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is MemoryItemKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is MemoryItemKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(MemoryItemKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

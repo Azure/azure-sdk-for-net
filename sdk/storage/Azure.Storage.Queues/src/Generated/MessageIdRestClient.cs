@@ -76,7 +76,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateRequest(messageId, popReceipt, visibilityTimeout, content, timeout, context);
+                using HttpMessage message = this.CreateUpdateRequest(messageId, popReceipt, visibilityTimeout, content, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -118,7 +118,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateRequest(messageId, popReceipt, visibilityTimeout, content, timeout, context);
+                using HttpMessage message = this.CreateUpdateRequest(messageId, popReceipt, visibilityTimeout, content, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -151,7 +151,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Update(string messageId, string popReceipt, int visibilityTimeout, QueueMessage queueMessage = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Update(messageId, popReceipt, visibilityTimeout, queueMessage, timeout, cancellationToken.ToRequestContext());
+            return this.Update(messageId, popReceipt, visibilityTimeout, queueMessage, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Updates the visibility timeout of a message. This operation can also be used to update the contents of a message. </summary>
@@ -177,7 +177,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> UpdateAsync(string messageId, string popReceipt, int visibilityTimeout, QueueMessage queueMessage = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await UpdateAsync(messageId, popReceipt, visibilityTimeout, queueMessage, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.UpdateAsync(messageId, popReceipt, visibilityTimeout, queueMessage, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(messageId, popReceipt, timeout, context);
+                using HttpMessage message = this.CreateDeleteRequest(messageId, popReceipt, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -242,7 +242,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(messageId, popReceipt, timeout, context);
+                using HttpMessage message = this.CreateDeleteRequest(messageId, popReceipt, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -266,7 +266,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Delete(string messageId, string popReceipt, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Delete(messageId, popReceipt, timeout, cancellationToken.ToRequestContext());
+            return this.Delete(messageId, popReceipt, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes the specified message. </summary>
@@ -283,7 +283,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> DeleteAsync(string messageId, string popReceipt, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteAsync(messageId, popReceipt, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(messageId, popReceipt, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

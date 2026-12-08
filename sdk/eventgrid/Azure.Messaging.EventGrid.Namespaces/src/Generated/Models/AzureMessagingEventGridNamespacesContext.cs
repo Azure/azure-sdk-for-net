@@ -14,15 +14,15 @@ namespace Azure.Messaging.EventGrid.Namespaces
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(AcknowledgeResult))]
-    [ModelReaderWriterBuildable(typeof(BrokerProperties))]
-    [ModelReaderWriterBuildable(typeof(FailedLockToken))]
-    [ModelReaderWriterBuildable(typeof(ReceiveDetails))]
-    [ModelReaderWriterBuildable(typeof(ReceiveResult))]
-    [ModelReaderWriterBuildable(typeof(RejectResult))]
-    [ModelReaderWriterBuildable(typeof(ReleaseResult))]
-    [ModelReaderWriterBuildable(typeof(RenewLocksResult))]
-    [ModelReaderWriterBuildable(typeof(ResponseError))]
+    [ModelReaderWriterBuildableAttribute(typeof(AcknowledgeResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(BrokerProperties))]
+    [ModelReaderWriterBuildableAttribute(typeof(FailedLockToken))]
+    [ModelReaderWriterBuildableAttribute(typeof(ReceiveDetails))]
+    [ModelReaderWriterBuildableAttribute(typeof(ReceiveResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(RejectResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(ReleaseResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(RenewLocksResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(ResponseError))]
     public partial class AzureMessagingEventGridNamespacesContext : ModelReaderWriterContext
     {
     }

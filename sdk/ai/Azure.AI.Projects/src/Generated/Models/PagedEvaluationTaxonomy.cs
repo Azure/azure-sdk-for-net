@@ -9,7 +9,7 @@ using System.Linq;
 
 namespace Azure.AI.Projects.Evaluation
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class PagedEvaluationTaxonomy
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

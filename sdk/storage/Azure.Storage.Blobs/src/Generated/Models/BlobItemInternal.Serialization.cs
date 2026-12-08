@@ -27,13 +27,13 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BlobItemInternal PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobItemInternal>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobItemInternal>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeBlobItemInternal(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return BlobItemInternal.DeserializeBlobItemInternal(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(BlobItemInternal)} does not support reading '{options.Format}' format.");
@@ -43,7 +43,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobItemInternal>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobItemInternal>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -51,15 +51,15 @@ namespace Azure.Storage.Blobs.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "Blob");
+                            this.WriteXml(writer, options, "Blob");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
@@ -68,11 +68,11 @@ namespace Azure.Storage.Blobs.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BlobItemInternal>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BlobItemInternal>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BlobItemInternal IPersistableModel<BlobItemInternal>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        BlobItemInternal IPersistableModel<BlobItemInternal>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<BlobItemInternal>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
@@ -82,14 +82,14 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -99,14 +99,14 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobItemInternal>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobItemInternal>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
                 throw new FormatException($"The model {nameof(BlobItemInternal)} does not support writing '{format}' format.");
             }
 
             writer.WriteStartElement("Name");
-            writer.WriteObjectValue(Name, options);
+            writer.WriteObjectValue<BlobName>(Name, options);
             writer.WriteEndElement();
             writer.WriteStartElement("Deleted");
             writer.WriteValue(Deleted);
@@ -127,9 +127,9 @@ namespace Azure.Storage.Blobs.Models
                 writer.WriteEndElement();
             }
             writer.WriteStartElement("Properties");
-            writer.WriteObjectValue(Properties, options);
+            writer.WriteObjectValue<BlobPropertiesInternal>(Properties, options);
             writer.WriteEndElement();
-            if (Metadata != null && Optional.IsCollectionDefined(Metadata))
+            if (((Metadata != null) && Optional.IsCollectionDefined(Metadata)))
             {
                 writer.WriteStartElement("Metadata");
                 foreach (var pair in Metadata)
@@ -143,10 +143,10 @@ namespace Azure.Storage.Blobs.Models
             if (Optional.IsDefined(BlobTags))
             {
                 writer.WriteStartElement("Tags");
-                writer.WriteObjectValue(BlobTags, options);
+                writer.WriteObjectValue<BlobTags>(BlobTags, options);
                 writer.WriteEndElement();
             }
-            if (OrMetadata != null && Optional.IsCollectionDefined(OrMetadata))
+            if (((OrMetadata != null) && Optional.IsCollectionDefined(OrMetadata)))
             {
                 writer.WriteStartElement("OrMetadata");
                 foreach (var pair in OrMetadata)
@@ -169,7 +169,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static BlobItemInternal DeserializeBlobItemInternal(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -188,64 +188,64 @@ namespace Azure.Storage.Blobs.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "Name")
+                if ((localName == "Name"))
                 {
                     name = BlobName.DeserializeBlobName(child, options);
                     continue;
                 }
-                if (localName == "Deleted")
+                if ((localName == "Deleted"))
                 {
-                    deleted = (bool)child;
+                    deleted = ((bool)child);
                     continue;
                 }
-                if (localName == "Snapshot")
+                if ((localName == "Snapshot"))
                 {
-                    snapshot = (string)child;
+                    snapshot = ((string)child);
                     continue;
                 }
-                if (localName == "VersionId")
+                if ((localName == "VersionId"))
                 {
-                    versionId = (string)child;
+                    versionId = ((string)child);
                     continue;
                 }
-                if (localName == "IsCurrentVersion")
+                if ((localName == "IsCurrentVersion"))
                 {
-                    isCurrentVersion = (bool?)child;
+                    isCurrentVersion = ((bool?)child);
                     continue;
                 }
-                if (localName == "Properties")
+                if ((localName == "Properties"))
                 {
                     properties = BlobPropertiesInternal.DeserializeBlobPropertiesInternal(child, options);
                     continue;
                 }
-                if (localName == "Metadata")
+                if ((localName == "Metadata"))
                 {
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var e in child.Elements())
                     {
-                        dictionary.Add(e.Name.LocalName, (string)e);
+                        dictionary.Add(e.Name.LocalName, ((string)e));
                     }
                     metadata = dictionary;
                     continue;
                 }
-                if (localName == "Tags")
+                if ((localName == "Tags"))
                 {
                     blobTags = BlobTags.DeserializeBlobTags(child, options);
                     continue;
                 }
-                if (localName == "OrMetadata")
+                if ((localName == "OrMetadata"))
                 {
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var e in child.Elements())
                     {
-                        dictionary.Add(e.Name.LocalName, (string)e);
+                        dictionary.Add(e.Name.LocalName, ((string)e));
                     }
                     orMetadata = dictionary;
                     continue;
                 }
-                if (localName == "HasVersionsOnly")
+                if ((localName == "HasVersionsOnly"))
                 {
-                    hasVersionsOnly = (bool?)child;
+                    hasVersionsOnly = ((bool?)child);
                     continue;
                 }
             }
@@ -256,14 +256,14 @@ namespace Azure.Storage.Blobs.Models
                 versionId,
                 isCurrentVersion,
                 properties,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
                 blobTags,
-                orMetadata ?? new ChangeTrackingDictionary<string, string>(),
+                (orMetadata ?? new ChangeTrackingDictionary<string, string>()),
                 hasVersionsOnly);
         }
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

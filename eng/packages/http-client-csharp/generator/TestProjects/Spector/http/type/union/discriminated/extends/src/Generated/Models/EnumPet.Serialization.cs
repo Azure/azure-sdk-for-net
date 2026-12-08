@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Union.Discriminated.Extends._EnumDiscriminator
 {
-    [PersistableModelProxy(typeof(UnknownEnumPet))]
+    [PersistableModelProxyAttribute(typeof(UnknownEnumPet))]
     public abstract partial class EnumPet : IJsonModel<EnumPet>
     {
         internal EnumPet() => throw null;

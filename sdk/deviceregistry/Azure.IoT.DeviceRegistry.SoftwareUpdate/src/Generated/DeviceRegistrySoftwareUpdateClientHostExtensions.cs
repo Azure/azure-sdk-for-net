@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 {
     /// <summary> Extension methods to add <see cref="DeviceRegistrySoftwareUpdateClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class DeviceRegistrySoftwareUpdateClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="DeviceRegistrySoftwareUpdateClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

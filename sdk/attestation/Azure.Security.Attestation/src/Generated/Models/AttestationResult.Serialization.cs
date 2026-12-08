@@ -22,13 +22,13 @@ namespace Azure.Security.Attestation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AttestationResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AttestationResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AttestationResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAttestationResult(document.RootElement, options);
+                        return AttestationResult.DeserializeAttestationResult(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AttestationResult)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.Security.Attestation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AttestationResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AttestationResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -49,11 +49,11 @@ namespace Azure.Security.Attestation
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AttestationResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AttestationResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AttestationResult IPersistableModel<AttestationResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AttestationResult IPersistableModel<AttestationResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AttestationResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -63,7 +63,7 @@ namespace Azure.Security.Attestation
         void IJsonModel<AttestationResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -71,8 +71,8 @@ namespace Azure.Security.Attestation
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AttestationResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AttestationResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AttestationResult)} does not support writing '{format}' format.");
             }
@@ -139,7 +139,7 @@ namespace Azure.Security.Attestation
             if (Optional.IsDefined(PolicySigner))
             {
                 writer.WritePropertyName("x-ms-policy-signer"u8);
-                writer.WriteObjectValue(PolicySigner, options);
+                writer.WriteObjectValue<AttestationSigner>(PolicySigner, options);
             }
             if (Optional.IsDefined(PolicyHash))
             {
@@ -234,19 +234,19 @@ namespace Azure.Security.Attestation
             if (Optional.IsDefined(DeprecatedPolicySigner))
             {
                 writer.WritePropertyName("policy_signer"u8);
-                writer.WriteObjectValue(DeprecatedPolicySigner, options);
+                writer.WriteObjectValue<AttestationSigner>(DeprecatedPolicySigner, options);
             }
             if (Optional.IsDefined(DeprecatedPolicyHash))
             {
                 writer.WritePropertyName("policy_hash"u8);
-                SerializeDeprecatedPolicyHash(writer, options);
+                this.SerializeDeprecatedPolicyHash(writer, options);
             }
             if (Optional.IsDefined(DeprecatedRpData))
             {
                 writer.WritePropertyName("rp_data"u8);
                 writer.WriteStringValue(DeprecatedRpData);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -265,26 +265,26 @@ namespace Azure.Security.Attestation
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AttestationResult IJsonModel<AttestationResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AttestationResult IJsonModel<AttestationResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AttestationResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AttestationResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AttestationResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AttestationResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAttestationResult(document.RootElement, options);
+            return AttestationResult.DeserializeAttestationResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AttestationResult DeserializeAttestationResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -337,7 +337,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("iat"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -346,7 +346,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("exp"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -355,7 +355,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("nbf"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -364,7 +364,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("cnf"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -383,7 +383,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("x-ms-runtime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -392,7 +392,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("x-ms-inittime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -401,7 +401,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("x-ms-policy"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -415,7 +415,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("x-ms-policy-signer"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -424,7 +424,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("x-ms-policy-hash"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -433,7 +433,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("x-ms-sgx-is-debuggable"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -442,7 +442,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("x-ms-sgx-product-id"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -461,7 +461,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("x-ms-sgx-svn"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -470,7 +470,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("x-ms-sgx-ehd"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -479,7 +479,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("x-ms-sgx-collateral"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -493,7 +493,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("is-debuggable"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -502,7 +502,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("maa-attestationcollateral"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -511,7 +511,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("aas-ehd"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -520,7 +520,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("maa-ehd"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -529,7 +529,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("product-id"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -548,7 +548,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("svn"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -562,7 +562,7 @@ namespace Azure.Security.Attestation
                 }
                 if (prop.NameEquals("policy_signer"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -579,7 +579,7 @@ namespace Azure.Security.Attestation
                     deprecatedRpData = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

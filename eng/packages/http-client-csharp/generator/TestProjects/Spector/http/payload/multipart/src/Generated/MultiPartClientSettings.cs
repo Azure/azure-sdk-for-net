@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Payload.MultiPart
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class MultiPartClientSettings : ClientSettings
     {
         public Uri Endpoint

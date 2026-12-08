@@ -36,15 +36,15 @@ namespace Azure.AI.ContentUnderstanding
             uri.AppendPath(analyzerId, true);
             uri.AppendPath(":analyze", false);
             uri.AppendQuery("api-version", _apiVersion, true);
-            if (stringEncoding != null)
+            if ((stringEncoding != null))
             {
                 uri.AppendQuery("stringEncoding", stringEncoding, true);
             }
-            if (processingLocation != null)
+            if ((processingLocation != null))
             {
                 uri.AppendQuery("processingLocation", processingLocation, true);
             }
-            if (allowInputTruncation != null)
+            if ((allowInputTruncation != null))
             {
                 uri.AppendQuery("allowInputTruncation", TypeFormatters.ConvertToString(allowInputTruncation), true);
             }
@@ -52,7 +52,7 @@ namespace Azure.AI.ContentUnderstanding
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (clientRequestId != null)
+            if ((clientRequestId != null))
             {
                 request.Headers.SetValue("x-ms-client-request-id", TypeFormatters.ConvertToString(clientRequestId));
             }
@@ -71,19 +71,19 @@ namespace Azure.AI.ContentUnderstanding
             uri.AppendPath(analyzerId, true);
             uri.AppendPath(":analyzeBinary", false);
             uri.AppendQuery("api-version", _apiVersion, true);
-            if (stringEncoding != null)
+            if ((stringEncoding != null))
             {
                 uri.AppendQuery("stringEncoding", stringEncoding, true);
             }
-            if (processingLocation != null)
+            if ((processingLocation != null))
             {
                 uri.AppendQuery("processingLocation", processingLocation, true);
             }
-            if (allowInputTruncation != null)
+            if ((allowInputTruncation != null))
             {
                 uri.AppendQuery("allowInputTruncation", TypeFormatters.ConvertToString(allowInputTruncation), true);
             }
-            if (contentRange != null)
+            if ((contentRange != null))
             {
                 uri.AppendQuery("range", contentRange, true);
             }
@@ -92,7 +92,7 @@ namespace Azure.AI.ContentUnderstanding
             request.Uri = uri;
             request.Method = RequestMethod.Post;
             request.Headers.SetValue("Content-Type", contentType);
-            if (clientRequestId != null)
+            if ((clientRequestId != null))
             {
                 request.Headers.SetValue("x-ms-client-request-id", TypeFormatters.ConvertToString(clientRequestId));
             }
@@ -110,15 +110,15 @@ namespace Azure.AI.ContentUnderstanding
             uri.AppendPath(analyzerId, true);
             uri.AppendPath(":analyzeInline", false);
             uri.AppendQuery("api-version", _apiVersion, true);
-            if (stringEncoding != null)
+            if ((stringEncoding != null))
             {
                 uri.AppendQuery("stringEncoding", stringEncoding, true);
             }
-            if (processingLocation != null)
+            if ((processingLocation != null))
             {
                 uri.AppendQuery("processingLocation", processingLocation, true);
             }
-            if (allowInputTruncation != null)
+            if ((allowInputTruncation != null))
             {
                 uri.AppendQuery("allowInputTruncation", TypeFormatters.ConvertToString(allowInputTruncation), true);
             }
@@ -126,7 +126,7 @@ namespace Azure.AI.ContentUnderstanding
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (clientRequestId != null)
+            if ((clientRequestId != null))
             {
                 request.Headers.SetValue("x-ms-client-request-id", TypeFormatters.ConvertToString(clientRequestId));
             }
@@ -145,19 +145,19 @@ namespace Azure.AI.ContentUnderstanding
             uri.AppendPath(analyzerId, true);
             uri.AppendPath(":analyzeBinaryInline", false);
             uri.AppendQuery("api-version", _apiVersion, true);
-            if (stringEncoding != null)
+            if ((stringEncoding != null))
             {
                 uri.AppendQuery("stringEncoding", stringEncoding, true);
             }
-            if (processingLocation != null)
+            if ((processingLocation != null))
             {
                 uri.AppendQuery("processingLocation", processingLocation, true);
             }
-            if (allowInputTruncation != null)
+            if ((allowInputTruncation != null))
             {
                 uri.AppendQuery("allowInputTruncation", TypeFormatters.ConvertToString(allowInputTruncation), true);
             }
-            if (contentRange != null)
+            if ((contentRange != null))
             {
                 uri.AppendQuery("range", contentRange, true);
             }
@@ -166,7 +166,7 @@ namespace Azure.AI.ContentUnderstanding
             request.Uri = uri;
             request.Method = RequestMethod.Post;
             request.Headers.SetValue("Content-Type", contentType);
-            if (clientRequestId != null)
+            if ((clientRequestId != null))
             {
                 request.Headers.SetValue("x-ms-client-request-id", TypeFormatters.ConvertToString(clientRequestId));
             }
@@ -184,7 +184,7 @@ namespace Azure.AI.ContentUnderstanding
             uri.AppendPath(analyzerId, true);
             uri.AppendPath(":copy", false);
             uri.AppendQuery("api-version", _apiVersion, true);
-            if (allowReplace != null)
+            if ((allowReplace != null))
             {
                 uri.AppendQuery("allowReplace", TypeFormatters.ConvertToString(allowReplace), true);
             }
@@ -206,7 +206,7 @@ namespace Azure.AI.ContentUnderstanding
             uri.AppendPath("/analyzers/", false);
             uri.AppendPath(analyzerId, true);
             uri.AppendQuery("api-version", _apiVersion, true);
-            if (allowReplace != null)
+            if ((allowReplace != null))
             {
                 uri.AppendQuery("allowReplace", TypeFormatters.ConvertToString(allowReplace), true);
             }

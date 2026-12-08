@@ -27,15 +27,15 @@ namespace Azure.Messaging.EventGrid.Namespaces
             uri.AppendPath("/eventsubscriptions/", false);
             uri.AppendPath(eventSubscriptionName, true);
             uri.AppendPath(":receive", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxEvents != null)
+            if ((maxEvents != null))
             {
                 uri.AppendQuery("maxEvents", TypeFormatters.ConvertToString(maxEvents), true);
             }
-            if (maxWaitTime != null)
+            if ((maxWaitTime != null))
             {
                 uri.AppendQuery("maxWaitTime", TypeFormatters.ConvertToString(maxWaitTime, SerializationFormat.Duration_Seconds), true);
             }
@@ -56,7 +56,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             uri.AppendPath("/eventsubscriptions/", false);
             uri.AppendPath(eventSubscriptionName, true);
             uri.AppendPath(":acknowledge", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -79,11 +79,11 @@ namespace Azure.Messaging.EventGrid.Namespaces
             uri.AppendPath("/eventsubscriptions/", false);
             uri.AppendPath(eventSubscriptionName, true);
             uri.AppendPath(":release", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (releaseDelayInSeconds != null)
+            if ((releaseDelayInSeconds != null))
             {
                 uri.AppendQuery("releaseDelayInSeconds", releaseDelayInSeconds, true);
             }
@@ -106,7 +106,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             uri.AppendPath("/eventsubscriptions/", false);
             uri.AppendPath(eventSubscriptionName, true);
             uri.AppendPath(":reject", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -129,7 +129,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             uri.AppendPath("/eventsubscriptions/", false);
             uri.AppendPath(eventSubscriptionName, true);
             uri.AppendPath(":renewLock", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

@@ -27,7 +27,7 @@ namespace Azure.Communication.Identity
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/identities", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -35,7 +35,7 @@ namespace Azure.Communication.Identity
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json");
             }
@@ -50,7 +50,7 @@ namespace Azure.Communication.Identity
             uri.Reset(_endpoint);
             uri.AppendPath("/identities/", false);
             uri.AppendPath(id, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -68,7 +68,7 @@ namespace Azure.Communication.Identity
             uri.AppendPath("/identities/", false);
             uri.AppendPath(id, true);
             uri.AppendPath("/:revokeAccessTokens", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -86,7 +86,7 @@ namespace Azure.Communication.Identity
             uri.AppendPath("/identities/", false);
             uri.AppendPath(id, true);
             uri.AppendPath("/:issueAccessToken", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

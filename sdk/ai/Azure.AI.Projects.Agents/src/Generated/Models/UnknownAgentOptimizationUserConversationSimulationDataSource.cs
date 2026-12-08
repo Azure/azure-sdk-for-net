@@ -12,7 +12,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="UnknownAgentOptimizationUserConversationSimulationDataSource"/>. </summary>
         /// <param name="type"> User-conversation-simulation source type. Additional types may be added in future API versions. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownAgentOptimizationUserConversationSimulationDataSource(AgentOptimizationDataSourceType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", additionalBinaryDataProperties)
+        internal UnknownAgentOptimizationUserConversationSimulationDataSource(AgentOptimizationDataSourceType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type != default) ? @type : "unknown", additionalBinaryDataProperties)
         {
         }
     }

@@ -24,13 +24,13 @@ namespace Azure.Communication.Messages
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ConversationParticipant PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExternalConversationParticipant>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExternalConversationParticipant>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeExternalConversationParticipant(document.RootElement, options);
+                        return ExternalConversationParticipant.DeserializeExternalConversationParticipant(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ExternalConversationParticipant)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.Communication.Messages
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExternalConversationParticipant>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExternalConversationParticipant>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,11 +51,11 @@ namespace Azure.Communication.Messages
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ExternalConversationParticipant>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ExternalConversationParticipant>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExternalConversationParticipant IPersistableModel<ExternalConversationParticipant>.Create(BinaryData data, ModelReaderWriterOptions options) => (ExternalConversationParticipant)PersistableModelCreateCore(data, options);
+        ExternalConversationParticipant IPersistableModel<ExternalConversationParticipant>.Create(BinaryData data, ModelReaderWriterOptions options) => ((ExternalConversationParticipant)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ExternalConversationParticipant>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.Communication.Messages
         void IJsonModel<ExternalConversationParticipant>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,8 +73,8 @@ namespace Azure.Communication.Messages
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExternalConversationParticipant>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExternalConversationParticipant>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ExternalConversationParticipant)} does not support writing '{format}' format.");
             }
@@ -83,33 +83,33 @@ namespace Azure.Communication.Messages
             writer.WriteStartArray();
             foreach (ConversationContact item in Contacts)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<ConversationContact>(item, options);
             }
             writer.WriteEndArray();
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExternalConversationParticipant IJsonModel<ExternalConversationParticipant>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ExternalConversationParticipant)JsonModelCreateCore(ref reader, options);
+        ExternalConversationParticipant IJsonModel<ExternalConversationParticipant>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((ExternalConversationParticipant)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ConversationParticipant JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExternalConversationParticipant>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExternalConversationParticipant>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ExternalConversationParticipant)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeExternalConversationParticipant(document.RootElement, options);
+            return ExternalConversationParticipant.DeserializeExternalConversationParticipant(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ExternalConversationParticipant DeserializeExternalConversationParticipant(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -145,12 +145,12 @@ namespace Azure.Communication.Messages
                     contacts = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExternalConversationParticipant(id, displayName, kind, additionalBinaryDataProperties, contacts ?? new ChangeTrackingList<ConversationContact>());
+            return new ExternalConversationParticipant(id, displayName, kind, additionalBinaryDataProperties, (contacts ?? new ChangeTrackingList<ConversationContact>()));
         }
     }
 }

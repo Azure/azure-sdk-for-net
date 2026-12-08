@@ -57,7 +57,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReceiveRequest(topicName, eventSubscriptionName, maxEvents, maxWaitTime, context);
+                using HttpMessage message = this.CreateReceiveRequest(topicName, eventSubscriptionName, maxEvents, maxWaitTime, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -88,7 +88,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReceiveRequest(topicName, eventSubscriptionName, maxEvents, maxWaitTime, context);
+                using HttpMessage message = this.CreateReceiveRequest(topicName, eventSubscriptionName, maxEvents, maxWaitTime, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -107,8 +107,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<ReceiveResult> Receive(string topicName, string eventSubscriptionName, int? maxEvents = default, TimeSpan? maxWaitTime = default, CancellationToken cancellationToken = default)
         {
-            Response result = Receive(topicName, eventSubscriptionName, maxEvents, maxWaitTime, cancellationToken.ToRequestContext());
-            return Response.FromValue((ReceiveResult)result, result);
+            Response result = this.Receive(topicName, eventSubscriptionName, maxEvents, maxWaitTime, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ReceiveResult)result), result);
         }
 
         /// <summary> Receive a batch of Cloud Events from a subscription. </summary>
@@ -120,8 +120,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<ReceiveResult>> ReceiveAsync(string topicName, string eventSubscriptionName, int? maxEvents = default, TimeSpan? maxWaitTime = default, CancellationToken cancellationToken = default)
         {
-            Response result = await ReceiveAsync(topicName, eventSubscriptionName, maxEvents, maxWaitTime, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReceiveResult)result, result);
+            Response result = await this.ReceiveAsync(topicName, eventSubscriptionName, maxEvents, maxWaitTime, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ReceiveResult)result), result);
         }
 
         /// <summary>
@@ -144,7 +144,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAcknowledgeRequest(topicName, eventSubscriptionName, content, context);
+                using HttpMessage message = this.CreateAcknowledgeRequest(topicName, eventSubscriptionName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -174,7 +174,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAcknowledgeRequest(topicName, eventSubscriptionName, content, context);
+                using HttpMessage message = this.CreateAcknowledgeRequest(topicName, eventSubscriptionName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -192,9 +192,9 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<AcknowledgeResult> Acknowledge(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
-            AcknowledgeContent spreadModel = new AcknowledgeContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = Acknowledge(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((AcknowledgeResult)result, result);
+            AcknowledgeContent spreadModel = new AcknowledgeContent((lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>()), default);
+            Response result = this.Acknowledge(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AcknowledgeResult)result), result);
         }
 
         /// <summary> Acknowledge a batch of Cloud Events. The response will include the set of successfully acknowledged lock tokens, along with other failed lock tokens with their corresponding error information. Successfully acknowledged events will no longer be available to be received by any consumer. </summary>
@@ -205,9 +205,9 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<AcknowledgeResult>> AcknowledgeAsync(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
-            AcknowledgeContent spreadModel = new AcknowledgeContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = await AcknowledgeAsync(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AcknowledgeResult)result, result);
+            AcknowledgeContent spreadModel = new AcknowledgeContent((lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>()), default);
+            Response result = await this.AcknowledgeAsync(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AcknowledgeResult)result), result);
         }
 
         /// <summary>
@@ -231,7 +231,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReleaseRequest(topicName, eventSubscriptionName, content, releaseDelayInSeconds, context);
+                using HttpMessage message = this.CreateReleaseRequest(topicName, eventSubscriptionName, content, releaseDelayInSeconds, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -262,7 +262,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateReleaseRequest(topicName, eventSubscriptionName, content, releaseDelayInSeconds, context);
+                using HttpMessage message = this.CreateReleaseRequest(topicName, eventSubscriptionName, content, releaseDelayInSeconds, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -281,9 +281,9 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<ReleaseResult> Release(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, ReleaseDelay? releaseDelayInSeconds = default, CancellationToken cancellationToken = default)
         {
-            ReleaseContent spreadModel = new ReleaseContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = Release(topicName, eventSubscriptionName, spreadModel, releaseDelayInSeconds?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((ReleaseResult)result, result);
+            ReleaseContent spreadModel = new ReleaseContent((lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>()), default);
+            Response result = this.Release(topicName, eventSubscriptionName, spreadModel, releaseDelayInSeconds?.ToString(), cancellationToken.ToRequestContext());
+            return Response.FromValue(((ReleaseResult)result), result);
         }
 
         /// <summary> Release a batch of Cloud Events. The response will include the set of successfully released lock tokens, along with other failed lock tokens with their corresponding error information. Successfully released events can be received by consumers. </summary>
@@ -295,9 +295,9 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<ReleaseResult>> ReleaseAsync(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, ReleaseDelay? releaseDelayInSeconds = default, CancellationToken cancellationToken = default)
         {
-            ReleaseContent spreadModel = new ReleaseContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = await ReleaseAsync(topicName, eventSubscriptionName, spreadModel, releaseDelayInSeconds?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReleaseResult)result, result);
+            ReleaseContent spreadModel = new ReleaseContent((lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>()), default);
+            Response result = await this.ReleaseAsync(topicName, eventSubscriptionName, spreadModel, releaseDelayInSeconds?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ReleaseResult)result), result);
         }
 
         /// <summary>
@@ -320,7 +320,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRejectRequest(topicName, eventSubscriptionName, content, context);
+                using HttpMessage message = this.CreateRejectRequest(topicName, eventSubscriptionName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -350,7 +350,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRejectRequest(topicName, eventSubscriptionName, content, context);
+                using HttpMessage message = this.CreateRejectRequest(topicName, eventSubscriptionName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -368,9 +368,9 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<RejectResult> Reject(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
-            RejectContent spreadModel = new RejectContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = Reject(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((RejectResult)result, result);
+            RejectContent spreadModel = new RejectContent((lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>()), default);
+            Response result = this.Reject(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RejectResult)result), result);
         }
 
         /// <summary> Reject a batch of Cloud Events. The response will include the set of successfully rejected lock tokens, along with other failed lock tokens with their corresponding error information. Successfully rejected events will be dead-lettered and can no longer be received by a consumer. </summary>
@@ -381,9 +381,9 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<RejectResult>> RejectAsync(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
-            RejectContent spreadModel = new RejectContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = await RejectAsync(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RejectResult)result, result);
+            RejectContent spreadModel = new RejectContent((lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>()), default);
+            Response result = await this.RejectAsync(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RejectResult)result), result);
         }
 
         /// <summary>
@@ -406,7 +406,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRenewLocksRequest(topicName, eventSubscriptionName, content, context);
+                using HttpMessage message = this.CreateRenewLocksRequest(topicName, eventSubscriptionName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -436,7 +436,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRenewLocksRequest(topicName, eventSubscriptionName, content, context);
+                using HttpMessage message = this.CreateRenewLocksRequest(topicName, eventSubscriptionName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -454,9 +454,9 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<RenewLocksResult> RenewLocks(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
-            RenewLocksContent spreadModel = new RenewLocksContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = RenewLocks(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((RenewLocksResult)result, result);
+            RenewLocksContent spreadModel = new RenewLocksContent((lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>()), default);
+            Response result = this.RenewLocks(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RenewLocksResult)result), result);
         }
 
         /// <summary> Renew locks for a batch of Cloud Events. The response will include the set of successfully renewed lock tokens, along with other failed lock tokens with their corresponding error information. Successfully renewed locks will ensure that the associated event is only available to the consumer that holds the renewed lock. </summary>
@@ -467,9 +467,9 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<RenewLocksResult>> RenewLocksAsync(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
-            RenewLocksContent spreadModel = new RenewLocksContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = await RenewLocksAsync(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RenewLocksResult)result, result);
+            RenewLocksContent spreadModel = new RenewLocksContent((lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>()), default);
+            Response result = await this.RenewLocksAsync(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RenewLocksResult)result), result);
         }
     }
 }

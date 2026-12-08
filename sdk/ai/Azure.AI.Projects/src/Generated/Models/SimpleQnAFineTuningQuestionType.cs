@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> The supported question types for SimpleQnA data generation jobs used for fine-tuning scenarios. This is a preview feature. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct SimpleQnAFineTuningQuestionType : IEquatable<SimpleQnAFineTuningQuestionType>
     {
         private readonly string _value;
@@ -50,18 +50,18 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="SimpleQnAFineTuningQuestionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SimpleQnAFineTuningQuestionType?(string value) => value == null ? (SimpleQnAFineTuningQuestionType?)null : new SimpleQnAFineTuningQuestionType(value);
+        public static implicit operator SimpleQnAFineTuningQuestionType?(string value) => (value == null) ? ((SimpleQnAFineTuningQuestionType?)null) : new SimpleQnAFineTuningQuestionType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SimpleQnAFineTuningQuestionType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is SimpleQnAFineTuningQuestionType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(SimpleQnAFineTuningQuestionType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -61,7 +61,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAssignProjectResourcesRequest(projectName, content, context);
+                using HttpMessage message = this.CreateAssignProjectResourcesRequest(projectName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.AssignProjectResources", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -88,7 +88,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAssignProjectResourcesRequest(projectName, content, context);
+                using HttpMessage message = this.CreateAssignProjectResourcesRequest(projectName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.AssignProjectResources", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -110,7 +110,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return AssignProjectResources(waitUntil, projectName, details, cancellationToken.ToRequestContext());
+            return this.AssignProjectResources(waitUntil, projectName, details, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Assign new Language or AIService Azure resources to a project to allowing deployment to them. This API is available only via AAD authentication and not supported via subscription key authentication. For more details about AAD authentication, check here: https://learn.microsoft.com/en-us/azure/cognitive-services/authentication?tabs=powershell#authenticate-with-azure-active-directory. </summary>
@@ -125,7 +125,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await AssignProjectResourcesAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AssignProjectResourcesAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Unassign resources from a project. This disallows deployment to these resources. </summary>
@@ -145,7 +145,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUnassignProjectResourcesRequest(projectName, content, context);
+                using HttpMessage message = this.CreateUnassignProjectResourcesRequest(projectName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.UnassignProjectResources", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -172,7 +172,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUnassignProjectResourcesRequest(projectName, content, context);
+                using HttpMessage message = this.CreateUnassignProjectResourcesRequest(projectName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.UnassignProjectResources", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -194,7 +194,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return UnassignProjectResources(waitUntil, projectName, details, cancellationToken.ToRequestContext());
+            return this.UnassignProjectResources(waitUntil, projectName, details, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Unassign resources from a project. This disallows deployment to these resources. </summary>
@@ -209,7 +209,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await UnassignProjectResourcesAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.UnassignProjectResourcesAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -236,7 +236,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetAssignProjectResourcesStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetAssignProjectResourcesStatusRequest(projectName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -270,7 +270,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetAssignProjectResourcesStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetAssignProjectResourcesStatusRequest(projectName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -292,8 +292,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetAssignProjectResourcesStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            Response result = this.GetAssignProjectResourcesStatus(projectName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringDeploymentResourcesState)result), result);
         }
 
         /// <summary> Gets the status of an existing assign project resources job. </summary>
@@ -308,8 +308,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetAssignProjectResourcesStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            Response result = await this.GetAssignProjectResourcesStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringDeploymentResourcesState)result), result);
         }
 
         /// <summary>
@@ -336,7 +336,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetUnassignProjectResourcesStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetUnassignProjectResourcesStatusRequest(projectName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -370,7 +370,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetUnassignProjectResourcesStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetUnassignProjectResourcesStatusRequest(projectName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -392,8 +392,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetUnassignProjectResourcesStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            Response result = this.GetUnassignProjectResourcesStatus(projectName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringDeploymentResourcesState)result), result);
         }
 
         /// <summary> Gets the status of an existing unassign project resources job. </summary>
@@ -408,8 +408,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetUnassignProjectResourcesStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            Response result = await this.GetUnassignProjectResourcesStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringDeploymentResourcesState)result), result);
         }
 
         /// <summary> Swaps two existing deployments with each other. </summary>
@@ -429,7 +429,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSwapDeploymentsRequest(projectName, content, context);
+                using HttpMessage message = this.CreateSwapDeploymentsRequest(projectName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.SwapDeployments", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -456,7 +456,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSwapDeploymentsRequest(projectName, content, context);
+                using HttpMessage message = this.CreateSwapDeploymentsRequest(projectName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.SwapDeployments", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -478,7 +478,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return SwapDeployments(waitUntil, projectName, details, cancellationToken.ToRequestContext());
+            return this.SwapDeployments(waitUntil, projectName, details, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Swaps two existing deployments with each other. </summary>
@@ -493,7 +493,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await SwapDeploymentsAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SwapDeploymentsAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -520,7 +520,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetSwapDeploymentsStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetSwapDeploymentsStatusRequest(projectName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -554,7 +554,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetSwapDeploymentsStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetSwapDeploymentsStatusRequest(projectName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -576,8 +576,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetSwapDeploymentsStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringSwapDeploymentsState)result, result);
+            Response result = this.GetSwapDeploymentsStatus(projectName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringSwapDeploymentsState)result), result);
         }
 
         /// <summary> Gets the status of an existing swap deployment job. </summary>
@@ -592,8 +592,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetSwapDeploymentsStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringSwapDeploymentsState)result, result);
+            Response result = await this.GetSwapDeploymentsStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringSwapDeploymentsState)result), result);
         }
 
         /// <summary>
@@ -618,7 +618,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateGetProjectRequest(projectName, context);
+                using HttpMessage message = this.CreateGetProjectRequest(projectName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -650,7 +650,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateGetProjectRequest(projectName, context);
+                using HttpMessage message = this.CreateGetProjectRequest(projectName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -670,8 +670,8 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            Response result = GetProject(projectName, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringProjectMetadata)result, result);
+            Response result = this.GetProject(projectName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringProjectMetadata)result), result);
         }
 
         /// <summary> Gets the details of a project. </summary>
@@ -684,8 +684,8 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            Response result = await GetProjectAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringProjectMetadata)result, result);
+            Response result = await this.GetProjectAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringProjectMetadata)result), result);
         }
 
         /// <summary>
@@ -712,7 +712,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateProjectRequest(projectName, content, context);
+                using HttpMessage message = this.CreateCreateProjectRequest(projectName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -746,7 +746,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateProjectRequest(projectName, content, context);
+                using HttpMessage message = this.CreateCreateProjectRequest(projectName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -771,7 +771,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateDeleteProjectRequest(projectName, context);
+                using HttpMessage message = this.CreateDeleteProjectRequest(projectName, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.DeleteProject", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -796,7 +796,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateDeleteProjectRequest(projectName, context);
+                using HttpMessage message = this.CreateDeleteProjectRequest(projectName, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.DeleteProject", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -816,7 +816,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return DeleteProject(waitUntil, projectName, cancellationToken.ToRequestContext());
+            return this.DeleteProject(waitUntil, projectName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a project. </summary>
@@ -829,7 +829,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return await DeleteProjectAsync(waitUntil, projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteProjectAsync(waitUntil, projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -854,7 +854,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetProjectDeletionStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateGetProjectDeletionStatusRequest(jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -886,7 +886,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetProjectDeletionStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateGetProjectDeletionStatusRequest(jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -906,8 +906,8 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetProjectDeletionStatus(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringProjectDeletionState)result, result);
+            Response result = this.GetProjectDeletionStatus(jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringProjectDeletionState)result), result);
         }
 
         /// <summary> Gets the status for a project deletion job. </summary>
@@ -920,8 +920,8 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetProjectDeletionStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringProjectDeletionState)result, result);
+            Response result = await this.GetProjectDeletionStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringProjectDeletionState)result), result);
         }
 
         /// <summary> Triggers a job to export a project's data. </summary>
@@ -943,7 +943,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateExportRequest(projectName, stringIndexType, exportedProjectFormat, assetKind, trainedModelLabel, context);
+                using HttpMessage message = this.CreateExportRequest(projectName, stringIndexType, exportedProjectFormat, assetKind, trainedModelLabel, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.Export", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -972,7 +972,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-                using HttpMessage message = CreateExportRequest(projectName, stringIndexType, exportedProjectFormat, assetKind, trainedModelLabel, context);
+                using HttpMessage message = this.CreateExportRequest(projectName, stringIndexType, exportedProjectFormat, assetKind, trainedModelLabel, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.Export", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -996,7 +996,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return Export(waitUntil, projectName, stringIndexType.ToString(), exportedProjectFormat?.ToString(), assetKind, trainedModelLabel, cancellationToken.ToRequestContext());
+            return this.Export(waitUntil, projectName, stringIndexType.ToString(), exportedProjectFormat?.ToString(), assetKind, trainedModelLabel, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Triggers a job to export a project's data. </summary>
@@ -1013,7 +1013,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return await ExportAsync(waitUntil, projectName, stringIndexType.ToString(), exportedProjectFormat?.ToString(), assetKind, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ExportAsync(waitUntil, projectName, stringIndexType.ToString(), exportedProjectFormat?.ToString(), assetKind, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Triggers a job to import a project. If a project with the same name already exists, the data of that project is replaced. </summary>
@@ -1034,7 +1034,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateImportRequest(projectName, content, exportedProjectFormat, context);
+                using HttpMessage message = this.CreateImportRequest(projectName, content, exportedProjectFormat, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.Import", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -1062,7 +1062,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateImportRequest(projectName, content, exportedProjectFormat, context);
+                using HttpMessage message = this.CreateImportRequest(projectName, content, exportedProjectFormat, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.Import", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1085,7 +1085,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(exportedProject, nameof(exportedProject));
 
-            return Import(waitUntil, projectName, exportedProject, exportedProjectFormat?.ToString(), cancellationToken.ToRequestContext());
+            return this.Import(waitUntil, projectName, exportedProject, exportedProjectFormat?.ToString(), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Triggers a job to import a project. If a project with the same name already exists, the data of that project is replaced. </summary>
@@ -1101,7 +1101,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(exportedProject, nameof(exportedProject));
 
-            return await ImportAsync(waitUntil, projectName, exportedProject, exportedProjectFormat?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ImportAsync(waitUntil, projectName, exportedProject, exportedProjectFormat?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1128,7 +1128,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetExportStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetExportStatusRequest(projectName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1162,7 +1162,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetExportStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetExportStatusRequest(projectName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1184,8 +1184,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetExportStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringExportProjectState)result, result);
+            Response result = this.GetExportStatus(projectName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringExportProjectState)result), result);
         }
 
         /// <summary> Gets the status of an export job. Once job completes, returns the project metadata, and assets. </summary>
@@ -1200,8 +1200,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetExportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringExportProjectState)result, result);
+            Response result = await this.GetExportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringExportProjectState)result), result);
         }
 
         /// <summary>
@@ -1228,7 +1228,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetImportStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetImportStatusRequest(projectName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1262,7 +1262,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetImportStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetImportStatusRequest(projectName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1284,8 +1284,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetImportStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringImportProjectState)result, result);
+            Response result = this.GetImportStatus(projectName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringImportProjectState)result), result);
         }
 
         /// <summary> Gets the status for an import. </summary>
@@ -1300,8 +1300,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetImportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringImportProjectState)result, result);
+            Response result = await this.GetImportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringImportProjectState)result), result);
         }
 
         /// <summary>
@@ -1328,7 +1328,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAuthorizeProjectCopyRequest(projectName, content, context);
+                using HttpMessage message = this.CreateAuthorizeProjectCopyRequest(projectName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1362,7 +1362,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAuthorizeProjectCopyRequest(projectName, content, context);
+                using HttpMessage message = this.CreateAuthorizeProjectCopyRequest(projectName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1386,8 +1386,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             CopyProjectAuthorizationContent spreadModel = new CopyProjectAuthorizationContent(projectKind, storageInputContainerName, allowOverwrite, default);
-            Response result = AuthorizeProjectCopy(projectName, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringCopyProjectDetails)result, result);
+            Response result = this.AuthorizeProjectCopy(projectName, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringCopyProjectDetails)result), result);
         }
 
         /// <summary> Generates a copy project operation authorization to the current target Azure resource. </summary>
@@ -1404,8 +1404,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             CopyProjectAuthorizationContent spreadModel = new CopyProjectAuthorizationContent(projectKind, storageInputContainerName, allowOverwrite, default);
-            Response result = await AuthorizeProjectCopyAsync(projectName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringCopyProjectDetails)result, result);
+            Response result = await this.AuthorizeProjectCopyAsync(projectName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringCopyProjectDetails)result), result);
         }
 
         /// <summary> Copies an existing project to another Azure resource. </summary>
@@ -1425,7 +1425,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCopyProjectRequest(projectName, content, context);
+                using HttpMessage message = this.CreateCopyProjectRequest(projectName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.CopyProject", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -1452,7 +1452,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCopyProjectRequest(projectName, content, context);
+                using HttpMessage message = this.CreateCopyProjectRequest(projectName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.CopyProject", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1474,7 +1474,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return CopyProject(waitUntil, projectName, details, cancellationToken.ToRequestContext());
+            return this.CopyProject(waitUntil, projectName, details, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Copies an existing project to another Azure resource. </summary>
@@ -1489,7 +1489,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await CopyProjectAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CopyProjectAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1516,7 +1516,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetCopyProjectStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetCopyProjectStatusRequest(projectName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1550,7 +1550,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetCopyProjectStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetCopyProjectStatusRequest(projectName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1572,8 +1572,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetCopyProjectStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringCopyProjectState)result, result);
+            Response result = this.GetCopyProjectStatus(projectName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringCopyProjectState)result), result);
         }
 
         /// <summary> Gets the status of an existing copy project job. </summary>
@@ -1588,8 +1588,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetCopyProjectStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringCopyProjectState)result, result);
+            Response result = await this.GetCopyProjectStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringCopyProjectState)result), result);
         }
 
         /// <summary> Triggers a training job for a project. </summary>
@@ -1609,7 +1609,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateTrainRequest(projectName, content, context);
+                using HttpMessage message = this.CreateTrainRequest(projectName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.Train", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -1636,7 +1636,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateTrainRequest(projectName, content, context);
+                using HttpMessage message = this.CreateTrainRequest(projectName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.Train", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1658,7 +1658,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return ProtocolOperationHelpers.Convert(Train(waitUntil, projectName, details, cancellationToken.ToRequestContext()), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.Train");
+            return ProtocolOperationHelpers.Convert(this.Train(waitUntil, projectName, details, cancellationToken.ToRequestContext()), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.Train");
         }
 
         /// <summary> Triggers a training job for a project. </summary>
@@ -1673,7 +1673,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return ProtocolOperationHelpers.Convert(await TrainAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.Train");
+            return ProtocolOperationHelpers.Convert(await this.TrainAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.Train");
         }
 
         /// <summary>
@@ -1700,7 +1700,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetTrainingStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetTrainingStatusRequest(projectName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1734,7 +1734,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetTrainingStatusRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateGetTrainingStatusRequest(projectName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1756,8 +1756,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetTrainingStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringTrainingState)result, result);
+            Response result = this.GetTrainingStatus(projectName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringTrainingState)result), result);
         }
 
         /// <summary> Gets the status for a training job. </summary>
@@ -1772,8 +1772,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetTrainingStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringTrainingState)result, result);
+            Response result = await this.GetTrainingStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringTrainingState)result), result);
         }
 
         /// <summary> Triggers a cancellation for a running training job. </summary>
@@ -1793,7 +1793,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateCancelTrainingJobRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateCancelTrainingJobRequest(projectName, jobId, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -1820,7 +1820,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateCancelTrainingJobRequest(projectName, jobId, context);
+                using HttpMessage message = this.CreateCancelTrainingJobRequest(projectName, jobId, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1842,7 +1842,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return ProtocolOperationHelpers.Convert(CancelTrainingJob(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
+            return ProtocolOperationHelpers.Convert(this.CancelTrainingJob(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
         }
 
         /// <summary> Triggers a cancellation for a running training job. </summary>
@@ -1857,7 +1857,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return ProtocolOperationHelpers.Convert(await CancelTrainingJobAsync(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
+            return ProtocolOperationHelpers.Convert(await this.CancelTrainingJobAsync(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
         }
     }
 }

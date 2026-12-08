@@ -21,7 +21,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="contentPath"> The file path for the content file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="metadata"/> or <paramref name="contentPath"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="contentPath"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UpdateKnowledgeSourceFileContent(FileUploadMetadata metadata, string contentPath)
         {
             Argument.AssertNotNull(metadata, nameof(metadata));
@@ -35,7 +35,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="metadata"> The JSON metadata describing the file. </param>
         /// <param name="content"> The content for the content file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="metadata"/> or <paramref name="content"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UpdateKnowledgeSourceFileContent(FileUploadMetadata metadata, Stream content)
         {
             Argument.AssertNotNull(metadata, nameof(metadata));
@@ -49,7 +49,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="metadata"> The JSON metadata describing the file. </param>
         /// <param name="content"> The content for the content file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="metadata"/> or <paramref name="content"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UpdateKnowledgeSourceFileContent(FileUploadMetadata metadata, BinaryData content)
         {
             Argument.AssertNotNull(metadata, nameof(metadata));
@@ -63,7 +63,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="metadata"> The JSON metadata describing the file. </param>
         /// <param name="content"> The raw file content. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="metadata"/> or <paramref name="content"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public UpdateKnowledgeSourceFileContent(FileUploadMetadata metadata, FileBinaryContent content)
         {
             Argument.AssertNotNull(metadata, nameof(metadata));
@@ -77,7 +77,7 @@ namespace Azure.Search.Documents.Indexes.Models
         public FileUploadMetadata Metadata { get; }
 
         /// <summary> The raw file content. </summary>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent Content { get; }
     }
 }

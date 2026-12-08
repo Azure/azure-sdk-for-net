@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.Core.Basic
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class BasicClientHostExtensions
     {
         public static IClientBuilder AddBasicClient(this IHostApplicationBuilder host, string sectionName) => throw null;

@@ -27,15 +27,15 @@ namespace Azure.Storage.Queues
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/messages", false);
-            if (numberOfMessages != null)
+            if ((numberOfMessages != null))
             {
                 uri.AppendQuery("numofmessages", TypeFormatters.ConvertToString(numberOfMessages), true);
             }
-            if (visibilityTimeout != null)
+            if ((visibilityTimeout != null))
             {
                 uri.AppendQuery("visibilitytimeout", TypeFormatters.ConvertToString(visibilityTimeout), true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -43,7 +43,7 @@ namespace Azure.Storage.Queues
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -56,7 +56,7 @@ namespace Azure.Storage.Queues
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/messages", false);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -64,7 +64,7 @@ namespace Azure.Storage.Queues
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -76,15 +76,15 @@ namespace Azure.Storage.Queues
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/messages", false);
-            if (visibilityTimeout != null)
+            if ((visibilityTimeout != null))
             {
                 uri.AppendQuery("visibilitytimeout", TypeFormatters.ConvertToString(visibilityTimeout), true);
             }
-            if (messageTimeToLive != null)
+            if ((messageTimeToLive != null))
             {
                 uri.AppendQuery("messagettl", TypeFormatters.ConvertToString(messageTimeToLive), true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -93,7 +93,7 @@ namespace Azure.Storage.Queues
             request.Uri = uri;
             request.Method = RequestMethod.Post;
             request.Headers.SetValue("Content-Type", "application/xml");
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -108,11 +108,11 @@ namespace Azure.Storage.Queues
             uri.Reset(_endpoint);
             uri.AppendPath("/messages", false);
             uri.AppendQuery("peekonly", "true", true);
-            if (numberOfMessages != null)
+            if ((numberOfMessages != null))
             {
                 uri.AppendQuery("numofmessages", TypeFormatters.ConvertToString(numberOfMessages), true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -120,7 +120,7 @@ namespace Azure.Storage.Queues
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }

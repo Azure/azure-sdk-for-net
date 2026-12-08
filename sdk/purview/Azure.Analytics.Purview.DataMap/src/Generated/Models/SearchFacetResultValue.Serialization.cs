@@ -23,13 +23,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchFacetResultValue PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchFacetResultValue>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchFacetResultValue>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSearchFacetResultValue(document.RootElement, options);
+                        return SearchFacetResultValue.DeserializeSearchFacetResultValue(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SearchFacetResultValue)} does not support reading '{options.Format}' format.");
@@ -39,7 +39,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchFacetResultValue>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchFacetResultValue>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -50,11 +50,11 @@ namespace Azure.Analytics.Purview.DataMap
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SearchFacetResultValue>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SearchFacetResultValue>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchFacetResultValue IPersistableModel<SearchFacetResultValue>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SearchFacetResultValue IPersistableModel<SearchFacetResultValue>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SearchFacetResultValue>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -64,7 +64,7 @@ namespace Azure.Analytics.Purview.DataMap
         void IJsonModel<SearchFacetResultValue>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -72,8 +72,8 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchFacetResultValue>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchFacetResultValue>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchFacetResultValue)} does not support writing '{format}' format.");
             }
@@ -83,7 +83,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (SearchFacetItemValue item in EntityType)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchFacetItemValue>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -93,7 +93,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (SearchFacetItemValue item in AssetType)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchFacetItemValue>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -103,7 +103,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (SearchFacetItemValue item in Classification)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchFacetItemValue>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -113,7 +113,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (SearchFacetItemValue item in Term)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchFacetItemValue>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -123,7 +123,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (SearchFacetItemValue item in ContactId)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchFacetItemValue>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -133,7 +133,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (SearchFacetItemValue item in ContactType)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchFacetItemValue>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -143,7 +143,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (SearchFacetItemValue item in Label)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchFacetItemValue>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -153,7 +153,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (SearchFacetItemValue item in GlossaryType)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchFacetItemValue>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -163,7 +163,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (SearchFacetItemValue item in TermStatus)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchFacetItemValue>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -173,11 +173,11 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (SearchFacetItemValue item in TermTemplate)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchFacetItemValue>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -196,26 +196,26 @@ namespace Azure.Analytics.Purview.DataMap
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchFacetResultValue IJsonModel<SearchFacetResultValue>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SearchFacetResultValue IJsonModel<SearchFacetResultValue>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchFacetResultValue JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchFacetResultValue>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchFacetResultValue>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchFacetResultValue)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSearchFacetResultValue(document.RootElement, options);
+            return SearchFacetResultValue.DeserializeSearchFacetResultValue(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SearchFacetResultValue DeserializeSearchFacetResultValue(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -234,7 +234,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 if (prop.NameEquals("entityType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -248,7 +248,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("assetType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -262,7 +262,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("classification"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -276,7 +276,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("term"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -290,7 +290,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("contactId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -304,7 +304,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("contactType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -318,7 +318,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("label"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -332,7 +332,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("glossaryType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -346,7 +346,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("termStatus"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -360,7 +360,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("termTemplate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -372,22 +372,22 @@ namespace Azure.Analytics.Purview.DataMap
                     termTemplate = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new SearchFacetResultValue(
-                entityType ?? new ChangeTrackingList<SearchFacetItemValue>(),
-                assetType ?? new ChangeTrackingList<SearchFacetItemValue>(),
-                classification ?? new ChangeTrackingList<SearchFacetItemValue>(),
-                term ?? new ChangeTrackingList<SearchFacetItemValue>(),
-                contactId ?? new ChangeTrackingList<SearchFacetItemValue>(),
-                contactType ?? new ChangeTrackingList<SearchFacetItemValue>(),
-                label ?? new ChangeTrackingList<SearchFacetItemValue>(),
-                glossaryType ?? new ChangeTrackingList<SearchFacetItemValue>(),
-                termStatus ?? new ChangeTrackingList<SearchFacetItemValue>(),
-                termTemplate ?? new ChangeTrackingList<SearchFacetItemValue>(),
+                (entityType ?? new ChangeTrackingList<SearchFacetItemValue>()),
+                (assetType ?? new ChangeTrackingList<SearchFacetItemValue>()),
+                (classification ?? new ChangeTrackingList<SearchFacetItemValue>()),
+                (term ?? new ChangeTrackingList<SearchFacetItemValue>()),
+                (contactId ?? new ChangeTrackingList<SearchFacetItemValue>()),
+                (contactType ?? new ChangeTrackingList<SearchFacetItemValue>()),
+                (label ?? new ChangeTrackingList<SearchFacetItemValue>()),
+                (glossaryType ?? new ChangeTrackingList<SearchFacetItemValue>()),
+                (termStatus ?? new ChangeTrackingList<SearchFacetItemValue>()),
+                (termTemplate ?? new ChangeTrackingList<SearchFacetItemValue>()),
                 additionalBinaryDataProperties);
         }
     }

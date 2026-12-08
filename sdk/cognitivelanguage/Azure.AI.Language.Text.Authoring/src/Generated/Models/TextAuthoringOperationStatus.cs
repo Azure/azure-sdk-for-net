@@ -69,18 +69,18 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <summary> Converts a string to a <see cref="TextAuthoringOperationStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TextAuthoringOperationStatus?(string value) => value == null ? (TextAuthoringOperationStatus?)null : new TextAuthoringOperationStatus(value);
+        public static implicit operator TextAuthoringOperationStatus?(string value) => (value == null) ? ((TextAuthoringOperationStatus?)null) : new TextAuthoringOperationStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TextAuthoringOperationStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TextAuthoringOperationStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TextAuthoringOperationStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -63,18 +63,18 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary> Converts a string to a <see cref="FilterLanguage"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FilterLanguage?(string value) => value == null ? (FilterLanguage?)null : new FilterLanguage(value);
+        public static implicit operator FilterLanguage?(string value) => (value == null) ? ((FilterLanguage?)null) : new FilterLanguage(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is FilterLanguage other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is FilterLanguage other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(FilterLanguage other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

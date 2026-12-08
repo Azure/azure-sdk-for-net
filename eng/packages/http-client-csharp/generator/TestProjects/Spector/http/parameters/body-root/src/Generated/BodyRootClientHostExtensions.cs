@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Parameters.BodyRoot
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class BodyRootClientHostExtensions
     {
         public static IClientBuilder AddBodyRootClient(this IHostApplicationBuilder host, string sectionName) => throw null;

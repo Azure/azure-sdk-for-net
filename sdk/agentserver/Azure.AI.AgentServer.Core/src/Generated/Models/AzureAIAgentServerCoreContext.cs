@@ -14,12 +14,12 @@ namespace Azure.AI.AgentServer.Core
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(DeletedStateStore))]
-    [ModelReaderWriterBuildable(typeof(DeletedStateStoreItem))]
-    [ModelReaderWriterBuildable(typeof(StateStore))]
-    [ModelReaderWriterBuildable(typeof(StateStoreItem))]
-    [ModelReaderWriterBuildable(typeof(StateStoreItemKey))]
-    [ModelReaderWriterBuildable(typeof(StateStoreItemRef))]
+    [ModelReaderWriterBuildableAttribute(typeof(DeletedStateStore))]
+    [ModelReaderWriterBuildableAttribute(typeof(DeletedStateStoreItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(StateStore))]
+    [ModelReaderWriterBuildableAttribute(typeof(StateStoreItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(StateStoreItemKey))]
+    [ModelReaderWriterBuildableAttribute(typeof(StateStoreItemRef))]
     public partial class AzureAIAgentServerCoreContext : ModelReaderWriterContext
     {
     }

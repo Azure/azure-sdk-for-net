@@ -12,6 +12,6 @@ namespace _Type.Model.Inheritance.SingleDiscriminator
 {
     internal partial class UnknownFish : Fish
     {
-        internal UnknownFish(string kind, int size, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind ?? "unknown", size, additionalBinaryDataProperties) => throw null;
+        internal UnknownFish(string kind, int size, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind ?? "unknown"), size, additionalBinaryDataProperties) => throw null;
     }
 }

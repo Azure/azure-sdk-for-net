@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.IoT.DeviceUpdate
 {
     /// <summary> Represents the settings used to configure a <see cref="DeviceUpdateClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class DeviceUpdateClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>
@@ -31,17 +31,17 @@ namespace Azure.IoT.DeviceUpdate
         {
             if (Uri.TryCreate(section["Endpoint"], UriKind.Absolute, out Uri endpoint))
             {
-                Endpoint = endpoint;
+                this.Endpoint = endpoint;
             }
             string instanceId = section["InstanceId"];
             if (!string.IsNullOrEmpty(instanceId))
             {
-                InstanceId = instanceId;
+                this.InstanceId = instanceId;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new DeviceUpdateClientOptions(optionsSection);
+                this.Options = new DeviceUpdateClientOptions(optionsSection);
             }
         }
     }

@@ -69,7 +69,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateUploadRequest(agentName, agentSessionId, path, content, options);
+                using PipelineMessage message = this.CreateUploadRequest(agentName, agentSessionId, path, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -101,7 +101,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateUploadRequest(agentName, agentSessionId, path, content, options);
+                using PipelineMessage message = this.CreateUploadRequest(agentName, agentSessionId, path, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -123,8 +123,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<SessionFileWriteResult> Upload(string agentName, string agentSessionId, string path, BinaryData content, CancellationToken cancellationToken = default)
         {
-            ClientResult result = Upload(agentName, agentSessionId, path, BinaryContent.Create(content), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((SessionFileWriteResult)result, result.GetRawResponse());
+            ClientResult result = this.Upload(agentName, agentSessionId, path, BinaryContent.Create(content), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((SessionFileWriteResult)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -139,8 +139,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<SessionFileWriteResult>> UploadAsync(string agentName, string agentSessionId, string path, BinaryData content, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await UploadAsync(agentName, agentSessionId, path, BinaryContent.Create(content), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((SessionFileWriteResult)result, result.GetRawResponse());
+            ClientResult result = await this.UploadAsync(agentName, agentSessionId, path, BinaryContent.Create(content), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((SessionFileWriteResult)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -164,7 +164,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDownloadRequest(agentName, agentSessionId, path, options);
+                using PipelineMessage message = this.CreateDownloadRequest(agentName, agentSessionId, path, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -195,7 +195,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDownloadRequest(agentName, agentSessionId, path, options);
+                using PipelineMessage message = this.CreateDownloadRequest(agentName, agentSessionId, path, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -216,7 +216,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<BinaryData> Download(string agentName, string agentSessionId, string path, CancellationToken cancellationToken = default)
         {
-            ClientResult result = Download(agentName, agentSessionId, path, cancellationToken.ToRequestOptions());
+            ClientResult result = this.Download(agentName, agentSessionId, path, cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -231,7 +231,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<BinaryData>> DownloadAsync(string agentName, string agentSessionId, string path, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await DownloadAsync(agentName, agentSessionId, path, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await this.DownloadAsync(agentName, agentSessionId, path, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -257,7 +257,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDeleteRequest(agentName, agentSessionId, path, recursive, options);
+                using PipelineMessage message = this.CreateDeleteRequest(agentName, agentSessionId, path, recursive, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -289,7 +289,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDeleteRequest(agentName, agentSessionId, path, recursive, options);
+                using PipelineMessage message = this.CreateDeleteRequest(agentName, agentSessionId, path, recursive, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -311,7 +311,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult Delete(string agentName, string agentSessionId, string path, bool? recursive = default, CancellationToken cancellationToken = default)
         {
-            return Delete(agentName, agentSessionId, path, recursive, cancellationToken.ToRequestOptions());
+            return this.Delete(agentName, agentSessionId, path, recursive, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -326,7 +326,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult> DeleteAsync(string agentName, string agentSessionId, string path, bool? recursive = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteAsync(agentName, agentSessionId, path, recursive, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteAsync(agentName, agentSessionId, path, recursive, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
     }
 }

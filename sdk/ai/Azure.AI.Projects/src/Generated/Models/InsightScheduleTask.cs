@@ -10,7 +10,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Insight task for the schedule. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class InsightScheduleTask : ProjectsScheduleTask
     {
         /// <summary> Initializes a new instance of <see cref="InsightScheduleTask"/>. </summary>

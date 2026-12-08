@@ -48,7 +48,7 @@ namespace Azure.Monitor.Query.Metrics
             options ??= new MetricsClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -71,7 +71,7 @@ namespace Azure.Monitor.Query.Metrics
 
         /// <summary> Initializes a new instance of MetricsClient from a <see cref="MetricsClientSettings"/>. </summary>
         /// <param name="settings"> The settings for MetricsClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public MetricsClient(MetricsClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -145,7 +145,7 @@ namespace Azure.Monitor.Query.Metrics
             scope.Start();
             try
             {
-                using HttpMessage message = CreateQueryResourcesRequest(subscriptionId, metricNamespace, metricNames, content, startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, context);
+                using HttpMessage message = this.CreateQueryResourcesRequest(subscriptionId, metricNamespace, metricNames, content, startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -218,7 +218,7 @@ namespace Azure.Monitor.Query.Metrics
             scope.Start();
             try
             {
-                using HttpMessage message = CreateQueryResourcesRequest(subscriptionId, metricNamespace, metricNames, content, startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, context);
+                using HttpMessage message = this.CreateQueryResourcesRequest(subscriptionId, metricNamespace, metricNames, content, startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -279,8 +279,8 @@ namespace Azure.Monitor.Query.Metrics
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<MetricsQueryResourcesResult> QueryResources(Guid subscriptionId, string metricNamespace, IEnumerable<string> metricNames, ResourceIdList batchRequest, string startTime = default, string endTime = default, string interval = default, string aggregation = default, int? top = default, string orderBy = default, string filter = default, string rollUpBy = default, CancellationToken cancellationToken = default)
         {
-            Response result = QueryResources(subscriptionId, metricNamespace, metricNames, batchRequest, startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, cancellationToken.ToRequestContext());
-            return Response.FromValue((MetricsQueryResourcesResult)result, result);
+            Response result = this.QueryResources(subscriptionId, metricNamespace, metricNames, batchRequest, startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, cancellationToken.ToRequestContext());
+            return Response.FromValue(((MetricsQueryResourcesResult)result), result);
         }
 
         /// <summary> Lists the metric values for multiple resources. </summary>
@@ -334,8 +334,8 @@ namespace Azure.Monitor.Query.Metrics
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<MetricsQueryResourcesResult>> QueryResourcesAsync(Guid subscriptionId, string metricNamespace, IEnumerable<string> metricNames, ResourceIdList batchRequest, string startTime = default, string endTime = default, string interval = default, string aggregation = default, int? top = default, string orderBy = default, string filter = default, string rollUpBy = default, CancellationToken cancellationToken = default)
         {
-            Response result = await QueryResourcesAsync(subscriptionId, metricNamespace, metricNames, batchRequest, startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MetricsQueryResourcesResult)result, result);
+            Response result = await this.QueryResourcesAsync(subscriptionId, metricNamespace, metricNames, batchRequest, startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((MetricsQueryResourcesResult)result), result);
         }
     }
 }

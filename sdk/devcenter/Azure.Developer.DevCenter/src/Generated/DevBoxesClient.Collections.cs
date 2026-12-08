@@ -33,7 +33,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsCollectionResult(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsCollectionResult(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -47,23 +47,23 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetPoolsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedPool result = (PagedPool)response;
+                    PagedPool result = ((PagedPool)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -75,7 +75,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolsRequest(nextLink, _projectName, _context) : _client.CreateGetPoolsRequest(_projectName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolsRequest(nextLink, _projectName, _context) : _client.CreateGetPoolsRequest(_projectName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -102,7 +102,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsAsyncCollectionResult(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsAsyncCollectionResult(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -116,31 +116,31 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetPoolsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedPool result = (PagedPool)response;
+                    PagedPool result = ((PagedPool)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -153,15 +153,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolsRequest(nextLink, _projectName, _context) : _client.CreateGetPoolsRequest(_projectName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolsRequest(nextLink, _projectName, _context) : _client.CreateGetPoolsRequest(_projectName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -188,7 +188,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsCollectionResultOfT(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsCollectionResultOfT(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -202,18 +202,18 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetPoolsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DevBoxPool>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedPool result = (PagedPool)response;
+                    PagedPool result = ((PagedPool)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBoxPool>.FromValues((IReadOnlyList<DevBoxPool>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBoxPool>.FromValues(((IReadOnlyList<DevBoxPool>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -225,7 +225,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolsRequest(nextLink, _projectName, _context) : _client.CreateGetPoolsRequest(_projectName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolsRequest(nextLink, _projectName, _context) : _client.CreateGetPoolsRequest(_projectName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -252,7 +252,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsAsyncCollectionResultOfT(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsAsyncCollectionResultOfT(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -266,26 +266,26 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetPoolsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DevBoxPool>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevBoxPool>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DevBoxPool>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedPool result = (PagedPool)response;
+                    PagedPool result = ((PagedPool)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBoxPool>.FromValues((IReadOnlyList<DevBoxPool>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBoxPool>.FromValues(((IReadOnlyList<DevBoxPool>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -298,15 +298,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoolsRequest(nextLink, _projectName, _context) : _client.CreateGetPoolsRequest(_projectName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoolsRequest(nextLink, _projectName, _context) : _client.CreateGetPoolsRequest(_projectName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -335,7 +335,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="poolName"> The name of a pool of Dev Boxes. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchedulesCollectionResult(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSchedulesCollectionResult(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -350,23 +350,23 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetSchedulesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedSchedule result = (PagedSchedule)response;
+                    PagedSchedule result = ((PagedSchedule)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -378,7 +378,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSchedulesRequest(nextLink, _projectName, _poolName, _context) : _client.CreateGetSchedulesRequest(_projectName, _poolName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSchedulesRequest(nextLink, _projectName, _poolName, _context) : _client.CreateGetSchedulesRequest(_projectName, _poolName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -407,7 +407,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="poolName"> The name of a pool of Dev Boxes. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchedulesAsyncCollectionResult(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSchedulesAsyncCollectionResult(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -422,31 +422,31 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetSchedulesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedSchedule result = (PagedSchedule)response;
+                    PagedSchedule result = ((PagedSchedule)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -459,15 +459,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSchedulesRequest(nextLink, _projectName, _poolName, _context) : _client.CreateGetSchedulesRequest(_projectName, _poolName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSchedulesRequest(nextLink, _projectName, _poolName, _context) : _client.CreateGetSchedulesRequest(_projectName, _poolName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -496,7 +496,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="poolName"> The name of a pool of Dev Boxes. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchedulesCollectionResultOfT(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSchedulesCollectionResultOfT(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -511,18 +511,18 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetSchedulesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DevBoxSchedule>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedSchedule result = (PagedSchedule)response;
+                    PagedSchedule result = ((PagedSchedule)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBoxSchedule>.FromValues((IReadOnlyList<DevBoxSchedule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBoxSchedule>.FromValues(((IReadOnlyList<DevBoxSchedule>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -534,7 +534,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSchedulesRequest(nextLink, _projectName, _poolName, _context) : _client.CreateGetSchedulesRequest(_projectName, _poolName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSchedulesRequest(nextLink, _projectName, _poolName, _context) : _client.CreateGetSchedulesRequest(_projectName, _poolName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -563,7 +563,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="poolName"> The name of a pool of Dev Boxes. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchedulesAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSchedulesAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -578,26 +578,26 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetSchedulesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DevBoxSchedule>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevBoxSchedule>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DevBoxSchedule>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedSchedule result = (PagedSchedule)response;
+                    PagedSchedule result = ((PagedSchedule)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBoxSchedule>.FromValues((IReadOnlyList<DevBoxSchedule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBoxSchedule>.FromValues(((IReadOnlyList<DevBoxSchedule>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -610,15 +610,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSchedulesRequest(nextLink, _projectName, _poolName, _context) : _client.CreateGetSchedulesRequest(_projectName, _poolName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSchedulesRequest(nextLink, _projectName, _poolName, _context) : _client.CreateGetSchedulesRequest(_projectName, _poolName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -643,7 +643,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesCollectionResult(DevBoxesClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesCollectionResult(DevBoxesClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -656,23 +656,23 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetAllDevBoxesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -684,7 +684,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllDevBoxesRequest(nextLink, _context) : _client.CreateGetAllDevBoxesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllDevBoxesRequest(nextLink, _context) : _client.CreateGetAllDevBoxesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -709,7 +709,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesAsyncCollectionResult(DevBoxesClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesAsyncCollectionResult(DevBoxesClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -722,31 +722,31 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetAllDevBoxesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -759,15 +759,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllDevBoxesRequest(nextLink, _context) : _client.CreateGetAllDevBoxesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllDevBoxesRequest(nextLink, _context) : _client.CreateGetAllDevBoxesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -792,7 +792,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesCollectionResultOfT(DevBoxesClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesCollectionResultOfT(DevBoxesClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -805,18 +805,18 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetAllDevBoxesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DevBox>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBox>.FromValues(((IReadOnlyList<DevBox>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -828,7 +828,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllDevBoxesRequest(nextLink, _context) : _client.CreateGetAllDevBoxesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllDevBoxesRequest(nextLink, _context) : _client.CreateGetAllDevBoxesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -853,7 +853,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesAsyncCollectionResultOfT(DevBoxesClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesAsyncCollectionResultOfT(DevBoxesClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -866,26 +866,26 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetAllDevBoxesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DevBox>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevBox>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DevBox>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBox>.FromValues(((IReadOnlyList<DevBox>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -898,15 +898,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllDevBoxesRequest(nextLink, _context) : _client.CreateGetAllDevBoxesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllDevBoxesRequest(nextLink, _context) : _client.CreateGetAllDevBoxesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -933,7 +933,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesByUserCollectionResult(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesByUserCollectionResult(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _userId = userId;
@@ -947,23 +947,23 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetAllDevBoxesByUserCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -975,7 +975,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllDevBoxesByUserRequest(nextLink, _userId, _context) : _client.CreateGetAllDevBoxesByUserRequest(_userId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllDevBoxesByUserRequest(nextLink, _userId, _context) : _client.CreateGetAllDevBoxesByUserRequest(_userId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1002,7 +1002,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesByUserAsyncCollectionResult(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesByUserAsyncCollectionResult(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _userId = userId;
@@ -1016,31 +1016,31 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetAllDevBoxesByUserAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1053,15 +1053,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllDevBoxesByUserRequest(nextLink, _userId, _context) : _client.CreateGetAllDevBoxesByUserRequest(_userId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllDevBoxesByUserRequest(nextLink, _userId, _context) : _client.CreateGetAllDevBoxesByUserRequest(_userId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1088,7 +1088,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesByUserCollectionResultOfT(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesByUserCollectionResultOfT(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _userId = userId;
@@ -1102,18 +1102,18 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetAllDevBoxesByUserCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DevBox>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBox>.FromValues(((IReadOnlyList<DevBox>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1125,7 +1125,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllDevBoxesByUserRequest(nextLink, _userId, _context) : _client.CreateGetAllDevBoxesByUserRequest(_userId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllDevBoxesByUserRequest(nextLink, _userId, _context) : _client.CreateGetAllDevBoxesByUserRequest(_userId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1152,7 +1152,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesByUserAsyncCollectionResultOfT(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesByUserAsyncCollectionResultOfT(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _userId = userId;
@@ -1166,26 +1166,26 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetAllDevBoxesByUserAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DevBox>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevBox>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DevBox>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBox>.FromValues(((IReadOnlyList<DevBox>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1198,15 +1198,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllDevBoxesByUserRequest(nextLink, _userId, _context) : _client.CreateGetAllDevBoxesByUserRequest(_userId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllDevBoxesByUserRequest(nextLink, _userId, _context) : _client.CreateGetAllDevBoxesByUserRequest(_userId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1235,7 +1235,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxesCollectionResult(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxesCollectionResult(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1250,23 +1250,23 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetDevBoxesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1278,7 +1278,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevBoxesRequest(nextLink, _projectName, _userId, _context) : _client.CreateGetDevBoxesRequest(_projectName, _userId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDevBoxesRequest(nextLink, _projectName, _userId, _context) : _client.CreateGetDevBoxesRequest(_projectName, _userId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1307,7 +1307,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxesAsyncCollectionResult(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxesAsyncCollectionResult(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1322,31 +1322,31 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetDevBoxesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1359,15 +1359,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevBoxesRequest(nextLink, _projectName, _userId, _context) : _client.CreateGetDevBoxesRequest(_projectName, _userId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDevBoxesRequest(nextLink, _projectName, _userId, _context) : _client.CreateGetDevBoxesRequest(_projectName, _userId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1396,7 +1396,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxesCollectionResultOfT(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxesCollectionResultOfT(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1411,18 +1411,18 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetDevBoxesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DevBox>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBox>.FromValues(((IReadOnlyList<DevBox>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1434,7 +1434,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevBoxesRequest(nextLink, _projectName, _userId, _context) : _client.CreateGetDevBoxesRequest(_projectName, _userId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDevBoxesRequest(nextLink, _projectName, _userId, _context) : _client.CreateGetDevBoxesRequest(_projectName, _userId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1463,7 +1463,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxesAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxesAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1478,26 +1478,26 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetDevBoxesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DevBox>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevBox>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DevBox>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = ((PagedDevBox)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBox>.FromValues(((IReadOnlyList<DevBox>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1510,15 +1510,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevBoxesRequest(nextLink, _projectName, _userId, _context) : _client.CreateGetDevBoxesRequest(_projectName, _userId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDevBoxesRequest(nextLink, _projectName, _userId, _context) : _client.CreateGetDevBoxesRequest(_projectName, _userId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1549,7 +1549,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxActionsCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxActionsCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1565,23 +1565,23 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetDevBoxActionsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBoxAction result = (PagedDevBoxAction)response;
+                    PagedDevBoxAction result = ((PagedDevBoxAction)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1593,7 +1593,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevBoxActionsRequest(nextLink, _projectName, _userId, _devBoxName, _context) : _client.CreateGetDevBoxActionsRequest(_projectName, _userId, _devBoxName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDevBoxActionsRequest(nextLink, _projectName, _userId, _devBoxName, _context) : _client.CreateGetDevBoxActionsRequest(_projectName, _userId, _devBoxName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1624,7 +1624,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxActionsAsyncCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxActionsAsyncCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1640,31 +1640,31 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetDevBoxActionsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBoxAction result = (PagedDevBoxAction)response;
+                    PagedDevBoxAction result = ((PagedDevBoxAction)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1677,15 +1677,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevBoxActionsRequest(nextLink, _projectName, _userId, _devBoxName, _context) : _client.CreateGetDevBoxActionsRequest(_projectName, _userId, _devBoxName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDevBoxActionsRequest(nextLink, _projectName, _userId, _devBoxName, _context) : _client.CreateGetDevBoxActionsRequest(_projectName, _userId, _devBoxName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1716,7 +1716,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxActionsCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxActionsCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1732,18 +1732,18 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetDevBoxActionsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DevBoxAction>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBoxAction result = (PagedDevBoxAction)response;
+                    PagedDevBoxAction result = ((PagedDevBoxAction)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBoxAction>.FromValues((IReadOnlyList<DevBoxAction>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBoxAction>.FromValues(((IReadOnlyList<DevBoxAction>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1755,7 +1755,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevBoxActionsRequest(nextLink, _projectName, _userId, _devBoxName, _context) : _client.CreateGetDevBoxActionsRequest(_projectName, _userId, _devBoxName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDevBoxActionsRequest(nextLink, _projectName, _userId, _devBoxName, _context) : _client.CreateGetDevBoxActionsRequest(_projectName, _userId, _devBoxName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1786,7 +1786,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxActionsAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxActionsAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1802,26 +1802,26 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of GetDevBoxActionsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DevBoxAction>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevBoxAction>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DevBoxAction>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBoxAction result = (PagedDevBoxAction)response;
+                    PagedDevBoxAction result = ((PagedDevBoxAction)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBoxAction>.FromValues((IReadOnlyList<DevBoxAction>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBoxAction>.FromValues(((IReadOnlyList<DevBoxAction>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1834,15 +1834,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevBoxActionsRequest(nextLink, _projectName, _userId, _devBoxName, _context) : _client.CreateGetDevBoxActionsRequest(_projectName, _userId, _devBoxName, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDevBoxActionsRequest(nextLink, _projectName, _userId, _devBoxName, _context) : _client.CreateGetDevBoxActionsRequest(_projectName, _userId, _devBoxName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1875,7 +1875,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="delayUntil"> The time to delay the Dev Box action or actions until, in RFC3339 format. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DelayAllActionsCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public DelayAllActionsCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1892,23 +1892,23 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of DelayAllActionsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBoxActionDelayResult result = (PagedDevBoxActionDelayResult)response;
+                    PagedDevBoxActionDelayResult result = ((PagedDevBoxActionDelayResult)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1920,7 +1920,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextDelayAllActionsRequest(nextLink, _projectName, _userId, _devBoxName, _delayUntil, _context) : _client.CreateDelayAllActionsRequest(_projectName, _userId, _devBoxName, _delayUntil, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextDelayAllActionsRequest(nextLink, _projectName, _userId, _devBoxName, _delayUntil, _context) : _client.CreateDelayAllActionsRequest(_projectName, _userId, _devBoxName, _delayUntil, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1953,7 +1953,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="delayUntil"> The time to delay the Dev Box action or actions until, in RFC3339 format. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DelayAllActionsAsyncCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public DelayAllActionsAsyncCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -1970,31 +1970,31 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of DelayAllActionsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBoxActionDelayResult result = (PagedDevBoxActionDelayResult)response;
+                    PagedDevBoxActionDelayResult result = ((PagedDevBoxActionDelayResult)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperDevCenterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2007,15 +2007,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextDelayAllActionsRequest(nextLink, _projectName, _userId, _devBoxName, _delayUntil, _context) : _client.CreateDelayAllActionsRequest(_projectName, _userId, _devBoxName, _delayUntil, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextDelayAllActionsRequest(nextLink, _projectName, _userId, _devBoxName, _delayUntil, _context) : _client.CreateDelayAllActionsRequest(_projectName, _userId, _devBoxName, _delayUntil, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2048,7 +2048,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="delayUntil"> The time to delay the Dev Box action or actions until, in RFC3339 format. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DelayAllActionsCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public DelayAllActionsCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -2065,18 +2065,18 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of DelayAllActionsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DevBoxActionDelayResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBoxActionDelayResult result = (PagedDevBoxActionDelayResult)response;
+                    PagedDevBoxActionDelayResult result = ((PagedDevBoxActionDelayResult)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBoxActionDelayResult>.FromValues((IReadOnlyList<DevBoxActionDelayResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBoxActionDelayResult>.FromValues(((IReadOnlyList<DevBoxActionDelayResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2088,7 +2088,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextDelayAllActionsRequest(nextLink, _projectName, _userId, _devBoxName, _delayUntil, _context) : _client.CreateDelayAllActionsRequest(_projectName, _userId, _devBoxName, _delayUntil, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextDelayAllActionsRequest(nextLink, _projectName, _userId, _devBoxName, _delayUntil, _context) : _client.CreateDelayAllActionsRequest(_projectName, _userId, _devBoxName, _delayUntil, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2121,7 +2121,7 @@ namespace Azure.Developer.DevCenter
             /// <param name="delayUntil"> The time to delay the Dev Box action or actions until, in RFC3339 format. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DelayAllActionsAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public DelayAllActionsAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _projectName = projectName;
@@ -2138,26 +2138,26 @@ namespace Azure.Developer.DevCenter
             /// <returns> The pages of DelayAllActionsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DevBoxActionDelayResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevBoxActionDelayResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DevBoxActionDelayResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDevBoxActionDelayResult result = (PagedDevBoxActionDelayResult)response;
+                    PagedDevBoxActionDelayResult result = ((PagedDevBoxActionDelayResult)response);
                     nextPage = result.NextLink;
-                    yield return Page<DevBoxActionDelayResult>.FromValues((IReadOnlyList<DevBoxActionDelayResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DevBoxActionDelayResult>.FromValues(((IReadOnlyList<DevBoxActionDelayResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2170,15 +2170,15 @@ namespace Azure.Developer.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextDelayAllActionsRequest(nextLink, _projectName, _userId, _devBoxName, _delayUntil, _context) : _client.CreateDelayAllActionsRequest(_projectName, _userId, _devBoxName, _delayUntil, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextDelayAllActionsRequest(nextLink, _projectName, _userId, _devBoxName, _delayUntil, _context) : _client.CreateDelayAllActionsRequest(_projectName, _userId, _devBoxName, _delayUntil, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

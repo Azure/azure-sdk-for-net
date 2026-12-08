@@ -207,18 +207,18 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a string to a <see cref="SplitSkillLanguage"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SplitSkillLanguage?(string value) => value == null ? (SplitSkillLanguage?)null : new SplitSkillLanguage(value);
+        public static implicit operator SplitSkillLanguage?(string value) => (value == null) ? ((SplitSkillLanguage?)null) : new SplitSkillLanguage(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SplitSkillLanguage other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is SplitSkillLanguage other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(SplitSkillLanguage other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

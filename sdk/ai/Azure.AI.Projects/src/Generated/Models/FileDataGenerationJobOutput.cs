@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> Azure OpenAI file output for a data generation job. This is a preview feature. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class FileDataGenerationJobOutput : DataGenerationJobOutput
     {
         /// <summary> Initializes a new instance of <see cref="FileDataGenerationJobOutput"/>. </summary>

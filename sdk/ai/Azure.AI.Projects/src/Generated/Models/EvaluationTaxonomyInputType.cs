@@ -8,7 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Evaluation
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal readonly partial struct EvaluationTaxonomyInputType : IEquatable<EvaluationTaxonomyInputType>
     {
         private readonly string _value;
@@ -46,18 +46,18 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <summary> Converts a string to a <see cref="EvaluationTaxonomyInputType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EvaluationTaxonomyInputType?(string value) => value == null ? (EvaluationTaxonomyInputType?)null : new EvaluationTaxonomyInputType(value);
+        public static implicit operator EvaluationTaxonomyInputType?(string value) => (value == null) ? ((EvaluationTaxonomyInputType?)null) : new EvaluationTaxonomyInputType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is EvaluationTaxonomyInputType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is EvaluationTaxonomyInputType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(EvaluationTaxonomyInputType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

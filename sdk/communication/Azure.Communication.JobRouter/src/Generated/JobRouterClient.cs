@@ -41,7 +41,7 @@ namespace Azure.Communication.JobRouter
             options ??= new JobRouterClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -55,8 +55,8 @@ namespace Azure.Communication.JobRouter
 
         /// <summary> Initializes a new instance of JobRouterClient from a <see cref="JobRouterClientSettings"/>. </summary>
         /// <param name="settings"> The settings for JobRouterClient. </param>
-        [Experimental("SCME0002")]
-        public JobRouterClient(JobRouterClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public JobRouterClient(JobRouterClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -86,16 +86,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertJobRequest(jobId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertJobRequest(jobId, content, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -125,16 +125,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertJobRequest(jobId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertJobRequest(jobId, content, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -166,7 +166,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetJobRequest(jobId, context);
+                using HttpMessage message = this.CreateGetJobRequest(jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -198,7 +198,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetJobRequest(jobId, context);
+                using HttpMessage message = this.CreateGetJobRequest(jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -218,8 +218,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetJob(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RouterJob)result, result);
+            Response result = this.GetJob(jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RouterJob)result), result);
         }
 
         /// <summary> Retrieves an existing job by Id. </summary>
@@ -232,8 +232,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetJobAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RouterJob)result, result);
+            Response result = await this.GetJobAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RouterJob)result), result);
         }
 
         /// <summary>
@@ -258,7 +258,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateDeleteJobRequest(jobId, context);
+                using HttpMessage message = this.CreateDeleteJobRequest(jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -290,7 +290,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateDeleteJobRequest(jobId, context);
+                using HttpMessage message = this.CreateDeleteJobRequest(jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -310,7 +310,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return DeleteJob(jobId, cancellationToken.ToRequestContext());
+            return this.DeleteJob(jobId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a job and all of its traces. </summary>
@@ -323,7 +323,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return await DeleteJobAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteJobAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Reclassify a job. </summary>
@@ -333,8 +333,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<ReclassifyJobResult> ReclassifyJob(string jobId, ReclassifyJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = ReclassifyJob(jobId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((ReclassifyJobResult)result, result);
+            Response result = this.ReclassifyJob(jobId, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ReclassifyJobResult)result), result);
         }
 
         /// <summary> Reclassify a job. </summary>
@@ -344,8 +344,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<ReclassifyJobResult>> ReclassifyJobAsync(string jobId, ReclassifyJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await ReclassifyJobAsync(jobId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReclassifyJobResult)result, result);
+            Response result = await this.ReclassifyJobAsync(jobId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ReclassifyJobResult)result), result);
         }
 
         /// <summary> Submits request to cancel an existing job by Id while supplying free-form cancellation reason. </summary>
@@ -355,8 +355,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CancelJobResult> CancelJob(string jobId, CancelJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = CancelJob(jobId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((CancelJobResult)result, result);
+            Response result = this.CancelJob(jobId, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CancelJobResult)result), result);
         }
 
         /// <summary> Submits request to cancel an existing job by Id while supplying free-form cancellation reason. </summary>
@@ -366,8 +366,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CancelJobResult>> CancelJobAsync(string jobId, CancelJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CancelJobAsync(jobId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CancelJobResult)result, result);
+            Response result = await this.CancelJobAsync(jobId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CancelJobResult)result), result);
         }
 
         /// <summary> Completes an assigned job. </summary>
@@ -378,8 +378,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CompleteJobResult> CompleteJob(string jobId, string assignmentId, CompleteJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = CompleteJob(jobId, assignmentId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((CompleteJobResult)result, result);
+            Response result = this.CompleteJob(jobId, assignmentId, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CompleteJobResult)result), result);
         }
 
         /// <summary> Completes an assigned job. </summary>
@@ -390,8 +390,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CompleteJobResult>> CompleteJobAsync(string jobId, string assignmentId, CompleteJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CompleteJobAsync(jobId, assignmentId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CompleteJobResult)result, result);
+            Response result = await this.CompleteJobAsync(jobId, assignmentId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CompleteJobResult)result), result);
         }
 
         /// <summary> Closes a completed job. </summary>
@@ -402,8 +402,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CloseJobResult> CloseJob(string jobId, string assignmentId, CloseJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = CloseJob(jobId, assignmentId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((CloseJobResult)result, result);
+            Response result = this.CloseJob(jobId, assignmentId, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CloseJobResult)result), result);
         }
 
         /// <summary> Closes a completed job. </summary>
@@ -414,8 +414,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CloseJobResult>> CloseJobAsync(string jobId, string assignmentId, CloseJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CloseJobAsync(jobId, assignmentId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CloseJobResult)result, result);
+            Response result = await this.CloseJobAsync(jobId, assignmentId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CloseJobResult)result), result);
         }
 
         /// <summary>
@@ -556,7 +556,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetQueuePositionRequest(jobId, context);
+                using HttpMessage message = this.CreateGetQueuePositionRequest(jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -588,7 +588,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetQueuePositionRequest(jobId, context);
+                using HttpMessage message = this.CreateGetQueuePositionRequest(jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -608,8 +608,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetQueuePosition(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RouterJobPositionDetails)result, result);
+            Response result = this.GetQueuePosition(jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RouterJobPositionDetails)result), result);
         }
 
         /// <summary> Gets a job's position details. </summary>
@@ -622,8 +622,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetQueuePositionAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RouterJobPositionDetails)result, result);
+            Response result = await this.GetQueuePositionAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RouterJobPositionDetails)result), result);
         }
 
         /// <summary> Unassign a job. </summary>
@@ -634,8 +634,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<UnassignJobResult> UnassignJob(string jobId, string assignmentId, UnassignJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = UnassignJob(jobId, assignmentId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((UnassignJobResult)result, result);
+            Response result = this.UnassignJob(jobId, assignmentId, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((UnassignJobResult)result), result);
         }
 
         /// <summary> Unassign a job. </summary>
@@ -646,8 +646,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<UnassignJobResult>> UnassignJobAsync(string jobId, string assignmentId, UnassignJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await UnassignJobAsync(jobId, assignmentId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UnassignJobResult)result, result);
+            Response result = await this.UnassignJobAsync(jobId, assignmentId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((UnassignJobResult)result), result);
         }
 
         /// <summary>
@@ -674,7 +674,7 @@ namespace Azure.Communication.JobRouter
                 Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
                 Argument.AssertNotNullOrEmpty(offerId, nameof(offerId));
 
-                using HttpMessage message = CreateAcceptJobOfferRequest(workerId, offerId, context);
+                using HttpMessage message = this.CreateAcceptJobOfferRequest(workerId, offerId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -708,7 +708,7 @@ namespace Azure.Communication.JobRouter
                 Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
                 Argument.AssertNotNullOrEmpty(offerId, nameof(offerId));
 
-                using HttpMessage message = CreateAcceptJobOfferRequest(workerId, offerId, context);
+                using HttpMessage message = this.CreateAcceptJobOfferRequest(workerId, offerId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -730,8 +730,8 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
             Argument.AssertNotNullOrEmpty(offerId, nameof(offerId));
 
-            Response result = AcceptJobOffer(workerId, offerId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AcceptJobOfferResult)result, result);
+            Response result = this.AcceptJobOffer(workerId, offerId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AcceptJobOfferResult)result), result);
         }
 
         /// <summary> Accepts an offer to work on a job and returns a 409/Conflict if another agent accepted the job already. </summary>
@@ -746,8 +746,8 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
             Argument.AssertNotNullOrEmpty(offerId, nameof(offerId));
 
-            Response result = await AcceptJobOfferAsync(workerId, offerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AcceptJobOfferResult)result, result);
+            Response result = await this.AcceptJobOfferAsync(workerId, offerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AcceptJobOfferResult)result), result);
         }
 
         /// <summary> Declines an offer to work on a job. </summary>
@@ -758,8 +758,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<DeclineJobOfferResult> DeclineJobOffer(string workerId, string offerId, DeclineJobOfferOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = DeclineJobOffer(workerId, offerId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeclineJobOfferResult)result, result);
+            Response result = this.DeclineJobOffer(workerId, offerId, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DeclineJobOfferResult)result), result);
         }
 
         /// <summary> Declines an offer to work on a job. </summary>
@@ -770,8 +770,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<DeclineJobOfferResult>> DeclineJobOfferAsync(string workerId, string offerId, DeclineJobOfferOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await DeclineJobOfferAsync(workerId, offerId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeclineJobOfferResult)result, result);
+            Response result = await this.DeclineJobOfferAsync(workerId, offerId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DeclineJobOfferResult)result), result);
         }
 
         /// <summary>
@@ -796,7 +796,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-                using HttpMessage message = CreateGetQueueStatisticsRequest(queueId, context);
+                using HttpMessage message = this.CreateGetQueueStatisticsRequest(queueId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -828,7 +828,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-                using HttpMessage message = CreateGetQueueStatisticsRequest(queueId, context);
+                using HttpMessage message = this.CreateGetQueueStatisticsRequest(queueId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -848,8 +848,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-            Response result = GetQueueStatistics(queueId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RouterQueueStatistics)result, result);
+            Response result = this.GetQueueStatistics(queueId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RouterQueueStatistics)result), result);
         }
 
         /// <summary> Retrieves a queue's statistics. </summary>
@@ -862,8 +862,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
-            Response result = await GetQueueStatisticsAsync(queueId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RouterQueueStatistics)result, result);
+            Response result = await this.GetQueueStatisticsAsync(queueId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RouterQueueStatistics)result), result);
         }
 
         /// <summary>
@@ -886,16 +886,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertWorkerRequest(workerId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertWorkerRequest(workerId, content, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -925,16 +925,16 @@ namespace Azure.Communication.JobRouter
             scope.Start();
             try
             {
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfModifiedSince != null)
+                if ((requestConditions?.IfModifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Modified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateUpsertWorkerRequest(workerId, content, requestConditions, context);
+                using HttpMessage message = this.CreateUpsertWorkerRequest(workerId, content, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -966,7 +966,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
 
-                using HttpMessage message = CreateGetWorkerRequest(workerId, context);
+                using HttpMessage message = this.CreateGetWorkerRequest(workerId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -998,7 +998,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
 
-                using HttpMessage message = CreateGetWorkerRequest(workerId, context);
+                using HttpMessage message = this.CreateGetWorkerRequest(workerId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1018,8 +1018,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
 
-            Response result = GetWorker(workerId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RouterWorker)result, result);
+            Response result = this.GetWorker(workerId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RouterWorker)result), result);
         }
 
         /// <summary> Retrieves an existing worker by Id. </summary>
@@ -1032,8 +1032,8 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
 
-            Response result = await GetWorkerAsync(workerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RouterWorker)result, result);
+            Response result = await this.GetWorkerAsync(workerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RouterWorker)result), result);
         }
 
         /// <summary>
@@ -1058,7 +1058,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
 
-                using HttpMessage message = CreateDeleteWorkerRequest(workerId, context);
+                using HttpMessage message = this.CreateDeleteWorkerRequest(workerId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1090,7 +1090,7 @@ namespace Azure.Communication.JobRouter
             {
                 Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
 
-                using HttpMessage message = CreateDeleteWorkerRequest(workerId, context);
+                using HttpMessage message = this.CreateDeleteWorkerRequest(workerId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1110,7 +1110,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
 
-            return DeleteWorker(workerId, cancellationToken.ToRequestContext());
+            return this.DeleteWorker(workerId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a worker and all of its traces. </summary>
@@ -1123,7 +1123,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
 
-            return await DeleteWorkerAsync(workerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteWorkerAsync(workerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>

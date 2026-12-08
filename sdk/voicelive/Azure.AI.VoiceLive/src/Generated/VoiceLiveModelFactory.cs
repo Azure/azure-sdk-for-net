@@ -2434,8 +2434,8 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <summary> Echo cancellation configuration for server-side audio processing. </summary>
-        /// <returns> A new <see cref="VoiceLive.AudioEchoCancellation"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.AudioEchoCancellation"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AudioEchoCancellation AudioEchoCancellation()
         {
             return AudioEchoCancellation(referenceSource: default, channels: default);
@@ -2476,8 +2476,8 @@ namespace Azure.AI.VoiceLive
         ///                                     long and values can be a maximum of 512 characters long.
         /// </param>
         /// <param name="turnDetection"> Type of turn detection to use. </param>
-        /// <returns> A new <see cref="VoiceLive.VoiceLiveSessionOptions"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.VoiceLiveSessionOptions"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static VoiceLiveSessionOptions VoiceLiveSessionOptions(string model, IEnumerable<InteractionModality> modalities, AnimationOptions animation, VoiceProvider voice, string instructions, int? inputAudioSamplingRate, InputAudioFormat? inputAudioFormat, OutputAudioFormat? outputAudioFormat, AudioNoiseReduction inputAudioNoiseReduction, AudioEchoCancellation inputAudioEchoCancellation, AvatarConfiguration avatar, AudioInputTranscriptionOptions inputAudioTranscription, IEnumerable<AudioTimestampType> outputAudioTimestampTypes, IEnumerable<VoiceLiveToolDefinition> tools, ToolChoiceOption toolChoice, float? temperature, MaxResponseOutputTokensOption maxResponseOutputTokens, ReasoningEffort? reasoningEffort, BinaryData interimResponse, IEnumerable<SessionIncludeOption> include, IDictionary<string, string> metadata, BinaryData turnDetection)
         {
             return VoiceLiveSessionOptions(model: model, modalities: modalities, animation: animation, voice: voice, instructions: instructions, inputAudioSamplingRate: inputAudioSamplingRate, inputAudioFormat: inputAudioFormat, outputAudioFormat: outputAudioFormat, inputAudioNoiseReduction: inputAudioNoiseReduction, inputAudioEchoCancellation: inputAudioEchoCancellation, avatar: avatar, inputAudioTranscription: inputAudioTranscription, outputAudioTimestampTypes: outputAudioTimestampTypes, tools: tools, toolChoice: toolChoice, allowParallelToolCalls: default, temperature: temperature, maxResponseOutputTokens: maxResponseOutputTokens, reasoningEffort: reasoningEffort, interimResponse: interimResponse, include: include, metadata: metadata, turnDetection: turnDetection);
@@ -2508,8 +2508,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="temperature"> Controls the randomness of the model's output. Range: 0.0 to 1.0. Default is 0.7. </param>
         /// <param name="maxResponseOutputTokens"> Gets or sets the maximum number of tokens to generate in the response. </param>
         /// <param name="turnDetection"></param>
-        /// <returns> A new <see cref="VoiceLive.VoiceLiveSessionOptions"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.VoiceLiveSessionOptions"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static VoiceLiveSessionOptions VoiceLiveSessionOptions(string model, IEnumerable<InteractionModality> modalities, AnimationOptions animation, VoiceProvider voice, string instructions, int? inputAudioSamplingRate, InputAudioFormat? inputAudioFormat, OutputAudioFormat? outputAudioFormat, AudioNoiseReduction inputAudioNoiseReduction, AudioEchoCancellation inputAudioEchoCancellation, AvatarConfiguration avatar, AudioInputTranscriptionOptions inputAudioTranscription, IEnumerable<AudioTimestampType> outputAudioTimestampTypes, IEnumerable<VoiceLiveToolDefinition> tools, ToolChoiceOption toolChoice, float? temperature, MaxResponseOutputTokensOption maxResponseOutputTokens, BinaryData turnDetection)
         {
             return VoiceLiveSessionOptions(model: model, modalities: modalities, animation: animation, voice: voice, instructions: instructions, inputAudioSamplingRate: inputAudioSamplingRate, inputAudioFormat: inputAudioFormat, outputAudioFormat: outputAudioFormat, inputAudioNoiseReduction: inputAudioNoiseReduction, inputAudioEchoCancellation: inputAudioEchoCancellation, avatar: avatar, inputAudioTranscription: inputAudioTranscription, outputAudioTimestampTypes: outputAudioTimestampTypes, tools: tools, toolChoice: toolChoice, allowParallelToolCalls: default, temperature: temperature, maxResponseOutputTokens: maxResponseOutputTokens, reasoningEffort: default, interimResponse: default, include: default, metadata: default, turnDetection: turnDetection);
@@ -2523,8 +2523,8 @@ namespace Azure.AI.VoiceLive
         /// </summary>
         /// <param name="type"> The type of the voice. </param>
         /// <param name="name"> The name of the OpenAI voice. </param>
-        /// <returns> A new <see cref="VoiceLive.OpenAIVoice"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.OpenAIVoice"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static OpenAIVoice OpenAIVoice(string @type, OAIVoice name)
         {
             return new OpenAIVoice(@type, name, additionalBinaryDataProperties: null);
@@ -2541,8 +2541,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="pitch"></param>
         /// <param name="rate"></param>
         /// <param name="volume"></param>
-        /// <returns> A new <see cref="VoiceLive.AzureCustomVoice"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.AzureCustomVoice"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AzureCustomVoice AzureCustomVoice(string name, string endpointId, float? temperature, string customLexiconUri, IEnumerable<string> preferLocales, string locale, string style, string pitch, string rate, string volume)
         {
             return AzureCustomVoice(name: name, endpointId: endpointId, temperature: temperature, customLexiconUri: customLexiconUri, customTextNormalizationUri: default, preferLocales: preferLocales, locale: locale, style: style, pitch: pitch, rate: rate, volume: volume);
@@ -2558,8 +2558,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="pitch"></param>
         /// <param name="rate"></param>
         /// <param name="volume"></param>
-        /// <returns> A new <see cref="VoiceLive.AzureStandardVoice"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.AzureStandardVoice"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AzureStandardVoice AzureStandardVoice(string name, float? temperature, string customLexiconUrl, IEnumerable<string> preferLocales, string locale, string style, string pitch, string rate, string volume)
         {
             return AzureStandardVoice(name: name, temperature: temperature, customLexiconUrl: customLexiconUrl, customTextNormalizationUri: default, preferLocales: preferLocales, locale: locale, style: style, pitch: pitch, rate: rate, volume: volume);
@@ -2569,8 +2569,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="name"> Voice name cannot be empty. </param>
         /// <param name="temperature"> Temperature must be between 0.0 and 1.0. </param>
         /// <param name="model"> Underlying neural model to use for personal voice. </param>
-        /// <returns> A new <see cref="VoiceLive.AzurePersonalVoice"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.AzurePersonalVoice"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AzurePersonalVoice AzurePersonalVoice(string name, float? temperature, PersonalVoiceModels model)
         {
             return AzurePersonalVoice(name: name, temperature: temperature, model: model, customLexiconUri: default, customTextNormalizationUri: default, preferLocales: default, locale: default, style: default, pitch: default, rate: default, volume: default);
@@ -2578,8 +2578,8 @@ namespace Azure.AI.VoiceLive
 
         /// <summary> Echo cancellation configuration for server-side audio processing. </summary>
         /// <param name="type"> The type of echo cancellation model to use. </param>
-        /// <returns> A new <see cref="VoiceLive.AudioEchoCancellation"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.AudioEchoCancellation"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AudioEchoCancellation AudioEchoCancellation(string @type)
         {
             return new AudioEchoCancellation(@type, default, default, additionalBinaryDataProperties: null);
@@ -2591,8 +2591,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="style"> Optional avatar style, such as emotional tone or speaking style. </param>
         /// <param name="customized"> Indicates whether the avatar is customized or not. </param>
         /// <param name="video"> Optional video configuration including resolution, bitrate, and codec. </param>
-        /// <returns> A new <see cref="VoiceLive.AvatarConfiguration"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.AvatarConfiguration"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AvatarConfiguration AvatarConfiguration(IEnumerable<IceServer> iceServers, string character, string style, bool customized, VideoParams video)
         {
             return AvatarConfiguration(avatarKind: default, iceServers: iceServers, character: character, style: style, baseMode: default, customized: customized, video: video, scene: default, outputProtocol: default, auditOutputAudio: default);
@@ -2635,8 +2635,8 @@ namespace Azure.AI.VoiceLive
         /// Maximum number of output tokens for a single assistant response,
         ///                                                     inclusive of tool calls, that was used in this response.
         /// </param>
-        /// <returns> A new <see cref="VoiceLive.SessionResponse"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.SessionResponse"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SessionResponse SessionResponse(string id, string @object, SessionResponseStatus? status, ResponseStatusDetails statusDetails, IEnumerable<SessionResponseItem> output, ResponseTokenStatistics usage, string conversationId, VoiceProvider voice, IEnumerable<InteractionModality> modalities, OutputAudioFormat? outputAudioFormat, float? temperature, MaxResponseOutputTokensOption maxOutputTokens)
         {
             return SessionResponse(id: id, @object: @object, status: status, statusDetails: statusDetails, output: output, usage: usage, conversationId: conversationId, voice: voice, modalities: modalities, outputAudioFormat: outputAudioFormat, temperature: temperature, maxOutputTokens: maxOutputTokens, metadata: default);
@@ -2644,8 +2644,8 @@ namespace Azure.AI.VoiceLive
 
         /// <summary> An audio content part for a request. </summary>
         /// <param name="transcript"></param>
-        /// <returns> A new <see cref="VoiceLive.RequestAudioContentPart"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.RequestAudioContentPart"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static RequestAudioContentPart RequestAudioContentPart(string transcript)
         {
             return RequestAudioContentPart(audio: default, transcript: transcript);
@@ -2656,8 +2656,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="textTokens"> Number of text tokens used in the input. </param>
         /// <param name="audioTokens"> Number of audio tokens used in the input. </param>
         /// <param name="cachedTokensDetails"> Details of cached token usage. </param>
-        /// <returns> A new <see cref="VoiceLive.InputTokenDetails"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.InputTokenDetails"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static InputTokenDetails InputTokenDetails(int cachedTokens, int textTokens, int audioTokens, CachedTokenDetails cachedTokensDetails)
         {
             return InputTokenDetails(cachedTokens: cachedTokens, textTokens: textTokens, audioTokens: audioTokens, imageTokens: default, cachedTokensDetails: cachedTokensDetails);
@@ -2666,8 +2666,8 @@ namespace Azure.AI.VoiceLive
         /// <summary> Details of output token usage. </summary>
         /// <param name="textTokens"> Number of cached text tokens. </param>
         /// <param name="audioTokens"> Number of cached audio tokens. </param>
-        /// <returns> A new <see cref="VoiceLive.CachedTokenDetails"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.CachedTokenDetails"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static CachedTokenDetails CachedTokenDetails(int textTokens, int audioTokens)
         {
             return CachedTokenDetails(textTokens: textTokens, audioTokens: audioTokens, imageTokens: default);
@@ -2676,8 +2676,8 @@ namespace Azure.AI.VoiceLive
         /// <summary> Details of output token usage. </summary>
         /// <param name="textTokens"> Number of text tokens generated in the output. </param>
         /// <param name="audioTokens"> Number of audio tokens generated in the output. </param>
-        /// <returns> A new <see cref="VoiceLive.OutputTokenDetails"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.OutputTokenDetails"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static OutputTokenDetails OutputTokenDetails(int textTokens, int audioTokens)
         {
             return OutputTokenDetails(textTokens: textTokens, audioTokens: audioTokens, reasoningTokens: default);
@@ -2698,8 +2698,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="itemId"> The ID of the user message item containing the audio. </param>
         /// <param name="contentIndex"> The index of the content part containing the audio. </param>
         /// <param name="transcript"> The transcribed text. </param>
-        /// <returns> A new <see cref="VoiceLive.SessionUpdateConversationItemInputAudioTranscriptionCompleted"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.SessionUpdateConversationItemInputAudioTranscriptionCompleted"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SessionUpdateConversationItemInputAudioTranscriptionCompleted SessionUpdateConversationItemInputAudioTranscriptionCompleted(string eventId, string itemId, int contentIndex, string transcript)
         {
             return SessionUpdateConversationItemInputAudioTranscriptionCompleted(eventId: eventId, itemId: itemId, contentIndex: contentIndex, transcript: transcript, logProbs: default, phrases: default);
@@ -2716,7 +2716,7 @@ namespace Azure.AI.VoiceLive
         /// <param name="contentIndex"> The index of the content part that was truncated. </param>
         /// <param name="audioEndMs"> The duration up to which the audio was truncated, in milliseconds. </param>
         /// <param name="eventId"></param>
-        /// <returns> A new <see cref="VoiceLive.SessionUpdateConversationItemTruncated"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.SessionUpdateConversationItemTruncated"/> instance for mocking. </returns>
         public static SessionUpdateConversationItemTruncated SessionUpdateConversationItemTruncated(string itemId = default, int contentIndex = 0, int audioEndMs = 0, string eventId = default)
         {
             return new SessionUpdateConversationItemTruncated(
@@ -2738,8 +2738,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="audioDurationMs"> Gets the AudioDurationMs. </param>
         /// <param name="text"></param>
         /// <param name="timestampType"></param>
-        /// <returns> A new <see cref="VoiceLive.SessionUpdateResponseAudioTimestampDelta"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.VoiceLive.SessionUpdateResponseAudioTimestampDelta"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static SessionUpdateResponseAudioTimestampDelta SessionUpdateResponseAudioTimestampDelta(string eventId, string responseId, string itemId, int outputIndex, int contentIndex, int audioOffsetMs, int audioDurationMs, string text, string timestampType)
         {
             return new SessionUpdateResponseAudioTimestampDelta(

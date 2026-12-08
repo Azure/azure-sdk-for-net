@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Parameters.Spread
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class SpreadClientHostExtensions
     {
         public static IClientBuilder AddSpreadClient(this IHostApplicationBuilder host, string sectionName) => throw null;

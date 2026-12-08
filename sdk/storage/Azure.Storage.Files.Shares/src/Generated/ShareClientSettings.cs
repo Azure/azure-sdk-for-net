@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Storage.Files.Shares
 {
     /// <summary> Represents the settings used to configure a <see cref="ShareClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ShareClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Options. </summary>
@@ -23,24 +23,24 @@ namespace Azure.Storage.Files.Shares
         /// <param name="section"> The configuration section. </param>
         protected override void BindCore(IConfigurationSection section)
         {
-            if (Uri.TryCreate(section["ShareUri"] ?? section["Url"], UriKind.Absolute, out Uri url))
+            if (Uri.TryCreate((section["ShareUri"] ?? section["Url"]), UriKind.Absolute, out Uri url))
             {
-                ShareUri = url;
+                this.ShareUri = url;
             }
             string connectionString = section["ConnectionString"];
             if (!string.IsNullOrEmpty(connectionString))
             {
-                ConnectionString = connectionString;
+                this.ConnectionString = connectionString;
             }
             string shareName = section["ShareName"];
             if (!string.IsNullOrEmpty(shareName))
             {
-                ShareName = shareName;
+                this.ShareName = shareName;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new ShareClientOptions(optionsSection);
+                this.Options = new ShareClientOptions(optionsSection);
             }
         }
     }

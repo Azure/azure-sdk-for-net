@@ -61,18 +61,18 @@ namespace Azure.AI.ContentSafety
 
         /// <summary> Converts a string to a <see cref="TextCategory"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TextCategory?(string value) => value == null ? (TextCategory?)null : new TextCategory(value);
+        public static implicit operator TextCategory?(string value) => (value == null) ? ((TextCategory?)null) : new TextCategory(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TextCategory other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TextCategory other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TextCategory other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

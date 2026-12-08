@@ -19,8 +19,8 @@ namespace Client.Naming.EnumConflict
 
         public EnumConflictClient(Uri endpoint, EnumConflictClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public EnumConflictClient(EnumConflictClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public EnumConflictClient(EnumConflictClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.Payload.Pageable
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class PageableClientHostExtensions
     {
         public static IClientBuilder AddPageableClient(this IHostApplicationBuilder host, string sectionName) => throw null;

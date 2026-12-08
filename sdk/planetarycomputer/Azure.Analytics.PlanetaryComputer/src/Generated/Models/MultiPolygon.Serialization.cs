@@ -19,13 +19,13 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override GeoJsonGeometry PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MultiPolygon>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<MultiPolygon>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeMultiPolygon(document.RootElement, options);
+                        return MultiPolygon.DeserializeMultiPolygon(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(MultiPolygon)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MultiPolygon>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<MultiPolygon>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Analytics.PlanetaryComputer
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MultiPolygon>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<MultiPolygon>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MultiPolygon IPersistableModel<MultiPolygon>.Create(BinaryData data, ModelReaderWriterOptions options) => (MultiPolygon)PersistableModelCreateCore(data, options);
+        MultiPolygon IPersistableModel<MultiPolygon>.Create(BinaryData data, ModelReaderWriterOptions options) => ((MultiPolygon)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<MultiPolygon>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Analytics.PlanetaryComputer
         void IJsonModel<MultiPolygon>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MultiPolygon>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<MultiPolygon>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(MultiPolygon)} does not support writing '{format}' format.");
             }
@@ -78,7 +78,7 @@ namespace Azure.Analytics.PlanetaryComputer
             writer.WriteStartArray();
             foreach (IList<IList<IList<float>>> item in Coordinates)
             {
-                if (item == null)
+                if ((item == null))
                 {
                     writer.WriteNullValue();
                     continue;
@@ -86,7 +86,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 writer.WriteStartArray();
                 foreach (IList<IList<float>> item0 in item)
                 {
-                    if (item0 == null)
+                    if ((item0 == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -94,7 +94,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     writer.WriteStartArray();
                     foreach (IList<float> item1 in item0)
                     {
-                        if (item1 == null)
+                        if ((item1 == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -115,26 +115,26 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MultiPolygon IJsonModel<MultiPolygon>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (MultiPolygon)JsonModelCreateCore(ref reader, options);
+        MultiPolygon IJsonModel<MultiPolygon>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((MultiPolygon)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override GeoJsonGeometry JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MultiPolygon>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<MultiPolygon>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(MultiPolygon)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeMultiPolygon(document.RootElement, options);
+            return MultiPolygon.DeserializeMultiPolygon(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static MultiPolygon DeserializeMultiPolygon(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -151,7 +151,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("bbox"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -168,7 +168,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<IList<IList<IList<float>>>> array = new List<IList<IList<IList<float>>>>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -177,7 +177,7 @@ namespace Azure.Analytics.PlanetaryComputer
                             List<IList<IList<float>>> array0 = new List<IList<IList<float>>>();
                             foreach (var item0 in item.EnumerateArray())
                             {
-                                if (item0.ValueKind == JsonValueKind.Null)
+                                if ((item0.ValueKind == JsonValueKind.Null))
                                 {
                                     array0.Add(null);
                                 }
@@ -186,7 +186,7 @@ namespace Azure.Analytics.PlanetaryComputer
                                     List<IList<float>> array1 = new List<IList<float>>();
                                     foreach (var item1 in item0.EnumerateArray())
                                     {
-                                        if (item1.ValueKind == JsonValueKind.Null)
+                                        if ((item1.ValueKind == JsonValueKind.Null))
                                         {
                                             array1.Add(null);
                                         }
@@ -209,12 +209,12 @@ namespace Azure.Analytics.PlanetaryComputer
                     coordinates = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MultiPolygon(@type, boundingBox ?? new ChangeTrackingList<float>(), additionalBinaryDataProperties, coordinates ?? new ChangeTrackingList<IList<IList<IList<float>>>>());
+            return new MultiPolygon(@type, (boundingBox ?? new ChangeTrackingList<float>()), additionalBinaryDataProperties, (coordinates ?? new ChangeTrackingList<IList<IList<IList<float>>>>()));
         }
     }
 }

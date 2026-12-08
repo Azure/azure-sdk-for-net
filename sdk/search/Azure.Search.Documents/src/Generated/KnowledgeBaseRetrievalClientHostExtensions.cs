@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Search.Documents.KnowledgeBases
 {
     /// <summary> Extension methods to add <see cref="KnowledgeBaseRetrievalClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class KnowledgeBaseRetrievalClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="KnowledgeBaseRetrievalClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

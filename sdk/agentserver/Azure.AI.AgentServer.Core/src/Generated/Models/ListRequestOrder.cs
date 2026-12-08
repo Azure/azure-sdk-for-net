@@ -52,18 +52,18 @@ namespace Azure.AI.AgentServer.Core.Storage
 
         /// <summary> Converts a string to a <see cref="ListRequestOrder"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ListRequestOrder?(string value) => value == null ? (ListRequestOrder?)null : new ListRequestOrder(value);
+        public static implicit operator ListRequestOrder?(string value) => (value == null) ? ((ListRequestOrder?)null) : new ListRequestOrder(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ListRequestOrder other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ListRequestOrder other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ListRequestOrder other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

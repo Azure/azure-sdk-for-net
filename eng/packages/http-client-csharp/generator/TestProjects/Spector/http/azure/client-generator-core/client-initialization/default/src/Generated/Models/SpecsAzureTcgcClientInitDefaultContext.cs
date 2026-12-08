@@ -10,9 +10,9 @@ using Specs.Azure.ClientGenerator.Core.ClientInitialization.DefaultClient;
 
 namespace Specs.Azure.Tcgc.ClientInit.Default
 {
-    [ModelReaderWriterBuildable(typeof(BlobProperties))]
-    [ModelReaderWriterBuildable(typeof(Input))]
-    [ModelReaderWriterBuildable(typeof(WithBodyContent))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobProperties))]
+    [ModelReaderWriterBuildableAttribute(typeof(Input))]
+    [ModelReaderWriterBuildableAttribute(typeof(WithBodyContent))]
     public partial class SpecsAzureTcgcClientInitDefaultContext : ModelReaderWriterContext
     {
     }

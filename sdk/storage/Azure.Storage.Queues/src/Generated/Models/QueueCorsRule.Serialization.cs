@@ -22,13 +22,13 @@ namespace Azure.Storage.Queues.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual QueueCorsRule PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QueueCorsRule>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<QueueCorsRule>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeQueueCorsRule(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return QueueCorsRule.DeserializeQueueCorsRule(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(QueueCorsRule)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.Storage.Queues.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QueueCorsRule>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<QueueCorsRule>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -46,15 +46,15 @@ namespace Azure.Storage.Queues.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "CorsRule");
+                            this.WriteXml(writer, options, "CorsRule");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
@@ -63,11 +63,11 @@ namespace Azure.Storage.Queues.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<QueueCorsRule>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<QueueCorsRule>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        QueueCorsRule IPersistableModel<QueueCorsRule>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        QueueCorsRule IPersistableModel<QueueCorsRule>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<QueueCorsRule>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
@@ -77,14 +77,14 @@ namespace Azure.Storage.Queues.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -94,8 +94,8 @@ namespace Azure.Storage.Queues.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QueueCorsRule>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<QueueCorsRule>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
                 throw new FormatException($"The model {nameof(QueueCorsRule)} does not support writing '{format}' format.");
             }
@@ -121,7 +121,7 @@ namespace Azure.Storage.Queues.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static QueueCorsRule DeserializeQueueCorsRule(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -135,29 +135,29 @@ namespace Azure.Storage.Queues.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "AllowedOrigins")
+                if ((localName == "AllowedOrigins"))
                 {
-                    allowedOrigins = (string)child;
+                    allowedOrigins = ((string)child);
                     continue;
                 }
-                if (localName == "AllowedMethods")
+                if ((localName == "AllowedMethods"))
                 {
-                    allowedMethods = (string)child;
+                    allowedMethods = ((string)child);
                     continue;
                 }
-                if (localName == "AllowedHeaders")
+                if ((localName == "AllowedHeaders"))
                 {
-                    allowedHeaders = (string)child;
+                    allowedHeaders = ((string)child);
                     continue;
                 }
-                if (localName == "ExposedHeaders")
+                if ((localName == "ExposedHeaders"))
                 {
-                    exposedHeaders = (string)child;
+                    exposedHeaders = ((string)child);
                     continue;
                 }
-                if (localName == "MaxAgeInSeconds")
+                if ((localName == "MaxAgeInSeconds"))
                 {
-                    maxAgeInSeconds = (int)child;
+                    maxAgeInSeconds = ((int)child);
                     continue;
                 }
             }
@@ -166,6 +166,6 @@ namespace Azure.Storage.Queues.Models
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

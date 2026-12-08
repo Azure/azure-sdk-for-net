@@ -54,7 +54,7 @@ namespace Azure.AI.Agents.Persistent
         internal VectorStoreFile(string id, VectorStoreFileObject @object, int usageBytes, DateTimeOffset createdAt, string vectorStoreId, VectorStoreFileStatus status, VectorStoreFileError lastError, VectorStoreChunkingStrategyResponse chunkingStrategy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             UsageBytes = usageBytes;
             CreatedAt = createdAt;
             VectorStoreId = vectorStoreId;

@@ -28,11 +28,11 @@ namespace Azure.AI.Discovery
             uri.AppendPath(projectName, true);
             uri.AppendPath("/operations/", false);
             uri.AppendPath(operationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (logCount != null)
+            if ((logCount != null))
             {
                 uri.AppendQuery("logCount", TypeFormatters.ConvertToString(logCount), true);
             }
@@ -51,7 +51,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/tools/projects/", false);
             uri.AppendPath(projectName, true);
             uri.AppendPath(":run", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -74,7 +74,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/operations/", false);
             uri.AppendPath(operationId, true);
             uri.AppendPath(":cancel", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -93,19 +93,19 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/tools/projects/", false);
             uri.AppendPath(projectName, true);
             uri.AppendPath("/operations", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (top != null)
+            if ((top != null))
             {
                 uri.AppendQuery("top", TypeFormatters.ConvertToString(top), true);
             }
-            if (skip != null)
+            if ((skip != null))
             {
                 uri.AppendQuery("skip", TypeFormatters.ConvertToString(skip), true);
             }
-            if (maxpagesize != null)
+            if ((maxpagesize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxpagesize), true);
             }
@@ -124,7 +124,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/tools/projects/", false);
             uri.AppendPath(projectName, true);
             uri.AppendPath("/computeUsage", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

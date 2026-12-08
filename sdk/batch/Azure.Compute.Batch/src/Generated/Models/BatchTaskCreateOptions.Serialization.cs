@@ -25,13 +25,13 @@ namespace Azure.Compute.Batch
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BatchTaskCreateOptions PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchTaskCreateOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BatchTaskCreateOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeBatchTaskCreateOptions(document.RootElement, options);
+                        return BatchTaskCreateOptions.DeserializeBatchTaskCreateOptions(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(BatchTaskCreateOptions)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Compute.Batch
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchTaskCreateOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BatchTaskCreateOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.Compute.Batch
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BatchTaskCreateOptions>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BatchTaskCreateOptions>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BatchTaskCreateOptions IPersistableModel<BatchTaskCreateOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        BatchTaskCreateOptions IPersistableModel<BatchTaskCreateOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<BatchTaskCreateOptions>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -64,7 +64,7 @@ namespace Azure.Compute.Batch
         /// <param name="batchTaskCreateOptions"> The <see cref="BatchTaskCreateOptions"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(BatchTaskCreateOptions batchTaskCreateOptions)
         {
-            if (batchTaskCreateOptions == null)
+            if ((batchTaskCreateOptions == null))
             {
                 return null;
             }
@@ -76,7 +76,7 @@ namespace Azure.Compute.Batch
         void IJsonModel<BatchTaskCreateOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -84,8 +84,8 @@ namespace Azure.Compute.Batch
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchTaskCreateOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<BatchTaskCreateOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(BatchTaskCreateOptions)} does not support writing '{format}' format.");
             }
@@ -99,14 +99,14 @@ namespace Azure.Compute.Batch
             if (Optional.IsDefined(ExitConditions))
             {
                 writer.WritePropertyName("exitConditions"u8);
-                writer.WriteObjectValue(ExitConditions, options);
+                writer.WriteObjectValue<ExitConditions>(ExitConditions, options);
             }
             writer.WritePropertyName("commandLine"u8);
             writer.WriteStringValue(CommandLine);
             if (Optional.IsDefined(ContainerSettings))
             {
                 writer.WritePropertyName("containerSettings"u8);
-                writer.WriteObjectValue(ContainerSettings, options);
+                writer.WriteObjectValue<BatchTaskContainerSettings>(ContainerSettings, options);
             }
             if (Optional.IsCollectionDefined(ResourceFiles))
             {
@@ -114,7 +114,7 @@ namespace Azure.Compute.Batch
                 writer.WriteStartArray();
                 foreach (ResourceFile item in ResourceFiles)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ResourceFile>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -124,7 +124,7 @@ namespace Azure.Compute.Batch
                 writer.WriteStartArray();
                 foreach (OutputFile item in OutputFiles)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<OutputFile>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -134,19 +134,19 @@ namespace Azure.Compute.Batch
                 writer.WriteStartArray();
                 foreach (EnvironmentSetting item in EnvironmentSettings)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<EnvironmentSetting>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(AffinityInfo))
             {
                 writer.WritePropertyName("affinityInfo"u8);
-                writer.WriteObjectValue(AffinityInfo, options);
+                writer.WriteObjectValue<BatchAffinityInfo>(AffinityInfo, options);
             }
             if (Optional.IsDefined(Constraints))
             {
                 writer.WritePropertyName("constraints"u8);
-                writer.WriteObjectValue(Constraints, options);
+                writer.WriteObjectValue<BatchTaskConstraints>(Constraints, options);
             }
             if (Optional.IsDefined(RequiredSlots))
             {
@@ -156,17 +156,17 @@ namespace Azure.Compute.Batch
             if (Optional.IsDefined(UserIdentity))
             {
                 writer.WritePropertyName("userIdentity"u8);
-                writer.WriteObjectValue(UserIdentity, options);
+                writer.WriteObjectValue<UserIdentity>(UserIdentity, options);
             }
             if (Optional.IsDefined(MultiInstanceSettings))
             {
                 writer.WritePropertyName("multiInstanceSettings"u8);
-                writer.WriteObjectValue(MultiInstanceSettings, options);
+                writer.WriteObjectValue<MultiInstanceSettings>(MultiInstanceSettings, options);
             }
             if (Optional.IsDefined(DependsOn))
             {
                 writer.WritePropertyName("dependsOn"u8);
-                writer.WriteObjectValue(DependsOn, options);
+                writer.WriteObjectValue<BatchTaskDependencies>(DependsOn, options);
             }
             if (Optional.IsCollectionDefined(ApplicationPackageReferences))
             {
@@ -174,11 +174,11 @@ namespace Azure.Compute.Batch
                 writer.WriteStartArray();
                 foreach (BatchApplicationPackageReference item in ApplicationPackageReferences)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<BatchApplicationPackageReference>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -197,26 +197,26 @@ namespace Azure.Compute.Batch
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BatchTaskCreateOptions IJsonModel<BatchTaskCreateOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        BatchTaskCreateOptions IJsonModel<BatchTaskCreateOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BatchTaskCreateOptions JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchTaskCreateOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<BatchTaskCreateOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(BatchTaskCreateOptions)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeBatchTaskCreateOptions(document.RootElement, options);
+            return BatchTaskCreateOptions.DeserializeBatchTaskCreateOptions(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static BatchTaskCreateOptions DeserializeBatchTaskCreateOptions(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -250,7 +250,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("exitConditions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -264,7 +264,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("containerSettings"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -273,7 +273,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("resourceFiles"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -287,7 +287,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("outputFiles"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -301,7 +301,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("environmentSettings"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -315,7 +315,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("affinityInfo"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -324,7 +324,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("constraints"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -333,7 +333,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("requiredSlots"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -342,7 +342,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("userIdentity"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -351,7 +351,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("multiInstanceSettings"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -360,7 +360,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("dependsOn"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -369,7 +369,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("applicationPackageReferences"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -381,7 +381,7 @@ namespace Azure.Compute.Batch
                     applicationPackageReferences = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -392,16 +392,16 @@ namespace Azure.Compute.Batch
                 exitConditions,
                 commandLine,
                 containerSettings,
-                resourceFiles ?? new ChangeTrackingList<ResourceFile>(),
-                outputFiles ?? new ChangeTrackingList<OutputFile>(),
-                environmentSettings ?? new ChangeTrackingList<EnvironmentSetting>(),
+                (resourceFiles ?? new ChangeTrackingList<ResourceFile>()),
+                (outputFiles ?? new ChangeTrackingList<OutputFile>()),
+                (environmentSettings ?? new ChangeTrackingList<EnvironmentSetting>()),
                 affinityInfo,
                 constraints,
                 requiredSlots,
                 userIdentity,
                 multiInstanceSettings,
                 dependsOn,
-                applicationPackageReferences ?? new ChangeTrackingList<BatchApplicationPackageReference>(),
+                (applicationPackageReferences ?? new ChangeTrackingList<BatchApplicationPackageReference>()),
                 additionalBinaryDataProperties);
         }
     }

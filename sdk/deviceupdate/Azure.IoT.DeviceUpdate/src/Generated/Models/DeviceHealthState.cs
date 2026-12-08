@@ -51,18 +51,18 @@ namespace Azure.IoT.DeviceUpdate
 
         /// <summary> Converts a string to a <see cref="DeviceHealthState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DeviceHealthState?(string value) => value == null ? (DeviceHealthState?)null : new DeviceHealthState(value);
+        public static implicit operator DeviceHealthState?(string value) => (value == null) ? ((DeviceHealthState?)null) : new DeviceHealthState(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DeviceHealthState other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is DeviceHealthState other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(DeviceHealthState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

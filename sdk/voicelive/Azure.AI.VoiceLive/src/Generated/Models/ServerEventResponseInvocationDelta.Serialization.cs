@@ -24,13 +24,13 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SessionUpdate PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServerEventResponseInvocationDelta>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ServerEventResponseInvocationDelta>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeServerEventResponseInvocationDelta(document.RootElement, options);
+                        return ServerEventResponseInvocationDelta.DeserializeServerEventResponseInvocationDelta(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ServerEventResponseInvocationDelta)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServerEventResponseInvocationDelta>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ServerEventResponseInvocationDelta>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,11 +51,11 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ServerEventResponseInvocationDelta>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ServerEventResponseInvocationDelta>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ServerEventResponseInvocationDelta IPersistableModel<ServerEventResponseInvocationDelta>.Create(BinaryData data, ModelReaderWriterOptions options) => (ServerEventResponseInvocationDelta)PersistableModelCreateCore(data, options);
+        ServerEventResponseInvocationDelta IPersistableModel<ServerEventResponseInvocationDelta>.Create(BinaryData data, ModelReaderWriterOptions options) => ((ServerEventResponseInvocationDelta)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ServerEventResponseInvocationDelta>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.AI.VoiceLive
         void IJsonModel<ServerEventResponseInvocationDelta>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,8 +73,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServerEventResponseInvocationDelta>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ServerEventResponseInvocationDelta>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ServerEventResponseInvocationDelta)} does not support writing '{format}' format.");
             }
@@ -84,7 +84,7 @@ namespace Azure.AI.VoiceLive
             foreach (var item in Delta)
             {
                 writer.WritePropertyName(item.Key);
-                if (item.Value == null)
+                if ((item.Value == null))
                 {
                     writer.WriteNullValue();
                     continue;
@@ -103,26 +103,26 @@ namespace Azure.AI.VoiceLive
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ServerEventResponseInvocationDelta IJsonModel<ServerEventResponseInvocationDelta>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ServerEventResponseInvocationDelta)JsonModelCreateCore(ref reader, options);
+        ServerEventResponseInvocationDelta IJsonModel<ServerEventResponseInvocationDelta>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((ServerEventResponseInvocationDelta)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SessionUpdate JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServerEventResponseInvocationDelta>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ServerEventResponseInvocationDelta>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ServerEventResponseInvocationDelta)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeServerEventResponseInvocationDelta(document.RootElement, options);
+            return ServerEventResponseInvocationDelta.DeserializeServerEventResponseInvocationDelta(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ServerEventResponseInvocationDelta DeserializeServerEventResponseInvocationDelta(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -147,7 +147,7 @@ namespace Azure.AI.VoiceLive
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -159,12 +159,12 @@ namespace Azure.AI.VoiceLive
                     delta = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ServerEventResponseInvocationDelta(@type, eventId, additionalBinaryDataProperties, delta ?? new ChangeTrackingDictionary<string, BinaryData>());
+            return new ServerEventResponseInvocationDelta(@type, eventId, additionalBinaryDataProperties, (delta ?? new ChangeTrackingDictionary<string, BinaryData>()));
         }
     }
 }

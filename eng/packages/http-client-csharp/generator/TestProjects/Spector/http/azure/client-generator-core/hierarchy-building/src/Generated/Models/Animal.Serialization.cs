@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace Specs.Azure.ClientGenerator.Core.HierarchyBuilding
 {
-    [PersistableModelProxy(typeof(UnknownAnimal))]
+    [PersistableModelProxyAttribute(typeof(UnknownAnimal))]
     public abstract partial class Animal : IJsonModel<Animal>
     {
         internal Animal() => throw null;

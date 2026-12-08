@@ -12,7 +12,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="UnknownAgentOptimizationTargetConfiguration"/>. </summary>
         /// <param name="type"> Target configuration type. Additional types may be added in future API versions. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownAgentOptimizationTargetConfiguration(AgentOptimizationTargetConfigurationType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", additionalBinaryDataProperties)
+        internal UnknownAgentOptimizationTargetConfiguration(AgentOptimizationTargetConfigurationType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type != default) ? @type : "unknown", additionalBinaryDataProperties)
         {
         }
     }

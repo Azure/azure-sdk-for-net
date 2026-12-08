@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> An output modality the agent may produce. `animation` and `avatar` are used when an avatar is configured. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct VoiceOutputModality : IEquatable<VoiceOutputModality>
     {
         private readonly string _value;
@@ -56,18 +56,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceOutputModality"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceOutputModality?(string value) => value == null ? (VoiceOutputModality?)null : new VoiceOutputModality(value);
+        public static implicit operator VoiceOutputModality?(string value) => (value == null) ? ((VoiceOutputModality?)null) : new VoiceOutputModality(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VoiceOutputModality other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VoiceOutputModality other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VoiceOutputModality other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

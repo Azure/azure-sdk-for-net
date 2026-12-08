@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Streaming.Sse
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class SseClientHostExtensions
     {
         public static IClientBuilder AddSseClient(this IHostApplicationBuilder host, string sectionName) => throw null;

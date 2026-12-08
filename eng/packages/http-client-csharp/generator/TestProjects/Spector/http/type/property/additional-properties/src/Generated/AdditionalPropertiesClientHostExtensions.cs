@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type.Property.AdditionalProperties
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class AdditionalPropertiesClientHostExtensions
     {
         public static IClientBuilder AddAdditionalPropertiesClient(this IHostApplicationBuilder host, string sectionName) => throw null;

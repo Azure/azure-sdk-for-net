@@ -53,7 +53,7 @@ namespace Azure.AI.Extensions.OpenAI
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCompactconversationRequest(content, options);
+                using PipelineMessage message = this.CreateCompactconversationRequest(content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -81,7 +81,7 @@ namespace Azure.AI.Extensions.OpenAI
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCompactconversationRequest(content, options);
+                using PipelineMessage message = this.CreateCompactconversationRequest(content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)

@@ -17,7 +17,7 @@ namespace Azure.AI.Projects.Agents
     /// (`GET .../responses/{response_id}/items`) for its output items. `created_at`/`completed_at` are Foundry
     /// durable ordering extensions.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -72,7 +72,7 @@ namespace Azure.AI.Projects.Agents
         internal VoiceResult(string id, VoiceResponseObject? @object, RealtimeResponseStatus? status, RealtimeResponseStatusDetails statusDetails, IList<RealtimeItem> output, IDictionary<string, BinaryData> metadata, RealtimeResponseUsage usage, string conversationId, IList<RealtimeOutputModality> outputModalities, BinaryData maxOutputTokens, VoiceResponseAudio audio, float? temperature, DateTimeOffset? createdAt, DateTimeOffset? completedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Status = status;
             StatusDetails = statusDetails;
             Output = output;

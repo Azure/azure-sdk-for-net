@@ -56,18 +56,18 @@ namespace Azure.AI.Translation.Text
 
         /// <summary> Converts a string to a <see cref="TranslationGender"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TranslationGender?(string value) => value == null ? (TranslationGender?)null : new TranslationGender(value);
+        public static implicit operator TranslationGender?(string value) => (value == null) ? ((TranslationGender?)null) : new TranslationGender(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TranslationGender other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TranslationGender other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TranslationGender other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

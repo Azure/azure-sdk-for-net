@@ -9,9 +9,9 @@ using System.ClientModel.Primitives;
 
 namespace Specs.Azure.Example.Basic
 {
-    [ModelReaderWriterBuildable(typeof(ActionContent))]
-    [ModelReaderWriterBuildable(typeof(ActionResult))]
-    [ModelReaderWriterBuildable(typeof(Model))]
+    [ModelReaderWriterBuildableAttribute(typeof(ActionContent))]
+    [ModelReaderWriterBuildableAttribute(typeof(ActionResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(Model))]
     public partial class SpecsAzureExampleBasicContext : ModelReaderWriterContext
     {
     }

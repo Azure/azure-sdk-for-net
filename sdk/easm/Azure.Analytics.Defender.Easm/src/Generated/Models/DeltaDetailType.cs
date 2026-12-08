@@ -51,18 +51,18 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <summary> Converts a string to a <see cref="DeltaDetailType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DeltaDetailType?(string value) => value == null ? (DeltaDetailType?)null : new DeltaDetailType(value);
+        public static implicit operator DeltaDetailType?(string value) => (value == null) ? ((DeltaDetailType?)null) : new DeltaDetailType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DeltaDetailType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is DeltaDetailType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(DeltaDetailType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

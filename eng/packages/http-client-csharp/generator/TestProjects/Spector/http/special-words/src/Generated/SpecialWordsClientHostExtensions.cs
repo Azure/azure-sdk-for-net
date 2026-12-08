@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace SpecialWords
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class SpecialWordsClientHostExtensions
     {
         public static IClientBuilder AddSpecialWordsClient(this IHostApplicationBuilder host, string sectionName) => throw null;

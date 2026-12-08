@@ -57,18 +57,18 @@ namespace Azure.AI.AnomalyDetector
 
         /// <summary> Converts a string to a <see cref="MultivariateBatchDetectionStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MultivariateBatchDetectionStatus?(string value) => value == null ? (MultivariateBatchDetectionStatus?)null : new MultivariateBatchDetectionStatus(value);
+        public static implicit operator MultivariateBatchDetectionStatus?(string value) => (value == null) ? ((MultivariateBatchDetectionStatus?)null) : new MultivariateBatchDetectionStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is MultivariateBatchDetectionStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is MultivariateBatchDetectionStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(MultivariateBatchDetectionStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

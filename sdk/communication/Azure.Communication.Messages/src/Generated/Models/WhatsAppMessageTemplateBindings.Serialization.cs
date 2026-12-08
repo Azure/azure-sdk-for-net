@@ -20,13 +20,13 @@ namespace Azure.Communication.Messages.Models.Channels
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override MessageTemplateBindings PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WhatsAppMessageTemplateBindings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<WhatsAppMessageTemplateBindings>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeWhatsAppMessageTemplateBindings(document.RootElement, options);
+                        return WhatsAppMessageTemplateBindings.DeserializeWhatsAppMessageTemplateBindings(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(WhatsAppMessageTemplateBindings)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Communication.Messages.Models.Channels
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WhatsAppMessageTemplateBindings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<WhatsAppMessageTemplateBindings>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Communication.Messages.Models.Channels
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<WhatsAppMessageTemplateBindings>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<WhatsAppMessageTemplateBindings>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WhatsAppMessageTemplateBindings IPersistableModel<WhatsAppMessageTemplateBindings>.Create(BinaryData data, ModelReaderWriterOptions options) => (WhatsAppMessageTemplateBindings)PersistableModelCreateCore(data, options);
+        WhatsAppMessageTemplateBindings IPersistableModel<WhatsAppMessageTemplateBindings>.Create(BinaryData data, ModelReaderWriterOptions options) => ((WhatsAppMessageTemplateBindings)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<WhatsAppMessageTemplateBindings>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.Communication.Messages.Models.Channels
         void IJsonModel<WhatsAppMessageTemplateBindings>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,8 +69,8 @@ namespace Azure.Communication.Messages.Models.Channels
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WhatsAppMessageTemplateBindings>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<WhatsAppMessageTemplateBindings>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(WhatsAppMessageTemplateBindings)} does not support writing '{format}' format.");
             }
@@ -81,7 +81,7 @@ namespace Azure.Communication.Messages.Models.Channels
                 writer.WriteStartArray();
                 foreach (WhatsAppMessageTemplateBindingsComponent item in Header)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<WhatsAppMessageTemplateBindingsComponent>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -91,7 +91,7 @@ namespace Azure.Communication.Messages.Models.Channels
                 writer.WriteStartArray();
                 foreach (WhatsAppMessageTemplateBindingsComponent item in Body)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<WhatsAppMessageTemplateBindingsComponent>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -101,7 +101,7 @@ namespace Azure.Communication.Messages.Models.Channels
                 writer.WriteStartArray();
                 foreach (WhatsAppMessageTemplateBindingsComponent item in Footer)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<WhatsAppMessageTemplateBindingsComponent>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -111,7 +111,7 @@ namespace Azure.Communication.Messages.Models.Channels
                 writer.WriteStartArray();
                 foreach (WhatsAppMessageTemplateBindingsButton item in Buttons)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<WhatsAppMessageTemplateBindingsButton>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -119,26 +119,26 @@ namespace Azure.Communication.Messages.Models.Channels
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WhatsAppMessageTemplateBindings IJsonModel<WhatsAppMessageTemplateBindings>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (WhatsAppMessageTemplateBindings)JsonModelCreateCore(ref reader, options);
+        WhatsAppMessageTemplateBindings IJsonModel<WhatsAppMessageTemplateBindings>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((WhatsAppMessageTemplateBindings)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override MessageTemplateBindings JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WhatsAppMessageTemplateBindings>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<WhatsAppMessageTemplateBindings>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(WhatsAppMessageTemplateBindings)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeWhatsAppMessageTemplateBindings(document.RootElement, options);
+            return WhatsAppMessageTemplateBindings.DeserializeWhatsAppMessageTemplateBindings(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static WhatsAppMessageTemplateBindings DeserializeWhatsAppMessageTemplateBindings(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -157,7 +157,7 @@ namespace Azure.Communication.Messages.Models.Channels
                 }
                 if (prop.NameEquals("header"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -171,7 +171,7 @@ namespace Azure.Communication.Messages.Models.Channels
                 }
                 if (prop.NameEquals("body"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -185,7 +185,7 @@ namespace Azure.Communication.Messages.Models.Channels
                 }
                 if (prop.NameEquals("footer"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -199,7 +199,7 @@ namespace Azure.Communication.Messages.Models.Channels
                 }
                 if (prop.NameEquals("buttons"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -211,7 +211,7 @@ namespace Azure.Communication.Messages.Models.Channels
                     buttons = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -219,10 +219,10 @@ namespace Azure.Communication.Messages.Models.Channels
             return new WhatsAppMessageTemplateBindings(
                 kind,
                 additionalBinaryDataProperties,
-                header ?? new ChangeTrackingList<WhatsAppMessageTemplateBindingsComponent>(),
-                body ?? new ChangeTrackingList<WhatsAppMessageTemplateBindingsComponent>(),
-                footer ?? new ChangeTrackingList<WhatsAppMessageTemplateBindingsComponent>(),
-                buttons ?? new ChangeTrackingList<WhatsAppMessageTemplateBindingsButton>());
+                (header ?? new ChangeTrackingList<WhatsAppMessageTemplateBindingsComponent>()),
+                (body ?? new ChangeTrackingList<WhatsAppMessageTemplateBindingsComponent>()),
+                (footer ?? new ChangeTrackingList<WhatsAppMessageTemplateBindingsComponent>()),
+                (buttons ?? new ChangeTrackingList<WhatsAppMessageTemplateBindingsButton>()));
         }
     }
 }

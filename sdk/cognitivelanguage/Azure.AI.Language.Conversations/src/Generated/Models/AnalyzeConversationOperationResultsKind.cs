@@ -57,18 +57,18 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <summary> Converts a string to a <see cref="AnalyzeConversationOperationResultsKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AnalyzeConversationOperationResultsKind?(string value) => value == null ? (AnalyzeConversationOperationResultsKind?)null : new AnalyzeConversationOperationResultsKind(value);
+        public static implicit operator AnalyzeConversationOperationResultsKind?(string value) => (value == null) ? ((AnalyzeConversationOperationResultsKind?)null) : new AnalyzeConversationOperationResultsKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AnalyzeConversationOperationResultsKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AnalyzeConversationOperationResultsKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AnalyzeConversationOperationResultsKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

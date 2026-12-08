@@ -62,7 +62,7 @@ namespace Azure.AI.Projects.Agents
         internal ProjectsAgentVersion(IDictionary<string, string> metadata, string @object, string id, string name, string version, string description, DateTimeOffset createdAt, ProjectsAgentDefinition definition, bool? draft, AgentVersionStatus? status, AgentIdentity instanceIdentity, AgentIdentity blueprint, AgentBlueprintReference blueprintReference, string agentGuidInternal, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Metadata = metadata;
-            Object = @object;
+            this.Object = @object;
             Id = id;
             Name = name;
             Version = version;
@@ -106,7 +106,7 @@ namespace Azure.AI.Projects.Agents
         public ProjectsAgentDefinition Definition { get; }
 
         /// <summary> Whether this agent version is a draft (candidate) rather than a release. Draft versions are recorded but excluded from default 'latest' resolution and are not auto-promoted. Defaults to false. </summary>
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         public bool? Draft { get; }
 
         /// <summary> The provisioning status of the agent version. Defaults to 'active' for non-hosted agents. For hosted agents, reflects infrastructure readiness. </summary>

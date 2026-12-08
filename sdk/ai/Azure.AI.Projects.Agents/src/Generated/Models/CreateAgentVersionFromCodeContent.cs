@@ -17,7 +17,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="codePath"> The file path for the code file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="metadata"/> or <paramref name="codePath"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="codePath"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public CreateAgentVersionFromCodeContent(AgentVersionFromCodeMetadata metadata, string codePath)
         {
             Argument.AssertNotNull(metadata, nameof(metadata));
@@ -31,7 +31,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="metadata"> JSON metadata including description and hosted definition. </param>
         /// <param name="code"> The content for the code file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="metadata"/> or <paramref name="code"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public CreateAgentVersionFromCodeContent(AgentVersionFromCodeMetadata metadata, Stream code)
         {
             Argument.AssertNotNull(metadata, nameof(metadata));
@@ -45,7 +45,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="metadata"> JSON metadata including description and hosted definition. </param>
         /// <param name="code"> The content for the code file. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="metadata"/> or <paramref name="code"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public CreateAgentVersionFromCodeContent(AgentVersionFromCodeMetadata metadata, BinaryData code)
         {
             Argument.AssertNotNull(metadata, nameof(metadata));
@@ -59,7 +59,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="metadata"> JSON metadata including description and hosted definition. </param>
         /// <param name="code"> The code zip file (max 250 MB). </param>
         /// <exception cref="ArgumentNullException"> <paramref name="metadata"/> or <paramref name="code"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public CreateAgentVersionFromCodeContent(AgentVersionFromCodeMetadata metadata, FileBinaryContent code)
         {
             Argument.AssertNotNull(metadata, nameof(metadata));
@@ -73,7 +73,7 @@ namespace Azure.AI.Projects.Agents
         public AgentVersionFromCodeMetadata Metadata { get; }
 
         /// <summary> The code zip file (max 250 MB). </summary>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent Code { get; }
     }
 }

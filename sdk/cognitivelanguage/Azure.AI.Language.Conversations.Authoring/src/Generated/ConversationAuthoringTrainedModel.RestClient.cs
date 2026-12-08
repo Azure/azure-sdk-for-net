@@ -33,7 +33,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             uri.AppendPath(projectName, true);
             uri.AppendPath("/models/", false);
             uri.AppendPath(trainedModelLabel, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -54,7 +54,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             uri.AppendPath(projectName, true);
             uri.AppendPath("/models/", false);
             uri.AppendPath(trainedModelLabel, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -75,7 +75,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             uri.AppendPath("/models/", false);
             uri.AppendPath(trainedModelLabel, true);
             uri.AppendPath("/:evaluate", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -98,7 +98,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             uri.AppendPath("/models/", false);
             uri.AppendPath(trainedModelLabel, true);
             uri.AppendPath("/:load-snapshot", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -120,7 +120,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             uri.AppendPath(trainedModelLabel, true);
             uri.AppendPath("/evaluate/jobs/", false);
             uri.AppendPath(jobId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -142,19 +142,19 @@ namespace Azure.AI.Language.Conversations.Authoring
             uri.AppendPath("/models/", false);
             uri.AppendPath(trainedModelLabel, true);
             uri.AppendPath("/evaluation/result", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxCount != null)
+            if ((maxCount != null))
             {
                 uri.AppendQuery("top", TypeFormatters.ConvertToString(maxCount), true);
             }
-            if (skip != null)
+            if ((skip != null))
             {
                 uri.AppendQuery("skip", TypeFormatters.ConvertToString(skip), true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
@@ -178,11 +178,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.UpdateQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize));
             }
@@ -204,7 +204,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             uri.AppendPath("/models/", false);
             uri.AppendPath(trainedModelLabel, true);
             uri.AppendPath("/evaluation/summary-result", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -227,7 +227,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             uri.AppendPath(trainedModelLabel, true);
             uri.AppendPath("/load-snapshot/jobs/", false);
             uri.AppendPath(jobId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

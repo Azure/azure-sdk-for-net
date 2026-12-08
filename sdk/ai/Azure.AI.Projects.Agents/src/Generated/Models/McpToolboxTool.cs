@@ -14,7 +14,7 @@ namespace Azure.AI.Projects.Agents
     public partial class McpToolboxTool : ToolboxTool
     {
 #pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         private McpToolFilter _allowedTools;
 #pragma warning restore OPENAI001 // This generated code depends on experimental functionality.
         private bool _allowedToolsIsDefined;
@@ -72,7 +72,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="requireApprovalInternal"></param>
         /// <param name="deferLoading"> Whether this MCP tool is deferred and discovered via tool search. </param>
         /// <param name="projectConnectionId"> The connection ID in the project for the MCP server. The connection stores authentication and other connection details needed to connect to the MCP server. </param>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         internal McpToolboxTool(ToolboxToolType @type, string name, string description, IDictionary<string, ToolConfig> toolConfigs, IDictionary<string, BinaryData> additionalBinaryDataProperties, string serverLabel, Uri serverUri, McpToolConnectorId? connectorId, string tunnelId, string authorization, string serverDescription, IDictionary<string, string> headers, McpToolFilter allowedTools, IList<CallableToolAllowedCaller> allowedCallers, BinaryData requireApprovalInternal, bool? deferLoading, string projectConnectionId) : base(@type, name, description, toolConfigs, additionalBinaryDataProperties)
         {
             ServerLabel = serverLabel;
@@ -102,7 +102,7 @@ namespace Azure.AI.Projects.Agents
         ///   Currently supported `connector_id` values are:
         /// <list type="bullet"><item><description>Dropbox: `connector_dropbox`</description></item><item><description>Gmail: `connector_gmail`</description></item><item><description>Google Calendar: `connector_googlecalendar`</description></item><item><description>Google Drive: `connector_googledrive`</description></item><item><description>Microsoft Teams: `connector_microsoftteams`</description></item><item><description>Outlook Calendar: `connector_outlookcalendar`</description></item><item><description>Outlook Email: `connector_outlookemail`</description></item><item><description>SharePoint: `connector_sharepoint`</description></item></list>
         /// </summary>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         public McpToolConnectorId? ConnectorId { get; set; }
 
         /// <summary>
@@ -125,7 +125,7 @@ namespace Azure.AI.Projects.Agents
         public IDictionary<string, string> Headers { get; set; }
 
         /// <summary> Gets or sets the AllowedTools. </summary>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         public McpToolFilter AllowedTools
         {
             get

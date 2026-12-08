@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.Encode.Duration
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class DurationClientHostExtensions
     {
         public static IClientBuilder AddDurationClient(this IHostApplicationBuilder host, string sectionName) => throw null;

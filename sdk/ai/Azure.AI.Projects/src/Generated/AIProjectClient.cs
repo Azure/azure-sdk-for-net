@@ -66,10 +66,10 @@ namespace Azure.AI.Projects
         internal ClientDiagnostics ClientDiagnostics { get; }
 
         /// <summary> Initializes a new instance of AIProjectMemoryStores. </summary>
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         public virtual AIProjectMemoryStores GetAIProjectMemoryStoresClient()
         {
-            return Volatile.Read(ref _cachedAIProjectMemoryStores) ?? Interlocked.CompareExchange(ref _cachedAIProjectMemoryStores, new AIProjectMemoryStores(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAIProjectMemoryStores;
+            return (Volatile.Read(ref _cachedAIProjectMemoryStores) ?? (Interlocked.CompareExchange(ref _cachedAIProjectMemoryStores, new AIProjectMemoryStores(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAIProjectMemoryStores));
         }
     }
 }

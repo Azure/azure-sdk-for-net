@@ -46,7 +46,7 @@ namespace Azure.Monitor.Query.Logs
             options ??= new LogsQueryClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -60,8 +60,8 @@ namespace Azure.Monitor.Query.Logs
 
         /// <summary> Initializes a new instance of LogsQueryClient from a <see cref="LogsQueryClientSettings"/>. </summary>
         /// <param name="settings"> The settings for LogsQueryClient. </param>
-        [Experimental("SCME0002")]
-        public LogsQueryClient(LogsQueryClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public LogsQueryClient(LogsQueryClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -96,7 +96,7 @@ namespace Azure.Monitor.Query.Logs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateQueryWorkspaceRequest(workspaceId, content, prefer, context);
+                using HttpMessage message = this.CreateQueryWorkspaceRequest(workspaceId, content, prefer, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -131,7 +131,7 @@ namespace Azure.Monitor.Query.Logs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateQueryWorkspaceRequest(workspaceId, content, prefer, context);
+                using HttpMessage message = this.CreateQueryWorkspaceRequest(workspaceId, content, prefer, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -159,8 +159,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<LogsQueryResult> QueryWorkspace(string workspaceId, QueryBody body, string prefer = default, CancellationToken cancellationToken = default)
         {
-            Response result = QueryWorkspace(workspaceId, body, prefer, cancellationToken.ToRequestContext());
-            return Response.FromValue((LogsQueryResult)result, result);
+            Response result = this.QueryWorkspace(workspaceId, body, prefer, cancellationToken.ToRequestContext());
+            return Response.FromValue(((LogsQueryResult)result), result);
         }
 
         /// <summary>
@@ -181,8 +181,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<LogsQueryResult>> QueryWorkspaceAsync(string workspaceId, QueryBody body, string prefer = default, CancellationToken cancellationToken = default)
         {
-            Response result = await QueryWorkspaceAsync(workspaceId, body, prefer, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LogsQueryResult)result, result);
+            Response result = await this.QueryWorkspaceAsync(workspaceId, body, prefer, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((LogsQueryResult)result), result);
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace Azure.Monitor.Query.Logs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateQueryResourceRequest(resourceId, content, prefer, context);
+                using HttpMessage message = this.CreateQueryResourceRequest(resourceId, content, prefer, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -245,7 +245,7 @@ namespace Azure.Monitor.Query.Logs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateQueryResourceRequest(resourceId, content, prefer, context);
+                using HttpMessage message = this.CreateQueryResourceRequest(resourceId, content, prefer, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -273,8 +273,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<LogsQueryResult> QueryResource(string resourceId, QueryBody body, string prefer = default, CancellationToken cancellationToken = default)
         {
-            Response result = QueryResource(resourceId, body, prefer, cancellationToken.ToRequestContext());
-            return Response.FromValue((LogsQueryResult)result, result);
+            Response result = this.QueryResource(resourceId, body, prefer, cancellationToken.ToRequestContext());
+            return Response.FromValue(((LogsQueryResult)result), result);
         }
 
         /// <summary>
@@ -295,8 +295,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<LogsQueryResult>> QueryResourceAsync(string resourceId, QueryBody body, string prefer = default, CancellationToken cancellationToken = default)
         {
-            Response result = await QueryResourceAsync(resourceId, body, prefer, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LogsQueryResult)result, result);
+            Response result = await this.QueryResourceAsync(resourceId, body, prefer, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((LogsQueryResult)result), result);
         }
 
         /// <summary>
@@ -319,7 +319,7 @@ namespace Azure.Monitor.Query.Logs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateQueryBatchRequest(content, context);
+                using HttpMessage message = this.CreateQueryBatchRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -349,7 +349,7 @@ namespace Azure.Monitor.Query.Logs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateQueryBatchRequest(content, context);
+                using HttpMessage message = this.CreateQueryBatchRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -369,8 +369,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<BatchResult> QueryBatch(BatchContent body, CancellationToken cancellationToken = default)
         {
-            Response result = QueryBatch(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchResult)result, result);
+            Response result = this.QueryBatch(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BatchResult)result), result);
         }
 
         /// <summary>
@@ -383,8 +383,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<BatchResult>> QueryBatchAsync(BatchContent body, CancellationToken cancellationToken = default)
         {
-            Response result = await QueryBatchAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchResult)result, result);
+            Response result = await this.QueryBatchAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BatchResult)result), result);
         }
     }
 }

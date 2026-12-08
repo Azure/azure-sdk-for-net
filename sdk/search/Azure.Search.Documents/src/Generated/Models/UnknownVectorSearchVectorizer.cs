@@ -16,7 +16,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="vectorizerName"> The name to associate with this particular vectorization method. </param>
         /// <param name="kind"> Type of VectorSearchVectorizer. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownVectorSearchVectorizer(string vectorizerName, VectorSearchVectorizerKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(vectorizerName, kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownVectorSearchVectorizer(string vectorizerName, VectorSearchVectorizerKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(vectorizerName, (kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

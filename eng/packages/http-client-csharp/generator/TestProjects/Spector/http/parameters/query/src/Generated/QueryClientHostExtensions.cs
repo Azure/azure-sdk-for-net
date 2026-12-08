@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Parameters.Query
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class QueryClientHostExtensions
     {
         public static IClientBuilder AddQueryClient(this IHostApplicationBuilder host, string sectionName) => throw null;

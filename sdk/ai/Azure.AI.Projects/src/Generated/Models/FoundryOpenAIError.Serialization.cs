@@ -20,13 +20,13 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual FoundryOpenAIError PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FoundryOpenAIError>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<FoundryOpenAIError>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeFoundryOpenAIError(document.RootElement, options);
+                        return FoundryOpenAIError.DeserializeFoundryOpenAIError(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(FoundryOpenAIError)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FoundryOpenAIError>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<FoundryOpenAIError>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.AI.Projects
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<FoundryOpenAIError>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<FoundryOpenAIError>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FoundryOpenAIError IPersistableModel<FoundryOpenAIError>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        FoundryOpenAIError IPersistableModel<FoundryOpenAIError>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<FoundryOpenAIError>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.AI.Projects
         void IJsonModel<FoundryOpenAIError>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,8 +69,8 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FoundryOpenAIError>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<FoundryOpenAIError>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(FoundryOpenAIError)} does not support writing '{format}' format.");
             }
@@ -87,7 +87,7 @@ namespace Azure.AI.Projects
             writer.WriteStringValue(Message);
             if (Optional.IsDefined(Param, _paramIsDefined))
             {
-                if (Param != null)
+                if ((Param != null))
                 {
                     writer.WritePropertyName("param"u8);
                     writer.WriteStringValue(Param);
@@ -105,7 +105,7 @@ namespace Azure.AI.Projects
             if (Optional.IsDefined(Misalignment))
             {
                 writer.WritePropertyName("misalignment"u8);
-                writer.WriteObjectValue(Misalignment, options);
+                writer.WriteObjectValue<MisalignmentErrorDetailsResource>(Misalignment, options);
             }
             if (Optional.IsCollectionDefined(Details))
             {
@@ -113,7 +113,7 @@ namespace Azure.AI.Projects
                 writer.WriteStartArray();
                 foreach (FoundryOpenAIError item in Details)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<FoundryOpenAIError>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -124,7 +124,7 @@ namespace Azure.AI.Projects
                 foreach (var item in AdditionalInfo)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -147,7 +147,7 @@ namespace Azure.AI.Projects
                 foreach (var item in DebugInfo)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -163,7 +163,7 @@ namespace Azure.AI.Projects
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -182,26 +182,26 @@ namespace Azure.AI.Projects
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FoundryOpenAIError IJsonModel<FoundryOpenAIError>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        FoundryOpenAIError IJsonModel<FoundryOpenAIError>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual FoundryOpenAIError JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FoundryOpenAIError>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<FoundryOpenAIError>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(FoundryOpenAIError)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeFoundryOpenAIError(document.RootElement, options);
+            return FoundryOpenAIError.DeserializeFoundryOpenAIError(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static FoundryOpenAIError DeserializeFoundryOpenAIError(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -219,7 +219,7 @@ namespace Azure.AI.Projects
             {
                 if (prop.NameEquals("code"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         code = null;
                         continue;
@@ -235,7 +235,7 @@ namespace Azure.AI.Projects
                 if (prop.NameEquals("param"u8))
                 {
                     paramIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         @param = null;
                         continue;
@@ -250,7 +250,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("misalignment"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -259,28 +259,28 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("details"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<FoundryOpenAIError> array = new List<FoundryOpenAIError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeFoundryOpenAIError(item, options));
+                        array.Add(FoundryOpenAIError.DeserializeFoundryOpenAIError(item, options));
                     }
                     details = array;
                     continue;
                 }
                 if (prop.NameEquals("additionalInfo"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -294,14 +294,14 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("debugInfo"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -313,7 +313,7 @@ namespace Azure.AI.Projects
                     debugInfo = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -324,9 +324,9 @@ namespace Azure.AI.Projects
                 @param,
                 @type,
                 misalignment,
-                details ?? new ChangeTrackingList<FoundryOpenAIError>(),
-                additionalInfo ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                debugInfo ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                (details ?? new ChangeTrackingList<FoundryOpenAIError>()),
+                (additionalInfo ?? new ChangeTrackingDictionary<string, BinaryData>()),
+                (debugInfo ?? new ChangeTrackingDictionary<string, BinaryData>()),
                 additionalBinaryDataProperties)
             {
                 _paramIsDefined = paramIsDefined

@@ -46,18 +46,18 @@ namespace Azure.AI.ContentSafety
 
         /// <summary> Converts a string to a <see cref="ProvenanceOperationKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProvenanceOperationKind?(string value) => value == null ? (ProvenanceOperationKind?)null : new ProvenanceOperationKind(value);
+        public static implicit operator ProvenanceOperationKind?(string value) => (value == null) ? ((ProvenanceOperationKind?)null) : new ProvenanceOperationKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ProvenanceOperationKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ProvenanceOperationKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ProvenanceOperationKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

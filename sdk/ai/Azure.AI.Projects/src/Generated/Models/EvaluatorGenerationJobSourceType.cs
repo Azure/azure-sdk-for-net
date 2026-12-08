@@ -58,18 +58,18 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="EvaluatorGenerationJobSourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EvaluatorGenerationJobSourceType?(string value) => value == null ? (EvaluatorGenerationJobSourceType?)null : new EvaluatorGenerationJobSourceType(value);
+        public static implicit operator EvaluatorGenerationJobSourceType?(string value) => (value == null) ? ((EvaluatorGenerationJobSourceType?)null) : new EvaluatorGenerationJobSourceType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is EvaluatorGenerationJobSourceType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is EvaluatorGenerationJobSourceType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(EvaluatorGenerationJobSourceType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

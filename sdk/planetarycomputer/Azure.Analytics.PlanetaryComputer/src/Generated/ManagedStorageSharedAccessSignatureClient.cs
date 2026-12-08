@@ -67,7 +67,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(href, nameof(href));
 
-                using HttpMessage message = CreateGetUrlRequest(href, durationInMinutes, context);
+                using HttpMessage message = this.CreateGetUrlRequest(href, durationInMinutes, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -100,7 +100,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(href, nameof(href));
 
-                using HttpMessage message = CreateGetUrlRequest(href, durationInMinutes, context);
+                using HttpMessage message = this.CreateGetUrlRequest(href, durationInMinutes, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -123,8 +123,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(href, nameof(href));
 
-            Response result = GetUrl(href, durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((SharedAccessSignatureSignedLink)result, result);
+            Response result = this.GetUrl(href, durationInMinutes, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SharedAccessSignatureSignedLink)result), result);
         }
 
         /// <summary>
@@ -140,8 +140,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(href, nameof(href));
 
-            Response result = await GetUrlAsync(href, durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SharedAccessSignatureSignedLink)result, result);
+            Response result = await this.GetUrlAsync(href, durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SharedAccessSignatureSignedLink)result), result);
         }
 
         /// <summary>
@@ -169,7 +169,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetTokenRequest(collectionId, durationInMinutes, context);
+                using HttpMessage message = this.CreateGetTokenRequest(collectionId, durationInMinutes, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -204,7 +204,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetTokenRequest(collectionId, durationInMinutes, context);
+                using HttpMessage message = this.CreateGetTokenRequest(collectionId, durationInMinutes, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -229,8 +229,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = GetToken(collectionId, durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((SharedAccessSignatureToken)result, result);
+            Response result = this.GetToken(collectionId, durationInMinutes, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SharedAccessSignatureToken)result), result);
         }
 
         /// <summary>
@@ -248,8 +248,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await GetTokenAsync(collectionId, durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SharedAccessSignatureToken)result, result);
+            Response result = await this.GetTokenAsync(collectionId, durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SharedAccessSignatureToken)result), result);
         }
 
         /// <summary>
@@ -271,7 +271,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRevokeTokenRequest(durationInMinutes, context);
+                using HttpMessage message = this.CreateRevokeTokenRequest(durationInMinutes, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -300,7 +300,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRevokeTokenRequest(durationInMinutes, context);
+                using HttpMessage message = this.CreateRevokeTokenRequest(durationInMinutes, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -319,7 +319,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response RevokeToken(int? durationInMinutes = default, CancellationToken cancellationToken = default)
         {
-            return RevokeToken(durationInMinutes, cancellationToken.ToRequestContext());
+            return this.RevokeToken(durationInMinutes, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -331,7 +331,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> RevokeTokenAsync(int? durationInMinutes = default, CancellationToken cancellationToken = default)
         {
-            return await RevokeTokenAsync(durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RevokeTokenAsync(durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

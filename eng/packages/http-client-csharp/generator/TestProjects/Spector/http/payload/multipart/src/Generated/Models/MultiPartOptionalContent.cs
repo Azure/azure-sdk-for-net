@@ -20,7 +20,7 @@ namespace Payload.MultiPart
             set => throw null;
         }
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent ProfileImage
         {
             get => throw null;

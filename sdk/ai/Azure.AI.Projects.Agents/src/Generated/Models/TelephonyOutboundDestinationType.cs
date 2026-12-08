@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The type of destination for an outbound call. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct TelephonyOutboundDestinationType : IEquatable<TelephonyOutboundDestinationType>
     {
         private readonly string _value;
@@ -45,18 +45,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyOutboundDestinationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyOutboundDestinationType?(string value) => value == null ? (TelephonyOutboundDestinationType?)null : new TelephonyOutboundDestinationType(value);
+        public static implicit operator TelephonyOutboundDestinationType?(string value) => (value == null) ? ((TelephonyOutboundDestinationType?)null) : new TelephonyOutboundDestinationType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TelephonyOutboundDestinationType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TelephonyOutboundDestinationType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TelephonyOutboundDestinationType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

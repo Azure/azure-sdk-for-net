@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Security.KeyVault.Administration
 {
     /// <summary> Represents the settings used to configure a <see cref="KeyVaultAccessControlClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class KeyVaultAccessControlClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the VaultBaseUrl. </summary>
@@ -28,12 +28,12 @@ namespace Azure.Security.KeyVault.Administration
         {
             if (Uri.TryCreate(section["VaultBaseUrl"], UriKind.Absolute, out Uri vaultBaseUrl))
             {
-                VaultBaseUrl = vaultBaseUrl;
+                this.VaultBaseUrl = vaultBaseUrl;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new KeyVaultAdministrationClientOptions(optionsSection);
+                this.Options = new KeyVaultAdministrationClientOptions(optionsSection);
             }
         }
     }

@@ -68,7 +68,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-                using HttpMessage message = CreateGetTrainedModelRequest(projectName, trainedModelLabel, context);
+                using HttpMessage message = this.CreateGetTrainedModelRequest(projectName, trainedModelLabel, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -102,7 +102,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-                using HttpMessage message = CreateGetTrainedModelRequest(projectName, trainedModelLabel, context);
+                using HttpMessage message = this.CreateGetTrainedModelRequest(projectName, trainedModelLabel, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -124,8 +124,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-            Response result = GetTrainedModel(projectName, trainedModelLabel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringProjectTrainedModel)result, result);
+            Response result = this.GetTrainedModel(projectName, trainedModelLabel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringProjectTrainedModel)result), result);
         }
 
         /// <summary> Gets the details of a trained model. </summary>
@@ -140,8 +140,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-            Response result = await GetTrainedModelAsync(projectName, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringProjectTrainedModel)result, result);
+            Response result = await this.GetTrainedModelAsync(projectName, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringProjectTrainedModel)result), result);
         }
 
         /// <summary>
@@ -168,7 +168,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-                using HttpMessage message = CreateDeleteTrainedModelRequest(projectName, trainedModelLabel, context);
+                using HttpMessage message = this.CreateDeleteTrainedModelRequest(projectName, trainedModelLabel, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -202,7 +202,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-                using HttpMessage message = CreateDeleteTrainedModelRequest(projectName, trainedModelLabel, context);
+                using HttpMessage message = this.CreateDeleteTrainedModelRequest(projectName, trainedModelLabel, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -224,7 +224,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-            return DeleteTrainedModel(projectName, trainedModelLabel, cancellationToken.ToRequestContext());
+            return this.DeleteTrainedModel(projectName, trainedModelLabel, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes an existing trained model. </summary>
@@ -239,7 +239,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-            return await DeleteTrainedModelAsync(projectName, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteTrainedModelAsync(projectName, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Triggers evaluation operation on a trained model. </summary>
@@ -261,7 +261,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateEvaluateModelRequest(projectName, trainedModelLabel, content, context);
+                using HttpMessage message = this.CreateEvaluateModelRequest(projectName, trainedModelLabel, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringTrainedModel.EvaluateModel", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -290,7 +290,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateEvaluateModelRequest(projectName, trainedModelLabel, content, context);
+                using HttpMessage message = this.CreateEvaluateModelRequest(projectName, trainedModelLabel, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringTrainedModel.EvaluateModel", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -314,7 +314,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
             Argument.AssertNotNull(details, nameof(details));
 
-            return ProtocolOperationHelpers.Convert(EvaluateModel(waitUntil, projectName, trainedModelLabel, details, cancellationToken.ToRequestContext()), response => ConversationAuthoringEvaluationJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringTrainedModel.EvaluateModel");
+            return ProtocolOperationHelpers.Convert(this.EvaluateModel(waitUntil, projectName, trainedModelLabel, details, cancellationToken.ToRequestContext()), response => ConversationAuthoringEvaluationJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringTrainedModel.EvaluateModel");
         }
 
         /// <summary> Triggers evaluation operation on a trained model. </summary>
@@ -331,7 +331,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
             Argument.AssertNotNull(details, nameof(details));
 
-            return ProtocolOperationHelpers.Convert(await EvaluateModelAsync(waitUntil, projectName, trainedModelLabel, details, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringEvaluationJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringTrainedModel.EvaluateModel");
+            return ProtocolOperationHelpers.Convert(await this.EvaluateModelAsync(waitUntil, projectName, trainedModelLabel, details, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringEvaluationJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringTrainedModel.EvaluateModel");
         }
 
         /// <summary> Restores the snapshot of this trained model to be the current working directory of the project. </summary>
@@ -351,7 +351,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-                using HttpMessage message = CreateLoadSnapshotRequest(projectName, trainedModelLabel, context);
+                using HttpMessage message = this.CreateLoadSnapshotRequest(projectName, trainedModelLabel, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringTrainedModel.LoadSnapshot", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -378,7 +378,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-                using HttpMessage message = CreateLoadSnapshotRequest(projectName, trainedModelLabel, context);
+                using HttpMessage message = this.CreateLoadSnapshotRequest(projectName, trainedModelLabel, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringTrainedModel.LoadSnapshot", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -400,7 +400,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-            return LoadSnapshot(waitUntil, projectName, trainedModelLabel, cancellationToken.ToRequestContext());
+            return this.LoadSnapshot(waitUntil, projectName, trainedModelLabel, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Restores the snapshot of this trained model to be the current working directory of the project. </summary>
@@ -415,7 +415,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-            return await LoadSnapshotAsync(waitUntil, projectName, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.LoadSnapshotAsync(waitUntil, projectName, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -444,7 +444,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetEvaluationStatusRequest(projectName, trainedModelLabel, jobId, context);
+                using HttpMessage message = this.CreateGetEvaluationStatusRequest(projectName, trainedModelLabel, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -480,7 +480,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetEvaluationStatusRequest(projectName, trainedModelLabel, jobId, context);
+                using HttpMessage message = this.CreateGetEvaluationStatusRequest(projectName, trainedModelLabel, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -504,8 +504,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetEvaluationStatus(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringEvaluationState)result, result);
+            Response result = this.GetEvaluationStatus(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringEvaluationState)result), result);
         }
 
         /// <summary> Gets the status for an evaluation job. </summary>
@@ -522,8 +522,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetEvaluationStatusAsync(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringEvaluationState)result, result);
+            Response result = await this.GetEvaluationStatusAsync(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringEvaluationState)result), result);
         }
 
         /// <summary>
@@ -678,7 +678,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-                using HttpMessage message = CreateGetModelEvaluationSummaryRequest(projectName, trainedModelLabel, context);
+                using HttpMessage message = this.CreateGetModelEvaluationSummaryRequest(projectName, trainedModelLabel, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -712,7 +712,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-                using HttpMessage message = CreateGetModelEvaluationSummaryRequest(projectName, trainedModelLabel, context);
+                using HttpMessage message = this.CreateGetModelEvaluationSummaryRequest(projectName, trainedModelLabel, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -734,8 +734,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-            Response result = GetModelEvaluationSummary(projectName, trainedModelLabel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringEvalSummary)result, result);
+            Response result = this.GetModelEvaluationSummary(projectName, trainedModelLabel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringEvalSummary)result), result);
         }
 
         /// <summary> Gets the evaluation summary of a trained model. The summary includes high level performance measurements of the model e.g., F1, Precision, Recall, etc. </summary>
@@ -750,8 +750,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
-            Response result = await GetModelEvaluationSummaryAsync(projectName, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringEvalSummary)result, result);
+            Response result = await this.GetModelEvaluationSummaryAsync(projectName, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringEvalSummary)result), result);
         }
 
         /// <summary>
@@ -780,7 +780,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetLoadSnapshotStatusRequest(projectName, trainedModelLabel, jobId, context);
+                using HttpMessage message = this.CreateGetLoadSnapshotStatusRequest(projectName, trainedModelLabel, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -816,7 +816,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetLoadSnapshotStatusRequest(projectName, trainedModelLabel, jobId, context);
+                using HttpMessage message = this.CreateGetLoadSnapshotStatusRequest(projectName, trainedModelLabel, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -840,8 +840,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetLoadSnapshotStatus(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringLoadSnapshotState)result, result);
+            Response result = this.GetLoadSnapshotStatus(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringLoadSnapshotState)result), result);
         }
 
         /// <summary> Gets the status for loading a snapshot. </summary>
@@ -858,8 +858,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetLoadSnapshotStatusAsync(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringLoadSnapshotState)result, result);
+            Response result = await this.GetLoadSnapshotStatusAsync(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringLoadSnapshotState)result), result);
         }
     }
 }

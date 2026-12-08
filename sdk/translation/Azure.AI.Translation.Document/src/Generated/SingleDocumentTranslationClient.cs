@@ -54,7 +54,7 @@ namespace Azure.AI.Translation.Document
             options ??= new DocumentTranslationClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -86,8 +86,8 @@ namespace Azure.AI.Translation.Document
 
         /// <summary> Initializes a new instance of SingleDocumentTranslationClient from a <see cref="SingleDocumentTranslationClientSettings"/>. </summary>
         /// <param name="settings"> The settings for SingleDocumentTranslationClient. </param>
-        [Experimental("SCME0002")]
-        public SingleDocumentTranslationClient(SingleDocumentTranslationClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public SingleDocumentTranslationClient(SingleDocumentTranslationClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? ((HttpPipelinePolicy)new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader)) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -143,7 +143,7 @@ namespace Azure.AI.Translation.Document
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateTranslateRequest(targetLanguage, content, contentType, sourceLanguage, category, deploymentName, allowFallback, translateTextWithinImage, context);
+                using HttpMessage message = this.CreateTranslateRequest(targetLanguage, content, contentType, sourceLanguage, category, deploymentName, allowFallback, translateTextWithinImage, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -199,7 +199,7 @@ namespace Azure.AI.Translation.Document
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateTranslateRequest(targetLanguage, content, contentType, sourceLanguage, category, deploymentName, allowFallback, translateTextWithinImage, context);
+                using HttpMessage message = this.CreateTranslateRequest(targetLanguage, content, contentType, sourceLanguage, category, deploymentName, allowFallback, translateTextWithinImage, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)

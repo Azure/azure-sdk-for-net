@@ -30,7 +30,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath(agentSessionId, true);
             uri.AppendPath("/files/content", false);
             uri.AppendQuery("path", path, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -53,7 +53,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath(agentSessionId, true);
             uri.AppendPath("/files/content", false);
             uri.AppendQuery("path", path, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -73,27 +73,27 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/endpoint/sessions/", false);
             uri.AppendPath(agentSessionId, true);
             uri.AppendPath("/files", false);
-            if (path != null)
+            if ((path != null))
             {
                 uri.AppendQuery("path", path, true);
             }
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (order != null)
+            if ((order != null))
             {
                 uri.AppendQuery("order", order, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("after", after, true);
             }
-            if (before != null)
+            if ((before != null))
             {
                 uri.AppendQuery("before", before, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -114,11 +114,11 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath(agentSessionId, true);
             uri.AppendPath("/files", false);
             uri.AppendQuery("path", path, true);
-            if (recursive != null)
+            if ((recursive != null))
             {
                 uri.AppendQuery("recursive", TypeFormatters.ConvertToString(recursive), true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

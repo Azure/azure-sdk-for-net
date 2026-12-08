@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Authentication.ApiKey
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ApiKeyClientHostExtensions
     {
         public static IClientBuilder AddApiKeyClient(this IHostApplicationBuilder host, string sectionName) => throw null;
