@@ -23,5 +23,7 @@ jobs:
       stepList:
         - pwsh: |
             $ErrorActionPreference = 'Stop'
-            Copy-Item -LiteralPath '$(LanguageToolsSourceDirectory)/eng/scripts/Generate-ApiReviewArtifact.ps1' -Destination '$(BinOutputDirectory)'
-          displayName: Stage C# API review generator
+            $scripts = Join-Path '$(LanguageToolsSourceDirectory)' 'eng/scripts'
+            $files = 'Generate-ApiReviewArtifact.ps1', 'Select-ApiTargetFramework.ps1', 'Write-ApiReviewMetadata.ps1'
+            Copy-Item -LiteralPath ($files | ForEach-Object { Join-Path $scripts $_ }) -Destination '$(BinOutputDirectory)'
+          displayName: Stage C# API review bundle tools

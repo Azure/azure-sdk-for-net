@@ -6,7 +6,8 @@
 param(
     [Parameter(Mandatory)][string]$RepositoryRoot,
     [Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_.-]*$')][string]$PackageName,
-    [Parameter(Mandatory)][string]$OutputDirectory
+    [Parameter(Mandatory)][string]$OutputDirectory,
+    [Parameter(Mandatory)][ValidateSet('base', 'target')][string]$Kind
 )
 
 Set-StrictMode -Version 4
@@ -27,92 +28,76 @@ if ($packages.Count -ne 1) {
 }
 
 $packagePath = $packages[0]
-$listingPattern = '^{0}\.(net(?:(standard))?(\d+\.\d+))\.cs$' -f [regex]::Escape($PackageName)
-$listings = @(Get-ChildItem -LiteralPath (Join-Path $packagePath 'api') -File | ForEach-Object {
-    if ($_.Name -cmatch $listingPattern) {
-        [pscustomobject]@{
-            Path = $_.FullName
-            Framework = $Matches[1]
-            Modern = -not $Matches[2]
-            Version = [version]$Matches[3]
+$apiDirectory = Join-Path $packagePath 'api'
+$requiredFiles = 'api.cs', 'metadata.md', 'version.md', 'api.metadata.yml'
+$missing = @($requiredFiles | Where-Object { !(Test-Path -LiteralPath (Join-Path $apiDirectory $_) -PathType Leaf) })
+if (!$missing.Count) {
+    if ($PSCmdlet.ShouldProcess($output, "Copy checked-in $PackageName API review bundle")) {
+        New-Item -ItemType Directory -Force -Path $output | Out-Null
+        foreach ($item in (Get-ChildItem -LiteralPath $apiDirectory -Force)) {
+            Copy-Item -LiteralPath $item.FullName -Destination $output -Recurse -Force
         }
     }
-})
-if (!$listings.Count) {
-    throw "No modern .NET or .NET Standard API listing found for '$PackageName'."
+    return
 }
-$listing = $listings | Sort-Object -Property Modern, Version -Descending | Select-Object -First 1
-$framework = $listing.Framework
+if ($Kind -eq 'target') {
+    throw "Checked-in API review bundle for '$PackageName' is missing: $($missing -join ', '). Run Export-API.ps1 and commit the files."
+}
+
+$listingPattern = '^.+?\.(net(?:standard|coreapp)?\d+(?:\.\d+)?(?:-[A-Za-z0-9.]+)?)\.cs$'
+$listings = @{}
+foreach ($file in (Get-ChildItem -LiteralPath $apiDirectory -File)) {
+    if ($file.Name -cmatch $listingPattern) {
+        $framework = $Matches[1]
+        if ($listings.ContainsKey($framework)) {
+            throw "Multiple API listings found for '$PackageName' ($framework)."
+        }
+        $listings[$framework] = $file.FullName
+    }
+}
+$canonicalListing = Join-Path $apiDirectory 'api.cs'
+if (!$listings.Count -and !(Test-Path -LiteralPath $canonicalListing -PathType Leaf)) {
+    throw "No checked-in API listing found for '$PackageName'."
+}
 $project = Join-Path $packagePath 'src' "$PackageName.csproj"
 if (!(Test-Path -LiteralPath $project -PathType Leaf)) {
     throw "SDK project not found: $project"
 }
 
-if (!$PSCmdlet.ShouldProcess($output, "Generate $PackageName API review bundle for $framework")) {
+if (!$PSCmdlet.ShouldProcess($output, "Prepare legacy $PackageName baseline API review bundle")) {
     return
 }
 
 Push-Location -LiteralPath $root
 try {
+    if ($listings.Count) {
+        $frameworks = $listings.Keys -join ';'
+    } else {
+        $frameworksJson = & dotnet msbuild $project -nologo '-getProperty:TargetFrameworks,TargetFramework'
+        if ($LASTEXITCODE -ne 0) {
+            throw "Could not evaluate target frameworks for '$PackageName'."
+        }
+        $frameworkProperties = ($frameworksJson | ConvertFrom-Json -AsHashtable).Properties
+        $frameworks = $frameworkProperties.TargetFrameworks ? $frameworkProperties.TargetFrameworks : $frameworkProperties.TargetFramework
+    }
+    $framework = & (Join-Path $PSScriptRoot 'Select-ApiTargetFramework.ps1') -TargetFrameworks $frameworks
     $propertiesJson = & dotnet msbuild $project -nologo "-p:TargetFramework=$framework" '-p:SkipDevBuildNumber=true' '-getProperty:ProjectAssetsFile,Version'
     if ($LASTEXITCODE -ne 0) {
         throw "Could not evaluate project properties for '$PackageName' ($framework)."
     }
     $properties = ($propertiesJson | ConvertFrom-Json -AsHashtable).Properties
-    $version = $properties.Version
-    if ($version -notmatch '^\d+(?:\.\d+){2,3}(?:-[A-Za-z0-9.-]+)?(?:\+[A-Za-z0-9.-]+)?$') {
-        throw "Could not determine package version for '$PackageName': '$version'."
-    }
-
-    & dotnet restore $project --verbosity quiet
+    & dotnet restore $project '-p:SkipDevBuildNumber=true' --verbosity quiet
     if ($LASTEXITCODE -ne 0) {
         throw "Dependency restore failed for '$PackageName' ($framework)."
-    }
-    $assets = Get-Content -LiteralPath $properties.ProjectAssetsFile -Raw | ConvertFrom-Json -AsHashtable
-    $target = $assets.targets[$framework]
-    if ($null -eq $target) {
-        throw "Resolved dependencies not found for '$PackageName' ($framework)."
     }
 }
 finally {
     Pop-Location
 }
 
-# Keep the dependency scope aligned with the C# APIView parser's allowlist.
-$dependencyNames = 'Azure.Core', 'System.ClientModel', 'System.Memory.Data'
-$dependencies = @(foreach ($name in $dependencyNames) {
-    foreach ($key in $target.Keys) {
-        $id, $resolvedVersion = $key.Split('/', 2)
-        if ($id -eq $name -and $target[$key].type -eq 'package') {
-            "- $name-$resolvedVersion"
-        }
-    }
-})
-
 New-Item -ItemType Directory -Force -Path $output | Out-Null
-$apiPath = Join-Path $output 'api.cs'
-$metadataMarkdownPath = Join-Path $output 'metadata.md'
-Copy-Item -LiteralPath $listing.Path -Destination $apiPath -Force
-[IO.File]::WriteAllText($metadataMarkdownPath, ((@("# $PackageName", '', '## Dependencies', '') + $dependencies) -join "`n") + "`n")
-
-# Hash a fixed-order manifest so the two file boundaries and their names are unambiguous.
-$manifest = foreach ($file in $apiPath, $metadataMarkdownPath) {
-    $fileHash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
-    "$(Split-Path -Leaf $file): $fileHash"
-}
-$manifestBytes = [Text.Encoding]::UTF8.GetBytes(($manifest -join "`n") + "`n")
-$stream = [IO.MemoryStream]::new($manifestBytes)
-try {
-    $hash = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash.ToLowerInvariant()
-}
-finally {
-    $stream.Dispose()
-}
-
-$relativePath = [IO.Path]::GetRelativePath($root, $packagePath).Replace('\', '/').Replace("'", "''")
-[IO.File]::WriteAllText((Join-Path $output 'api.metadata.yml'), @"
-apiHash: $hash
-packageVersion: '$version'
-packageRelativePath: '$relativePath'
-"@ + "`n")
-Write-Information "Generated C# API review bundle for $PackageName $version ($framework)." -InformationAction Continue
+$listing = if (Test-Path -LiteralPath $canonicalListing -PathType Leaf) { $canonicalListing } else { $listings[$framework] }
+Copy-Item -LiteralPath $listing -Destination (Join-Path $output 'api.cs') -Force
+& (Join-Path $PSScriptRoot 'Write-ApiReviewMetadata.ps1') -RepositoryRoot $root -PackagePath $packagePath `
+    -PackageName $PackageName -PackageVersion $properties.Version -TargetFramework $framework `
+    -AssetsFile $properties.ProjectAssetsFile -OutputDirectory $output

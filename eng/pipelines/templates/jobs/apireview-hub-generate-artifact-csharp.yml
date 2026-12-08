@@ -42,17 +42,20 @@ jobs:
       poolName: ${{ parameters.poolName }}
       imageOverride: ${{ parameters.imageOverride }}
       stepList:
-        - template: /eng/pipelines/templates/steps/install-dotnet.yml
-          parameters:
-            EnableNuGetCache: false
+        - ${{ if eq(parameters.kind, 'base') }}:
+          - template: /eng/pipelines/templates/steps/install-dotnet.yml
+            parameters:
+              EnableNuGetCache: false
         - pwsh: |
             & (Join-Path $env:BIN_DIRECTORY 'Generate-ApiReviewArtifact.ps1') `
               -RepositoryRoot $env:SOURCE_DIRECTORY `
               -PackageName $env:PACKAGE_NAME `
+              -Kind $env:BUNDLE_KIND `
               -OutputDirectory $env:ARTIFACT_OUTPUT_DIRECTORY
-          displayName: Generate ${{ parameters.kind }} C# API review bundle
+          displayName: Prepare ${{ parameters.kind }} C# API review bundle
           env:
             BIN_DIRECTORY: $(BinDirectory)
             SOURCE_DIRECTORY: $(Build.SourcesDirectory)
             PACKAGE_NAME: ${{ parameters.packageName }}
+            BUNDLE_KIND: ${{ parameters.kind }}
             ARTIFACT_OUTPUT_DIRECTORY: $(ArtifactOutputDirectory)
