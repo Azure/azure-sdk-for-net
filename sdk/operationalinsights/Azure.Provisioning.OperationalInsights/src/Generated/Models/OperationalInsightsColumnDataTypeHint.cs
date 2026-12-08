@@ -23,6 +23,9 @@ namespace Azure.Provisioning.OperationalInsights
         ArmPath = 2,
         /// <summary> A standard V4/V6 ip address following the standard shape, x.x.x.x/y:y:y:y:y:y:y:y. </summary>
         [DataMember(Name = "ip")]
-        IP = 3
+        IP = 3,
+        /// <summary> A vector of single-precision floating-point values used for semantic / similarity search. </summary>
+        [DataMember(Name = "vector16")]
+        Vector16 = 4
     }
 }
