@@ -550,7 +550,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PrivilegedResourceProjectionAsyncCollectionResultOfT(
+            return new PrivilegedResources.GetPrivilegedResourcesAsyncCollectionResultOfT(
                 PrivilegedResourcesRestClient,
                 accessScope?.ToString(),
                 maxpagesize,
@@ -662,7 +662,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PrivilegedResourceProjectionCollectionResultOfT(
+            return new PrivilegedResources.GetPrivilegedResourcesCollectionResultOfT(
                 PrivilegedResourcesRestClient,
                 accessScope?.ToString(),
                 maxpagesize,
@@ -718,7 +718,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new RelatedPrivilegedResourceProjectionAsyncCollectionResultOfT(PrivilegedResourcesRestClient, privilegedResourceId, context, "MockableAuthorizationTenantResource.GetRelatedResources");
+            return new PrivilegedResources.GetRelatedResourcesAsyncCollectionResultOfT(PrivilegedResourcesRestClient, privilegedResourceId, context, "MockableAuthorizationTenantResource.GetRelatedResources");
         }
 
         /// <summary>
@@ -766,7 +766,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new RelatedPrivilegedResourceProjectionCollectionResultOfT(PrivilegedResourcesRestClient, privilegedResourceId, context, "MockableAuthorizationTenantResource.GetRelatedResources");
+            return new PrivilegedResources.GetRelatedResourcesCollectionResultOfT(PrivilegedResourcesRestClient, privilegedResourceId, context, "MockableAuthorizationTenantResource.GetRelatedResources");
         }
 
         /// <summary>
@@ -1161,7 +1161,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AccessReviewScheduleDefinitionDataAsync1CollectionResultOfT(AccessReviewScheduleDefinitionsAssignedForMyApprovalRestClient, filter, context, "MockableAuthorizationTenantResource.GetAccessReviewScheduleDefinitionsAssignedForMyApproval");
+            return new AccessReviewScheduleDefinitionsAssignedForMyApproval.GetAccessReviewScheduleDefinitionsAssignedForMyApprovalAsyncCollectionResultOfT(AccessReviewScheduleDefinitionsAssignedForMyApprovalRestClient, filter, context, "MockableAuthorizationTenantResource.GetAccessReviewScheduleDefinitionsAssignedForMyApproval");
         }
 
         /// <summary>
@@ -1190,7 +1190,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AccessReviewScheduleDefinitionData1CollectionResultOfT(AccessReviewScheduleDefinitionsAssignedForMyApprovalRestClient, filter, context, "MockableAuthorizationTenantResource.GetAccessReviewScheduleDefinitionsAssignedForMyApproval");
+            return new AccessReviewScheduleDefinitionsAssignedForMyApproval.GetAccessReviewScheduleDefinitionsAssignedForMyApprovalCollectionResultOfT(AccessReviewScheduleDefinitionsAssignedForMyApprovalRestClient, filter, context, "MockableAuthorizationTenantResource.GetAccessReviewScheduleDefinitionsAssignedForMyApproval");
         }
 
         /// <summary>
