@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IdentityIntegrationAuthenticationPolicyData, IdentityIntegrationAuthenticationPolicyResource>(new IdentityIntegrationAuthenticationPolicyDataAsyncCollectionResultOfT(_authenticationPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IdentityIntegrationAuthenticationPolicyCollection.GetAll"), data => new IdentityIntegrationAuthenticationPolicyResource(Client, data));
+            return new AsyncPageableWrapper<IdentityIntegrationAuthenticationPolicyData, IdentityIntegrationAuthenticationPolicyResource>(new AuthenticationPolicies.ListAsyncCollectionResultOfT(_authenticationPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IdentityIntegrationAuthenticationPolicyCollection.GetAll"), data => new IdentityIntegrationAuthenticationPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IdentityIntegrationAuthenticationPolicyData, IdentityIntegrationAuthenticationPolicyResource>(new IdentityIntegrationAuthenticationPolicyDataCollectionResultOfT(_authenticationPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IdentityIntegrationAuthenticationPolicyCollection.GetAll"), data => new IdentityIntegrationAuthenticationPolicyResource(Client, data));
+            return new PageableWrapper<IdentityIntegrationAuthenticationPolicyData, IdentityIntegrationAuthenticationPolicyResource>(new AuthenticationPolicies.ListCollectionResultOfT(_authenticationPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IdentityIntegrationAuthenticationPolicyCollection.GetAll"), data => new IdentityIntegrationAuthenticationPolicyResource(Client, data));
         }
 
         /// <summary>

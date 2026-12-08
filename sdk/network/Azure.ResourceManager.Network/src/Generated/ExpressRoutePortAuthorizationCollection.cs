@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExpressRoutePortAuthorizationData, ExpressRoutePortAuthorizationResource>(new ExpressRoutePortAuthorizationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ExpressRoutePortAuthorizationData, ExpressRoutePortAuthorizationResource>(new ExpressRoutePortAuthorizations.GetAllAsyncCollectionResultOfT(
                 _expressRoutePortAuthorizationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExpressRoutePortAuthorizationData, ExpressRoutePortAuthorizationResource>(new ExpressRoutePortAuthorizationDataCollectionResultOfT(
+            return new PageableWrapper<ExpressRoutePortAuthorizationData, ExpressRoutePortAuthorizationResource>(new ExpressRoutePortAuthorizations.GetAllCollectionResultOfT(
                 _expressRoutePortAuthorizationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
