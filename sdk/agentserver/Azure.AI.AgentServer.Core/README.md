@@ -11,7 +11,7 @@ Azure.AI.AgentServer.Core is a shared hosting foundation for Azure AI Agent Serv
 Install the library for .NET with [NuGet](https://www.nuget.org/):
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Core --prerelease
+dotnet add package Azure.AI.AgentServer.Core
 ```
 
 ### Prerequisites

@@ -262,7 +262,6 @@ Describe 'Assert-PrReReviewOutput' {
             @{ type = 'create_pull_request_review_comment'; path = 'src/Client.cs'; line = 10; body = 'Finding.' }
             @{ type = 'reply_to_pull_request_review_comment'; comment_id = 1; body = 'Fixed in abc1234.' }
             @{ type = 'resolve_pull_request_review_thread'; thread_id = 'PRRT_1' }
-            @{ type = 'unresolve_review_thread'; comment_id = '2'; reason = 'Not addressed.' }
             (New-Review "Re-review of head abc1234.`n`n$script:Complete")
         )
         { Assert-PrReReviewOutput $output } | Should -Not -Throw
@@ -338,12 +337,102 @@ Describe 'Get-PrReReviewTotals' {
         $totals.ThreadsNow | Should -Be 3
     }
 
+    It 'returns each thread''s first comment for the re-raise checks' {
+        Mock -ModuleName PrReReviewGuard Invoke-WebRequest {
+            New-ThreadsPage -TotalCount 2 -Opened @(
+                @{ databaseId = 101; body = '🟡 Check the response for null.'; publishedAt = '2026-11-02T10:00:00Z'; pullRequestReview = @{ submittedAt = '2026-11-02T10:00:00Z' } }
+                @{ databaseId = 201; body = 'Re-raising a concern'; publishedAt = '2026-11-02T11:00:00Z'; pullRequestReview = @{ submittedAt = '2026-11-02T11:00:00Z' } }
+            )
+        }
+
+        $totals = Get-PrReReviewTotals @script:TotalsArguments
+
+        ($totals.ThreadComments | ForEach-Object { "$($_.Id)=$($_.Body)" }) -join '|' | Should -BeExactly '101=🟡 Check the response for null.|201=Re-raising a concern'
+        Should -Invoke -ModuleName PrReReviewGuard Invoke-WebRequest -Times 1 -Exactly -ParameterFilter { $Body -match '\bdatabaseId\b' -and $Body -match '\bbody\b' }
+    }
+
     It 'fails when GitHub returns <Label>' -ForEach @(
         @{ Label = 'GraphQL errors'; Content = '{"errors":[{"message":"Bad credentials"}]}'; Message = '*GraphQL returned errors*' }
         @{ Label = 'no pull request'; Content = '{"data":{"repository":{"pullRequest":null}}}'; Message = '*not found*' }
     ) {
         Mock -ModuleName PrReReviewGuard Invoke-WebRequest { [pscustomobject]@{ Content = $Content } }
         { Get-PrReReviewTotals @script:TotalsArguments } | Should -Throw -ExpectedMessage $Message
+    }
+}
+
+Describe 'Assert-PrReReviewReRaises' {
+    BeforeAll {
+        Import-Module (Join-Path $PSScriptRoot 'PrReReviewGuard.psm1') -Force
+        $script:Discussion = 'https://github.com/Azure/azure-sdk-for-net/pull/63126#discussion_r'
+        $script:Original = @{ Id = 101; Body = '🟡 Check the response for null before reading Value.' }
+        $script:FirstReRaise = @{ Id = 201; Body = "Re-raising $($script:Discussion)101`n🟡 The null check is still missing." }
+        $script:OwnersAsked = @{ Id = 301; Body = "Re-raising $($script:Discussion)201`n🟡 Still missing. @JonathanGiles @ArthurMa1978, could you weigh in?" }
+
+        function Test-ReRaises {
+            param([object[]]$Threads, [string[]]$Bodies, [AllowEmptyCollection()][string[]]$SdkOwners = @('JonathanGiles', 'ArthurMa1978'))
+
+            $items = @(foreach ($body in $Bodies) { @{ type = 'create_pull_request_review_comment'; path = 'src/Client.cs'; line = 10; body = $body } })
+            $output = New-AgentOutput ($items + @(New-Review "Re-review.`n$script:Complete"))
+            return Assert-PrReReviewReRaises -AgentOutput $output -ThreadComments $Threads -Repository 'Azure/azure-sdk-for-net' -Number 63126 -SdkOwners $SdkOwners
+        }
+    }
+
+    It 'accepts a first re-raise of a resolved thread' {
+        Test-ReRaises -Threads $script:Original -Bodies "Re-raising $($script:Discussion)101`n🟡 The null check is still missing." | Should -Match '1 re-raise'
+    }
+
+    It 'rejects re-raising a thread that another thread already re-raises' {
+        { Test-ReRaises -Threads $script:Original, $script:FirstReRaise -Bodies "Re-raising $($script:Discussion)101`n🟡 Still missing." } | Should -Throw -ExpectedMessage '*already re-raised*'
+    }
+
+    It 'rejects re-raising the same thread twice in one review' {
+        $body = "Re-raising $($script:Discussion)101`n🟡 Still missing."
+        { Test-ReRaises -Threads $script:Original -Bodies $body, $body } | Should -Throw -ExpectedMessage '*already re-raised*'
+    }
+
+    It 'requires a re-raise of a re-raise to ask every .NET SDK owner' {
+        { Test-ReRaises -Threads $script:Original, $script:FirstReRaise -Bodies "Re-raising $($script:Discussion)201`n🟡 Still missing. @JonathanGiles, could you weigh in?" } |
+            Should -Throw -ExpectedMessage '*@ArthurMa1978*'
+        Test-ReRaises -Threads $script:Original, $script:FirstReRaise -Bodies "Re-raising $($script:Discussion)201`n🟡 Still missing. @JonathanGiles @ArthurMa1978, could you weigh in?" |
+            Should -Match '1 re-raise'
+    }
+
+    It 'accepts a re-raise of a re-raise without mentions when no .NET SDK owners are known' {
+        Test-ReRaises -Threads $script:Original, $script:FirstReRaise -Bodies "Re-raising $($script:Discussion)201`n🟡 Still missing." -SdkOwners @() |
+            Should -Match '1 re-raise'
+    }
+
+    It 'treats the resolution after the owners were asked as final' {
+        { Test-ReRaises -Threads $script:Original, $script:FirstReRaise, $script:OwnersAsked -Bodies "Re-raising $($script:Discussion)301`n🟡 Still missing. @JonathanGiles @ArthurMa1978" } |
+            Should -Throw -ExpectedMessage '*final*'
+    }
+
+    It 'rejects a re-raise that links <Label>' -ForEach @(
+        @{ Label = 'another pull request'; Link = 'https://github.com/Azure/azure-sdk-for-net/pull/1#discussion_r101' }
+        @{ Label = 'a comment that does not start a thread'; Link = 'https://github.com/Azure/azure-sdk-for-net/pull/63126#discussion_r999' }
+    ) {
+        { Test-ReRaises -Threads $script:Original -Bodies "Re-raising $Link`n🟡 Still missing." } | Should -Throw -ExpectedMessage '*not a review thread on #63126*'
+    }
+
+    It 'rejects a re-raise whose first line has <Label>' -ForEach @(
+        @{ Label = 'a severity marker and more than the link'; Before = '🟡 Re-raising '; After = ': the null check is still missing.' }
+        @{ Label = 'bold formatting'; Before = '**Re-raising** '; After = '' }
+    ) {
+        { Test-ReRaises -Threads $script:Original -Bodies "$Before$($script:Discussion)101$After`n🟡 Still missing." } | Should -Throw -ExpectedMessage '*exactly*'
+    }
+
+    It 'accepts an ordinary finding that <Label>' -ForEach @(
+        @{ Label = 'discusses re-raising'; Body = "🔴 Avoid re-raising unresolved threads from the review body.`nPost them inline instead." }
+        @{ Label = 'starts with re-raising but links no thread'; Body = "🟡 Re-raising the exception with throw ex resets its stack trace.`nUse a bare throw instead." }
+    ) {
+        Test-ReRaises -Threads $script:Original -Bodies $Body | Should -Match '0 re-raises'
+    }
+
+    It 'lets through a follow-up on a concern raised in <Label>, even one that starts with Re-raising' -ForEach @(
+        @{ Label = 'a conversation comment'; Link = 'https://github.com/Azure/azure-sdk-for-net/pull/63126#issuecomment-123' }
+        @{ Label = 'a review body'; Link = 'https://github.com/Azure/azure-sdk-for-net/pull/63126#pullrequestreview-456' }
+    ) {
+        Test-ReRaises -Threads $script:Original -Bodies "Re-raising $Link`n🟡 The changelog entry is still missing." | Should -Match '0 re-raises'
     }
 }
 
@@ -528,7 +617,7 @@ Describe 'Compiled re-review publication guard' {
         }
 
         function Invoke-CompiledGuard {
-            param([string]$AgentOutputPath, [string]$SessionLogPath, [string]$MarkersPath)
+            param([string]$AgentOutputPath, [string]$SessionLogPath, [string]$MarkersPath, [string]$SdkOwnersPath = (Join-Path $TestDrive 'no-sdk-owners.json'))
 
             $guard = Get-Step 'Require complete re-review coverage before publishing'
             Get-StepProperty $guard 'shell' | Should -BeExactly 'pwsh'
@@ -536,16 +625,17 @@ Describe 'Compiled re-review publication guard' {
             $run = @((Get-YamlBlock $guard.Lines.ToArray() 'run: |' 8) | ForEach-Object Trim | Where-Object { $_ })
             $run | Should -Be @('./.github/workflows/pr-re-review/Invoke-PrReReviewGuard.ps1', './.github/workflows/pr-re-review/Invoke-PrReReviewCoverageGuard.ps1')
             $environment = Get-StepMapping $guard 'env'
-            @($environment.Keys | Sort-Object) | Should -Be @('AGENT_OUTPUT', 'AGENT_SESSION_LOG', 'GH_TOKEN', 'PR_BASE_SHA', 'PR_HEAD_SHA', 'PR_NUMBER', 'PR_UPDATED_AT', 'REVIEW_INPUT_MARKERS')
+            @($environment.Keys | Sort-Object) | Should -Be @('AGENT_OUTPUT', 'AGENT_SESSION_LOG', 'GH_TOKEN', 'PR_BASE_SHA', 'PR_HEAD_SHA', 'PR_NUMBER', 'PR_UPDATED_AT', 'REVIEW_INPUT_MARKERS', 'REVIEW_SDK_OWNERS')
             $environment['AGENT_OUTPUT'] | Should -BeExactly '${{ steps.setup-agent-output-env.outputs.GH_AW_AGENT_OUTPUT }}'
             $environment['AGENT_SESSION_LOG'] | Should -BeExactly '/tmp/gh-aw/agent-session.jsonl'
             $environment['REVIEW_INPUT_MARKERS'] | Should -BeExactly '${{ runner.temp }}/pr-re-review-input/markers.json'
+            $environment['REVIEW_SDK_OWNERS'] | Should -BeExactly '${{ runner.temp }}/pr-re-review-input/sdk-owners.json'
             $environment['GH_TOKEN'] | Should -BeExactly '${{ github.token }}'
             $environment['PR_NUMBER'] | Should -BeExactly '${{ github.event.pull_request.number }}'
             $environment['PR_HEAD_SHA'] | Should -BeExactly '${{ github.event.pull_request.head.sha }}'
             $environment['PR_BASE_SHA'] | Should -BeExactly '${{ github.event.pull_request.base.sha }}'
             $environment['PR_UPDATED_AT'] | Should -BeExactly '${{ github.event.pull_request.updated_at }}'
-            $values = $script:GuardEnvironment + @{ AGENT_OUTPUT = $AgentOutputPath; AGENT_SESSION_LOG = $SessionLogPath; REVIEW_INPUT_MARKERS = $MarkersPath }
+            $values = $script:GuardEnvironment + @{ AGENT_OUTPUT = $AgentOutputPath; AGENT_SESSION_LOG = $SessionLogPath; REVIEW_INPUT_MARKERS = $MarkersPath; REVIEW_SDK_OWNERS = $SdkOwnersPath }
             $previous = @{}
             foreach ($entry in $values.GetEnumerator()) {
                 $previous[$entry.Key] = [Environment]::GetEnvironmentVariable($entry.Key)
@@ -673,6 +763,12 @@ Describe 'Compiled re-review publication guard' {
         Test-PrReReviewReplayStaged (Join-Path $script:RepoRoot '.github' 'workflows' 'pr-re-review.lock.yml') | Should -BeTrue
     }
 
+    It 'lets Process Safe Outputs mention the .NET SDK owners, whom gh-aw would otherwise escape' {
+        Import-Module (Join-Path $PSScriptRoot 'PrReReviewInput.psm1') -Force
+        $config = ConvertFrom-Json (ConvertFrom-Json (Get-StepMapping (Get-Step 'Process Safe Outputs') 'env')['GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG'])
+        @($config.mentions.allowed) | Should -Be @(Get-PrReReviewSdkOwners)
+    }
+
     It 'evaluates a replay only on workflow_dispatch, before the live guard and anything is published' {
         $replay = Get-Step 'Evaluate the replayed re-review'
         Get-StepProperty $replay 'if' | Should -BeExactly "github.event_name == 'workflow_dispatch'"
@@ -732,6 +828,26 @@ Describe 'Compiled re-review publication guard' {
         $output = New-AgentOutput @(New-Review "Re-review of head abc1234.`n`n$script:Complete`n`nNo new findings.")
         [IO.File]::WriteAllText($path, (ConvertTo-Json -InputObject $output -Depth 10 -Compress))
         { Invoke-CompiledGuard $path } | Should -Throw -ExpectedMessage '*changed files*'
+    }
+
+    It 'blocks a re-raise of a re-raise that leaves out a .NET SDK owner when the compiled step runs the guard' {
+        Mock -ModuleName PrReReviewGuard Invoke-WebRequest {
+            New-ThreadsPage -TotalCount 2 -ChangedFiles 1 -Opened @(
+                @{ databaseId = 101; body = '🟡 Check the response for null.'; publishedAt = '2026-11-01T00:00:00Z'; pullRequestReview = @{ submittedAt = '2026-11-01T00:00:00Z' } }
+                @{ databaseId = 201; body = "Re-raising https://github.com/Azure/azure-sdk-for-net/pull/63126#discussion_r101`n🟡 Still missing."; publishedAt = '2026-11-02T00:00:00Z'; pullRequestReview = @{ submittedAt = '2026-11-02T00:00:00Z' } }
+            )
+        }
+        $path = Join-Path $TestDrive 'reraise-agent-output.json'
+        $output = New-AgentOutput @(
+            @{ type = 'create_pull_request_review_comment'; path = 'src/Client.cs'; line = 10; body = "Re-raising https://github.com/Azure/azure-sdk-for-net/pull/63126#discussion_r201`n🟡 Still missing. @JonathanGiles, could you weigh in?" }
+            (New-Review "Re-review of head abc1234.`n`nCoverage: 2/2 threads fetched, 0/0 unresolved threads verified, 1/1 changed files reviewed")
+        )
+        [IO.File]::WriteAllText($path, (ConvertTo-Json -InputObject $output -Depth 10 -Compress))
+        $markers = New-ReviewInputMarkers @('src/Client.cs')
+        $log = New-SessionLog @((New-ToolResult (New-PatchRead $markers.Files[0])))
+        $sdkOwners = Join-Path $TestDrive 'sdk-owners.json'
+        [IO.File]::WriteAllText($sdkOwners, '["JonathanGiles","ArthurMa1978"]')
+        { Invoke-CompiledGuard $path $log $markers.Path $sdkOwners } | Should -Throw -ExpectedMessage '*@ArthurMa1978*'
     }
 }
 

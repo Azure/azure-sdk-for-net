@@ -408,9 +408,6 @@ Describe 'PR re-review manual-review notifications' {
             $update | Should -Match 'pull-requests: write'
             $update | Should -Match "github\.event_name != 'workflow_dispatch'"
             $update | Should -Match "needs\.validate_agent_output\.result == 'success'"
-            $update | Should -Match "!contains\(needs\.agent\.outputs\.output_types, 'unresolve_review_thread'\)"
-            $update | Should -Match "needs\.unresolve_review_thread\.result == 'skipped'"
-            $update | Should -Not -Match "needs\.unresolve_review_thread\.result == 'success'"
             $update | Should -Match "needs\.detection\.outputs\.detection_conclusion == 'success'"
             $update | Should -Match "needs\.safe_outputs\.result == 'success'"
             $update | Should -Match "needs\.assess_publication\.outputs\.published == 'true'"
