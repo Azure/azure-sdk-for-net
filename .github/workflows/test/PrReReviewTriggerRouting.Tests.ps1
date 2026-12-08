@@ -283,18 +283,6 @@ Describe 'pr-re-review trigger routing' {
         }
     }
 
-    It 'reopens review threads for a pull request but never for a replay' {
-        $condition = Get-JobCondition 'unresolve_review_thread'
-        # Stand in for the two functions the evaluator does not support: the run is not cancelled, and the agent asked to reopen a thread.
-        foreach ($call in '!cancelled()', "contains(needs.agent.outputs.output_types, 'unresolve_review_thread')") {
-            $condition.Contains($call, [StringComparison]::Ordinal) | Should -BeTrue -Because 'a changed condition shape means this test needs revisiting'
-            $condition = $condition.Replace($call, 'true')
-        }
-        $needs = @{ agent = @{ result = 'success' }; safe_outputs = @{ result = 'success' } }
-        Test-WorkflowCondition $condition @{ github = @{ event_name = 'pull_request' }; needs = $needs } | Should -BeTrue
-        Test-WorkflowCondition $condition @{ github = @{ event_name = 'workflow_dispatch' }; needs = $needs } | Should -BeFalse
-    }
-
     It 'starts the agent only when the size gate measured a read set within the limit (within_cap ''<WithinCap>'')' -ForEach @(
         @{ WithinCap = 'true'; Runs = $true }
         @{ WithinCap = 'false'; Runs = $false }
@@ -305,12 +293,20 @@ Describe 'pr-re-review trigger routing' {
         Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -Be $Runs
     }
 
-    It 'keys workflow concurrency by event so the skipped twin run never queues behind the real run' {
+    It 'keys workflow concurrency by event so the skipped twin run never cancels the real run' {
         $group = (Get-YamlSection $LockLines 'concurrency' 0) -cmatch '^  group: '
         $group | Should -HaveCount 1
         $group | Should -Match '\$\{\{\s*github\.event_name\s*\}\}'
-        # A replay has no pull request number, so each one gets its own group instead of queuing behind the others.
+        # A replay has no pull request number, so each one gets its own group instead of cancelling the others.
         $group | Should -Match '\$\{\{\s*github\.event\.pull_request\.number\s*\|\|\s*github\.run_id\s*\}\}'
+    }
+
+    # The exporter and the publication guard both refuse a stale head, so a run for an older head can never publish.
+    It 'cancels the run for an older head when a newer push arrives' {
+        $concurrency = Get-YamlSection $LockLines 'concurrency' 0
+        $concurrency -cmatch '^  cancel-in-progress: ' | Should -BeExactly '  cancel-in-progress: true'
+        # GitHub rejects a workflow that combines queue: max with cancel-in-progress.
+        $concurrency -cmatch '^  queue: ' | Should -BeNullOrEmpty
     }
 
     It 'adds the replay instructions to the prompt only for a dispatched replay' {

@@ -397,6 +397,12 @@ function Test-CiStillCurrent {
     if (!(Test-CiCurrentCheck $Context $check)) {
         return $false
     }
+    # Azure Pipelines reruns failed jobs as a new check run and leaves the failed one unchanged, so a newer run supersedes it.
+    $latest = Get-CiCollection -Context $Context -Property 'check_runs' -Path (
+        "$repoPath/commits/$($check.head_sha)/check-runs?check_name=$([uri]::EscapeDataString($check.name))&filter=latest&per_page=100")
+    if (@($latest | Where-Object { !(Test-CiEqual $_.id $check.id) }).Count -gt 0) {
+        return $false
+    }
     $pr = (Invoke-CiApi -Context $Context -Path "$repoPath/pulls/$($Prepared.prNumber)").data
     return Test-CiCurrentPr $Context $pr
 }

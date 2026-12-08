@@ -459,6 +459,24 @@ Describe 'Get-PrReReviewPullRequestInput' {
     }
 }
 
+Describe 'Get-PrReReviewSdkOwners' {
+    It 'names the .NET SDK owners, without the pull request''s author' {
+        $owners = @(Get-PrReReviewSdkOwners)
+        $owners.Count | Should -BeGreaterThan 1
+        @(Get-PrReReviewSdkOwners -Author $owners[0].ToUpperInvariant()) | Should -Be @($owners | Select-Object -Skip 1)
+    }
+}
+
+Describe 'Export-PrReReviewSdkOwners' {
+    It 'asks every .NET SDK owner when it cannot look up the pull request''s author' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw 'gh api repos/Azure/azure-sdk-for-net/pulls/1 failed with exit code 1.' }
+        $root = Join-Path $TestDrive ([guid]::NewGuid())
+        $owners = Export-PrReReviewSdkOwners -Repository 'Azure/azure-sdk-for-net' -Number 1 -InputDirectory (Join-Path $root 'input') -MarkersPath (Join-Path $root 'private' 'markers.json') 6>$null
+        @($owners) | Should -Be @(Get-PrReReviewSdkOwners)
+        (ConvertFrom-Json ([IO.File]::ReadAllText((Join-Path $root 'private' 'sdk-owners.json')))) -join ',' | Should -BeExactly ((Get-PrReReviewSdkOwners) -join ',')
+    }
+}
+
 Describe 'Export-PrReReviewDependencyReport' {
     BeforeAll {
         function Invoke-DependencyReport {
@@ -735,6 +753,41 @@ Describe 'Export-PrReReviewDependencyReport' {
         $conditional | Should -Match ([regex]::Escape("Microsoft.Bcl.AsyncInterfaces 8.0.0 in ``$path``"))
         $conditional | Should -Match ([regex]::Escape("System.Memory.Data 8.0.1 in ``$path``"))
     }
+
+    It 'looks up every package a changed line pins' {
+        $patch = "@@ -1,2 +1,2 @@`n <Project>`n" +
+            "-    <PackageVersion Include=`"OpenAI`" Version=`"2.14.0`" /><PackageVersion Include=`"Azure.AI.Extensions.OpenAI`" Version=`"3.0.0-alpha.20261027.4`" />`n" +
+            "+    <PackageVersion Include=`"OpenAI`" Version=`"2.15.0`" /><PackageVersion Include=`"Azure.AI.Extensions.OpenAI`" Version=`"3.0.0-alpha.20261110.1`" />"
+
+        $report = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch $patch)
+
+        $report | Should -Match '(?m)^## OpenAI 2\.15\.0$'
+        $report | Should -Match '(?m)^## Azure\.AI\.Extensions\.OpenAI 3\.0\.0-alpha\.20261110\.1$'
+        $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props` line 2 (was 3.0.0-alpha.20261027.4)'))
+    }
+
+    It 'reads a changed line of unfinished package items within seconds' {
+        $patch = "@@ -0,0 +1 @@`n+" + ('<PackageReference ' * 10000)
+
+        $stopwatch = [Diagnostics.Stopwatch]::StartNew()
+        $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/Directory.Packages.props' -Patch $patch)
+
+        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
+    }
+
+    It 'reads a file of <Label> within seconds' -ForEach @(
+        @{ Label = 'package items that never close'; Head = '<PackageVersion Include="A" Version="1.0.0" ' * 60000 }
+        @{ Label = 'unclosed comments'; Head = '<!-- ' * 20000 }
+        @{ Label = 'item groups that never close'; Head = '<ItemGroup ' * 6000 }
+    ) {
+        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { $Head }
+
+        $stopwatch = [Diagnostics.Stopwatch]::StartNew()
+        $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch))
+
+        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
+        Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 1 -Exactly
+    }
 }
 
 Describe 'Invoke-PrReReviewInputExport.ps1' {
@@ -743,11 +796,35 @@ Describe 'Invoke-PrReReviewInputExport.ps1' {
         foreach ($envName in 'GITHUB_REPOSITORY', 'PR_NUMBER', 'PR_HEAD_SHA', 'PR_BASE_SHA', 'REVIEW_INPUT_DIR', 'REVIEW_INPUT_MARKERS') {
             $script:PreviousExportEnvironment[$envName] = [Environment]::GetEnvironmentVariable($envName)
         }
+        # A call no test expects fails here instead of reaching GitHub.
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw "Unexpected gh api $($Arguments -join ' ')" }
     }
 
     AfterEach {
         foreach ($envName in $script:PreviousExportEnvironment.Keys) {
             [Environment]::SetEnvironmentVariable($envName, $script:PreviousExportEnvironment[$envName])
+        }
+    }
+
+    It 'writes the .NET SDK owners for the agent and, beside the markers, for the publication guard' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -like '*/files*' } {
+            '[[{"filename":"src/Changed.cs","status":"modified","additions":1,"deletions":1,"patch":"@@ -1 +1 @@\n-old\n+new"}]]'
+        }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1' } {
+            '{"changed_files":1,"head":{"sha":"abc1234"},"base":{"sha":"base"},"user":{"login":"m-nash"}}'
+        }
+        $root = Join-Path $TestDrive ([guid]::NewGuid())
+        $env:GITHUB_REPOSITORY = 'Azure/azure-sdk-for-net'
+        $env:PR_NUMBER = '1'
+        $env:PR_HEAD_SHA = 'abc1234'
+        $env:PR_BASE_SHA = 'base'
+        $env:REVIEW_INPUT_DIR = Join-Path $root 'input'
+        $env:REVIEW_INPUT_MARKERS = Join-Path $root 'private' 'markers.json'
+
+        & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1')
+
+        foreach ($path in (Join-Path $env:REVIEW_INPUT_DIR 'sdk-owners.json'), (Join-Path $root 'private' 'sdk-owners.json')) {
+            (ConvertFrom-Json ([IO.File]::ReadAllText($path))) -join ',' | Should -BeExactly ((Get-PrReReviewSdkOwners -Author 'm-nash') -join ',')
         }
     }
 

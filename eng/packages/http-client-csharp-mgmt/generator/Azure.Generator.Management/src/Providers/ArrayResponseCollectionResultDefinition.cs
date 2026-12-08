@@ -245,7 +245,7 @@ namespace Azure.Generator.Management.Providers
                 [ContinuationTokenParameter, PageSizeHintParameter]);
 
             return new MethodProvider(signature, _isAsync
-                ? [Return(This.Invoke("AsPagesAsync", [ContinuationTokenParameter, PageSizeHintParameter,
+                ? [Return(new InvokeMethodExpression(null, "AsPagesAsync", [ContinuationTokenParameter, PageSizeHintParameter,
                     _contextField.NullConditional().Property(nameof(RequestContext.CancellationToken)).NullCoalesce(Default)]))]
                 : BuildAsPagesMethodBody(), this);
         }
@@ -264,11 +264,15 @@ namespace Azure.Generator.Management.Providers
 
         private MethodBodyStatement[] BuildAsPagesMethodBody()
         {
+            var getNextResponse = new InvokeMethodExpression(
+                null,
+                _isAsync ? "GetNextResponseAsync" : "GetNextResponse",
+                _isAsync ? [PageSizeHintParameter, Null, EnumerationCancellationTokenParameter] : [PageSizeHintParameter, Null]);
+            getNextResponse.Update(callAsAsync: _isAsync);
             var statements = new List<MethodBodyStatement>
             {
                 Declare("response", new CSharpType(typeof(Response), isNullable: true),
-                    This.Invoke(_isAsync ? "GetNextResponseAsync" : "GetNextResponse",
-                        _isAsync ? [PageSizeHintParameter, Null, EnumerationCancellationTokenParameter] : [PageSizeHintParameter, Null], _isAsync),
+                    getNextResponse,
                     out var responseVariable),
                 new IfStatement(responseVariable.Is(Null)) { new YieldBreakStatement() },
                 Declare("result", new CSharpType(typeof(IReadOnlyList<>), _itemType),
