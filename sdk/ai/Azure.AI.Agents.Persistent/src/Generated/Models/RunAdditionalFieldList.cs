@@ -46,18 +46,18 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> Converts a string to a <see cref="RunAdditionalFieldList"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RunAdditionalFieldList?(string value) => value == null ? (RunAdditionalFieldList?)null : new RunAdditionalFieldList(value);
+        public static implicit operator RunAdditionalFieldList?(string value) => (value == null) ? ((RunAdditionalFieldList?)null) : new RunAdditionalFieldList(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is RunAdditionalFieldList other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is RunAdditionalFieldList other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(RunAdditionalFieldList other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

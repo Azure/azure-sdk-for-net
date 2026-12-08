@@ -51,18 +51,18 @@ namespace Azure.Communication.JobRouter
 
         /// <summary> Converts a string to a <see cref="ExceptionTriggerKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ExceptionTriggerKind?(string value) => value == null ? (ExceptionTriggerKind?)null : new ExceptionTriggerKind(value);
+        public static implicit operator ExceptionTriggerKind?(string value) => (value == null) ? ((ExceptionTriggerKind?)null) : new ExceptionTriggerKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ExceptionTriggerKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ExceptionTriggerKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ExceptionTriggerKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

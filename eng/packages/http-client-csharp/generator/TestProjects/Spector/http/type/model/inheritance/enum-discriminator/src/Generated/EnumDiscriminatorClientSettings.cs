@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace _Type.Model.Inheritance.EnumDiscriminator
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class EnumDiscriminatorClientSettings : ClientSettings
     {
         public Uri Endpoint

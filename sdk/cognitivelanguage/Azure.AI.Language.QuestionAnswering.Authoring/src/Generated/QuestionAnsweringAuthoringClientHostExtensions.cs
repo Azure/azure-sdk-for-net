@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.Language.QuestionAnswering.Authoring
 {
     /// <summary> Extension methods to add <see cref="QuestionAnsweringAuthoringClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class QuestionAnsweringAuthoringClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="QuestionAnsweringAuthoringClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

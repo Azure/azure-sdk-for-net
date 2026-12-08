@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type._Array
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ArrayClientHostExtensions
     {
         public static IClientBuilder AddArrayClient(this IHostApplicationBuilder host, string sectionName) => throw null;

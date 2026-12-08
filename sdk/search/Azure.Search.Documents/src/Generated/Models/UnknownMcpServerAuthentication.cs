@@ -15,7 +15,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Initializes a new instance of <see cref="UnknownMcpServerAuthentication"/>. </summary>
         /// <param name="kind"> The kind of authentication to use. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownMcpServerAuthentication(McpServerAuthenticationKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownMcpServerAuthentication(McpServerAuthenticationKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

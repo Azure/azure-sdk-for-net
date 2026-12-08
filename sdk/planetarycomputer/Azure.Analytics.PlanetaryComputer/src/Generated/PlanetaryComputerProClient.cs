@@ -48,7 +48,7 @@ namespace Azure.Analytics.PlanetaryComputer
             options ??= new PlanetaryComputerProClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -71,7 +71,7 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary> Initializes a new instance of PlanetaryComputerProClient from a <see cref="PlanetaryComputerProClientSettings"/>. </summary>
         /// <param name="settings"> The settings for PlanetaryComputerProClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public PlanetaryComputerProClient(PlanetaryComputerProClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -85,25 +85,25 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Initializes a new instance of IngestionClient. </summary>
         public virtual IngestionClient GetIngestionClient()
         {
-            return Volatile.Read(ref _cachedIngestionClient) ?? Interlocked.CompareExchange(ref _cachedIngestionClient, new IngestionClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedIngestionClient;
+            return (Volatile.Read(ref _cachedIngestionClient) ?? (Interlocked.CompareExchange(ref _cachedIngestionClient, new IngestionClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedIngestionClient));
         }
 
         /// <summary> Initializes a new instance of StacClient. </summary>
         public virtual StacClient GetStacClient()
         {
-            return Volatile.Read(ref _cachedStacClient) ?? Interlocked.CompareExchange(ref _cachedStacClient, new StacClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedStacClient;
+            return (Volatile.Read(ref _cachedStacClient) ?? (Interlocked.CompareExchange(ref _cachedStacClient, new StacClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedStacClient));
         }
 
         /// <summary> Initializes a new instance of DataClient. </summary>
         public virtual DataClient GetDataClient()
         {
-            return Volatile.Read(ref _cachedDataClient) ?? Interlocked.CompareExchange(ref _cachedDataClient, new DataClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDataClient;
+            return (Volatile.Read(ref _cachedDataClient) ?? (Interlocked.CompareExchange(ref _cachedDataClient, new DataClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDataClient));
         }
 
         /// <summary> Initializes a new instance of ManagedStorageSharedAccessSignatureClient. </summary>
         public virtual ManagedStorageSharedAccessSignatureClient GetManagedStorageSharedAccessSignatureClient()
         {
-            return Volatile.Read(ref _cachedManagedStorageSharedAccessSignatureClient) ?? Interlocked.CompareExchange(ref _cachedManagedStorageSharedAccessSignatureClient, new ManagedStorageSharedAccessSignatureClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedManagedStorageSharedAccessSignatureClient;
+            return (Volatile.Read(ref _cachedManagedStorageSharedAccessSignatureClient) ?? (Interlocked.CompareExchange(ref _cachedManagedStorageSharedAccessSignatureClient, new ManagedStorageSharedAccessSignatureClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedManagedStorageSharedAccessSignatureClient));
         }
     }
 }

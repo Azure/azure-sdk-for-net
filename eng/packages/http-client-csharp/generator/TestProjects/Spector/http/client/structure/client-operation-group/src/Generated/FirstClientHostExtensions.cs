@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Client.Structure.ClientOperationGroup
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class FirstClientHostExtensions
     {
         public static IClientBuilder AddFirstClient(this IHostApplicationBuilder host, string sectionName) => throw null;

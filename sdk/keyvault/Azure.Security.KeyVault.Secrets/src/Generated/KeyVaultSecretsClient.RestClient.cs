@@ -26,7 +26,7 @@ namespace Azure.Security.KeyVault.Secrets
             uri.Reset(_endpoint);
             uri.AppendPath("/secrets/", false);
             uri.AppendPath(secretName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -46,7 +46,7 @@ namespace Azure.Security.KeyVault.Secrets
             uri.Reset(_endpoint);
             uri.AppendPath("/secrets/", false);
             uri.AppendPath(secretName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -64,12 +64,12 @@ namespace Azure.Security.KeyVault.Secrets
             uri.Reset(_endpoint);
             uri.AppendPath("/secrets/", false);
             uri.AppendPath(secretName, true);
-            if (secretVersion != null)
+            if ((secretVersion != null))
             {
                 uri.AppendPath("/", false);
                 uri.AppendPath(secretVersion, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -89,16 +89,16 @@ namespace Azure.Security.KeyVault.Secrets
             uri.Reset(_endpoint);
             uri.AppendPath("/secrets/", false);
             uri.AppendPath(secretName, true);
-            if (secretVersion != null)
+            if ((secretVersion != null))
             {
                 uri.AppendPath("/", false);
                 uri.AppendPath(secretVersion, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (outContentType != null)
+            if ((outContentType != null))
             {
                 uri.AppendQuery("outContentType", outContentType, true);
             }
@@ -115,11 +115,11 @@ namespace Azure.Security.KeyVault.Secrets
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/secrets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
@@ -142,7 +142,7 @@ namespace Azure.Security.KeyVault.Secrets
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -161,11 +161,11 @@ namespace Azure.Security.KeyVault.Secrets
             uri.AppendPath("/secrets/", false);
             uri.AppendPath(secretName, true);
             uri.AppendPath("/versions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
@@ -188,7 +188,7 @@ namespace Azure.Security.KeyVault.Secrets
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -205,11 +205,11 @@ namespace Azure.Security.KeyVault.Secrets
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/deletedsecrets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
@@ -232,7 +232,7 @@ namespace Azure.Security.KeyVault.Secrets
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -250,7 +250,7 @@ namespace Azure.Security.KeyVault.Secrets
             uri.Reset(_endpoint);
             uri.AppendPath("/deletedsecrets/", false);
             uri.AppendPath(secretName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -268,7 +268,7 @@ namespace Azure.Security.KeyVault.Secrets
             uri.Reset(_endpoint);
             uri.AppendPath("/deletedsecrets/", false);
             uri.AppendPath(secretName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -286,7 +286,7 @@ namespace Azure.Security.KeyVault.Secrets
             uri.AppendPath("/deletedsecrets/", false);
             uri.AppendPath(secretName, true);
             uri.AppendPath("/recover", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -305,7 +305,7 @@ namespace Azure.Security.KeyVault.Secrets
             uri.AppendPath("/secrets/", false);
             uri.AppendPath(secretName, true);
             uri.AppendPath("/backup", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -322,7 +322,7 @@ namespace Azure.Security.KeyVault.Secrets
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/secrets/restore", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

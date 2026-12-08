@@ -63,7 +63,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetRequest(attestationType, context);
+                using HttpMessage message = this.CreateGetRequest(attestationType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -93,7 +93,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetRequest(attestationType, context);
+                using HttpMessage message = this.CreateGetRequest(attestationType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -113,8 +113,8 @@ namespace Azure.Security.Attestation
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<TcbBaselineResult> Get(AttestationType attestationType, CancellationToken cancellationToken = default)
         {
-            Response result = Get(attestationType.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((TcbBaselineResult)result, result);
+            Response result = this.Get(attestationType.ToString(), cancellationToken.ToRequestContext());
+            return Response.FromValue(((TcbBaselineResult)result), result);
         }
 
         /// <summary>
@@ -127,8 +127,8 @@ namespace Azure.Security.Attestation
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<TcbBaselineResult>> GetAsync(AttestationType attestationType, CancellationToken cancellationToken = default)
         {
-            Response result = await GetAsync(attestationType.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TcbBaselineResult)result, result);
+            Response result = await this.GetAsync(attestationType.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TcbBaselineResult)result), result);
         }
     }
 }

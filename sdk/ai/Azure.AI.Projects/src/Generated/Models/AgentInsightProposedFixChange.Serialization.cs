@@ -16,13 +16,13 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentInsightProposedFixChange PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentInsightProposedFixChange>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentInsightProposedFixChange>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAgentInsightProposedFixChange(document.RootElement, options);
+                        return AgentInsightProposedFixChange.DeserializeAgentInsightProposedFixChange(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AgentInsightProposedFixChange)} does not support reading '{options.Format}' format.");
@@ -32,7 +32,7 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentInsightProposedFixChange>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentInsightProposedFixChange>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -43,11 +43,11 @@ namespace Azure.AI.Projects
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AgentInsightProposedFixChange>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AgentInsightProposedFixChange>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentInsightProposedFixChange IPersistableModel<AgentInsightProposedFixChange>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AgentInsightProposedFixChange IPersistableModel<AgentInsightProposedFixChange>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AgentInsightProposedFixChange>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -57,7 +57,7 @@ namespace Azure.AI.Projects
         void IJsonModel<AgentInsightProposedFixChange>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -65,8 +65,8 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentInsightProposedFixChange>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentInsightProposedFixChange>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentInsightProposedFixChange)} does not support writing '{format}' format.");
             }
@@ -97,7 +97,7 @@ namespace Azure.AI.Projects
             }
             if (Optional.IsDefined(OldValue, _oldValueIsDefined))
             {
-                if (OldValue != null)
+                if ((OldValue != null))
                 {
                     writer.WritePropertyName("old_value"u8);
 #if NET6_0_OR_GREATER
@@ -116,7 +116,7 @@ namespace Azure.AI.Projects
             }
             if (Optional.IsDefined(NewValue, _newValueIsDefined))
             {
-                if (NewValue != null)
+                if ((NewValue != null))
                 {
                     writer.WritePropertyName("new_value"u8);
 #if NET6_0_OR_GREATER
@@ -133,7 +133,7 @@ namespace Azure.AI.Projects
                     writer.WriteNull("new_value"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -152,26 +152,26 @@ namespace Azure.AI.Projects
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentInsightProposedFixChange IJsonModel<AgentInsightProposedFixChange>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AgentInsightProposedFixChange IJsonModel<AgentInsightProposedFixChange>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentInsightProposedFixChange JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentInsightProposedFixChange>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentInsightProposedFixChange>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentInsightProposedFixChange)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAgentInsightProposedFixChange(document.RootElement, options);
+            return AgentInsightProposedFixChange.DeserializeAgentInsightProposedFixChange(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AgentInsightProposedFixChange DeserializeAgentInsightProposedFixChange(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -204,7 +204,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("surface"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -219,7 +219,7 @@ namespace Azure.AI.Projects
                 if (prop.NameEquals("old_value"u8))
                 {
                     oldValueIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         oldValue = null;
                         continue;
@@ -230,7 +230,7 @@ namespace Azure.AI.Projects
                 if (prop.NameEquals("new_value"u8))
                 {
                     newValueIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         newValue = null;
                         continue;
@@ -238,7 +238,7 @@ namespace Azure.AI.Projects
                     newValue = prop.Value.GetUtf8Bytes();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

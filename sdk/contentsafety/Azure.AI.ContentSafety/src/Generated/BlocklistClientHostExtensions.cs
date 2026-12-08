@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.ContentSafety
 {
     /// <summary> Extension methods to add <see cref="BlocklistClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class BlocklistClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="BlocklistClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

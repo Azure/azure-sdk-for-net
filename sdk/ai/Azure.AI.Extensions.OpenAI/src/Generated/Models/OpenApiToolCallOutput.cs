@@ -11,7 +11,7 @@ using OpenAI.Responses;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> The output of an OpenAPI tool call. </summary>
-    [Experimental("AAIP002")]
+    [ExperimentalAttribute("AAIP002")]
     public partial class OpenApiToolCallOutput : ResponseItem
     {
         /// <summary> Initializes a new instance of <see cref="OpenApiToolCallOutput"/>. </summary>

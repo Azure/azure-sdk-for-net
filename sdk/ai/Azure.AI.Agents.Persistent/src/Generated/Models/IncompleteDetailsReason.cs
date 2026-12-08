@@ -51,18 +51,18 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> Converts a string to a <see cref="IncompleteDetailsReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IncompleteDetailsReason?(string value) => value == null ? (IncompleteDetailsReason?)null : new IncompleteDetailsReason(value);
+        public static implicit operator IncompleteDetailsReason?(string value) => (value == null) ? ((IncompleteDetailsReason?)null) : new IncompleteDetailsReason(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is IncompleteDetailsReason other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is IncompleteDetailsReason other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(IncompleteDetailsReason other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

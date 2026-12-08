@@ -12,7 +12,7 @@ using Azure;
 
 namespace Specs.Azure.ClientGenerator.Core.Access._RelativeModelInOperation
 {
-    [PersistableModelProxy(typeof(UnknownAbstractModel))]
+    [PersistableModelProxyAttribute(typeof(UnknownAbstractModel))]
     public abstract partial class AbstractModel : IJsonModel<AbstractModel>
     {
         internal AbstractModel() => throw null;

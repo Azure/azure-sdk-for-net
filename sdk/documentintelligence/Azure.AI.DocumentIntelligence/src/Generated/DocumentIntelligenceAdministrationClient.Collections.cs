@@ -30,7 +30,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelsCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelsCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -43,23 +43,23 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetModelsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentModelDetails result = (PagedDocumentModelDetails)response;
+                    PagedDocumentModelDetails result = ((PagedDocumentModelDetails)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAIDocumentIntelligenceContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -71,7 +71,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetModelsRequest(nextLink, _context) : _client.CreateGetModelsRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetModelsRequest(nextLink, _context) : _client.CreateGetModelsRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -96,7 +96,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelsAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelsAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -109,31 +109,31 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetModelsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentModelDetails result = (PagedDocumentModelDetails)response;
+                    PagedDocumentModelDetails result = ((PagedDocumentModelDetails)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAIDocumentIntelligenceContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -146,15 +146,15 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetModelsRequest(nextLink, _context) : _client.CreateGetModelsRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetModelsRequest(nextLink, _context) : _client.CreateGetModelsRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -179,7 +179,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelsCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelsCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -192,18 +192,18 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetModelsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DocumentModelDetails>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentModelDetails result = (PagedDocumentModelDetails)response;
+                    PagedDocumentModelDetails result = ((PagedDocumentModelDetails)response);
                     nextPage = result.NextLink;
-                    yield return Page<DocumentModelDetails>.FromValues((IReadOnlyList<DocumentModelDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DocumentModelDetails>.FromValues(((IReadOnlyList<DocumentModelDetails>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -215,7 +215,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetModelsRequest(nextLink, _context) : _client.CreateGetModelsRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetModelsRequest(nextLink, _context) : _client.CreateGetModelsRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -240,7 +240,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelsAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelsAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -253,26 +253,26 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetModelsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DocumentModelDetails>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DocumentModelDetails>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DocumentModelDetails>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentModelDetails result = (PagedDocumentModelDetails)response;
+                    PagedDocumentModelDetails result = ((PagedDocumentModelDetails)response);
                     nextPage = result.NextLink;
-                    yield return Page<DocumentModelDetails>.FromValues((IReadOnlyList<DocumentModelDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DocumentModelDetails>.FromValues(((IReadOnlyList<DocumentModelDetails>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -285,15 +285,15 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetModelsRequest(nextLink, _context) : _client.CreateGetModelsRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetModelsRequest(nextLink, _context) : _client.CreateGetModelsRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -318,7 +318,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationsCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -331,23 +331,23 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetOperationsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentIntelligenceOperationDetails result = (PagedDocumentIntelligenceOperationDetails)response;
+                    PagedDocumentIntelligenceOperationDetails result = ((PagedDocumentIntelligenceOperationDetails)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAIDocumentIntelligenceContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -359,7 +359,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetOperationsRequest(nextLink, _context) : _client.CreateGetOperationsRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetOperationsRequest(nextLink, _context) : _client.CreateGetOperationsRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -384,7 +384,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationsAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -397,31 +397,31 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetOperationsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentIntelligenceOperationDetails result = (PagedDocumentIntelligenceOperationDetails)response;
+                    PagedDocumentIntelligenceOperationDetails result = ((PagedDocumentIntelligenceOperationDetails)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAIDocumentIntelligenceContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -434,15 +434,15 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetOperationsRequest(nextLink, _context) : _client.CreateGetOperationsRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetOperationsRequest(nextLink, _context) : _client.CreateGetOperationsRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -467,7 +467,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationsCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -480,18 +480,18 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetOperationsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DocumentIntelligenceOperationDetails>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentIntelligenceOperationDetails result = (PagedDocumentIntelligenceOperationDetails)response;
+                    PagedDocumentIntelligenceOperationDetails result = ((PagedDocumentIntelligenceOperationDetails)response);
                     nextPage = result.NextLink;
-                    yield return Page<DocumentIntelligenceOperationDetails>.FromValues((IReadOnlyList<DocumentIntelligenceOperationDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DocumentIntelligenceOperationDetails>.FromValues(((IReadOnlyList<DocumentIntelligenceOperationDetails>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -503,7 +503,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetOperationsRequest(nextLink, _context) : _client.CreateGetOperationsRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetOperationsRequest(nextLink, _context) : _client.CreateGetOperationsRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -528,7 +528,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationsAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -541,26 +541,26 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetOperationsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DocumentIntelligenceOperationDetails>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DocumentIntelligenceOperationDetails>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DocumentIntelligenceOperationDetails>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentIntelligenceOperationDetails result = (PagedDocumentIntelligenceOperationDetails)response;
+                    PagedDocumentIntelligenceOperationDetails result = ((PagedDocumentIntelligenceOperationDetails)response);
                     nextPage = result.NextLink;
-                    yield return Page<DocumentIntelligenceOperationDetails>.FromValues((IReadOnlyList<DocumentIntelligenceOperationDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DocumentIntelligenceOperationDetails>.FromValues(((IReadOnlyList<DocumentIntelligenceOperationDetails>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -573,15 +573,15 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetOperationsRequest(nextLink, _context) : _client.CreateGetOperationsRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetOperationsRequest(nextLink, _context) : _client.CreateGetOperationsRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -606,7 +606,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassifiersCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetClassifiersCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -619,23 +619,23 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetClassifiersCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentClassifierDetails result = (PagedDocumentClassifierDetails)response;
+                    PagedDocumentClassifierDetails result = ((PagedDocumentClassifierDetails)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAIDocumentIntelligenceContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -647,7 +647,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetClassifiersRequest(nextLink, _context) : _client.CreateGetClassifiersRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetClassifiersRequest(nextLink, _context) : _client.CreateGetClassifiersRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -672,7 +672,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassifiersAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetClassifiersAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -685,31 +685,31 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetClassifiersAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentClassifierDetails result = (PagedDocumentClassifierDetails)response;
+                    PagedDocumentClassifierDetails result = ((PagedDocumentClassifierDetails)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAIDocumentIntelligenceContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -722,15 +722,15 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetClassifiersRequest(nextLink, _context) : _client.CreateGetClassifiersRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetClassifiersRequest(nextLink, _context) : _client.CreateGetClassifiersRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -755,7 +755,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassifiersCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetClassifiersCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -768,18 +768,18 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetClassifiersCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DocumentClassifierDetails>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentClassifierDetails result = (PagedDocumentClassifierDetails)response;
+                    PagedDocumentClassifierDetails result = ((PagedDocumentClassifierDetails)response);
                     nextPage = result.NextLink;
-                    yield return Page<DocumentClassifierDetails>.FromValues((IReadOnlyList<DocumentClassifierDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DocumentClassifierDetails>.FromValues(((IReadOnlyList<DocumentClassifierDetails>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -791,7 +791,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetClassifiersRequest(nextLink, _context) : _client.CreateGetClassifiersRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetClassifiersRequest(nextLink, _context) : _client.CreateGetClassifiersRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -816,7 +816,7 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassifiersAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetClassifiersAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -829,26 +829,26 @@ namespace Azure.AI.DocumentIntelligence
             /// <returns> The pages of GetClassifiersAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DocumentClassifierDetails>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DocumentClassifierDetails>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DocumentClassifierDetails>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDocumentClassifierDetails result = (PagedDocumentClassifierDetails)response;
+                    PagedDocumentClassifierDetails result = ((PagedDocumentClassifierDetails)response);
                     nextPage = result.NextLink;
-                    yield return Page<DocumentClassifierDetails>.FromValues((IReadOnlyList<DocumentClassifierDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DocumentClassifierDetails>.FromValues(((IReadOnlyList<DocumentClassifierDetails>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -861,15 +861,15 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetClassifiersRequest(nextLink, _context) : _client.CreateGetClassifiersRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetClassifiersRequest(nextLink, _context) : _client.CreateGetClassifiersRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

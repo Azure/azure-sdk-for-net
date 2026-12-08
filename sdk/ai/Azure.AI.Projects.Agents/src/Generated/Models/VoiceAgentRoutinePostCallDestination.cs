@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A routine that is dispatched with the post-call event. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentRoutinePostCallDestination : VoiceAgentPostCallDestination
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentRoutinePostCallDestination"/>. </summary>

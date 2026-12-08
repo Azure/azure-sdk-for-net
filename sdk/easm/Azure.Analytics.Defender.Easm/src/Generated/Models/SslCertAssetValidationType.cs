@@ -53,18 +53,18 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <summary> Converts a string to a <see cref="SslCertAssetValidationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SslCertAssetValidationType?(string value) => value == null ? (SslCertAssetValidationType?)null : new SslCertAssetValidationType(value);
+        public static implicit operator SslCertAssetValidationType?(string value) => (value == null) ? ((SslCertAssetValidationType?)null) : new SslCertAssetValidationType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SslCertAssetValidationType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is SslCertAssetValidationType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(SslCertAssetValidationType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

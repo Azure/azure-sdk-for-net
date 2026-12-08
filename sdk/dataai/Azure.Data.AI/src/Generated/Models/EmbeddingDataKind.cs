@@ -56,18 +56,18 @@ namespace Azure.Data.AI
 
         /// <summary> Converts a string to a <see cref="EmbeddingDataKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EmbeddingDataKind?(string value) => value == null ? (EmbeddingDataKind?)null : new EmbeddingDataKind(value);
+        public static implicit operator EmbeddingDataKind?(string value) => (value == null) ? ((EmbeddingDataKind?)null) : new EmbeddingDataKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is EmbeddingDataKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is EmbeddingDataKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(EmbeddingDataKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

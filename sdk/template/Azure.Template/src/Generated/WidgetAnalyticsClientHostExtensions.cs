@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Template
 {
     /// <summary> Extension methods to add <see cref="WidgetAnalyticsClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class WidgetAnalyticsClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="WidgetAnalyticsClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

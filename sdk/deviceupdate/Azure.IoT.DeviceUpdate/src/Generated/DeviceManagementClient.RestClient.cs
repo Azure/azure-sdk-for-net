@@ -34,11 +34,11 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deviceUpdate/", false);
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/deviceClasses", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("filter", filter, true);
             }
@@ -61,7 +61,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -81,7 +81,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/deviceClasses/", false);
             uri.AppendPath(deviceClassId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -101,7 +101,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/deviceClasses/", false);
             uri.AppendPath(deviceClassId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -123,7 +123,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/deviceClasses/", false);
             uri.AppendPath(deviceClassId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -143,7 +143,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/management/deviceClasses/", false);
             uri.AppendPath(deviceClassId, true);
             uri.AppendPath("/installableUpdates", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -166,7 +166,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -185,11 +185,11 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deviceUpdate/", false);
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/devices", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("filter", filter, true);
             }
@@ -212,7 +212,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -231,7 +231,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deviceUpdate/", false);
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/devices:import", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -252,7 +252,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/devices/", false);
             uri.AppendPath(deviceId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -274,7 +274,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(deviceId, true);
             uri.AppendPath("/modules/", false);
             uri.AppendPath(moduleId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -293,7 +293,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deviceUpdate/", false);
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/updateCompliance", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -312,11 +312,11 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deviceUpdate/", false);
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/groups", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (orderBy != null)
+            if ((orderBy != null))
             {
                 uri.AppendQuery("orderby", orderBy, true);
             }
@@ -339,7 +339,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -359,7 +359,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/groups/", false);
             uri.AppendPath(groupId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -379,7 +379,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/groups/", false);
             uri.AppendPath(groupId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -399,7 +399,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/management/groups/", false);
             uri.AppendPath(groupId, true);
             uri.AppendPath("/updateCompliance", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -420,7 +420,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/management/groups/", false);
             uri.AppendPath(groupId, true);
             uri.AppendPath("/bestUpdates", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -443,7 +443,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -464,11 +464,11 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/management/groups/", false);
             uri.AppendPath(groupId, true);
             uri.AppendPath("/deployments", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (orderBy != null)
+            if ((orderBy != null))
             {
                 uri.AppendQuery("orderby", orderBy, true);
             }
@@ -491,7 +491,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -513,7 +513,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(groupId, true);
             uri.AppendPath("/deployments/", false);
             uri.AppendPath(deploymentId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -535,7 +535,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(groupId, true);
             uri.AppendPath("/deployments/", false);
             uri.AppendPath(deploymentId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -559,7 +559,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(groupId, true);
             uri.AppendPath("/deployments/", false);
             uri.AppendPath(deploymentId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -581,7 +581,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deployments/", false);
             uri.AppendPath(deploymentId, true);
             uri.AppendPath("/status", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -602,11 +602,11 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/management/groups/", false);
             uri.AppendPath(groupId, true);
             uri.AppendPath("/deviceClassSubgroups", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("filter", filter, true);
             }
@@ -629,7 +629,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -651,7 +651,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(groupId, true);
             uri.AppendPath("/deviceClassSubgroups/", false);
             uri.AppendPath(deviceClassId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -673,7 +673,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(groupId, true);
             uri.AppendPath("/deviceClassSubgroups/", false);
             uri.AppendPath(deviceClassId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -695,7 +695,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deviceClassSubgroups/", false);
             uri.AppendPath(deviceClassId, true);
             uri.AppendPath("/updateCompliance", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -718,7 +718,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deviceClassSubgroups/", false);
             uri.AppendPath(deviceClassId, true);
             uri.AppendPath("/bestUpdates", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -741,11 +741,11 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deviceClassSubgroups/", false);
             uri.AppendPath(deviceClassId, true);
             uri.AppendPath("/deployments", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (orderBy != null)
+            if ((orderBy != null))
             {
                 uri.AppendQuery("orderby", orderBy, true);
             }
@@ -768,7 +768,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -792,7 +792,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(deviceClassId, true);
             uri.AppendPath("/deployments/", false);
             uri.AppendPath(deploymentId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -816,7 +816,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(deviceClassId, true);
             uri.AppendPath("/deployments/", false);
             uri.AppendPath(deploymentId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -840,7 +840,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deployments/", false);
             uri.AppendPath(deploymentId, true);
             uri.AppendPath(":cancel", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -865,7 +865,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deployments/", false);
             uri.AppendPath(deploymentId, true);
             uri.AppendPath(":retry", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -890,7 +890,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deployments/", false);
             uri.AppendPath(deploymentId, true);
             uri.AppendPath("/status", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -915,11 +915,11 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deployments/", false);
             uri.AppendPath(deploymentId, true);
             uri.AppendPath("/devicestates", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("filter", filter, true);
             }
@@ -942,7 +942,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -962,7 +962,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/operations/", false);
             uri.AppendPath(operationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -970,7 +970,7 @@ namespace Azure.IoT.DeviceUpdate
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (ifNoneMatch != null)
+            if ((ifNoneMatch != null))
             {
                 request.Headers.Add("If-None-Match", ifNoneMatch.Value);
             }
@@ -985,15 +985,15 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deviceUpdate/", false);
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/operations", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("filter", filter, true);
             }
-            if (top != null)
+            if ((top != null))
             {
                 uri.AppendQuery("top", TypeFormatters.ConvertToString(top), true);
             }
@@ -1016,7 +1016,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -1036,7 +1036,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/deviceDiagnostics/logCollections/", false);
             uri.AppendPath(logCollectionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -1058,7 +1058,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/deviceDiagnostics/logCollections/", false);
             uri.AppendPath(logCollectionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -1077,7 +1077,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deviceUpdate/", false);
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/deviceDiagnostics/logCollections", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -1100,7 +1100,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -1121,7 +1121,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/management/deviceDiagnostics/logCollections/", false);
             uri.AppendPath(logCollectionId, true);
             uri.AppendPath("/detailedStatus", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -1140,7 +1140,7 @@ namespace Azure.IoT.DeviceUpdate
             uri.AppendPath("/deviceUpdate/", false);
             uri.AppendPath(_instanceId, true);
             uri.AppendPath("/management/deviceDiagnostics/deviceHealth", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -1164,7 +1164,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }

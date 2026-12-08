@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Communication.JobRouter
 {
     /// <summary> Extension methods to add <see cref="JobRouterClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class JobRouterClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="JobRouterClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

@@ -45,35 +45,35 @@ namespace Azure.AI.Translation.Document
             uri.AppendPath("/translator", false);
             uri.AppendPath("/document/batches", false);
             uri.AppendQuery("api-version", _apiVersion, true);
-            if (maxCount != null)
+            if ((maxCount != null))
             {
                 uri.AppendQuery("top", TypeFormatters.ConvertToString(maxCount), true);
             }
-            if (skip != null)
+            if ((skip != null))
             {
                 uri.AppendQuery("skip", TypeFormatters.ConvertToString(skip), true);
             }
-            if (maxpagesize != null)
+            if ((maxpagesize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxpagesize), true);
             }
-            if (translationIds != null && !(translationIds is ChangeTrackingList<Guid> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((translationIds != null) && !((translationIds is ChangeTrackingList<Guid> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("ids", translationIds, ",", escape: true);
             }
-            if (statuses != null && !(statuses is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((statuses != null) && !((statuses is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("statuses", statuses, ",", escape: true);
             }
-            if (createdDateTimeUtcStart != null)
+            if ((createdDateTimeUtcStart != null))
             {
                 uri.AppendQuery("createdDateTimeUtcStart", TypeFormatters.ConvertToString(createdDateTimeUtcStart, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (createdDateTimeUtcEnd != null)
+            if ((createdDateTimeUtcEnd != null))
             {
                 uri.AppendQuery("createdDateTimeUtcEnd", TypeFormatters.ConvertToString(createdDateTimeUtcEnd, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (orderBy != null && !(orderBy is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((orderBy != null) && !((orderBy is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("orderby", orderBy, ",", escape: true);
             }
@@ -164,35 +164,35 @@ namespace Azure.AI.Translation.Document
             uri.AppendPath(translationId.ToString(), true);
             uri.AppendPath("/documents", false);
             uri.AppendQuery("api-version", _apiVersion, true);
-            if (maxCount != null)
+            if ((maxCount != null))
             {
                 uri.AppendQuery("top", TypeFormatters.ConvertToString(maxCount), true);
             }
-            if (skip != null)
+            if ((skip != null))
             {
                 uri.AppendQuery("skip", TypeFormatters.ConvertToString(skip), true);
             }
-            if (maxpagesize != null)
+            if ((maxpagesize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxpagesize), true);
             }
-            if (documentIds != null && !(documentIds is ChangeTrackingList<Guid> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((documentIds != null) && !((documentIds is ChangeTrackingList<Guid> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("ids", documentIds, ",", escape: true);
             }
-            if (statuses != null && !(statuses is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((statuses != null) && !((statuses is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("statuses", statuses, ",", escape: true);
             }
-            if (createdDateTimeUtcStart != null)
+            if ((createdDateTimeUtcStart != null))
             {
                 uri.AppendQuery("createdDateTimeUtcStart", TypeFormatters.ConvertToString(createdDateTimeUtcStart, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (createdDateTimeUtcEnd != null)
+            if ((createdDateTimeUtcEnd != null))
             {
                 uri.AppendQuery("createdDateTimeUtcEnd", TypeFormatters.ConvertToString(createdDateTimeUtcEnd, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (@orderby != null && !(@orderby is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (((@orderby != null) && !((@orderby is ChangeTrackingList<string> changeTrackingList1) && changeTrackingList1.IsUndefined)))
             {
                 uri.AppendQueryDelimited("orderby", @orderby, ",", escape: true);
             }

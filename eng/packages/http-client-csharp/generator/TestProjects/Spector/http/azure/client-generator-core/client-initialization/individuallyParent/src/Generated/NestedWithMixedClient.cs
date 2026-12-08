@@ -28,8 +28,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization._IndividuallyPar
 
         public NestedWithMixedClient(Uri endpoint, string name, IndividuallyParentClientOptions options) : this(null, endpoint, name, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public NestedWithMixedClient(NestedWithMixedClientSettings settings) : this(null, settings?.Endpoint, settings?.Name, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public NestedWithMixedClient(NestedWithMixedClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Name, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

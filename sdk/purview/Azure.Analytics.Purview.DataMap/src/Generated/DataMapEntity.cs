@@ -83,7 +83,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateRequest(content, businessAttributeUpdateBehavior, collectionId, context);
+                using HttpMessage message = this.CreateCreateOrUpdateRequest(content, businessAttributeUpdateBehavior, collectionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -128,7 +128,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateRequest(content, businessAttributeUpdateBehavior, collectionId, context);
+                using HttpMessage message = this.CreateCreateOrUpdateRequest(content, businessAttributeUpdateBehavior, collectionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -163,8 +163,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateOrUpdate(body, businessAttributeUpdateBehavior?.ToString(), collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = this.CreateOrUpdate(body, businessAttributeUpdateBehavior?.ToString(), collectionId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -192,8 +192,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateOrUpdateAsync(body, businessAttributeUpdateBehavior?.ToString(), collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await this.CreateOrUpdateAsync(body, businessAttributeUpdateBehavior?.ToString(), collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -219,7 +219,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetByIdsRequest(guid, minExtInfo, ignoreRelationships, context);
+                using HttpMessage message = this.CreateGetByIdsRequest(guid, minExtInfo, ignoreRelationships, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -252,7 +252,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetByIdsRequest(guid, minExtInfo, ignoreRelationships, context);
+                using HttpMessage message = this.CreateGetByIdsRequest(guid, minExtInfo, ignoreRelationships, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -273,8 +273,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(guid, nameof(guid));
 
-            Response result = GetByIds(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
+            Response result = this.GetByIds(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasEntitiesWithExtInfo)result), result);
         }
 
         /// <summary> List entities in bulk identified by its GUIDs. </summary>
@@ -288,8 +288,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(guid, nameof(guid));
 
-            Response result = await GetByIdsAsync(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
+            Response result = await this.GetByIdsAsync(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasEntitiesWithExtInfo)result), result);
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchCreateOrUpdateRequest(content, collectionId, businessAttributeUpdateBehavior, context);
+                using HttpMessage message = this.CreateBatchCreateOrUpdateRequest(content, collectionId, businessAttributeUpdateBehavior, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -374,7 +374,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchCreateOrUpdateRequest(content, collectionId, businessAttributeUpdateBehavior, context);
+                using HttpMessage message = this.CreateBatchCreateOrUpdateRequest(content, collectionId, businessAttributeUpdateBehavior, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -410,8 +410,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = BatchCreateOrUpdate(body, collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = this.BatchCreateOrUpdate(body, collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext());
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -440,8 +440,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await BatchCreateOrUpdateAsync(body, collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await this.BatchCreateOrUpdateAsync(body, collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -466,7 +466,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(guid, nameof(guid));
 
-                using HttpMessage message = CreateBatchDeleteRequest(guid, context);
+                using HttpMessage message = this.CreateBatchDeleteRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -498,7 +498,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(guid, nameof(guid));
 
-                using HttpMessage message = CreateBatchDeleteRequest(guid, context);
+                using HttpMessage message = this.CreateBatchDeleteRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -520,8 +520,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(guid, nameof(guid));
 
-            Response result = BatchDelete(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = this.BatchDelete(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -536,8 +536,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(guid, nameof(guid));
 
-            Response result = await BatchDeleteAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await this.BatchDeleteAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -561,7 +561,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddClassificationRequest(content, context);
+                using HttpMessage message = this.CreateAddClassificationRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -592,7 +592,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddClassificationRequest(content, context);
+                using HttpMessage message = this.CreateAddClassificationRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -611,7 +611,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return AddClassification(body, cancellationToken.ToRequestContext());
+            return this.AddClassification(body, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Associate a classification to multiple entities in bulk. </summary>
@@ -623,7 +623,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return await AddClassificationAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AddClassificationAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -650,7 +650,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetEntityRequest(guid, minExtInfo, ignoreRelationships, context);
+                using HttpMessage message = this.CreateGetEntityRequest(guid, minExtInfo, ignoreRelationships, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -684,7 +684,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetEntityRequest(guid, minExtInfo, ignoreRelationships, context);
+                using HttpMessage message = this.CreateGetEntityRequest(guid, minExtInfo, ignoreRelationships, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -706,8 +706,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetEntity(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntityWithExtInfo)result, result);
+            Response result = this.GetEntity(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasEntityWithExtInfo)result), result);
         }
 
         /// <summary> Get complete definition of an entity given its GUID. </summary>
@@ -722,8 +722,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetEntityAsync(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntityWithExtInfo)result, result);
+            Response result = await this.GetEntityAsync(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasEntityWithExtInfo)result), result);
         }
 
         /// <summary>
@@ -756,7 +756,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateAttributeByIdRequest(guid, name, content, context);
+                using HttpMessage message = this.CreateUpdateAttributeByIdRequest(guid, name, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -796,7 +796,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateAttributeByIdRequest(guid, name, content, context);
+                using HttpMessage message = this.CreateUpdateAttributeByIdRequest(guid, name, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -826,8 +826,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateAttributeById(guid, name, RequestContent.Create(body), cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = this.UpdateAttributeById(guid, name, RequestContent.Create(body), cancellationToken.ToRequestContext());
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -850,8 +850,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateAttributeByIdAsync(guid, name, RequestContent.Create(body), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await this.UpdateAttributeByIdAsync(guid, name, RequestContent.Create(body), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -876,7 +876,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateDeleteRequest(guid, context);
+                using HttpMessage message = this.CreateDeleteRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -908,7 +908,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateDeleteRequest(guid, context);
+                using HttpMessage message = this.CreateDeleteRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -928,8 +928,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = Delete(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = this.Delete(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary> Delete an entity identified by its GUID. </summary>
@@ -942,8 +942,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await DeleteAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await this.DeleteAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -970,7 +970,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-                using HttpMessage message = CreateGetClassificationRequest(guid, classificationName, context);
+                using HttpMessage message = this.CreateGetClassificationRequest(guid, classificationName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1004,7 +1004,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-                using HttpMessage message = CreateGetClassificationRequest(guid, classificationName, context);
+                using HttpMessage message = this.CreateGetClassificationRequest(guid, classificationName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1026,8 +1026,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-            Response result = GetClassification(guid, classificationName, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasClassification)result, result);
+            Response result = this.GetClassification(guid, classificationName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasClassification)result), result);
         }
 
         /// <summary> Get classification for a given entity represented by a GUID. </summary>
@@ -1042,8 +1042,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-            Response result = await GetClassificationAsync(guid, classificationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasClassification)result, result);
+            Response result = await this.GetClassificationAsync(guid, classificationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasClassification)result), result);
         }
 
         /// <summary>
@@ -1070,7 +1070,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-                using HttpMessage message = CreateRemoveClassificationRequest(guid, classificationName, context);
+                using HttpMessage message = this.CreateRemoveClassificationRequest(guid, classificationName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1104,7 +1104,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-                using HttpMessage message = CreateRemoveClassificationRequest(guid, classificationName, context);
+                using HttpMessage message = this.CreateRemoveClassificationRequest(guid, classificationName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1126,7 +1126,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-            return RemoveClassification(guid, classificationName, cancellationToken.ToRequestContext());
+            return this.RemoveClassification(guid, classificationName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a given classification from an existing entity represented by a GUID. </summary>
@@ -1141,7 +1141,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-            return await RemoveClassificationAsync(guid, classificationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RemoveClassificationAsync(guid, classificationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1166,7 +1166,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetClassificationsRequest(guid, context);
+                using HttpMessage message = this.CreateGetClassificationsRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1198,7 +1198,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetClassificationsRequest(guid, context);
+                using HttpMessage message = this.CreateGetClassificationsRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1218,8 +1218,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetClassifications(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasClassifications)result, result);
+            Response result = this.GetClassifications(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasClassifications)result), result);
         }
 
         /// <summary> List classifications for a given entity represented by a GUID. </summary>
@@ -1232,8 +1232,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetClassificationsAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasClassifications)result, result);
+            Response result = await this.GetClassificationsAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasClassifications)result), result);
         }
 
         /// <summary>
@@ -1260,7 +1260,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddClassificationsRequest(guid, content, context);
+                using HttpMessage message = this.CreateAddClassificationsRequest(guid, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1294,7 +1294,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddClassificationsRequest(guid, content, context);
+                using HttpMessage message = this.CreateAddClassificationsRequest(guid, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1317,7 +1317,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return AddClassifications(guid, content, cancellationToken.ToRequestContext());
+            return this.AddClassifications(guid, content, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Add classifications to an existing entity represented by a GUID. </summary>
@@ -1333,7 +1333,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await AddClassificationsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AddClassificationsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1360,7 +1360,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateClassificationsRequest(guid, content, context);
+                using HttpMessage message = this.CreateUpdateClassificationsRequest(guid, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1394,7 +1394,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateClassificationsRequest(guid, content, context);
+                using HttpMessage message = this.CreateUpdateClassificationsRequest(guid, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1417,7 +1417,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return UpdateClassifications(guid, content, cancellationToken.ToRequestContext());
+            return this.UpdateClassifications(guid, content, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Update classifications to an existing entity represented by a guid. </summary>
@@ -1433,7 +1433,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await UpdateClassificationsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.UpdateClassificationsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1474,7 +1474,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateGetByUniqueAttributeRequest(typeName, minExtInfo, ignoreRelationships, attribute, context);
+                using HttpMessage message = this.CreateGetByUniqueAttributeRequest(typeName, minExtInfo, ignoreRelationships, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1522,7 +1522,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateGetByUniqueAttributeRequest(typeName, minExtInfo, ignoreRelationships, attribute, context);
+                using HttpMessage message = this.CreateGetByUniqueAttributeRequest(typeName, minExtInfo, ignoreRelationships, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1560,8 +1560,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = GetByUniqueAttribute(typeName, minExtInfo, ignoreRelationships, attribute, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntityWithExtInfo)result, result);
+            Response result = this.GetByUniqueAttribute(typeName, minExtInfo, ignoreRelationships, attribute, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasEntityWithExtInfo)result), result);
         }
 
         /// <summary>
@@ -1592,8 +1592,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = await GetByUniqueAttributeAsync(typeName, minExtInfo, ignoreRelationships, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntityWithExtInfo)result, result);
+            Response result = await this.GetByUniqueAttributeAsync(typeName, minExtInfo, ignoreRelationships, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasEntityWithExtInfo)result), result);
         }
 
         /// <summary>
@@ -1636,7 +1636,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateUpdateByUniqueAttributeRequest(typeName, content, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1686,7 +1686,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateUpdateByUniqueAttributeRequest(typeName, content, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1726,8 +1726,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateByUniqueAttribute(typeName, body, attribute, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = this.UpdateByUniqueAttribute(typeName, body, attribute, cancellationToken.ToRequestContext());
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -1760,8 +1760,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateByUniqueAttributeAsync(typeName, body, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await this.UpdateByUniqueAttributeAsync(typeName, body, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -1800,7 +1800,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateDeleteByUniqueAttributeRequest(typeName, attribute, context);
+                using HttpMessage message = this.CreateDeleteByUniqueAttributeRequest(typeName, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1846,7 +1846,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateDeleteByUniqueAttributeRequest(typeName, attribute, context);
+                using HttpMessage message = this.CreateDeleteByUniqueAttributeRequest(typeName, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1882,8 +1882,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = DeleteByUniqueAttribute(typeName, attribute, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = this.DeleteByUniqueAttribute(typeName, attribute, cancellationToken.ToRequestContext());
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -1912,8 +1912,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = await DeleteByUniqueAttributeAsync(typeName, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await this.DeleteByUniqueAttributeAsync(typeName, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary>
@@ -1945,7 +1945,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-                using HttpMessage message = CreateRemoveClassificationByUniqueAttributeRequest(typeName, classificationName, attribute, context);
+                using HttpMessage message = this.CreateRemoveClassificationByUniqueAttributeRequest(typeName, classificationName, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1984,7 +1984,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-                using HttpMessage message = CreateRemoveClassificationByUniqueAttributeRequest(typeName, classificationName, attribute, context);
+                using HttpMessage message = this.CreateRemoveClassificationByUniqueAttributeRequest(typeName, classificationName, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2013,7 +2013,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-            return RemoveClassificationByUniqueAttribute(typeName, classificationName, attribute, cancellationToken.ToRequestContext());
+            return this.RemoveClassificationByUniqueAttribute(typeName, classificationName, attribute, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -2035,7 +2035,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
-            return await RemoveClassificationByUniqueAttributeAsync(typeName, classificationName, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RemoveClassificationByUniqueAttributeAsync(typeName, classificationName, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2066,7 +2066,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddClassificationsByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateAddClassificationsByUniqueAttributeRequest(typeName, content, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2104,7 +2104,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddClassificationsByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateAddClassificationsByUniqueAttributeRequest(typeName, content, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2131,7 +2131,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return AddClassificationsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
+            return this.AddClassificationsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Add classification to the entity identified by its type and unique attributes. </summary>
@@ -2151,7 +2151,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await AddClassificationsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AddClassificationsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2182,7 +2182,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateClassificationsUniqueByAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateUpdateClassificationsUniqueByAttributeRequest(typeName, content, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2220,7 +2220,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateClassificationsUniqueByAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateUpdateClassificationsUniqueByAttributeRequest(typeName, content, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2247,7 +2247,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return UpdateClassificationsUniqueByAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
+            return this.UpdateClassificationsUniqueByAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Update classification on an entity identified by its type and unique attributes. </summary>
@@ -2267,7 +2267,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await UpdateClassificationsUniqueByAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.UpdateClassificationsUniqueByAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2291,7 +2291,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchSetClassificationsRequest(content, context);
+                using HttpMessage message = this.CreateBatchSetClassificationsRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2322,7 +2322,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchSetClassificationsRequest(content, context);
+                using HttpMessage message = this.CreateBatchSetClassificationsRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2341,20 +2341,20 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = BatchSetClassifications(body, cancellationToken.ToRequestContext());
+            Response result = this.BatchSetClassifications(body, cancellationToken.ToRequestContext());
             List<string> value = new List<string>();
             BinaryData data = result.Content;
             Utf8JsonReader jsonReader = new Utf8JsonReader(data.ToMemory().Span);
             jsonReader.Read();
             while (jsonReader.Read())
             {
-                if (jsonReader.TokenType == JsonTokenType.EndArray)
+                if ((jsonReader.TokenType == JsonTokenType.EndArray))
                 {
                     break;
                 }
                 value.Add(jsonReader.GetString());
             }
-            return Response.FromValue((IReadOnlyList<string>)value, result);
+            return Response.FromValue(((IReadOnlyList<string>)value), result);
         }
 
         /// <summary> Set classifications on entities in bulk. </summary>
@@ -2366,20 +2366,20 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await BatchSetClassificationsAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.BatchSetClassificationsAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<string> value = new List<string>();
             BinaryData data = result.Content;
             Utf8JsonReader jsonReader = new Utf8JsonReader(data.ToMemory().Span);
             jsonReader.Read();
             while (jsonReader.Read())
             {
-                if (jsonReader.TokenType == JsonTokenType.EndArray)
+                if ((jsonReader.TokenType == JsonTokenType.EndArray))
                 {
                     break;
                 }
                 value.Add(jsonReader.GetString());
             }
-            return Response.FromValue((IReadOnlyList<string>)value, result);
+            return Response.FromValue(((IReadOnlyList<string>)value), result);
         }
 
         /// <summary>
@@ -2424,7 +2424,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateBatchGetByUniqueAttributesRequest(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, context);
+                using HttpMessage message = this.CreateBatchGetByUniqueAttributesRequest(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2476,7 +2476,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateBatchGetByUniqueAttributesRequest(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, context);
+                using HttpMessage message = this.CreateBatchGetByUniqueAttributesRequest(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2518,8 +2518,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = BatchGetByUniqueAttributes(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
+            Response result = this.BatchGetByUniqueAttributes(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasEntitiesWithExtInfo)result), result);
         }
 
         /// <summary>
@@ -2554,8 +2554,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = await BatchGetByUniqueAttributesAsync(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
+            Response result = await this.BatchGetByUniqueAttributesAsync(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasEntitiesWithExtInfo)result), result);
         }
 
         /// <summary>
@@ -2580,7 +2580,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetHeaderRequest(guid, context);
+                using HttpMessage message = this.CreateGetHeaderRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2612,7 +2612,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetHeaderRequest(guid, context);
+                using HttpMessage message = this.CreateGetHeaderRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2632,8 +2632,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetHeader(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntityHeader)result, result);
+            Response result = this.GetHeader(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasEntityHeader)result), result);
         }
 
         /// <summary> Get entity header given its GUID. </summary>
@@ -2646,8 +2646,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetHeaderAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntityHeader)result, result);
+            Response result = await this.GetHeaderAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasEntityHeader)result), result);
         }
 
         /// <summary>
@@ -2674,7 +2674,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRemoveBusinessMetadataRequest(guid, content, context);
+                using HttpMessage message = this.CreateRemoveBusinessMetadataRequest(guid, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2708,7 +2708,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRemoveBusinessMetadataRequest(guid, content, context);
+                using HttpMessage message = this.CreateRemoveBusinessMetadataRequest(guid, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2731,7 +2731,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            return RemoveBusinessMetadata(guid, content, cancellationToken.ToRequestContext());
+            return this.RemoveBusinessMetadata(guid, content, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Remove business metadata from an entity. </summary>
@@ -2747,7 +2747,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            return await RemoveBusinessMetadataAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RemoveBusinessMetadataAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2778,7 +2778,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddOrUpdateBusinessMetadataRequest(guid, content, overwrite, context);
+                using HttpMessage message = this.CreateAddOrUpdateBusinessMetadataRequest(guid, content, overwrite, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2816,7 +2816,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddOrUpdateBusinessMetadataRequest(guid, content, overwrite, context);
+                using HttpMessage message = this.CreateAddOrUpdateBusinessMetadataRequest(guid, content, overwrite, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2843,7 +2843,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            return AddOrUpdateBusinessMetadata(guid, content, overwrite, cancellationToken.ToRequestContext());
+            return this.AddOrUpdateBusinessMetadata(guid, content, overwrite, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Add business metadata to an entity. </summary>
@@ -2863,7 +2863,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            return await AddOrUpdateBusinessMetadataAsync(guid, content, overwrite, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AddOrUpdateBusinessMetadataAsync(guid, content, overwrite, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2892,7 +2892,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRemoveBusinessMetadataAttributesRequest(businessMetadataName, guid, content, context);
+                using HttpMessage message = this.CreateRemoveBusinessMetadataAttributesRequest(businessMetadataName, guid, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2928,7 +2928,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRemoveBusinessMetadataAttributesRequest(businessMetadataName, guid, content, context);
+                using HttpMessage message = this.CreateRemoveBusinessMetadataAttributesRequest(businessMetadataName, guid, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2953,7 +2953,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            return RemoveBusinessMetadataAttributes(businessMetadataName, guid, content, cancellationToken.ToRequestContext());
+            return this.RemoveBusinessMetadataAttributes(businessMetadataName, guid, content, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete business metadata attributes from an entity. </summary>
@@ -2971,7 +2971,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            return await RemoveBusinessMetadataAttributesAsync(businessMetadataName, guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RemoveBusinessMetadataAttributesAsync(businessMetadataName, guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3000,7 +3000,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddOrUpdateBusinessMetadataAttributesRequest(businessMetadataName, guid, content, context);
+                using HttpMessage message = this.CreateAddOrUpdateBusinessMetadataAttributesRequest(businessMetadataName, guid, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3036,7 +3036,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddOrUpdateBusinessMetadataAttributesRequest(businessMetadataName, guid, content, context);
+                using HttpMessage message = this.CreateAddOrUpdateBusinessMetadataAttributesRequest(businessMetadataName, guid, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3061,7 +3061,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            return AddOrUpdateBusinessMetadataAttributes(businessMetadataName, guid, content, cancellationToken.ToRequestContext());
+            return this.AddOrUpdateBusinessMetadataAttributes(businessMetadataName, guid, content, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Add or update business metadata attributes. </summary>
@@ -3079,7 +3079,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            return await AddOrUpdateBusinessMetadataAttributesAsync(businessMetadataName, guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AddOrUpdateBusinessMetadataAttributesAsync(businessMetadataName, guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3099,7 +3099,7 @@ namespace Azure.Analytics.Purview.DataMap
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBusinessMetadataTemplateRequest(context);
+                using HttpMessage message = this.CreateGetBusinessMetadataTemplateRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3126,7 +3126,7 @@ namespace Azure.Analytics.Purview.DataMap
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBusinessMetadataTemplateRequest(context);
+                using HttpMessage message = this.CreateGetBusinessMetadataTemplateRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3141,7 +3141,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<BinaryData> GetBusinessMetadataTemplate(CancellationToken cancellationToken = default)
         {
-            Response result = GetBusinessMetadataTemplate(cancellationToken.ToRequestContext());
+            Response result = this.GetBusinessMetadataTemplate(cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
@@ -3150,7 +3150,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<BinaryData>> GetBusinessMetadataTemplateAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetBusinessMetadataTemplateAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetBusinessMetadataTemplateAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
 
@@ -3178,7 +3178,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateImportBusinessMetadataRequest(content, contentType, context);
+                using HttpMessage message = this.CreateImportBusinessMetadataRequest(content, contentType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3212,7 +3212,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateImportBusinessMetadataRequest(content, contentType, context);
+                using HttpMessage message = this.CreateImportBusinessMetadataRequest(content, contentType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3227,15 +3227,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual Response<BulkImportResult> ImportBusinessMetadata(BusinessMetadataOptions body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(body, nameof(body));
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Response result = ImportBusinessMetadata(requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return Response.FromValue((BulkImportResult)result, result);
+            Response result = this.ImportBusinessMetadata(requestContent, content.MediaType, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BulkImportResult)result), result);
         }
 
         /// <summary> Upload the file for creating Business Metadata in BULK. </summary>
@@ -3243,15 +3243,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public virtual async Task<Response<BulkImportResult>> ImportBusinessMetadataAsync(BusinessMetadataOptions body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(body, nameof(body));
 
             using MultiPartFormContent content = body.ToMultipartFormContent();
             using RequestContent requestContent = RequestContent.Create(content);
-            Response result = await ImportBusinessMetadataAsync(requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BulkImportResult)result, result);
+            Response result = await this.ImportBusinessMetadataAsync(requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BulkImportResult)result), result);
         }
 
         /// <summary>
@@ -3277,7 +3277,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateRemoveLabelsRequest(guid, content, context);
+                using HttpMessage message = this.CreateRemoveLabelsRequest(guid, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3310,7 +3310,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateRemoveLabelsRequest(guid, content, context);
+                using HttpMessage message = this.CreateRemoveLabelsRequest(guid, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3332,7 +3332,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return RemoveLabels(guid, content, cancellationToken.ToRequestContext());
+            return this.RemoveLabels(guid, content, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete given labels to a given entity. </summary>
@@ -3347,7 +3347,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await RemoveLabelsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RemoveLabelsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3373,7 +3373,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateSetLabelsRequest(guid, content, context);
+                using HttpMessage message = this.CreateSetLabelsRequest(guid, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3406,7 +3406,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateSetLabelsRequest(guid, content, context);
+                using HttpMessage message = this.CreateSetLabelsRequest(guid, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3428,7 +3428,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return SetLabels(guid, content, cancellationToken.ToRequestContext());
+            return this.SetLabels(guid, content, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Set labels to a given entity. </summary>
@@ -3443,7 +3443,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await SetLabelsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetLabelsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3469,7 +3469,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateAddLabelRequest(guid, content, context);
+                using HttpMessage message = this.CreateAddLabelRequest(guid, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3502,7 +3502,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateAddLabelRequest(guid, content, context);
+                using HttpMessage message = this.CreateAddLabelRequest(guid, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3524,7 +3524,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return AddLabel(guid, content, cancellationToken.ToRequestContext());
+            return this.AddLabel(guid, content, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Add given labels to a given entity. </summary>
@@ -3539,7 +3539,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await AddLabelAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AddLabelAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3579,7 +3579,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateRemoveLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateRemoveLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3626,7 +3626,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateRemoveLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateRemoveLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3664,7 +3664,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return RemoveLabelsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
+            return this.RemoveLabelsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -3695,7 +3695,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await RemoveLabelsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RemoveLabelsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3735,7 +3735,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateSetLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateSetLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3782,7 +3782,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateSetLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateSetLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3820,7 +3820,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return SetLabelsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
+            return this.SetLabelsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -3851,7 +3851,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await SetLabelsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetLabelsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3891,7 +3891,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateAddLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateAddLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3938,7 +3938,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateAddLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = this.CreateAddLabelsByUniqueAttributeRequest(typeName, content, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3976,7 +3976,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return AddLabelsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
+            return this.AddLabelsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -4007,7 +4007,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await AddLabelsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AddLabelsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -4034,7 +4034,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateMoveEntitiesToCollectionRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateMoveEntitiesToCollectionRequest(collectionId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4068,7 +4068,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateMoveEntitiesToCollectionRequest(collectionId, content, context);
+                using HttpMessage message = this.CreateMoveEntitiesToCollectionRequest(collectionId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4090,8 +4090,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = MoveEntitiesToCollection(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = this.MoveEntitiesToCollection(collectionId, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
 
         /// <summary> Move existing entities to the target collection. </summary>
@@ -4106,8 +4106,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await MoveEntitiesToCollectionAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await this.MoveEntitiesToCollectionAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((EntityMutationResult)result), result);
         }
     }
 }

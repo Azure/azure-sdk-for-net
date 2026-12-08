@@ -56,7 +56,7 @@ namespace Azure.AI.Language.Conversations
             options ??= new ConversationsClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -88,8 +88,8 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary> Initializes a new instance of ConversationAnalysisClient from a <see cref="ConversationAnalysisClientSettings"/>. </summary>
         /// <param name="settings"> The settings for ConversationAnalysisClient. </param>
-        [Experimental("SCME0002")]
-        public ConversationAnalysisClient(ConversationAnalysisClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public ConversationAnalysisClient(ConversationAnalysisClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? ((HttpPipelinePolicy)new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader)) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -120,7 +120,7 @@ namespace Azure.AI.Language.Conversations
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeConversationRequest(content, context);
+                using HttpMessage message = this.CreateAnalyzeConversationRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -151,7 +151,7 @@ namespace Azure.AI.Language.Conversations
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeConversationRequest(content, context);
+                using HttpMessage message = this.CreateAnalyzeConversationRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -170,8 +170,8 @@ namespace Azure.AI.Language.Conversations
         {
             Argument.AssertNotNull(analyzeConversationInput, nameof(analyzeConversationInput));
 
-            Response result = AnalyzeConversation(analyzeConversationInput, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeConversationActionResult)result, result);
+            Response result = this.AnalyzeConversation(analyzeConversationInput, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AnalyzeConversationActionResult)result), result);
         }
 
         /// <summary> Analyzes the input conversation utterance. </summary>
@@ -183,8 +183,8 @@ namespace Azure.AI.Language.Conversations
         {
             Argument.AssertNotNull(analyzeConversationInput, nameof(analyzeConversationInput));
 
-            Response result = await AnalyzeConversationAsync(analyzeConversationInput, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeConversationActionResult)result, result);
+            Response result = await this.AnalyzeConversationAsync(analyzeConversationInput, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AnalyzeConversationActionResult)result), result);
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.AI.Language.Conversations
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAnalyzeConversationJobStatusRequest(jobId, showStats, context);
+                using HttpMessage message = this.CreateGetAnalyzeConversationJobStatusRequest(jobId, showStats, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -235,7 +235,7 @@ namespace Azure.AI.Language.Conversations
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAnalyzeConversationJobStatusRequest(jobId, showStats, context);
+                using HttpMessage message = this.CreateGetAnalyzeConversationJobStatusRequest(jobId, showStats, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -252,8 +252,8 @@ namespace Azure.AI.Language.Conversations
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<AnalyzeConversationOperationState> GetAnalyzeConversationJobStatus(Guid jobId, bool? showStatistics = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetAnalyzeConversationJobStatus(jobId, showStatistics, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeConversationOperationState)result, result);
+            Response result = this.GetAnalyzeConversationJobStatus(jobId, showStatistics, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AnalyzeConversationOperationState)result), result);
         }
 
         /// <summary> Get the status of an analysis job. A job can consist of one or more tasks. After all tasks succeed, the job transitions to the succeeded state and results are available for each task. </summary>
@@ -263,8 +263,8 @@ namespace Azure.AI.Language.Conversations
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<AnalyzeConversationOperationState>> GetAnalyzeConversationJobStatusAsync(Guid jobId, bool? showStatistics = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetAnalyzeConversationJobStatusAsync(jobId, showStatistics, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeConversationOperationState)result, result);
+            Response result = await this.GetAnalyzeConversationJobStatusAsync(jobId, showStatistics, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AnalyzeConversationOperationState)result), result);
         }
 
         /// <summary> Analyzes the input conversation utterance. </summary>
@@ -281,7 +281,7 @@ namespace Azure.AI.Language.Conversations
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeConversationSubmitOperationRequest(content, context);
+                using HttpMessage message = this.CreateAnalyzeConversationSubmitOperationRequest(content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAnalysisClient.AnalyzeConversationSubmitOperation", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -305,7 +305,7 @@ namespace Azure.AI.Language.Conversations
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeConversationSubmitOperationRequest(content, context);
+                using HttpMessage message = this.CreateAnalyzeConversationSubmitOperationRequest(content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAnalysisClient.AnalyzeConversationSubmitOperation", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -324,7 +324,7 @@ namespace Azure.AI.Language.Conversations
         {
             Argument.AssertNotNull(analyzeConversationOperationInput, nameof(analyzeConversationOperationInput));
 
-            return AnalyzeConversationSubmitOperation(waitUntil, analyzeConversationOperationInput, cancellationToken.ToRequestContext());
+            return this.AnalyzeConversationSubmitOperation(waitUntil, analyzeConversationOperationInput, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Analyzes the input conversation utterance. </summary>
@@ -336,7 +336,7 @@ namespace Azure.AI.Language.Conversations
         {
             Argument.AssertNotNull(analyzeConversationOperationInput, nameof(analyzeConversationOperationInput));
 
-            return await AnalyzeConversationSubmitOperationAsync(waitUntil, analyzeConversationOperationInput, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AnalyzeConversationSubmitOperationAsync(waitUntil, analyzeConversationOperationInput, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Cancel a long-running job for text analysis of conversations. </summary>
@@ -350,7 +350,7 @@ namespace Azure.AI.Language.Conversations
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCancelAnalyzeConversationsRequest(jobId, context);
+                using HttpMessage message = this.CreateCancelAnalyzeConversationsRequest(jobId, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAnalysisClient.CancelAnalyzeConversations", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -371,7 +371,7 @@ namespace Azure.AI.Language.Conversations
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCancelAnalyzeConversationsRequest(jobId, context);
+                using HttpMessage message = this.CreateCancelAnalyzeConversationsRequest(jobId, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAnalysisClient.CancelAnalyzeConversations", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -387,7 +387,7 @@ namespace Azure.AI.Language.Conversations
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         public virtual Operation CancelAnalyzeConversations(WaitUntil waitUntil, Guid jobId, CancellationToken cancellationToken = default)
         {
-            return CancelAnalyzeConversations(waitUntil, jobId, cancellationToken.ToRequestContext());
+            return this.CancelAnalyzeConversations(waitUntil, jobId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Cancel a long-running job for text analysis of conversations. </summary>
@@ -396,7 +396,7 @@ namespace Azure.AI.Language.Conversations
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         public virtual async Task<Operation> CancelAnalyzeConversationsAsync(WaitUntil waitUntil, Guid jobId, CancellationToken cancellationToken = default)
         {
-            return await CancelAnalyzeConversationsAsync(waitUntil, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CancelAnalyzeConversationsAsync(waitUntil, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

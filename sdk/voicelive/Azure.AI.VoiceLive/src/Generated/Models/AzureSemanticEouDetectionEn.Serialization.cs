@@ -19,13 +19,13 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EouDetection PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureSemanticEouDetectionEn>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureSemanticEouDetectionEn>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAzureSemanticEouDetectionEn(document.RootElement, options);
+                        return AzureSemanticEouDetectionEn.DeserializeAzureSemanticEouDetectionEn(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AzureSemanticEouDetectionEn)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureSemanticEouDetectionEn>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureSemanticEouDetectionEn>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AzureSemanticEouDetectionEn>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AzureSemanticEouDetectionEn>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AzureSemanticEouDetectionEn IPersistableModel<AzureSemanticEouDetectionEn>.Create(BinaryData data, ModelReaderWriterOptions options) => (AzureSemanticEouDetectionEn)PersistableModelCreateCore(data, options);
+        AzureSemanticEouDetectionEn IPersistableModel<AzureSemanticEouDetectionEn>.Create(BinaryData data, ModelReaderWriterOptions options) => ((AzureSemanticEouDetectionEn)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AzureSemanticEouDetectionEn>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.VoiceLive
         void IJsonModel<AzureSemanticEouDetectionEn>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureSemanticEouDetectionEn>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureSemanticEouDetectionEn>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AzureSemanticEouDetectionEn)} does not support writing '{format}' format.");
             }
@@ -88,26 +88,26 @@ namespace Azure.AI.VoiceLive
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AzureSemanticEouDetectionEn IJsonModel<AzureSemanticEouDetectionEn>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (AzureSemanticEouDetectionEn)JsonModelCreateCore(ref reader, options);
+        AzureSemanticEouDetectionEn IJsonModel<AzureSemanticEouDetectionEn>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((AzureSemanticEouDetectionEn)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EouDetection JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureSemanticEouDetectionEn>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureSemanticEouDetectionEn>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AzureSemanticEouDetectionEn)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAzureSemanticEouDetectionEn(document.RootElement, options);
+            return AzureSemanticEouDetectionEn.DeserializeAzureSemanticEouDetectionEn(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AzureSemanticEouDetectionEn DeserializeAzureSemanticEouDetectionEn(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -124,7 +124,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("threshold_level"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -133,14 +133,14 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("timeout_ms"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     timeoutMs = prop.Value.GetSingle();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

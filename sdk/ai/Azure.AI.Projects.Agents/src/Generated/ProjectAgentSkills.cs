@@ -62,7 +62,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetSkillRequest(name, options);
+                using PipelineMessage message = this.CreateGetSkillRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -94,7 +94,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetSkillRequest(name, options);
+                using PipelineMessage message = this.CreateGetSkillRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -114,8 +114,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = GetSkill(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentsSkill)result, result.GetRawResponse());
+            ClientResult result = this.GetSkill(name, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AgentsSkill)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified skill and its current configuration. </summary>
@@ -128,8 +128,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = await GetSkillAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentsSkill)result, result.GetRawResponse());
+            ClientResult result = await this.GetSkillAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AgentsSkill)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -156,7 +156,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateDefaultVersionRequest(name, content, options);
+                using PipelineMessage message = this.CreateUpdateDefaultVersionRequest(name, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -190,7 +190,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateDefaultVersionRequest(name, content, options);
+                using PipelineMessage message = this.CreateUpdateDefaultVersionRequest(name, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -213,8 +213,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(defaultVersion, nameof(defaultVersion));
 
             UpdateSkillContent spreadModel = new UpdateSkillContent(defaultVersion, default);
-            ClientResult result = UpdateDefaultVersion(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentsSkill)result, result.GetRawResponse());
+            ClientResult result = this.UpdateDefaultVersion(name, spreadModel, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AgentsSkill)result), result.GetRawResponse());
         }
 
         /// <summary> Modifies the specified skill's configuration. </summary>
@@ -230,8 +230,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(defaultVersion, nameof(defaultVersion));
 
             UpdateSkillContent spreadModel = new UpdateSkillContent(defaultVersion, default);
-            ClientResult result = await UpdateDefaultVersionAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentsSkill)result, result.GetRawResponse());
+            ClientResult result = await this.UpdateDefaultVersionAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AgentsSkill)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -256,7 +256,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateDeleteSkillRequest(name, options);
+                using PipelineMessage message = this.CreateDeleteSkillRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -288,7 +288,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateDeleteSkillRequest(name, options);
+                using PipelineMessage message = this.CreateDeleteSkillRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -308,8 +308,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = DeleteSkill(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((SkillDeletionResult)result, result.GetRawResponse());
+            ClientResult result = this.DeleteSkill(name, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((SkillDeletionResult)result), result.GetRawResponse());
         }
 
         /// <summary> Removes the specified skill and its associated versions. </summary>
@@ -322,8 +322,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = await DeleteSkillAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((SkillDeletionResult)result, result.GetRawResponse());
+            ClientResult result = await this.DeleteSkillAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((SkillDeletionResult)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -350,7 +350,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateSkillVersionRequest(name, content, options);
+                using PipelineMessage message = this.CreateCreateSkillVersionRequest(name, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -384,7 +384,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateSkillVersionRequest(name, content, options);
+                using PipelineMessage message = this.CreateCreateSkillVersionRequest(name, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -407,8 +407,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             CreateSkillVersionRequest spreadModel = new CreateSkillVersionRequest(inlineContent, isDefault, default);
-            ClientResult result = CreateSkillVersion(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((SkillVersion)result, result.GetRawResponse());
+            ClientResult result = this.CreateSkillVersion(name, spreadModel, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((SkillVersion)result), result.GetRawResponse());
         }
 
         /// <summary> Creates a new version of a skill. If the skill does not exist, it will be created. </summary>
@@ -424,8 +424,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             CreateSkillVersionRequest spreadModel = new CreateSkillVersionRequest(inlineContent, isDefault, default);
-            ClientResult result = await CreateSkillVersionAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((SkillVersion)result, result.GetRawResponse());
+            ClientResult result = await this.CreateSkillVersionAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((SkillVersion)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -454,7 +454,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using PipelineMessage message = CreateCreateSkillVersionFromFilesRequest(name, content, contentType, options);
+                using PipelineMessage message = this.CreateCreateSkillVersionFromFilesRequest(name, content, contentType, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -490,7 +490,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using PipelineMessage message = CreateCreateSkillVersionFromFilesRequest(name, content, contentType, options);
+                using PipelineMessage message = this.CreateCreateSkillVersionFromFilesRequest(name, content, contentType, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -712,7 +712,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetSkillVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetSkillVersionRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -746,7 +746,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetSkillVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetSkillVersionRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -768,8 +768,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = GetSkillVersion(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((SkillVersion)result, result.GetRawResponse());
+            ClientResult result = this.GetSkillVersion(name, version, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((SkillVersion)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified version of a skill by name and version identifier. </summary>
@@ -784,8 +784,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = await GetSkillVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((SkillVersion)result, result.GetRawResponse());
+            ClientResult result = await this.GetSkillVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((SkillVersion)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -810,7 +810,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetSkillContentRequest(name, options);
+                using PipelineMessage message = this.CreateGetSkillContentRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -842,7 +842,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetSkillContentRequest(name, options);
+                using PipelineMessage message = this.CreateGetSkillContentRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -862,7 +862,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = GetSkillContent(name, cancellationToken.ToRequestOptions());
+            ClientResult result = this.GetSkillContent(name, cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -876,7 +876,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = await GetSkillContentAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await this.GetSkillContentAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -904,7 +904,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetSkillVersionContentRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetSkillVersionContentRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -938,7 +938,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetSkillVersionContentRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetSkillVersionContentRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -960,7 +960,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = GetSkillVersionContent(name, version, cancellationToken.ToRequestOptions());
+            ClientResult result = this.GetSkillVersionContent(name, version, cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -976,7 +976,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = await GetSkillVersionContentAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await this.GetSkillVersionContentAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -1004,7 +1004,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateDeleteSkillVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateDeleteSkillVersionRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -1038,7 +1038,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateDeleteSkillVersionRequest(name, version, options);
+                using PipelineMessage message = this.CreateDeleteSkillVersionRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -1060,8 +1060,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = DeleteSkillVersion(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((SkillVersionDeletionResult)result, result.GetRawResponse());
+            ClientResult result = this.DeleteSkillVersion(name, version, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((SkillVersionDeletionResult)result), result.GetRawResponse());
         }
 
         /// <summary> Removes the specified version of a skill. </summary>
@@ -1076,8 +1076,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = await DeleteSkillVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((SkillVersionDeletionResult)result, result.GetRawResponse());
+            ClientResult result = await this.DeleteSkillVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((SkillVersionDeletionResult)result), result.GetRawResponse());
         }
     }
 }

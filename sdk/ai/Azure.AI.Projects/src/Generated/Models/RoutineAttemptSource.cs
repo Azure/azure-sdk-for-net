@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> Known source paths that can produce a routine run. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct RoutineAttemptSource : IEquatable<RoutineAttemptSource>
     {
         private readonly string _value;
@@ -65,18 +65,18 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="RoutineAttemptSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RoutineAttemptSource?(string value) => value == null ? (RoutineAttemptSource?)null : new RoutineAttemptSource(value);
+        public static implicit operator RoutineAttemptSource?(string value) => (value == null) ? ((RoutineAttemptSource?)null) : new RoutineAttemptSource(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is RoutineAttemptSource other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is RoutineAttemptSource other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(RoutineAttemptSource other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

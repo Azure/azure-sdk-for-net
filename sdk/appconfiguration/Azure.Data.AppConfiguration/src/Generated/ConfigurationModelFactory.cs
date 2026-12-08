@@ -108,7 +108,7 @@ namespace Azure.Data.AppConfiguration
         /// <param name="tags"> The tags of the snapshot. </param>
         /// <param name="eTag"> A value representing the current state of the snapshot. </param>
         /// <returns> A new <see cref="AppConfiguration.ConfigurationSnapshot"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static ConfigurationSnapshot ConfigurationSnapshot(string name, ConfigurationSnapshotStatus? status, IEnumerable<ConfigurationSettingsFilter> filters, SnapshotComposition? snapshotComposition, DateTimeOffset? createdOn, DateTimeOffset? expiresOn, TimeSpan? retentionPeriod, long? sizeInBytes, long? itemCount, IDictionary<string, string> tags, ETag eTag)
         {
             return ConfigurationSnapshot(name: name, status: status, filters: filters, snapshotComposition: snapshotComposition, createdOn: createdOn, expiresOn: expiresOn, retentionPeriod: retentionPeriod, sizeInBytes: sizeInBytes, itemCount: itemCount, tags: tags, description: default, eTag: eTag);

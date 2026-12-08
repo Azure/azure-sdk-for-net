@@ -51,18 +51,18 @@ namespace Azure.Compute.Batch
 
         /// <summary> Converts a string to a <see cref="InboundEndpointProtocol"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator InboundEndpointProtocol?(string value) => value == null ? (InboundEndpointProtocol?)null : new InboundEndpointProtocol(value);
+        public static implicit operator InboundEndpointProtocol?(string value) => (value == null) ? ((InboundEndpointProtocol?)null) : new InboundEndpointProtocol(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is InboundEndpointProtocol other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is InboundEndpointProtocol other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(InboundEndpointProtocol other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

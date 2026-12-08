@@ -61,7 +61,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetRequest(context);
+                using HttpMessage message = this.CreateGetRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -89,7 +89,7 @@ namespace Azure.Security.Attestation
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetRequest(context);
+                using HttpMessage message = this.CreateGetRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -107,8 +107,8 @@ namespace Azure.Security.Attestation
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<AttestationOpenIdMetadata> Get(CancellationToken cancellationToken = default)
         {
-            Response result = Get(cancellationToken.ToRequestContext());
-            return Response.FromValue((AttestationOpenIdMetadata)result, result);
+            Response result = this.Get(cancellationToken.ToRequestContext());
+            return Response.FromValue(((AttestationOpenIdMetadata)result), result);
         }
 
         /// <summary>
@@ -119,8 +119,8 @@ namespace Azure.Security.Attestation
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<AttestationOpenIdMetadata>> GetAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AttestationOpenIdMetadata)result, result);
+            Response result = await this.GetAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AttestationOpenIdMetadata)result), result);
         }
     }
 }

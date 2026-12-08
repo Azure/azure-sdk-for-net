@@ -19,13 +19,13 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ContentFieldDefinition PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentFieldDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentFieldDefinition>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeContentFieldDefinition(document.RootElement, options);
+                        return ContentFieldDefinition.DeserializeContentFieldDefinition(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ContentFieldDefinition)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentFieldDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentFieldDefinition>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.AI.ContentUnderstanding
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ContentFieldDefinition>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ContentFieldDefinition>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ContentFieldDefinition IPersistableModel<ContentFieldDefinition>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ContentFieldDefinition IPersistableModel<ContentFieldDefinition>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ContentFieldDefinition>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.ContentUnderstanding
         void IJsonModel<ContentFieldDefinition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentFieldDefinition>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentFieldDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ContentFieldDefinition)} does not support writing '{format}' format.");
             }
@@ -91,7 +91,7 @@ namespace Azure.AI.ContentUnderstanding
             if (Optional.IsDefined(ItemDefinition))
             {
                 writer.WritePropertyName("items"u8);
-                writer.WriteObjectValue(ItemDefinition, options);
+                writer.WriteObjectValue<ContentFieldDefinition>(ItemDefinition, options);
             }
             if (Optional.IsCollectionDefined(Properties))
             {
@@ -100,7 +100,7 @@ namespace Azure.AI.ContentUnderstanding
                 foreach (var item in Properties)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<ContentFieldDefinition>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
@@ -110,7 +110,7 @@ namespace Azure.AI.ContentUnderstanding
                 writer.WriteStartArray();
                 foreach (string item in Examples)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -125,7 +125,7 @@ namespace Azure.AI.ContentUnderstanding
                 writer.WriteStartArray();
                 foreach (string item in Enum)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -141,7 +141,7 @@ namespace Azure.AI.ContentUnderstanding
                 foreach (var item in EnumDescriptions)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -160,7 +160,7 @@ namespace Azure.AI.ContentUnderstanding
                 writer.WritePropertyName("estimateSourceAndConfidence"u8);
                 writer.WriteBooleanValue(EstimateSourceAndConfidence.Value);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -179,26 +179,26 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ContentFieldDefinition IJsonModel<ContentFieldDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ContentFieldDefinition IJsonModel<ContentFieldDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ContentFieldDefinition JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentFieldDefinition>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentFieldDefinition>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ContentFieldDefinition)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeContentFieldDefinition(document.RootElement, options);
+            return ContentFieldDefinition.DeserializeContentFieldDefinition(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ContentFieldDefinition DeserializeContentFieldDefinition(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -217,7 +217,7 @@ namespace Azure.AI.ContentUnderstanding
             {
                 if (prop.NameEquals("method"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -226,7 +226,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("type"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -240,37 +240,37 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("items"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
-                    itemDefinition = DeserializeContentFieldDefinition(prop.Value, options);
+                    itemDefinition = ContentFieldDefinition.DeserializeContentFieldDefinition(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, ContentFieldDefinition> dictionary = new Dictionary<string, ContentFieldDefinition>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DeserializeContentFieldDefinition(prop0.Value, options));
+                        dictionary.Add(prop0.Name, ContentFieldDefinition.DeserializeContentFieldDefinition(prop0.Value, options));
                     }
                     properties = dictionary;
                     continue;
                 }
                 if (prop.NameEquals("examples"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -284,14 +284,14 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("enum"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -305,14 +305,14 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("enumDescriptions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -331,14 +331,14 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("estimateSourceAndConfidence"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     estimateSourceAndConfidence = prop.Value.GetBoolean();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -348,10 +348,10 @@ namespace Azure.AI.ContentUnderstanding
                 @type,
                 description,
                 itemDefinition,
-                properties ?? new ChangeTrackingDictionary<string, ContentFieldDefinition>(),
-                examples ?? new ChangeTrackingList<string>(),
-                @enum ?? new ChangeTrackingList<string>(),
-                enumDescriptions ?? new ChangeTrackingDictionary<string, string>(),
+                (properties ?? new ChangeTrackingDictionary<string, ContentFieldDefinition>()),
+                (examples ?? new ChangeTrackingList<string>()),
+                (@enum ?? new ChangeTrackingList<string>()),
+                (enumDescriptions ?? new ChangeTrackingDictionary<string, string>()),
                 @ref,
                 estimateSourceAndConfidence,
                 additionalBinaryDataProperties);

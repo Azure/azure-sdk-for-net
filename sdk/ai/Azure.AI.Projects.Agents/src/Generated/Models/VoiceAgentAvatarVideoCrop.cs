@@ -10,7 +10,7 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The rectangular crop applied to avatar video. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentAvatarVideoCrop
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

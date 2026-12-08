@@ -25,13 +25,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexerSkill PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomEntityLookupSkill>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomEntityLookupSkill>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCustomEntityLookupSkill(document.RootElement, options);
+                        return CustomEntityLookupSkill.DeserializeCustomEntityLookupSkill(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(CustomEntityLookupSkill)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomEntityLookupSkill>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomEntityLookupSkill>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CustomEntityLookupSkill>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CustomEntityLookupSkill>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CustomEntityLookupSkill IPersistableModel<CustomEntityLookupSkill>.Create(BinaryData data, ModelReaderWriterOptions options) => (CustomEntityLookupSkill)PersistableModelCreateCore(data, options);
+        CustomEntityLookupSkill IPersistableModel<CustomEntityLookupSkill>.Create(BinaryData data, ModelReaderWriterOptions options) => ((CustomEntityLookupSkill)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CustomEntityLookupSkill>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<CustomEntityLookupSkill>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,15 +74,15 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomEntityLookupSkill>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomEntityLookupSkill>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CustomEntityLookupSkill)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(DefaultLanguageCode, _defaultLanguageCodeIsDefined))
             {
-                if (DefaultLanguageCode != null)
+                if ((DefaultLanguageCode != null))
                 {
                     writer.WritePropertyName("defaultLanguageCode"u8);
                     writer.WriteStringValue(DefaultLanguageCode.Value.ToString());
@@ -99,13 +99,13 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsCollectionDefined(InlineEntitiesDefinition))
             {
-                if (InlineEntitiesDefinition != null)
+                if ((InlineEntitiesDefinition != null))
                 {
                     writer.WritePropertyName("inlineEntitiesDefinition"u8);
                     writer.WriteStartArray();
                     foreach (CustomEntity item in InlineEntitiesDefinition)
                     {
-                        writer.WriteObjectValue(item, options);
+                        writer.WriteObjectValue<CustomEntity>(item, options);
                     }
                     writer.WriteEndArray();
                 }
@@ -116,7 +116,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(GlobalDefaultCaseSensitive, _globalDefaultCaseSensitiveIsDefined))
             {
-                if (GlobalDefaultCaseSensitive != null)
+                if ((GlobalDefaultCaseSensitive != null))
                 {
                     writer.WritePropertyName("globalDefaultCaseSensitive"u8);
                     writer.WriteBooleanValue(GlobalDefaultCaseSensitive.Value);
@@ -128,7 +128,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(GlobalDefaultAccentSensitive, _globalDefaultAccentSensitiveIsDefined))
             {
-                if (GlobalDefaultAccentSensitive != null)
+                if ((GlobalDefaultAccentSensitive != null))
                 {
                     writer.WritePropertyName("globalDefaultAccentSensitive"u8);
                     writer.WriteBooleanValue(GlobalDefaultAccentSensitive.Value);
@@ -140,7 +140,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(GlobalDefaultFuzzyEditDistance, _globalDefaultFuzzyEditDistanceIsDefined))
             {
-                if (GlobalDefaultFuzzyEditDistance != null)
+                if ((GlobalDefaultFuzzyEditDistance != null))
                 {
                     writer.WritePropertyName("globalDefaultFuzzyEditDistance"u8);
                     writer.WriteNumberValue(GlobalDefaultFuzzyEditDistance.Value);
@@ -154,26 +154,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CustomEntityLookupSkill IJsonModel<CustomEntityLookupSkill>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (CustomEntityLookupSkill)JsonModelCreateCore(ref reader, options);
+        CustomEntityLookupSkill IJsonModel<CustomEntityLookupSkill>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((CustomEntityLookupSkill)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexerSkill JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomEntityLookupSkill>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomEntityLookupSkill>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CustomEntityLookupSkill)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCustomEntityLookupSkill(document.RootElement, options);
+            return CustomEntityLookupSkill.DeserializeCustomEntityLookupSkill(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static CustomEntityLookupSkill DeserializeCustomEntityLookupSkill(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -239,7 +239,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("defaultLanguageCode"u8))
                 {
                     defaultLanguageCodeIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         defaultLanguageCode = null;
                         continue;
@@ -249,7 +249,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("entitiesDefinitionUri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -258,7 +258,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("inlineEntitiesDefinition"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         inlineEntitiesDefinition = null;
                         continue;
@@ -274,7 +274,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("globalDefaultCaseSensitive"u8))
                 {
                     globalDefaultCaseSensitiveIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         globalDefaultCaseSensitive = null;
                         continue;
@@ -285,7 +285,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("globalDefaultAccentSensitive"u8))
                 {
                     globalDefaultAccentSensitiveIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         globalDefaultAccentSensitive = null;
                         continue;
@@ -296,7 +296,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("globalDefaultFuzzyEditDistance"u8))
                 {
                     globalDefaultFuzzyEditDistanceIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         globalDefaultFuzzyEditDistance = null;
                         continue;
@@ -304,7 +304,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     globalDefaultFuzzyEditDistance = prop.Value.GetInt32();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -314,8 +314,8 @@ namespace Azure.Search.Documents.Indexes.Models
                 name,
                 description,
                 context,
-                inputs ?? new ChangeTrackingList<InputFieldMappingEntry>(),
-                outputs ?? new ChangeTrackingList<OutputFieldMappingEntry>(),
+                (inputs ?? new ChangeTrackingList<InputFieldMappingEntry>()),
+                (outputs ?? new ChangeTrackingList<OutputFieldMappingEntry>()),
                 additionalBinaryDataProperties,
                 defaultLanguageCode,
                 entitiesDefinitionUri,

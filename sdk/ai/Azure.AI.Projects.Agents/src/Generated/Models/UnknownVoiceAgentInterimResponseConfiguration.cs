@@ -8,7 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class UnknownVoiceAgentInterimResponseConfiguration : VoiceAgentInterimResponseConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="UnknownVoiceAgentInterimResponseConfiguration"/>. </summary>
@@ -16,7 +16,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="triggers"> Conditions that may trigger one interim response. </param>
         /// <param name="latencyThreshold"> The latency threshold in milliseconds. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownVoiceAgentInterimResponseConfiguration(string @type, IList<VoiceAgentInterimResponseTrigger> triggers, TimeSpan? latencyThreshold, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type ?? "unknown", triggers, latencyThreshold, additionalBinaryDataProperties)
+        internal UnknownVoiceAgentInterimResponseConfiguration(string @type, IList<VoiceAgentInterimResponseTrigger> triggers, TimeSpan? latencyThreshold, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type ?? "unknown"), triggers, latencyThreshold, additionalBinaryDataProperties)
         {
         }
     }

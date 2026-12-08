@@ -25,13 +25,13 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RunContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RunContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeRunContent(document.RootElement, options);
+                        return RunContent.DeserializeRunContent(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(RunContent)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RunContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.AI.Discovery
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<RunContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RunContent>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RunContent IPersistableModel<RunContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        RunContent IPersistableModel<RunContent>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<RunContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -64,7 +64,7 @@ namespace Azure.AI.Discovery
         /// <param name="runContent"> The <see cref="RunContent"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(RunContent runContent)
         {
-            if (runContent == null)
+            if ((runContent == null))
             {
                 return null;
             }
@@ -76,7 +76,7 @@ namespace Azure.AI.Discovery
         void IJsonModel<RunContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -84,8 +84,8 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RunContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(RunContent)} does not support writing '{format}' format.");
             }
@@ -102,7 +102,7 @@ namespace Azure.AI.Discovery
                 writer.WriteStartArray();
                 foreach (InlineFile item in InlineFiles)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<InlineFile>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -112,7 +112,7 @@ namespace Azure.AI.Discovery
                 writer.WriteStartArray();
                 foreach (InputDataMount item in InputData)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<InputDataMount>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -122,7 +122,7 @@ namespace Azure.AI.Discovery
                 writer.WriteStartArray();
                 foreach (OutputDataMount item in OutputData)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<OutputDataMount>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -130,7 +130,7 @@ namespace Azure.AI.Discovery
             writer.WriteStartArray();
             foreach (ResourceIdentifier item in NodePoolIds)
             {
-                if (item == null)
+                if ((item == null))
                 {
                     writer.WriteNullValue();
                     continue;
@@ -141,7 +141,7 @@ namespace Azure.AI.Discovery
             if (Optional.IsDefined(InfraOverrides))
             {
                 writer.WritePropertyName("infraOverrides"u8);
-                writer.WriteObjectValue(InfraOverrides, options);
+                writer.WriteObjectValue<InfrastructureOverrides>(InfraOverrides, options);
             }
             if (Optional.IsCollectionDefined(EnvironmentVariables))
             {
@@ -149,11 +149,11 @@ namespace Azure.AI.Discovery
                 writer.WriteStartArray();
                 foreach (RunRequestEnvironmentVariable item in EnvironmentVariables)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<RunRequestEnvironmentVariable>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -172,26 +172,26 @@ namespace Azure.AI.Discovery
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RunContent IJsonModel<RunContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        RunContent IJsonModel<RunContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RunContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RunContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RunContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(RunContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeRunContent(document.RootElement, options);
+            return RunContent.DeserializeRunContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static RunContent DeserializeRunContent(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -218,7 +218,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("inlineFiles"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -232,7 +232,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("inputData"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -246,7 +246,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("outputData"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -263,7 +263,7 @@ namespace Azure.AI.Discovery
                     List<ResourceIdentifier> array = new List<ResourceIdentifier>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -277,7 +277,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("infraOverrides"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -286,7 +286,7 @@ namespace Azure.AI.Discovery
                 }
                 if (prop.NameEquals("environmentVariables"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -298,7 +298,7 @@ namespace Azure.AI.Discovery
                     environmentVariables = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -306,12 +306,12 @@ namespace Azure.AI.Discovery
             return new RunContent(
                 toolId,
                 command,
-                inlineFiles ?? new ChangeTrackingList<InlineFile>(),
-                inputData ?? new ChangeTrackingList<InputDataMount>(),
-                outputData ?? new ChangeTrackingList<OutputDataMount>(),
-                nodePoolIds ?? new ChangeTrackingList<ResourceIdentifier>(),
+                (inlineFiles ?? new ChangeTrackingList<InlineFile>()),
+                (inputData ?? new ChangeTrackingList<InputDataMount>()),
+                (outputData ?? new ChangeTrackingList<OutputDataMount>()),
+                (nodePoolIds ?? new ChangeTrackingList<ResourceIdentifier>()),
                 infraOverrides,
-                environmentVariables ?? new ChangeTrackingList<RunRequestEnvironmentVariable>(),
+                (environmentVariables ?? new ChangeTrackingList<RunRequestEnvironmentVariable>()),
                 additionalBinaryDataProperties);
         }
     }

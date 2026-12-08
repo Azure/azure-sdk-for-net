@@ -17,43 +17,43 @@ namespace Azure.Security.ConfidentialLedger
     {
         /// <summary> Initializes a new instance of ConfidentialLedgerClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal ConfidentialLedgerClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2026-02-23";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
             if (Uri.TryCreate(section["CertificateEndpoint"], UriKind.Absolute, out Uri certificateEndpoint))
             {
-                CertificateEndpoint = certificateEndpoint;
+                this.CertificateEndpoint = certificateEndpoint;
             }
             if (bool.TryParse(section["VerifyConnection"], out bool verifyConnection))
             {
-                VerifyConnection = verifyConnection;
+                this.VerifyConnection = verifyConnection;
             }
             if (bool.TryParse(section["UseLedgerGateway"], out bool useLedgerGateway))
             {
-                UseLedgerGateway = useLedgerGateway;
+                this.UseLedgerGateway = useLedgerGateway;
             }
             if (bool.TryParse(section["EnableArchivedCollectionFallback"], out bool enableArchivedCollectionFallback))
             {
-                EnableArchivedCollectionFallback = enableArchivedCollectionFallback;
+                this.EnableArchivedCollectionFallback = enableArchivedCollectionFallback;
             }
             if (Enum.TryParse(section["Failover"], out FailoverSelection failover))
             {
-                Failover = failover;
+                this.Failover = failover;
             }
             if (TimeSpan.TryParse(section["FailoverNetworkTimeout"], out TimeSpan failoverNetworkTimeout))
             {
-                FailoverNetworkTimeout = failoverNetworkTimeout;
+                this.FailoverNetworkTimeout = failoverNetworkTimeout;
             }
-            ConfigureLogging();
+            this.ConfigureLogging();
         }
 
         /// <summary> Configures logging for the client options. </summary>

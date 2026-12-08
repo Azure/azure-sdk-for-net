@@ -56,7 +56,7 @@ namespace Azure.Data.AI
             options ??= new InferenceClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -113,7 +113,7 @@ namespace Azure.Data.AI
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSemanticRerankRequest(content, context);
+                using HttpMessage message = this.CreateSemanticRerankRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -144,7 +144,7 @@ namespace Azure.Data.AI
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateSemanticRerankRequest(content, context);
+                using HttpMessage message = this.CreateSemanticRerankRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -163,8 +163,8 @@ namespace Azure.Data.AI
         {
             Argument.AssertNotNull(request, nameof(request));
 
-            Response result = SemanticRerank(request, cancellationToken.ToRequestContext());
-            return Response.FromValue((SemanticRerankingResult)result, result);
+            Response result = this.SemanticRerank(request, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SemanticRerankingResult)result), result);
         }
 
         /// <summary> Reranks documents by their relevance to a query. </summary>
@@ -176,8 +176,8 @@ namespace Azure.Data.AI
         {
             Argument.AssertNotNull(request, nameof(request));
 
-            Response result = await SemanticRerankAsync(request, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SemanticRerankingResult)result, result);
+            Response result = await this.SemanticRerankAsync(request, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SemanticRerankingResult)result), result);
         }
 
         /// <summary>
@@ -204,7 +204,7 @@ namespace Azure.Data.AI
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetEmbeddingsRequest(content, context);
+                using HttpMessage message = this.CreateGetEmbeddingsRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -238,7 +238,7 @@ namespace Azure.Data.AI
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetEmbeddingsRequest(content, context);
+                using HttpMessage message = this.CreateGetEmbeddingsRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -289,7 +289,7 @@ namespace Azure.Data.AI
             Argument.AssertNotNullOrEmpty(model, nameof(model));
 
             EmbedContent spreadModel = new EmbedContent(
-                inputs?.ToList() as IList<EmbeddingInput> ?? new ChangeTrackingList<EmbeddingInput>(),
+                (inputs?.ToList() as IList<EmbeddingInput> ?? new ChangeTrackingList<EmbeddingInput>()),
                 model,
                 vectorKind,
                 dimensions,
@@ -299,8 +299,8 @@ namespace Azure.Data.AI
                 encodingFormat,
                 delivery,
                 default);
-            Response result = GetEmbeddings(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((EmbeddingResult)result, result);
+            Response result = this.GetEmbeddings(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((EmbeddingResult)result), result);
         }
 
         /// <summary>
@@ -344,7 +344,7 @@ namespace Azure.Data.AI
             Argument.AssertNotNullOrEmpty(model, nameof(model));
 
             EmbedContent spreadModel = new EmbedContent(
-                inputs?.ToList() as IList<EmbeddingInput> ?? new ChangeTrackingList<EmbeddingInput>(),
+                (inputs?.ToList() as IList<EmbeddingInput> ?? new ChangeTrackingList<EmbeddingInput>()),
                 model,
                 vectorKind,
                 dimensions,
@@ -354,8 +354,8 @@ namespace Azure.Data.AI
                 encodingFormat,
                 delivery,
                 default);
-            Response result = await GetEmbeddingsAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EmbeddingResult)result, result);
+            Response result = await this.GetEmbeddingsAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((EmbeddingResult)result), result);
         }
     }
 }

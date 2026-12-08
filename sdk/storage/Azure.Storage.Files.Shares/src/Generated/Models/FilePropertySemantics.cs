@@ -52,18 +52,18 @@ namespace Azure.Storage.Files.Shares.Models
 
         /// <summary> Converts a string to a <see cref="FilePropertySemantics"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FilePropertySemantics?(string value) => value == null ? (FilePropertySemantics?)null : new FilePropertySemantics(value);
+        public static implicit operator FilePropertySemantics?(string value) => (value == null) ? ((FilePropertySemantics?)null) : new FilePropertySemantics(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is FilePropertySemantics other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is FilePropertySemantics other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(FilePropertySemantics other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

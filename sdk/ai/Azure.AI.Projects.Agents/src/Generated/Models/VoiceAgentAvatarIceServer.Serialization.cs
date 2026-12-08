@@ -21,13 +21,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual VoiceAgentAvatarIceServer PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAvatarIceServer>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAvatarIceServer>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeVoiceAgentAvatarIceServer(document.RootElement, options);
+                        return VoiceAgentAvatarIceServer.DeserializeVoiceAgentAvatarIceServer(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(VoiceAgentAvatarIceServer)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAvatarIceServer>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAvatarIceServer>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<VoiceAgentAvatarIceServer>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<VoiceAgentAvatarIceServer>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentAvatarIceServer IPersistableModel<VoiceAgentAvatarIceServer>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        VoiceAgentAvatarIceServer IPersistableModel<VoiceAgentAvatarIceServer>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<VoiceAgentAvatarIceServer>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,7 +62,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<VoiceAgentAvatarIceServer>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -70,8 +70,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAvatarIceServer>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAvatarIceServer>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentAvatarIceServer)} does not support writing '{format}' format.");
             }
@@ -79,7 +79,7 @@ namespace Azure.AI.Projects.Agents
             writer.WriteStartArray();
             foreach (Uri item in Urls)
             {
-                if (item == null)
+                if ((item == null))
                 {
                     writer.WriteNullValue();
                     continue;
@@ -89,7 +89,7 @@ namespace Azure.AI.Projects.Agents
             writer.WriteEndArray();
             if (Optional.IsDefined(Username, _usernameIsDefined))
             {
-                if (Username != null)
+                if ((Username != null))
                 {
                     writer.WritePropertyName("username"u8);
                     writer.WriteStringValue(Username);
@@ -101,7 +101,7 @@ namespace Azure.AI.Projects.Agents
             }
             if (Optional.IsDefined(Credential, _credentialIsDefined))
             {
-                if (Credential != null)
+                if ((Credential != null))
                 {
                     writer.WritePropertyName("credential"u8);
                     writer.WriteStringValue(Credential);
@@ -111,7 +111,7 @@ namespace Azure.AI.Projects.Agents
                     writer.WriteNull("credential"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -130,26 +130,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentAvatarIceServer IJsonModel<VoiceAgentAvatarIceServer>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        VoiceAgentAvatarIceServer IJsonModel<VoiceAgentAvatarIceServer>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual VoiceAgentAvatarIceServer JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAvatarIceServer>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAvatarIceServer>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentAvatarIceServer)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeVoiceAgentAvatarIceServer(document.RootElement, options);
+            return VoiceAgentAvatarIceServer.DeserializeVoiceAgentAvatarIceServer(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static VoiceAgentAvatarIceServer DeserializeVoiceAgentAvatarIceServer(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -166,7 +166,7 @@ namespace Azure.AI.Projects.Agents
                     List<Uri> array = new List<Uri>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -181,7 +181,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("username"u8))
                 {
                     usernameIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         username = null;
                         continue;
@@ -192,7 +192,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("credential"u8))
                 {
                     credentialIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         credential = null;
                         continue;
@@ -200,12 +200,12 @@ namespace Azure.AI.Projects.Agents
                     credential = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VoiceAgentAvatarIceServer(urls ?? new ChangeTrackingList<Uri>(), username, credential, additionalBinaryDataProperties)
+            return new VoiceAgentAvatarIceServer((urls ?? new ChangeTrackingList<Uri>()), username, credential, additionalBinaryDataProperties)
             {
                 _usernameIsDefined = usernameIsDefined,
                 _credentialIsDefined = credentialIsDefined

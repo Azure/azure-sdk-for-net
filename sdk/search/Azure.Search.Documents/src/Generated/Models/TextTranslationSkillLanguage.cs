@@ -402,18 +402,18 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a string to a <see cref="TextTranslationSkillLanguage"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TextTranslationSkillLanguage?(string value) => value == null ? (TextTranslationSkillLanguage?)null : new TextTranslationSkillLanguage(value);
+        public static implicit operator TextTranslationSkillLanguage?(string value) => (value == null) ? ((TextTranslationSkillLanguage?)null) : new TextTranslationSkillLanguage(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TextTranslationSkillLanguage other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TextTranslationSkillLanguage other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TextTranslationSkillLanguage other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

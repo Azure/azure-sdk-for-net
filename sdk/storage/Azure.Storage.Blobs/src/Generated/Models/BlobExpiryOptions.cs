@@ -57,18 +57,18 @@ namespace Azure.Storage.Blobs.Models
 
         /// <summary> Converts a string to a <see cref="BlobExpiryOptions"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BlobExpiryOptions?(string value) => value == null ? (BlobExpiryOptions?)null : new BlobExpiryOptions(value);
+        public static implicit operator BlobExpiryOptions?(string value) => (value == null) ? ((BlobExpiryOptions?)null) : new BlobExpiryOptions(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is BlobExpiryOptions other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is BlobExpiryOptions other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(BlobExpiryOptions other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

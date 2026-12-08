@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetRequest(name, options);
+                using PipelineMessage message = this.CreateGetRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -95,7 +95,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetRequest(name, options);
+                using PipelineMessage message = this.CreateGetRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -115,8 +115,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = Get(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((RedTeam)result, result.GetRawResponse());
+            ClientResult result = this.Get(name, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((Evaluation.RedTeam)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified redteam and its configuration. </summary>
@@ -129,8 +129,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = await GetAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((RedTeam)result, result.GetRawResponse());
+            ClientResult result = await this.GetAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((Evaluation.RedTeam)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -222,7 +222,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateRequest(content, options);
+                using PipelineMessage message = this.CreateCreateRequest(content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -253,7 +253,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateRequest(content, options);
+                using PipelineMessage message = this.CreateCreateRequest(content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -272,8 +272,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNull(redTeam, nameof(redTeam));
 
-            ClientResult result = Create(redTeam, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((RedTeam)result, result.GetRawResponse());
+            ClientResult result = this.Create(redTeam, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((Evaluation.RedTeam)result), result.GetRawResponse());
         }
 
         /// <summary> Submits a new redteam run for execution with the provided configuration. </summary>
@@ -285,8 +285,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNull(redTeam, nameof(redTeam));
 
-            ClientResult result = await CreateAsync(redTeam, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((RedTeam)result, result.GetRawResponse());
+            ClientResult result = await this.CreateAsync(redTeam, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((Evaluation.RedTeam)result), result.GetRawResponse());
         }
     }
 }

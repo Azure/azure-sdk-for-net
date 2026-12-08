@@ -57,18 +57,18 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <summary> Converts a string to a <see cref="DocumentContentFormat"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DocumentContentFormat?(string value) => value == null ? (DocumentContentFormat?)null : new DocumentContentFormat(value);
+        public static implicit operator DocumentContentFormat?(string value) => (value == null) ? ((DocumentContentFormat?)null) : new DocumentContentFormat(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DocumentContentFormat other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is DocumentContentFormat other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(DocumentContentFormat other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

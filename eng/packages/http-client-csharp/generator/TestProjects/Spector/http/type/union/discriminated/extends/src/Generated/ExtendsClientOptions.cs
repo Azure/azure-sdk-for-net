@@ -15,7 +15,7 @@ namespace _Type.Union.Discriminated.Extends
     {
         public ExtendsClientOptions() => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal ExtendsClientOptions(IConfigurationSection section) : base(section, null) => throw null;
     }
 }

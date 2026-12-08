@@ -26,13 +26,13 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ConfidentialLedgerEnclaves PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConfidentialLedgerEnclaves>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ConfidentialLedgerEnclaves>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeConfidentialLedgerEnclaves(document.RootElement, options);
+                        return ConfidentialLedgerEnclaves.DeserializeConfidentialLedgerEnclaves(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ConfidentialLedgerEnclaves)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConfidentialLedgerEnclaves>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ConfidentialLedgerEnclaves>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -53,11 +53,11 @@ namespace Azure.Security.ConfidentialLedger.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ConfidentialLedgerEnclaves>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ConfidentialLedgerEnclaves>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ConfidentialLedgerEnclaves IPersistableModel<ConfidentialLedgerEnclaves>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ConfidentialLedgerEnclaves IPersistableModel<ConfidentialLedgerEnclaves>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ConfidentialLedgerEnclaves>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         public static explicit operator ConfidentialLedgerEnclaves(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeConfidentialLedgerEnclaves(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return ConfidentialLedgerEnclaves.DeserializeConfidentialLedgerEnclaves(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -74,7 +74,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         void IJsonModel<ConfidentialLedgerEnclaves>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -82,8 +82,8 @@ namespace Azure.Security.ConfidentialLedger.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConfidentialLedgerEnclaves>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ConfidentialLedgerEnclaves>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ConfidentialLedgerEnclaves)} does not support writing '{format}' format.");
             }
@@ -94,10 +94,10 @@ namespace Azure.Security.ConfidentialLedger.Models
             foreach (var item in EnclaveQuotes)
             {
                 writer.WritePropertyName(item.Key);
-                writer.WriteObjectValue(item.Value, options);
+                writer.WriteObjectValue<EnclaveQuote>(item.Value, options);
             }
             writer.WriteEndObject();
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -116,26 +116,26 @@ namespace Azure.Security.ConfidentialLedger.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ConfidentialLedgerEnclaves IJsonModel<ConfidentialLedgerEnclaves>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ConfidentialLedgerEnclaves IJsonModel<ConfidentialLedgerEnclaves>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ConfidentialLedgerEnclaves JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConfidentialLedgerEnclaves>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ConfidentialLedgerEnclaves>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ConfidentialLedgerEnclaves)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeConfidentialLedgerEnclaves(document.RootElement, options);
+            return ConfidentialLedgerEnclaves.DeserializeConfidentialLedgerEnclaves(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ConfidentialLedgerEnclaves DeserializeConfidentialLedgerEnclaves(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -159,12 +159,12 @@ namespace Azure.Security.ConfidentialLedger.Models
                     enclaveQuotes = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ConfidentialLedgerEnclaves(currentNodeId, enclaveQuotes ?? new ChangeTrackingDictionary<string, EnclaveQuote>(), additionalBinaryDataProperties);
+            return new ConfidentialLedgerEnclaves(currentNodeId, (enclaveQuotes ?? new ChangeTrackingDictionary<string, EnclaveQuote>()), additionalBinaryDataProperties);
         }
     }
 }

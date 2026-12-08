@@ -40,7 +40,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllSynonymMapsCollectionResult(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllSynonymMapsCollectionResult(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _select = @select;
@@ -57,15 +57,15 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllSynonymMapsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListSynonymMapsResult result = (ListSynonymMapsResult)response;
+                    ListSynonymMapsResult result = ((ListSynonymMapsResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -73,8 +73,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -87,7 +87,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllSynonymMapsRequest(nextLink, pageSize, _context) : _client.CreateGetAllSynonymMapsRequest(_select, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllSynonymMapsRequest(nextLink, pageSize, _context) : _client.CreateGetAllSynonymMapsRequest(_select, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -120,7 +120,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllSynonymMapsAsyncCollectionResult(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllSynonymMapsAsyncCollectionResult(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _select = @select;
@@ -137,23 +137,23 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllSynonymMapsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListSynonymMapsResult result = (ListSynonymMapsResult)response;
+                    ListSynonymMapsResult result = ((ListSynonymMapsResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -161,8 +161,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -176,15 +176,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllSynonymMapsRequest(nextLink, pageSize, _context) : _client.CreateGetAllSynonymMapsRequest(_select, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllSynonymMapsRequest(nextLink, pageSize, _context) : _client.CreateGetAllSynonymMapsRequest(_select, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -217,7 +217,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllSynonymMapsCollectionResultOfT(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllSynonymMapsCollectionResultOfT(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _select = @select;
@@ -234,19 +234,19 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllSynonymMapsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<SynonymMap>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListSynonymMapsResult result = (ListSynonymMapsResult)response;
+                    ListSynonymMapsResult result = ((ListSynonymMapsResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SynonymMap>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SynonymMap>.FromValues(((IReadOnlyList<SynonymMap>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -259,7 +259,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllSynonymMapsRequest(nextLink, pageSize, _context) : _client.CreateGetAllSynonymMapsRequest(_select, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllSynonymMapsRequest(nextLink, pageSize, _context) : _client.CreateGetAllSynonymMapsRequest(_select, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -292,7 +292,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllSynonymMapsAsyncCollectionResultOfT(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllSynonymMapsAsyncCollectionResultOfT(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _select = @select;
@@ -309,27 +309,27 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllSynonymMapsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<SynonymMap>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SynonymMap>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SynonymMap>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListSynonymMapsResult result = (ListSynonymMapsResult)response;
+                    ListSynonymMapsResult result = ((ListSynonymMapsResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SynonymMap>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SynonymMap>.FromValues(((IReadOnlyList<SynonymMap>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -343,15 +343,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllSynonymMapsRequest(nextLink, pageSize, _context) : _client.CreateGetAllSynonymMapsRequest(_select, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllSynonymMapsRequest(nextLink, pageSize, _context) : _client.CreateGetAllSynonymMapsRequest(_select, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -382,7 +382,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetIndexesCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetIndexesCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -398,15 +398,15 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetIndexesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexesResult result = (ListIndexesResult)response;
+                    ListIndexesResult result = ((ListIndexesResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -414,8 +414,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -428,7 +428,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetIndexesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetIndexesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -459,7 +459,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetIndexesAsyncCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetIndexesAsyncCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -475,23 +475,23 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetIndexesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexesResult result = (ListIndexesResult)response;
+                    ListIndexesResult result = ((ListIndexesResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -499,8 +499,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -514,15 +514,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetIndexesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetIndexesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -553,7 +553,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetIndexesCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetIndexesCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -569,19 +569,19 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetIndexesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<SearchIndex>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexesResult result = (ListIndexesResult)response;
+                    ListIndexesResult result = ((ListIndexesResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SearchIndex>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SearchIndex>.FromValues(((IReadOnlyList<SearchIndex>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -594,7 +594,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetIndexesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetIndexesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -625,7 +625,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetIndexesAsyncCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetIndexesAsyncCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -641,27 +641,27 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetIndexesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<SearchIndex>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SearchIndex>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SearchIndex>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexesResult result = (ListIndexesResult)response;
+                    ListIndexesResult result = ((ListIndexesResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SearchIndex>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SearchIndex>.FromValues(((IReadOnlyList<SearchIndex>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -675,15 +675,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetIndexesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetIndexesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -716,7 +716,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetIndexesWithSelectedPropertiesCollectionResult(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetIndexesWithSelectedPropertiesCollectionResult(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _select = @select;
@@ -733,15 +733,15 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetIndexesWithSelectedPropertiesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexesSelectedResult result = (ListIndexesSelectedResult)response;
+                    ListIndexesSelectedResult result = ((ListIndexesSelectedResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -749,8 +749,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -763,7 +763,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetIndexesWithSelectedPropertiesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesWithSelectedPropertiesRequest(_select, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetIndexesWithSelectedPropertiesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesWithSelectedPropertiesRequest(_select, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -796,7 +796,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetIndexesWithSelectedPropertiesAsyncCollectionResult(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetIndexesWithSelectedPropertiesAsyncCollectionResult(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _select = @select;
@@ -813,23 +813,23 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetIndexesWithSelectedPropertiesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexesSelectedResult result = (ListIndexesSelectedResult)response;
+                    ListIndexesSelectedResult result = ((ListIndexesSelectedResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -837,8 +837,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -852,15 +852,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetIndexesWithSelectedPropertiesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesWithSelectedPropertiesRequest(_select, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetIndexesWithSelectedPropertiesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesWithSelectedPropertiesRequest(_select, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -893,7 +893,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetIndexesWithSelectedPropertiesCollectionResultOfT(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetIndexesWithSelectedPropertiesCollectionResultOfT(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _select = @select;
@@ -910,19 +910,19 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetIndexesWithSelectedPropertiesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<SearchIndexResponse>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexesSelectedResult result = (ListIndexesSelectedResult)response;
+                    ListIndexesSelectedResult result = ((ListIndexesSelectedResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SearchIndexResponse>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SearchIndexResponse>.FromValues(((IReadOnlyList<SearchIndexResponse>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -935,7 +935,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetIndexesWithSelectedPropertiesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesWithSelectedPropertiesRequest(_select, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetIndexesWithSelectedPropertiesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesWithSelectedPropertiesRequest(_select, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -968,7 +968,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetIndexesWithSelectedPropertiesAsyncCollectionResultOfT(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetIndexesWithSelectedPropertiesAsyncCollectionResultOfT(SearchIndexClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _select = @select;
@@ -985,27 +985,27 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetIndexesWithSelectedPropertiesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<SearchIndexResponse>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SearchIndexResponse>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SearchIndexResponse>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexesSelectedResult result = (ListIndexesSelectedResult)response;
+                    ListIndexesSelectedResult result = ((ListIndexesSelectedResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SearchIndexResponse>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SearchIndexResponse>.FromValues(((IReadOnlyList<SearchIndexResponse>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1019,15 +1019,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetIndexesWithSelectedPropertiesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesWithSelectedPropertiesRequest(_select, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetIndexesWithSelectedPropertiesRequest(nextLink, pageSize, _context) : _client.CreateGetIndexesWithSelectedPropertiesRequest(_select, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1058,7 +1058,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAliasesCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAliasesCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1074,15 +1074,15 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAliasesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListAliasesResult result = (ListAliasesResult)response;
+                    ListAliasesResult result = ((ListAliasesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1090,8 +1090,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1104,7 +1104,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAliasesRequest(nextLink, pageSize, _context) : _client.CreateGetAliasesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAliasesRequest(nextLink, pageSize, _context) : _client.CreateGetAliasesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1135,7 +1135,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAliasesAsyncCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAliasesAsyncCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1151,23 +1151,23 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAliasesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListAliasesResult result = (ListAliasesResult)response;
+                    ListAliasesResult result = ((ListAliasesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1175,8 +1175,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1190,15 +1190,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAliasesRequest(nextLink, pageSize, _context) : _client.CreateGetAliasesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAliasesRequest(nextLink, pageSize, _context) : _client.CreateGetAliasesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1229,7 +1229,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAliasesCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAliasesCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1245,19 +1245,19 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAliasesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<SearchAlias>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListAliasesResult result = (ListAliasesResult)response;
+                    ListAliasesResult result = ((ListAliasesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SearchAlias>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SearchAlias>.FromValues(((IReadOnlyList<SearchAlias>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1270,7 +1270,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAliasesRequest(nextLink, pageSize, _context) : _client.CreateGetAliasesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAliasesRequest(nextLink, pageSize, _context) : _client.CreateGetAliasesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1301,7 +1301,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAliasesAsyncCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAliasesAsyncCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1317,27 +1317,27 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAliasesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<SearchAlias>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SearchAlias>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SearchAlias>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListAliasesResult result = (ListAliasesResult)response;
+                    ListAliasesResult result = ((ListAliasesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<SearchAlias>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SearchAlias>.FromValues(((IReadOnlyList<SearchAlias>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1351,15 +1351,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAliasesRequest(nextLink, pageSize, _context) : _client.CreateGetAliasesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAliasesRequest(nextLink, pageSize, _context) : _client.CreateGetAliasesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1390,7 +1390,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeBasesCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeBasesCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1406,15 +1406,15 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeBasesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeBasesResult result = (ListKnowledgeBasesResult)response;
+                    ListKnowledgeBasesResult result = ((ListKnowledgeBasesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1422,8 +1422,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1436,7 +1436,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeBasesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeBasesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeBasesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeBasesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1467,7 +1467,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeBasesAsyncCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeBasesAsyncCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1483,23 +1483,23 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeBasesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeBasesResult result = (ListKnowledgeBasesResult)response;
+                    ListKnowledgeBasesResult result = ((ListKnowledgeBasesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1507,8 +1507,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1522,15 +1522,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeBasesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeBasesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeBasesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeBasesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1561,7 +1561,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeBasesCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeBasesCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1577,19 +1577,19 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeBasesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<KnowledgeBase>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeBasesResult result = (ListKnowledgeBasesResult)response;
+                    ListKnowledgeBasesResult result = ((ListKnowledgeBasesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<KnowledgeBase>.FromValues((IReadOnlyList<KnowledgeBase>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<KnowledgeBase>.FromValues(((IReadOnlyList<KnowledgeBase>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1602,7 +1602,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeBasesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeBasesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeBasesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeBasesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1633,7 +1633,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeBasesAsyncCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeBasesAsyncCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1649,27 +1649,27 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeBasesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<KnowledgeBase>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<KnowledgeBase>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<KnowledgeBase>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeBasesResult result = (ListKnowledgeBasesResult)response;
+                    ListKnowledgeBasesResult result = ((ListKnowledgeBasesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<KnowledgeBase>.FromValues((IReadOnlyList<KnowledgeBase>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<KnowledgeBase>.FromValues(((IReadOnlyList<KnowledgeBase>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1683,15 +1683,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeBasesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeBasesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeBasesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeBasesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1722,7 +1722,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeSourcesCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeSourcesCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1738,15 +1738,15 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeSourcesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourcesResult result = (ListKnowledgeSourcesResult)response;
+                    ListKnowledgeSourcesResult result = ((ListKnowledgeSourcesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1754,8 +1754,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1768,7 +1768,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeSourcesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeSourcesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeSourcesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeSourcesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1799,7 +1799,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeSourcesAsyncCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeSourcesAsyncCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1815,23 +1815,23 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeSourcesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourcesResult result = (ListKnowledgeSourcesResult)response;
+                    ListKnowledgeSourcesResult result = ((ListKnowledgeSourcesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1839,8 +1839,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1854,15 +1854,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeSourcesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeSourcesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeSourcesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeSourcesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1893,7 +1893,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeSourcesCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeSourcesCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1909,19 +1909,19 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeSourcesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<KnowledgeSource>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourcesResult result = (ListKnowledgeSourcesResult)response;
+                    ListKnowledgeSourcesResult result = ((ListKnowledgeSourcesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<KnowledgeSource>.FromValues((IReadOnlyList<KnowledgeSource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<KnowledgeSource>.FromValues(((IReadOnlyList<KnowledgeSource>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1934,7 +1934,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeSourcesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeSourcesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeSourcesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeSourcesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1965,7 +1965,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeSourcesAsyncCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeSourcesAsyncCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -1981,27 +1981,27 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeSourcesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<KnowledgeSource>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<KnowledgeSource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<KnowledgeSource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourcesResult result = (ListKnowledgeSourcesResult)response;
+                    ListKnowledgeSourcesResult result = ((ListKnowledgeSourcesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<KnowledgeSource>.FromValues((IReadOnlyList<KnowledgeSource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<KnowledgeSource>.FromValues(((IReadOnlyList<KnowledgeSource>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2015,15 +2015,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeSourcesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeSourcesRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeSourcesRequest(nextLink, pageSize, _context) : _client.CreateGetKnowledgeSourcesRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2058,7 +2058,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllKnowledgeSourceFilesCollectionResult(SearchIndexClient client, string sourceName, string prefix, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllKnowledgeSourceFilesCollectionResult(SearchIndexClient client, string sourceName, string prefix, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _sourceName = sourceName;
@@ -2076,15 +2076,15 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllKnowledgeSourceFilesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourceFilesResult result = (ListKnowledgeSourceFilesResult)response;
+                    ListKnowledgeSourceFilesResult result = ((ListKnowledgeSourceFilesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -2092,8 +2092,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2106,7 +2106,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllKnowledgeSourceFilesRequest(nextLink, pageSize, _context) : _client.CreateGetAllKnowledgeSourceFilesRequest(_sourceName, _prefix, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllKnowledgeSourceFilesRequest(nextLink, pageSize, _context) : _client.CreateGetAllKnowledgeSourceFilesRequest(_sourceName, _prefix, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2141,7 +2141,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllKnowledgeSourceFilesAsyncCollectionResult(SearchIndexClient client, string sourceName, string prefix, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllKnowledgeSourceFilesAsyncCollectionResult(SearchIndexClient client, string sourceName, string prefix, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _sourceName = sourceName;
@@ -2159,23 +2159,23 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllKnowledgeSourceFilesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourceFilesResult result = (ListKnowledgeSourceFilesResult)response;
+                    ListKnowledgeSourceFilesResult result = ((ListKnowledgeSourceFilesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -2183,8 +2183,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2198,15 +2198,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllKnowledgeSourceFilesRequest(nextLink, pageSize, _context) : _client.CreateGetAllKnowledgeSourceFilesRequest(_sourceName, _prefix, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllKnowledgeSourceFilesRequest(nextLink, pageSize, _context) : _client.CreateGetAllKnowledgeSourceFilesRequest(_sourceName, _prefix, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2241,7 +2241,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllKnowledgeSourceFilesCollectionResultOfT(SearchIndexClient client, string sourceName, string prefix, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllKnowledgeSourceFilesCollectionResultOfT(SearchIndexClient client, string sourceName, string prefix, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _sourceName = sourceName;
@@ -2259,19 +2259,19 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllKnowledgeSourceFilesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<KnowledgeSourceFile>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourceFilesResult result = (ListKnowledgeSourceFilesResult)response;
+                    ListKnowledgeSourceFilesResult result = ((ListKnowledgeSourceFilesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<KnowledgeSourceFile>.FromValues((IReadOnlyList<KnowledgeSourceFile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<KnowledgeSourceFile>.FromValues(((IReadOnlyList<KnowledgeSourceFile>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2284,7 +2284,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllKnowledgeSourceFilesRequest(nextLink, pageSize, _context) : _client.CreateGetAllKnowledgeSourceFilesRequest(_sourceName, _prefix, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllKnowledgeSourceFilesRequest(nextLink, pageSize, _context) : _client.CreateGetAllKnowledgeSourceFilesRequest(_sourceName, _prefix, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2319,7 +2319,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllKnowledgeSourceFilesAsyncCollectionResultOfT(SearchIndexClient client, string sourceName, string prefix, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllKnowledgeSourceFilesAsyncCollectionResultOfT(SearchIndexClient client, string sourceName, string prefix, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _sourceName = sourceName;
@@ -2337,27 +2337,27 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllKnowledgeSourceFilesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<KnowledgeSourceFile>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<KnowledgeSourceFile>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<KnowledgeSourceFile>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourceFilesResult result = (ListKnowledgeSourceFilesResult)response;
+                    ListKnowledgeSourceFilesResult result = ((ListKnowledgeSourceFilesResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<KnowledgeSourceFile>.FromValues((IReadOnlyList<KnowledgeSourceFile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<KnowledgeSourceFile>.FromValues(((IReadOnlyList<KnowledgeSourceFile>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2371,15 +2371,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllKnowledgeSourceFilesRequest(nextLink, pageSize, _context) : _client.CreateGetAllKnowledgeSourceFilesRequest(_sourceName, _prefix, _search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllKnowledgeSourceFilesRequest(nextLink, pageSize, _context) : _client.CreateGetAllKnowledgeSourceFilesRequest(_sourceName, _prefix, _search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2410,7 +2410,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="continuationToken"> An opaque continuation token returned by the service. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeSourceFileIngestionOperationsCollectionResult(SearchIndexClient client, string sourceName, int? pageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeSourceFileIngestionOperationsCollectionResult(SearchIndexClient client, string sourceName, int? pageSize, string continuationToken, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _sourceName = sourceName;
@@ -2426,15 +2426,15 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeSourceFileIngestionOperationsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourceFileIngestionOperationsResult result = (ListKnowledgeSourceFileIngestionOperationsResult)response;
+                    ListKnowledgeSourceFileIngestionOperationsResult result = ((ListKnowledgeSourceFileIngestionOperationsResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -2442,8 +2442,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2455,7 +2455,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeSourceFileIngestionOperationsRequest(nextLink, _sourceName, _pageSize, _continuationToken, _context) : _client.CreateGetKnowledgeSourceFileIngestionOperationsRequest(_sourceName, _pageSize, _continuationToken, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeSourceFileIngestionOperationsRequest(nextLink, _sourceName, _pageSize, _continuationToken, _context) : _client.CreateGetKnowledgeSourceFileIngestionOperationsRequest(_sourceName, _pageSize, _continuationToken, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2486,7 +2486,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="continuationToken"> An opaque continuation token returned by the service. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResult(SearchIndexClient client, string sourceName, int? pageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResult(SearchIndexClient client, string sourceName, int? pageSize, string continuationToken, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _sourceName = sourceName;
@@ -2502,23 +2502,23 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourceFileIngestionOperationsResult result = (ListKnowledgeSourceFileIngestionOperationsResult)response;
+                    ListKnowledgeSourceFileIngestionOperationsResult result = ((ListKnowledgeSourceFileIngestionOperationsResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -2526,8 +2526,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2540,15 +2540,15 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeSourceFileIngestionOperationsRequest(nextLink, _sourceName, _pageSize, _continuationToken, _context) : _client.CreateGetKnowledgeSourceFileIngestionOperationsRequest(_sourceName, _pageSize, _continuationToken, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeSourceFileIngestionOperationsRequest(nextLink, _sourceName, _pageSize, _continuationToken, _context) : _client.CreateGetKnowledgeSourceFileIngestionOperationsRequest(_sourceName, _pageSize, _continuationToken, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2579,7 +2579,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="continuationToken"> An opaque continuation token returned by the service. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeSourceFileIngestionOperationsCollectionResultOfT(SearchIndexClient client, string sourceName, int? pageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeSourceFileIngestionOperationsCollectionResultOfT(SearchIndexClient client, string sourceName, int? pageSize, string continuationToken, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _sourceName = sourceName;
@@ -2595,19 +2595,19 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeSourceFileIngestionOperationsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<KnowledgeSourceFileIngestionInfo>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourceFileIngestionOperationsResult result = (ListKnowledgeSourceFileIngestionOperationsResult)response;
+                    ListKnowledgeSourceFileIngestionOperationsResult result = ((ListKnowledgeSourceFileIngestionOperationsResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<KnowledgeSourceFileIngestionInfo>.FromValues((IReadOnlyList<KnowledgeSourceFileIngestionInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<KnowledgeSourceFileIngestionInfo>.FromValues(((IReadOnlyList<KnowledgeSourceFileIngestionInfo>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2619,7 +2619,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeSourceFileIngestionOperationsRequest(nextLink, _sourceName, _pageSize, _continuationToken, _context) : _client.CreateGetKnowledgeSourceFileIngestionOperationsRequest(_sourceName, _pageSize, _continuationToken, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeSourceFileIngestionOperationsRequest(nextLink, _sourceName, _pageSize, _continuationToken, _context) : _client.CreateGetKnowledgeSourceFileIngestionOperationsRequest(_sourceName, _pageSize, _continuationToken, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2650,7 +2650,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="continuationToken"> An opaque continuation token returned by the service. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResultOfT(SearchIndexClient client, string sourceName, int? pageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResultOfT(SearchIndexClient client, string sourceName, int? pageSize, string continuationToken, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _sourceName = sourceName;
@@ -2666,27 +2666,27 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<KnowledgeSourceFileIngestionInfo>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<KnowledgeSourceFileIngestionInfo>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<KnowledgeSourceFileIngestionInfo>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListKnowledgeSourceFileIngestionOperationsResult result = (ListKnowledgeSourceFileIngestionOperationsResult)response;
+                    ListKnowledgeSourceFileIngestionOperationsResult result = ((ListKnowledgeSourceFileIngestionOperationsResult)response);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<KnowledgeSourceFileIngestionInfo>.FromValues((IReadOnlyList<KnowledgeSourceFileIngestionInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<KnowledgeSourceFileIngestionInfo>.FromValues(((IReadOnlyList<KnowledgeSourceFileIngestionInfo>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2699,15 +2699,15 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetKnowledgeSourceFileIngestionOperationsRequest(nextLink, _sourceName, _pageSize, _continuationToken, _context) : _client.CreateGetKnowledgeSourceFileIngestionOperationsRequest(_sourceName, _pageSize, _continuationToken, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetKnowledgeSourceFileIngestionOperationsRequest(nextLink, _sourceName, _pageSize, _continuationToken, _context) : _client.CreateGetKnowledgeSourceFileIngestionOperationsRequest(_sourceName, _pageSize, _continuationToken, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2738,7 +2738,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllIndexStatsSummaryCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllIndexStatsSummaryCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -2754,15 +2754,15 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllIndexStatsSummaryCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexStatsSummary result = (ListIndexStatsSummary)response;
+                    ListIndexStatsSummary result = ((ListIndexStatsSummary)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -2770,8 +2770,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2784,7 +2784,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllIndexStatsSummaryRequest(nextLink, pageSize, _context) : _client.CreateGetAllIndexStatsSummaryRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllIndexStatsSummaryRequest(nextLink, pageSize, _context) : _client.CreateGetAllIndexStatsSummaryRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2815,7 +2815,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllIndexStatsSummaryAsyncCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllIndexStatsSummaryAsyncCollectionResult(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -2831,23 +2831,23 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllIndexStatsSummaryAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexStatsSummary result = (ListIndexStatsSummary)response;
+                    ListIndexStatsSummary result = ((ListIndexStatsSummary)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -2855,8 +2855,8 @@ namespace Azure.Search.Documents.Indexes
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSearchDocumentsContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2870,15 +2870,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllIndexStatsSummaryRequest(nextLink, pageSize, _context) : _client.CreateGetAllIndexStatsSummaryRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllIndexStatsSummaryRequest(nextLink, pageSize, _context) : _client.CreateGetAllIndexStatsSummaryRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2909,7 +2909,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllIndexStatsSummaryCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllIndexStatsSummaryCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -2925,19 +2925,19 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllIndexStatsSummaryCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<IndexStatisticsSummary>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexStatsSummary result = (ListIndexStatsSummary)response;
+                    ListIndexStatsSummary result = ((ListIndexStatsSummary)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<IndexStatisticsSummary>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<IndexStatisticsSummary>.FromValues(((IReadOnlyList<IndexStatisticsSummary>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2950,7 +2950,7 @@ namespace Azure.Search.Documents.Indexes
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllIndexStatsSummaryRequest(nextLink, pageSize, _context) : _client.CreateGetAllIndexStatsSummaryRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllIndexStatsSummaryRequest(nextLink, pageSize, _context) : _client.CreateGetAllIndexStatsSummaryRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2981,7 +2981,7 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllIndexStatsSummaryAsyncCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllIndexStatsSummaryAsyncCollectionResultOfT(SearchIndexClient client, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _search = search;
@@ -2997,27 +2997,27 @@ namespace Azure.Search.Documents.Indexes
             /// <returns> The pages of GetAllIndexStatsSummaryAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<IndexStatisticsSummary>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<IndexStatisticsSummary>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<IndexStatisticsSummary>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListIndexStatsSummary result = (ListIndexStatsSummary)response;
+                    ListIndexStatsSummary result = ((ListIndexStatsSummary)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<IndexStatisticsSummary>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<IndexStatisticsSummary>.FromValues(((IReadOnlyList<IndexStatisticsSummary>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3031,15 +3031,15 @@ namespace Azure.Search.Documents.Indexes
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAllIndexStatsSummaryRequest(nextLink, pageSize, _context) : _client.CreateGetAllIndexStatsSummaryRequest(_search, pageSize, _searchType, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAllIndexStatsSummaryRequest(nextLink, pageSize, _context) : _client.CreateGetAllIndexStatsSummaryRequest(_search, pageSize, _searchType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

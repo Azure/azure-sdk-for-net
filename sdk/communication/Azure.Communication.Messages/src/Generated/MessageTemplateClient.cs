@@ -33,7 +33,7 @@ namespace Azure.Communication.Messages
             options ??= new CommunicationMessagesClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -47,8 +47,8 @@ namespace Azure.Communication.Messages
 
         /// <summary> Initializes a new instance of MessageTemplateClient from a <see cref="MessageTemplateClientSettings"/>. </summary>
         /// <param name="settings"> The settings for MessageTemplateClient. </param>
-        [Experimental("SCME0002")]
-        public MessageTemplateClient(MessageTemplateClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public MessageTemplateClient(MessageTemplateClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 

@@ -14,7 +14,7 @@ namespace Azure.AI.Projects
     /// <summary></summary>
     public partial class AgentInsightMonitors
     {
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetAllCollectionResultOfT : CollectionResult<AgentInsightMonitorListItem>
         {
             private readonly AgentInsightMonitors _client;
@@ -52,7 +52,7 @@ namespace Azure.AI.Projects
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = GetNextResponse(message);
+                    ClientResult result = this.GetNextResponse(message);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultAgentInsightMonitorListItem)result).LastId;
@@ -106,7 +106,7 @@ namespace Azure.AI.Projects
             }
         }
 
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetAllAsyncCollectionResultOfT : AsyncCollectionResult<AgentInsightMonitorListItem>
         {
             private readonly AgentInsightMonitors _client;
@@ -144,7 +144,7 @@ namespace Azure.AI.Projects
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultAgentInsightMonitorListItem)result).LastId;
@@ -202,7 +202,7 @@ namespace Azure.AI.Projects
             }
         }
 
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetRunsCollectionResultOfT : CollectionResult<AgentInsightRun>
         {
             private readonly AgentInsightMonitors _client;
@@ -246,7 +246,7 @@ namespace Azure.AI.Projects
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = GetNextResponse(message);
+                    ClientResult result = this.GetNextResponse(message);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultAgentInsightRun)result).LastId;
@@ -300,7 +300,7 @@ namespace Azure.AI.Projects
             }
         }
 
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetRunsAsyncCollectionResultOfT : AsyncCollectionResult<AgentInsightRun>
         {
             private readonly AgentInsightMonitors _client;
@@ -344,7 +344,7 @@ namespace Azure.AI.Projects
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultAgentInsightRun)result).LastId;
@@ -402,7 +402,7 @@ namespace Azure.AI.Projects
             }
         }
 
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetInsightsCollectionResultOfT : CollectionResult<AgentInsight>
         {
             private readonly AgentInsightMonitors _client;
@@ -452,7 +452,7 @@ namespace Azure.AI.Projects
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = GetNextResponse(message);
+                    ClientResult result = this.GetNextResponse(message);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultAgentInsight)result).LastId;
@@ -506,7 +506,7 @@ namespace Azure.AI.Projects
             }
         }
 
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetInsightsAsyncCollectionResultOfT : AsyncCollectionResult<AgentInsight>
         {
             private readonly AgentInsightMonitors _client;
@@ -556,7 +556,7 @@ namespace Azure.AI.Projects
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultAgentInsight)result).LastId;

@@ -67,11 +67,11 @@ namespace Azure.AI.AnomalyDetector
             uri.AppendPath("/anomalydetector/", false);
             uri.AppendPath(_apiVersion, true);
             uri.AppendPath("/multivariate/models", false);
-            if (skip != null)
+            if ((skip != null))
             {
                 uri.AppendQuery("skip", TypeFormatters.ConvertToString(skip), true);
             }
-            if (maxCount != null)
+            if ((maxCount != null))
             {
                 uri.AppendQuery("top", TypeFormatters.ConvertToString(maxCount), true);
             }

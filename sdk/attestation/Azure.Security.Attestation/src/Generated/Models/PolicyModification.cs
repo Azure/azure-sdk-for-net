@@ -51,18 +51,18 @@ namespace Azure.Security.Attestation
 
         /// <summary> Converts a string to a <see cref="PolicyModification"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PolicyModification?(string value) => value == null ? (PolicyModification?)null : new PolicyModification(value);
+        public static implicit operator PolicyModification?(string value) => (value == null) ? ((PolicyModification?)null) : new PolicyModification(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is PolicyModification other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is PolicyModification other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(PolicyModification other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

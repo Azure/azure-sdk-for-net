@@ -17,7 +17,7 @@ namespace Service.MultipleServices.ServiceB
 
         public ServiceBClientOptions(ServiceVersion version = LatestVersion) => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal ServiceBClientOptions(IConfigurationSection section) : base(section, null) => throw null;
 
         public enum ServiceVersion

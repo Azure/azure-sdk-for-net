@@ -12,7 +12,7 @@ using Azure.Storage.Blobs.Specialized;
 
 namespace Azure.Storage.Blobs.Batch
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     internal partial class BlobBatchClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Url. </summary>

@@ -32,7 +32,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDistributionPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDistributionPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -46,23 +46,23 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetDistributionPoliciesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDistributionPolicy result = (PagedDistributionPolicy)response;
+                    PagedDistributionPolicy result = ((PagedDistributionPolicy)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationJobRouterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -75,7 +75,7 @@ namespace Azure.Communication.JobRouter
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDistributionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetDistributionPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDistributionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetDistributionPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -102,7 +102,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDistributionPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDistributionPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -116,31 +116,31 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetDistributionPoliciesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDistributionPolicy result = (PagedDistributionPolicy)response;
+                    PagedDistributionPolicy result = ((PagedDistributionPolicy)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationJobRouterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -154,15 +154,15 @@ namespace Azure.Communication.JobRouter
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDistributionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetDistributionPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDistributionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetDistributionPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -189,7 +189,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDistributionPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDistributionPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -203,18 +203,18 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetDistributionPoliciesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DistributionPolicy>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDistributionPolicy result = (PagedDistributionPolicy)response;
+                    PagedDistributionPolicy result = ((PagedDistributionPolicy)response);
                     nextPage = result.NextLink;
-                    yield return Page<DistributionPolicy>.FromValues((IReadOnlyList<DistributionPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DistributionPolicy>.FromValues(((IReadOnlyList<DistributionPolicy>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -227,7 +227,7 @@ namespace Azure.Communication.JobRouter
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDistributionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetDistributionPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDistributionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetDistributionPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -254,7 +254,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDistributionPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDistributionPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -268,26 +268,26 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetDistributionPoliciesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DistributionPolicy>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DistributionPolicy>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DistributionPolicy>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDistributionPolicy result = (PagedDistributionPolicy)response;
+                    PagedDistributionPolicy result = ((PagedDistributionPolicy)response);
                     nextPage = result.NextLink;
-                    yield return Page<DistributionPolicy>.FromValues((IReadOnlyList<DistributionPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DistributionPolicy>.FromValues(((IReadOnlyList<DistributionPolicy>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -301,15 +301,15 @@ namespace Azure.Communication.JobRouter
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDistributionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetDistributionPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDistributionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetDistributionPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -336,7 +336,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassificationPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetClassificationPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -350,23 +350,23 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetClassificationPoliciesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedClassificationPolicy result = (PagedClassificationPolicy)response;
+                    PagedClassificationPolicy result = ((PagedClassificationPolicy)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationJobRouterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -379,7 +379,7 @@ namespace Azure.Communication.JobRouter
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetClassificationPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetClassificationPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetClassificationPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetClassificationPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -406,7 +406,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassificationPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetClassificationPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -420,31 +420,31 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetClassificationPoliciesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedClassificationPolicy result = (PagedClassificationPolicy)response;
+                    PagedClassificationPolicy result = ((PagedClassificationPolicy)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationJobRouterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -458,15 +458,15 @@ namespace Azure.Communication.JobRouter
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetClassificationPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetClassificationPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetClassificationPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetClassificationPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -493,7 +493,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassificationPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetClassificationPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -507,18 +507,18 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetClassificationPoliciesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ClassificationPolicy>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedClassificationPolicy result = (PagedClassificationPolicy)response;
+                    PagedClassificationPolicy result = ((PagedClassificationPolicy)response);
                     nextPage = result.NextLink;
-                    yield return Page<ClassificationPolicy>.FromValues((IReadOnlyList<ClassificationPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ClassificationPolicy>.FromValues(((IReadOnlyList<ClassificationPolicy>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -531,7 +531,7 @@ namespace Azure.Communication.JobRouter
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetClassificationPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetClassificationPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetClassificationPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetClassificationPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -558,7 +558,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassificationPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetClassificationPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -572,26 +572,26 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetClassificationPoliciesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ClassificationPolicy>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ClassificationPolicy>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ClassificationPolicy>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedClassificationPolicy result = (PagedClassificationPolicy)response;
+                    PagedClassificationPolicy result = ((PagedClassificationPolicy)response);
                     nextPage = result.NextLink;
-                    yield return Page<ClassificationPolicy>.FromValues((IReadOnlyList<ClassificationPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ClassificationPolicy>.FromValues(((IReadOnlyList<ClassificationPolicy>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -605,15 +605,15 @@ namespace Azure.Communication.JobRouter
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetClassificationPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetClassificationPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetClassificationPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetClassificationPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -640,7 +640,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExceptionPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetExceptionPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -654,23 +654,23 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetExceptionPoliciesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedExceptionPolicy result = (PagedExceptionPolicy)response;
+                    PagedExceptionPolicy result = ((PagedExceptionPolicy)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationJobRouterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -683,7 +683,7 @@ namespace Azure.Communication.JobRouter
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetExceptionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetExceptionPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetExceptionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetExceptionPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -710,7 +710,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExceptionPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetExceptionPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -724,31 +724,31 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetExceptionPoliciesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedExceptionPolicy result = (PagedExceptionPolicy)response;
+                    PagedExceptionPolicy result = ((PagedExceptionPolicy)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationJobRouterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -762,15 +762,15 @@ namespace Azure.Communication.JobRouter
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetExceptionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetExceptionPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetExceptionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetExceptionPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -797,7 +797,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExceptionPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetExceptionPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -811,18 +811,18 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetExceptionPoliciesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ExceptionPolicy>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedExceptionPolicy result = (PagedExceptionPolicy)response;
+                    PagedExceptionPolicy result = ((PagedExceptionPolicy)response);
                     nextPage = result.NextLink;
-                    yield return Page<ExceptionPolicy>.FromValues((IReadOnlyList<ExceptionPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ExceptionPolicy>.FromValues(((IReadOnlyList<ExceptionPolicy>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -835,7 +835,7 @@ namespace Azure.Communication.JobRouter
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetExceptionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetExceptionPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetExceptionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetExceptionPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -862,7 +862,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExceptionPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetExceptionPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -876,26 +876,26 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetExceptionPoliciesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ExceptionPolicy>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ExceptionPolicy>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ExceptionPolicy>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedExceptionPolicy result = (PagedExceptionPolicy)response;
+                    PagedExceptionPolicy result = ((PagedExceptionPolicy)response);
                     nextPage = result.NextLink;
-                    yield return Page<ExceptionPolicy>.FromValues((IReadOnlyList<ExceptionPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ExceptionPolicy>.FromValues(((IReadOnlyList<ExceptionPolicy>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -909,15 +909,15 @@ namespace Azure.Communication.JobRouter
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetExceptionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetExceptionPoliciesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetExceptionPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetExceptionPoliciesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -944,7 +944,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQueuesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetQueuesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -958,23 +958,23 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetQueuesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedRouterQueue result = (PagedRouterQueue)response;
+                    PagedRouterQueue result = ((PagedRouterQueue)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationJobRouterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -987,7 +987,7 @@ namespace Azure.Communication.JobRouter
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetQueuesRequest(nextLink, pageSize, _context) : _client.CreateGetQueuesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetQueuesRequest(nextLink, pageSize, _context) : _client.CreateGetQueuesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1014,7 +1014,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQueuesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetQueuesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -1028,31 +1028,31 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetQueuesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedRouterQueue result = (PagedRouterQueue)response;
+                    PagedRouterQueue result = ((PagedRouterQueue)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationJobRouterContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1066,15 +1066,15 @@ namespace Azure.Communication.JobRouter
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetQueuesRequest(nextLink, pageSize, _context) : _client.CreateGetQueuesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetQueuesRequest(nextLink, pageSize, _context) : _client.CreateGetQueuesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1101,7 +1101,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQueuesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetQueuesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -1115,18 +1115,18 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetQueuesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<RouterQueue>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedRouterQueue result = (PagedRouterQueue)response;
+                    PagedRouterQueue result = ((PagedRouterQueue)response);
                     nextPage = result.NextLink;
-                    yield return Page<RouterQueue>.FromValues((IReadOnlyList<RouterQueue>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<RouterQueue>.FromValues(((IReadOnlyList<RouterQueue>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1139,7 +1139,7 @@ namespace Azure.Communication.JobRouter
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetQueuesRequest(nextLink, pageSize, _context) : _client.CreateGetQueuesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetQueuesRequest(nextLink, pageSize, _context) : _client.CreateGetQueuesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1166,7 +1166,7 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQueuesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetQueuesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -1180,26 +1180,26 @@ namespace Azure.Communication.JobRouter
             /// <returns> The pages of GetQueuesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<RouterQueue>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<RouterQueue>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<RouterQueue>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedRouterQueue result = (PagedRouterQueue)response;
+                    PagedRouterQueue result = ((PagedRouterQueue)response);
                     nextPage = result.NextLink;
-                    yield return Page<RouterQueue>.FromValues((IReadOnlyList<RouterQueue>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<RouterQueue>.FromValues(((IReadOnlyList<RouterQueue>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1213,15 +1213,15 @@ namespace Azure.Communication.JobRouter
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxpagesize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetQueuesRequest(nextLink, pageSize, _context) : _client.CreateGetQueuesRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetQueuesRequest(nextLink, pageSize, _context) : _client.CreateGetQueuesRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

@@ -19,13 +19,13 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TextAuthoringExportedProjectAsset PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeExportedCustomSingleLabelClassificationProjectAsset(document.RootElement, options);
+                        return ExportedCustomSingleLabelClassificationProjectAsset.DeserializeExportedCustomSingleLabelClassificationProjectAsset(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ExportedCustomSingleLabelClassificationProjectAsset)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.AI.Language.Text.Authoring
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExportedCustomSingleLabelClassificationProjectAsset IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>.Create(BinaryData data, ModelReaderWriterOptions options) => (ExportedCustomSingleLabelClassificationProjectAsset)PersistableModelCreateCore(data, options);
+        ExportedCustomSingleLabelClassificationProjectAsset IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>.Create(BinaryData data, ModelReaderWriterOptions options) => ((ExportedCustomSingleLabelClassificationProjectAsset)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.Language.Text.Authoring
         void IJsonModel<ExportedCustomSingleLabelClassificationProjectAsset>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ExportedCustomSingleLabelClassificationProjectAsset)} does not support writing '{format}' format.");
             }
@@ -80,7 +80,7 @@ namespace Azure.AI.Language.Text.Authoring
                 writer.WriteStartArray();
                 foreach (TextAuthoringExportedClass item in Classes)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<TextAuthoringExportedClass>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -90,7 +90,7 @@ namespace Azure.AI.Language.Text.Authoring
                 writer.WriteStartArray();
                 foreach (ExportedCustomSingleLabelClassificationDocument item in Documents)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ExportedCustomSingleLabelClassificationDocument>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -98,26 +98,26 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExportedCustomSingleLabelClassificationProjectAsset IJsonModel<ExportedCustomSingleLabelClassificationProjectAsset>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ExportedCustomSingleLabelClassificationProjectAsset)JsonModelCreateCore(ref reader, options);
+        ExportedCustomSingleLabelClassificationProjectAsset IJsonModel<ExportedCustomSingleLabelClassificationProjectAsset>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((ExportedCustomSingleLabelClassificationProjectAsset)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TextAuthoringExportedProjectAsset JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedCustomSingleLabelClassificationProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ExportedCustomSingleLabelClassificationProjectAsset)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeExportedCustomSingleLabelClassificationProjectAsset(document.RootElement, options);
+            return ExportedCustomSingleLabelClassificationProjectAsset.DeserializeExportedCustomSingleLabelClassificationProjectAsset(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ExportedCustomSingleLabelClassificationProjectAsset DeserializeExportedCustomSingleLabelClassificationProjectAsset(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -134,7 +134,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("classes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -148,7 +148,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("documents"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -160,12 +160,12 @@ namespace Azure.AI.Language.Text.Authoring
                     documents = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExportedCustomSingleLabelClassificationProjectAsset(projectKind, additionalBinaryDataProperties, classes ?? new ChangeTrackingList<TextAuthoringExportedClass>(), documents ?? new ChangeTrackingList<ExportedCustomSingleLabelClassificationDocument>());
+            return new ExportedCustomSingleLabelClassificationProjectAsset(projectKind, additionalBinaryDataProperties, (classes ?? new ChangeTrackingList<TextAuthoringExportedClass>()), (documents ?? new ChangeTrackingList<ExportedCustomSingleLabelClassificationDocument>()));
         }
     }
 }

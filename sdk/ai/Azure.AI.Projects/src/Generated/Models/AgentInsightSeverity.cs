@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> The severity of an agent insight. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct AgentInsightSeverity : IEquatable<AgentInsightSeverity>
     {
         private readonly string _value;
@@ -55,18 +55,18 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="AgentInsightSeverity"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentInsightSeverity?(string value) => value == null ? (AgentInsightSeverity?)null : new AgentInsightSeverity(value);
+        public static implicit operator AgentInsightSeverity?(string value) => (value == null) ? ((AgentInsightSeverity?)null) : new AgentInsightSeverity(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AgentInsightSeverity other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AgentInsightSeverity other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AgentInsightSeverity other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

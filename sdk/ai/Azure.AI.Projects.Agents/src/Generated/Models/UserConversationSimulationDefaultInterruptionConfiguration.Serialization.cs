@@ -16,13 +16,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override UserConversationSimulationInterruptionConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeUserConversationSimulationDefaultInterruptionConfiguration(document.RootElement, options);
+                        return UserConversationSimulationDefaultInterruptionConfiguration.DeserializeUserConversationSimulationDefaultInterruptionConfiguration(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(UserConversationSimulationDefaultInterruptionConfiguration)} does not support reading '{options.Format}' format.");
@@ -32,7 +32,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -43,11 +43,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UserConversationSimulationDefaultInterruptionConfiguration IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => (UserConversationSimulationDefaultInterruptionConfiguration)PersistableModelCreateCore(data, options);
+        UserConversationSimulationDefaultInterruptionConfiguration IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => ((UserConversationSimulationDefaultInterruptionConfiguration)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -57,7 +57,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<UserConversationSimulationDefaultInterruptionConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -65,8 +65,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(UserConversationSimulationDefaultInterruptionConfiguration)} does not support writing '{format}' format.");
             }
@@ -75,26 +75,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        UserConversationSimulationDefaultInterruptionConfiguration IJsonModel<UserConversationSimulationDefaultInterruptionConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (UserConversationSimulationDefaultInterruptionConfiguration)JsonModelCreateCore(ref reader, options);
+        UserConversationSimulationDefaultInterruptionConfiguration IJsonModel<UserConversationSimulationDefaultInterruptionConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((UserConversationSimulationDefaultInterruptionConfiguration)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override UserConversationSimulationInterruptionConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(UserConversationSimulationDefaultInterruptionConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeUserConversationSimulationDefaultInterruptionConfiguration(document.RootElement, options);
+            return UserConversationSimulationDefaultInterruptionConfiguration.DeserializeUserConversationSimulationDefaultInterruptionConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static UserConversationSimulationDefaultInterruptionConfiguration DeserializeUserConversationSimulationDefaultInterruptionConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -107,7 +107,7 @@ namespace Azure.AI.Projects.Agents
                     @type = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Client.AlternateApiVersion.Service.Query
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class QueryClientSettings : ClientSettings
     {
         public Uri Endpoint

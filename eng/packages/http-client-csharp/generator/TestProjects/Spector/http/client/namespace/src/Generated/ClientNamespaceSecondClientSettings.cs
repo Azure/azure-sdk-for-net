@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Client.Clientnamespace.Second
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ClientNamespaceSecondClientSettings : ClientSettings
     {
         public Uri Endpoint

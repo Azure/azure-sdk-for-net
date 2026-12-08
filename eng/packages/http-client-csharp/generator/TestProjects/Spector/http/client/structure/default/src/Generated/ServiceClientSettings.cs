@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Client.Structure.Service
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ServiceClientSettings : ClientSettings
     {
         public Uri Endpoint

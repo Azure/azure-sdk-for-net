@@ -15,7 +15,7 @@ namespace Azure.AI.Projects.Agents
     /// deleting it cascades to its responses, items, metrics, and audio. When finalization fails, any partial persisted
     /// responses, items, and item audio remain readable.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceConversation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -46,7 +46,7 @@ namespace Azure.AI.Projects.Agents
         internal VoiceConversation(string id, string @object, VoiceConversationStatus status, DateTimeOffset createdAt, DateTimeOffset? completedAt, IDictionary<string, string> metadata, RealtimeResponseUsage usage, FoundryOpenAIError lastError, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Status = status;
             CreatedAt = createdAt;
             CompletedAt = completedAt;

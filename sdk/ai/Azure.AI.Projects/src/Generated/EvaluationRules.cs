@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                using PipelineMessage message = CreateGetRequest(id, options);
+                using PipelineMessage message = this.CreateGetRequest(id, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -95,7 +95,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                using PipelineMessage message = CreateGetRequest(id, options);
+                using PipelineMessage message = this.CreateGetRequest(id, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -115,8 +115,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            ClientResult result = Get(id, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluationRule)result, result.GetRawResponse());
+            ClientResult result = this.Get(id, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((EvaluationRule)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified evaluation rule and its configuration. </summary>
@@ -129,8 +129,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            ClientResult result = await GetAsync(id, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluationRule)result, result.GetRawResponse());
+            ClientResult result = await this.GetAsync(id, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((EvaluationRule)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -155,7 +155,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                using PipelineMessage message = CreateDeleteRequest(id, options);
+                using PipelineMessage message = this.CreateDeleteRequest(id, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -187,7 +187,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                using PipelineMessage message = CreateDeleteRequest(id, options);
+                using PipelineMessage message = this.CreateDeleteRequest(id, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -207,7 +207,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            return Delete(id, cancellationToken.ToRequestOptions());
+            return this.Delete(id, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Removes the specified evaluation rule from the project. </summary>
@@ -220,7 +220,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            return await DeleteAsync(id, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteAsync(id, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -248,7 +248,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateOrUpdateRequest(id, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCreateOrUpdateRequest(id, content, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -283,7 +283,7 @@ namespace Azure.AI.Projects.Evaluation
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateOrUpdateRequest(id, content, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCreateOrUpdateRequest(id, content, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -306,8 +306,8 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(id, nameof(id));
             Argument.AssertNotNull(evaluationRule, nameof(evaluationRule));
 
-            ClientResult result = CreateOrUpdate(id, evaluationRule, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluationRule)result, result.GetRawResponse());
+            ClientResult result = this.CreateOrUpdate(id, evaluationRule, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((EvaluationRule)result), result.GetRawResponse());
         }
 
         /// <summary> Creates a new evaluation rule, or replaces the existing rule when the identifier matches. </summary>
@@ -323,8 +323,8 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(id, nameof(id));
             Argument.AssertNotNull(evaluationRule, nameof(evaluationRule));
 
-            ClientResult result = await CreateOrUpdateAsync(id, evaluationRule, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluationRule)result, result.GetRawResponse());
+            ClientResult result = await this.CreateOrUpdateAsync(id, evaluationRule, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((EvaluationRule)result), result.GetRawResponse());
         }
 
         /// <summary>

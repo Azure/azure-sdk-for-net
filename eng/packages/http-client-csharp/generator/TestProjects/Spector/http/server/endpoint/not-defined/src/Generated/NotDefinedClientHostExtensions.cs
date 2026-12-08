@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Server.Endpoint.NotDefined
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class NotDefinedClientHostExtensions
     {
         public static IClientBuilder AddNotDefinedClient(this IHostApplicationBuilder host, string sectionName) => throw null;

@@ -61,18 +61,18 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary> Converts a string to a <see cref="TriggerState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TriggerState?(string value) => value == null ? (TriggerState?)null : new TriggerState(value);
+        public static implicit operator TriggerState?(string value) => (value == null) ? ((TriggerState?)null) : new TriggerState(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TriggerState other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TriggerState other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TriggerState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

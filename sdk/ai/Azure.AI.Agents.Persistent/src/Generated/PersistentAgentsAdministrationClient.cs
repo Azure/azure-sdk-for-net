@@ -56,7 +56,7 @@ namespace Azure.AI.Agents.Persistent
             options ??= new PersistentAgentsAdministrationClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -79,8 +79,8 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> Initializes a new instance of PersistentAgentsAdministrationClient from a <see cref="PersistentAgentsAdministrationClientSettings"/>. </summary>
         /// <param name="settings"> The settings for PersistentAgentsAdministrationClient. </param>
-        [Experimental("SCME0002")]
-        public PersistentAgentsAdministrationClient(PersistentAgentsAdministrationClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public PersistentAgentsAdministrationClient(PersistentAgentsAdministrationClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as Core.TokenCredential, settings?.Options)
         {
         }
 
@@ -121,15 +121,15 @@ namespace Azure.AI.Agents.Persistent
                 name,
                 description,
                 instructions,
-                tools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
+                (tools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>()),
                 toolResources,
                 temperature,
                 topP,
                 responseFormat,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
                 default);
-            Response result = CreateAgent(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgent)result, result);
+            Response result = this.CreateAgent(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PersistentAgent)result), result);
         }
 
         /// <summary> Creates a new agent. </summary>
@@ -166,15 +166,15 @@ namespace Azure.AI.Agents.Persistent
                 name,
                 description,
                 instructions,
-                tools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
+                (tools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>()),
                 toolResources,
                 temperature,
                 topP,
                 responseFormat,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
                 default);
-            Response result = await CreateAgentAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgent)result, result);
+            Response result = await this.CreateAgentAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PersistentAgent)result), result);
         }
 
         /// <summary> Retrieves an existing agent. </summary>
@@ -187,8 +187,8 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNullOrEmpty(assistantId, nameof(assistantId));
 
-            Response result = GetAgent(assistantId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgent)result, result);
+            Response result = this.GetAgent(assistantId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PersistentAgent)result), result);
         }
 
         /// <summary> Retrieves an existing agent. </summary>
@@ -201,8 +201,8 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNullOrEmpty(assistantId, nameof(assistantId));
 
-            Response result = await GetAgentAsync(assistantId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgent)result, result);
+            Response result = await this.GetAgentAsync(assistantId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PersistentAgent)result), result);
         }
 
         /// <summary> Modifies an existing agent. </summary>
@@ -240,15 +240,15 @@ namespace Azure.AI.Agents.Persistent
                 name,
                 description,
                 instructions,
-                tools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
+                (tools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>()),
                 toolResources,
                 temperature,
                 topP,
                 responseFormat,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
                 default);
-            Response result = UpdateAgent(assistantId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgent)result, result);
+            Response result = this.UpdateAgent(assistantId, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PersistentAgent)result), result);
         }
 
         /// <summary> Modifies an existing agent. </summary>
@@ -286,15 +286,15 @@ namespace Azure.AI.Agents.Persistent
                 name,
                 description,
                 instructions,
-                tools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
+                (tools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>()),
                 toolResources,
                 temperature,
                 topP,
                 responseFormat,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
                 default);
-            Response result = await UpdateAgentAsync(assistantId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgent)result, result);
+            Response result = await this.UpdateAgentAsync(assistantId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PersistentAgent)result), result);
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteAgentRequest(assistantId, context);
+                using HttpMessage message = this.CreateInternalDeleteAgentRequest(assistantId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -343,7 +343,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteAgentRequest(assistantId, context);
+                using HttpMessage message = this.CreateInternalDeleteAgentRequest(assistantId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -359,8 +359,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<InternalAgentDeletionStatus> InternalDeleteAgent(string assistantId, CancellationToken cancellationToken = default)
         {
-            Response result = InternalDeleteAgent(assistantId, cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalAgentDeletionStatus)result, result);
+            Response result = this.InternalDeleteAgent(assistantId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((InternalAgentDeletionStatus)result), result);
         }
 
         /// <summary> Deletes an agent. </summary>
@@ -369,8 +369,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<InternalAgentDeletionStatus>> InternalDeleteAgentAsync(string assistantId, CancellationToken cancellationToken = default)
         {
-            Response result = await InternalDeleteAgentAsync(assistantId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalAgentDeletionStatus)result, result);
+            Response result = await this.InternalDeleteAgentAsync(assistantId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((InternalAgentDeletionStatus)result), result);
         }
 
         /// <summary> Creates a new agent thread and immediately starts a run using that new thread. </summary>
@@ -418,7 +418,7 @@ namespace Azure.AI.Agents.Persistent
                 thread,
                 overrideModelName,
                 overrideInstructions,
-                overrideTools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
+                (overrideTools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>()),
                 toolResources,
                 stream,
                 temperature,
@@ -429,10 +429,10 @@ namespace Azure.AI.Agents.Persistent
                 toolChoice,
                 responseFormat,
                 parallelToolCalls,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
                 default);
-            Response result = CreateThreadAndRun(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThreadRun)result, result);
+            Response result = this.CreateThreadAndRun(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ThreadRun)result), result);
         }
 
         /// <summary> Creates a new agent thread and immediately starts a run using that new thread. </summary>
@@ -480,7 +480,7 @@ namespace Azure.AI.Agents.Persistent
                 thread,
                 overrideModelName,
                 overrideInstructions,
-                overrideTools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
+                (overrideTools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>()),
                 toolResources,
                 stream,
                 temperature,
@@ -491,10 +491,10 @@ namespace Azure.AI.Agents.Persistent
                 toolChoice,
                 responseFormat,
                 parallelToolCalls,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
                 default);
-            Response result = await CreateThreadAndRunAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThreadRun)result, result);
+            Response result = await this.CreateThreadAndRunAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ThreadRun)result), result);
         }
     }
 }

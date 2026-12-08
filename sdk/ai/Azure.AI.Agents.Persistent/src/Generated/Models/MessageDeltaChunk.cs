@@ -33,7 +33,7 @@ namespace Azure.AI.Agents.Persistent
         internal MessageDeltaChunk(string id, MessageDeltaChunkObject @object, MessageDelta delta, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Delta = delta;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }

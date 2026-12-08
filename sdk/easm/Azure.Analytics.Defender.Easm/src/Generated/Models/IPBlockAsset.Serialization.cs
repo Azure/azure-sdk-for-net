@@ -19,13 +19,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override InventoryAsset PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IPBlockAsset>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<IPBlockAsset>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeIPBlockAsset(document.RootElement, options);
+                        return IPBlockAsset.DeserializeIPBlockAsset(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(IPBlockAsset)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IPBlockAsset>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<IPBlockAsset>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Analytics.Defender.Easm
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<IPBlockAsset>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<IPBlockAsset>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        IPBlockAsset IPersistableModel<IPBlockAsset>.Create(BinaryData data, ModelReaderWriterOptions options) => (IPBlockAsset)PersistableModelCreateCore(data, options);
+        IPBlockAsset IPersistableModel<IPBlockAsset>.Create(BinaryData data, ModelReaderWriterOptions options) => ((IPBlockAsset)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<IPBlockAsset>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Analytics.Defender.Easm
         void IJsonModel<IPBlockAsset>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IPBlockAsset>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<IPBlockAsset>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(IPBlockAsset)} does not support writing '{format}' format.");
             }
@@ -85,7 +85,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedLong item in Asns)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedLong>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -95,7 +95,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in BgpPrefixes)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -105,7 +105,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in NetNames)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -115,7 +115,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in RegistrantContacts)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -125,7 +125,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in RegistrantOrgs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -135,7 +135,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in AdminContacts)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -145,7 +145,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in TechnicalContacts)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -155,7 +155,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedLong item in RegistrarCreatedAt)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedLong>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -165,7 +165,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedLong item in RegistrarUpdatedAt)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedLong>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -175,7 +175,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in NetRanges)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -195,7 +195,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ReputationDetails item in Reputations)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ReputationDetails>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -210,7 +210,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (SourceDetails item in Sources)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SourceDetails>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -235,7 +235,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedLocation item in Location)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedLocation>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -245,7 +245,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedLong item in RegistrarExpiresAt)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedLong>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -255,7 +255,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in RegistrantNames)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -265,7 +265,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in AdminNames)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -275,7 +275,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in TechnicalNames)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -285,7 +285,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in AdminOrgs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -295,7 +295,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in TechnicalOrgs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -305,7 +305,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in RegistrantPhones)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -315,7 +315,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in AdminPhones)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -325,7 +325,7 @@ namespace Azure.Analytics.Defender.Easm
                 writer.WriteStartArray();
                 foreach (ObservedString item in TechnicalPhones)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ObservedString>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -343,26 +343,26 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        IPBlockAsset IJsonModel<IPBlockAsset>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (IPBlockAsset)JsonModelCreateCore(ref reader, options);
+        IPBlockAsset IJsonModel<IPBlockAsset>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((IPBlockAsset)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override InventoryAsset JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<IPBlockAsset>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<IPBlockAsset>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(IPBlockAsset)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeIPBlockAsset(document.RootElement, options);
+            return IPBlockAsset.DeserializeIPBlockAsset(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static IPBlockAsset DeserializeIPBlockAsset(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -407,7 +407,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("asns"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -421,7 +421,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("bgpPrefixes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -435,7 +435,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("netNames"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -449,7 +449,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("registrantContacts"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -463,7 +463,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("registrantOrgs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -477,7 +477,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("adminContacts"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -491,7 +491,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("technicalContacts"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -505,7 +505,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("registrarCreatedAt"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -519,7 +519,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("registrarUpdatedAt"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -533,7 +533,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("netRanges"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -557,7 +557,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("reputations"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -571,7 +571,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("detailedFromWhoisAt"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -580,7 +580,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("sources"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -594,7 +594,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("firstSeen"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -603,7 +603,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("lastSeen"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -612,7 +612,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("count"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -621,7 +621,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("location"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -635,7 +635,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("registrarExpiresAt"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -649,7 +649,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("registrantNames"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -663,7 +663,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("adminNames"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -677,7 +677,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("technicalNames"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -691,7 +691,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("adminOrgs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -705,7 +705,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("technicalOrgs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -719,7 +719,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("registrantPhones"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -733,7 +733,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("adminPhones"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -747,7 +747,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("technicalPhones"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -761,7 +761,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("ipv4"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -770,14 +770,14 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("ipv6"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     ipv6 = prop.Value.GetBoolean();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -785,34 +785,34 @@ namespace Azure.Analytics.Defender.Easm
             return new IPBlockAsset(
                 additionalBinaryDataProperties,
                 ipBlock,
-                asns ?? new ChangeTrackingList<ObservedLong>(),
-                bgpPrefixes ?? new ChangeTrackingList<ObservedString>(),
-                netNames ?? new ChangeTrackingList<ObservedString>(),
-                registrantContacts ?? new ChangeTrackingList<ObservedString>(),
-                registrantOrgs ?? new ChangeTrackingList<ObservedString>(),
-                adminContacts ?? new ChangeTrackingList<ObservedString>(),
-                technicalContacts ?? new ChangeTrackingList<ObservedString>(),
-                registrarCreatedAt ?? new ChangeTrackingList<ObservedLong>(),
-                registrarUpdatedAt ?? new ChangeTrackingList<ObservedLong>(),
-                netRanges ?? new ChangeTrackingList<ObservedString>(),
+                (asns ?? new ChangeTrackingList<ObservedLong>()),
+                (bgpPrefixes ?? new ChangeTrackingList<ObservedString>()),
+                (netNames ?? new ChangeTrackingList<ObservedString>()),
+                (registrantContacts ?? new ChangeTrackingList<ObservedString>()),
+                (registrantOrgs ?? new ChangeTrackingList<ObservedString>()),
+                (adminContacts ?? new ChangeTrackingList<ObservedString>()),
+                (technicalContacts ?? new ChangeTrackingList<ObservedString>()),
+                (registrarCreatedAt ?? new ChangeTrackingList<ObservedLong>()),
+                (registrarUpdatedAt ?? new ChangeTrackingList<ObservedLong>()),
+                (netRanges ?? new ChangeTrackingList<ObservedString>()),
                 startIP,
                 endIP,
-                reputations ?? new ChangeTrackingList<ReputationDetails>(),
+                (reputations ?? new ChangeTrackingList<ReputationDetails>()),
                 detailedFromWhoisOn,
-                sources ?? new ChangeTrackingList<SourceDetails>(),
+                (sources ?? new ChangeTrackingList<SourceDetails>()),
                 firstSeen,
                 lastSeen,
                 count,
-                location ?? new ChangeTrackingList<ObservedLocation>(),
-                registrarExpiresAt ?? new ChangeTrackingList<ObservedLong>(),
-                registrantNames ?? new ChangeTrackingList<ObservedString>(),
-                adminNames ?? new ChangeTrackingList<ObservedString>(),
-                technicalNames ?? new ChangeTrackingList<ObservedString>(),
-                adminOrgs ?? new ChangeTrackingList<ObservedString>(),
-                technicalOrgs ?? new ChangeTrackingList<ObservedString>(),
-                registrantPhones ?? new ChangeTrackingList<ObservedString>(),
-                adminPhones ?? new ChangeTrackingList<ObservedString>(),
-                technicalPhones ?? new ChangeTrackingList<ObservedString>(),
+                (location ?? new ChangeTrackingList<ObservedLocation>()),
+                (registrarExpiresAt ?? new ChangeTrackingList<ObservedLong>()),
+                (registrantNames ?? new ChangeTrackingList<ObservedString>()),
+                (adminNames ?? new ChangeTrackingList<ObservedString>()),
+                (technicalNames ?? new ChangeTrackingList<ObservedString>()),
+                (adminOrgs ?? new ChangeTrackingList<ObservedString>()),
+                (technicalOrgs ?? new ChangeTrackingList<ObservedString>()),
+                (registrantPhones ?? new ChangeTrackingList<ObservedString>()),
+                (adminPhones ?? new ChangeTrackingList<ObservedString>()),
+                (technicalPhones ?? new ChangeTrackingList<ObservedString>()),
                 ipv4,
                 ipv6);
         }

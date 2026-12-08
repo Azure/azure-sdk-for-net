@@ -61,7 +61,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateExchangeTokenRequest(content, context);
+                using HttpMessage message = this.CreateExchangeTokenRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -89,7 +89,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateExchangeTokenRequest(content, context);
+                using HttpMessage message = this.CreateExchangeTokenRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -105,8 +105,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<CommunicationUserIdentifierAndToken> ExchangeToken(TeamsExtensionExchangeTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = ExchangeToken(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((CommunicationUserIdentifierAndToken)result, result);
+            Response result = this.ExchangeToken(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CommunicationUserIdentifierAndToken)result), result);
         }
 
         /// <summary> Exchanges a Teams Phone token for an ACS user access token. </summary>
@@ -115,8 +115,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<CommunicationUserIdentifierAndToken>> ExchangeTokenAsync(TeamsExtensionExchangeTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = await ExchangeTokenAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CommunicationUserIdentifierAndToken)result, result);
+            Response result = await this.ExchangeTokenAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CommunicationUserIdentifierAndToken)result), result);
         }
 
         /// <summary>
@@ -138,7 +138,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAssignmentRequest(tenantId, objectId, context);
+                using HttpMessage message = this.CreateGetAssignmentRequest(tenantId, objectId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -167,7 +167,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAssignmentRequest(tenantId, objectId, context);
+                using HttpMessage message = this.CreateGetAssignmentRequest(tenantId, objectId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -184,8 +184,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<TeamsExtensionAssignmentResponse> GetAssignment(string tenantId, string objectId, CancellationToken cancellationToken = default)
         {
-            Response result = GetAssignment(tenantId, objectId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TeamsExtensionAssignmentResponse)result, result);
+            Response result = this.GetAssignment(tenantId, objectId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TeamsExtensionAssignmentResponse)result), result);
         }
 
         /// <summary> Get Teams Phone access assignment by object id. </summary>
@@ -195,8 +195,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<TeamsExtensionAssignmentResponse>> GetAssignmentAsync(string tenantId, string objectId, CancellationToken cancellationToken = default)
         {
-            Response result = await GetAssignmentAsync(tenantId, objectId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TeamsExtensionAssignmentResponse)result, result);
+            Response result = await this.GetAssignmentAsync(tenantId, objectId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TeamsExtensionAssignmentResponse)result), result);
         }
 
         /// <summary>
@@ -219,7 +219,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpsertAssignmentRequest(tenantId, objectId, content, context);
+                using HttpMessage message = this.CreateUpsertAssignmentRequest(tenantId, objectId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -249,7 +249,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpsertAssignmentRequest(tenantId, objectId, content, context);
+                using HttpMessage message = this.CreateUpsertAssignmentRequest(tenantId, objectId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -267,8 +267,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<TeamsExtensionAssignmentResponse> UpsertAssignment(string tenantId, string objectId, TeamsExtensionAssignmentCreateOrUpdateRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = UpsertAssignment(tenantId, objectId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((TeamsExtensionAssignmentResponse)result, result);
+            Response result = this.UpsertAssignment(tenantId, objectId, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TeamsExtensionAssignmentResponse)result), result);
         }
 
         /// <summary> Creates or replaces a Teams Phone access assignment. </summary>
@@ -279,8 +279,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<TeamsExtensionAssignmentResponse>> UpsertAssignmentAsync(string tenantId, string objectId, TeamsExtensionAssignmentCreateOrUpdateRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = await UpsertAssignmentAsync(tenantId, objectId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TeamsExtensionAssignmentResponse)result, result);
+            Response result = await this.UpsertAssignmentAsync(tenantId, objectId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TeamsExtensionAssignmentResponse)result), result);
         }
 
         /// <summary>
@@ -302,7 +302,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteAssignmentRequest(tenantId, objectId, context);
+                using HttpMessage message = this.CreateDeleteAssignmentRequest(tenantId, objectId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -331,7 +331,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteAssignmentRequest(tenantId, objectId, context);
+                using HttpMessage message = this.CreateDeleteAssignmentRequest(tenantId, objectId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -348,7 +348,7 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response DeleteAssignment(string tenantId, string objectId, CancellationToken cancellationToken = default)
         {
-            return DeleteAssignment(tenantId, objectId, cancellationToken.ToRequestContext());
+            return this.DeleteAssignment(tenantId, objectId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Removes a Teams Phone access assignment. </summary>
@@ -358,7 +358,7 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> DeleteAssignmentAsync(string tenantId, string objectId, CancellationToken cancellationToken = default)
         {
-            return await DeleteAssignmentAsync(tenantId, objectId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAssignmentAsync(tenantId, objectId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

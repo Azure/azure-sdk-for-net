@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.Discovery
 {
     /// <summary> Extension methods to add <see cref="BookshelfClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class BookshelfClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="BookshelfClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

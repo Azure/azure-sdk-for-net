@@ -51,18 +51,18 @@ namespace Azure.AI.ContentSafety
 
         /// <summary> Converts a string to a <see cref="UnifiedModerateVerdict"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator UnifiedModerateVerdict?(string value) => value == null ? (UnifiedModerateVerdict?)null : new UnifiedModerateVerdict(value);
+        public static implicit operator UnifiedModerateVerdict?(string value) => (value == null) ? ((UnifiedModerateVerdict?)null) : new UnifiedModerateVerdict(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is UnifiedModerateVerdict other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is UnifiedModerateVerdict other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(UnifiedModerateVerdict other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

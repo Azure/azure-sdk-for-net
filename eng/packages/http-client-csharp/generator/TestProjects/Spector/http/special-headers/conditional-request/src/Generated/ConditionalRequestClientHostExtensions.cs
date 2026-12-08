@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace SpecialHeaders.ConditionalRequest
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ConditionalRequestClientHostExtensions
     {
         public static IClientBuilder AddConditionalRequestClient(this IHostApplicationBuilder host, string sectionName) => throw null;

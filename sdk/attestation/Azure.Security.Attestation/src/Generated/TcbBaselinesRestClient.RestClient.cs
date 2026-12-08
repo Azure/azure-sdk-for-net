@@ -22,7 +22,7 @@ namespace Azure.Security.Attestation
             uri.Reset(_endpoint);
             uri.AppendPath("/tcbbaselines/", false);
             uri.AppendPath(attestationType, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

@@ -51,18 +51,18 @@ namespace Azure.Compute.Batch
 
         /// <summary> Converts a string to a <see cref="IPFamily"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IPFamily?(string value) => value == null ? (IPFamily?)null : new IPFamily(value);
+        public static implicit operator IPFamily?(string value) => (value == null) ? ((IPFamily?)null) : new IPFamily(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is IPFamily other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is IPFamily other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(IPFamily other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -28,8 +28,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization._IndividuallyPar
 
         public NestedWithMultipleClient(Uri endpoint, string name, string region, IndividuallyParentClientOptions options) : this(null, endpoint, name, region, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public NestedWithMultipleClient(NestedWithMultipleClientSettings settings) : this(null, settings?.Endpoint, settings?.Name, settings?.Region, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public NestedWithMultipleClient(NestedWithMultipleClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Name, settings?.Region, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

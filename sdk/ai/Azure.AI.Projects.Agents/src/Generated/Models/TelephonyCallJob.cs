@@ -10,7 +10,7 @@ using System.Text.Json;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A durable direct or campaign-created outbound call intent. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class TelephonyCallJob
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -73,7 +73,7 @@ namespace Azure.AI.Projects.Agents
             StructuredInputs = structuredInputs;
             Schedule = schedule;
             Id = id;
-            Object = @object;
+            this.Object = @object;
             AgentName = agentName;
             Status = status;
             Cancellation = cancellation;

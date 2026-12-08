@@ -37,7 +37,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/tests/", false);
             uri.AppendPath(testId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -58,7 +58,7 @@ namespace Azure.Developer.LoadTesting
             uri.AppendPath("/tests/", false);
             uri.AppendPath(testId, true);
             uri.AppendPath("/app-components", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -79,7 +79,7 @@ namespace Azure.Developer.LoadTesting
             uri.AppendPath("/tests/", false);
             uri.AppendPath(testId, true);
             uri.AppendPath("/server-metrics-config", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -100,7 +100,7 @@ namespace Azure.Developer.LoadTesting
             uri.AppendPath("/tests/", false);
             uri.AppendPath(testId, true);
             uri.AppendPath("/app-components", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -119,7 +119,7 @@ namespace Azure.Developer.LoadTesting
             uri.AppendPath("/tests/", false);
             uri.AppendPath(testId, true);
             uri.AppendPath("/server-metrics-config", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -137,7 +137,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/tests/", false);
             uri.AppendPath(testId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -157,7 +157,7 @@ namespace Azure.Developer.LoadTesting
             uri.AppendPath(testId, true);
             uri.AppendPath("/files/", false);
             uri.AppendPath(fileName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -176,7 +176,7 @@ namespace Azure.Developer.LoadTesting
             uri.AppendPath("/tests/", false);
             uri.AppendPath(testId, true);
             uri.AppendPath("/files", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -199,7 +199,7 @@ namespace Azure.Developer.LoadTesting
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -216,27 +216,27 @@ namespace Azure.Developer.LoadTesting
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/tests", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (@orderby != null)
+            if ((@orderby != null))
             {
                 uri.AppendQuery("orderby", @orderby, true);
             }
-            if (search != null)
+            if ((search != null))
             {
                 uri.AppendQuery("search", search, true);
             }
-            if (lastModifiedStartsOn != null)
+            if ((lastModifiedStartsOn != null))
             {
                 uri.AppendQuery("lastModifiedStartTime", TypeFormatters.ConvertToString(lastModifiedStartsOn, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (lastModifiedEndsOn != null)
+            if ((lastModifiedEndsOn != null))
             {
                 uri.AppendQuery("lastModifiedEndTime", TypeFormatters.ConvertToString(lastModifiedEndsOn, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
@@ -259,11 +259,11 @@ namespace Azure.Developer.LoadTesting
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.UpdateQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize));
             }
@@ -283,11 +283,11 @@ namespace Azure.Developer.LoadTesting
             uri.AppendPath(testId, true);
             uri.AppendPath("/files/", false);
             uri.AppendPath(fileName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (fileType != null)
+            if ((fileType != null))
             {
                 uri.AppendQuery("fileType", fileType, true);
             }
@@ -309,7 +309,7 @@ namespace Azure.Developer.LoadTesting
             uri.AppendPath(testId, true);
             uri.AppendPath("/files/", false);
             uri.AppendPath(fileName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -326,7 +326,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/tests/", false);
             uri.AppendPath(testId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -343,7 +343,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/test-profiles/", false);
             uri.AppendPath(testProfileId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -363,7 +363,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/test-profiles/", false);
             uri.AppendPath(testProfileId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -380,7 +380,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/test-profiles/", false);
             uri.AppendPath(testProfileId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -397,27 +397,27 @@ namespace Azure.Developer.LoadTesting
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/test-profiles", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxpagesize != null)
+            if ((maxpagesize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxpagesize), true);
             }
-            if (lastModifiedStartsOn != null)
+            if ((lastModifiedStartsOn != null))
             {
                 uri.AppendQuery("lastModifiedStartTime", TypeFormatters.ConvertToString(lastModifiedStartsOn, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (lastModifiedEndsOn != null)
+            if ((lastModifiedEndsOn != null))
             {
                 uri.AppendQuery("lastModifiedEndTime", TypeFormatters.ConvertToString(lastModifiedEndsOn, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (testProfileIds != null && !(testProfileIds is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((testProfileIds != null) && !((testProfileIds is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("testProfileIds", testProfileIds, ",", escape: true);
             }
-            if (testIds != null && !(testIds is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((testIds != null) && !((testIds is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("testIds", testIds, ",", escape: true);
             }
@@ -440,7 +440,7 @@ namespace Azure.Developer.LoadTesting
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -458,7 +458,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/triggers/", false);
             uri.AppendPath(triggerId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -478,7 +478,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/triggers/", false);
             uri.AppendPath(triggerId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -495,7 +495,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/triggers/", false);
             uri.AppendPath(triggerId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -512,27 +512,27 @@ namespace Azure.Developer.LoadTesting
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/triggers", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (testIds != null)
+            if ((testIds != null))
             {
                 uri.AppendQuery("testIds", testIds, true);
             }
-            if (states != null)
+            if ((states != null))
             {
                 uri.AppendQuery("states", states, true);
             }
-            if (lastModifiedStartsOn != null)
+            if ((lastModifiedStartsOn != null))
             {
                 uri.AppendQuery("lastModifiedStartTime", TypeFormatters.ConvertToString(lastModifiedStartsOn, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (lastModifiedEndsOn != null)
+            if ((lastModifiedEndsOn != null))
             {
                 uri.AppendQuery("lastModifiedEndTime", TypeFormatters.ConvertToString(lastModifiedEndsOn, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (maxpagesize != null)
+            if ((maxpagesize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxpagesize), true);
             }
@@ -555,7 +555,7 @@ namespace Azure.Developer.LoadTesting
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -573,7 +573,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/notification-rules/", false);
             uri.AppendPath(notificationRuleId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -593,7 +593,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/notification-rules/", false);
             uri.AppendPath(notificationRuleId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -610,7 +610,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/notification-rules/", false);
             uri.AppendPath(notificationRuleId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -627,27 +627,27 @@ namespace Azure.Developer.LoadTesting
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/notification-rules", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (testIds != null)
+            if ((testIds != null))
             {
                 uri.AppendQuery("testIds", testIds, true);
             }
-            if (scopes != null)
+            if ((scopes != null))
             {
                 uri.AppendQuery("scopes", scopes, true);
             }
-            if (lastModifiedStartsOn != null)
+            if ((lastModifiedStartsOn != null))
             {
                 uri.AppendQuery("lastModifiedStartTime", TypeFormatters.ConvertToString(lastModifiedStartsOn, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (lastModifiedEndsOn != null)
+            if ((lastModifiedEndsOn != null))
             {
                 uri.AppendQuery("lastModifiedEndTime", TypeFormatters.ConvertToString(lastModifiedEndsOn, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (maxpagesize != null)
+            if ((maxpagesize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxpagesize), true);
             }
@@ -670,7 +670,7 @@ namespace Azure.Developer.LoadTesting
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -689,7 +689,7 @@ namespace Azure.Developer.LoadTesting
             uri.AppendPath("/tests/", false);
             uri.AppendPath(testId, true);
             uri.AppendPath(":clone", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -710,7 +710,7 @@ namespace Azure.Developer.LoadTesting
             uri.AppendPath("/tests/", false);
             uri.AppendPath(testId, true);
             uri.AppendPath(":generateTestPlanRecommendations", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -728,7 +728,7 @@ namespace Azure.Developer.LoadTesting
             uri.Reset(_endpoint);
             uri.AppendPath("/operations/", false);
             uri.AppendPath(operationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

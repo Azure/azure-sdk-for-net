@@ -29,15 +29,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/updates", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (search != null)
+            if ((search != null))
             {
                 uri.AppendQuery("search", search, true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("filter", filter, true);
             }
@@ -60,7 +60,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -77,7 +77,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/updates:import", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -101,7 +101,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             uri.AppendPath(name, true);
             uri.AppendPath("/versions/", false);
             uri.AppendPath(version, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -109,7 +109,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (ifNoneMatch != null)
+            if ((ifNoneMatch != null))
             {
                 request.Headers.Add("If-None-Match", ifNoneMatch.Value);
             }
@@ -127,7 +127,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             uri.AppendPath(name, true);
             uri.AppendPath("/versions/", false);
             uri.AppendPath(version, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -143,7 +143,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/updates/providers", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -166,7 +166,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -185,7 +185,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             uri.AppendPath("/updates/providers/", false);
             uri.AppendPath(provider, true);
             uri.AppendPath("/names", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -208,7 +208,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -229,11 +229,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             uri.AppendPath("/names/", false);
             uri.AppendPath(name, true);
             uri.AppendPath("/versions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("filter", filter, true);
             }
@@ -256,7 +256,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -279,7 +279,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             uri.AppendPath("/versions/", false);
             uri.AppendPath(version, true);
             uri.AppendPath("/files", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -302,7 +302,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -326,7 +326,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             uri.AppendPath(version, true);
             uri.AppendPath("/files/", false);
             uri.AppendPath(fileId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -334,7 +334,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (ifNoneMatch != null)
+            if ((ifNoneMatch != null))
             {
                 request.Headers.Add("If-None-Match", ifNoneMatch.Value);
             }
@@ -347,15 +347,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/updates/operations", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (filter != null)
+            if ((filter != null))
             {
                 uri.AppendQuery("filter", filter, true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
@@ -378,7 +378,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -396,7 +396,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             uri.Reset(_endpoint);
             uri.AppendPath("/updates/operations/", false);
             uri.AppendPath(operationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -404,7 +404,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (ifNoneMatch != null)
+            if ((ifNoneMatch != null))
             {
                 request.Headers.Add("If-None-Match", ifNoneMatch.Value);
             }

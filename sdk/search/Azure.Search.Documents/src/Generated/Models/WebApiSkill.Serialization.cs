@@ -26,13 +26,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexerSkill PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebApiSkill>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<WebApiSkill>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeWebApiSkill(document.RootElement, options);
+                        return WebApiSkill.DeserializeWebApiSkill(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(WebApiSkill)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebApiSkill>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<WebApiSkill>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -53,11 +53,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<WebApiSkill>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<WebApiSkill>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WebApiSkill IPersistableModel<WebApiSkill>.Create(BinaryData data, ModelReaderWriterOptions options) => (WebApiSkill)PersistableModelCreateCore(data, options);
+        WebApiSkill IPersistableModel<WebApiSkill>.Create(BinaryData data, ModelReaderWriterOptions options) => ((WebApiSkill)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<WebApiSkill>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -67,7 +67,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<WebApiSkill>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -75,8 +75,8 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebApiSkill>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<WebApiSkill>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(WebApiSkill)} does not support writing '{format}' format.");
             }
@@ -90,7 +90,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 foreach (var item in HttpHeaders)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -111,7 +111,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(BatchSize, _batchSizeIsDefined))
             {
-                if (BatchSize != null)
+                if ((BatchSize != null))
                 {
                     writer.WritePropertyName("batchSize"u8);
                     writer.WriteNumberValue(BatchSize.Value);
@@ -123,7 +123,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(DegreeOfParallelism, _degreeOfParallelismIsDefined))
             {
-                if (DegreeOfParallelism != null)
+                if ((DegreeOfParallelism != null))
                 {
                     writer.WritePropertyName("degreeOfParallelism"u8);
                     writer.WriteNumberValue(DegreeOfParallelism.Value);
@@ -140,10 +140,10 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(AuthIdentity, _authIdentityIsDefined))
             {
-                if (AuthIdentity != null)
+                if ((AuthIdentity != null))
                 {
                     writer.WritePropertyName("authIdentity"u8);
-                    writer.WriteObjectValue(AuthIdentity, options);
+                    writer.WriteObjectValue<SearchIndexerDataIdentity>(AuthIdentity, options);
                 }
                 else
                 {
@@ -154,26 +154,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WebApiSkill IJsonModel<WebApiSkill>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (WebApiSkill)JsonModelCreateCore(ref reader, options);
+        WebApiSkill IJsonModel<WebApiSkill>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((WebApiSkill)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexerSkill JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebApiSkill>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<WebApiSkill>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(WebApiSkill)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeWebApiSkill(document.RootElement, options);
+            return WebApiSkill.DeserializeWebApiSkill(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static WebApiSkill DeserializeWebApiSkill(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -244,14 +244,14 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("httpHeaders"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -270,7 +270,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("timeout"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -280,7 +280,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("batchSize"u8))
                 {
                     batchSizeIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         batchSize = null;
                         continue;
@@ -291,7 +291,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("degreeOfParallelism"u8))
                 {
                     degreeOfParallelismIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         degreeOfParallelism = null;
                         continue;
@@ -301,7 +301,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("authResourceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -311,7 +311,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("authIdentity"u8))
                 {
                     authIdentityIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         authIdentity = null;
                         continue;
@@ -319,7 +319,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     authIdentity = SearchIndexerDataIdentity.DeserializeSearchIndexerDataIdentity(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -329,11 +329,11 @@ namespace Azure.Search.Documents.Indexes.Models
                 name,
                 description,
                 context,
-                inputs ?? new ChangeTrackingList<InputFieldMappingEntry>(),
-                outputs ?? new ChangeTrackingList<OutputFieldMappingEntry>(),
+                (inputs ?? new ChangeTrackingList<InputFieldMappingEntry>()),
+                (outputs ?? new ChangeTrackingList<OutputFieldMappingEntry>()),
                 additionalBinaryDataProperties,
                 uri,
-                httpHeaders ?? new ChangeTrackingDictionary<string, string>(),
+                (httpHeaders ?? new ChangeTrackingDictionary<string, string>()),
                 httpMethod,
                 timeout,
                 batchSize,

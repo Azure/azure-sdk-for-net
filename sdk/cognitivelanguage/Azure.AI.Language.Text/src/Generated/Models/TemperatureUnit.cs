@@ -66,18 +66,18 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Converts a string to a <see cref="TemperatureUnit"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TemperatureUnit?(string value) => value == null ? (TemperatureUnit?)null : new TemperatureUnit(value);
+        public static implicit operator TemperatureUnit?(string value) => (value == null) ? ((TemperatureUnit?)null) : new TemperatureUnit(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TemperatureUnit other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TemperatureUnit other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TemperatureUnit other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

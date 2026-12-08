@@ -8,7 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Memory
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal readonly partial struct MemoryStoreKind : IEquatable<MemoryStoreKind>
     {
         private readonly string _value;
@@ -41,18 +41,18 @@ namespace Azure.AI.Projects.Memory
 
         /// <summary> Converts a string to a <see cref="MemoryStoreKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MemoryStoreKind?(string value) => value == null ? (MemoryStoreKind?)null : new MemoryStoreKind(value);
+        public static implicit operator MemoryStoreKind?(string value) => (value == null) ? ((MemoryStoreKind?)null) : new MemoryStoreKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is MemoryStoreKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is MemoryStoreKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(MemoryStoreKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

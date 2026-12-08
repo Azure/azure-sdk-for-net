@@ -17,13 +17,13 @@ namespace Azure.AI.Extensions.OpenAI.Internal
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual MisalignmentErrorDetailsResource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MisalignmentErrorDetailsResource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<MisalignmentErrorDetailsResource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeMisalignmentErrorDetailsResource(document.RootElement, options);
+                        return MisalignmentErrorDetailsResource.DeserializeMisalignmentErrorDetailsResource(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(MisalignmentErrorDetailsResource)} does not support reading '{options.Format}' format.");
@@ -33,7 +33,7 @@ namespace Azure.AI.Extensions.OpenAI.Internal
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MisalignmentErrorDetailsResource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<MisalignmentErrorDetailsResource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -44,11 +44,11 @@ namespace Azure.AI.Extensions.OpenAI.Internal
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MisalignmentErrorDetailsResource>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<MisalignmentErrorDetailsResource>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MisalignmentErrorDetailsResource IPersistableModel<MisalignmentErrorDetailsResource>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        MisalignmentErrorDetailsResource IPersistableModel<MisalignmentErrorDetailsResource>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<MisalignmentErrorDetailsResource>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -58,7 +58,7 @@ namespace Azure.AI.Extensions.OpenAI.Internal
         void IJsonModel<MisalignmentErrorDetailsResource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -66,14 +66,14 @@ namespace Azure.AI.Extensions.OpenAI.Internal
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MisalignmentErrorDetailsResource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<MisalignmentErrorDetailsResource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(MisalignmentErrorDetailsResource)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(ReviewTarget, _reviewTargetIsDefined))
             {
-                if (ReviewTarget != null)
+                if ((ReviewTarget != null))
                 {
                     writer.WritePropertyName("review_target"u8);
                     writer.WriteStringValue(ReviewTarget);
@@ -96,9 +96,9 @@ namespace Azure.AI.Extensions.OpenAI.Internal
             if (Optional.IsDefined(Steer))
             {
                 writer.WritePropertyName("steer"u8);
-                writer.WriteObjectValue(Steer, options);
+                writer.WriteObjectValue<MisalignmentSteer>(Steer, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -117,26 +117,26 @@ namespace Azure.AI.Extensions.OpenAI.Internal
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MisalignmentErrorDetailsResource IJsonModel<MisalignmentErrorDetailsResource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        MisalignmentErrorDetailsResource IJsonModel<MisalignmentErrorDetailsResource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual MisalignmentErrorDetailsResource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MisalignmentErrorDetailsResource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<MisalignmentErrorDetailsResource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(MisalignmentErrorDetailsResource)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeMisalignmentErrorDetailsResource(document.RootElement, options);
+            return MisalignmentErrorDetailsResource.DeserializeMisalignmentErrorDetailsResource(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static MisalignmentErrorDetailsResource DeserializeMisalignmentErrorDetailsResource(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -151,7 +151,7 @@ namespace Azure.AI.Extensions.OpenAI.Internal
                 if (prop.NameEquals("review_target"u8))
                 {
                     reviewTargetIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         reviewTarget = null;
                         continue;
@@ -161,7 +161,7 @@ namespace Azure.AI.Extensions.OpenAI.Internal
                 }
                 if (prop.NameEquals("error_type"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -175,14 +175,14 @@ namespace Azure.AI.Extensions.OpenAI.Internal
                 }
                 if (prop.NameEquals("steer"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     steer = MisalignmentSteer.DeserializeMisalignmentSteer(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

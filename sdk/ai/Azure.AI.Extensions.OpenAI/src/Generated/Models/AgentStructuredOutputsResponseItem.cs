@@ -10,7 +10,7 @@ using OpenAI.Responses;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> The AgentStructuredOutputsResponseItem. </summary>
-    [Experimental("AAIP002")]
+    [ExperimentalAttribute("AAIP002")]
     public partial class AgentStructuredOutputsResponseItem : ResponseItem
     {
         /// <summary>

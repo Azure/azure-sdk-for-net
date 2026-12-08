@@ -10,7 +10,7 @@ using OpenAI.Realtime;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Input audio configuration for a voice agent. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentAudioInputConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

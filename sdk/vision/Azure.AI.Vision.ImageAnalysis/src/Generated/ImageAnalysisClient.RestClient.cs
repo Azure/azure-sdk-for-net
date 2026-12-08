@@ -24,27 +24,27 @@ namespace Azure.AI.Vision.ImageAnalysis
             uri.Reset(_endpoint);
             uri.AppendPath("/computervision", false);
             uri.AppendPath("/imageanalysis:analyze", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (visualFeatures != null && !(visualFeatures is ChangeTrackingList<VisualFeaturesImpl> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((visualFeatures != null) && !((visualFeatures is ChangeTrackingList<VisualFeaturesImpl> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("features", visualFeatures, ",", escape: true);
             }
-            if (language != null)
+            if ((language != null))
             {
                 uri.AppendQuery("language", language, true);
             }
-            if (genderNeutralCaption != null)
+            if ((genderNeutralCaption != null))
             {
                 uri.AppendQuery("gender-neutral-caption", TypeFormatters.ConvertToString(genderNeutralCaption), true);
             }
-            if (smartCropsAspectRatios != null && !(smartCropsAspectRatios is ChangeTrackingList<float> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((smartCropsAspectRatios != null) && !((smartCropsAspectRatios is ChangeTrackingList<float> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("smartcrops-aspect-ratios", smartCropsAspectRatios, ",", escape: true);
             }
-            if (modelVersion != null)
+            if ((modelVersion != null))
             {
                 uri.AppendQuery("model-version", modelVersion, true);
             }
@@ -64,27 +64,27 @@ namespace Azure.AI.Vision.ImageAnalysis
             uri.Reset(_endpoint);
             uri.AppendPath("/computervision", false);
             uri.AppendPath("/imageanalysis:analyze", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (visualFeatures != null && !(visualFeatures is ChangeTrackingList<VisualFeaturesImpl> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((visualFeatures != null) && !((visualFeatures is ChangeTrackingList<VisualFeaturesImpl> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("features", visualFeatures, ",", escape: true);
             }
-            if (language != null)
+            if ((language != null))
             {
                 uri.AppendQuery("language", language, true);
             }
-            if (genderNeutralCaption != null)
+            if ((genderNeutralCaption != null))
             {
                 uri.AppendQuery("gender-neutral-caption", TypeFormatters.ConvertToString(genderNeutralCaption), true);
             }
-            if (smartCropsAspectRatios != null && !(smartCropsAspectRatios is ChangeTrackingList<float> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((smartCropsAspectRatios != null) && !((smartCropsAspectRatios is ChangeTrackingList<float> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("smartcrops-aspect-ratios", smartCropsAspectRatios, ",", escape: true);
             }
-            if (modelVersion != null)
+            if ((modelVersion != null))
             {
                 uri.AppendQuery("model-version", modelVersion, true);
             }

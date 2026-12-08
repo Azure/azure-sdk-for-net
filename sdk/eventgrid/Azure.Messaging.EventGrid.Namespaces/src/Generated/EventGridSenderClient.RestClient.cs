@@ -24,7 +24,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             uri.AppendPath("/topics/", false);
             uri.AppendPath(topicName, true);
             uri.AppendPath(":publish", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -45,7 +45,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             uri.AppendPath("/topics/", false);
             uri.AppendPath(topicName, true);
             uri.AppendPath(":publish", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

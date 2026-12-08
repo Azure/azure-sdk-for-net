@@ -24,7 +24,7 @@ namespace Azure.Storage.Queues
             uri.AppendPath(messageId, true);
             uri.AppendQuery("popreceipt", popReceipt, true);
             uri.AppendQuery("visibilitytimeout", TypeFormatters.ConvertToString(visibilityTimeout), true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -32,11 +32,11 @@ namespace Azure.Storage.Queues
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/xml");
             }
@@ -51,7 +51,7 @@ namespace Azure.Storage.Queues
             uri.AppendPath("/messages/", false);
             uri.AppendPath(messageId, true);
             uri.AppendQuery("popreceipt", popReceipt, true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -59,7 +59,7 @@ namespace Azure.Storage.Queues
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }

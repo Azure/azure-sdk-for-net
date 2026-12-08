@@ -62,18 +62,18 @@ namespace Azure.Data.AI
 
         /// <summary> Converts a string to a <see cref="EmbeddingVectorKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EmbeddingVectorKind?(string value) => value == null ? (EmbeddingVectorKind?)null : new EmbeddingVectorKind(value);
+        public static implicit operator EmbeddingVectorKind?(string value) => (value == null) ? ((EmbeddingVectorKind?)null) : new EmbeddingVectorKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is EmbeddingVectorKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is EmbeddingVectorKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(EmbeddingVectorKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -46,18 +46,18 @@ namespace Azure.Messaging.EventGrid.SystemEvents
 
         /// <summary> Converts a string to a <see cref="AcsMessageChannelKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AcsMessageChannelKind?(string value) => value == null ? (AcsMessageChannelKind?)null : new AcsMessageChannelKind(value);
+        public static implicit operator AcsMessageChannelKind?(string value) => (value == null) ? ((AcsMessageChannelKind?)null) : new AcsMessageChannelKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AcsMessageChannelKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AcsMessageChannelKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AcsMessageChannelKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

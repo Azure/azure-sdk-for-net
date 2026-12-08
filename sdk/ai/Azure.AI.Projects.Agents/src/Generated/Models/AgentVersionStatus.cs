@@ -63,18 +63,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentVersionStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentVersionStatus?(string value) => value == null ? (AgentVersionStatus?)null : new AgentVersionStatus(value);
+        public static implicit operator AgentVersionStatus?(string value) => (value == null) ? ((AgentVersionStatus?)null) : new AgentVersionStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AgentVersionStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AgentVersionStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AgentVersionStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

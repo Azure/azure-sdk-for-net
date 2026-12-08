@@ -58,7 +58,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             options ??= new ConversationAnalysisAuthoringClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -90,8 +90,8 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary> Initializes a new instance of ConversationAnalysisAuthoring from a <see cref="ConversationAnalysisAuthoringSettings"/>. </summary>
         /// <param name="settings"> The settings for ConversationAnalysisAuthoring. </param>
-        [Experimental("SCME0002")]
-        public ConversationAnalysisAuthoring(ConversationAnalysisAuthoringSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public ConversationAnalysisAuthoring(ConversationAnalysisAuthoringSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? ((HttpPipelinePolicy)new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader)) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -1096,25 +1096,25 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <summary> Initializes a new instance of ConversationAuthoringProject. </summary>
         public virtual ConversationAuthoringProject GetConversationAuthoringProjectClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringProject) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringProject, new ConversationAuthoringProject(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringProject;
+            return (Volatile.Read(ref _cachedConversationAuthoringProject) ?? (Interlocked.CompareExchange(ref _cachedConversationAuthoringProject, new ConversationAuthoringProject(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringProject));
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringDeployment. </summary>
         public virtual ConversationAuthoringDeployment GetConversationAuthoringDeploymentClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringDeployment) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringDeployment, new ConversationAuthoringDeployment(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringDeployment;
+            return (Volatile.Read(ref _cachedConversationAuthoringDeployment) ?? (Interlocked.CompareExchange(ref _cachedConversationAuthoringDeployment, new ConversationAuthoringDeployment(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringDeployment));
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringExportedModel. </summary>
         public virtual ConversationAuthoringExportedModel GetConversationAuthoringExportedModelClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringExportedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringExportedModel, new ConversationAuthoringExportedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringExportedModel;
+            return (Volatile.Read(ref _cachedConversationAuthoringExportedModel) ?? (Interlocked.CompareExchange(ref _cachedConversationAuthoringExportedModel, new ConversationAuthoringExportedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringExportedModel));
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringTrainedModel. </summary>
         public virtual ConversationAuthoringTrainedModel GetConversationAuthoringTrainedModelClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringTrainedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringTrainedModel, new ConversationAuthoringTrainedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringTrainedModel;
+            return (Volatile.Read(ref _cachedConversationAuthoringTrainedModel) ?? (Interlocked.CompareExchange(ref _cachedConversationAuthoringTrainedModel, new ConversationAuthoringTrainedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringTrainedModel));
         }
     }
 }

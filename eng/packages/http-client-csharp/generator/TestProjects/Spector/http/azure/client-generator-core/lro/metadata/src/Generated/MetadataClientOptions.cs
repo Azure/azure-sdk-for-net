@@ -17,7 +17,7 @@ namespace Specs.Azure.ClientGenerator.Core.Lro.Metadata
 
         public MetadataClientOptions(ServiceVersion version = LatestVersion) => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal MetadataClientOptions(IConfigurationSection section) : base(section, null) => throw null;
 
         public enum ServiceVersion

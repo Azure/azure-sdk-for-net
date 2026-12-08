@@ -69,7 +69,7 @@ namespace Azure.AI.VoiceLive
         internal SessionResponse(string id, string @object, SessionResponseStatus? status, ResponseStatusDetails statusDetails, IList<SessionResponseItem> output, ResponseTokenStatistics usage, string conversationId, VoiceProvider voice, IList<InteractionModality> modalities, OutputAudioFormat? outputAudioFormat, float? temperature, MaxResponseOutputTokensOption maxOutputTokens, IDictionary<string, string> metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Status = status;
             StatusDetails = statusDetails;
             Output = output;

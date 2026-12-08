@@ -20,13 +20,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DocumentIntelligenceLayoutSkillChunkingProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDocumentIntelligenceLayoutSkillChunkingProperties(document.RootElement, options);
+                        return DocumentIntelligenceLayoutSkillChunkingProperties.DeserializeDocumentIntelligenceLayoutSkillChunkingProperties(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(DocumentIntelligenceLayoutSkillChunkingProperties)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DocumentIntelligenceLayoutSkillChunkingProperties IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DocumentIntelligenceLayoutSkillChunkingProperties IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<DocumentIntelligenceLayoutSkillChunkingProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,14 +69,14 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DocumentIntelligenceLayoutSkillChunkingProperties)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(Unit, _unitIsDefined))
             {
-                if (Unit != null)
+                if ((Unit != null))
                 {
                     writer.WritePropertyName("unit"u8);
                     writer.WriteStringValue(Unit.Value.ToString());
@@ -88,7 +88,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaximumLength, _maximumLengthIsDefined))
             {
-                if (MaximumLength != null)
+                if ((MaximumLength != null))
                 {
                     writer.WritePropertyName("maximumLength"u8);
                     writer.WriteNumberValue(MaximumLength.Value);
@@ -100,7 +100,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(OverlapLength, _overlapLengthIsDefined))
             {
-                if (OverlapLength != null)
+                if ((OverlapLength != null))
                 {
                     writer.WritePropertyName("overlapLength"u8);
                     writer.WriteNumberValue(OverlapLength.Value);
@@ -110,7 +110,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     writer.WriteNull("overlapLength"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -129,26 +129,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DocumentIntelligenceLayoutSkillChunkingProperties IJsonModel<DocumentIntelligenceLayoutSkillChunkingProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        DocumentIntelligenceLayoutSkillChunkingProperties IJsonModel<DocumentIntelligenceLayoutSkillChunkingProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DocumentIntelligenceLayoutSkillChunkingProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentIntelligenceLayoutSkillChunkingProperties>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DocumentIntelligenceLayoutSkillChunkingProperties)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDocumentIntelligenceLayoutSkillChunkingProperties(document.RootElement, options);
+            return DocumentIntelligenceLayoutSkillChunkingProperties.DeserializeDocumentIntelligenceLayoutSkillChunkingProperties(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static DocumentIntelligenceLayoutSkillChunkingProperties DeserializeDocumentIntelligenceLayoutSkillChunkingProperties(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -164,7 +164,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("unit"u8))
                 {
                     unitIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         unit = null;
                         continue;
@@ -175,7 +175,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maximumLength"u8))
                 {
                     maximumLengthIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maximumLength = null;
                         continue;
@@ -186,7 +186,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("overlapLength"u8))
                 {
                     overlapLengthIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         overlapLength = null;
                         continue;
@@ -194,7 +194,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     overlapLength = prop.Value.GetInt32();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

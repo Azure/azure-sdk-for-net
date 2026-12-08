@@ -89,7 +89,7 @@ namespace Azure.Storage.Blobs
 
         public static byte[] GetBytesFromBase64(this JsonElement element, string format)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -104,7 +104,7 @@ namespace Azure.Storage.Blobs
 
         public static DateTimeOffset GetDateTimeOffset(this JsonElement element, string format) => format switch
         {
-            "U" when element.ValueKind == JsonValueKind.Number => DateTimeOffset.FromUnixTimeSeconds(element.GetInt64()),
+            "U" when (element.ValueKind == JsonValueKind.Number) => DateTimeOffset.FromUnixTimeSeconds(element.GetInt64()),
             _ => TypeFormatters.ParseDateTimeOffset(element.GetString(), format)
         };
 
@@ -112,10 +112,10 @@ namespace Azure.Storage.Blobs
 
         public static char GetChar(this JsonElement element)
         {
-            if (element.ValueKind == JsonValueKind.String)
+            if ((element.ValueKind == JsonValueKind.String))
             {
                 string text = element.GetString();
-                if (text == null || text.Length != 1)
+                if (((text == null) || (text.Length != 1)))
                 {
                     throw new NotSupportedException($"Cannot convert \"{text}\" to a char");
                 }
@@ -127,7 +127,7 @@ namespace Azure.Storage.Blobs
             }
         }
 
-        [Conditional("DEBUG")]
+        [ConditionalAttribute("DEBUG")]
         public static void ThrowNonNullablePropertyIsNull(this JsonProperty @property)
         {
             throw new JsonException($"A property '{@property.Name}' defined as non-nullable but received as null from the service. This exception only happens in DEBUG builds of the library and would be ignored in the release build");
@@ -136,7 +136,7 @@ namespace Azure.Storage.Blobs
         public static string GetRequiredString(this JsonElement element)
         {
             string value = element.GetString();
-            if (value == null)
+            if ((value == null))
             {
                 throw new InvalidOperationException($"The requested operation requires an element of type 'String', but the target element has type '{element.ValueKind}'.");
             }
@@ -165,7 +165,7 @@ namespace Azure.Storage.Blobs
 
         public static void WriteBase64StringValue(this Utf8JsonWriter writer, byte[] value, string format)
         {
-            if (value == null)
+            if ((value == null))
             {
                 writer.WriteNullValue();
                 return;
@@ -185,7 +185,7 @@ namespace Azure.Storage.Blobs
 
         public static void WriteBase64StringValue(this Utf8JsonWriter writer, BinaryData value, string format)
         {
-            if (value == null)
+            if ((value == null))
             {
                 writer.WriteNullValue();
                 return;
@@ -207,25 +207,25 @@ namespace Azure.Storage.Blobs
         {
             byte[] encoded = new byte[Base64.GetMaxEncodedToUtf8Length(source.Length)];
             OperationStatus status = Base64.EncodeToUtf8(source, encoded, out int bytesConsumed, out int bytesWritten);
-            if (status != OperationStatus.Done || bytesConsumed != source.Length)
+            if (((status != OperationStatus.Done) || (bytesConsumed != source.Length)))
             {
                 throw new InvalidOperationException("Base64Url encoding did not complete.");
             }
-            for (int index = 0; index < bytesWritten; index++)
+            for (int index = 0; (index < bytesWritten); index++)
             {
-                if (encoded[index] == (byte)'+')
+                if ((encoded[index] == ((byte)'+')))
                 {
-                    encoded[index] = (byte)'-';
+                    encoded[index] = ((byte)'-');
                 }
                 else
                 {
-                    if (encoded[index] == (byte)'/')
+                    if ((encoded[index] == ((byte)'/')))
                     {
-                        encoded[index] = (byte)'_';
+                        encoded[index] = ((byte)'_');
                     }
                     else
                     {
-                        if (encoded[index] == (byte)'=')
+                        if ((encoded[index] == ((byte)'=')))
                         {
                             bytesWritten = index;
                             break;
@@ -238,14 +238,14 @@ namespace Azure.Storage.Blobs
 
         public static void WriteNumberValue(this Utf8JsonWriter writer, DateTimeOffset value, string format)
         {
-            if (format != "U")
+            if ((format != "U"))
             {
                 throw new ArgumentOutOfRangeException(nameof(format), "Only 'U' format is supported when writing a DateTimeOffset as a Number.");
             }
             writer.WriteNumberValue(value.ToUnixTimeSeconds());
         }
 
-        public static void WriteObjectValue<T>(this Utf8JsonWriter writer, T value, ModelReaderWriterOptions options = null)
+        public static void WriteObjectValue<T>(this Utf8JsonWriter writer, T value, ModelReaderWriterOptions options = ((ModelReaderWriterOptions)null))
         {
             switch (value)
             {
@@ -253,7 +253,7 @@ namespace Azure.Storage.Blobs
                     writer.WriteNullValue();
                     break;
                 case IJsonModel<T> jsonModel:
-                    jsonModel.Write(writer, options ?? WireOptions);
+                    jsonModel.Write(writer, (options ?? ModelSerializationExtensions.WireOptions));
                     break;
                 case byte[] bytes:
                     writer.WriteBase64StringValue(bytes);
@@ -341,7 +341,7 @@ namespace Azure.Storage.Blobs
             }
         }
 
-        public static void WriteObjectValue(this Utf8JsonWriter writer, object value, ModelReaderWriterOptions options = null)
+        public static void WriteObjectValue(this Utf8JsonWriter writer, object value, ModelReaderWriterOptions options = ((ModelReaderWriterOptions)null))
         {
             writer.WriteObjectValue<object>(value, options);
         }
@@ -357,7 +357,7 @@ namespace Azure.Storage.Blobs
 
         public static DateTimeOffset GetDateTimeOffset(this XElement element, string format) => format switch
         {
-            "U" => DateTimeOffset.FromUnixTimeSeconds((long)element),
+            "U" => DateTimeOffset.FromUnixTimeSeconds(((long)element)),
             _ => TypeFormatters.ParseDateTimeOffset(element.Value, format)
         };
 
@@ -393,18 +393,18 @@ namespace Azure.Storage.Blobs
                     xmlSerializable.Write(writer, nameHint);
                     break;
                 case IPersistableModel<T> persistableModel:
-                    BinaryData data = ModelReaderWriter.Write(persistableModel, options ?? WireOptions, AzureStorageBlobsContext.Default);
+                    BinaryData data = ModelReaderWriter.Write(persistableModel, (options ?? ModelSerializationExtensions.WireOptions), AzureStorageBlobsContext.Default);
                     using (Stream stream = data.ToStream())
                     {
                         using (XmlReader reader = XmlReader.Create(stream, XmlReaderSettings))
                         {
                             reader.MoveToContent();
-                            if (nameHint != null)
+                            if ((nameHint != null))
                             {
                                 writer.WriteStartElement(nameHint);
                                 writer.WriteAttributes(reader, true);
                                 reader.ReadStartElement();
-                                while (reader.NodeType != XmlNodeType.EndElement)
+                                while ((reader.NodeType != XmlNodeType.EndElement))
                                 {
                                     writer.WriteNode(reader, true);
                                 }
@@ -414,7 +414,7 @@ namespace Azure.Storage.Blobs
                             {
                                 writer.WriteAttributes(reader, true);
                                 reader.ReadStartElement();
-                                while (reader.NodeType != XmlNodeType.EndElement)
+                                while ((reader.NodeType != XmlNodeType.EndElement))
                                 {
                                     writer.WriteNode(reader, true);
                                 }
@@ -429,10 +429,10 @@ namespace Azure.Storage.Blobs
 
         public static void WriteFileBinaryContent(this Utf8JsonWriter writer, FileBinaryContent value)
         {
-            int capacity = value.TryComputeLength(out long length) && length <= int.MaxValue ? (int)length : 0;
+            int capacity = (value.TryComputeLength(out long length) && (length <= int.MaxValue)) ? ((int)length) : 0;
             using MemoryStream stream = new MemoryStream(capacity);
             value.WriteTo(stream);
-            writer.WriteBase64StringValue(stream.GetBuffer().AsSpan(0, (int)stream.Position));
+            writer.WriteBase64StringValue(stream.GetBuffer().AsSpan(0, ((int)stream.Position)));
         }
     }
 }

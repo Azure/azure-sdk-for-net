@@ -68,18 +68,18 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="CredentialType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CredentialType?(string value) => value == null ? (CredentialType?)null : new CredentialType(value);
+        public static implicit operator CredentialType?(string value) => (value == null) ? ((CredentialType?)null) : new CredentialType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is CredentialType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is CredentialType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(CredentialType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

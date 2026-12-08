@@ -31,15 +31,15 @@ namespace Azure.Security.KeyVault.Certificates
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
-            if (includePending != null)
+            if ((includePending != null))
             {
                 uri.AppendQuery("includePending", TypeFormatters.ConvertToString(includePending), true);
             }
@@ -62,7 +62,7 @@ namespace Azure.Security.KeyVault.Certificates
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -80,7 +80,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -97,7 +97,7 @@ namespace Azure.Security.KeyVault.Certificates
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/contacts", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -116,7 +116,7 @@ namespace Azure.Security.KeyVault.Certificates
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/contacts", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -133,7 +133,7 @@ namespace Azure.Security.KeyVault.Certificates
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/contacts", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -150,11 +150,11 @@ namespace Azure.Security.KeyVault.Certificates
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/issuers", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
@@ -177,7 +177,7 @@ namespace Azure.Security.KeyVault.Certificates
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -195,7 +195,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/issuers/", false);
             uri.AppendPath(issuerName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -215,7 +215,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/issuers/", false);
             uri.AppendPath(issuerName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -235,7 +235,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/issuers/", false);
             uri.AppendPath(issuerName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -253,7 +253,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/issuers/", false);
             uri.AppendPath(issuerName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -272,7 +272,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
             uri.AppendPath("/create", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -293,7 +293,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
             uri.AppendPath("/import", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -314,11 +314,11 @@ namespace Azure.Security.KeyVault.Certificates
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
             uri.AppendPath("/versions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
@@ -341,7 +341,7 @@ namespace Azure.Security.KeyVault.Certificates
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -360,7 +360,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
             uri.AppendPath("/policy", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -379,7 +379,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
             uri.AppendPath("/policy", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -399,12 +399,12 @@ namespace Azure.Security.KeyVault.Certificates
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
-            if (certificateVersion != null)
+            if ((certificateVersion != null))
             {
                 uri.AppendPath("/", false);
                 uri.AppendPath(certificateVersion, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -424,12 +424,12 @@ namespace Azure.Security.KeyVault.Certificates
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
-            if (certificateVersion != null)
+            if ((certificateVersion != null))
             {
                 uri.AppendPath("/", false);
                 uri.AppendPath(certificateVersion, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -448,7 +448,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
             uri.AppendPath("/pending", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -469,7 +469,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
             uri.AppendPath("/pending", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -488,7 +488,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
             uri.AppendPath("/pending", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -507,7 +507,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
             uri.AppendPath("/pending/merge", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -528,7 +528,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.AppendPath("/certificates/", false);
             uri.AppendPath(certificateName, true);
             uri.AppendPath("/backup", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -545,7 +545,7 @@ namespace Azure.Security.KeyVault.Certificates
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/certificates/restore", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -564,15 +564,15 @@ namespace Azure.Security.KeyVault.Certificates
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/deletedcertificates", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
-            if (includePending != null)
+            if ((includePending != null))
             {
                 uri.AppendQuery("includePending", TypeFormatters.ConvertToString(includePending), true);
             }
@@ -595,7 +595,7 @@ namespace Azure.Security.KeyVault.Certificates
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -613,7 +613,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.Reset(_endpoint);
             uri.AppendPath("/deletedcertificates/", false);
             uri.AppendPath(certificateName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -631,7 +631,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.Reset(_endpoint);
             uri.AppendPath("/deletedcertificates/", false);
             uri.AppendPath(certificateName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -649,7 +649,7 @@ namespace Azure.Security.KeyVault.Certificates
             uri.AppendPath("/deletedcertificates/", false);
             uri.AppendPath(certificateName, true);
             uri.AppendPath("/recover", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

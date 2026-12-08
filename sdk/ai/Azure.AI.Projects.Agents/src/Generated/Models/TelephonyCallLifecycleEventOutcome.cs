@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The outcome of one telephony lifecycle observation. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct TelephonyCallLifecycleEventOutcome : IEquatable<TelephonyCallLifecycleEventOutcome>
     {
         private readonly string _value;
@@ -70,18 +70,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCallLifecycleEventOutcome"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCallLifecycleEventOutcome?(string value) => value == null ? (TelephonyCallLifecycleEventOutcome?)null : new TelephonyCallLifecycleEventOutcome(value);
+        public static implicit operator TelephonyCallLifecycleEventOutcome?(string value) => (value == null) ? ((TelephonyCallLifecycleEventOutcome?)null) : new TelephonyCallLifecycleEventOutcome(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TelephonyCallLifecycleEventOutcome other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TelephonyCallLifecycleEventOutcome other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TelephonyCallLifecycleEventOutcome other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -61,7 +61,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(content, context);
+                using HttpMessage message = this.CreateCreateRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -89,7 +89,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(content, context);
+                using HttpMessage message = this.CreateCreateRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -105,8 +105,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<CommunicationUserIdentifierAndToken> Create(CommunicationIdentityCreateRequest body = default, CancellationToken cancellationToken = default)
         {
-            Response result = Create(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((CommunicationUserIdentifierAndToken)result, result);
+            Response result = this.Create(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CommunicationUserIdentifierAndToken)result), result);
         }
 
         /// <summary> Create a new identity, and optionally, an access token. </summary>
@@ -115,8 +115,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<CommunicationUserIdentifierAndToken>> CreateAsync(CommunicationIdentityCreateRequest body = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CommunicationUserIdentifierAndToken)result, result);
+            Response result = await this.CreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CommunicationUserIdentifierAndToken)result), result);
         }
 
         /// <summary>
@@ -137,7 +137,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(id, context);
+                using HttpMessage message = this.CreateDeleteRequest(id, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -165,7 +165,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(id, context);
+                using HttpMessage message = this.CreateDeleteRequest(id, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -181,7 +181,7 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Delete(string id, CancellationToken cancellationToken = default)
         {
-            return Delete(id, cancellationToken.ToRequestContext());
+            return this.Delete(id, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete the identity, revoke all tokens for the identity and delete all associated data. </summary>
@@ -190,7 +190,7 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> DeleteAsync(string id, CancellationToken cancellationToken = default)
         {
-            return await DeleteAsync(id, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(id, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -211,7 +211,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRevokeAccessTokensRequest(id, context);
+                using HttpMessage message = this.CreateRevokeAccessTokensRequest(id, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -239,7 +239,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRevokeAccessTokensRequest(id, context);
+                using HttpMessage message = this.CreateRevokeAccessTokensRequest(id, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -255,7 +255,7 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response RevokeAccessTokens(string id, CancellationToken cancellationToken = default)
         {
-            return RevokeAccessTokens(id, cancellationToken.ToRequestContext());
+            return this.RevokeAccessTokens(id, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Revoke all access tokens for the specific identity. </summary>
@@ -264,7 +264,7 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> RevokeAccessTokensAsync(string id, CancellationToken cancellationToken = default)
         {
-            return await RevokeAccessTokensAsync(id, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RevokeAccessTokensAsync(id, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -286,7 +286,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateIssueAccessTokenRequest(id, content, context);
+                using HttpMessage message = this.CreateIssueAccessTokenRequest(id, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -315,7 +315,7 @@ namespace Azure.Communication.Identity
             scope.Start();
             try
             {
-                using HttpMessage message = CreateIssueAccessTokenRequest(id, content, context);
+                using HttpMessage message = this.CreateIssueAccessTokenRequest(id, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -332,8 +332,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<CommunicationIdentityAccessToken> IssueAccessToken(string id, CommunicationIdentityAccessTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = IssueAccessToken(id, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((CommunicationIdentityAccessToken)result, result);
+            Response result = this.IssueAccessToken(id, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CommunicationIdentityAccessToken)result), result);
         }
 
         /// <summary> Issue a new token for an identity. </summary>
@@ -343,8 +343,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<CommunicationIdentityAccessToken>> IssueAccessTokenAsync(string id, CommunicationIdentityAccessTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = await IssueAccessTokenAsync(id, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CommunicationIdentityAccessToken)result, result);
+            Response result = await this.IssueAccessTokenAsync(id, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CommunicationIdentityAccessToken)result), result);
         }
     }
 }

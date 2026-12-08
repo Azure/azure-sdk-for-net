@@ -23,8 +23,8 @@ namespace Specs.Azure.Versioning.PreviewVersion
 
         public PreviewVersionClient(Uri endpoint, PreviewVersionClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public PreviewVersionClient(PreviewVersionClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public PreviewVersionClient(PreviewVersionClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

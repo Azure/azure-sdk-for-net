@@ -9,10 +9,10 @@ using System.ClientModel.Primitives;
 
 namespace _Type.Model.Inheritance.EnumDiscriminator
 {
-    [ModelReaderWriterBuildable(typeof(Cobra))]
-    [ModelReaderWriterBuildable(typeof(Dog))]
-    [ModelReaderWriterBuildable(typeof(Golden))]
-    [ModelReaderWriterBuildable(typeof(Snake))]
+    [ModelReaderWriterBuildableAttribute(typeof(Cobra))]
+    [ModelReaderWriterBuildableAttribute(typeof(Dog))]
+    [ModelReaderWriterBuildableAttribute(typeof(Golden))]
+    [ModelReaderWriterBuildableAttribute(typeof(Snake))]
     public partial class _TypeModelInheritanceEnumDiscriminatorContext : ModelReaderWriterContext
     {
     }

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.ClientLocation._MoveToNewSubClient
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class MoveToNewSubClientHostExtensions
     {
         public static IClientBuilder AddMoveToNewSubClient(this IHostApplicationBuilder host, string sectionName) => throw null;

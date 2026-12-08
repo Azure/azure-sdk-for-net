@@ -24,7 +24,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/lineage/", false);
             uri.AppendPath(guid, true);
-            if (depth != null)
+            if ((depth != null))
             {
                 uri.AppendQuery("depth", TypeFormatters.ConvertToString(depth), true);
             }
@@ -45,16 +45,16 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/lineage/", false);
             uri.AppendPath(guid, true);
             uri.AppendPath("/next", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
             uri.AppendQuery("direction", direction, true);
-            if (offset != null)
+            if ((offset != null))
             {
                 uri.AppendQuery("offset", TypeFormatters.ConvertToString(offset), true);
             }
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
@@ -73,12 +73,12 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/lineage/uniqueAttribute/type/", false);
             uri.AppendPath(typeName, true);
-            if (depth != null)
+            if ((depth != null))
             {
                 uri.AppendQuery("depth", TypeFormatters.ConvertToString(depth), true);
             }
             uri.AppendQuery("direction", direction, true);
-            if (attribute != null)
+            if ((attribute != null))
             {
                 uri.AppendQuery("attr:qualifiedName", attribute, true);
             }

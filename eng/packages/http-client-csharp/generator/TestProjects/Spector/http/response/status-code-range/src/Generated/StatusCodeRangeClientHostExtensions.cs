@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Response.StatusCodeRange
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class StatusCodeRangeClientHostExtensions
     {
         public static IClientBuilder AddStatusCodeRangeClient(this IHostApplicationBuilder host, string sectionName) => throw null;

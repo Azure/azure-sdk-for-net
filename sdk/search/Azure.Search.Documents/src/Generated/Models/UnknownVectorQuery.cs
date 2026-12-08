@@ -24,7 +24,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="topicGraph"> Topic graph vector search options. </param>
         /// <param name="kind"> Type of query. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownVectorQuery(int? kNearestNeighborsCount, string fieldsRaw, bool? exhaustive, double? oversampling, float? weight, VectorThreshold threshold, string filterOverride, int? perDocumentVectorLimit, VectorQueryTopicGraph topicGraph, VectorQueryKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kNearestNeighborsCount, fieldsRaw, exhaustive, oversampling, weight, threshold, filterOverride, perDocumentVectorLimit, topicGraph, kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownVectorQuery(int? kNearestNeighborsCount, string fieldsRaw, bool? exhaustive, double? oversampling, float? weight, VectorThreshold threshold, string filterOverride, int? perDocumentVectorLimit, VectorQueryTopicGraph topicGraph, VectorQueryKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kNearestNeighborsCount, fieldsRaw, exhaustive, oversampling, weight, threshold, filterOverride, perDocumentVectorLimit, topicGraph, (kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

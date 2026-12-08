@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A reference to a versioned Foundry skill. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class AgentSkillReference
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

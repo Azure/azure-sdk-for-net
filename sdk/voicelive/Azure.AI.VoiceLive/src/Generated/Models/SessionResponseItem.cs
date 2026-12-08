@@ -35,7 +35,7 @@ namespace Azure.AI.VoiceLive
         {
             Type = @type;
             Id = id;
-            Object = @object;
+            this.Object = @object;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 

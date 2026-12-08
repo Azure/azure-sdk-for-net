@@ -15,7 +15,7 @@ namespace Azure.AI.Extensions.OpenAI
     /// Please use BrowserAutomationTool instead.
     /// See https://aka.ms/bat/docs for more information on Browser automation tool.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class BrowserAutomationPreviewTool : ResponseTool
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

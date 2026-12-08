@@ -26,7 +26,7 @@ namespace Azure.AI.Projects.Memory
         /// Defaults to 300 (5 minutes).
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         internal MemoryUpdateOptions(string scope, IList<ResponseItem> items, string previousUpdateId, int? updateDelay, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Scope = scope;

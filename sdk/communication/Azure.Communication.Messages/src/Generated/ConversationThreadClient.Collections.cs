@@ -36,7 +36,7 @@ namespace Azure.Communication.Messages
             /// <param name="channelId"> The id of channel. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConversationsCollectionResult(ConversationThreadClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetConversationsCollectionResult(ConversationThreadClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxPageSize = maxPageSize;
@@ -52,23 +52,23 @@ namespace Azure.Communication.Messages
             /// <returns> The pages of GetConversationsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedConversation result = (PagedConversation)response;
+                    PagedConversation result = ((PagedConversation)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationMessagesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -80,7 +80,7 @@ namespace Azure.Communication.Messages
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetConversationsRequest(nextLink, _maxPageSize, _participantId, _channelId, _context) : _client.CreateGetConversationsRequest(_maxPageSize, _participantId, _channelId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetConversationsRequest(nextLink, _maxPageSize, _participantId, _channelId, _context) : _client.CreateGetConversationsRequest(_maxPageSize, _participantId, _channelId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -111,7 +111,7 @@ namespace Azure.Communication.Messages
             /// <param name="channelId"> The id of channel. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConversationsAsyncCollectionResult(ConversationThreadClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetConversationsAsyncCollectionResult(ConversationThreadClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxPageSize = maxPageSize;
@@ -127,31 +127,31 @@ namespace Azure.Communication.Messages
             /// <returns> The pages of GetConversationsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedConversation result = (PagedConversation)response;
+                    PagedConversation result = ((PagedConversation)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationMessagesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -164,15 +164,15 @@ namespace Azure.Communication.Messages
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetConversationsRequest(nextLink, _maxPageSize, _participantId, _channelId, _context) : _client.CreateGetConversationsRequest(_maxPageSize, _participantId, _channelId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetConversationsRequest(nextLink, _maxPageSize, _participantId, _channelId, _context) : _client.CreateGetConversationsRequest(_maxPageSize, _participantId, _channelId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -203,7 +203,7 @@ namespace Azure.Communication.Messages
             /// <param name="channelId"> The id of channel. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConversationsCollectionResultOfT(ConversationThreadClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetConversationsCollectionResultOfT(ConversationThreadClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxPageSize = maxPageSize;
@@ -219,18 +219,18 @@ namespace Azure.Communication.Messages
             /// <returns> The pages of GetConversationsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<CommunicationConversation>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedConversation result = (PagedConversation)response;
+                    PagedConversation result = ((PagedConversation)response);
                     nextPage = result.NextLink;
-                    yield return Page<CommunicationConversation>.FromValues((IReadOnlyList<CommunicationConversation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<CommunicationConversation>.FromValues(((IReadOnlyList<CommunicationConversation>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -242,7 +242,7 @@ namespace Azure.Communication.Messages
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetConversationsRequest(nextLink, _maxPageSize, _participantId, _channelId, _context) : _client.CreateGetConversationsRequest(_maxPageSize, _participantId, _channelId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetConversationsRequest(nextLink, _maxPageSize, _participantId, _channelId, _context) : _client.CreateGetConversationsRequest(_maxPageSize, _participantId, _channelId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -273,7 +273,7 @@ namespace Azure.Communication.Messages
             /// <param name="channelId"> The id of channel. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConversationsAsyncCollectionResultOfT(ConversationThreadClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetConversationsAsyncCollectionResultOfT(ConversationThreadClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxPageSize = maxPageSize;
@@ -289,26 +289,26 @@ namespace Azure.Communication.Messages
             /// <returns> The pages of GetConversationsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<CommunicationConversation>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CommunicationConversation>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CommunicationConversation>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedConversation result = (PagedConversation)response;
+                    PagedConversation result = ((PagedConversation)response);
                     nextPage = result.NextLink;
-                    yield return Page<CommunicationConversation>.FromValues((IReadOnlyList<CommunicationConversation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<CommunicationConversation>.FromValues(((IReadOnlyList<CommunicationConversation>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -321,15 +321,15 @@ namespace Azure.Communication.Messages
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetConversationsRequest(nextLink, _maxPageSize, _participantId, _channelId, _context) : _client.CreateGetConversationsRequest(_maxPageSize, _participantId, _channelId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetConversationsRequest(nextLink, _maxPageSize, _participantId, _channelId, _context) : _client.CreateGetConversationsRequest(_maxPageSize, _participantId, _channelId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -360,7 +360,7 @@ namespace Azure.Communication.Messages
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesCollectionResult(ConversationThreadClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesCollectionResult(ConversationThreadClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _conversationId = conversationId;
@@ -376,23 +376,23 @@ namespace Azure.Communication.Messages
             /// <returns> The pages of GetMessagesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedConversationMessageItem result = (PagedConversationMessageItem)response;
+                    PagedConversationMessageItem result = ((PagedConversationMessageItem)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationMessagesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -404,7 +404,7 @@ namespace Azure.Communication.Messages
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMessagesRequest(nextLink, _conversationId, _maxPageSize, _participantId, _context) : _client.CreateGetMessagesRequest(_conversationId, _maxPageSize, _participantId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMessagesRequest(nextLink, _conversationId, _maxPageSize, _participantId, _context) : _client.CreateGetMessagesRequest(_conversationId, _maxPageSize, _participantId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -435,7 +435,7 @@ namespace Azure.Communication.Messages
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesAsyncCollectionResult(ConversationThreadClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesAsyncCollectionResult(ConversationThreadClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _conversationId = conversationId;
@@ -451,31 +451,31 @@ namespace Azure.Communication.Messages
             /// <returns> The pages of GetMessagesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedConversationMessageItem result = (PagedConversationMessageItem)response;
+                    PagedConversationMessageItem result = ((PagedConversationMessageItem)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureCommunicationMessagesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -488,15 +488,15 @@ namespace Azure.Communication.Messages
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMessagesRequest(nextLink, _conversationId, _maxPageSize, _participantId, _context) : _client.CreateGetMessagesRequest(_conversationId, _maxPageSize, _participantId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMessagesRequest(nextLink, _conversationId, _maxPageSize, _participantId, _context) : _client.CreateGetMessagesRequest(_conversationId, _maxPageSize, _participantId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -527,7 +527,7 @@ namespace Azure.Communication.Messages
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesCollectionResultOfT(ConversationThreadClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesCollectionResultOfT(ConversationThreadClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _conversationId = conversationId;
@@ -543,18 +543,18 @@ namespace Azure.Communication.Messages
             /// <returns> The pages of GetMessagesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ConversationMessageItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedConversationMessageItem result = (PagedConversationMessageItem)response;
+                    PagedConversationMessageItem result = ((PagedConversationMessageItem)response);
                     nextPage = result.NextLink;
-                    yield return Page<ConversationMessageItem>.FromValues((IReadOnlyList<ConversationMessageItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ConversationMessageItem>.FromValues(((IReadOnlyList<ConversationMessageItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -566,7 +566,7 @@ namespace Azure.Communication.Messages
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMessagesRequest(nextLink, _conversationId, _maxPageSize, _participantId, _context) : _client.CreateGetMessagesRequest(_conversationId, _maxPageSize, _participantId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMessagesRequest(nextLink, _conversationId, _maxPageSize, _participantId, _context) : _client.CreateGetMessagesRequest(_conversationId, _maxPageSize, _participantId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -597,7 +597,7 @@ namespace Azure.Communication.Messages
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesAsyncCollectionResultOfT(ConversationThreadClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesAsyncCollectionResultOfT(ConversationThreadClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _conversationId = conversationId;
@@ -613,26 +613,26 @@ namespace Azure.Communication.Messages
             /// <returns> The pages of GetMessagesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ConversationMessageItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ConversationMessageItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ConversationMessageItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedConversationMessageItem result = (PagedConversationMessageItem)response;
+                    PagedConversationMessageItem result = ((PagedConversationMessageItem)response);
                     nextPage = result.NextLink;
-                    yield return Page<ConversationMessageItem>.FromValues((IReadOnlyList<ConversationMessageItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ConversationMessageItem>.FromValues(((IReadOnlyList<ConversationMessageItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -645,15 +645,15 @@ namespace Azure.Communication.Messages
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMessagesRequest(nextLink, _conversationId, _maxPageSize, _participantId, _context) : _client.CreateGetMessagesRequest(_conversationId, _maxPageSize, _participantId, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMessagesRequest(nextLink, _conversationId, _maxPageSize, _participantId, _context) : _client.CreateGetMessagesRequest(_conversationId, _maxPageSize, _participantId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

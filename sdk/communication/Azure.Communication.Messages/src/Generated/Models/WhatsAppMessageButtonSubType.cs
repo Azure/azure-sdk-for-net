@@ -52,18 +52,18 @@ namespace Azure.Communication.Messages.Models.Channels
 
         /// <summary> Converts a string to a <see cref="WhatsAppMessageButtonSubType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator WhatsAppMessageButtonSubType?(string value) => value == null ? (WhatsAppMessageButtonSubType?)null : new WhatsAppMessageButtonSubType(value);
+        public static implicit operator WhatsAppMessageButtonSubType?(string value) => (value == null) ? ((WhatsAppMessageButtonSubType?)null) : new WhatsAppMessageButtonSubType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is WhatsAppMessageButtonSubType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is WhatsAppMessageButtonSubType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(WhatsAppMessageButtonSubType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

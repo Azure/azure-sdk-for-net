@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Messaging.WebPubSub.Chat
 {
     /// <summary> Represents the settings used to configure a <see cref="WebPubSubChatServiceClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class WebPubSubChatServiceClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>
@@ -34,22 +34,22 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             if (Uri.TryCreate(section["Endpoint"], UriKind.Absolute, out Uri endpoint))
             {
-                Endpoint = endpoint;
+                this.Endpoint = endpoint;
             }
             string hub = section["Hub"];
             if (!string.IsNullOrEmpty(hub))
             {
-                Hub = hub;
+                this.Hub = hub;
             }
             string connectionString = section["ConnectionString"];
             if (!string.IsNullOrEmpty(connectionString))
             {
-                ConnectionString = connectionString;
+                this.ConnectionString = connectionString;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new WebPubSubChatServiceClientOptions(optionsSection);
+                this.Options = new WebPubSubChatServiceClientOptions(optionsSection);
             }
         }
     }

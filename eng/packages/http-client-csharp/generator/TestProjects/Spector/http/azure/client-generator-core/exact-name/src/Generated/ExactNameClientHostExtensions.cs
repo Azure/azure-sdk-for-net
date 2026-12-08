@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.ExactName
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ExactNameClientHostExtensions
     {
         public static IClientBuilder AddExactNameClient(this IHostApplicationBuilder host, string sectionName) => throw null;

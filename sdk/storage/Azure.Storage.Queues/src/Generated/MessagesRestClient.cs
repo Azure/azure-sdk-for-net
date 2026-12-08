@@ -76,7 +76,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDequeueRequest(numberOfMessages, visibilityTimeout, timeout, context);
+                using HttpMessage message = this.CreateDequeueRequest(numberOfMessages, visibilityTimeout, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -118,7 +118,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDequeueRequest(numberOfMessages, visibilityTimeout, timeout, context);
+                using HttpMessage message = this.CreateDequeueRequest(numberOfMessages, visibilityTimeout, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -148,8 +148,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ReceivedMessages> Dequeue(int? numberOfMessages = default, int? visibilityTimeout = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = Dequeue(numberOfMessages, visibilityTimeout, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((ReceivedMessages)result, result);
+            Response result = this.Dequeue(numberOfMessages, visibilityTimeout, timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ReceivedMessages)result), result);
         }
 
         /// <summary> Retrieves one or more messages from the front of the queue. </summary>
@@ -172,8 +172,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ReceivedMessages>> DequeueAsync(int? numberOfMessages = default, int? visibilityTimeout = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await DequeueAsync(numberOfMessages, visibilityTimeout, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReceivedMessages)result, result);
+            Response result = await this.DequeueAsync(numberOfMessages, visibilityTimeout, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ReceivedMessages)result), result);
         }
 
         /// <summary>
@@ -197,7 +197,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateClearRequest(timeout, context);
+                using HttpMessage message = this.CreateClearRequest(timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -228,7 +228,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateClearRequest(timeout, context);
+                using HttpMessage message = this.CreateClearRequest(timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -247,7 +247,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Clear(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Clear(timeout, cancellationToken.ToRequestContext());
+            return this.Clear(timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes all messages from the specified queue. </summary>
@@ -259,7 +259,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> ClearAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await ClearAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ClearAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -298,7 +298,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateEnqueueRequest(content, visibilityTimeout, messageTimeToLive, timeout, context);
+                using HttpMessage message = this.CreateEnqueueRequest(content, visibilityTimeout, messageTimeToLive, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -344,7 +344,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreateEnqueueRequest(content, visibilityTimeout, messageTimeToLive, timeout, context);
+                using HttpMessage message = this.CreateEnqueueRequest(content, visibilityTimeout, messageTimeToLive, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -383,8 +383,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ListOfSentMessage> Enqueue(QueueMessage queueMessage, int? visibilityTimeout = default, int? messageTimeToLive = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = Enqueue(queueMessage, visibilityTimeout, messageTimeToLive, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListOfSentMessage)result, result);
+            Response result = this.Enqueue(queueMessage, visibilityTimeout, messageTimeToLive, timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ListOfSentMessage)result), result);
         }
 
         /// <summary>
@@ -416,8 +416,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ListOfSentMessage>> EnqueueAsync(QueueMessage queueMessage, int? visibilityTimeout = default, int? messageTimeToLive = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await EnqueueAsync(queueMessage, visibilityTimeout, messageTimeToLive, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListOfSentMessage)result, result);
+            Response result = await this.EnqueueAsync(queueMessage, visibilityTimeout, messageTimeToLive, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ListOfSentMessage)result), result);
         }
 
         /// <summary>
@@ -447,7 +447,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePeekRequest(numberOfMessages, timeout, context);
+                using HttpMessage message = this.CreatePeekRequest(numberOfMessages, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -484,7 +484,7 @@ namespace Azure.Storage.Queues
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePeekRequest(numberOfMessages, timeout, context);
+                using HttpMessage message = this.CreatePeekRequest(numberOfMessages, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -509,8 +509,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<PeekedMessages> Peek(int? numberOfMessages = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = Peek(numberOfMessages, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((PeekedMessages)result, result);
+            Response result = this.Peek(numberOfMessages, timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PeekedMessages)result), result);
         }
 
         /// <summary> Retrieves one or more messages from the front of the queue, but does not alter the visibility of the message. </summary>
@@ -528,8 +528,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<PeekedMessages>> PeekAsync(int? numberOfMessages = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await PeekAsync(numberOfMessages, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PeekedMessages)result, result);
+            Response result = await this.PeekAsync(numberOfMessages, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PeekedMessages)result), result);
         }
     }
 }

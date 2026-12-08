@@ -18,13 +18,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ToolboxTool PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeFileSearchToolboxTool(document.RootElement, options);
+                        return FileSearchToolboxTool.DeserializeFileSearchToolboxTool(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(FileSearchToolboxTool)} does not support reading '{options.Format}' format.");
@@ -34,7 +34,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -45,11 +45,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<FileSearchToolboxTool>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<FileSearchToolboxTool>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FileSearchToolboxTool IPersistableModel<FileSearchToolboxTool>.Create(BinaryData data, ModelReaderWriterOptions options) => (FileSearchToolboxTool)PersistableModelCreateCore(data, options);
+        FileSearchToolboxTool IPersistableModel<FileSearchToolboxTool>.Create(BinaryData data, ModelReaderWriterOptions options) => ((FileSearchToolboxTool)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<FileSearchToolboxTool>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -59,7 +59,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<FileSearchToolboxTool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -67,8 +67,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(FileSearchToolboxTool)} does not support writing '{format}' format.");
             }
@@ -81,11 +81,11 @@ namespace Azure.AI.Projects.Agents
             if (Optional.IsDefined(RankingOptions))
             {
                 writer.WritePropertyName("ranking_options"u8);
-                writer.WriteObjectValue(RankingOptions, options);
+                writer.WriteObjectValue<FileSearchToolRankingOptions>(RankingOptions, options);
             }
             if (Optional.IsDefined(Filters, _filtersIsDefined))
             {
-                if (Filters != null)
+                if ((Filters != null))
                 {
                     writer.WritePropertyName("filters"u8);
 #if NET6_0_OR_GREATER
@@ -108,7 +108,7 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (string item in VectorStoreIds)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -121,26 +121,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FileSearchToolboxTool IJsonModel<FileSearchToolboxTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (FileSearchToolboxTool)JsonModelCreateCore(ref reader, options);
+        FileSearchToolboxTool IJsonModel<FileSearchToolboxTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((FileSearchToolboxTool)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ToolboxTool JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(FileSearchToolboxTool)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeFileSearchToolboxTool(document.RootElement, options);
+            return FileSearchToolboxTool.DeserializeFileSearchToolboxTool(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static FileSearchToolboxTool DeserializeFileSearchToolboxTool(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -173,14 +173,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("tool_configs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, ToolConfig> dictionary = new Dictionary<string, ToolConfig>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -194,7 +194,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("max_num_results"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -203,7 +203,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("ranking_options"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -213,7 +213,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("filters"u8))
                 {
                     filtersIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         filters = null;
                         continue;
@@ -223,14 +223,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("vector_store_ids"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -242,7 +242,7 @@ namespace Azure.AI.Projects.Agents
                     vectorStoreIds = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -251,12 +251,12 @@ namespace Azure.AI.Projects.Agents
                 @type,
                 name,
                 description,
-                toolConfigs ?? new ChangeTrackingDictionary<string, ToolConfig>(),
+                (toolConfigs ?? new ChangeTrackingDictionary<string, ToolConfig>()),
                 additionalBinaryDataProperties,
                 maxResultCount,
                 rankingOptions,
                 filters,
-                vectorStoreIds ?? new ChangeTrackingList<string>())
+                (vectorStoreIds ?? new ChangeTrackingList<string>()))
             {
                 _filtersIsDefined = filtersIsDefined
             };

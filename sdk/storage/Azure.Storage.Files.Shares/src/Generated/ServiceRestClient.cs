@@ -67,7 +67,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetPropertiesRequest(content, timeout, context);
+                using HttpMessage message = this.CreateSetPropertiesRequest(content, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -96,7 +96,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetPropertiesRequest(content, timeout, context);
+                using HttpMessage message = this.CreateSetPropertiesRequest(content, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -113,7 +113,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetProperties(ShareServiceProperties storageServiceProperties, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return SetProperties(storageServiceProperties, timeout, cancellationToken.ToRequestContext());
+            return this.SetProperties(storageServiceProperties, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets properties for a storage account's File service endpoint, including properties for Storage Analytics metrics and CORS (Cross-Origin Resource Sharing) rules. </summary>
@@ -123,7 +123,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetPropertiesAsync(ShareServiceProperties storageServiceProperties, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await SetPropertiesAsync(storageServiceProperties, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetPropertiesAsync(storageServiceProperties, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -144,7 +144,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(timeout, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -172,7 +172,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(timeout, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -188,8 +188,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ShareServiceProperties> GetProperties(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetProperties(timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((ShareServiceProperties)result, result);
+            Response result = this.GetProperties(timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ShareServiceProperties)result), result);
         }
 
         /// <summary> Gets the properties of a storage account's File service, including properties for Storage Analytics metrics and CORS (Cross-Origin Resource Sharing) rules. </summary>
@@ -198,8 +198,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ShareServiceProperties>> GetPropertiesAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetPropertiesAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ShareServiceProperties)result, result);
+            Response result = await this.GetPropertiesAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ShareServiceProperties)result), result);
         }
 
         /// <summary>
@@ -224,7 +224,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSharesSegmentRequest(prefix, marker, maxresults, timeout, include, context);
+                using HttpMessage message = this.CreateGetSharesSegmentRequest(prefix, marker, maxresults, timeout, include, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -256,7 +256,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSharesSegmentRequest(prefix, marker, maxresults, timeout, include, context);
+                using HttpMessage message = this.CreateGetSharesSegmentRequest(prefix, marker, maxresults, timeout, include, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -276,8 +276,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ListSharesResponse> GetSharesSegment(string prefix = default, string marker = default, int? maxresults = default, int? timeout = default, IEnumerable<ListSharesIncludeType> include = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetSharesSegment(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListSharesResponse)result, result);
+            Response result = this.GetSharesSegment(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ListSharesResponse)result), result);
         }
 
         /// <summary> The List Shares Segment operation returns a list of the shares and share snapshots under the specified account. </summary>
@@ -290,8 +290,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ListSharesResponse>> GetSharesSegmentAsync(string prefix = default, string marker = default, int? maxresults = default, int? timeout = default, IEnumerable<ListSharesIncludeType> include = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetSharesSegmentAsync(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListSharesResponse)result, result);
+            Response result = await this.GetSharesSegmentAsync(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ListSharesResponse)result), result);
         }
 
         /// <summary>
@@ -313,7 +313,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetUserDelegationKeyRequest(content, timeout, context);
+                using HttpMessage message = this.CreateGetUserDelegationKeyRequest(content, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -342,7 +342,7 @@ namespace Azure.Storage.Files.Shares
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetUserDelegationKeyRequest(content, timeout, context);
+                using HttpMessage message = this.CreateGetUserDelegationKeyRequest(content, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -359,8 +359,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<UserDelegationKey> GetUserDelegationKey(KeyInfo keyInfo, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetUserDelegationKey(keyInfo, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserDelegationKey)result, result);
+            Response result = this.GetUserDelegationKey(keyInfo, timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((UserDelegationKey)result), result);
         }
 
         /// <summary> Retrieves a user delegation key for the File service. This can be used to generate a user delegation SAS. </summary>
@@ -370,8 +370,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<UserDelegationKey>> GetUserDelegationKeyAsync(KeyInfo keyInfo, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetUserDelegationKeyAsync(keyInfo, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserDelegationKey)result, result);
+            Response result = await this.GetUserDelegationKeyAsync(keyInfo, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((UserDelegationKey)result), result);
         }
     }
 }

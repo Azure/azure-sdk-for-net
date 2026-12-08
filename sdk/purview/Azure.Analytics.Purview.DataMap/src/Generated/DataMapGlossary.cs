@@ -70,7 +70,7 @@ namespace Azure.Analytics.Purview.DataMap
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBatchGetRequest(limit, offset, sort, ignoreTermsAndCategories, context);
+                using HttpMessage message = this.CreateBatchGetRequest(limit, offset, sort, ignoreTermsAndCategories, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -104,7 +104,7 @@ namespace Azure.Analytics.Purview.DataMap
             scope.Start();
             try
             {
-                using HttpMessage message = CreateBatchGetRequest(limit, offset, sort, ignoreTermsAndCategories, context);
+                using HttpMessage message = this.CreateBatchGetRequest(limit, offset, sort, ignoreTermsAndCategories, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -128,7 +128,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<IReadOnlyList<AtlasGlossary>> BatchGet(int? limit = default, int? offset = default, string sort = default, bool? ignoreTermsAndCategories = default, CancellationToken cancellationToken = default)
         {
-            Response result = BatchGet(limit, offset, sort, ignoreTermsAndCategories, cancellationToken.ToRequestContext());
+            Response result = this.BatchGet(limit, offset, sort, ignoreTermsAndCategories, cancellationToken.ToRequestContext());
             List<AtlasGlossary> value = new List<AtlasGlossary>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -136,7 +136,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasGlossary.DeserializeAtlasGlossary(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasGlossary>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasGlossary>)value), result);
         }
 
         /// <summary>
@@ -153,7 +153,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<IReadOnlyList<AtlasGlossary>>> BatchGetAsync(int? limit = default, int? offset = default, string sort = default, bool? ignoreTermsAndCategories = default, CancellationToken cancellationToken = default)
         {
-            Response result = await BatchGetAsync(limit, offset, sort, ignoreTermsAndCategories, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.BatchGetAsync(limit, offset, sort, ignoreTermsAndCategories, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasGlossary> value = new List<AtlasGlossary>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -161,7 +161,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasGlossary.DeserializeAtlasGlossary(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasGlossary>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasGlossary>)value), result);
         }
 
         /// <summary>
@@ -185,7 +185,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRequest(content, context);
+                using HttpMessage message = this.CreateCreateRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -216,7 +216,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRequest(content, context);
+                using HttpMessage message = this.CreateCreateRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -235,8 +235,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Create(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = this.Create(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossary)result), result);
         }
 
         /// <summary> Create a glossary. </summary>
@@ -248,8 +248,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = await this.CreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossary)result), result);
         }
 
         /// <summary>
@@ -273,7 +273,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateCategoriesRequest(content, context);
+                using HttpMessage message = this.CreateCreateCategoriesRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -304,7 +304,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateCategoriesRequest(content, context);
+                using HttpMessage message = this.CreateCreateCategoriesRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -324,7 +324,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            Response result = CreateCategories(content, cancellationToken.ToRequestContext());
+            Response result = this.CreateCategories(content, cancellationToken.ToRequestContext());
             List<AtlasGlossaryCategory> value = new List<AtlasGlossaryCategory>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -332,7 +332,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasGlossaryCategory>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasGlossaryCategory>)value), result);
         }
 
         /// <summary> Create glossary category in bulk. </summary>
@@ -345,7 +345,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            Response result = await CreateCategoriesAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.CreateCategoriesAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasGlossaryCategory> value = new List<AtlasGlossaryCategory>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -353,7 +353,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasGlossaryCategory>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasGlossaryCategory>)value), result);
         }
 
         /// <summary>
@@ -377,7 +377,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateCategoryRequest(content, context);
+                using HttpMessage message = this.CreateCreateCategoryRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -408,7 +408,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateCategoryRequest(content, context);
+                using HttpMessage message = this.CreateCreateCategoryRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -427,8 +427,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateCategory(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = this.CreateCategory(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossaryCategory)result), result);
         }
 
         /// <summary> Create a glossary category. </summary>
@@ -440,8 +440,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateCategoryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = await this.CreateCategoryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossaryCategory)result), result);
         }
 
         /// <summary>
@@ -466,7 +466,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-                using HttpMessage message = CreateGetCategoryRequest(categoryId, context);
+                using HttpMessage message = this.CreateGetCategoryRequest(categoryId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -498,7 +498,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-                using HttpMessage message = CreateGetCategoryRequest(categoryId, context);
+                using HttpMessage message = this.CreateGetCategoryRequest(categoryId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -518,8 +518,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-            Response result = GetCategory(categoryId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = this.GetCategory(categoryId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossaryCategory)result), result);
         }
 
         /// <summary> Get specific glossary category by its GUID. </summary>
@@ -532,8 +532,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-            Response result = await GetCategoryAsync(categoryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = await this.GetCategoryAsync(categoryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossaryCategory)result), result);
         }
 
         /// <summary>
@@ -560,7 +560,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateCategoryRequest(categoryId, content, context);
+                using HttpMessage message = this.CreateUpdateCategoryRequest(categoryId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -594,7 +594,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateCategoryRequest(categoryId, content, context);
+                using HttpMessage message = this.CreateUpdateCategoryRequest(categoryId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -616,8 +616,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateCategory(categoryId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = this.UpdateCategory(categoryId, body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossaryCategory)result), result);
         }
 
         /// <summary> Update the given glossary category by its GUID. </summary>
@@ -632,8 +632,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateCategoryAsync(categoryId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = await this.UpdateCategoryAsync(categoryId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossaryCategory)result), result);
         }
 
         /// <summary>
@@ -658,7 +658,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-                using HttpMessage message = CreateDeleteCategoryRequest(categoryId, context);
+                using HttpMessage message = this.CreateDeleteCategoryRequest(categoryId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -690,7 +690,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-                using HttpMessage message = CreateDeleteCategoryRequest(categoryId, context);
+                using HttpMessage message = this.CreateDeleteCategoryRequest(categoryId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -710,7 +710,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-            return DeleteCategory(categoryId, cancellationToken.ToRequestContext());
+            return this.DeleteCategory(categoryId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a glossary category. </summary>
@@ -723,7 +723,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-            return await DeleteCategoryAsync(categoryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteCategoryAsync(categoryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -751,7 +751,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreatePartialUpdateCategoryRequest(categoryId, content, context);
+                using HttpMessage message = this.CreatePartialUpdateCategoryRequest(categoryId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -786,7 +786,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreatePartialUpdateCategoryRequest(categoryId, content, context);
+                using HttpMessage message = this.CreatePartialUpdateCategoryRequest(categoryId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -815,8 +815,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            Response result = PartialUpdateCategory(categoryId, content, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = this.PartialUpdateCategory(categoryId, content, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossaryCategory)result), result);
         }
 
         /// <summary>
@@ -838,8 +838,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            Response result = await PartialUpdateCategoryAsync(categoryId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = await this.PartialUpdateCategoryAsync(categoryId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossaryCategory)result), result);
         }
 
         /// <summary>
@@ -868,7 +868,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-                using HttpMessage message = CreateGetRelatedCategoriesRequest(categoryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetRelatedCategoriesRequest(categoryId, limit, offset, sort, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -904,7 +904,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-                using HttpMessage message = CreateGetRelatedCategoriesRequest(categoryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetRelatedCategoriesRequest(categoryId, limit, offset, sort, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -930,10 +930,10 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-            Response result = GetRelatedCategories(categoryId, limit, offset, sort, cancellationToken.ToRequestContext());
+            Response result = this.GetRelatedCategories(categoryId, limit, offset, sort, cancellationToken.ToRequestContext());
             IDictionary<string, IList<AtlasRelatedCategoryHeader>> value = new Dictionary<string, IList<AtlasRelatedCategoryHeader>>();
             BinaryData data = result.Content;
-            return Response.FromValue((IReadOnlyDictionary<string, IList<AtlasRelatedCategoryHeader>>)value, result);
+            return Response.FromValue(((IReadOnlyDictionary<string, IList<AtlasRelatedCategoryHeader>>)value), result);
         }
 
         /// <summary>
@@ -952,10 +952,10 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-            Response result = await GetRelatedCategoriesAsync(categoryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetRelatedCategoriesAsync(categoryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             IDictionary<string, IList<AtlasRelatedCategoryHeader>> value = new Dictionary<string, IList<AtlasRelatedCategoryHeader>>();
             BinaryData data = result.Content;
-            return Response.FromValue((IReadOnlyDictionary<string, IList<AtlasRelatedCategoryHeader>>)value, result);
+            return Response.FromValue(((IReadOnlyDictionary<string, IList<AtlasRelatedCategoryHeader>>)value), result);
         }
 
         /// <summary>
@@ -983,7 +983,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-                using HttpMessage message = CreateGetCategoryTermsRequest(categoryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetCategoryTermsRequest(categoryId, limit, offset, sort, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1018,7 +1018,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-                using HttpMessage message = CreateGetCategoryTermsRequest(categoryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetCategoryTermsRequest(categoryId, limit, offset, sort, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1041,7 +1041,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-            Response result = GetCategoryTerms(categoryId, limit, offset, sort, cancellationToken.ToRequestContext());
+            Response result = this.GetCategoryTerms(categoryId, limit, offset, sort, cancellationToken.ToRequestContext());
             List<AtlasRelatedTermHeader> value = new List<AtlasRelatedTermHeader>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -1049,7 +1049,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasRelatedTermHeader>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasRelatedTermHeader>)value), result);
         }
 
         /// <summary> Get all terms associated with the specific category. </summary>
@@ -1065,7 +1065,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
-            Response result = await GetCategoryTermsAsync(categoryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetCategoryTermsAsync(categoryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasRelatedTermHeader> value = new List<AtlasRelatedTermHeader>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -1073,7 +1073,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasRelatedTermHeader>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasRelatedTermHeader>)value), result);
         }
 
         /// <summary>
@@ -1098,7 +1098,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateTermRequest(content, includeTermHierarchy, context);
+                using HttpMessage message = this.CreateCreateTermRequest(content, includeTermHierarchy, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1130,7 +1130,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateTermRequest(content, includeTermHierarchy, context);
+                using HttpMessage message = this.CreateCreateTermRequest(content, includeTermHierarchy, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1150,8 +1150,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateTerm(body, includeTermHierarchy, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = this.CreateTerm(body, includeTermHierarchy, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossaryTerm)result), result);
         }
 
         /// <summary> Create a glossary term. </summary>
@@ -1164,8 +1164,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateTermAsync(body, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = await this.CreateTermAsync(body, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossaryTerm)result), result);
         }
 
         /// <summary>
@@ -1190,7 +1190,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-                using HttpMessage message = CreateGetTermRequest(termId, context);
+                using HttpMessage message = this.CreateGetTermRequest(termId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1222,7 +1222,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-                using HttpMessage message = CreateGetTermRequest(termId, context);
+                using HttpMessage message = this.CreateGetTermRequest(termId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1242,8 +1242,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-            Response result = GetTerm(termId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = this.GetTerm(termId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossaryTerm)result), result);
         }
 
         /// <summary> Get a specific glossary term by its GUID. . </summary>
@@ -1256,8 +1256,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-            Response result = await GetTermAsync(termId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = await this.GetTermAsync(termId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossaryTerm)result), result);
         }
 
         /// <summary>
@@ -1285,7 +1285,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateTermRequest(termId, content, includeTermHierarchy, context);
+                using HttpMessage message = this.CreateUpdateTermRequest(termId, content, includeTermHierarchy, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1320,7 +1320,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateTermRequest(termId, content, includeTermHierarchy, context);
+                using HttpMessage message = this.CreateUpdateTermRequest(termId, content, includeTermHierarchy, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1343,8 +1343,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateTerm(termId, body, includeTermHierarchy, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = this.UpdateTerm(termId, body, includeTermHierarchy, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossaryTerm)result), result);
         }
 
         /// <summary> Update the given glossary term by its GUID. </summary>
@@ -1360,8 +1360,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateTermAsync(termId, body, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = await this.UpdateTermAsync(termId, body, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossaryTerm)result), result);
         }
 
         /// <summary>
@@ -1386,7 +1386,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-                using HttpMessage message = CreateDeleteTermRequest(termId, context);
+                using HttpMessage message = this.CreateDeleteTermRequest(termId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1418,7 +1418,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-                using HttpMessage message = CreateDeleteTermRequest(termId, context);
+                using HttpMessage message = this.CreateDeleteTermRequest(termId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1438,7 +1438,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-            return DeleteTerm(termId, cancellationToken.ToRequestContext());
+            return this.DeleteTerm(termId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a glossary term. </summary>
@@ -1451,7 +1451,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-            return await DeleteTermAsync(termId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteTermAsync(termId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1480,7 +1480,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreatePartialUpdateTermRequest(termId, content, includeTermHierarchy, context);
+                using HttpMessage message = this.CreatePartialUpdateTermRequest(termId, content, includeTermHierarchy, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1516,7 +1516,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreatePartialUpdateTermRequest(termId, content, includeTermHierarchy, context);
+                using HttpMessage message = this.CreatePartialUpdateTermRequest(termId, content, includeTermHierarchy, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1546,8 +1546,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            Response result = PartialUpdateTerm(termId, content, includeTermHierarchy, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = this.PartialUpdateTerm(termId, content, includeTermHierarchy, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossaryTerm)result), result);
         }
 
         /// <summary>
@@ -1570,8 +1570,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            Response result = await PartialUpdateTermAsync(termId, content, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = await this.PartialUpdateTermAsync(termId, content, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossaryTerm)result), result);
         }
 
         /// <summary>
@@ -1596,7 +1596,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateTermsRequest(content, includeTermHierarchy, context);
+                using HttpMessage message = this.CreateCreateTermsRequest(content, includeTermHierarchy, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1628,7 +1628,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateTermsRequest(content, includeTermHierarchy, context);
+                using HttpMessage message = this.CreateCreateTermsRequest(content, includeTermHierarchy, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1649,7 +1649,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            Response result = CreateTerms(content, includeTermHierarchy, cancellationToken.ToRequestContext());
+            Response result = this.CreateTerms(content, includeTermHierarchy, cancellationToken.ToRequestContext());
             List<AtlasGlossaryTerm> value = new List<AtlasGlossaryTerm>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -1657,7 +1657,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasGlossaryTerm>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasGlossaryTerm>)value), result);
         }
 
         /// <summary> Create glossary terms in bulk. </summary>
@@ -1671,7 +1671,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            Response result = await CreateTermsAsync(content, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.CreateTermsAsync(content, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasGlossaryTerm> value = new List<AtlasGlossaryTerm>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -1679,7 +1679,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasGlossaryTerm>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasGlossaryTerm>)value), result);
         }
 
         /// <summary>
@@ -1708,7 +1708,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-                using HttpMessage message = CreateGetEntitiesAssignedWithTermRequest(termId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetEntitiesAssignedWithTermRequest(termId, limit, offset, sort, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1744,7 +1744,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-                using HttpMessage message = CreateGetEntitiesAssignedWithTermRequest(termId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetEntitiesAssignedWithTermRequest(termId, limit, offset, sort, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1770,7 +1770,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-            Response result = GetEntitiesAssignedWithTerm(termId, limit, offset, sort, cancellationToken.ToRequestContext());
+            Response result = this.GetEntitiesAssignedWithTerm(termId, limit, offset, sort, cancellationToken.ToRequestContext());
             List<AtlasRelatedObjectId> value = new List<AtlasRelatedObjectId>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -1778,7 +1778,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasRelatedObjectId.DeserializeAtlasRelatedObjectId(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasRelatedObjectId>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasRelatedObjectId>)value), result);
         }
 
         /// <summary>
@@ -1797,7 +1797,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-            Response result = await GetEntitiesAssignedWithTermAsync(termId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetEntitiesAssignedWithTermAsync(termId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasRelatedObjectId> value = new List<AtlasRelatedObjectId>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -1805,7 +1805,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasRelatedObjectId.DeserializeAtlasRelatedObjectId(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasRelatedObjectId>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasRelatedObjectId>)value), result);
         }
 
         /// <summary>
@@ -1836,7 +1836,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAssignTermToEntitiesRequest(termId, content, context);
+                using HttpMessage message = this.CreateAssignTermToEntitiesRequest(termId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1874,7 +1874,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAssignTermToEntitiesRequest(termId, content, context);
+                using HttpMessage message = this.CreateAssignTermToEntitiesRequest(termId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1903,7 +1903,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return AssignTermToEntities(termId, content, cancellationToken.ToRequestContext());
+            return this.AssignTermToEntities(termId, content, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1925,7 +1925,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await AssignTermToEntitiesAsync(termId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AssignTermToEntitiesAsync(termId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1952,7 +1952,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDeleteTermAssignmentFromEntitiesRequest(termId, content, context);
+                using HttpMessage message = this.CreateDeleteTermAssignmentFromEntitiesRequest(termId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1986,7 +1986,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDeleteTermAssignmentFromEntitiesRequest(termId, content, context);
+                using HttpMessage message = this.CreateDeleteTermAssignmentFromEntitiesRequest(termId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2009,7 +2009,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return DeleteTermAssignmentFromEntities(termId, content, cancellationToken.ToRequestContext());
+            return this.DeleteTermAssignmentFromEntities(termId, content, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete the term assignment for the given list of related objects. </summary>
@@ -2025,7 +2025,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await DeleteTermAssignmentFromEntitiesAsync(termId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteTermAssignmentFromEntitiesAsync(termId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2054,7 +2054,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-                using HttpMessage message = CreateGetRelatedTermsRequest(termId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetRelatedTermsRequest(termId, limit, offset, sort, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2090,7 +2090,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-                using HttpMessage message = CreateGetRelatedTermsRequest(termId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetRelatedTermsRequest(termId, limit, offset, sort, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2116,10 +2116,10 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-            Response result = GetRelatedTerms(termId, limit, offset, sort, cancellationToken.ToRequestContext());
+            Response result = this.GetRelatedTerms(termId, limit, offset, sort, cancellationToken.ToRequestContext());
             IDictionary<string, IList<AtlasRelatedTermHeader>> value = new Dictionary<string, IList<AtlasRelatedTermHeader>>();
             BinaryData data = result.Content;
-            return Response.FromValue((IReadOnlyDictionary<string, IList<AtlasRelatedTermHeader>>)value, result);
+            return Response.FromValue(((IReadOnlyDictionary<string, IList<AtlasRelatedTermHeader>>)value), result);
         }
 
         /// <summary>
@@ -2138,10 +2138,10 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
-            Response result = await GetRelatedTermsAsync(termId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetRelatedTermsAsync(termId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             IDictionary<string, IList<AtlasRelatedTermHeader>> value = new Dictionary<string, IList<AtlasRelatedTermHeader>>();
             BinaryData data = result.Content;
-            return Response.FromValue((IReadOnlyDictionary<string, IList<AtlasRelatedTermHeader>>)value, result);
+            return Response.FromValue(((IReadOnlyDictionary<string, IList<AtlasRelatedTermHeader>>)value), result);
         }
 
         /// <summary>
@@ -2166,7 +2166,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetGlossaryRequest(glossaryId, context);
+                using HttpMessage message = this.CreateGetGlossaryRequest(glossaryId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2198,7 +2198,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetGlossaryRequest(glossaryId, context);
+                using HttpMessage message = this.CreateGetGlossaryRequest(glossaryId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2218,8 +2218,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = GetGlossary(glossaryId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = this.GetGlossary(glossaryId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossary)result), result);
         }
 
         /// <summary> Get a specific Glossary by its GUID. </summary>
@@ -2232,8 +2232,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = await GetGlossaryAsync(glossaryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = await this.GetGlossaryAsync(glossaryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossary)result), result);
         }
 
         /// <summary>
@@ -2261,7 +2261,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateRequest(glossaryId, content, ignoreTermsAndCategories, context);
+                using HttpMessage message = this.CreateUpdateRequest(glossaryId, content, ignoreTermsAndCategories, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2296,7 +2296,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateRequest(glossaryId, content, ignoreTermsAndCategories, context);
+                using HttpMessage message = this.CreateUpdateRequest(glossaryId, content, ignoreTermsAndCategories, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2319,8 +2319,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Update(glossaryId, body, ignoreTermsAndCategories, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = this.Update(glossaryId, body, ignoreTermsAndCategories, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossary)result), result);
         }
 
         /// <summary> Update the given glossary. </summary>
@@ -2336,8 +2336,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateAsync(glossaryId, body, ignoreTermsAndCategories, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = await this.UpdateAsync(glossaryId, body, ignoreTermsAndCategories, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossary)result), result);
         }
 
         /// <summary>
@@ -2363,7 +2363,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateDeleteRequest(glossaryId, context);
+                using HttpMessage message = this.CreateDeleteRequest(glossaryId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2396,7 +2396,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateDeleteRequest(glossaryId, context);
+                using HttpMessage message = this.CreateDeleteRequest(glossaryId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2419,7 +2419,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            return Delete(glossaryId, cancellationToken.ToRequestContext());
+            return this.Delete(glossaryId, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -2435,7 +2435,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            return await DeleteAsync(glossaryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(glossaryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2464,7 +2464,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetCategoriesRequest(glossaryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetCategoriesRequest(glossaryId, limit, offset, sort, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2500,7 +2500,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetCategoriesRequest(glossaryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetCategoriesRequest(glossaryId, limit, offset, sort, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2526,7 +2526,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = GetCategories(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext());
+            Response result = this.GetCategories(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext());
             List<AtlasGlossaryCategory> value = new List<AtlasGlossaryCategory>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -2534,7 +2534,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasGlossaryCategory>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasGlossaryCategory>)value), result);
         }
 
         /// <summary>
@@ -2553,7 +2553,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = await GetCategoriesAsync(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetCategoriesAsync(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasGlossaryCategory> value = new List<AtlasGlossaryCategory>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -2561,7 +2561,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasGlossaryCategory>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasGlossaryCategory>)value), result);
         }
 
         /// <summary>
@@ -2590,7 +2590,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetCategoriesHeadersRequest(glossaryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetCategoriesHeadersRequest(glossaryId, limit, offset, sort, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2626,7 +2626,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetCategoriesHeadersRequest(glossaryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetCategoriesHeadersRequest(glossaryId, limit, offset, sort, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2652,7 +2652,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = GetCategoriesHeaders(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext());
+            Response result = this.GetCategoriesHeaders(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext());
             List<AtlasRelatedCategoryHeader> value = new List<AtlasRelatedCategoryHeader>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -2660,7 +2660,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasRelatedCategoryHeader.DeserializeAtlasRelatedCategoryHeader(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasRelatedCategoryHeader>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasRelatedCategoryHeader>)value), result);
         }
 
         /// <summary>
@@ -2679,7 +2679,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = await GetCategoriesHeadersAsync(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetCategoriesHeadersAsync(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasRelatedCategoryHeader> value = new List<AtlasRelatedCategoryHeader>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -2687,7 +2687,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasRelatedCategoryHeader.DeserializeAtlasRelatedCategoryHeader(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasRelatedCategoryHeader>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasRelatedCategoryHeader>)value), result);
         }
 
         /// <summary>
@@ -2716,7 +2716,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetDetailedRequest(glossaryId, context);
+                using HttpMessage message = this.CreateGetDetailedRequest(glossaryId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2752,7 +2752,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetDetailedRequest(glossaryId, context);
+                using HttpMessage message = this.CreateGetDetailedRequest(glossaryId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2778,8 +2778,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = GetDetailed(glossaryId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryExtInfo)result, result);
+            Response result = this.GetDetailed(glossaryId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossaryExtInfo)result), result);
         }
 
         /// <summary>
@@ -2798,8 +2798,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = await GetDetailedAsync(glossaryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryExtInfo)result, result);
+            Response result = await this.GetDetailedAsync(glossaryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossaryExtInfo)result), result);
         }
 
         /// <summary>
@@ -2832,7 +2832,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreatePartialUpdateRequest(glossaryId, content, ignoreTermsAndCategories, context);
+                using HttpMessage message = this.CreatePartialUpdateRequest(glossaryId, content, ignoreTermsAndCategories, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2872,7 +2872,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreatePartialUpdateRequest(glossaryId, content, ignoreTermsAndCategories, context);
+                using HttpMessage message = this.CreatePartialUpdateRequest(glossaryId, content, ignoreTermsAndCategories, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2906,8 +2906,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            Response result = PartialUpdate(glossaryId, content, ignoreTermsAndCategories, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = this.PartialUpdate(glossaryId, content, ignoreTermsAndCategories, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasGlossary)result), result);
         }
 
         /// <summary>
@@ -2934,8 +2934,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromDictionary(body);
-            Response result = await PartialUpdateAsync(glossaryId, content, ignoreTermsAndCategories, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = await this.PartialUpdateAsync(glossaryId, content, ignoreTermsAndCategories, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasGlossary)result), result);
         }
 
         /// <summary>
@@ -2964,7 +2964,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetTermsRequest(glossaryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetTermsRequest(glossaryId, limit, offset, sort, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3000,7 +3000,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetTermsRequest(glossaryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetTermsRequest(glossaryId, limit, offset, sort, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3026,7 +3026,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = GetTerms(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext());
+            Response result = this.GetTerms(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext());
             List<AtlasGlossaryTerm> value = new List<AtlasGlossaryTerm>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -3034,7 +3034,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasGlossaryTerm>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasGlossaryTerm>)value), result);
         }
 
         /// <summary>
@@ -3053,7 +3053,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = await GetTermsAsync(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetTermsAsync(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasGlossaryTerm> value = new List<AtlasGlossaryTerm>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -3061,7 +3061,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasGlossaryTerm>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasGlossaryTerm>)value), result);
         }
 
         /// <summary>
@@ -3090,7 +3090,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetTermHeadersRequest(glossaryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetTermHeadersRequest(glossaryId, limit, offset, sort, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3126,7 +3126,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-                using HttpMessage message = CreateGetTermHeadersRequest(glossaryId, limit, offset, sort, context);
+                using HttpMessage message = this.CreateGetTermHeadersRequest(glossaryId, limit, offset, sort, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3152,7 +3152,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = GetTermHeaders(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext());
+            Response result = this.GetTermHeaders(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext());
             List<AtlasRelatedTermHeader> value = new List<AtlasRelatedTermHeader>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -3160,7 +3160,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasRelatedTermHeader>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasRelatedTermHeader>)value), result);
         }
 
         /// <summary>
@@ -3179,7 +3179,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
-            Response result = await GetTermHeadersAsync(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetTermHeadersAsync(glossaryId, limit, offset, sort, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasRelatedTermHeader> value = new List<AtlasRelatedTermHeader>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -3187,7 +3187,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasRelatedTermHeader>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasRelatedTermHeader>)value), result);
         }
     }
 }

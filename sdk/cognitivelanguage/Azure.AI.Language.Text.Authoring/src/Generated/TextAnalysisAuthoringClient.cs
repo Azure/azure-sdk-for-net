@@ -53,7 +53,7 @@ namespace Azure.AI.Language.Text.Authoring
             options ??= new TextAnalysisAuthoringClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -75,7 +75,7 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <summary> Initializes a new instance of TextAnalysisAuthoringClient from a <see cref="TextAnalysisAuthoringClientSettings"/>. </summary>
         /// <param name="settings"> The settings for TextAnalysisAuthoringClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public TextAnalysisAuthoringClient(TextAnalysisAuthoringClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }

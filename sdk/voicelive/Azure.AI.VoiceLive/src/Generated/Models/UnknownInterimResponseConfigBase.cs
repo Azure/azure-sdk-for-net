@@ -20,7 +20,7 @@ namespace Azure.AI.VoiceLive
         /// </param>
         /// <param name="latencyThresholdMs"> Latency threshold in milliseconds before triggering interim response. Default is 2000ms. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownInterimResponseConfigBase(InterimResponseConfigType @type, IList<InterimResponseTrigger> triggers, int? latencyThresholdMs, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", triggers, latencyThresholdMs, additionalBinaryDataProperties)
+        internal UnknownInterimResponseConfigBase(InterimResponseConfigType @type, IList<InterimResponseTrigger> triggers, int? latencyThresholdMs, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type != default) ? @type : "unknown", triggers, latencyThresholdMs, additionalBinaryDataProperties)
         {
         }
     }

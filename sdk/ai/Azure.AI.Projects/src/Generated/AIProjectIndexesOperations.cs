@@ -220,7 +220,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetIndexRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetIndexRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -254,7 +254,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateGetIndexRequest(name, version, options);
+                using PipelineMessage message = this.CreateGetIndexRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -276,8 +276,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = GetIndex(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AIProjectIndex)result, result.GetRawResponse());
+            ClientResult result = this.GetIndex(name, version, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AIProjectIndex)result), result.GetRawResponse());
         }
 
         /// <summary> Get the specific version of the Index. The service returns 404 Not Found error if the Index does not exist. </summary>
@@ -292,8 +292,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            ClientResult result = await GetIndexAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AIProjectIndex)result, result.GetRawResponse());
+            ClientResult result = await this.GetIndexAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AIProjectIndex)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -320,7 +320,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateDeleteRequest(name, version, options);
+                using PipelineMessage message = this.CreateDeleteRequest(name, version, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -354,7 +354,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-                using PipelineMessage message = CreateDeleteRequest(name, version, options);
+                using PipelineMessage message = this.CreateDeleteRequest(name, version, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -376,7 +376,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            return Delete(name, version, cancellationToken.ToRequestOptions());
+            return this.Delete(name, version, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Delete the specific version of the Index. The service returns 204 No Content if the Index was deleted successfully or if the Index does not exist. </summary>
@@ -391,7 +391,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
-            return await DeleteAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -420,7 +420,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateOrUpdateRequest(name, version, content, options);
+                using PipelineMessage message = this.CreateCreateOrUpdateRequest(name, version, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -456,7 +456,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(version, nameof(version));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateOrUpdateRequest(name, version, content, options);
+                using PipelineMessage message = this.CreateCreateOrUpdateRequest(name, version, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)

@@ -17,7 +17,7 @@ namespace Azure.ClientGenerator.Core.ApiVersion.ClientApiVersions
 
         public ClientApiVersionsClientOptions(ServiceVersion version = LatestVersion) => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal ClientApiVersionsClientOptions(IConfigurationSection section) : base(section, null) => throw null;
 
         public enum ServiceVersion

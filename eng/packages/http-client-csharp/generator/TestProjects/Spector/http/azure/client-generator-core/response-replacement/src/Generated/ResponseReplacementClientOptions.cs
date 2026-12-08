@@ -15,7 +15,7 @@ namespace Specs.Azure.ClientGenerator.Core.ResponseReplacement
     {
         public ResponseReplacementClientOptions() => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal ResponseReplacementClientOptions(IConfigurationSection section) : base(section, null) => throw null;
     }
 }

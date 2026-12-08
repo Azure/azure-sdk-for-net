@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Property.AdditionalProperties
 {
-    [PersistableModelProxy(typeof(UnknownIsUnknownAdditionalPropertiesDiscriminated))]
+    [PersistableModelProxyAttribute(typeof(UnknownIsUnknownAdditionalPropertiesDiscriminated))]
     public abstract partial class IsUnknownAdditionalPropertiesDiscriminated : IJsonModel<IsUnknownAdditionalPropertiesDiscriminated>
     {
         internal IsUnknownAdditionalPropertiesDiscriminated() => throw null;

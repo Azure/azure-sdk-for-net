@@ -67,18 +67,18 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a string to a <see cref="VectorSearchVectorizerKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VectorSearchVectorizerKind?(string value) => value == null ? (VectorSearchVectorizerKind?)null : new VectorSearchVectorizerKind(value);
+        public static implicit operator VectorSearchVectorizerKind?(string value) => (value == null) ? ((VectorSearchVectorizerKind?)null) : new VectorSearchVectorizerKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VectorSearchVectorizerKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VectorSearchVectorizerKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VectorSearchVectorizerKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

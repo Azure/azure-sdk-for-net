@@ -16,13 +16,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VoiceAgentTurnDetectionConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeVoiceAgentAzureSemanticVadTurnDetection(document.RootElement, options);
+                        return VoiceAgentAzureSemanticVadTurnDetection.DeserializeVoiceAgentAzureSemanticVadTurnDetection(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(VoiceAgentAzureSemanticVadTurnDetection)} does not support reading '{options.Format}' format.");
@@ -32,7 +32,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -43,11 +43,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentAzureSemanticVadTurnDetection IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>.Create(BinaryData data, ModelReaderWriterOptions options) => (VoiceAgentAzureSemanticVadTurnDetection)PersistableModelCreateCore(data, options);
+        VoiceAgentAzureSemanticVadTurnDetection IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>.Create(BinaryData data, ModelReaderWriterOptions options) => ((VoiceAgentAzureSemanticVadTurnDetection)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -57,7 +57,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<VoiceAgentAzureSemanticVadTurnDetection>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -65,8 +65,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentAzureSemanticVadTurnDetection)} does not support writing '{format}' format.");
             }
@@ -93,10 +93,10 @@ namespace Azure.AI.Projects.Agents
             }
             if (Optional.IsDefined(EndOfUtteranceDetection, _endOfUtteranceDetectionIsDefined))
             {
-                if (EndOfUtteranceDetection != null)
+                if ((EndOfUtteranceDetection != null))
                 {
                     writer.WritePropertyName("end_of_utterance_detection"u8);
-                    writer.WriteObjectValue(EndOfUtteranceDetection, options);
+                    writer.WriteObjectValue<VoiceAgentEndOfUtteranceDetection>(EndOfUtteranceDetection, options);
                 }
                 else
                 {
@@ -129,7 +129,7 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (string item in Languages)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -142,26 +142,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentAzureSemanticVadTurnDetection IJsonModel<VoiceAgentAzureSemanticVadTurnDetection>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (VoiceAgentAzureSemanticVadTurnDetection)JsonModelCreateCore(ref reader, options);
+        VoiceAgentAzureSemanticVadTurnDetection IJsonModel<VoiceAgentAzureSemanticVadTurnDetection>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((VoiceAgentAzureSemanticVadTurnDetection)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VoiceAgentTurnDetectionConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAzureSemanticVadTurnDetection>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentAzureSemanticVadTurnDetection)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeVoiceAgentAzureSemanticVadTurnDetection(document.RootElement, options);
+            return VoiceAgentAzureSemanticVadTurnDetection.DeserializeVoiceAgentAzureSemanticVadTurnDetection(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static VoiceAgentAzureSemanticVadTurnDetection DeserializeVoiceAgentAzureSemanticVadTurnDetection(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -188,7 +188,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("auto_truncate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -197,7 +197,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("threshold"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -206,7 +206,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("prefix_padding_ms"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -215,7 +215,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("silence_duration_ms"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -224,7 +224,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("idle_timeout_ms"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -234,7 +234,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("end_of_utterance_detection"u8))
                 {
                     endOfUtteranceDetectionIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         endOfUtteranceDetection = null;
                         continue;
@@ -244,7 +244,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("speech_duration_ms"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -253,7 +253,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("remove_filler_words"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -262,7 +262,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("create_response"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -271,7 +271,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("interrupt_response"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -280,14 +280,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("languages"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -299,7 +299,7 @@ namespace Azure.AI.Projects.Agents
                     languages = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -317,7 +317,7 @@ namespace Azure.AI.Projects.Agents
                 removeFillerWords,
                 createResponseEnabled,
                 interruptResponseEnabled,
-                languages ?? new ChangeTrackingList<string>())
+                (languages ?? new ChangeTrackingList<string>()))
             {
                 _endOfUtteranceDetectionIsDefined = endOfUtteranceDetectionIsDefined
             };

@@ -47,7 +47,7 @@ namespace Azure.AI.Agents.Persistent
         internal PersistentAgentThread(string id, string @object, DateTimeOffset createdAt, ToolResources toolResources, IReadOnlyDictionary<string, string> metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             CreatedAt = createdAt;
             ToolResources = toolResources;
             Metadata = metadata;

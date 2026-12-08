@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Data.AI
 {
     /// <summary> Extension methods to add <see cref="InferenceClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class InferenceClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="InferenceClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

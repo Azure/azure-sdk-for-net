@@ -22,8 +22,8 @@ namespace Specs.Azure.ClientGenerator.Core.ResponseReplacement
 
         public ResponseReplacementClient(Uri endpoint, ResponseReplacementClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public ResponseReplacementClient(ResponseReplacementClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public ResponseReplacementClient(ResponseReplacementClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

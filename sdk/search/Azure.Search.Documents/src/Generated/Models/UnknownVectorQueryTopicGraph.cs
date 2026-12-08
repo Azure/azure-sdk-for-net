@@ -15,7 +15,7 @@ namespace Azure.Search.Documents.Models
         /// <summary> Initializes a new instance of <see cref="UnknownVectorQueryTopicGraph"/>. </summary>
         /// <param name="kind"> The kind of topic graph vector search to use. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownVectorQueryTopicGraph(VectorSearchTopicGraphKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownVectorQueryTopicGraph(VectorSearchTopicGraphKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

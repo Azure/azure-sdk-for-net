@@ -26,13 +26,13 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual KeyInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KeyInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KeyInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeKeyInfo(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return KeyInfo.DeserializeKeyInfo(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(KeyInfo)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KeyInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KeyInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -50,15 +50,15 @@ namespace Azure.Storage.Blobs.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "KeyInfo");
+                            this.WriteXml(writer, options, "KeyInfo");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
@@ -67,11 +67,11 @@ namespace Azure.Storage.Blobs.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<KeyInfo>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<KeyInfo>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        KeyInfo IPersistableModel<KeyInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        KeyInfo IPersistableModel<KeyInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => ((KeyInfo)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<KeyInfo>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
@@ -79,7 +79,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="keyInfo"> The <see cref="KeyInfo"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(KeyInfo keyInfo)
         {
-            if (keyInfo == null)
+            if ((keyInfo == null))
             {
                 return null;
             }
@@ -93,14 +93,14 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -110,13 +110,13 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KeyInfo>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<KeyInfo>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
                 throw new FormatException($"The model {nameof(KeyInfo)} does not support writing '{format}' format.");
             }
 
-            SerializeStart(writer, options);
+            this.SerializeStart(writer, options);
             writer.WriteStartElement("Expiry");
             writer.WriteValue(Expiry);
             writer.WriteEndElement();
@@ -132,7 +132,7 @@ namespace Azure.Storage.Blobs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static KeyInfo DeserializeKeyInfo(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -144,19 +144,19 @@ namespace Azure.Storage.Blobs.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "Start")
+                if ((localName == "Start"))
                 {
-                    start = (string)child;
+                    start = ((string)child);
                     continue;
                 }
-                if (localName == "Expiry")
+                if ((localName == "Expiry"))
                 {
-                    expiry = (string)child;
+                    expiry = ((string)child);
                     continue;
                 }
-                if (localName == "DelegatedUserTid")
+                if ((localName == "DelegatedUserTid"))
                 {
-                    delegatedUserTid = (string)child;
+                    delegatedUserTid = ((string)child);
                     continue;
                 }
             }
@@ -165,6 +165,6 @@ namespace Azure.Storage.Blobs.Models
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

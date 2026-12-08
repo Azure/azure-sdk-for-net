@@ -22,13 +22,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TelephonyCallJob PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTelephonyCallJob(document.RootElement, options);
+                        return TelephonyCallJob.DeserializeTelephonyCallJob(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(TelephonyCallJob)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -49,11 +49,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TelephonyCallJob>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TelephonyCallJob>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TelephonyCallJob IPersistableModel<TelephonyCallJob>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        TelephonyCallJob IPersistableModel<TelephonyCallJob>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TelephonyCallJob>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Agents
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeTelephonyCallJob(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return TelephonyCallJob.DeserializeTelephonyCallJob(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -71,7 +71,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<TelephonyCallJob>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -79,13 +79,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TelephonyCallJob)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("destination"u8);
-            writer.WriteObjectValue(Destination, options);
+            writer.WriteObjectValue<TelephonyOutboundDestination>(Destination, options);
             writer.WritePropertyName("connection_name"u8);
             writer.WriteStringValue(ConnectionName);
             writer.WritePropertyName("source"u8);
@@ -102,7 +102,7 @@ namespace Azure.AI.Projects.Agents
                 foreach (var item in StructuredInputs)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -121,12 +121,12 @@ namespace Azure.AI.Projects.Agents
             if (Optional.IsDefined(Schedule))
             {
                 writer.WritePropertyName("schedule"u8);
-                writer.WriteObjectValue(Schedule, options);
+                writer.WriteObjectValue<TelephonyCallJobSchedule>(Schedule, options);
             }
             writer.WritePropertyName("id"u8);
             writer.WriteStringValue(Id);
             writer.WritePropertyName("object"u8);
-            writer.WriteStringValue(Object);
+            writer.WriteStringValue(this.Object);
             writer.WritePropertyName("agent_name"u8);
             writer.WriteStringValue(AgentName);
             writer.WritePropertyName("status"u8);
@@ -134,10 +134,10 @@ namespace Azure.AI.Projects.Agents
             if (Optional.IsDefined(Cancellation))
             {
                 writer.WritePropertyName("cancellation"u8);
-                writer.WriteObjectValue(Cancellation, options);
+                writer.WriteObjectValue<TelephonyCallJobCancellation>(Cancellation, options);
             }
             writer.WritePropertyName("retry_policy"u8);
-            writer.WriteObjectValue(RetryPolicy, options);
+            writer.WriteObjectValue<TelephonyOutboundRetryPolicy>(RetryPolicy, options);
             writer.WritePropertyName("attempt_count"u8);
             writer.WriteNumberValue(AttemptCount);
             if (Optional.IsDefined(NextAttemptAt))
@@ -156,7 +156,7 @@ namespace Azure.AI.Projects.Agents
             writer.WriteNumberValue(CreatedAt, "U");
             writer.WritePropertyName("updated_at"u8);
             writer.WriteNumberValue(UpdatedAt, "U");
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -175,26 +175,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TelephonyCallJob IJsonModel<TelephonyCallJob>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        TelephonyCallJob IJsonModel<TelephonyCallJob>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TelephonyCallJob JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TelephonyCallJob)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTelephonyCallJob(document.RootElement, options);
+            return TelephonyCallJob.DeserializeTelephonyCallJob(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TelephonyCallJob DeserializeTelephonyCallJob(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -241,14 +241,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("structured_inputs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -262,7 +262,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("schedule"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -291,7 +291,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("cancellation"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -310,7 +310,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("next_attempt_at"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -319,7 +319,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("terminal_reason"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -341,7 +341,7 @@ namespace Azure.AI.Projects.Agents
                     updatedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -351,7 +351,7 @@ namespace Azure.AI.Projects.Agents
                 connectionName,
                 source,
                 purpose,
-                structuredInputs ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                (structuredInputs ?? new ChangeTrackingDictionary<string, BinaryData>()),
                 schedule,
                 id,
                 @object,

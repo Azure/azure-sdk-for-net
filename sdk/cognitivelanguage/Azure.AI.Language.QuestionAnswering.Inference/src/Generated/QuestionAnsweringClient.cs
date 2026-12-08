@@ -39,7 +39,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             options ??= new QuestionAnsweringClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -53,8 +53,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 
         /// <summary> Initializes a new instance of QuestionAnsweringClient from a <see cref="QuestionAnsweringClientSettings"/>. </summary>
         /// <param name="settings"> The settings for QuestionAnsweringClient. </param>
-        [Experimental("SCME0002")]
-        public QuestionAnsweringClient(QuestionAnsweringClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public QuestionAnsweringClient(QuestionAnsweringClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -90,7 +90,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetAnswersRequest(projectName, deploymentName, content, context);
+                using HttpMessage message = this.CreateGetAnswersRequest(projectName, deploymentName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -126,7 +126,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetAnswersRequest(projectName, deploymentName, content, context);
+                using HttpMessage message = this.CreateGetAnswersRequest(projectName, deploymentName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -150,8 +150,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
             Argument.AssertNotNull(knowledgeBaseQueryOptions, nameof(knowledgeBaseQueryOptions));
 
-            Response result = GetAnswers(projectName, deploymentName, knowledgeBaseQueryOptions, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnswersResult)result, result);
+            Response result = this.GetAnswers(projectName, deploymentName, knowledgeBaseQueryOptions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AnswersResult)result), result);
         }
 
         /// <summary> Answers the specified question using your knowledge base. </summary>
@@ -168,8 +168,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
             Argument.AssertNotNull(knowledgeBaseQueryOptions, nameof(knowledgeBaseQueryOptions));
 
-            Response result = await GetAnswersAsync(projectName, deploymentName, knowledgeBaseQueryOptions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnswersResult)result, result);
+            Response result = await this.GetAnswersAsync(projectName, deploymentName, knowledgeBaseQueryOptions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AnswersResult)result), result);
         }
 
         /// <summary>
@@ -193,7 +193,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetAnswersFromTextRequest(content, context);
+                using HttpMessage message = this.CreateGetAnswersFromTextRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -224,7 +224,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGetAnswersFromTextRequest(content, context);
+                using HttpMessage message = this.CreateGetAnswersFromTextRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -243,8 +243,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         {
             Argument.AssertNotNull(textQueryOptions, nameof(textQueryOptions));
 
-            Response result = GetAnswersFromText(textQueryOptions, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnswersFromTextResult)result, result);
+            Response result = this.GetAnswersFromText(textQueryOptions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AnswersFromTextResult)result), result);
         }
 
         /// <summary> Answers the specified question using the provided text in the body. </summary>
@@ -256,8 +256,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         {
             Argument.AssertNotNull(textQueryOptions, nameof(textQueryOptions));
 
-            Response result = await GetAnswersFromTextAsync(textQueryOptions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnswersFromTextResult)result, result);
+            Response result = await this.GetAnswersFromTextAsync(textQueryOptions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AnswersFromTextResult)result), result);
         }
     }
 }

@@ -20,8 +20,8 @@ namespace Specs.Azure.ClientGenerator.Core.ResponseAsBool
 
         public ResponseAsBoolClient(Uri endpoint, ResponseAsBoolClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public ResponseAsBoolClient(ResponseAsBoolClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public ResponseAsBoolClient(ResponseAsBoolClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

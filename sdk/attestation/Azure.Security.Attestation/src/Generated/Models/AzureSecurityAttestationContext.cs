@@ -13,16 +13,16 @@ namespace Azure.Security.Attestation
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(AttestationOpenIdMetadata))]
-    [ModelReaderWriterBuildable(typeof(AttestationResult))]
-    [ModelReaderWriterBuildable(typeof(PolicyCertificatesModificationResult))]
-    [ModelReaderWriterBuildable(typeof(PolicyModificationResult))]
-    [ModelReaderWriterBuildable(typeof(SealedAttestationResult))]
-    [ModelReaderWriterBuildable(typeof(StoredAttestationPolicy))]
-    [ModelReaderWriterBuildable(typeof(TcbBaseline))]
-    [ModelReaderWriterBuildable(typeof(TcbBaselineResult))]
-    [ModelReaderWriterBuildable(typeof(TpmAttestationRequest))]
-    [ModelReaderWriterBuildable(typeof(TpmAttestationResponse))]
+    [ModelReaderWriterBuildableAttribute(typeof(AttestationOpenIdMetadata))]
+    [ModelReaderWriterBuildableAttribute(typeof(AttestationResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(PolicyCertificatesModificationResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(PolicyModificationResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(SealedAttestationResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(StoredAttestationPolicy))]
+    [ModelReaderWriterBuildableAttribute(typeof(TcbBaseline))]
+    [ModelReaderWriterBuildableAttribute(typeof(TcbBaselineResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(TpmAttestationRequest))]
+    [ModelReaderWriterBuildableAttribute(typeof(TpmAttestationResponse))]
     public partial class AzureSecurityAttestationContext : ModelReaderWriterContext
     {
     }

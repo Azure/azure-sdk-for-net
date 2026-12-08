@@ -60,7 +60,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetGenerationJobRequest(jobId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetGenerationJobRequest(jobId, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -89,7 +89,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateGetGenerationJobRequest(jobId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateGetGenerationJobRequest(jobId, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -106,8 +106,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<DataGenerationJob> GetGenerationJob(string jobId, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = GetGenerationJob(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((DataGenerationJob)result, result.GetRawResponse());
+            ClientResult result = this.GetGenerationJob(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((DataGenerationJob)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified data generation job and its current status. </summary>
@@ -117,8 +117,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<DataGenerationJob>> GetGenerationJobAsync(string jobId, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await GetGenerationJobAsync(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((DataGenerationJob)result, result.GetRawResponse());
+            ClientResult result = await this.GetGenerationJobAsync(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((DataGenerationJob)result), result.GetRawResponse());
         }
 
         /// <summary> Submits a new data generation job for asynchronous execution. </summary>
@@ -128,14 +128,14 @@ namespace Azure.AI.Projects
         /// <param name="operationId"> Client-generated unique ID for idempotent retries. When absent, the server creates the job unconditionally. </param>
         /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <returns> The response returned from the service. </returns>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         internal virtual OperationResult CreateGenerationJob(bool waitUntilCompleted, BinaryContent content, string foundryFeatures = default, string operationId = default, RequestOptions options = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataGenerationJobs.CreateGenerationJob");
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCreateGenerationJobRequest(content, foundryFeatures, operationId, options);
+                using PipelineMessage message = this.CreateCreateGenerationJobRequest(content, foundryFeatures, operationId, options);
                 return OperationResultHelpers.ProcessMessage(Pipeline, message, options, OperationFinalStateVia.OperationLocation, waitUntilCompleted);
             }
             catch (Exception e)
@@ -152,14 +152,14 @@ namespace Azure.AI.Projects
         /// <param name="operationId"> Client-generated unique ID for idempotent retries. When absent, the server creates the job unconditionally. </param>
         /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <returns> The response returned from the service. </returns>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         internal virtual async Task<OperationResult> CreateGenerationJobAsync(bool waitUntilCompleted, BinaryContent content, string foundryFeatures = default, string operationId = default, RequestOptions options = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataGenerationJobs.CreateGenerationJob");
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCreateGenerationJobRequest(content, foundryFeatures, operationId, options);
+                using PipelineMessage message = this.CreateCreateGenerationJobRequest(content, foundryFeatures, operationId, options);
                 return await OperationResultHelpers.ProcessMessageAsync(Pipeline, message, options, OperationFinalStateVia.OperationLocation, waitUntilCompleted).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -175,10 +175,10 @@ namespace Azure.AI.Projects
         /// <param name="foundryFeatures"> A feature flag opt-in required when using preview operations or modifying persisted preview resources. </param>
         /// <param name="operationId"> Client-generated unique ID for idempotent retries. When absent, the server creates the job unconditionally. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         internal virtual OperationResult CreateGenerationJob(bool waitUntilCompleted, DataGenerationJobInputs job, FoundryFeaturesOptInKeys? foundryFeatures = default, string operationId = default, CancellationToken cancellationToken = default)
         {
-            OperationResult result = CreateGenerationJob(waitUntilCompleted, job, foundryFeatures?.ToSerialString(), operationId, cancellationToken.ToRequestOptions());
+            OperationResult result = this.CreateGenerationJob(waitUntilCompleted, job, foundryFeatures?.ToSerialString(), operationId, cancellationToken.ToRequestOptions());
             return result;
         }
 
@@ -188,10 +188,10 @@ namespace Azure.AI.Projects
         /// <param name="foundryFeatures"> A feature flag opt-in required when using preview operations or modifying persisted preview resources. </param>
         /// <param name="operationId"> Client-generated unique ID for idempotent retries. When absent, the server creates the job unconditionally. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         internal virtual async Task<OperationResult> CreateGenerationJobAsync(bool waitUntilCompleted, DataGenerationJobInputs job, FoundryFeaturesOptInKeys? foundryFeatures = default, string operationId = default, CancellationToken cancellationToken = default)
         {
-            OperationResult result = await CreateGenerationJobAsync(waitUntilCompleted, job, foundryFeatures?.ToSerialString(), operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            OperationResult result = await this.CreateGenerationJobAsync(waitUntilCompleted, job, foundryFeatures?.ToSerialString(), operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return result;
         }
 
@@ -214,7 +214,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCancelGenerationJobRequest(jobId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCancelGenerationJobRequest(jobId, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -243,7 +243,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateCancelGenerationJobRequest(jobId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateCancelGenerationJobRequest(jobId, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -260,8 +260,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<DataGenerationJob> CancelGenerationJob(string jobId, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = CancelGenerationJob(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((DataGenerationJob)result, result.GetRawResponse());
+            ClientResult result = this.CancelGenerationJob(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((DataGenerationJob)result), result.GetRawResponse());
         }
 
         /// <summary> Cancels the specified data generation job if it is still in progress. </summary>
@@ -271,8 +271,8 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<DataGenerationJob>> CancelGenerationJobAsync(string jobId, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await CancelGenerationJobAsync(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((DataGenerationJob)result, result.GetRawResponse());
+            ClientResult result = await this.CancelGenerationJobAsync(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((DataGenerationJob)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -294,7 +294,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDeleteGenerationJobRequest(jobId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateDeleteGenerationJobRequest(jobId, foundryFeatures, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -323,7 +323,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                using PipelineMessage message = CreateDeleteGenerationJobRequest(jobId, foundryFeatures, options);
+                using PipelineMessage message = this.CreateDeleteGenerationJobRequest(jobId, foundryFeatures, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -340,7 +340,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult DeleteGenerationJob(string jobId, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            return DeleteGenerationJob(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return this.DeleteGenerationJob(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Removes the specified data generation job and its associated output. </summary>
@@ -350,7 +350,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult> DeleteGenerationJobAsync(string jobId, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteGenerationJobAsync(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteGenerationJobAsync(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
     }
 }

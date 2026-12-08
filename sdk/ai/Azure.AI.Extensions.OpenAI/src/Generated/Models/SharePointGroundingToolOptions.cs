@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> The sharepoint grounding tool parameters. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class SharePointGroundingToolOptions
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

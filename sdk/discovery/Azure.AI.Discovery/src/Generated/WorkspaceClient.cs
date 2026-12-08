@@ -48,7 +48,7 @@ namespace Azure.AI.Discovery
             options ??= new WorkspaceClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -71,7 +71,7 @@ namespace Azure.AI.Discovery
 
         /// <summary> Initializes a new instance of WorkspaceClient from a <see cref="WorkspaceClientSettings"/>. </summary>
         /// <param name="settings"> The settings for WorkspaceClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public WorkspaceClient(WorkspaceClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -85,25 +85,25 @@ namespace Azure.AI.Discovery
         /// <summary> Initializes a new instance of DiscoveryInvestigationsClient. </summary>
         public virtual DiscoveryInvestigationsClient GetDiscoveryInvestigationsClient()
         {
-            return Volatile.Read(ref _cachedDiscoveryInvestigationsClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryInvestigationsClient, new DiscoveryInvestigationsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryInvestigationsClient;
+            return (Volatile.Read(ref _cachedDiscoveryInvestigationsClient) ?? (Interlocked.CompareExchange(ref _cachedDiscoveryInvestigationsClient, new DiscoveryInvestigationsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryInvestigationsClient));
         }
 
         /// <summary> Initializes a new instance of DiscoveryConversationsClient. </summary>
         public virtual DiscoveryConversationsClient GetDiscoveryConversationsClient()
         {
-            return Volatile.Read(ref _cachedDiscoveryConversationsClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryConversationsClient, new DiscoveryConversationsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryConversationsClient;
+            return (Volatile.Read(ref _cachedDiscoveryConversationsClient) ?? (Interlocked.CompareExchange(ref _cachedDiscoveryConversationsClient, new DiscoveryConversationsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryConversationsClient));
         }
 
         /// <summary> Initializes a new instance of DiscoveryToolsClient. </summary>
         public virtual DiscoveryToolsClient GetDiscoveryToolsClient()
         {
-            return Volatile.Read(ref _cachedDiscoveryToolsClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryToolsClient, new DiscoveryToolsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryToolsClient;
+            return (Volatile.Read(ref _cachedDiscoveryToolsClient) ?? (Interlocked.CompareExchange(ref _cachedDiscoveryToolsClient, new DiscoveryToolsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryToolsClient));
         }
 
         /// <summary> Initializes a new instance of DiscoveryTasksClient. </summary>
         public virtual DiscoveryTasksClient GetDiscoveryTasksClient()
         {
-            return Volatile.Read(ref _cachedDiscoveryTasksClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryTasksClient, new DiscoveryTasksClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryTasksClient;
+            return (Volatile.Read(ref _cachedDiscoveryTasksClient) ?? (Interlocked.CompareExchange(ref _cachedDiscoveryTasksClient, new DiscoveryTasksClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryTasksClient));
         }
     }
 }

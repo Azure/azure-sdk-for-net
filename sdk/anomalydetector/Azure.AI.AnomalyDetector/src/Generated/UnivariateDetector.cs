@@ -68,7 +68,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectUnivariateEntireSeriesRequest(content, context);
+                using HttpMessage message = this.CreateDetectUnivariateEntireSeriesRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -102,7 +102,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectUnivariateEntireSeriesRequest(content, context);
+                using HttpMessage message = this.CreateDetectUnivariateEntireSeriesRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -134,7 +134,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectUnivariateLastPointRequest(content, context);
+                using HttpMessage message = this.CreateDetectUnivariateLastPointRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -166,7 +166,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectUnivariateLastPointRequest(content, context);
+                using HttpMessage message = this.CreateDetectUnivariateLastPointRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -188,8 +188,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = DetectUnivariateLastPoint(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((UnivariateLastDetectionResult)result, result);
+            Response result = this.DetectUnivariateLastPoint(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((UnivariateLastDetectionResult)result), result);
         }
 
         /// <summary>
@@ -204,8 +204,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await DetectUnivariateLastPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UnivariateLastDetectionResult)result, result);
+            Response result = await this.DetectUnivariateLastPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((UnivariateLastDetectionResult)result), result);
         }
 
         /// <summary>
@@ -229,7 +229,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectUnivariateChangePointRequest(content, context);
+                using HttpMessage message = this.CreateDetectUnivariateChangePointRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -260,7 +260,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectUnivariateChangePointRequest(content, context);
+                using HttpMessage message = this.CreateDetectUnivariateChangePointRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -279,8 +279,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = DetectUnivariateChangePoint(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((UnivariateChangePointDetectionResult)result, result);
+            Response result = this.DetectUnivariateChangePoint(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((UnivariateChangePointDetectionResult)result), result);
         }
 
         /// <summary> Evaluate the change point score of every series point. </summary>
@@ -292,8 +292,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await DetectUnivariateChangePointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UnivariateChangePointDetectionResult)result, result);
+            Response result = await this.DetectUnivariateChangePointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((UnivariateChangePointDetectionResult)result), result);
         }
     }
 }

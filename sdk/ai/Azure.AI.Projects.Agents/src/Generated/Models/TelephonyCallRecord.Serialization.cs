@@ -22,13 +22,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TelephonyCallRecord PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyCallRecord>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyCallRecord>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTelephonyCallRecord(document.RootElement, options);
+                        return TelephonyCallRecord.DeserializeTelephonyCallRecord(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(TelephonyCallRecord)} does not support reading '{options.Format}' format.");
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyCallRecord>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyCallRecord>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -49,11 +49,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TelephonyCallRecord>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TelephonyCallRecord>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TelephonyCallRecord IPersistableModel<TelephonyCallRecord>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        TelephonyCallRecord IPersistableModel<TelephonyCallRecord>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TelephonyCallRecord>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Agents
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeTelephonyCallRecord(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return TelephonyCallRecord.DeserializeTelephonyCallRecord(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -71,7 +71,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<TelephonyCallRecord>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -79,8 +79,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyCallRecord>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyCallRecord>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TelephonyCallRecord)} does not support writing '{format}' format.");
             }
@@ -155,22 +155,22 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStringValue(ProviderMessage);
             }
             writer.WritePropertyName("timing"u8);
-            writer.WriteObjectValue(Timing, options);
+            writer.WriteObjectValue<TelephonyCallTiming>(Timing, options);
             if (Optional.IsDefined(Trace))
             {
                 writer.WritePropertyName("trace"u8);
-                writer.WriteObjectValue(Trace, options);
+                writer.WriteObjectValue<TelephonyCallTrace>(Trace, options);
             }
             writer.WritePropertyName("events"u8);
             writer.WriteStartArray();
             foreach (TelephonyCallLifecycleEvent item in Events)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<TelephonyCallLifecycleEvent>(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("events_truncated"u8);
             writer.WriteBooleanValue(EventsTruncated);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -189,26 +189,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TelephonyCallRecord IJsonModel<TelephonyCallRecord>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        TelephonyCallRecord IJsonModel<TelephonyCallRecord>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TelephonyCallRecord JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TelephonyCallRecord>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TelephonyCallRecord>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TelephonyCallRecord)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTelephonyCallRecord(document.RootElement, options);
+            return TelephonyCallRecord.DeserializeTelephonyCallRecord(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TelephonyCallRecord DeserializeTelephonyCallRecord(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -278,7 +278,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("answered_at"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -287,7 +287,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("media_connected_at"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -296,7 +296,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("agent_session_ready_at"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -305,7 +305,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("ended_at"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -314,7 +314,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("duration_ms"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -323,7 +323,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("end_reason"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -332,7 +332,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("provider_status_code"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -341,7 +341,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("provider_sub_code"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -360,7 +360,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("trace"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -382,7 +382,7 @@ namespace Azure.AI.Projects.Agents
                     eventsTruncated = prop.Value.GetBoolean();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -407,7 +407,7 @@ namespace Azure.AI.Projects.Agents
                 providerMessage,
                 timing,
                 trace,
-                events ?? new ChangeTrackingList<TelephonyCallLifecycleEvent>(),
+                (events ?? new ChangeTrackingList<TelephonyCallLifecycleEvent>()),
                 eventsTruncated,
                 additionalBinaryDataProperties);
         }

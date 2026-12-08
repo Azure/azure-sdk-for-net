@@ -990,7 +990,7 @@ namespace Azure.AI.ContentUnderstanding
         /// </param>
         /// <param name="contents"> The extracted content. </param>
         /// <returns> A new <see cref="ContentUnderstanding.AnalysisResult"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AnalysisResult AnalysisResult(string analyzerId, string apiVersion, DateTimeOffset? createdAt, IEnumerable<ResponseError> warnings, string stringEncoding, IEnumerable<AnalysisContent> contents)
         {
             return AnalysisResult(analyzerId: analyzerId, apiVersion: apiVersion, createdAt: createdAt, warnings: warnings, infos: default, stringEncoding: stringEncoding, contents: contents);
@@ -1018,7 +1018,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="hyperlinks"> List of hyperlinks in the document.  Only if returnDetails are true. </param>
         /// <param name="segments"> List of detected content segments.  Only if enableSegment is true. </param>
         /// <returns> A new <see cref="ContentUnderstanding.DocumentContent"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static DocumentContent DocumentContent(string mimeType, string analyzerId, string category, string path, string markdown, IDictionary<string, ContentField> fields, int startPageNumber, int endPageNumber, LengthUnit? unit, IEnumerable<DocumentPage> pages, IEnumerable<DocumentParagraph> paragraphs, IEnumerable<DocumentSection> sections, IEnumerable<DocumentTable> tables, IEnumerable<DocumentFigure> figures, IEnumerable<DocumentAnnotation> annotations, IEnumerable<DocumentHyperlink> hyperlinks, IEnumerable<DocumentContentSegment> segments)
         {
             return DocumentContent(mimeType: mimeType, analyzerId: analyzerId, category: category, path: path, markdown: markdown, fields: fields, metadata: default, startPageNumber: startPageNumber, endPageNumber: endPageNumber, unit: unit, pages: pages, paragraphs: paragraphs, sections: sections, tables: tables, figures: figures, annotations: annotations, signatures: default, hyperlinks: hyperlinks, segments: segments, chunks: default);
@@ -1031,7 +1031,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="startPageNumber"> Start page number (1-indexed) of the segment. </param>
         /// <param name="endPageNumber"> End page number (1-indexed) of the segment. </param>
         /// <returns> A new <see cref="ContentUnderstanding.DocumentContentSegment"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static DocumentContentSegment DocumentContentSegment(string segmentId, string category, ContentSpan span, int startPageNumber, int endPageNumber)
         {
             return DocumentContentSegment(segmentId: segmentId, category: category, span: span, startPageNumber: startPageNumber, endPageNumber: endPageNumber, confidence: default, source: default);
@@ -1053,7 +1053,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="transcriptPhrases"> List of transcript phrases.  Only if returnDetails is true. </param>
         /// <param name="segments"> List of detected content segments.  Only if enableSegment is true. </param>
         /// <returns> A new <see cref="ContentUnderstanding.AudioVisualContent"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AudioVisualContent AudioVisualContent(string mimeType, string analyzerId, string category, string path, string markdown, IDictionary<string, ContentField> fields, long startTimeMsValue, long endTimeMsValue, int? width, int? height, IEnumerable<long> cameraShotTimesMsValues, IEnumerable<long> keyFrameTimesMsValues, IEnumerable<TranscriptPhrase> transcriptPhrases, IEnumerable<AudioVisualContentSegment> segments)
         {
             return AudioVisualContent(mimeType: mimeType, analyzerId: analyzerId, category: category, path: path, markdown: markdown, fields: fields, metadata: default, startTimeMsValue: startTimeMsValue, endTimeMsValue: endTimeMsValue, width: width, height: height, cameraShotTimesMsValues: cameraShotTimesMsValues, keyFrameTimesMsValues: keyFrameTimesMsValues, transcriptPhrases: transcriptPhrases, segments: segments);
@@ -1080,7 +1080,7 @@ namespace Azure.AI.ContentUnderstanding
         ///             Only return content(s) from additional analyzers specified in contentCategories, if any.
         /// </param>
         /// <returns> A new <see cref="ContentUnderstanding.ContentAnalyzerConfig"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static ContentAnalyzerConfig ContentAnalyzerConfig(bool? shouldReturnDetails, IEnumerable<string> locales, bool? enableOcr, bool? enableLayout, bool? enableFigureDescription, bool? enableFigureAnalysis, bool? enableFormula, TableFormat? tableFormat, ChartFormat? chartFormat, AnnotationFormat? annotationFormat, bool? disableFaceBlurring, bool? estimateFieldSourceAndConfidence, IDictionary<string, ContentCategoryDefinition> contentCategories, bool? enableSegment, bool? segmentPerPage, bool? shouldOmitContent)
         {
             return ContentAnalyzerConfig(shouldReturnDetails: shouldReturnDetails, locales: locales, enableOcr: enableOcr, enableLayout: enableLayout, enableFigureDescription: enableFigureDescription, enableFigureAnalysis: enableFigureAnalysis, enableFormula: enableFormula, tableFormat: tableFormat, chartFormat: chartFormat, annotationFormat: annotationFormat, disableFaceBlurring: disableFaceBlurring, estimateFieldSourceAndConfidence: estimateFieldSourceAndConfidence, contentCategories: contentCategories, enableSegment: enableSegment, segmentPerPage: segmentPerPage, shouldOmitContent: shouldOmitContent, workflow: default, allowInputTruncation: default, allowInPageSegments: default, chunkingStrategy: default);

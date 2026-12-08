@@ -24,13 +24,13 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override StructuredToolOutput PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputerToolOutput>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ComputerToolOutput>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeComputerToolOutput(document.RootElement, options);
+                        return ComputerToolOutput.DeserializeComputerToolOutput(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ComputerToolOutput)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputerToolOutput>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ComputerToolOutput>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,11 +51,11 @@ namespace Azure.AI.Agents.Persistent
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ComputerToolOutput>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ComputerToolOutput>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ComputerToolOutput IPersistableModel<ComputerToolOutput>.Create(BinaryData data, ModelReaderWriterOptions options) => (ComputerToolOutput)PersistableModelCreateCore(data, options);
+        ComputerToolOutput IPersistableModel<ComputerToolOutput>.Create(BinaryData data, ModelReaderWriterOptions options) => ((ComputerToolOutput)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ComputerToolOutput>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.AI.Agents.Persistent
         void IJsonModel<ComputerToolOutput>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,21 +73,21 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputerToolOutput>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ComputerToolOutput>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ComputerToolOutput)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("output"u8);
-            writer.WriteObjectValue(Output, options);
+            writer.WriteObjectValue<ComputerScreenshot>(Output, options);
             if (Optional.IsCollectionDefined(AcknowledgedSafetyChecks))
             {
                 writer.WritePropertyName("acknowledged_safety_checks"u8);
                 writer.WriteStartArray();
                 foreach (SafetyCheck item in AcknowledgedSafetyChecks)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SafetyCheck>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -95,26 +95,26 @@ namespace Azure.AI.Agents.Persistent
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ComputerToolOutput IJsonModel<ComputerToolOutput>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ComputerToolOutput)JsonModelCreateCore(ref reader, options);
+        ComputerToolOutput IJsonModel<ComputerToolOutput>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((ComputerToolOutput)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override StructuredToolOutput JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputerToolOutput>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ComputerToolOutput>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ComputerToolOutput)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeComputerToolOutput(document.RootElement, options);
+            return ComputerToolOutput.DeserializeComputerToolOutput(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ComputerToolOutput DeserializeComputerToolOutput(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -142,7 +142,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("acknowledged_safety_checks"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -154,12 +154,12 @@ namespace Azure.AI.Agents.Persistent
                     acknowledgedSafetyChecks = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ComputerToolOutput(@type, toolCallId, additionalBinaryDataProperties, output, acknowledgedSafetyChecks ?? new ChangeTrackingList<SafetyCheck>());
+            return new ComputerToolOutput(@type, toolCallId, additionalBinaryDataProperties, output, (acknowledgedSafetyChecks ?? new ChangeTrackingList<SafetyCheck>()));
         }
     }
 }

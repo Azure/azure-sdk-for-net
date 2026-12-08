@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The Microsoft Copilot managed harness for prompt agents. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MicrosoftCopilotHarness : AgentHarness
     {
         /// <summary> Initializes a new instance of <see cref="MicrosoftCopilotHarness"/>. </summary>

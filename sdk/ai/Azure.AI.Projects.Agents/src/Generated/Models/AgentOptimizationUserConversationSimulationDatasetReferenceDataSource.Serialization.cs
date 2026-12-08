@@ -21,13 +21,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override AgentOptimizationUserConversationSimulationDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAgentOptimizationUserConversationSimulationDatasetReferenceDataSource(document.RootElement, options);
+                        return AgentOptimizationUserConversationSimulationDatasetReferenceDataSource.DeserializeAgentOptimizationUserConversationSimulationDatasetReferenceDataSource(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AgentOptimizationUserConversationSimulationDatasetReferenceDataSource)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentOptimizationUserConversationSimulationDatasetReferenceDataSource IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>.Create(BinaryData data, ModelReaderWriterOptions options) => (AgentOptimizationUserConversationSimulationDatasetReferenceDataSource)PersistableModelCreateCore(data, options);
+        AgentOptimizationUserConversationSimulationDatasetReferenceDataSource IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>.Create(BinaryData data, ModelReaderWriterOptions options) => ((AgentOptimizationUserConversationSimulationDatasetReferenceDataSource)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,7 +62,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -70,8 +70,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentOptimizationUserConversationSimulationDatasetReferenceDataSource)} does not support writing '{format}' format.");
             }
@@ -84,26 +84,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentOptimizationUserConversationSimulationDatasetReferenceDataSource IJsonModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (AgentOptimizationUserConversationSimulationDatasetReferenceDataSource)JsonModelCreateCore(ref reader, options);
+        AgentOptimizationUserConversationSimulationDatasetReferenceDataSource IJsonModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((AgentOptimizationUserConversationSimulationDatasetReferenceDataSource)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override AgentOptimizationUserConversationSimulationDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationUserConversationSimulationDatasetReferenceDataSource>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentOptimizationUserConversationSimulationDatasetReferenceDataSource)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAgentOptimizationUserConversationSimulationDatasetReferenceDataSource(document.RootElement, options);
+            return AgentOptimizationUserConversationSimulationDatasetReferenceDataSource.DeserializeAgentOptimizationUserConversationSimulationDatasetReferenceDataSource(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AgentOptimizationUserConversationSimulationDatasetReferenceDataSource DeserializeAgentOptimizationUserConversationSimulationDatasetReferenceDataSource(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -128,7 +128,7 @@ namespace Azure.AI.Projects.Agents
                     version = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

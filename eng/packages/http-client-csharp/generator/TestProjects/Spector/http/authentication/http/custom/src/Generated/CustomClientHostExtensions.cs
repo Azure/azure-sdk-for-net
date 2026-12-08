@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Authentication.Http.Custom
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class CustomClientHostExtensions
     {
         public static IClientBuilder AddCustomClient(this IHostApplicationBuilder host, string sectionName) => throw null;

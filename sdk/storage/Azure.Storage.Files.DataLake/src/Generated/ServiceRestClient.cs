@@ -66,7 +66,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetFileSystemsRequest(resource, prefix, continuation, maxResults, timeout, context);
+                using HttpMessage message = this.CreateGetFileSystemsRequest(resource, prefix, continuation, maxResults, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -98,7 +98,7 @@ namespace Azure.Storage.Files.DataLake
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetFileSystemsRequest(resource, prefix, continuation, maxResults, timeout, context);
+                using HttpMessage message = this.CreateGetFileSystemsRequest(resource, prefix, continuation, maxResults, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -118,8 +118,8 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<FileSystemList> GetFileSystems(AccountResourceType resource, string prefix = default, string continuation = default, int? maxResults = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetFileSystems(resource.ToSerialString(), prefix, continuation, maxResults, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((FileSystemList)result, result);
+            Response result = this.GetFileSystems(resource.ToSerialString(), prefix, continuation, maxResults, timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((FileSystemList)result), result);
         }
 
         /// <summary> List filesystems and their properties in given account. </summary>
@@ -132,8 +132,8 @@ namespace Azure.Storage.Files.DataLake
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<FileSystemList>> GetFileSystemsAsync(AccountResourceType resource, string prefix = default, string continuation = default, int? maxResults = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetFileSystemsAsync(resource.ToSerialString(), prefix, continuation, maxResults, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((FileSystemList)result, result);
+            Response result = await this.GetFileSystemsAsync(resource.ToSerialString(), prefix, continuation, maxResults, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((FileSystemList)result), result);
         }
     }
 }

@@ -27,7 +27,7 @@ namespace Azure.AI.Language.Conversations
             uri.Reset(_endpoint);
             uri.AppendPath("/language", false);
             uri.AppendPath("/:analyze-conversations", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -48,11 +48,11 @@ namespace Azure.AI.Language.Conversations
             uri.AppendPath("/language", false);
             uri.AppendPath("/analyze-conversations/jobs/", false);
             uri.AppendPath(jobId.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (showStatistics != null)
+            if ((showStatistics != null))
             {
                 uri.AppendQuery("showStats", TypeFormatters.ConvertToString(showStatistics), true);
             }
@@ -70,7 +70,7 @@ namespace Azure.AI.Language.Conversations
             uri.Reset(_endpoint);
             uri.AppendPath("/language", false);
             uri.AppendPath("/analyze-conversations/jobs", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -91,7 +91,7 @@ namespace Azure.AI.Language.Conversations
             uri.AppendPath("/analyze-conversations/jobs/", false);
             uri.AppendPath(jobId.ToString(), true);
             uri.AppendPath(":cancel", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

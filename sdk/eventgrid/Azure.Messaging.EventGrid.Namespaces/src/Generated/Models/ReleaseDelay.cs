@@ -66,18 +66,18 @@ namespace Azure.Messaging.EventGrid.Namespaces
 
         /// <summary> Converts a string to a <see cref="ReleaseDelay"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ReleaseDelay?(string value) => value == null ? (ReleaseDelay?)null : new ReleaseDelay(value);
+        public static implicit operator ReleaseDelay?(string value) => (value == null) ? ((ReleaseDelay?)null) : new ReleaseDelay(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ReleaseDelay other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ReleaseDelay other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ReleaseDelay other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

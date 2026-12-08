@@ -42,18 +42,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VersionSelectorType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VersionSelectorType?(string value) => value == null ? (VersionSelectorType?)null : new VersionSelectorType(value);
+        public static implicit operator VersionSelectorType?(string value) => (value == null) ? ((VersionSelectorType?)null) : new VersionSelectorType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VersionSelectorType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VersionSelectorType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VersionSelectorType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

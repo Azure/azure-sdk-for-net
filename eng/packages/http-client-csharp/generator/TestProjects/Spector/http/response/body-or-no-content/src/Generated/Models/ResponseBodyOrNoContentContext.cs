@@ -9,7 +9,7 @@ using System.ClientModel.Primitives;
 
 namespace Response.BodyOrNoContent
 {
-    [ModelReaderWriterBuildable(typeof(BlobLayout))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobLayout))]
     public partial class ResponseBodyOrNoContentContext : ModelReaderWriterContext
     {
     }

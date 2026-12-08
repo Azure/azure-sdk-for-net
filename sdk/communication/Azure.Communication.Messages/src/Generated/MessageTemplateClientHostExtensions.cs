@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Communication.Messages
 {
     /// <summary> Extension methods to add <see cref="MessageTemplateClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class MessageTemplateClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="MessageTemplateClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

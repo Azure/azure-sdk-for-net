@@ -24,13 +24,13 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TextAuthoringDocumentEvalResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCustomMultiLabelClassificationDocumentEvalResult(document.RootElement, options);
+                        return CustomMultiLabelClassificationDocumentEvalResult.DeserializeCustomMultiLabelClassificationDocumentEvalResult(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(CustomMultiLabelClassificationDocumentEvalResult)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,11 +51,11 @@ namespace Azure.AI.Language.Text.Authoring
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CustomMultiLabelClassificationDocumentEvalResult IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>.Create(BinaryData data, ModelReaderWriterOptions options) => (CustomMultiLabelClassificationDocumentEvalResult)PersistableModelCreateCore(data, options);
+        CustomMultiLabelClassificationDocumentEvalResult IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>.Create(BinaryData data, ModelReaderWriterOptions options) => ((CustomMultiLabelClassificationDocumentEvalResult)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.AI.Language.Text.Authoring
         void IJsonModel<CustomMultiLabelClassificationDocumentEvalResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,38 +73,38 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CustomMultiLabelClassificationDocumentEvalResult)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("customMultiLabelClassificationResult"u8);
-            writer.WriteObjectValue(CustomMultiLabelClassificationResult, options);
+            writer.WriteObjectValue<DocumentMultiLabelClassificationEvalResult>(CustomMultiLabelClassificationResult, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CustomMultiLabelClassificationDocumentEvalResult IJsonModel<CustomMultiLabelClassificationDocumentEvalResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (CustomMultiLabelClassificationDocumentEvalResult)JsonModelCreateCore(ref reader, options);
+        CustomMultiLabelClassificationDocumentEvalResult IJsonModel<CustomMultiLabelClassificationDocumentEvalResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((CustomMultiLabelClassificationDocumentEvalResult)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TextAuthoringDocumentEvalResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomMultiLabelClassificationDocumentEvalResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CustomMultiLabelClassificationDocumentEvalResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCustomMultiLabelClassificationDocumentEvalResult(document.RootElement, options);
+            return CustomMultiLabelClassificationDocumentEvalResult.DeserializeCustomMultiLabelClassificationDocumentEvalResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static CustomMultiLabelClassificationDocumentEvalResult DeserializeCustomMultiLabelClassificationDocumentEvalResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -135,7 +135,7 @@ namespace Azure.AI.Language.Text.Authoring
                     customMultiLabelClassificationResult = DocumentMultiLabelClassificationEvalResult.DeserializeDocumentMultiLabelClassificationEvalResult(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

@@ -21,27 +21,27 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/agent_optimization_jobs/", false);
             uri.AppendPath(jobId, true);
             uri.AppendPath("/candidates", false);
-            if (expand != null && !(expand is ChangeTrackingList<AgentOptimizationCandidateExpand> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((expand != null) && !((expand is ChangeTrackingList<AgentOptimizationCandidateExpand> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("expand", expand, ",", escape: true);
             }
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (order != null)
+            if ((order != null))
             {
                 uri.AppendQuery("order", order, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("after", after, true);
             }
-            if (before != null)
+            if ((before != null))
             {
                 uri.AppendQuery("before", before, true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -60,7 +60,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath(jobId, true);
             uri.AppendPath("/candidates/", false);
             uri.AppendPath(candidateId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -80,7 +80,7 @@ namespace Azure.AI.Projects.Agents
             uri.AppendPath("/candidates/", false);
             uri.AppendPath(candidateId, true);
             uri.AppendPath(":promote", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

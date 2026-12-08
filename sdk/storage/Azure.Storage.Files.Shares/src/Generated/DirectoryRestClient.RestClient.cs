@@ -29,7 +29,7 @@ namespace Azure.Storage.Files.Shares
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "directory", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -37,63 +37,63 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (metadata != null && !(metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary && changeTrackingDictionary.IsUndefined))
+            if (((metadata != null) && !((metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary) && changeTrackingDictionary.IsUndefined)))
             {
                 request.Headers.Add("x-ms-meta-", metadata);
             }
-            if (filePermission != null)
+            if ((filePermission != null))
             {
                 request.Headers.SetValue("x-ms-file-permission", filePermission);
             }
-            if (filePermissionKey != null)
+            if ((filePermissionKey != null))
             {
                 request.Headers.SetValue("x-ms-file-permission-key", filePermissionKey);
             }
-            if (fileAttributes != null)
+            if ((fileAttributes != null))
             {
                 request.Headers.SetValue("x-ms-file-attributes", fileAttributes);
             }
-            if (fileCreationTime != null)
+            if ((fileCreationTime != null))
             {
                 request.Headers.SetValue("x-ms-file-creation-time", fileCreationTime);
             }
-            if (fileLastWriteTime != null)
+            if ((fileLastWriteTime != null))
             {
                 request.Headers.SetValue("x-ms-file-last-write-time", fileLastWriteTime);
             }
-            if (fileChangeTime != null)
+            if ((fileChangeTime != null))
             {
                 request.Headers.SetValue("x-ms-file-change-time", fileChangeTime);
             }
-            if (filePermissionFormat != null)
+            if ((filePermissionFormat != null))
             {
                 request.Headers.SetValue("x-ms-file-permission-format", filePermissionFormat);
             }
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }
-            if (owner != null)
+            if ((owner != null))
             {
                 request.Headers.SetValue("x-ms-owner", owner);
             }
-            if (@group != null)
+            if ((@group != null))
             {
                 request.Headers.SetValue("x-ms-group", @group);
             }
-            if (fileMode != null)
+            if ((fileMode != null))
             {
                 request.Headers.SetValue("x-ms-mode", fileMode);
             }
-            if (filePropertySemantics != null)
+            if ((filePropertySemantics != null))
             {
                 request.Headers.SetValue("x-ms-file-property-semantics", filePropertySemantics);
             }
-            if (_allowTrailingDot != null)
+            if ((_allowTrailingDot != null))
             {
                 request.Headers.SetValue("x-ms-allow-trailing-dot", TypeFormatters.ConvertToString(_allowTrailingDot));
             }
@@ -105,11 +105,11 @@ namespace Azure.Storage.Files.Shares
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "directory", true);
-            if (sharesnapshot != null)
+            if ((sharesnapshot != null))
             {
                 uri.AppendQuery("sharesnapshot", sharesnapshot, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -117,15 +117,15 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }
-            if (_allowTrailingDot != null)
+            if ((_allowTrailingDot != null))
             {
                 request.Headers.SetValue("x-ms-allow-trailing-dot", TypeFormatters.ConvertToString(_allowTrailingDot));
             }
@@ -137,7 +137,7 @@ namespace Azure.Storage.Files.Shares
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "directory", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -145,15 +145,15 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }
-            if (_allowTrailingDot != null)
+            if ((_allowTrailingDot != null))
             {
                 request.Headers.SetValue("x-ms-allow-trailing-dot", TypeFormatters.ConvertToString(_allowTrailingDot));
             }
@@ -166,7 +166,7 @@ namespace Azure.Storage.Files.Shares
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "directory", true);
             uri.AppendQuery("comp", "properties", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -174,55 +174,55 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (filePermission != null)
+            if ((filePermission != null))
             {
                 request.Headers.SetValue("x-ms-file-permission", filePermission);
             }
-            if (filePermissionKey != null)
+            if ((filePermissionKey != null))
             {
                 request.Headers.SetValue("x-ms-file-permission-key", filePermissionKey);
             }
-            if (fileAttributes != null)
+            if ((fileAttributes != null))
             {
                 request.Headers.SetValue("x-ms-file-attributes", fileAttributes);
             }
-            if (fileCreationTime != null)
+            if ((fileCreationTime != null))
             {
                 request.Headers.SetValue("x-ms-file-creation-time", fileCreationTime);
             }
-            if (fileLastWriteTime != null)
+            if ((fileLastWriteTime != null))
             {
                 request.Headers.SetValue("x-ms-file-last-write-time", fileLastWriteTime);
             }
-            if (fileChangeTime != null)
+            if ((fileChangeTime != null))
             {
                 request.Headers.SetValue("x-ms-file-change-time", fileChangeTime);
             }
-            if (filePermissionFormat != null)
+            if ((filePermissionFormat != null))
             {
                 request.Headers.SetValue("x-ms-file-permission-format", filePermissionFormat);
             }
-            if (_allowTrailingDot != null)
+            if ((_allowTrailingDot != null))
             {
                 request.Headers.SetValue("x-ms-allow-trailing-dot", TypeFormatters.ConvertToString(_allowTrailingDot));
             }
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }
-            if (owner != null)
+            if ((owner != null))
             {
                 request.Headers.SetValue("x-ms-owner", owner);
             }
-            if (@group != null)
+            if ((@group != null))
             {
                 request.Headers.SetValue("x-ms-group", @group);
             }
-            if (fileMode != null)
+            if ((fileMode != null))
             {
                 request.Headers.SetValue("x-ms-mode", fileMode);
             }
@@ -235,7 +235,7 @@ namespace Azure.Storage.Files.Shares
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "directory", true);
             uri.AppendQuery("comp", "metadata", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -243,19 +243,19 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (metadata != null && !(metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary && changeTrackingDictionary.IsUndefined))
+            if (((metadata != null) && !((metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary) && changeTrackingDictionary.IsUndefined)))
             {
                 request.Headers.Add("x-ms-meta-", metadata);
             }
-            if (_allowTrailingDot != null)
+            if ((_allowTrailingDot != null))
             {
                 request.Headers.SetValue("x-ms-allow-trailing-dot", TypeFormatters.ConvertToString(_allowTrailingDot));
             }
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }
@@ -268,27 +268,27 @@ namespace Azure.Storage.Files.Shares
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "directory", true);
             uri.AppendQuery("comp", "list", true);
-            if (prefix != null)
+            if ((prefix != null))
             {
                 uri.AppendQuery("prefix", prefix, true);
             }
-            if (sharesnapshot != null)
+            if ((sharesnapshot != null))
             {
                 uri.AppendQuery("sharesnapshot", sharesnapshot, true);
             }
-            if (marker != null)
+            if ((marker != null))
             {
                 uri.AppendQuery("marker", marker, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
-            if (include != null && !(include is ChangeTrackingList<ListFilesIncludeType> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((include != null) && !((include is ChangeTrackingList<ListFilesIncludeType> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("include", include, ",", escape: true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -296,19 +296,19 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (includeExtendedInfo != null)
+            if ((includeExtendedInfo != null))
             {
                 request.Headers.SetValue("x-ms-file-extended-info", TypeFormatters.ConvertToString(includeExtendedInfo));
             }
-            if (_allowTrailingDot != null)
+            if ((_allowTrailingDot != null))
             {
                 request.Headers.SetValue("x-ms-allow-trailing-dot", TypeFormatters.ConvertToString(_allowTrailingDot));
             }
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }
@@ -321,19 +321,19 @@ namespace Azure.Storage.Files.Shares
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "listhandles", true);
-            if (marker != null)
+            if ((marker != null))
             {
                 uri.AppendQuery("marker", marker, true);
             }
-            if (maxresults != null)
+            if ((maxresults != null))
             {
                 uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxresults), true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
-            if (sharesnapshot != null)
+            if ((sharesnapshot != null))
             {
                 uri.AppendQuery("sharesnapshot", sharesnapshot, true);
             }
@@ -341,19 +341,19 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (recursive != null)
+            if ((recursive != null))
             {
                 request.Headers.SetValue("x-ms-recursive", TypeFormatters.ConvertToString(recursive));
             }
-            if (_allowTrailingDot != null)
+            if ((_allowTrailingDot != null))
             {
                 request.Headers.SetValue("x-ms-allow-trailing-dot", TypeFormatters.ConvertToString(_allowTrailingDot));
             }
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }
@@ -366,15 +366,15 @@ namespace Azure.Storage.Files.Shares
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "forceclosehandles", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
-            if (marker != null)
+            if ((marker != null))
             {
                 uri.AppendQuery("marker", marker, true);
             }
-            if (sharesnapshot != null)
+            if ((sharesnapshot != null))
             {
                 uri.AppendQuery("sharesnapshot", sharesnapshot, true);
             }
@@ -382,20 +382,20 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
             request.Headers.SetValue("x-ms-handle-id", handleId);
-            if (recursive != null)
+            if ((recursive != null))
             {
                 request.Headers.SetValue("x-ms-recursive", TypeFormatters.ConvertToString(recursive));
             }
-            if (_allowTrailingDot != null)
+            if ((_allowTrailingDot != null))
             {
                 request.Headers.SetValue("x-ms-allow-trailing-dot", TypeFormatters.ConvertToString(_allowTrailingDot));
             }
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }
@@ -408,7 +408,7 @@ namespace Azure.Storage.Files.Shares
             uri.Reset(_endpoint);
             uri.AppendQuery("restype", "directory", true);
             uri.AppendQuery("comp", "rename", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -416,68 +416,68 @@ namespace Azure.Storage.Files.Shares
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
             request.Headers.SetValue("x-ms-file-rename-source", renameSource);
-            if (replaceIfExists != null)
+            if ((replaceIfExists != null))
             {
                 request.Headers.SetValue("x-ms-file-rename-replace-if-exists", TypeFormatters.ConvertToString(replaceIfExists));
             }
-            if (ignoreReadOnly != null)
+            if ((ignoreReadOnly != null))
             {
                 request.Headers.SetValue("x-ms-file-rename-ignore-readonly", TypeFormatters.ConvertToString(ignoreReadOnly));
             }
-            if (sourceLeaseId != null)
+            if ((sourceLeaseId != null))
             {
                 request.Headers.SetValue("x-ms-source-lease-id", sourceLeaseId);
             }
-            if (destinationLeaseId != null)
+            if ((destinationLeaseId != null))
             {
                 request.Headers.SetValue("x-ms-destination-lease-id", destinationLeaseId);
             }
-            if (fileAttributes != null)
+            if ((fileAttributes != null))
             {
                 request.Headers.SetValue("x-ms-file-attributes", fileAttributes);
             }
-            if (fileCreationTime != null)
+            if ((fileCreationTime != null))
             {
                 request.Headers.SetValue("x-ms-file-creation-time", fileCreationTime);
             }
-            if (fileLastWriteTime != null)
+            if ((fileLastWriteTime != null))
             {
                 request.Headers.SetValue("x-ms-file-last-write-time", fileLastWriteTime);
             }
-            if (fileChangeTime != null)
+            if ((fileChangeTime != null))
             {
                 request.Headers.SetValue("x-ms-file-change-time", fileChangeTime);
             }
-            if (filePermission != null)
+            if ((filePermission != null))
             {
                 request.Headers.SetValue("x-ms-file-permission", filePermission);
             }
-            if (filePermissionFormat != null)
+            if ((filePermissionFormat != null))
             {
                 request.Headers.SetValue("x-ms-file-permission-format", filePermissionFormat);
             }
-            if (filePermissionKey != null)
+            if ((filePermissionKey != null))
             {
                 request.Headers.SetValue("x-ms-file-permission-key", filePermissionKey);
             }
-            if (metadata != null && !(metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary && changeTrackingDictionary.IsUndefined))
+            if (((metadata != null) && !((metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary) && changeTrackingDictionary.IsUndefined)))
             {
                 request.Headers.Add("x-ms-meta-", metadata);
             }
-            if (_allowTrailingDot != null)
+            if ((_allowTrailingDot != null))
             {
                 request.Headers.SetValue("x-ms-allow-trailing-dot", TypeFormatters.ConvertToString(_allowTrailingDot));
             }
-            if (_allowSourceTrailingDot != null)
+            if ((_allowSourceTrailingDot != null))
             {
                 request.Headers.SetValue("x-ms-source-allow-trailing-dot", TypeFormatters.ConvertToString(_allowSourceTrailingDot));
             }
-            if (_fileRequestIntent?.ToString() != null)
+            if ((_fileRequestIntent?.ToString() != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", TypeFormatters.ConvertToString(_fileRequestIntent?.ToString()));
             }

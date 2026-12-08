@@ -10,7 +10,7 @@ using OpenAI.Realtime;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> OpenAI semantic VAD turn-detection settings. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentSemanticVadTurnDetection : VoiceAgentTurnDetectionConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentSemanticVadTurnDetection"/>. </summary>

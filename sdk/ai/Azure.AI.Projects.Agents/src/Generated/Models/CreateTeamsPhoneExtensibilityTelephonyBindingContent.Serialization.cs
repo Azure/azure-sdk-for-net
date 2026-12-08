@@ -21,13 +21,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override CreateTelephonyBindingContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCreateTeamsPhoneExtensibilityTelephonyBindingContent(document.RootElement, options);
+                        return CreateTeamsPhoneExtensibilityTelephonyBindingContent.DeserializeCreateTeamsPhoneExtensibilityTelephonyBindingContent(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(CreateTeamsPhoneExtensibilityTelephonyBindingContent)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CreateTeamsPhoneExtensibilityTelephonyBindingContent IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>.Create(BinaryData data, ModelReaderWriterOptions options) => (CreateTeamsPhoneExtensibilityTelephonyBindingContent)PersistableModelCreateCore(data, options);
+        CreateTeamsPhoneExtensibilityTelephonyBindingContent IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>.Create(BinaryData data, ModelReaderWriterOptions options) => ((CreateTeamsPhoneExtensibilityTelephonyBindingContent)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,7 +62,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -70,8 +70,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CreateTeamsPhoneExtensibilityTelephonyBindingContent)} does not support writing '{format}' format.");
             }
@@ -87,26 +87,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CreateTeamsPhoneExtensibilityTelephonyBindingContent IJsonModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (CreateTeamsPhoneExtensibilityTelephonyBindingContent)JsonModelCreateCore(ref reader, options);
+        CreateTeamsPhoneExtensibilityTelephonyBindingContent IJsonModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((CreateTeamsPhoneExtensibilityTelephonyBindingContent)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override CreateTelephonyBindingContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CreateTeamsPhoneExtensibilityTelephonyBindingContent>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CreateTeamsPhoneExtensibilityTelephonyBindingContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCreateTeamsPhoneExtensibilityTelephonyBindingContent(document.RootElement, options);
+            return CreateTeamsPhoneExtensibilityTelephonyBindingContent.DeserializeCreateTeamsPhoneExtensibilityTelephonyBindingContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static CreateTeamsPhoneExtensibilityTelephonyBindingContent DeserializeCreateTeamsPhoneExtensibilityTelephonyBindingContent(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -143,7 +143,7 @@ namespace Azure.AI.Projects.Agents
                     resourceAccountObjectId = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

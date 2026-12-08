@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Azure.ClientGenerator.Core.ApiVersion.ClientApiVersions
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ClientApiVersionsClientSettings : ClientSettings
     {
         public Uri Endpoint
