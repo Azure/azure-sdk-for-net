@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MajorVersionUpgradePrecheckData, MajorVersionUpgradePrecheckResource>(new MajorVersionUpgradePrecheckDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MajorVersionUpgradePrecheckData, MajorVersionUpgradePrecheckResource>(new MajorVersionUpgradePrecheck.GetAllAsyncCollectionResultOfT(
                 _majorVersionUpgradePrecheckRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MajorVersionUpgradePrecheckData, MajorVersionUpgradePrecheckResource>(new MajorVersionUpgradePrecheckDataCollectionResultOfT(
+            return new PageableWrapper<MajorVersionUpgradePrecheckData, MajorVersionUpgradePrecheckResource>(new MajorVersionUpgradePrecheck.GetAllCollectionResultOfT(
                 _majorVersionUpgradePrecheckRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
