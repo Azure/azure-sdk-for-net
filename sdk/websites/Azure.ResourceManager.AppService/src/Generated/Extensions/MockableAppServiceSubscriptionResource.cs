@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.AppService.Mocking
         private ClientDiagnostics _staticSiteARMResourcesClientDiagnostics;
         private StaticSiteARMResources _staticSiteARMResourcesRestClient;
         private ClientDiagnostics _aiGatewaysClientDiagnostics;
-        private AiGateways _aiGatewaysRestClient;
+        private AIGateways _aiGatewaysRestClient;
         private ClientDiagnostics _webClientClientDiagnostics;
         private WebClient _webClientRestClient;
         private ClientDiagnostics _staticSitesAsyncOperationsClientDiagnostics;
@@ -88,9 +88,9 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         private StaticSiteARMResources StaticSiteARMResourcesRestClient => _staticSiteARMResourcesRestClient ??= new StaticSiteARMResources(StaticSiteARMResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/staticSites", out string apiVersion4) ? apiVersion4 : "2026-03-15");
 
-        private ClientDiagnostics AiGatewaysClientDiagnostics => _aiGatewaysClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AppService.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics AIGatewaysClientDiagnostics => _aiGatewaysClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AppService.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AiGateways AiGatewaysRestClient => _aiGatewaysRestClient ??= new AiGateways(AiGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/aigateways", out string apiVersion5) ? apiVersion5 : "2026-03-15");
+        private AIGateways AIGatewaysRestClient => _aiGatewaysRestClient ??= new AIGateways(AIGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/aigateways", out string apiVersion5) ? apiVersion5 : "2026-03-15");
 
         private ClientDiagnostics WebClientClientDiagnostics => _webClientClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AppService.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -621,14 +621,14 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AiGatewayResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<AiGatewayResource> GetAiGatewaysAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AIGatewayResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<AIGatewayResource> GetAIGatewaysAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AiGatewayData, AiGatewayResource>(new AiGateways.GetBySubscriptionAsyncCollectionResultOfT(AiGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAiGateways"), data => new AiGatewayResource(Client, data));
+            return new AsyncPageableWrapper<AIGatewayData, AIGatewayResource>(new AIGateways.GetBySubscriptionAsyncCollectionResultOfT(AIGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -649,14 +649,14 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AiGatewayResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<AiGatewayResource> GetAiGateways(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AIGatewayResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<AIGatewayResource> GetAIGateways(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AiGatewayData, AiGatewayResource>(new AiGateways.GetBySubscriptionCollectionResultOfT(AiGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAiGateways"), data => new AiGatewayResource(Client, data));
+            return new PageableWrapper<AIGatewayData, AIGatewayResource>(new AIGateways.GetBySubscriptionCollectionResultOfT(AIGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -1373,12 +1373,8 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> The ID of an ongoing async operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<StaticSitesOperationStatus>> GetOperationStatusAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        internal virtual async Task<Response<StaticSitesOperationStatus>> GetOperationStatusAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
             using DiagnosticScope scope = StaticSitesAsyncOperationsClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetOperationStatus");
             scope.Start();
             try
@@ -1423,12 +1419,8 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> The ID of an ongoing async operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<StaticSitesOperationStatus> GetOperationStatus(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        internal virtual Response<StaticSitesOperationStatus> GetOperationStatus(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
             using DiagnosticScope scope = StaticSitesAsyncOperationsClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetOperationStatus");
             scope.Start();
             try
@@ -1474,12 +1466,8 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> The ID of an ongoing async operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation> GetOperationResultAsync(WaitUntil waitUntil, AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        internal virtual async Task<ArmOperation> GetOperationResultAsync(WaitUntil waitUntil, AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
             using DiagnosticScope scope = StaticSitesAsyncOperationsClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetOperationResult");
             scope.Start();
             try
@@ -1525,12 +1513,8 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> The ID of an ongoing async operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation GetOperationResult(WaitUntil waitUntil, AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        internal virtual ArmOperation GetOperationResult(WaitUntil waitUntil, AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
             using DiagnosticScope scope = StaticSitesAsyncOperationsClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetOperationResult");
             scope.Start();
             try
@@ -1575,12 +1559,8 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> Operation Id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response> GetSubscriptionOperationWithAsyncResponseAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        internal virtual async Task<Response> GetSubscriptionOperationWithAsyncResponseAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
             using DiagnosticScope scope = GlobalOperationGroupClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetSubscriptionOperationWithAsyncResponse");
             scope.Start();
             try
@@ -1620,12 +1600,8 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> Operation Id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response GetSubscriptionOperationWithAsyncResponse(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        internal virtual Response GetSubscriptionOperationWithAsyncResponse(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
             using DiagnosticScope scope = GlobalOperationGroupClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetSubscriptionOperationWithAsyncResponse");
             scope.Start();
             try

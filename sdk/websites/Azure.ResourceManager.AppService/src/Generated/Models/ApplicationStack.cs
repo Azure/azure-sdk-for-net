@@ -26,16 +26,16 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ApplicationStack"/>. </summary>
-        /// <param name="stackName"> Application stack name. </param>
+        /// <param name="name"> Application stack name. </param>
         /// <param name="display"> Application stack display name. </param>
         /// <param name="dependency"> Application stack dependency. </param>
         /// <param name="majorVersions"> List of major versions available. </param>
         /// <param name="frameworks"> List of frameworks associated with application stack. </param>
         /// <param name="isDeprecated"> &lt;code&gt;true&lt;/code&gt; if this is the stack is deprecated; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicationStack(string stackName, string display, string dependency, IList<StackMajorVersion> majorVersions, IList<ApplicationStack> frameworks, IList<ApplicationStack> isDeprecated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationStack(string name, string display, string dependency, IList<StackMajorVersion> majorVersions, IList<ApplicationStack> frameworks, IList<ApplicationStack> isDeprecated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            StackName = stackName;
+            Name = name;
             Display = display;
             Dependency = dependency;
             MajorVersions = majorVersions;
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> Application stack name. </summary>
         [WirePath("name")]
-        public string StackName { get; set; }
+        public string Name { get; set; }
 
         /// <summary> Application stack display name. </summary>
         [WirePath("display")]

@@ -12,21 +12,21 @@ using Azure.ResourceManager.AppService;
 namespace Azure.ResourceManager.AppService.Models
 {
     /// <summary> The type used for updating tags in AiGateway resources. </summary>
-    public partial class AiGatewayPatch
+    public partial class AIGatewayPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayPatch"/>. </summary>
-        public AiGatewayPatch()
+        /// <summary> Initializes a new instance of <see cref="AIGatewayPatch"/>. </summary>
+        public AIGatewayPatch()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayPatch"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayPatch"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiGatewayPatch(IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIGatewayPatch(IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

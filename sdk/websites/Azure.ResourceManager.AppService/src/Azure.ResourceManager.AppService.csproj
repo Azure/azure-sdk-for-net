@@ -7,5 +7,6 @@
     <Description>Microsoft Azure management client SDK for Azure resource provider Microsoft.Web.</Description>
     <PackageTags>azure;management;AppService</PackageTags>
     <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>
+    <TypespecAdditionalOptions>api-version=2026-03-15</TypespecAdditionalOptions>
   </PropertyGroup>
 </Project>

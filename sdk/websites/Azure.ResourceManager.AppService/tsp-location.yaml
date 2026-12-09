@@ -1,4 +1,4 @@
 directory: specification/web/resource-manager/Microsoft.Web/AppService
-commit: 435299a26b0d7d52ab068b7df5c88885941fba54
+commit: b25c2cc3748a17ea04f79645157cf2854ad94557
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

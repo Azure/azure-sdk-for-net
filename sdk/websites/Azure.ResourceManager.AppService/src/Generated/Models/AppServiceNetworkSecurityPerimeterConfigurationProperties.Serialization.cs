@@ -94,10 +94,10 @@ namespace Azure.ResourceManager.AppService.Models
                 writer.WritePropertyName("networkSecurityPerimeter"u8);
                 writer.WriteObjectValue(NetworkSecurityPerimeter, options);
             }
-            if (Optional.IsDefined(ResourceAssociations))
+            if (Optional.IsDefined(ResourceAssociation))
             {
                 writer.WritePropertyName("resourceAssociations"u8);
-                writer.WriteObjectValue(ResourceAssociations, options);
+                writer.WriteObjectValue(ResourceAssociation, options);
             }
             if (Optional.IsDefined(Profile))
             {
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.AppService.Models
             string provisioningState = default;
             IList<AppServiceNetworkSecurityPerimeterProfileProvisioningIssue> provisioningIssues = default;
             AppServiceNetworkSecurityPerimeter networkSecurityPerimeter = default;
-            AppServiceNetworkSecurityPerimeterProfileResourceAssociation resourceAssociations = default;
+            AppServiceNetworkSecurityPerimeterProfileResourceAssociation resourceAssociation = default;
             AppServiceNetworkSecurityPerimeterProfile profile = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.AppService.Models
                     {
                         continue;
                     }
-                    resourceAssociations = AppServiceNetworkSecurityPerimeterProfileResourceAssociation.DeserializeAppServiceNetworkSecurityPerimeterProfileResourceAssociation(prop.Value, options);
+                    resourceAssociation = AppServiceNetworkSecurityPerimeterProfileResourceAssociation.DeserializeAppServiceNetworkSecurityPerimeterProfileResourceAssociation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("profile"u8))
@@ -209,7 +209,7 @@ namespace Azure.ResourceManager.AppService.Models
                 provisioningState,
                 provisioningIssues ?? new ChangeTrackingList<AppServiceNetworkSecurityPerimeterProfileProvisioningIssue>(),
                 networkSecurityPerimeter,
-                resourceAssociations,
+                resourceAssociation,
                 profile,
                 additionalBinaryDataProperties);
         }

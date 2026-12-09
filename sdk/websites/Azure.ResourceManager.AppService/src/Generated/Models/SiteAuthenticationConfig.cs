@@ -15,30 +15,30 @@ namespace Azure.ResourceManager.AppService.Models
     /// External auth configuration for the MCP endpoint (used when EasyAuth is not enabled).
     /// At minimum, `scopes` and either `wellKnownOpenIdConfiguration` or `issuer` must be provided.
     /// </summary>
-    public partial class SiteAuthInfo
+    public partial class SiteAuthenticationConfig
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SiteAuthInfo"/>. </summary>
-        public SiteAuthInfo()
+        /// <summary> Initializes a new instance of <see cref="SiteAuthenticationConfig"/>. </summary>
+        public SiteAuthenticationConfig()
         {
             Scopes = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SiteAuthInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SiteAuthenticationConfig"/>. </summary>
         /// <param name="jwksUri"> JWKS URL for verifying JWT signatures. </param>
         /// <param name="issuer"> Expected 'iss' claim. Required for custom site authentication if `wellKnownOpenIdConfiguration` is not provided. </param>
         /// <param name="audience"> Expected 'aud' claim. </param>
-        /// <param name="wellKnownOpenIdConfiguration"> OIDC metadata URL. Required for custom site authentication if `issuer` is not provided. </param>
+        /// <param name="wellKnownOpenIdConfigurationUri"> OIDC metadata URL. Required for custom site authentication if `issuer` is not provided. </param>
         /// <param name="scopes"> OAuth scopes for Protected Resource Metadata (PRM). Required for custom site authentication. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SiteAuthInfo(Uri jwksUri, string issuer, string audience, Uri wellKnownOpenIdConfiguration, IList<string> scopes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SiteAuthenticationConfig(Uri jwksUri, string issuer, string audience, Uri wellKnownOpenIdConfigurationUri, IList<string> scopes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             JwksUri = jwksUri;
             Issuer = issuer;
             Audience = audience;
-            WellKnownOpenIdConfiguration = wellKnownOpenIdConfiguration;
+            WellKnownOpenIdConfigurationUri = wellKnownOpenIdConfigurationUri;
             Scopes = scopes;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> OIDC metadata URL. Required for custom site authentication if `issuer` is not provided. </summary>
         [WirePath("wellKnownOpenIdConfiguration")]
-        public Uri WellKnownOpenIdConfiguration { get; set; }
+        public Uri WellKnownOpenIdConfigurationUri { get; set; }
 
         /// <summary> OAuth scopes for Protected Resource Metadata (PRM). Required for custom site authentication. </summary>
         [WirePath("scopes")]

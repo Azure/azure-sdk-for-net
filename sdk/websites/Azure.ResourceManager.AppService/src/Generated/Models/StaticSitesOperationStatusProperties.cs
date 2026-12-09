@@ -12,7 +12,7 @@ using Azure.ResourceManager.AppService;
 namespace Azure.ResourceManager.AppService.Models
 {
     /// <summary> Properties of a static sites asynchronous operation status. </summary>
-    public partial class StaticSitesOperationStatusProperties
+    internal partial class StaticSitesOperationStatusProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;

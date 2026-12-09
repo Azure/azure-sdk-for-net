@@ -13,7 +13,6 @@ using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
 {
-    /// <summary> SiteExtensionInfo resource specific properties. </summary>
     internal partial class SiteExtensionInfoProperties : IJsonModel<SiteExtensionInfoProperties>
     {
         /// <param name="data"> The data to parse. </param>
@@ -174,7 +173,7 @@ namespace Azure.ResourceManager.AppService.Models
                 writer.WritePropertyName("installed_date_time"u8);
                 writer.WriteStringValue(InstalledOn.Value, "O");
             }
-            if (Optional.IsDefined(ProvisioningState))
+            if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
                 writer.WritePropertyName("provisioningState"u8);
                 writer.WriteStringValue(ProvisioningState);

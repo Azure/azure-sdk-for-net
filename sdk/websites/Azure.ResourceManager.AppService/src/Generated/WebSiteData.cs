@@ -358,11 +358,11 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> AI integration configuration for the app. </summary>
         [WirePath("properties.aiIntegration")]
-        public AiIntegration AiIntegration
+        public AIIntegration AIIntegration
         {
             get
             {
-                return Properties is null ? default : Properties.AiIntegration;
+                return Properties is null ? default : Properties.AIIntegration;
             }
             set
             {
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.AppService
                 {
                     Properties = new SiteProperties();
                 }
-                Properties.AiIntegration = value;
+                Properties.AIIntegration = value;
             }
         }
 

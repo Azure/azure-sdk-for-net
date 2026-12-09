@@ -18,10 +18,10 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.AppService
 {
     /// <summary> An AI gateway resource. </summary>
-    public partial class AiGatewayData : TrackedResourceData, IJsonModel<AiGatewayData>
+    public partial class AIGatewayData : TrackedResourceData, IJsonModel<AIGatewayData>
     {
-        /// <summary> Initializes a new instance of <see cref="AiGatewayData"/> for deserialization. </summary>
-        internal AiGatewayData()
+        /// <summary> Initializes a new instance of <see cref="AIGatewayData"/> for deserialization. </summary>
+        internal AIGatewayData()
         {
         }
 
@@ -29,44 +29,44 @@ namespace Azure.ResourceManager.AppService
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAiGatewayData(document.RootElement, options);
+                        return DeserializeAIGatewayData(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AiGatewayData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AIGatewayData)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerAppServiceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AiGatewayData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AIGatewayData)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AiGatewayData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AIGatewayData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiGatewayData IPersistableModel<AiGatewayData>.Create(BinaryData data, ModelReaderWriterOptions options) => (AiGatewayData)PersistableModelCreateCore(data, options);
+        AIGatewayData IPersistableModel<AIGatewayData>.Create(BinaryData data, ModelReaderWriterOptions options) => (AIGatewayData)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AiGatewayData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<AIGatewayData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="aiGatewayData"> The <see cref="AiGatewayData"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(AiGatewayData aiGatewayData)
+        /// <param name="aiGatewayData"> The <see cref="AIGatewayData"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(AIGatewayData aiGatewayData)
         {
             if (aiGatewayData == null)
             {
@@ -75,16 +75,16 @@ namespace Azure.ResourceManager.AppService
             return RequestContent.Create(aiGatewayData, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AiGatewayData"/> from. </param>
-        internal static AiGatewayData FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AIGatewayData"/> from. </param>
+        internal static AIGatewayData FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAiGatewayData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeAIGatewayData(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<AiGatewayData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<AIGatewayData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -95,10 +95,10 @@ namespace Azure.ResourceManager.AppService
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiGatewayData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(AIGatewayData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(Properties))
@@ -125,24 +125,24 @@ namespace Azure.ResourceManager.AppService
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiGatewayData IJsonModel<AiGatewayData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (AiGatewayData)JsonModelCreateCore(ref reader, options);
+        AIGatewayData IJsonModel<AIGatewayData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (AIGatewayData)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiGatewayData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(AIGatewayData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAiGatewayData(document.RootElement, options);
+            return DeserializeAIGatewayData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static AiGatewayData DeserializeAiGatewayData(JsonElement element, ModelReaderWriterOptions options)
+        internal static AIGatewayData DeserializeAIGatewayData(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.AppService
             SystemData systemData = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
-            AiGatewayProperties properties = default;
+            AIGatewayProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.AppService
                     {
                         continue;
                     }
-                    properties = AiGatewayProperties.DeserializeAiGatewayProperties(prop.Value, options);
+                    properties = AIGatewayProperties.DeserializeAIGatewayProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.AppService
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AiGatewayData(
+            return new AIGatewayData(
                 id,
                 name,
                 resourceType,

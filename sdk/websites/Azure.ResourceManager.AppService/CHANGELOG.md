@@ -5,9 +5,10 @@
 ### Features Added
 
 - Upgraded api-version to `2026-03-15`.
-- Added support for AI Gateway resources (`AiGatewayResource`, `AiGatewayCollection`, `AiGatewayData`) and AI/MCP configuration models (`AiIntegration`, `McpServerConfig`).
-- Added support for Network Security Perimeter configuration models (`AppServiceNetworkSecurityPerimeterConfiguration` and related types).
-- Added resource types for site authentication settings V2 (`WebSiteAuthSettingsV2Resource`, `WebSiteSlotAuthSettingsV2Resource`), deployment status (`CsmSiteDeploymentStatusResource`, `CsmSiteSlotDeploymentStatusResource`), App Service Environment addresses (`AppServiceEnvironmentAddressResource`), deleted sites at location (`DeletedSiteAtLocationResource`), MySQL migration status (`SiteMigrateMySqlStatusResource`), and site network features (`SiteNetworkFeatureResource`).
+- Added support for AI Gateway resources (`AIGatewayResource`, `AIGatewayCollection`, `AIGatewayData`, `AIGatewayPatch`) and AI/MCP configuration models (`AIIntegration`, `SiteAuthenticationConfig`, `McpServerConfig`) on `WebSiteData` and `SitePatchInfo`.
+- Added support for Network Security Perimeter configuration models (`AppServiceNetworkSecurityPerimeterConfiguration`, `AppServiceNetworkSecurityPerimeter`, and related profile/association/issue types).
+- Added resource types for site authentication settings V2 (`WebSiteAuthSettingsV2Resource`, `WebSiteSlotAuthSettingsV2Resource`), deployment status (`CsmSiteDeploymentStatusResource`, `CsmSiteSlotDeploymentStatusResource`, `CsmDeploymentStatusData`), App Service Environment addresses (`AppServiceEnvironmentAddressResource`), deleted sites at location (`DeletedSiteAtLocationResource`), MySQL migration status (`SiteMigrateMySqlStatusResource`), and site network features (`SiteNetworkFeatureResource`).
+- Added `WebSiteData.PlatformReleaseChannel` (`PlatformReleaseChannel`), `WebSiteData.IsSiteScopedCertificatesEnabled`, `AppServiceSupportedTlsVersion.Tls1_3`, `OutboundVnetRouting.IsManagedIdentityTrafficEnabled`, `DefaultIdentity.ManagedServiceIdentityType` (`AppServiceManagedServiceIdentityType`, superseding obsolete `IdentityType` / `ManagedServiceIdentityType`), and `WebSiteResource.SwapSlot` / `SwapSlotAsync`.
 
 ### Other Changes
 

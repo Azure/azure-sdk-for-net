@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
@@ -93,7 +94,7 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 writer.WritePropertyName("suggestedResourceIds"u8);
                 writer.WriteStartArray();
-                foreach (string item in SuggestedResourceIds)
+                foreach (ResourceIdentifier item in SuggestedResourceIds)
                 {
                     if (item == null)
                     {
@@ -164,7 +165,7 @@ namespace Azure.ResourceManager.AppService.Models
             string issueType = default;
             string severity = default;
             string description = default;
-            IList<string> suggestedResourceIds = default;
+            IList<ResourceIdentifier> suggestedResourceIds = default;
             IList<string> suggestedAccessRules = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -190,7 +191,7 @@ namespace Azure.ResourceManager.AppService.Models
                     {
                         continue;
                     }
-                    List<string> array = new List<string>();
+                    List<ResourceIdentifier> array = new List<ResourceIdentifier>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
                         if (item.ValueKind == JsonValueKind.Null)
@@ -199,7 +200,7 @@ namespace Azure.ResourceManager.AppService.Models
                         }
                         else
                         {
-                            array.Add(item.GetString());
+                            array.Add(new ResourceIdentifier(item.GetString()));
                         }
                     }
                     suggestedResourceIds = array;
@@ -235,7 +236,7 @@ namespace Azure.ResourceManager.AppService.Models
                 issueType,
                 severity,
                 description,
-                suggestedResourceIds ?? new ChangeTrackingList<string>(),
+                suggestedResourceIds ?? new ChangeTrackingList<ResourceIdentifier>(),
                 suggestedAccessRules ?? new ChangeTrackingList<string>(),
                 additionalBinaryDataProperties);
         }

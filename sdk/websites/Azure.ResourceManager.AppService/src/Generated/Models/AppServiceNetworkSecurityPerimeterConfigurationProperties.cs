@@ -27,15 +27,15 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="provisioningState"> Reflects state of association persistence and configuration propagation to App Service Data Plane. </param>
         /// <param name="provisioningIssues"> Reflects any misconfigurations and failures detected while provisioning the association or while processing configuration changes. </param>
         /// <param name="networkSecurityPerimeter"> Associated Network Security Perimeter resource. </param>
-        /// <param name="resourceAssociations"> Representation of Network Security Perimeter Association. </param>
+        /// <param name="resourceAssociation"> Representation of Network Security Perimeter Association. </param>
         /// <param name="profile"> Associated Network Security Perimeter Profile. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AppServiceNetworkSecurityPerimeterConfigurationProperties(string provisioningState, IList<AppServiceNetworkSecurityPerimeterProfileProvisioningIssue> provisioningIssues, AppServiceNetworkSecurityPerimeter networkSecurityPerimeter, AppServiceNetworkSecurityPerimeterProfileResourceAssociation resourceAssociations, AppServiceNetworkSecurityPerimeterProfile profile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AppServiceNetworkSecurityPerimeterConfigurationProperties(string provisioningState, IList<AppServiceNetworkSecurityPerimeterProfileProvisioningIssue> provisioningIssues, AppServiceNetworkSecurityPerimeter networkSecurityPerimeter, AppServiceNetworkSecurityPerimeterProfileResourceAssociation resourceAssociation, AppServiceNetworkSecurityPerimeterProfile profile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ProvisioningIssues = provisioningIssues;
             NetworkSecurityPerimeter = networkSecurityPerimeter;
-            ResourceAssociations = resourceAssociations;
+            ResourceAssociation = resourceAssociation;
             Profile = profile;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> Representation of Network Security Perimeter Association. </summary>
         [WirePath("resourceAssociations")]
-        public AppServiceNetworkSecurityPerimeterProfileResourceAssociation ResourceAssociations { get; }
+        public AppServiceNetworkSecurityPerimeterProfileResourceAssociation ResourceAssociation { get; }
 
         /// <summary> Associated Network Security Perimeter Profile. </summary>
         [WirePath("profile")]
