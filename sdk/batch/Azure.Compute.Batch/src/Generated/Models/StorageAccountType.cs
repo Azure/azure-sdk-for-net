@@ -56,18 +56,18 @@ namespace Azure.Compute.Batch
 
         /// <summary> Converts a string to a <see cref="StorageAccountType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator StorageAccountType?(string value) => value == null ? (StorageAccountType?)null : new StorageAccountType(value);
+        public static implicit operator StorageAccountType?(string value) => (value == null) ? ((StorageAccountType?)null) : new StorageAccountType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is StorageAccountType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is StorageAccountType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(StorageAccountType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

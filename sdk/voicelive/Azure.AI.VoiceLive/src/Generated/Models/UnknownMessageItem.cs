@@ -19,7 +19,7 @@ namespace Azure.AI.VoiceLive
         /// <param name="role"> The role of the message origionator. </param>
         /// <param name="content"> The content parts of the message. </param>
         /// <param name="status"> Processing status of the message item. </param>
-        internal UnknownMessageItem(ItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResponseMessageRole role, IList<MessageContentPart> content, ItemParamStatus? status) : base(@type != default ? @type : "unknown", id, additionalBinaryDataProperties, role != default ? role : "unknown", content, status)
+        internal UnknownMessageItem(ItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResponseMessageRole role, IList<MessageContentPart> content, ItemParamStatus? status) : base((@type != default) ? @type : "unknown", id, additionalBinaryDataProperties, (role != default) ? role : "unknown", content, status)
         {
         }
     }

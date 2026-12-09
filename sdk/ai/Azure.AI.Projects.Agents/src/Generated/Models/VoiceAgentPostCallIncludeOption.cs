@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Content that can be included in a post-call delivery. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct VoiceAgentPostCallIncludeOption : IEquatable<VoiceAgentPostCallIncludeOption>
     {
         private readonly string _value;
@@ -45,18 +45,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentPostCallIncludeOption"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentPostCallIncludeOption?(string value) => value == null ? (VoiceAgentPostCallIncludeOption?)null : new VoiceAgentPostCallIncludeOption(value);
+        public static implicit operator VoiceAgentPostCallIncludeOption?(string value) => (value == null) ? ((VoiceAgentPostCallIncludeOption?)null) : new VoiceAgentPostCallIncludeOption(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VoiceAgentPostCallIncludeOption other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VoiceAgentPostCallIncludeOption other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VoiceAgentPostCallIncludeOption other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

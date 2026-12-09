@@ -20,7 +20,7 @@ namespace Azure.Health.Deidentification
             (CancellationToken userCancellationToken, ErrorOptions errorOptions) = context.Parse();
             await pipeline.SendAsync(message, userCancellationToken).ConfigureAwait(false);
 
-            if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+            if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
             {
                 throw new RequestFailedException(message.Response);
             }
@@ -33,7 +33,7 @@ namespace Azure.Health.Deidentification
             (CancellationToken userCancellationToken, ErrorOptions errorOptions) = context.Parse();
             pipeline.Send(message, userCancellationToken);
 
-            if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+            if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
             {
                 throw new RequestFailedException(message.Response);
             }
@@ -50,10 +50,10 @@ namespace Azure.Health.Deidentification
             }
             switch (response.Status)
             {
-                case >= 200 and < 300:
-                    return Response.FromValue(true, response);
+                case ((>= 200) and (< 300)):
+                    return Response.FromValue<bool>(true, response);
                 case 404:
-                    return Response.FromValue(false, response);
+                    return Response.FromValue<bool>(false, response);
                 default:
                     return new ErrorResult<bool>(response, new RequestFailedException(response));
             }
@@ -68,10 +68,10 @@ namespace Azure.Health.Deidentification
             }
             switch (response.Status)
             {
-                case >= 200 and < 300:
-                    return Response.FromValue(true, response);
+                case ((>= 200) and (< 300)):
+                    return Response.FromValue<bool>(true, response);
                 case 404:
-                    return Response.FromValue(false, response);
+                    return Response.FromValue<bool>(false, response);
                 default:
                     return new ErrorResult<bool>(response, new RequestFailedException(response));
             }

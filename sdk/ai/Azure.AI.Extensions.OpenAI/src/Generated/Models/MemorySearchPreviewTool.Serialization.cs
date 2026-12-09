@@ -17,13 +17,13 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ResponseTool PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MemorySearchPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<MemorySearchPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeMemorySearchPreviewTool(document.RootElement, options);
+                        return MemorySearchPreviewTool.DeserializeMemorySearchPreviewTool(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(MemorySearchPreviewTool)} does not support reading '{options.Format}' format.");
@@ -33,7 +33,7 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MemorySearchPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<MemorySearchPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -44,11 +44,11 @@ namespace Azure.AI.Extensions.OpenAI
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MemorySearchPreviewTool>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<MemorySearchPreviewTool>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MemorySearchPreviewTool IPersistableModel<MemorySearchPreviewTool>.Create(BinaryData data, ModelReaderWriterOptions options) => (MemorySearchPreviewTool)PersistableModelCreateCore(data, options);
+        MemorySearchPreviewTool IPersistableModel<MemorySearchPreviewTool>.Create(BinaryData data, ModelReaderWriterOptions options) => ((MemorySearchPreviewTool)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<MemorySearchPreviewTool>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -58,7 +58,7 @@ namespace Azure.AI.Extensions.OpenAI
         void IJsonModel<MemorySearchPreviewTool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -66,8 +66,8 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MemorySearchPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<MemorySearchPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(MemorySearchPreviewTool)} does not support writing '{format}' format.");
             }
@@ -79,14 +79,14 @@ namespace Azure.AI.Extensions.OpenAI
             if (Optional.IsDefined(SearchOptions))
             {
                 writer.WritePropertyName("search_options"u8);
-                writer.WriteObjectValue(SearchOptions, options);
+                writer.WriteObjectValue<MemorySearchResultOptions>(SearchOptions, options);
             }
             if (Optional.IsDefined(UpdateDelayInSeconds))
             {
                 writer.WritePropertyName("update_delay"u8);
                 writer.WriteNumberValue(UpdateDelayInSeconds.Value);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -105,26 +105,26 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MemorySearchPreviewTool IJsonModel<MemorySearchPreviewTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (MemorySearchPreviewTool)JsonModelCreateCore(ref reader, options);
+        MemorySearchPreviewTool IJsonModel<MemorySearchPreviewTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((MemorySearchPreviewTool)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ResponseTool JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MemorySearchPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<MemorySearchPreviewTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(MemorySearchPreviewTool)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeMemorySearchPreviewTool(document.RootElement, options);
+            return MemorySearchPreviewTool.DeserializeMemorySearchPreviewTool(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static MemorySearchPreviewTool DeserializeMemorySearchPreviewTool(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -153,7 +153,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("search_options"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -162,14 +162,14 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("update_delay"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     updateDelayInSeconds = prop.Value.GetInt32();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

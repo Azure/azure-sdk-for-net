@@ -46,18 +46,18 @@ namespace Azure.Data.AppConfiguration
 
         /// <summary> Converts a string to a <see cref="SettingLabelFields"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SettingLabelFields?(string value) => value == null ? (SettingLabelFields?)null : new SettingLabelFields(value);
+        public static implicit operator SettingLabelFields?(string value) => (value == null) ? ((SettingLabelFields?)null) : new SettingLabelFields(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SettingLabelFields other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is SettingLabelFields other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(SettingLabelFields other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

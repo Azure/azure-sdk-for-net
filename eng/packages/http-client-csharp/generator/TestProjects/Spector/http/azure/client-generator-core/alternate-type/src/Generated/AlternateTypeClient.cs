@@ -20,8 +20,8 @@ namespace Specs.Azure.ClientGenerator.Core.AlternateType
 
         public AlternateTypeClient(Uri endpoint, AlternateTypeClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public AlternateTypeClient(AlternateTypeClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public AlternateTypeClient(AlternateTypeClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

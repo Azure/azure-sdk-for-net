@@ -80,7 +80,7 @@ namespace Azure.AI.Projects.Agents
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = GetNextResponse(message);
+                    ClientResult result = this.GetNextResponse(message);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultTelephonyCallSummary)result).LastId;
@@ -192,7 +192,7 @@ namespace Azure.AI.Projects.Agents
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultTelephonyCallSummary)result).LastId;
@@ -238,7 +238,7 @@ namespace Azure.AI.Projects.Agents
             }
         }
 
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetTelephonyCallsCollectionResultOfT : CollectionResult<TelephonyCallSummary>
         {
             private readonly BetaVoiceAgentsTelephony _client;
@@ -305,7 +305,7 @@ namespace Azure.AI.Projects.Agents
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = GetNextResponse(message);
+                    ClientResult result = this.GetNextResponse(message);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultTelephonyCallSummary)result).LastId;
@@ -359,7 +359,7 @@ namespace Azure.AI.Projects.Agents
             }
         }
 
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetTelephonyCallsAsyncCollectionResultOfT : AsyncCollectionResult<TelephonyCallSummary>
         {
             private readonly BetaVoiceAgentsTelephony _client;
@@ -426,7 +426,7 @@ namespace Azure.AI.Projects.Agents
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultTelephonyCallSummary)result).LastId;

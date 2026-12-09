@@ -10,9 +10,9 @@ using Payload.Pageable._ServerDrivenPagination.AlternateInitialVerb;
 
 namespace Payload.Pageable
 {
-    [ModelReaderWriterBuildable(typeof(Filter))]
-    [ModelReaderWriterBuildable(typeof(Pet))]
-    [ModelReaderWriterBuildable(typeof(XmlPet))]
+    [ModelReaderWriterBuildableAttribute(typeof(Filter))]
+    [ModelReaderWriterBuildableAttribute(typeof(Pet))]
+    [ModelReaderWriterBuildableAttribute(typeof(XmlPet))]
     public partial class PayloadPageableContext : ModelReaderWriterContext
     {
     }

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.Core.Traits
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class TraitsClientHostExtensions
     {
         public static IClientBuilder AddTraitsClient(this IHostApplicationBuilder host, string sectionName) => throw null;

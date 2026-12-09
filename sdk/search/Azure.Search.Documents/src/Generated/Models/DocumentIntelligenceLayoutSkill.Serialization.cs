@@ -25,13 +25,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexerSkill PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentIntelligenceLayoutSkill>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentIntelligenceLayoutSkill>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDocumentIntelligenceLayoutSkill(document.RootElement, options);
+                        return DocumentIntelligenceLayoutSkill.DeserializeDocumentIntelligenceLayoutSkill(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(DocumentIntelligenceLayoutSkill)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentIntelligenceLayoutSkill>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentIntelligenceLayoutSkill>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DocumentIntelligenceLayoutSkill>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DocumentIntelligenceLayoutSkill>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DocumentIntelligenceLayoutSkill IPersistableModel<DocumentIntelligenceLayoutSkill>.Create(BinaryData data, ModelReaderWriterOptions options) => (DocumentIntelligenceLayoutSkill)PersistableModelCreateCore(data, options);
+        DocumentIntelligenceLayoutSkill IPersistableModel<DocumentIntelligenceLayoutSkill>.Create(BinaryData data, ModelReaderWriterOptions options) => ((DocumentIntelligenceLayoutSkill)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DocumentIntelligenceLayoutSkill>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<DocumentIntelligenceLayoutSkill>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,15 +74,15 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentIntelligenceLayoutSkill>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentIntelligenceLayoutSkill>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DocumentIntelligenceLayoutSkill)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(OutputFormat, _outputFormatIsDefined))
             {
-                if (OutputFormat != null)
+                if ((OutputFormat != null))
                 {
                     writer.WritePropertyName("outputFormat"u8);
                     writer.WriteStringValue(OutputFormat.Value.ToString());
@@ -94,7 +94,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(OutputMode, _outputModeIsDefined))
             {
-                if (OutputMode != null)
+                if ((OutputMode != null))
                 {
                     writer.WritePropertyName("outputMode"u8);
                     writer.WriteStringValue(OutputMode.Value.ToString());
@@ -106,7 +106,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MarkdownHeaderDepth, _markdownHeaderDepthIsDefined))
             {
-                if (MarkdownHeaderDepth != null)
+                if ((MarkdownHeaderDepth != null))
                 {
                     writer.WritePropertyName("markdownHeaderDepth"u8);
                     writer.WriteStringValue(MarkdownHeaderDepth.Value.ToString());
@@ -118,7 +118,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsCollectionDefined(ExtractionOptions))
             {
-                if (ExtractionOptions != null)
+                if ((ExtractionOptions != null))
                 {
                     writer.WritePropertyName("extractionOptions"u8);
                     writer.WriteStartArray();
@@ -135,10 +135,10 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(ChunkingProperties, _chunkingPropertiesIsDefined))
             {
-                if (ChunkingProperties != null)
+                if ((ChunkingProperties != null))
                 {
                     writer.WritePropertyName("chunkingProperties"u8);
-                    writer.WriteObjectValue(ChunkingProperties, options);
+                    writer.WriteObjectValue<DocumentIntelligenceLayoutSkillChunkingProperties>(ChunkingProperties, options);
                 }
                 else
                 {
@@ -149,26 +149,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DocumentIntelligenceLayoutSkill IJsonModel<DocumentIntelligenceLayoutSkill>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (DocumentIntelligenceLayoutSkill)JsonModelCreateCore(ref reader, options);
+        DocumentIntelligenceLayoutSkill IJsonModel<DocumentIntelligenceLayoutSkill>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((DocumentIntelligenceLayoutSkill)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexerSkill JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DocumentIntelligenceLayoutSkill>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DocumentIntelligenceLayoutSkill>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DocumentIntelligenceLayoutSkill)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDocumentIntelligenceLayoutSkill(document.RootElement, options);
+            return DocumentIntelligenceLayoutSkill.DeserializeDocumentIntelligenceLayoutSkill(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static DocumentIntelligenceLayoutSkill DeserializeDocumentIntelligenceLayoutSkill(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -233,7 +233,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("outputFormat"u8))
                 {
                     outputFormatIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         outputFormat = null;
                         continue;
@@ -244,7 +244,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("outputMode"u8))
                 {
                     outputModeIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         outputMode = null;
                         continue;
@@ -255,7 +255,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("markdownHeaderDepth"u8))
                 {
                     markdownHeaderDepthIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         markdownHeaderDepth = null;
                         continue;
@@ -265,7 +265,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("extractionOptions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         extractionOptions = null;
                         continue;
@@ -281,7 +281,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("chunkingProperties"u8))
                 {
                     chunkingPropertiesIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         chunkingProperties = null;
                         continue;
@@ -289,7 +289,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     chunkingProperties = DocumentIntelligenceLayoutSkillChunkingProperties.DeserializeDocumentIntelligenceLayoutSkillChunkingProperties(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -299,8 +299,8 @@ namespace Azure.Search.Documents.Indexes.Models
                 name,
                 description,
                 context,
-                inputs ?? new ChangeTrackingList<InputFieldMappingEntry>(),
-                outputs ?? new ChangeTrackingList<OutputFieldMappingEntry>(),
+                (inputs ?? new ChangeTrackingList<InputFieldMappingEntry>()),
+                (outputs ?? new ChangeTrackingList<OutputFieldMappingEntry>()),
                 additionalBinaryDataProperties,
                 outputFormat,
                 outputMode,

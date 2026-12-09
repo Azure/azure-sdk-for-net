@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.Language.Conversations
 {
     /// <summary> Extension methods to add <see cref="ConversationAnalysisClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ConversationAnalysisClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="ConversationAnalysisClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

@@ -51,18 +51,18 @@ namespace Azure.AI.VoiceLive
 
         /// <summary> Converts a string to a <see cref="InterimResponseTrigger"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator InterimResponseTrigger?(string value) => value == null ? (InterimResponseTrigger?)null : new InterimResponseTrigger(value);
+        public static implicit operator InterimResponseTrigger?(string value) => (value == null) ? ((InterimResponseTrigger?)null) : new InterimResponseTrigger(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is InterimResponseTrigger other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is InterimResponseTrigger other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(InterimResponseTrigger other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

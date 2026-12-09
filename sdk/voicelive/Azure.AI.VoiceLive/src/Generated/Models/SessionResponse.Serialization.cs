@@ -19,13 +19,13 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SessionResponse PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionResponse>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionResponse>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSessionResponse(document.RootElement, options);
+                        return SessionResponse.DeserializeSessionResponse(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SessionResponse)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionResponse>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionResponse>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SessionResponse>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SessionResponse>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SessionResponse IPersistableModel<SessionResponse>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SessionResponse IPersistableModel<SessionResponse>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SessionResponse>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.VoiceLive
         void IJsonModel<SessionResponse>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionResponse>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionResponse>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SessionResponse)} does not support writing '{format}' format.");
             }
@@ -78,10 +78,10 @@ namespace Azure.AI.VoiceLive
                 writer.WritePropertyName("id"u8);
                 writer.WriteStringValue(Id);
             }
-            if (Optional.IsDefined(Object))
+            if (Optional.IsDefined(this.Object))
             {
                 writer.WritePropertyName("object"u8);
-                writer.WriteStringValue(Object);
+                writer.WriteStringValue(this.Object);
             }
             if (Optional.IsDefined(Status))
             {
@@ -91,7 +91,7 @@ namespace Azure.AI.VoiceLive
             if (Optional.IsDefined(StatusDetails))
             {
                 writer.WritePropertyName("status_details"u8);
-                writer.WriteObjectValue(StatusDetails, options);
+                writer.WriteObjectValue<ResponseStatusDetails>(StatusDetails, options);
             }
             if (Optional.IsCollectionDefined(Output))
             {
@@ -99,14 +99,14 @@ namespace Azure.AI.VoiceLive
                 writer.WriteStartArray();
                 foreach (SessionResponseItem item in Output)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SessionResponseItem>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(Usage))
             {
                 writer.WritePropertyName("usage"u8);
-                writer.WriteObjectValue(Usage, options);
+                writer.WriteObjectValue<ResponseTokenStatistics>(Usage, options);
             }
             if (Optional.IsDefined(ConversationId))
             {
@@ -116,7 +116,7 @@ namespace Azure.AI.VoiceLive
             if (Optional.IsDefined(Voice))
             {
                 writer.WritePropertyName("voice"u8);
-                writer.WriteObjectValue(Voice, options);
+                writer.WriteObjectValue<VoiceProvider>(Voice, options);
             }
             if (Optional.IsCollectionDefined(Modalities))
             {
@@ -141,7 +141,7 @@ namespace Azure.AI.VoiceLive
             if (Optional.IsDefined(MaxOutputTokens))
             {
                 writer.WritePropertyName("max_output_tokens"u8);
-                writer.WriteObjectValue(MaxOutputTokens, options);
+                writer.WriteObjectValue<MaxResponseOutputTokensOption>(MaxOutputTokens, options);
             }
             if (Optional.IsCollectionDefined(Metadata))
             {
@@ -150,7 +150,7 @@ namespace Azure.AI.VoiceLive
                 foreach (var item in Metadata)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -159,7 +159,7 @@ namespace Azure.AI.VoiceLive
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -178,26 +178,26 @@ namespace Azure.AI.VoiceLive
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SessionResponse IJsonModel<SessionResponse>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SessionResponse IJsonModel<SessionResponse>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SessionResponse JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionResponse>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionResponse>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SessionResponse)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSessionResponse(document.RootElement, options);
+            return SessionResponse.DeserializeSessionResponse(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SessionResponse DeserializeSessionResponse(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -229,7 +229,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("status"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -238,7 +238,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("status_details"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -247,7 +247,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("output"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -261,7 +261,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("usage"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -275,7 +275,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("voice"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -284,7 +284,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("modalities"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -298,7 +298,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("output_audio_format"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -307,7 +307,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("temperature"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -316,7 +316,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("max_output_tokens"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -325,14 +325,14 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("metadata"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -344,7 +344,7 @@ namespace Azure.AI.VoiceLive
                     metadata = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -354,15 +354,15 @@ namespace Azure.AI.VoiceLive
                 @object,
                 status,
                 statusDetails,
-                output ?? new ChangeTrackingList<SessionResponseItem>(),
+                (output ?? new ChangeTrackingList<SessionResponseItem>()),
                 usage,
                 conversationId,
                 voice,
-                modalities ?? new ChangeTrackingList<InteractionModality>(),
+                (modalities ?? new ChangeTrackingList<InteractionModality>()),
                 outputAudioFormat,
                 temperature,
                 maxOutputTokens,
-                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                (metadata ?? new ChangeTrackingDictionary<string, string>()),
                 additionalBinaryDataProperties);
         }
     }

@@ -20,13 +20,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SoftwareUpdateCompatibility PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftwareUpdateCompatibility>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SoftwareUpdateCompatibility>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSoftwareUpdateCompatibility(document.RootElement, options);
+                        return SoftwareUpdateCompatibility.DeserializeSoftwareUpdateCompatibility(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SoftwareUpdateCompatibility)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftwareUpdateCompatibility>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SoftwareUpdateCompatibility>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SoftwareUpdateCompatibility>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SoftwareUpdateCompatibility>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SoftwareUpdateCompatibility IPersistableModel<SoftwareUpdateCompatibility>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SoftwareUpdateCompatibility IPersistableModel<SoftwareUpdateCompatibility>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SoftwareUpdateCompatibility>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         void IJsonModel<SoftwareUpdateCompatibility>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,8 +69,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftwareUpdateCompatibility>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SoftwareUpdateCompatibility>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SoftwareUpdateCompatibility)} does not support writing '{format}' format.");
             }
@@ -79,7 +79,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                 writer.WritePropertyName(item.Key);
                 writer.WriteStringValue(item.Value);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -98,26 +98,26 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SoftwareUpdateCompatibility IJsonModel<SoftwareUpdateCompatibility>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SoftwareUpdateCompatibility IJsonModel<SoftwareUpdateCompatibility>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SoftwareUpdateCompatibility JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SoftwareUpdateCompatibility>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SoftwareUpdateCompatibility>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SoftwareUpdateCompatibility)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSoftwareUpdateCompatibility(document.RootElement, options);
+            return SoftwareUpdateCompatibility.DeserializeSoftwareUpdateCompatibility(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SoftwareUpdateCompatibility DeserializeSoftwareUpdateCompatibility(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -131,7 +131,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                         additionalProperties[prop.Name] = prop.Value.GetString();
                         continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

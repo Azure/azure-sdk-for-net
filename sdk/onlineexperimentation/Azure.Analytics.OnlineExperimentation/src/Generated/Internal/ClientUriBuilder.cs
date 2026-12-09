@@ -22,9 +22,9 @@ namespace Azure.Analytics.OnlineExperimentation
         {
         }
 
-        private UriBuilder UriBuilder => _uriBuilder ??= new UriBuilder();
+        private UriBuilder UriBuilder => (_uriBuilder ??= new UriBuilder());
 
-        private StringBuilder PathAndQuery => _pathAndQuery ??= new StringBuilder();
+        private StringBuilder PathAndQuery => (_pathAndQuery ??= new StringBuilder());
 
         public void Reset(Uri uri)
         {
@@ -41,13 +41,13 @@ namespace Azure.Analytics.OnlineExperimentation
             {
                 value = Uri.EscapeDataString(value);
             }
-            if (_pathLength > 0 && PathAndQuery[_pathLength - 1] == '/' && value[0] == '/')
+            if ((((_pathLength > 0) && (PathAndQuery[(_pathLength - 1)] == '/')) && (value[0] == '/')))
             {
-                PathAndQuery.Remove(_pathLength - 1, 1);
-                _pathLength = _pathLength - 1;
+                PathAndQuery.Remove((_pathLength - 1), 1);
+                _pathLength = (_pathLength - 1);
             }
             PathAndQuery.Insert(_pathLength, value);
-            _pathLength = _pathLength + value.Length;
+            _pathLength = (_pathLength + value.Length);
         }
 
         public void AppendPath(bool value, bool escape = false) => AppendPath(TypeFormatters.ConvertToString(value), escape);
@@ -77,11 +77,11 @@ namespace Azure.Analytics.OnlineExperimentation
 
         public void AppendQuery(string name, string value, bool escape)
         {
-            if (PathAndQuery.Length == _pathLength)
+            if ((PathAndQuery.Length == _pathLength))
             {
                 PathAndQuery.Append('?');
             }
-            if (PathAndQuery.Length > _pathLength && PathAndQuery[PathAndQuery.Length - 1] != '?')
+            if (((PathAndQuery.Length > _pathLength) && (PathAndQuery[(PathAndQuery.Length - 1)] != '?')))
             {
                 PathAndQuery.Append('&');
             }
@@ -125,39 +125,39 @@ namespace Azure.Analytics.OnlineExperimentation
 
         public void UpdateQuery(string name, string value)
         {
-            if (PathAndQuery.Length == _pathLength)
+            if ((PathAndQuery.Length == _pathLength))
             {
                 AppendQuery(name, value, false);
             }
             else
             {
-                int queryStartIndex = _pathLength + 1;
-                string searchPattern = name + "=";
-                string queryString = PathAndQuery.ToString(queryStartIndex, PathAndQuery.Length - queryStartIndex);
+                int queryStartIndex = (_pathLength + 1);
+                string searchPattern = (name + "=");
+                string queryString = PathAndQuery.ToString(queryStartIndex, (PathAndQuery.Length - queryStartIndex));
                 int paramStartIndex = -1;
                 if (queryString.StartsWith(searchPattern))
                 {
                     paramStartIndex = 0;
                 }
-                if (paramStartIndex == -1)
+                if ((paramStartIndex == -1))
                 {
-                    int prefixedIndex = queryString.IndexOf("&" + searchPattern);
-                    if (prefixedIndex >= 0)
+                    int prefixedIndex = queryString.IndexOf(("&" + searchPattern));
+                    if ((prefixedIndex >= 0))
                     {
-                        paramStartIndex = prefixedIndex + 1;
+                        paramStartIndex = (prefixedIndex + 1);
                     }
                 }
-                if (paramStartIndex >= 0)
+                if ((paramStartIndex >= 0))
                 {
-                    int valueStartIndex = paramStartIndex + searchPattern.Length;
+                    int valueStartIndex = (paramStartIndex + searchPattern.Length);
                     int valueEndIndex = queryString.IndexOf('&', valueStartIndex);
-                    if (valueEndIndex == -1)
+                    if ((valueEndIndex == -1))
                     {
                         valueEndIndex = queryString.Length;
                     }
-                    int globalStart = queryStartIndex + valueStartIndex;
-                    int globalEnd = queryStartIndex + valueEndIndex;
-                    PathAndQuery.Remove(globalStart, globalEnd - globalStart);
+                    int globalStart = (queryStartIndex + valueStartIndex);
+                    int globalEnd = (queryStartIndex + valueEndIndex);
+                    PathAndQuery.Remove(globalStart, (globalEnd - globalStart));
                     PathAndQuery.Insert(globalStart, value);
                 }
                 else
@@ -170,11 +170,11 @@ namespace Azure.Analytics.OnlineExperimentation
         public Uri ToUri()
         {
             UriBuilder.Path = PathAndQuery.ToString(0, _pathLength);
-            if (PathAndQuery.Length > _pathLength)
+            if ((PathAndQuery.Length > _pathLength))
             {
-                UriBuilder.Query = PathAndQuery.ToString(_pathLength + 1, PathAndQuery.Length - _pathLength - 1);
+                UriBuilder.Query = PathAndQuery.ToString((_pathLength + 1), ((PathAndQuery.Length - _pathLength) - 1));
             }
-            if (PathAndQuery.Length == _pathLength)
+            if ((PathAndQuery.Length == _pathLength))
             {
                 UriBuilder.Query = "";
             }

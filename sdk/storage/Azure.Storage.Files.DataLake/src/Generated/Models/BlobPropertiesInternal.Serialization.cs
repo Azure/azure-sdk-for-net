@@ -27,13 +27,13 @@ namespace Azure.Storage.Files.DataLake.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BlobPropertiesInternal PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobPropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobPropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeBlobPropertiesInternal(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return BlobPropertiesInternal.DeserializeBlobPropertiesInternal(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(BlobPropertiesInternal)} does not support reading '{options.Format}' format.");
@@ -43,7 +43,7 @@ namespace Azure.Storage.Files.DataLake.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobPropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobPropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -51,15 +51,15 @@ namespace Azure.Storage.Files.DataLake.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "Properties");
+                            this.WriteXml(writer, options, "Properties");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
@@ -68,11 +68,11 @@ namespace Azure.Storage.Files.DataLake.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BlobPropertiesInternal>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BlobPropertiesInternal>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BlobPropertiesInternal IPersistableModel<BlobPropertiesInternal>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        BlobPropertiesInternal IPersistableModel<BlobPropertiesInternal>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<BlobPropertiesInternal>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
@@ -82,14 +82,14 @@ namespace Azure.Storage.Files.DataLake.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -99,8 +99,8 @@ namespace Azure.Storage.Files.DataLake.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BlobPropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<BlobPropertiesInternal>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
                 throw new FormatException($"The model {nameof(BlobPropertiesInternal)} does not support writing '{format}' format.");
             }
@@ -285,7 +285,7 @@ namespace Azure.Storage.Files.DataLake.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static BlobPropertiesInternal DeserializeBlobPropertiesInternal(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -324,152 +324,152 @@ namespace Azure.Storage.Files.DataLake.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "Creation-Time")
+                if ((localName == "Creation-Time"))
                 {
                     createdOn = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "Last-Modified")
+                if ((localName == "Last-Modified"))
                 {
                     lastModified = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "Etag")
+                if ((localName == "Etag"))
                 {
-                    etag = (string)child;
+                    etag = ((string)child);
                     continue;
                 }
-                if (localName == "Content-Length")
+                if ((localName == "Content-Length"))
                 {
-                    contentLength = (long?)child;
+                    contentLength = ((long?)child);
                     continue;
                 }
-                if (localName == "Content-Type")
+                if ((localName == "Content-Type"))
                 {
-                    contentType = (string)child;
+                    contentType = ((string)child);
                     continue;
                 }
-                if (localName == "Content-Encoding")
+                if ((localName == "Content-Encoding"))
                 {
-                    contentEncoding = (string)child;
+                    contentEncoding = ((string)child);
                     continue;
                 }
-                if (localName == "Content-Language")
+                if ((localName == "Content-Language"))
                 {
-                    contentLanguage = (string)child;
+                    contentLanguage = ((string)child);
                     continue;
                 }
-                if (localName == "Content-MD5")
+                if ((localName == "Content-MD5"))
                 {
                     contentMd5 = BinaryData.FromBytes(child.GetBytesFromBase64("D"));
                     continue;
                 }
-                if (localName == "Content-Disposition")
+                if ((localName == "Content-Disposition"))
                 {
-                    contentDisposition = (string)child;
+                    contentDisposition = ((string)child);
                     continue;
                 }
-                if (localName == "Cache-Control")
+                if ((localName == "Cache-Control"))
                 {
-                    cacheControl = (string)child;
+                    cacheControl = ((string)child);
                     continue;
                 }
-                if (localName == "x-ms-blob-sequence-number")
+                if ((localName == "x-ms-blob-sequence-number"))
                 {
-                    blobSequenceNumber = (long?)child;
+                    blobSequenceNumber = ((long?)child);
                     continue;
                 }
-                if (localName == "CopyId")
+                if ((localName == "CopyId"))
                 {
-                    copyId = (string)child;
+                    copyId = ((string)child);
                     continue;
                 }
-                if (localName == "CopySource")
+                if ((localName == "CopySource"))
                 {
-                    copySource = (string)child;
+                    copySource = ((string)child);
                     continue;
                 }
-                if (localName == "CopyProgress")
+                if ((localName == "CopyProgress"))
                 {
-                    copyProgress = (string)child;
+                    copyProgress = ((string)child);
                     continue;
                 }
-                if (localName == "CopyCompletionTime")
+                if ((localName == "CopyCompletionTime"))
                 {
                     copyCompletionOn = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "CopyStatusDescription")
+                if ((localName == "CopyStatusDescription"))
                 {
-                    copyStatusDescription = (string)child;
+                    copyStatusDescription = ((string)child);
                     continue;
                 }
-                if (localName == "ServerEncrypted")
+                if ((localName == "ServerEncrypted"))
                 {
-                    serverEncrypted = (bool?)child;
+                    serverEncrypted = ((bool?)child);
                     continue;
                 }
-                if (localName == "IncrementalCopy")
+                if ((localName == "IncrementalCopy"))
                 {
-                    incrementalCopy = (bool?)child;
+                    incrementalCopy = ((bool?)child);
                     continue;
                 }
-                if (localName == "DestinationSnapshot")
+                if ((localName == "DestinationSnapshot"))
                 {
-                    destinationSnapshot = (string)child;
+                    destinationSnapshot = ((string)child);
                     continue;
                 }
-                if (localName == "DeletedTime")
+                if ((localName == "DeletedTime"))
                 {
                     deletedOn = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "RemainingRetentionDays")
+                if ((localName == "RemainingRetentionDays"))
                 {
-                    remainingRetentionDays = (int?)child;
+                    remainingRetentionDays = ((int?)child);
                     continue;
                 }
-                if (localName == "AccessTierInferred")
+                if ((localName == "AccessTierInferred"))
                 {
-                    accessTierInferred = (bool?)child;
+                    accessTierInferred = ((bool?)child);
                     continue;
                 }
-                if (localName == "CustomerProvidedKeySha256")
+                if ((localName == "CustomerProvidedKeySha256"))
                 {
-                    customerProvidedKeySha256 = (string)child;
+                    customerProvidedKeySha256 = ((string)child);
                     continue;
                 }
-                if (localName == "EncryptionScope")
+                if ((localName == "EncryptionScope"))
                 {
-                    encryptionScope = (string)child;
+                    encryptionScope = ((string)child);
                     continue;
                 }
-                if (localName == "AccessTierChangeTime")
+                if ((localName == "AccessTierChangeTime"))
                 {
                     accessTierChangedOn = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "TagCount")
+                if ((localName == "TagCount"))
                 {
-                    tagCount = (int?)child;
+                    tagCount = ((int?)child);
                     continue;
                 }
-                if (localName == "Expiry-Time")
+                if ((localName == "Expiry-Time"))
                 {
                     expiresOn = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "Sealed")
+                if ((localName == "Sealed"))
                 {
-                    isSealed = (bool?)child;
+                    isSealed = ((bool?)child);
                     continue;
                 }
-                if (localName == "LastAccessTime")
+                if ((localName == "LastAccessTime"))
                 {
                     lastAccessedOn = child.GetDateTimeOffset("R");
                     continue;
                 }
-                if (localName == "DeleteTime")
+                if ((localName == "DeleteTime"))
                 {
                     deleteOn = child.GetDateTimeOffset("R");
                     continue;
@@ -510,6 +510,6 @@ namespace Azure.Storage.Files.DataLake.Models
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

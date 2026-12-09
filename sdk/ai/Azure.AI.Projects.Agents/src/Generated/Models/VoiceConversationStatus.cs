@@ -14,7 +14,7 @@ namespace Azure.AI.Projects.Agents
     ///   close, or a client or network disconnect that the service can still finalize.
     /// <list type="bullet"><item><description>`failed`: a terminal service, bridge, storage, or unrecoverable transport failure prevented finalization.</description></item></list>
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct VoiceConversationStatus : IEquatable<VoiceConversationStatus>
     {
         private readonly string _value;
@@ -60,18 +60,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceConversationStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceConversationStatus?(string value) => value == null ? (VoiceConversationStatus?)null : new VoiceConversationStatus(value);
+        public static implicit operator VoiceConversationStatus?(string value) => (value == null) ? ((VoiceConversationStatus?)null) : new VoiceConversationStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VoiceConversationStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VoiceConversationStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VoiceConversationStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

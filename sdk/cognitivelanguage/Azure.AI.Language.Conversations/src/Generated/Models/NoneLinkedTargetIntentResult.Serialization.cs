@@ -25,13 +25,13 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TargetIntentResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<NoneLinkedTargetIntentResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<NoneLinkedTargetIntentResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeNoneLinkedTargetIntentResult(document.RootElement, options);
+                        return NoneLinkedTargetIntentResult.DeserializeNoneLinkedTargetIntentResult(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(NoneLinkedTargetIntentResult)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<NoneLinkedTargetIntentResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<NoneLinkedTargetIntentResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.AI.Language.Conversations.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<NoneLinkedTargetIntentResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<NoneLinkedTargetIntentResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        NoneLinkedTargetIntentResult IPersistableModel<NoneLinkedTargetIntentResult>.Create(BinaryData data, ModelReaderWriterOptions options) => (NoneLinkedTargetIntentResult)PersistableModelCreateCore(data, options);
+        NoneLinkedTargetIntentResult IPersistableModel<NoneLinkedTargetIntentResult>.Create(BinaryData data, ModelReaderWriterOptions options) => ((NoneLinkedTargetIntentResult)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<NoneLinkedTargetIntentResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.AI.Language.Conversations.Models
         void IJsonModel<NoneLinkedTargetIntentResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,8 +74,8 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<NoneLinkedTargetIntentResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<NoneLinkedTargetIntentResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(NoneLinkedTargetIntentResult)} does not support writing '{format}' format.");
             }
@@ -83,32 +83,32 @@ namespace Azure.AI.Language.Conversations.Models
             if (Optional.IsDefined(Result))
             {
                 writer.WritePropertyName("result"u8);
-                writer.WriteObjectValue(Result, options);
+                writer.WriteObjectValue<ConversationResult>(Result, options);
             }
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        NoneLinkedTargetIntentResult IJsonModel<NoneLinkedTargetIntentResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (NoneLinkedTargetIntentResult)JsonModelCreateCore(ref reader, options);
+        NoneLinkedTargetIntentResult IJsonModel<NoneLinkedTargetIntentResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((NoneLinkedTargetIntentResult)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TargetIntentResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<NoneLinkedTargetIntentResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<NoneLinkedTargetIntentResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(NoneLinkedTargetIntentResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeNoneLinkedTargetIntentResult(document.RootElement, options);
+            return NoneLinkedTargetIntentResult.DeserializeNoneLinkedTargetIntentResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static NoneLinkedTargetIntentResult DeserializeNoneLinkedTargetIntentResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -136,14 +136,14 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("result"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     result = ConversationResult.DeserializeConversationResult(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

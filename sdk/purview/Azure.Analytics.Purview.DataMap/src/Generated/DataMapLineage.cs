@@ -68,7 +68,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetLineageRequest(guid, direction, depth, context);
+                using HttpMessage message = this.CreateGetLineageRequest(guid, direction, depth, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -102,7 +102,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetLineageRequest(guid, direction, depth, context);
+                using HttpMessage message = this.CreateGetLineageRequest(guid, direction, depth, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -124,8 +124,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetLineage(guid, direction.ToString(), depth, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            Response result = this.GetLineage(guid, direction.ToString(), depth, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasLineageInfo)result), result);
         }
 
         /// <summary> Get lineage info of the entity specified by GUID. </summary>
@@ -140,8 +140,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetLineageAsync(guid, direction.ToString(), depth, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            Response result = await this.GetLineageAsync(guid, direction.ToString(), depth, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasLineageInfo)result), result);
         }
 
         /// <summary>
@@ -169,7 +169,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetNextPageRequest(guid, direction, offset, limit, context);
+                using HttpMessage message = this.CreateGetNextPageRequest(guid, direction, offset, limit, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -204,7 +204,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetNextPageRequest(guid, direction, offset, limit, context);
+                using HttpMessage message = this.CreateGetNextPageRequest(guid, direction, offset, limit, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -227,8 +227,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetNextPage(guid, direction.ToString(), offset, limit, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            Response result = this.GetNextPage(guid, direction.ToString(), offset, limit, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasLineageInfo)result), result);
         }
 
         /// <summary> Return immediate next page lineage info about entity with pagination. </summary>
@@ -244,8 +244,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetNextPageAsync(guid, direction.ToString(), offset, limit, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            Response result = await this.GetNextPageAsync(guid, direction.ToString(), offset, limit, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasLineageInfo)result), result);
         }
 
         /// <summary>
@@ -286,7 +286,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateGetByUniqueAttributeRequest(typeName, direction, depth, attribute, context);
+                using HttpMessage message = this.CreateGetByUniqueAttributeRequest(typeName, direction, depth, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -334,7 +334,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateGetByUniqueAttributeRequest(typeName, direction, depth, attribute, context);
+                using HttpMessage message = this.CreateGetByUniqueAttributeRequest(typeName, direction, depth, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -372,8 +372,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = GetByUniqueAttribute(typeName, direction.ToString(), depth, attribute, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            Response result = this.GetByUniqueAttribute(typeName, direction.ToString(), depth, attribute, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasLineageInfo)result), result);
         }
 
         /// <summary>
@@ -404,8 +404,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = await GetByUniqueAttributeAsync(typeName, direction.ToString(), depth, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            Response result = await this.GetByUniqueAttributeAsync(typeName, direction.ToString(), depth, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasLineageInfo)result), result);
         }
     }
 }

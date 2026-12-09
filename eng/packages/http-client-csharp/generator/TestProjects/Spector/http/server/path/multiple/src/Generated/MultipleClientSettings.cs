@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Server.Path.Multiple
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class MultipleClientSettings : ClientSettings
     {
         public Uri Endpoint

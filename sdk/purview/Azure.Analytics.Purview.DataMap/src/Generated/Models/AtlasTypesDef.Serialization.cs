@@ -21,13 +21,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AtlasTypesDef PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasTypesDef>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasTypesDef>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAtlasTypesDef(document.RootElement, options);
+                        return AtlasTypesDef.DeserializeAtlasTypesDef(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AtlasTypesDef)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasTypesDef>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasTypesDef>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.Analytics.Purview.DataMap
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AtlasTypesDef>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AtlasTypesDef>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AtlasTypesDef IPersistableModel<AtlasTypesDef>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AtlasTypesDef IPersistableModel<AtlasTypesDef>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AtlasTypesDef>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="atlasTypesDef"> The <see cref="AtlasTypesDef"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(AtlasTypesDef atlasTypesDef)
         {
-            if (atlasTypesDef == null)
+            if ((atlasTypesDef == null))
             {
                 return null;
             }
@@ -71,7 +71,7 @@ namespace Azure.Analytics.Purview.DataMap
         public static explicit operator AtlasTypesDef(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAtlasTypesDef(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return AtlasTypesDef.DeserializeAtlasTypesDef(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -79,7 +79,7 @@ namespace Azure.Analytics.Purview.DataMap
         void IJsonModel<AtlasTypesDef>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -87,8 +87,8 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasTypesDef>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasTypesDef>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AtlasTypesDef)} does not support writing '{format}' format.");
             }
@@ -98,7 +98,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (AtlasBusinessMetadataDef item in BusinessMetadataDefs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AtlasBusinessMetadataDef>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -108,7 +108,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (AtlasClassificationDef item in ClassificationDefs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AtlasClassificationDef>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -118,7 +118,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (AtlasEntityDef item in EntityDefs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AtlasEntityDef>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -128,7 +128,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (AtlasEnumDef item in EnumDefs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AtlasEnumDef>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -138,7 +138,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (AtlasRelationshipDef item in RelationshipDefs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AtlasRelationshipDef>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -148,7 +148,7 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (AtlasStructDef item in StructDefs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AtlasStructDef>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -158,11 +158,11 @@ namespace Azure.Analytics.Purview.DataMap
                 writer.WriteStartArray();
                 foreach (TermTemplateDef item in TermTemplateDefs)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<TermTemplateDef>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -181,26 +181,26 @@ namespace Azure.Analytics.Purview.DataMap
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AtlasTypesDef IJsonModel<AtlasTypesDef>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AtlasTypesDef IJsonModel<AtlasTypesDef>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AtlasTypesDef JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AtlasTypesDef>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AtlasTypesDef>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AtlasTypesDef)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAtlasTypesDef(document.RootElement, options);
+            return AtlasTypesDef.DeserializeAtlasTypesDef(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AtlasTypesDef DeserializeAtlasTypesDef(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -216,7 +216,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 if (prop.NameEquals("businessMetadataDefs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -230,7 +230,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("classificationDefs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -244,7 +244,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("entityDefs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -258,7 +258,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("enumDefs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -272,7 +272,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("relationshipDefs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -286,7 +286,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("structDefs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -300,7 +300,7 @@ namespace Azure.Analytics.Purview.DataMap
                 }
                 if (prop.NameEquals("termTemplateDefs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -312,19 +312,19 @@ namespace Azure.Analytics.Purview.DataMap
                     termTemplateDefs = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new AtlasTypesDef(
-                businessMetadataDefs ?? new ChangeTrackingList<AtlasBusinessMetadataDef>(),
-                classificationDefs ?? new ChangeTrackingList<AtlasClassificationDef>(),
-                entityDefs ?? new ChangeTrackingList<AtlasEntityDef>(),
-                enumDefs ?? new ChangeTrackingList<AtlasEnumDef>(),
-                relationshipDefs ?? new ChangeTrackingList<AtlasRelationshipDef>(),
-                structDefs ?? new ChangeTrackingList<AtlasStructDef>(),
-                termTemplateDefs ?? new ChangeTrackingList<TermTemplateDef>(),
+                (businessMetadataDefs ?? new ChangeTrackingList<AtlasBusinessMetadataDef>()),
+                (classificationDefs ?? new ChangeTrackingList<AtlasClassificationDef>()),
+                (entityDefs ?? new ChangeTrackingList<AtlasEntityDef>()),
+                (enumDefs ?? new ChangeTrackingList<AtlasEnumDef>()),
+                (relationshipDefs ?? new ChangeTrackingList<AtlasRelationshipDef>()),
+                (structDefs ?? new ChangeTrackingList<AtlasStructDef>()),
+                (termTemplateDefs ?? new ChangeTrackingList<TermTemplateDef>()),
                 additionalBinaryDataProperties);
         }
     }

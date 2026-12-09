@@ -51,18 +51,18 @@ namespace Azure.Compute.Batch
 
         /// <summary> Converts a string to a <see cref="BatchPoolLifetimeOption"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BatchPoolLifetimeOption?(string value) => value == null ? (BatchPoolLifetimeOption?)null : new BatchPoolLifetimeOption(value);
+        public static implicit operator BatchPoolLifetimeOption?(string value) => (value == null) ? ((BatchPoolLifetimeOption?)null) : new BatchPoolLifetimeOption(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is BatchPoolLifetimeOption other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is BatchPoolLifetimeOption other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(BatchPoolLifetimeOption other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -10,7 +10,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> The response body for cluster insights. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class ProjectsInsight
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

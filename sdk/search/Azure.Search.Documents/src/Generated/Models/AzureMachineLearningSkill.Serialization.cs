@@ -26,13 +26,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexerSkill PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureMachineLearningSkill>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureMachineLearningSkill>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAzureMachineLearningSkill(document.RootElement, options);
+                        return AzureMachineLearningSkill.DeserializeAzureMachineLearningSkill(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AzureMachineLearningSkill)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureMachineLearningSkill>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureMachineLearningSkill>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -53,11 +53,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AzureMachineLearningSkill>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AzureMachineLearningSkill>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AzureMachineLearningSkill IPersistableModel<AzureMachineLearningSkill>.Create(BinaryData data, ModelReaderWriterOptions options) => (AzureMachineLearningSkill)PersistableModelCreateCore(data, options);
+        AzureMachineLearningSkill IPersistableModel<AzureMachineLearningSkill>.Create(BinaryData data, ModelReaderWriterOptions options) => ((AzureMachineLearningSkill)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AzureMachineLearningSkill>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -67,7 +67,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<AzureMachineLearningSkill>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -75,15 +75,15 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureMachineLearningSkill>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureMachineLearningSkill>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AzureMachineLearningSkill)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(ScoringUri, _scoringUriIsDefined))
             {
-                if (ScoringUri != null)
+                if ((ScoringUri != null))
                 {
                     writer.WritePropertyName("uri"u8);
                     writer.WriteStringValue(ScoringUri.AbsoluteUri);
@@ -95,7 +95,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(AuthenticationKey, _authenticationKeyIsDefined))
             {
-                if (AuthenticationKey != null)
+                if ((AuthenticationKey != null))
                 {
                     writer.WritePropertyName("key"u8);
                     writer.WriteStringValue(AuthenticationKey);
@@ -112,7 +112,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(Timeout, _timeoutIsDefined))
             {
-                if (Timeout != null)
+                if ((Timeout != null))
                 {
                     writer.WritePropertyName("timeout"u8);
                     writer.WriteStringValue(Timeout.Value, "P");
@@ -129,7 +129,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(DegreeOfParallelism, _degreeOfParallelismIsDefined))
             {
-                if (DegreeOfParallelism != null)
+                if ((DegreeOfParallelism != null))
                 {
                     writer.WritePropertyName("degreeOfParallelism"u8);
                     writer.WriteNumberValue(DegreeOfParallelism.Value);
@@ -143,26 +143,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AzureMachineLearningSkill IJsonModel<AzureMachineLearningSkill>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (AzureMachineLearningSkill)JsonModelCreateCore(ref reader, options);
+        AzureMachineLearningSkill IJsonModel<AzureMachineLearningSkill>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((AzureMachineLearningSkill)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexerSkill JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureMachineLearningSkill>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AzureMachineLearningSkill>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AzureMachineLearningSkill)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAzureMachineLearningSkill(document.RootElement, options);
+            return AzureMachineLearningSkill.DeserializeAzureMachineLearningSkill(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AzureMachineLearningSkill DeserializeAzureMachineLearningSkill(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -228,7 +228,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("uri"u8))
                 {
                     scoringUriIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         scoringUri = null;
                         continue;
@@ -239,7 +239,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("key"u8))
                 {
                     authenticationKeyIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         authenticationKey = null;
                         continue;
@@ -249,7 +249,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("resourceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -259,7 +259,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("timeout"u8))
                 {
                     timeoutIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         timeout = null;
                         continue;
@@ -269,7 +269,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("region"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -279,7 +279,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("degreeOfParallelism"u8))
                 {
                     degreeOfParallelismIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         degreeOfParallelism = null;
                         continue;
@@ -287,7 +287,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     degreeOfParallelism = prop.Value.GetInt32();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -297,8 +297,8 @@ namespace Azure.Search.Documents.Indexes.Models
                 name,
                 description,
                 context,
-                inputs ?? new ChangeTrackingList<InputFieldMappingEntry>(),
-                outputs ?? new ChangeTrackingList<OutputFieldMappingEntry>(),
+                (inputs ?? new ChangeTrackingList<InputFieldMappingEntry>()),
+                (outputs ?? new ChangeTrackingList<OutputFieldMappingEntry>()),
                 additionalBinaryDataProperties,
                 scoringUri,
                 authenticationKey,

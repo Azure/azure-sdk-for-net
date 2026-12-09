@@ -26,17 +26,17 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <summary> Initializes a new instance of InternalProjectsClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal InternalProjectsClientOptions(IConfigurationSection section) : base(section)
         {
             Version = "v1";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
         }
 

@@ -11,9 +11,9 @@ using Specs.Azure.ClientGenerator.Core.AlternateType._ExternalType;
 
 namespace Specs.Azure.ClientGenerator.Core.AlternateType
 {
-    [ModelReaderWriterBuildable(typeof(Feature))]
-    [ModelReaderWriterBuildable(typeof(GeoPoint))]
-    [ModelReaderWriterBuildable(typeof(ModelWithFeatureProperty))]
+    [ModelReaderWriterBuildableAttribute(typeof(Feature))]
+    [ModelReaderWriterBuildableAttribute(typeof(GeoPoint))]
+    [ModelReaderWriterBuildableAttribute(typeof(ModelWithFeatureProperty))]
     public partial class SpecsAzureClientGeneratorCoreAlternateTypeContext : ModelReaderWriterContext
     {
     }

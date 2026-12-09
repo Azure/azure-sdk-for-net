@@ -31,7 +31,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/assets", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -53,7 +53,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/assets/", false);
             uri.AppendPath(assetId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -75,7 +75,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/assets/", false);
             uri.AppendPath(assetId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -94,7 +94,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -113,7 +113,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/mosaics", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -135,7 +135,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/mosaics/", false);
             uri.AppendPath(mosaicId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -157,7 +157,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/mosaics/", false);
             uri.AppendPath(mosaicId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -176,7 +176,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/mosaics/", false);
             uri.AppendPath(mosaicId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -195,7 +195,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/mosaics", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -212,7 +212,7 @@ namespace Azure.Analytics.PlanetaryComputer
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/stac/collections", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -232,7 +232,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.Reset(_endpoint);
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -252,7 +252,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.Reset(_endpoint);
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -270,15 +270,15 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.Reset(_endpoint);
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (sign != null)
+            if ((sign != null))
             {
                 uri.AppendQuery("sign", sign, true);
             }
-            if (durationInMinutes != null)
+            if ((durationInMinutes != null))
             {
                 uri.AppendQuery("duration", TypeFormatters.ConvertToString(durationInMinutes), true);
             }
@@ -295,15 +295,15 @@ namespace Azure.Analytics.PlanetaryComputer
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/stac/collections", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (sign != null)
+            if ((sign != null))
             {
                 uri.AppendQuery("sign", sign, true);
             }
-            if (durationInMinutes != null)
+            if ((durationInMinutes != null))
             {
                 uri.AppendQuery("duration", TypeFormatters.ConvertToString(durationInMinutes), true);
             }
@@ -322,7 +322,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/partition-type", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -341,7 +341,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/partition-type", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -361,7 +361,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/render-options", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -383,7 +383,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/render-options/", false);
             uri.AppendPath(renderOptionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -405,7 +405,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/render-options/", false);
             uri.AppendPath(renderOptionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -424,7 +424,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/render-options/", false);
             uri.AppendPath(renderOptionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -443,7 +443,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/render-options", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -462,7 +462,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/thumbnail", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -481,7 +481,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/tile-settings", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -500,7 +500,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/configurations/tile-settings", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -519,7 +519,7 @@ namespace Azure.Analytics.PlanetaryComputer
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/stac/conformance", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -536,7 +536,7 @@ namespace Azure.Analytics.PlanetaryComputer
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/stac", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -555,7 +555,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/items", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -577,7 +577,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -599,7 +599,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -619,15 +619,15 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (sign != null)
+            if ((sign != null))
             {
                 uri.AppendQuery("sign", sign, true);
             }
-            if (durationInMinutes != null)
+            if ((durationInMinutes != null))
             {
                 uri.AppendQuery("duration", TypeFormatters.ConvertToString(durationInMinutes), true);
             }
@@ -646,31 +646,31 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/items", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (limit != null)
+            if ((limit != null))
             {
                 uri.AppendQuery("limit", TypeFormatters.ConvertToString(limit), true);
             }
-            if (boundingBox != null && !(boundingBox is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((boundingBox != null) && !((boundingBox is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("bbox", boundingBox, ",", escape: true);
             }
-            if (datetime != null)
+            if ((datetime != null))
             {
                 uri.AppendQuery("datetime", datetime, true);
             }
-            if (sign != null)
+            if ((sign != null))
             {
                 uri.AppendQuery("sign", sign, true);
             }
-            if (durationInMinutes != null)
+            if ((durationInMinutes != null))
             {
                 uri.AppendQuery("duration", TypeFormatters.ConvertToString(durationInMinutes), true);
             }
-            if (token != null)
+            if ((token != null))
             {
                 uri.AppendQuery("token", token, true);
             }
@@ -690,7 +690,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/items/", false);
             uri.AppendPath(itemId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -711,7 +711,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/queryables", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -733,7 +733,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/queryables/", false);
             uri.AppendPath(queryableName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -755,7 +755,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/queryables/", false);
             uri.AppendPath(queryableName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -771,7 +771,7 @@ namespace Azure.Analytics.PlanetaryComputer
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/stac/queryables", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -790,7 +790,7 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.AppendPath("/stac/collections/", false);
             uri.AppendPath(collectionId, true);
             uri.AppendPath("/queryables", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -807,15 +807,15 @@ namespace Azure.Analytics.PlanetaryComputer
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/stac/search", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (sign != null)
+            if ((sign != null))
             {
                 uri.AppendQuery("sign", sign, true);
             }
-            if (durationInMinutes != null)
+            if ((durationInMinutes != null))
             {
                 uri.AppendQuery("duration", TypeFormatters.ConvertToString(durationInMinutes), true);
             }

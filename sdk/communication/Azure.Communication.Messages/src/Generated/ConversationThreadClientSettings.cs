@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Communication.Messages
 {
     /// <summary> Represents the settings used to configure a <see cref="ConversationThreadClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ConversationThreadClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>

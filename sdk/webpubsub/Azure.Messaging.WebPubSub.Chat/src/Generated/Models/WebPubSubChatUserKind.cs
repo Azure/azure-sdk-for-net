@@ -46,18 +46,18 @@ namespace Azure.Messaging.WebPubSub.Chat
 
         /// <summary> Converts a string to a <see cref="WebPubSubChatUserKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator WebPubSubChatUserKind?(string value) => value == null ? (WebPubSubChatUserKind?)null : new WebPubSubChatUserKind(value);
+        public static implicit operator WebPubSubChatUserKind?(string value) => (value == null) ? ((WebPubSubChatUserKind?)null) : new WebPubSubChatUserKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is WebPubSubChatUserKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is WebPubSubChatUserKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(WebPubSubChatUserKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -222,7 +222,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="data"> Asset metadata. </param>
         /// <param name="file"> Binary file content to be uploaded. </param>
         /// <returns> A new <see cref="PlanetaryComputer.StacAssetData"/> instance for mocking. </returns>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public static StacAssetData StacAssetData(AssetMetadata data = default, FileBinaryContent @file = default)
         {
             return new StacAssetData(data, @file);

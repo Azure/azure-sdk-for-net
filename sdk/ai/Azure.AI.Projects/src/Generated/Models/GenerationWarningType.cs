@@ -43,18 +43,18 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="GenerationWarningType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator GenerationWarningType?(string value) => value == null ? (GenerationWarningType?)null : new GenerationWarningType(value);
+        public static implicit operator GenerationWarningType?(string value) => (value == null) ? ((GenerationWarningType?)null) : new GenerationWarningType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is GenerationWarningType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is GenerationWarningType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(GenerationWarningType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

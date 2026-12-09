@@ -25,13 +25,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VectorSearchCompression PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BinaryQuantizationCompression>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BinaryQuantizationCompression>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeBinaryQuantizationCompression(document.RootElement, options);
+                        return BinaryQuantizationCompression.DeserializeBinaryQuantizationCompression(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(BinaryQuantizationCompression)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BinaryQuantizationCompression>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<BinaryQuantizationCompression>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BinaryQuantizationCompression>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BinaryQuantizationCompression>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryQuantizationCompression IPersistableModel<BinaryQuantizationCompression>.Create(BinaryData data, ModelReaderWriterOptions options) => (BinaryQuantizationCompression)PersistableModelCreateCore(data, options);
+        BinaryQuantizationCompression IPersistableModel<BinaryQuantizationCompression>.Create(BinaryData data, ModelReaderWriterOptions options) => ((BinaryQuantizationCompression)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<BinaryQuantizationCompression>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<BinaryQuantizationCompression>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,8 +74,8 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BinaryQuantizationCompression>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<BinaryQuantizationCompression>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(BinaryQuantizationCompression)} does not support writing '{format}' format.");
             }
@@ -84,26 +84,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryQuantizationCompression IJsonModel<BinaryQuantizationCompression>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (BinaryQuantizationCompression)JsonModelCreateCore(ref reader, options);
+        BinaryQuantizationCompression IJsonModel<BinaryQuantizationCompression>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((BinaryQuantizationCompression)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VectorSearchCompression JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BinaryQuantizationCompression>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<BinaryQuantizationCompression>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(BinaryQuantizationCompression)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeBinaryQuantizationCompression(document.RootElement, options);
+            return BinaryQuantizationCompression.DeserializeBinaryQuantizationCompression(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static BinaryQuantizationCompression DeserializeBinaryQuantizationCompression(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -124,7 +124,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("rescoringOptions"u8))
                 {
                     rescoringOptionsIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         rescoringOptions = null;
                         continue;
@@ -135,7 +135,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("truncationDimension"u8))
                 {
                     truncationDimensionIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         truncationDimension = null;
                         continue;
@@ -148,7 +148,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     kind = new VectorSearchCompressionKind(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

@@ -119,14 +119,14 @@ namespace Azure.AI.Translation.Document
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Document.TranslationTarget"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Azure.AI.Translation.Document.TranslationTarget"/>. </summary>
         /// <param name="targetUri"> Location of the folder / container with your documents. </param>
         /// <param name="categoryId"> Category / custom system for translation request. </param>
         /// <param name="languageCode"> Target Language. </param>
         /// <param name="glossaries"> List of Glossary. </param>
         /// <param name="storageSource"> Storage Source. </param>
-        /// <returns> A new <see cref="Document.TranslationTarget"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.Translation.Document.TranslationTarget"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static TranslationTarget TranslationTarget(Uri targetUri, string categoryId, string languageCode, IEnumerable<TranslationGlossary> glossaries, TranslationStorageSource? storageSource)
         {
             return TranslationTarget(targetUri: targetUri, categoryId: categoryId, deploymentName: default, languageCode: languageCode, glossaries: glossaries, storageSource: storageSource);

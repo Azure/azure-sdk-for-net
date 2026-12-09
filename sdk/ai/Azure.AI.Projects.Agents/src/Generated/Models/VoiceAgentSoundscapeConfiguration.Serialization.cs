@@ -16,13 +16,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual VoiceAgentSoundscapeConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentSoundscapeConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentSoundscapeConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeVoiceAgentSoundscapeConfiguration(document.RootElement, options);
+                        return VoiceAgentSoundscapeConfiguration.DeserializeVoiceAgentSoundscapeConfiguration(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(VoiceAgentSoundscapeConfiguration)} does not support reading '{options.Format}' format.");
@@ -32,7 +32,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentSoundscapeConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentSoundscapeConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -43,11 +43,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<VoiceAgentSoundscapeConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<VoiceAgentSoundscapeConfiguration>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentSoundscapeConfiguration IPersistableModel<VoiceAgentSoundscapeConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        VoiceAgentSoundscapeConfiguration IPersistableModel<VoiceAgentSoundscapeConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<VoiceAgentSoundscapeConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -57,7 +57,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<VoiceAgentSoundscapeConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -65,37 +65,37 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentSoundscapeConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentSoundscapeConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentSoundscapeConfiguration)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(Background))
             {
                 writer.WritePropertyName("background"u8);
-                writer.WriteObjectValue(Background, options);
+                writer.WriteObjectValue<VoiceAgentSoundscapeTrackConfiguration>(Background, options);
             }
             if (Optional.IsDefined(Working))
             {
                 writer.WritePropertyName("working"u8);
-                writer.WriteObjectValue(Working, options);
+                writer.WriteObjectValue<VoiceAgentSoundscapeWorkingTrackConfiguration>(Working, options);
             }
             if (Optional.IsDefined(Opening))
             {
                 writer.WritePropertyName("opening"u8);
-                writer.WriteObjectValue(Opening, options);
+                writer.WriteObjectValue<VoiceAgentSoundscapeTrackConfiguration>(Opening, options);
             }
             if (Optional.IsDefined(Transfer))
             {
                 writer.WritePropertyName("transfer"u8);
-                writer.WriteObjectValue(Transfer, options);
+                writer.WriteObjectValue<VoiceAgentSoundscapeTrackConfiguration>(Transfer, options);
             }
             if (Optional.IsDefined(Closing))
             {
                 writer.WritePropertyName("closing"u8);
-                writer.WriteObjectValue(Closing, options);
+                writer.WriteObjectValue<VoiceAgentSoundscapeTrackConfiguration>(Closing, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -114,26 +114,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentSoundscapeConfiguration IJsonModel<VoiceAgentSoundscapeConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        VoiceAgentSoundscapeConfiguration IJsonModel<VoiceAgentSoundscapeConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual VoiceAgentSoundscapeConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentSoundscapeConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentSoundscapeConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentSoundscapeConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeVoiceAgentSoundscapeConfiguration(document.RootElement, options);
+            return VoiceAgentSoundscapeConfiguration.DeserializeVoiceAgentSoundscapeConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static VoiceAgentSoundscapeConfiguration DeserializeVoiceAgentSoundscapeConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -147,7 +147,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("background"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -156,7 +156,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("working"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -165,7 +165,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("opening"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -174,7 +174,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("transfer"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -183,14 +183,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("closing"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     closing = VoiceAgentSoundscapeTrackConfiguration.DeserializeVoiceAgentSoundscapeTrackConfiguration(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

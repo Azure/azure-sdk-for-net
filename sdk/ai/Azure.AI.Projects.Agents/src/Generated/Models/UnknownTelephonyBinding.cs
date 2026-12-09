@@ -8,7 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class UnknownTelephonyBinding : TelephonyBinding
     {
         /// <summary> Initializes a new instance of <see cref="UnknownTelephonyBinding"/>. </summary>
@@ -19,7 +19,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="status"> The lifecycle status. </param>
         /// <param name="incomingCallUri"> The service-generated webhook URL to configure with the telephony provider. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownTelephonyBinding(string id, TelephonyProvider provider, string connectionName, string label, TelephonyBindingStatus status, Uri incomingCallUri, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, provider != default ? provider : "unknown", connectionName, label, status, incomingCallUri, additionalBinaryDataProperties)
+        internal UnknownTelephonyBinding(string id, TelephonyProvider provider, string connectionName, string label, TelephonyBindingStatus status, Uri incomingCallUri, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, (provider != default) ? provider : "unknown", connectionName, label, status, incomingCallUri, additionalBinaryDataProperties)
         {
         }
     }

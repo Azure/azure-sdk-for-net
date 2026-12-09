@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Communication.Messages
 {
     /// <summary> Extension methods to add <see cref="NotificationMessagesClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class NotificationMessagesClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="NotificationMessagesClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

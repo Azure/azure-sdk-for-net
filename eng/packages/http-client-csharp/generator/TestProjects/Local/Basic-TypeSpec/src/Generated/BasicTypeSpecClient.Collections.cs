@@ -30,7 +30,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -43,23 +43,23 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithNextLinkCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithNextLinkResult result = (ListWithNextLinkResult)response;
+                    ListWithNextLinkResult result = ((ListWithNextLinkResult)response);
                     nextPage = result.Next;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Things)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, BasicTypeSpecContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -71,7 +71,7 @@ namespace BasicTypeSpec
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithNextLinkRequest(nextLink, _context) : _client.CreateGetWithNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithNextLinkRequest(nextLink, _context) : _client.CreateGetWithNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -96,7 +96,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -109,31 +109,31 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithNextLinkAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithNextLinkResult result = (ListWithNextLinkResult)response;
+                    ListWithNextLinkResult result = ((ListWithNextLinkResult)response);
                     nextPage = result.Next;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Things)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, BasicTypeSpecContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -146,15 +146,15 @@ namespace BasicTypeSpec
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithNextLinkRequest(nextLink, _context) : _client.CreateGetWithNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithNextLinkRequest(nextLink, _context) : _client.CreateGetWithNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -179,7 +179,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -192,18 +192,18 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithNextLinkCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithNextLinkResult result = (ListWithNextLinkResult)response;
+                    ListWithNextLinkResult result = ((ListWithNextLinkResult)response);
                     nextPage = result.Next;
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -215,7 +215,7 @@ namespace BasicTypeSpec
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithNextLinkRequest(nextLink, _context) : _client.CreateGetWithNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithNextLinkRequest(nextLink, _context) : _client.CreateGetWithNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -240,7 +240,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -253,26 +253,26 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithNextLinkAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithNextLinkResult result = (ListWithNextLinkResult)response;
+                    ListWithNextLinkResult result = ((ListWithNextLinkResult)response);
                     nextPage = result.Next;
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -285,15 +285,15 @@ namespace BasicTypeSpec
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithNextLinkRequest(nextLink, _context) : _client.CreateGetWithNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithNextLinkRequest(nextLink, _context) : _client.CreateGetWithNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -318,7 +318,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithStringNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -331,15 +331,15 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithStringNextLinkCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithStringNextLinkResult result = (ListWithStringNextLinkResult)response;
+                    ListWithStringNextLinkResult result = ((ListWithStringNextLinkResult)response);
                     string nextPageString = result.Next;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -347,8 +347,8 @@ namespace BasicTypeSpec
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, BasicTypeSpecContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -360,7 +360,7 @@ namespace BasicTypeSpec
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithStringNextLinkRequest(nextLink, _context) : _client.CreateGetWithStringNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithStringNextLinkRequest(nextLink, _context) : _client.CreateGetWithStringNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -385,7 +385,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithStringNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -398,23 +398,23 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithStringNextLinkAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithStringNextLinkResult result = (ListWithStringNextLinkResult)response;
+                    ListWithStringNextLinkResult result = ((ListWithStringNextLinkResult)response);
                     string nextPageString = result.Next;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -422,8 +422,8 @@ namespace BasicTypeSpec
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, BasicTypeSpecContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -436,15 +436,15 @@ namespace BasicTypeSpec
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithStringNextLinkRequest(nextLink, _context) : _client.CreateGetWithStringNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithStringNextLinkRequest(nextLink, _context) : _client.CreateGetWithStringNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -469,7 +469,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithStringNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -482,19 +482,19 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithStringNextLinkCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithStringNextLinkResult result = (ListWithStringNextLinkResult)response;
+                    ListWithStringNextLinkResult result = ((ListWithStringNextLinkResult)response);
                     string nextPageString = result.Next;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -506,7 +506,7 @@ namespace BasicTypeSpec
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithStringNextLinkRequest(nextLink, _context) : _client.CreateGetWithStringNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithStringNextLinkRequest(nextLink, _context) : _client.CreateGetWithStringNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -531,7 +531,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithStringNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -544,27 +544,27 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithStringNextLinkAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithStringNextLinkResult result = (ListWithStringNextLinkResult)response;
+                    ListWithStringNextLinkResult result = ((ListWithStringNextLinkResult)response);
                     string nextPageString = result.Next;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -577,15 +577,15 @@ namespace BasicTypeSpec
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithStringNextLinkRequest(nextLink, _context) : _client.CreateGetWithStringNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithStringNextLinkRequest(nextLink, _context) : _client.CreateGetWithStringNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -610,7 +610,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithHeaderNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -623,16 +623,16 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithHeaderNextLinkCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkResult result = (ListWithHeaderNextLinkResult)response;
-                    if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithHeaderNextLinkResult result = ((ListWithHeaderNextLinkResult)response);
+                    if ((response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
                     }
@@ -645,8 +645,8 @@ namespace BasicTypeSpec
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, BasicTypeSpecContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -658,7 +658,7 @@ namespace BasicTypeSpec
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithHeaderNextLinkRequest(nextLink, _context) : _client.CreateGetWithHeaderNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithHeaderNextLinkRequest(nextLink, _context) : _client.CreateGetWithHeaderNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -683,7 +683,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithHeaderNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -696,24 +696,24 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithHeaderNextLinkAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkResult result = (ListWithHeaderNextLinkResult)response;
-                    if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithHeaderNextLinkResult result = ((ListWithHeaderNextLinkResult)response);
+                    if ((response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
                     }
@@ -726,8 +726,8 @@ namespace BasicTypeSpec
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, BasicTypeSpecContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -740,15 +740,15 @@ namespace BasicTypeSpec
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithHeaderNextLinkRequest(nextLink, _context) : _client.CreateGetWithHeaderNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithHeaderNextLinkRequest(nextLink, _context) : _client.CreateGetWithHeaderNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -773,7 +773,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithHeaderNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -786,16 +786,16 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithHeaderNextLinkCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkResult result = (ListWithHeaderNextLinkResult)response;
-                    if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithHeaderNextLinkResult result = ((ListWithHeaderNextLinkResult)response);
+                    if ((response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
                     }
@@ -803,8 +803,8 @@ namespace BasicTypeSpec
                     {
                         nextPage = null;
                     }
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -816,7 +816,7 @@ namespace BasicTypeSpec
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithHeaderNextLinkRequest(nextLink, _context) : _client.CreateGetWithHeaderNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithHeaderNextLinkRequest(nextLink, _context) : _client.CreateGetWithHeaderNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -841,7 +841,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithHeaderNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -854,24 +854,24 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithHeaderNextLinkAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkResult result = (ListWithHeaderNextLinkResult)response;
-                    if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithHeaderNextLinkResult result = ((ListWithHeaderNextLinkResult)response);
+                    if ((response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
                     }
@@ -879,8 +879,8 @@ namespace BasicTypeSpec
                     {
                         nextPage = null;
                     }
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -893,15 +893,15 @@ namespace BasicTypeSpec
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithHeaderNextLinkRequest(nextLink, _context) : _client.CreateGetWithHeaderNextLinkRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithHeaderNextLinkRequest(nextLink, _context) : _client.CreateGetWithHeaderNextLinkRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -928,7 +928,7 @@ namespace BasicTypeSpec
             /// <param name="numElements"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkWithMaxPageCollectionResult(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithHeaderNextLinkWithMaxPageCollectionResult(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _numElements = numElements;
@@ -942,16 +942,16 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithHeaderNextLinkWithMaxPageCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkWithMaxPageResult result = (ListWithHeaderNextLinkWithMaxPageResult)response;
-                    if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithHeaderNextLinkWithMaxPageResult result = ((ListWithHeaderNextLinkWithMaxPageResult)response);
+                    if ((response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
                     }
@@ -964,8 +964,8 @@ namespace BasicTypeSpec
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, BasicTypeSpecContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -978,7 +978,7 @@ namespace BasicTypeSpec
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _numElements;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithHeaderNextLinkWithMaxPageRequest(nextLink, pageSize, _context) : _client.CreateGetWithHeaderNextLinkWithMaxPageRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithHeaderNextLinkWithMaxPageRequest(nextLink, pageSize, _context) : _client.CreateGetWithHeaderNextLinkWithMaxPageRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1005,7 +1005,7 @@ namespace BasicTypeSpec
             /// <param name="numElements"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkWithMaxPageAsyncCollectionResult(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithHeaderNextLinkWithMaxPageAsyncCollectionResult(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _numElements = numElements;
@@ -1019,24 +1019,24 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithHeaderNextLinkWithMaxPageAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkWithMaxPageResult result = (ListWithHeaderNextLinkWithMaxPageResult)response;
-                    if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithHeaderNextLinkWithMaxPageResult result = ((ListWithHeaderNextLinkWithMaxPageResult)response);
+                    if ((response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
                     }
@@ -1049,8 +1049,8 @@ namespace BasicTypeSpec
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, BasicTypeSpecContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1064,15 +1064,15 @@ namespace BasicTypeSpec
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _numElements;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithHeaderNextLinkWithMaxPageRequest(nextLink, pageSize, _context) : _client.CreateGetWithHeaderNextLinkWithMaxPageRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithHeaderNextLinkWithMaxPageRequest(nextLink, pageSize, _context) : _client.CreateGetWithHeaderNextLinkWithMaxPageRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1099,7 +1099,7 @@ namespace BasicTypeSpec
             /// <param name="numElements"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithHeaderNextLinkWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _numElements = numElements;
@@ -1113,16 +1113,16 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithHeaderNextLinkWithMaxPageCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkWithMaxPageResult result = (ListWithHeaderNextLinkWithMaxPageResult)response;
-                    if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithHeaderNextLinkWithMaxPageResult result = ((ListWithHeaderNextLinkWithMaxPageResult)response);
+                    if ((response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
                     }
@@ -1130,8 +1130,8 @@ namespace BasicTypeSpec
                     {
                         nextPage = null;
                     }
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1144,7 +1144,7 @@ namespace BasicTypeSpec
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _numElements;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithHeaderNextLinkWithMaxPageRequest(nextLink, pageSize, _context) : _client.CreateGetWithHeaderNextLinkWithMaxPageRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithHeaderNextLinkWithMaxPageRequest(nextLink, pageSize, _context) : _client.CreateGetWithHeaderNextLinkWithMaxPageRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1171,7 +1171,7 @@ namespace BasicTypeSpec
             /// <param name="numElements"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithHeaderNextLinkWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _numElements = numElements;
@@ -1185,24 +1185,24 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithHeaderNextLinkWithMaxPageAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkWithMaxPageResult result = (ListWithHeaderNextLinkWithMaxPageResult)response;
-                    if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithHeaderNextLinkWithMaxPageResult result = ((ListWithHeaderNextLinkWithMaxPageResult)response);
+                    if ((response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
                     }
@@ -1210,8 +1210,8 @@ namespace BasicTypeSpec
                     {
                         nextPage = null;
                     }
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1225,15 +1225,15 @@ namespace BasicTypeSpec
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _numElements;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetWithHeaderNextLinkWithMaxPageRequest(nextLink, pageSize, _context) : _client.CreateGetWithHeaderNextLinkWithMaxPageRequest(pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetWithHeaderNextLinkWithMaxPageRequest(nextLink, pageSize, _context) : _client.CreateGetWithHeaderNextLinkWithMaxPageRequest(pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1260,7 +1260,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _token = token;
@@ -1274,15 +1274,15 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenResult result = (ListWithContinuationTokenResult)response;
+                    ListWithContinuationTokenResult result = ((ListWithContinuationTokenResult)response);
                     nextPage = result.NextToken;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Things)
@@ -1329,7 +1329,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenAsyncCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenAsyncCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _token = token;
@@ -1343,23 +1343,23 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenResult result = (ListWithContinuationTokenResult)response;
+                    ListWithContinuationTokenResult result = ((ListWithContinuationTokenResult)response);
                     nextPage = result.NextToken;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Things)
@@ -1385,10 +1385,10 @@ namespace BasicTypeSpec
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1415,7 +1415,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _token = token;
@@ -1429,17 +1429,17 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenResult result = (ListWithContinuationTokenResult)response;
+                    ListWithContinuationTokenResult result = ((ListWithContinuationTokenResult)response);
                     nextPage = result.NextToken;
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage, response);
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), nextPage, response);
                     if (string.IsNullOrEmpty(nextPage))
                     {
                         yield break;
@@ -1479,7 +1479,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenAsyncCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenAsyncCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _token = token;
@@ -1493,25 +1493,25 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenResult result = (ListWithContinuationTokenResult)response;
+                    ListWithContinuationTokenResult result = ((ListWithContinuationTokenResult)response);
                     nextPage = result.NextToken;
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage, response);
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), nextPage, response);
                     if (string.IsNullOrEmpty(nextPage))
                     {
                         yield break;
@@ -1530,10 +1530,10 @@ namespace BasicTypeSpec
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1562,7 +1562,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageCollectionResult(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenWithMaxPageCollectionResult(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _numElements = numElements;
@@ -1577,15 +1577,15 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenWithMaxPageCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenWithMaxPageResult result = (ListWithContinuationTokenWithMaxPageResult)response;
+                    ListWithContinuationTokenWithMaxPageResult result = ((ListWithContinuationTokenWithMaxPageResult)response);
                     nextPage = result.NextToken;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Things)
@@ -1635,7 +1635,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageAsyncCollectionResult(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenWithMaxPageAsyncCollectionResult(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _numElements = numElements;
@@ -1650,23 +1650,23 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenWithMaxPageAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenWithMaxPageResult result = (ListWithContinuationTokenWithMaxPageResult)response;
+                    ListWithContinuationTokenWithMaxPageResult result = ((ListWithContinuationTokenWithMaxPageResult)response);
                     nextPage = result.NextToken;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Things)
@@ -1693,10 +1693,10 @@ namespace BasicTypeSpec
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1725,7 +1725,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _numElements = numElements;
@@ -1740,17 +1740,17 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenWithMaxPageCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenWithMaxPageResult result = (ListWithContinuationTokenWithMaxPageResult)response;
+                    ListWithContinuationTokenWithMaxPageResult result = ((ListWithContinuationTokenWithMaxPageResult)response);
                     nextPage = result.NextToken;
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage, response);
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), nextPage, response);
                     if (string.IsNullOrEmpty(nextPage))
                     {
                         yield break;
@@ -1793,7 +1793,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _numElements = numElements;
@@ -1808,25 +1808,25 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenWithMaxPageAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenWithMaxPageResult result = (ListWithContinuationTokenWithMaxPageResult)response;
+                    ListWithContinuationTokenWithMaxPageResult result = ((ListWithContinuationTokenWithMaxPageResult)response);
                     nextPage = result.NextToken;
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage, response);
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), nextPage, response);
                     if (string.IsNullOrEmpty(nextPage))
                     {
                         yield break;
@@ -1846,10 +1846,10 @@ namespace BasicTypeSpec
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1876,7 +1876,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenHeaderResponseCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenHeaderResponseCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _token = token;
@@ -1890,16 +1890,16 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenHeaderResponseCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenHeaderResponseResult result = (ListWithContinuationTokenHeaderResponseResult)response;
-                    if (response.Headers.TryGetValue("next-token", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithContinuationTokenHeaderResponseResult result = ((ListWithContinuationTokenHeaderResponseResult)response);
+                    if ((response.Headers.TryGetValue("next-token", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = value;
                     }
@@ -1952,7 +1952,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenHeaderResponseAsyncCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenHeaderResponseAsyncCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _token = token;
@@ -1966,24 +1966,24 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenHeaderResponseAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenHeaderResponseResult result = (ListWithContinuationTokenHeaderResponseResult)response;
-                    if (response.Headers.TryGetValue("next-token", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithContinuationTokenHeaderResponseResult result = ((ListWithContinuationTokenHeaderResponseResult)response);
+                    if ((response.Headers.TryGetValue("next-token", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = value;
                     }
@@ -2015,10 +2015,10 @@ namespace BasicTypeSpec
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2045,7 +2045,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenHeaderResponseCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenHeaderResponseCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _token = token;
@@ -2059,16 +2059,16 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenHeaderResponseCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenHeaderResponseResult result = (ListWithContinuationTokenHeaderResponseResult)response;
-                    if (response.Headers.TryGetValue("next-token", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithContinuationTokenHeaderResponseResult result = ((ListWithContinuationTokenHeaderResponseResult)response);
+                    if ((response.Headers.TryGetValue("next-token", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = value;
                     }
@@ -2076,7 +2076,7 @@ namespace BasicTypeSpec
                     {
                         nextPage = null;
                     }
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage, response);
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), nextPage, response);
                     if (string.IsNullOrEmpty(nextPage))
                     {
                         yield break;
@@ -2116,7 +2116,7 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenHeaderResponseAsyncCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithContinuationTokenHeaderResponseAsyncCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _token = token;
@@ -2130,24 +2130,24 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithContinuationTokenHeaderResponseAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                string nextPage = continuationToken ?? _token;
+                string nextPage = (continuationToken ?? _token);
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenHeaderResponseResult result = (ListWithContinuationTokenHeaderResponseResult)response;
-                    if (response.Headers.TryGetValue("next-token", out string value) && !string.IsNullOrEmpty(value))
+                    ListWithContinuationTokenHeaderResponseResult result = ((ListWithContinuationTokenHeaderResponseResult)response);
+                    if ((response.Headers.TryGetValue("next-token", out string value) && !string.IsNullOrEmpty(value)))
                     {
                         nextPage = value;
                     }
@@ -2155,7 +2155,7 @@ namespace BasicTypeSpec
                     {
                         nextPage = null;
                     }
-                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage, response);
+                    yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Things), nextPage, response);
                     if (string.IsNullOrEmpty(nextPage))
                     {
                         yield break;
@@ -2174,10 +2174,10 @@ namespace BasicTypeSpec
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2202,7 +2202,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPagingCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithPagingCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2215,8 +2215,8 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithPagingCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Response response = GetNextResponse(pageSizeHint, null);
-                PageThingModel result = (PageThingModel)response;
+                Response response = this.GetNextResponse(pageSizeHint, null);
+                PageThingModel result = ((PageThingModel)response);
                 List<BinaryData> items = new List<BinaryData>();
                 foreach (var item in result.Items)
                 {
@@ -2255,7 +2255,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPagingAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithPagingAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2268,16 +2268,16 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithPagingAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
-                PageThingModel result = (PageThingModel)response;
+                Response response = await this.GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
+                PageThingModel result = ((PageThingModel)response);
                 List<BinaryData> items = new List<BinaryData>();
                 foreach (var item in result.Items)
                 {
@@ -2297,10 +2297,10 @@ namespace BasicTypeSpec
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2325,7 +2325,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPagingCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithPagingCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2338,9 +2338,9 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithPagingCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Response response = GetNextResponse(pageSizeHint, null);
-                PageThingModel result = (PageThingModel)response;
-                yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Items, null, response);
+                Response response = this.GetNextResponse(pageSizeHint, null);
+                PageThingModel result = ((PageThingModel)response);
+                yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Items), null, response);
             }
 
             /// <summary> Get next page. </summary>
@@ -2373,7 +2373,7 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPagingAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWithPagingAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2386,17 +2386,17 @@ namespace BasicTypeSpec
             /// <returns> The pages of GetWithPagingAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
-                PageThingModel result = (PageThingModel)response;
-                yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Items, null, response);
+                Response response = await this.GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
+                PageThingModel result = ((PageThingModel)response);
+                yield return Page<ThingModel>.FromValues(((IReadOnlyList<ThingModel>)result.Items), null, response);
             }
 
             /// <summary> Get next page. </summary>
@@ -2410,10 +2410,10 @@ namespace BasicTypeSpec
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

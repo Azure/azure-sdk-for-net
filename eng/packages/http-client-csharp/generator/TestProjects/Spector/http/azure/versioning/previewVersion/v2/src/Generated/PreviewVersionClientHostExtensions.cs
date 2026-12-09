@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.Versioning.PreviewVersion
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class PreviewVersionClientHostExtensions
     {
         public static IClientBuilder AddPreviewVersionClient(this IHostApplicationBuilder host, string sectionName) => throw null;

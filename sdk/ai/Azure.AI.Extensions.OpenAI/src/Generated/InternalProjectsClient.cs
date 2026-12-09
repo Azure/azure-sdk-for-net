@@ -47,7 +47,7 @@ namespace Azure.AI.Extensions.OpenAI
             options ??= new InternalProjectsClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(InternalProjectsClient).Assembly), authenticationPolicy }, Array.Empty<PipelinePolicy>());
             }
@@ -75,7 +75,7 @@ namespace Azure.AI.Extensions.OpenAI
         /// <summary> Initializes a new instance of Responses. </summary>
         public virtual Responses GetResponsesClient()
         {
-            return Volatile.Read(ref _cachedResponses) ?? Interlocked.CompareExchange(ref _cachedResponses, new Responses(ClientDiagnostics, Pipeline, _endpoint), null) ?? _cachedResponses;
+            return (Volatile.Read(ref _cachedResponses) ?? (Interlocked.CompareExchange(ref _cachedResponses, new Responses(ClientDiagnostics, Pipeline, _endpoint), null) ?? _cachedResponses));
         }
     }
 }

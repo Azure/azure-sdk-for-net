@@ -24,13 +24,13 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual GetCollectionWmtsCapabilitiesOptions PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GetCollectionWmtsCapabilitiesOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<GetCollectionWmtsCapabilitiesOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeGetCollectionWmtsCapabilitiesOptions(document.RootElement, options);
+                        return GetCollectionWmtsCapabilitiesOptions.DeserializeGetCollectionWmtsCapabilitiesOptions(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(GetCollectionWmtsCapabilitiesOptions)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GetCollectionWmtsCapabilitiesOptions>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<GetCollectionWmtsCapabilitiesOptions>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,11 +51,11 @@ namespace Azure.Analytics.PlanetaryComputer
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<GetCollectionWmtsCapabilitiesOptions>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<GetCollectionWmtsCapabilitiesOptions>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GetCollectionWmtsCapabilitiesOptions IPersistableModel<GetCollectionWmtsCapabilitiesOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        GetCollectionWmtsCapabilitiesOptions IPersistableModel<GetCollectionWmtsCapabilitiesOptions>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<GetCollectionWmtsCapabilitiesOptions>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.Analytics.PlanetaryComputer
         void IJsonModel<GetCollectionWmtsCapabilitiesOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,12 +73,12 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GetCollectionWmtsCapabilitiesOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<GetCollectionWmtsCapabilitiesOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(GetCollectionWmtsCapabilitiesOptions)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -97,26 +97,26 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GetCollectionWmtsCapabilitiesOptions IJsonModel<GetCollectionWmtsCapabilitiesOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        GetCollectionWmtsCapabilitiesOptions IJsonModel<GetCollectionWmtsCapabilitiesOptions>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual GetCollectionWmtsCapabilitiesOptions JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GetCollectionWmtsCapabilitiesOptions>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<GetCollectionWmtsCapabilitiesOptions>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(GetCollectionWmtsCapabilitiesOptions)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeGetCollectionWmtsCapabilitiesOptions(document.RootElement, options);
+            return GetCollectionWmtsCapabilitiesOptions.DeserializeGetCollectionWmtsCapabilitiesOptions(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static GetCollectionWmtsCapabilitiesOptions DeserializeGetCollectionWmtsCapabilitiesOptions(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -142,7 +142,7 @@ namespace Azure.Analytics.PlanetaryComputer
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -159,10 +159,10 @@ namespace Azure.Analytics.PlanetaryComputer
                 tileScale,
                 minZoom,
                 maxZoom,
-                bidx ?? new ChangeTrackingList<int>(),
-                assets ?? new ChangeTrackingList<string>(),
+                (bidx ?? new ChangeTrackingList<int>()),
+                (assets ?? new ChangeTrackingList<string>()),
                 expression,
-                assetBandIndices ?? new ChangeTrackingList<string>(),
+                (assetBandIndices ?? new ChangeTrackingList<string>()),
                 assetAsBand,
                 noData,
                 unscale,

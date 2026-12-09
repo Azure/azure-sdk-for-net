@@ -9,7 +9,7 @@ using System.ClientModel.Primitives;
 
 namespace Routes
 {
-    [ModelReaderWriterBuildable(typeof(ExpandParameters))]
+    [ModelReaderWriterBuildableAttribute(typeof(ExpandParameters))]
     public partial class RoutesContext : ModelReaderWriterContext
     {
     }

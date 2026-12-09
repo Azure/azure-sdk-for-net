@@ -43,7 +43,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateFullBackupRequest(content, context);
+                using HttpMessage message = this.CreateFullBackupRequest(content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "KeyVaultRestClient.FullBackup", OperationFinalStateVia.AzureAsyncOperation, context, waitUntil);
             }
             catch (Exception e)
@@ -64,7 +64,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateFullBackupRequest(content, context);
+                using HttpMessage message = this.CreateFullBackupRequest(content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "KeyVaultRestClient.FullBackup", OperationFinalStateVia.AzureAsyncOperation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -80,8 +80,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual Operation<FullBackupDetailsInternal> FullBackup(WaitUntil waitUntil, SASTokenParameter azureStorageBlobContainerUri, CancellationToken cancellationToken = default)
         {
-            Operation<BinaryData> result = FullBackup(waitUntil, azureStorageBlobContainerUri, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (FullBackupDetailsInternal)response, ClientDiagnostics, "KeyVaultRestClient.FullBackup");
+            Operation<BinaryData> result = this.FullBackup(waitUntil, azureStorageBlobContainerUri, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => ((FullBackupDetailsInternal)response), ClientDiagnostics, "KeyVaultRestClient.FullBackup");
         }
 
         /// <summary> Creates a full backup using a user-provided SAS token to an Azure blob storage container. </summary>
@@ -90,8 +90,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual async Task<Operation<FullBackupDetailsInternal>> FullBackupAsync(WaitUntil waitUntil, SASTokenParameter azureStorageBlobContainerUri, CancellationToken cancellationToken = default)
         {
-            Operation<BinaryData> result = await FullBackupAsync(waitUntil, azureStorageBlobContainerUri, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (FullBackupDetailsInternal)response, ClientDiagnostics, "KeyVaultRestClient.FullBackup");
+            Operation<BinaryData> result = await this.FullBackupAsync(waitUntil, azureStorageBlobContainerUri, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => ((FullBackupDetailsInternal)response), ClientDiagnostics, "KeyVaultRestClient.FullBackup");
         }
 
         /// <summary> Pre-backup operation for checking whether the customer can perform a full backup operation. </summary>
@@ -105,7 +105,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePreFullBackupRequest(content, context);
+                using HttpMessage message = this.CreatePreFullBackupRequest(content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "KeyVaultRestClient.PreFullBackup", OperationFinalStateVia.AzureAsyncOperation, context, waitUntil);
             }
             catch (Exception e)
@@ -126,7 +126,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePreFullBackupRequest(content, context);
+                using HttpMessage message = this.CreatePreFullBackupRequest(content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "KeyVaultRestClient.PreFullBackup", OperationFinalStateVia.AzureAsyncOperation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -142,8 +142,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual Operation<FullBackupDetailsInternal> PreFullBackup(WaitUntil waitUntil, PreBackupOperationParameters preBackupOperationParameters, CancellationToken cancellationToken = default)
         {
-            Operation<BinaryData> result = PreFullBackup(waitUntil, preBackupOperationParameters, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (FullBackupDetailsInternal)response, ClientDiagnostics, "KeyVaultRestClient.PreFullBackup");
+            Operation<BinaryData> result = this.PreFullBackup(waitUntil, preBackupOperationParameters, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => ((FullBackupDetailsInternal)response), ClientDiagnostics, "KeyVaultRestClient.PreFullBackup");
         }
 
         /// <summary> Pre-backup operation for checking whether the customer can perform a full backup operation. </summary>
@@ -152,8 +152,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual async Task<Operation<FullBackupDetailsInternal>> PreFullBackupAsync(WaitUntil waitUntil, PreBackupOperationParameters preBackupOperationParameters, CancellationToken cancellationToken = default)
         {
-            Operation<BinaryData> result = await PreFullBackupAsync(waitUntil, preBackupOperationParameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (FullBackupDetailsInternal)response, ClientDiagnostics, "KeyVaultRestClient.PreFullBackup");
+            Operation<BinaryData> result = await this.PreFullBackupAsync(waitUntil, preBackupOperationParameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => ((FullBackupDetailsInternal)response), ClientDiagnostics, "KeyVaultRestClient.PreFullBackup");
         }
 
         /// <summary> Restores all key materials using the SAS token pointing to a previously stored Azure Blob storage backup folder. </summary>
@@ -167,7 +167,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateFullRestoreOperationRequest(content, context);
+                using HttpMessage message = this.CreateFullRestoreOperationRequest(content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "KeyVaultRestClient.FullRestoreOperation", OperationFinalStateVia.AzureAsyncOperation, context, waitUntil);
             }
             catch (Exception e)
@@ -188,7 +188,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateFullRestoreOperationRequest(content, context);
+                using HttpMessage message = this.CreateFullRestoreOperationRequest(content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "KeyVaultRestClient.FullRestoreOperation", OperationFinalStateVia.AzureAsyncOperation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -204,8 +204,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual Operation<RestoreDetailsInternal> FullRestoreOperation(WaitUntil waitUntil, RestoreOperationParameters restoreBlobDetails, CancellationToken cancellationToken = default)
         {
-            Operation<BinaryData> result = FullRestoreOperation(waitUntil, restoreBlobDetails, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (RestoreDetailsInternal)response, ClientDiagnostics, "KeyVaultRestClient.FullRestoreOperation");
+            Operation<BinaryData> result = this.FullRestoreOperation(waitUntil, restoreBlobDetails, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => ((RestoreDetailsInternal)response), ClientDiagnostics, "KeyVaultRestClient.FullRestoreOperation");
         }
 
         /// <summary> Restores all key materials using the SAS token pointing to a previously stored Azure Blob storage backup folder. </summary>
@@ -214,8 +214,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual async Task<Operation<RestoreDetailsInternal>> FullRestoreOperationAsync(WaitUntil waitUntil, RestoreOperationParameters restoreBlobDetails, CancellationToken cancellationToken = default)
         {
-            Operation<BinaryData> result = await FullRestoreOperationAsync(waitUntil, restoreBlobDetails, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (RestoreDetailsInternal)response, ClientDiagnostics, "KeyVaultRestClient.FullRestoreOperation");
+            Operation<BinaryData> result = await this.FullRestoreOperationAsync(waitUntil, restoreBlobDetails, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => ((RestoreDetailsInternal)response), ClientDiagnostics, "KeyVaultRestClient.FullRestoreOperation");
         }
 
         /// <summary> Pre-restore operation for checking whether the customer can perform a full restore operation. </summary>
@@ -229,7 +229,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePreFullRestoreOperationRequest(content, context);
+                using HttpMessage message = this.CreatePreFullRestoreOperationRequest(content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "KeyVaultRestClient.PreFullRestoreOperation", OperationFinalStateVia.AzureAsyncOperation, context, waitUntil);
             }
             catch (Exception e)
@@ -250,7 +250,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreatePreFullRestoreOperationRequest(content, context);
+                using HttpMessage message = this.CreatePreFullRestoreOperationRequest(content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "KeyVaultRestClient.PreFullRestoreOperation", OperationFinalStateVia.AzureAsyncOperation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -266,8 +266,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual Operation<RestoreDetailsInternal> PreFullRestoreOperation(WaitUntil waitUntil, PreRestoreOperationParameters preRestoreOperationParameters, CancellationToken cancellationToken = default)
         {
-            Operation<BinaryData> result = PreFullRestoreOperation(waitUntil, preRestoreOperationParameters, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (RestoreDetailsInternal)response, ClientDiagnostics, "KeyVaultRestClient.PreFullRestoreOperation");
+            Operation<BinaryData> result = this.PreFullRestoreOperation(waitUntil, preRestoreOperationParameters, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => ((RestoreDetailsInternal)response), ClientDiagnostics, "KeyVaultRestClient.PreFullRestoreOperation");
         }
 
         /// <summary> Pre-restore operation for checking whether the customer can perform a full restore operation. </summary>
@@ -276,8 +276,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual async Task<Operation<RestoreDetailsInternal>> PreFullRestoreOperationAsync(WaitUntil waitUntil, PreRestoreOperationParameters preRestoreOperationParameters, CancellationToken cancellationToken = default)
         {
-            Operation<BinaryData> result = await PreFullRestoreOperationAsync(waitUntil, preRestoreOperationParameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (RestoreDetailsInternal)response, ClientDiagnostics, "KeyVaultRestClient.PreFullRestoreOperation");
+            Operation<BinaryData> result = await this.PreFullRestoreOperationAsync(waitUntil, preRestoreOperationParameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => ((RestoreDetailsInternal)response), ClientDiagnostics, "KeyVaultRestClient.PreFullRestoreOperation");
         }
 
         /// <summary>
@@ -298,7 +298,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateFullBackupStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateFullBackupStatusRequest(jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -326,7 +326,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateFullBackupStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateFullBackupStatusRequest(jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -342,8 +342,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<FullBackupDetailsInternal> FullBackupStatus(string jobId, CancellationToken cancellationToken = default)
         {
-            Response result = FullBackupStatus(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((FullBackupDetailsInternal)result, result);
+            Response result = this.FullBackupStatus(jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((FullBackupDetailsInternal)result), result);
         }
 
         /// <summary> Returns the status of full backup operation. </summary>
@@ -352,8 +352,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<FullBackupDetailsInternal>> FullBackupStatusAsync(string jobId, CancellationToken cancellationToken = default)
         {
-            Response result = await FullBackupStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((FullBackupDetailsInternal)result, result);
+            Response result = await this.FullBackupStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((FullBackupDetailsInternal)result), result);
         }
 
         /// <summary>
@@ -374,7 +374,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRestoreStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateRestoreStatusRequest(jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -402,7 +402,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRestoreStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateRestoreStatusRequest(jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -418,8 +418,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<RestoreDetailsInternal> RestoreStatus(string jobId, CancellationToken cancellationToken = default)
         {
-            Response result = RestoreStatus(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RestoreDetailsInternal)result, result);
+            Response result = this.RestoreStatus(jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RestoreDetailsInternal)result), result);
         }
 
         /// <summary> Returns the status of restore operation. </summary>
@@ -428,8 +428,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<RestoreDetailsInternal>> RestoreStatusAsync(string jobId, CancellationToken cancellationToken = default)
         {
-            Response result = await RestoreStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RestoreDetailsInternal)result, result);
+            Response result = await this.RestoreStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RestoreDetailsInternal)result), result);
         }
 
         /// <summary>
@@ -450,7 +450,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSelectiveKeyRestoreStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateSelectiveKeyRestoreStatusRequest(jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -478,7 +478,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSelectiveKeyRestoreStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateSelectiveKeyRestoreStatusRequest(jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -494,8 +494,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SelectiveKeyRestoreDetailsInternal> SelectiveKeyRestoreStatus(string jobId, CancellationToken cancellationToken = default)
         {
-            Response result = SelectiveKeyRestoreStatus(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((SelectiveKeyRestoreDetailsInternal)result, result);
+            Response result = this.SelectiveKeyRestoreStatus(jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SelectiveKeyRestoreDetailsInternal)result), result);
         }
 
         /// <summary> Returns the status of the selective key restore operation. </summary>
@@ -504,8 +504,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SelectiveKeyRestoreDetailsInternal>> SelectiveKeyRestoreStatusAsync(string jobId, CancellationToken cancellationToken = default)
         {
-            Response result = await SelectiveKeyRestoreStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SelectiveKeyRestoreDetailsInternal)result, result);
+            Response result = await this.SelectiveKeyRestoreStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SelectiveKeyRestoreDetailsInternal)result), result);
         }
 
         /// <summary> Restores all key versions of a given key using user supplied SAS token pointing to a previously stored Azure Blob storage backup folder. </summary>
@@ -520,7 +520,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSelectiveKeyRestoreOperationRequest(keyName, content, context);
+                using HttpMessage message = this.CreateSelectiveKeyRestoreOperationRequest(keyName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "KeyVaultRestClient.SelectiveKeyRestoreOperation", OperationFinalStateVia.AzureAsyncOperation, context, waitUntil);
             }
             catch (Exception e)
@@ -542,7 +542,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSelectiveKeyRestoreOperationRequest(keyName, content, context);
+                using HttpMessage message = this.CreateSelectiveKeyRestoreOperationRequest(keyName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "KeyVaultRestClient.SelectiveKeyRestoreOperation", OperationFinalStateVia.AzureAsyncOperation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -559,8 +559,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual Operation<SelectiveKeyRestoreDetailsInternal> SelectiveKeyRestoreOperation(WaitUntil waitUntil, string keyName, SelectiveKeyRestoreOperationParameters restoreBlobDetails, CancellationToken cancellationToken = default)
         {
-            Operation<BinaryData> result = SelectiveKeyRestoreOperation(waitUntil, keyName, restoreBlobDetails, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (SelectiveKeyRestoreDetailsInternal)response, ClientDiagnostics, "KeyVaultRestClient.SelectiveKeyRestoreOperation");
+            Operation<BinaryData> result = this.SelectiveKeyRestoreOperation(waitUntil, keyName, restoreBlobDetails, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => ((SelectiveKeyRestoreDetailsInternal)response), ClientDiagnostics, "KeyVaultRestClient.SelectiveKeyRestoreOperation");
         }
 
         /// <summary> Restores all key versions of a given key using user supplied SAS token pointing to a previously stored Azure Blob storage backup folder. </summary>
@@ -570,8 +570,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         internal virtual async Task<Operation<SelectiveKeyRestoreDetailsInternal>> SelectiveKeyRestoreOperationAsync(WaitUntil waitUntil, string keyName, SelectiveKeyRestoreOperationParameters restoreBlobDetails, CancellationToken cancellationToken = default)
         {
-            Operation<BinaryData> result = await SelectiveKeyRestoreOperationAsync(waitUntil, keyName, restoreBlobDetails, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (SelectiveKeyRestoreDetailsInternal)response, ClientDiagnostics, "KeyVaultRestClient.SelectiveKeyRestoreOperation");
+            Operation<BinaryData> result = await this.SelectiveKeyRestoreOperationAsync(waitUntil, keyName, restoreBlobDetails, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => ((SelectiveKeyRestoreDetailsInternal)response), ClientDiagnostics, "KeyVaultRestClient.SelectiveKeyRestoreOperation");
         }
 
         /// <summary>
@@ -593,7 +593,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateSettingRequest(settingName, content, context);
+                using HttpMessage message = this.CreateUpdateSettingRequest(settingName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -622,7 +622,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateSettingRequest(settingName, content, context);
+                using HttpMessage message = this.CreateUpdateSettingRequest(settingName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -650,7 +650,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSettingRequest(settingName, context);
+                using HttpMessage message = this.CreateGetSettingRequest(settingName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -678,7 +678,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSettingRequest(settingName, context);
+                using HttpMessage message = this.CreateGetSettingRequest(settingName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -694,8 +694,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KeyVaultSetting> GetSetting(string settingName, CancellationToken cancellationToken = default)
         {
-            Response result = GetSetting(settingName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultSetting)result, result);
+            Response result = this.GetSetting(settingName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((KeyVaultSetting)result), result);
         }
 
         /// <summary> Retrieves the setting object of a specified setting name. </summary>
@@ -704,8 +704,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KeyVaultSetting>> GetSettingAsync(string settingName, CancellationToken cancellationToken = default)
         {
-            Response result = await GetSettingAsync(settingName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultSetting)result, result);
+            Response result = await this.GetSettingAsync(settingName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((KeyVaultSetting)result), result);
         }
 
         /// <summary>
@@ -725,7 +725,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSettingsRequest(context);
+                using HttpMessage message = this.CreateGetSettingsRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -752,7 +752,7 @@ namespace Azure.Security.KeyVault.Administration
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSettingsRequest(context);
+                using HttpMessage message = this.CreateGetSettingsRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -767,8 +767,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<GetSettingsResult> GetSettings(CancellationToken cancellationToken = default)
         {
-            Response result = GetSettings(cancellationToken.ToRequestContext());
-            return Response.FromValue((GetSettingsResult)result, result);
+            Response result = this.GetSettings(cancellationToken.ToRequestContext());
+            return Response.FromValue(((GetSettingsResult)result), result);
         }
 
         /// <summary> Retrieves a list of all the available account settings that can be configured. </summary>
@@ -776,8 +776,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<GetSettingsResult>> GetSettingsAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetSettingsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((GetSettingsResult)result, result);
+            Response result = await this.GetSettingsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((GetSettingsResult)result), result);
         }
     }
 }

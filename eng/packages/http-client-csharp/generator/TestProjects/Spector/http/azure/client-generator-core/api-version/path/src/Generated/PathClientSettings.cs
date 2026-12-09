@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Client.AlternateApiVersion.Service.Path
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class PathClientSettings : ClientSettings
     {
         public Uri Endpoint

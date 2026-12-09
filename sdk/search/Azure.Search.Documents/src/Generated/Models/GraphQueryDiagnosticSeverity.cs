@@ -57,18 +57,18 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Converts a string to a <see cref="GraphQueryDiagnosticSeverity"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator GraphQueryDiagnosticSeverity?(string value) => value == null ? (GraphQueryDiagnosticSeverity?)null : new GraphQueryDiagnosticSeverity(value);
+        public static implicit operator GraphQueryDiagnosticSeverity?(string value) => (value == null) ? ((GraphQueryDiagnosticSeverity?)null) : new GraphQueryDiagnosticSeverity(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is GraphQueryDiagnosticSeverity other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is GraphQueryDiagnosticSeverity other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(GraphQueryDiagnosticSeverity other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

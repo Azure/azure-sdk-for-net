@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Analytics.PlanetaryComputer
 {
     /// <summary> Extension methods to add <see cref="PlanetaryComputerProClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class PlanetaryComputerProClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="PlanetaryComputerProClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

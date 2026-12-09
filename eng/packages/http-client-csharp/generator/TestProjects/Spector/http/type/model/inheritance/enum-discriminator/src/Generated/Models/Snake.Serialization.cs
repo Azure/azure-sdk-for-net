@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Model.Inheritance.EnumDiscriminator
 {
-    [PersistableModelProxy(typeof(UnknownSnake))]
+    [PersistableModelProxyAttribute(typeof(UnknownSnake))]
     public abstract partial class Snake : IJsonModel<Snake>
     {
         internal Snake() => throw null;

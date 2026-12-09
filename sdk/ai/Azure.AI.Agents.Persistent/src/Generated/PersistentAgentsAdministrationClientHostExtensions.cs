@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.Agents.Persistent
 {
     /// <summary> Extension methods to add <see cref="PersistentAgentsAdministrationClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class PersistentAgentsAdministrationClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="PersistentAgentsAdministrationClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

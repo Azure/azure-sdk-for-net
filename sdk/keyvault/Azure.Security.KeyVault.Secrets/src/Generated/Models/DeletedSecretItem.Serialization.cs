@@ -19,13 +19,13 @@ namespace Azure.Security.KeyVault.Secrets.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DeletedSecretItem PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeletedSecretItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DeletedSecretItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDeletedSecretItem(document.RootElement, options);
+                        return DeletedSecretItem.DeserializeDeletedSecretItem(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(DeletedSecretItem)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeletedSecretItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DeletedSecretItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Security.KeyVault.Secrets.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DeletedSecretItem>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DeletedSecretItem>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DeletedSecretItem IPersistableModel<DeletedSecretItem>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DeletedSecretItem IPersistableModel<DeletedSecretItem>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DeletedSecretItem>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
         void IJsonModel<DeletedSecretItem>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.Security.KeyVault.Secrets.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeletedSecretItem>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DeletedSecretItem>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DeletedSecretItem)} does not support writing '{format}' format.");
             }
@@ -81,7 +81,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
             if (Optional.IsDefined(Attributes))
             {
                 writer.WritePropertyName("attributes"u8);
-                writer.WriteObjectValue(Attributes, options);
+                writer.WriteObjectValue<SecretAttributesBundle>(Attributes, options);
             }
             if (Optional.IsCollectionDefined(Tags))
             {
@@ -90,7 +90,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
                 foreach (var item in Tags)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -104,7 +104,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
                 writer.WritePropertyName("contentType"u8);
                 writer.WriteStringValue(ContentType);
             }
-            if (options.Format != "W" && Optional.IsDefined(Managed))
+            if (((options.Format != "W") && Optional.IsDefined(Managed)))
             {
                 writer.WritePropertyName("managed"u8);
                 writer.WriteBooleanValue(Managed.Value);
@@ -114,17 +114,17 @@ namespace Azure.Security.KeyVault.Secrets.Models
                 writer.WritePropertyName("recoveryId"u8);
                 writer.WriteStringValue(RecoveryId);
             }
-            if (options.Format != "W" && Optional.IsDefined(ScheduledPurgeOn))
+            if (((options.Format != "W") && Optional.IsDefined(ScheduledPurgeOn)))
             {
                 writer.WritePropertyName("scheduledPurgeDate"u8);
                 writer.WriteNumberValue(ScheduledPurgeOn.Value, "U");
             }
-            if (options.Format != "W" && Optional.IsDefined(DeletedOn))
+            if (((options.Format != "W") && Optional.IsDefined(DeletedOn)))
             {
                 writer.WritePropertyName("deletedDate"u8);
                 writer.WriteNumberValue(DeletedOn.Value, "U");
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -143,26 +143,26 @@ namespace Azure.Security.KeyVault.Secrets.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DeletedSecretItem IJsonModel<DeletedSecretItem>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        DeletedSecretItem IJsonModel<DeletedSecretItem>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DeletedSecretItem JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeletedSecretItem>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<DeletedSecretItem>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(DeletedSecretItem)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDeletedSecretItem(document.RootElement, options);
+            return DeletedSecretItem.DeserializeDeletedSecretItem(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static DeletedSecretItem DeserializeDeletedSecretItem(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -184,7 +184,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
                 }
                 if (prop.NameEquals("attributes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -193,14 +193,14 @@ namespace Azure.Security.KeyVault.Secrets.Models
                 }
                 if (prop.NameEquals("tags"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -219,7 +219,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
                 }
                 if (prop.NameEquals("managed"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -233,7 +233,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
                 }
                 if (prop.NameEquals("scheduledPurgeDate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -242,14 +242,14 @@ namespace Azure.Security.KeyVault.Secrets.Models
                 }
                 if (prop.NameEquals("deletedDate"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     deletedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -257,7 +257,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
             return new DeletedSecretItem(
                 id,
                 attributes,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
+                (tags ?? new ChangeTrackingDictionary<string, string>()),
                 contentType,
                 @managed,
                 recoveryId,

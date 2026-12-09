@@ -62,18 +62,18 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a string to a <see cref="VectorSearchAlgorithmMetric"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VectorSearchAlgorithmMetric?(string value) => value == null ? (VectorSearchAlgorithmMetric?)null : new VectorSearchAlgorithmMetric(value);
+        public static implicit operator VectorSearchAlgorithmMetric?(string value) => (value == null) ? ((VectorSearchAlgorithmMetric?)null) : new VectorSearchAlgorithmMetric(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VectorSearchAlgorithmMetric other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VectorSearchAlgorithmMetric other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VectorSearchAlgorithmMetric other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

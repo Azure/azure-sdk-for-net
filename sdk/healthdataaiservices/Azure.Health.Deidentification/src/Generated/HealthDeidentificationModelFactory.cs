@@ -236,12 +236,12 @@ namespace Azure.Health.Deidentification
             return new StringIndex(utf8, utf16, codePoint, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Deidentification.DeidentificationContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Azure.Health.Deidentification.DeidentificationContent"/>. </summary>
         /// <param name="inputText"> Input text to de-identify. </param>
         /// <param name="operationType"> Operation to perform on the input documents. </param>
         /// <param name="customizations"> Customization parameters to override default service behaviors. </param>
-        /// <returns> A new <see cref="Deidentification.DeidentificationContent"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Health.Deidentification.DeidentificationContent"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static DeidentificationContent DeidentificationContent(string inputText, DeidentificationOperationType? operationType, DeidentificationCustomizationOptions customizations)
         {
             return DeidentificationContent(inputText: inputText, operationType: operationType, taggedEntities: default, customizations: customizations);

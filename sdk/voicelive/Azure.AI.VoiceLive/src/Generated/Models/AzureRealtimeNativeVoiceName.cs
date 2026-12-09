@@ -105,18 +105,18 @@ namespace Azure.AI.VoiceLive
 
         /// <summary> Converts a string to a <see cref="AzureRealtimeNativeVoiceName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureRealtimeNativeVoiceName?(string value) => value == null ? (AzureRealtimeNativeVoiceName?)null : new AzureRealtimeNativeVoiceName(value);
+        public static implicit operator AzureRealtimeNativeVoiceName?(string value) => (value == null) ? ((AzureRealtimeNativeVoiceName?)null) : new AzureRealtimeNativeVoiceName(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AzureRealtimeNativeVoiceName other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AzureRealtimeNativeVoiceName other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AzureRealtimeNativeVoiceName other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

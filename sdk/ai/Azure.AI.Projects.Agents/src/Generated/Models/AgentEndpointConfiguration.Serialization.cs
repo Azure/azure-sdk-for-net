@@ -16,13 +16,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentEndpointConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentEndpointConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentEndpointConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAgentEndpointConfiguration(document.RootElement, options);
+                        return AgentEndpointConfiguration.DeserializeAgentEndpointConfiguration(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AgentEndpointConfiguration)} does not support reading '{options.Format}' format.");
@@ -32,7 +32,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentEndpointConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentEndpointConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -43,11 +43,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AgentEndpointConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AgentEndpointConfiguration>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentEndpointConfiguration IPersistableModel<AgentEndpointConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AgentEndpointConfiguration IPersistableModel<AgentEndpointConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AgentEndpointConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -57,7 +57,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<AgentEndpointConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -65,20 +65,20 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentEndpointConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentEndpointConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentEndpointConfiguration)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(VersionSelector))
             {
                 writer.WritePropertyName("version_selector"u8);
-                writer.WriteObjectValue(VersionSelector, options);
+                writer.WriteObjectValue<VersionSelector>(VersionSelector, options);
             }
             if (Optional.IsDefined(ProtocolConfiguration))
             {
                 writer.WritePropertyName("protocol_configuration"u8);
-                writer.WriteObjectValue(ProtocolConfiguration, options);
+                writer.WriteObjectValue<ProtocolConfiguration>(ProtocolConfiguration, options);
             }
             if (Optional.IsCollectionDefined(AuthorizationSchemes))
             {
@@ -86,16 +86,16 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (AgentEndpointAuthorizationScheme item in AuthorizationSchemes)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<AgentEndpointAuthorizationScheme>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(PublishApprovalStatus))
+            if (((options.Format != "W") && Optional.IsDefined(PublishApprovalStatus)))
             {
                 writer.WritePropertyName("publish_approval_status"u8);
                 writer.WriteStringValue(PublishApprovalStatus.Value.ToString());
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -114,26 +114,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentEndpointConfiguration IJsonModel<AgentEndpointConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AgentEndpointConfiguration IJsonModel<AgentEndpointConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AgentEndpointConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentEndpointConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentEndpointConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentEndpointConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAgentEndpointConfiguration(document.RootElement, options);
+            return AgentEndpointConfiguration.DeserializeAgentEndpointConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AgentEndpointConfiguration DeserializeAgentEndpointConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -146,7 +146,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("version_selector"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -155,7 +155,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("protocol_configuration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -164,7 +164,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("authorization_schemes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -178,19 +178,19 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("publish_approval_status"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     publishApprovalStatus = new PublishApprovalStatus(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AgentEndpointConfiguration(versionSelector, protocolConfiguration, authorizationSchemes ?? new ChangeTrackingList<AgentEndpointAuthorizationScheme>(), publishApprovalStatus, additionalBinaryDataProperties);
+            return new AgentEndpointConfiguration(versionSelector, protocolConfiguration, (authorizationSchemes ?? new ChangeTrackingList<AgentEndpointAuthorizationScheme>()), publishApprovalStatus, additionalBinaryDataProperties);
         }
     }
 }

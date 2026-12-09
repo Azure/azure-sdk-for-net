@@ -17,497 +17,497 @@ namespace Azure.AI.Projects
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.AgentClusterInsightRequest is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentClusterInsightRequest))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentClusterInsightRequest))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.AgentClusterInsightRequest is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.AgentClusterInsightResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentClusterInsightResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentClusterInsightResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.AgentClusterInsightResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentDataGenerationJobSource))]
-    [ModelReaderWriterBuildable(typeof(AgentEvaluatorGenerationJobSource))]
-    [ModelReaderWriterBuildable(typeof(AgenticIdentityPreviewCredentials))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentDataGenerationJobSource))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentEvaluatorGenerationJobSource))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgenticIdentityPreviewCredentials))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsight is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsight))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsight))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsight is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightDetails is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightDetails))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightDetails))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightDetails is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightEstimatedCost is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightEstimatedCost))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightEstimatedCost))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightEstimatedCost is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightHighlightedTrace is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightHighlightedTrace))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightHighlightedTrace))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightHighlightedTrace is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightLinkedTrace is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightLinkedTrace))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightLinkedTrace))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightLinkedTrace is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightMonitor is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightMonitor))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightMonitor))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightMonitor is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightMonitorCreate is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightMonitorCreate))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightMonitorCreate))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightMonitorCreate is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightMonitorListItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightMonitorListItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightMonitorListItem))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightMonitorListItem is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightProposedFix is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightProposedFix))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightProposedFix))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightProposedFix is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightProposedFixChange is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightProposedFixChange))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightProposedFixChange))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightProposedFixChange is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightRecommendedAction is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightRecommendedAction))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightRecommendedAction))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightRecommendedAction is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightRun is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightRun))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightRun))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightRun is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightRunCreate is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightRunCreate))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightRunCreate))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightRunCreate is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightRunResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightRunResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightRunResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightRunResult is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightsOverview is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightsOverview))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightsOverview))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightsOverview is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightSuspension is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightSuspension))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightSuspension))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightSuspension is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInsightTokenUsage is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInsightTokenUsage))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInsightTokenUsage))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInsightTokenUsage is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInvocationsApiDispatchPayload is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInvocationsApiDispatchPayload))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInvocationsApiDispatchPayload))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInvocationsApiDispatchPayload is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentInvocationsApiRoutineAction is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentInvocationsApiRoutineAction))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentInvocationsApiRoutineAction))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentInvocationsApiRoutineAction is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentResponsesApiDispatchPayload is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentResponsesApiDispatchPayload))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentResponsesApiDispatchPayload))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentResponsesApiDispatchPayload is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.AgentResponsesApiRoutineAction is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentResponsesApiRoutineAction))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentResponsesApiRoutineAction))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.AgentResponsesApiRoutineAction is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.AgentTaxonomyInput is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AgentTaxonomyInput))]
+    [ModelReaderWriterBuildableAttribute(typeof(AgentTaxonomyInput))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.AgentTaxonomyInput is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AIProjectBlobReference))]
-    [ModelReaderWriterBuildable(typeof(AIProjectConnection))]
-    [ModelReaderWriterBuildable(typeof(AIProjectConnectionApiKeyCredential))]
-    [ModelReaderWriterBuildable(typeof(AIProjectConnectionBaseCredential))]
-    [ModelReaderWriterBuildable(typeof(AIProjectConnectionCustomCredential))]
-    [ModelReaderWriterBuildable(typeof(AIProjectConnectionEntraIdCredential))]
-    [ModelReaderWriterBuildable(typeof(AIProjectConnectionSasCredential))]
-    [ModelReaderWriterBuildable(typeof(AIProjectCosmosDBIndex))]
-    [ModelReaderWriterBuildable(typeof(AIProjectDataset))]
-    [ModelReaderWriterBuildable(typeof(AIProjectDeployment))]
-    [ModelReaderWriterBuildable(typeof(AIProjectIndex))]
-    [ModelReaderWriterBuildable(typeof(AIProjectIndexFieldMapping))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectBlobReference))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectConnection))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectConnectionApiKeyCredential))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectConnectionBaseCredential))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectConnectionCustomCredential))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectConnectionEntraIdCredential))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectConnectionSasCredential))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectCosmosDBIndex))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectDataset))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectDeployment))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectIndex))]
+    [ModelReaderWriterBuildableAttribute(typeof(AIProjectIndexFieldMapping))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ArtifactProfile is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ArtifactProfile))]
+    [ModelReaderWriterBuildableAttribute(typeof(ArtifactProfile))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ArtifactProfile is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AzureAIAgentTarget))]
-    [ModelReaderWriterBuildable(typeof(AzureAIModelTarget))]
-    [ModelReaderWriterBuildable(typeof(AzureAISearchIndex))]
+    [ModelReaderWriterBuildableAttribute(typeof(AzureAIAgentTarget))]
+    [ModelReaderWriterBuildableAttribute(typeof(AzureAIModelTarget))]
+    [ModelReaderWriterBuildableAttribute(typeof(AzureAISearchIndex))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.AzureOpenAIModelConfiguration is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(AzureOpenAIModelConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(AzureOpenAIModelConfiguration))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.AzureOpenAIModelConfiguration is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(BlobReferenceSasCredential))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobReferenceSasCredential))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.ChartCoordinate is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ChartCoordinate))]
+    [ModelReaderWriterBuildableAttribute(typeof(ChartCoordinate))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.ChartCoordinate is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.ChatSummaryMemoryItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(Memory.ChatSummaryMemoryItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(Memory.ChatSummaryMemoryItem))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.ChatSummaryMemoryItem is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.ClusterInsightResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ClusterInsightResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(ClusterInsightResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.ClusterInsightResult is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.ClusterTokenUsage is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ClusterTokenUsage))]
+    [ModelReaderWriterBuildableAttribute(typeof(ClusterTokenUsage))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.ClusterTokenUsage is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.CodeBasedEvaluatorDefinition is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(CodeBasedEvaluatorDefinition))]
+    [ModelReaderWriterBuildableAttribute(typeof(CodeBasedEvaluatorDefinition))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.CodeBasedEvaluatorDefinition is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ContinuousEvaluationRuleAction))]
-    [ModelReaderWriterBuildable(typeof(CreateAsyncResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(ContinuousEvaluationRuleAction))]
+    [ModelReaderWriterBuildableAttribute(typeof(CreateAsyncResult))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.CronTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(CronTrigger))]
+    [ModelReaderWriterBuildableAttribute(typeof(CronTrigger))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.CronTrigger is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.CustomRoutineTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(CustomRoutineTrigger))]
+    [ModelReaderWriterBuildableAttribute(typeof(CustomRoutineTrigger))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.CustomRoutineTrigger is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.DailyRecurrenceSchedule is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(DailyRecurrenceSchedule))]
+    [ModelReaderWriterBuildableAttribute(typeof(DailyRecurrenceSchedule))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.DailyRecurrenceSchedule is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(DataGenerationJob))]
-    [ModelReaderWriterBuildable(typeof(DataGenerationJobConfiguration))]
-    [ModelReaderWriterBuildable(typeof(DataGenerationJobInputs))]
-    [ModelReaderWriterBuildable(typeof(DataGenerationJobOutput))]
-    [ModelReaderWriterBuildable(typeof(DataGenerationJobResult))]
-    [ModelReaderWriterBuildable(typeof(DataGenerationJobSource))]
-    [ModelReaderWriterBuildable(typeof(DataGenerationModelOptions))]
-    [ModelReaderWriterBuildable(typeof(DataGenerationTokenUsage))]
-    [ModelReaderWriterBuildable(typeof(DatasetCredential))]
-    [ModelReaderWriterBuildable(typeof(DatasetDataGenerationJobOutput))]
-    [ModelReaderWriterBuildable(typeof(DatasetEvaluatorGenerationJobSource))]
+    [ModelReaderWriterBuildableAttribute(typeof(DataGenerationJob))]
+    [ModelReaderWriterBuildableAttribute(typeof(DataGenerationJobConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(DataGenerationJobInputs))]
+    [ModelReaderWriterBuildableAttribute(typeof(DataGenerationJobOutput))]
+    [ModelReaderWriterBuildableAttribute(typeof(DataGenerationJobResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(DataGenerationJobSource))]
+    [ModelReaderWriterBuildableAttribute(typeof(DataGenerationModelOptions))]
+    [ModelReaderWriterBuildableAttribute(typeof(DataGenerationTokenUsage))]
+    [ModelReaderWriterBuildableAttribute(typeof(DatasetCredential))]
+    [ModelReaderWriterBuildableAttribute(typeof(DatasetDataGenerationJobOutput))]
+    [ModelReaderWriterBuildableAttribute(typeof(DatasetEvaluatorGenerationJobSource))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.DeleteMemoryStoreResponse is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(DeleteMemoryStoreResponse))]
+    [ModelReaderWriterBuildableAttribute(typeof(DeleteMemoryStoreResponse))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.DeleteMemoryStoreResponse is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(DeleteScopeRequest))]
+    [ModelReaderWriterBuildableAttribute(typeof(DeleteScopeRequest))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.DispatchRoutineResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(DispatchRoutineResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(DispatchRoutineResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.DispatchRoutineResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EmbeddingConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(EmbeddingConfiguration))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EndpointBasedEvaluatorDefinition is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EndpointBasedEvaluatorDefinition))]
+    [ModelReaderWriterBuildableAttribute(typeof(EndpointBasedEvaluatorDefinition))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EndpointBasedEvaluatorDefinition is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvalResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvalResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvalResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvalResult is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvalRunResultCompareItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvalRunResultCompareItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvalRunResultCompareItem))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvalRunResultCompareItem is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvalRunResultComparison is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvalRunResultComparison))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvalRunResultComparison))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvalRunResultComparison is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvalRunResultSummary is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvalRunResultSummary))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvalRunResultSummary))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvalRunResultSummary is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationComparisonInsightRequest is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluationComparisonInsightRequest))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationComparisonInsightRequest))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationComparisonInsightRequest is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationComparisonInsightResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluationComparisonInsightResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationComparisonInsightResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationComparisonInsightResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluationCredentialContent))]
-    [ModelReaderWriterBuildable(typeof(EvaluationDataGenerationJob))]
-    [ModelReaderWriterBuildable(typeof(EvaluationDataGenerationJobInputs))]
-    [ModelReaderWriterBuildable(typeof(EvaluationDataGenerationJobOutputConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationCredentialContent))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationDataGenerationJob))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationDataGenerationJobInputs))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationDataGenerationJobOutputConfiguration))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationResultSample is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluationResultSample))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationResultSample))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationResultSample is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluationRule))]
-    [ModelReaderWriterBuildable(typeof(EvaluationRuleAction))]
-    [ModelReaderWriterBuildable(typeof(EvaluationRuleFilter))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationRule))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationRuleAction))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationRuleFilter))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationRunClusterInsightRequest is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluationRunClusterInsightRequest))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationRunClusterInsightRequest))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationRunClusterInsightRequest is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationRunClusterInsightResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluationRunClusterInsightResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationRunClusterInsightResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationRunClusterInsightResult is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationScheduleTask is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluationScheduleTask))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationScheduleTask))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationScheduleTask is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluationsDimension))]
-    [ModelReaderWriterBuildable(typeof(EvaluationTarget))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationsDimension))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationTarget))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationTaxonomy is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluationTaxonomy))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationTaxonomy))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationTaxonomy is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationTaxonomyInput is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluationTaxonomyInput))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluationTaxonomyInput))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.EvaluationTaxonomyInput is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(EvaluatorDefinition))]
-    [ModelReaderWriterBuildable(typeof(EvaluatorGenerationArtifacts))]
-    [ModelReaderWriterBuildable(typeof(EvaluatorGenerationInputs))]
-    [ModelReaderWriterBuildable(typeof(EvaluatorGenerationJob))]
-    [ModelReaderWriterBuildable(typeof(EvaluatorGenerationJobSource))]
-    [ModelReaderWriterBuildable(typeof(EvaluatorGenerationTokenUsage))]
-    [ModelReaderWriterBuildable(typeof(EvaluatorMetric))]
-    [ModelReaderWriterBuildable(typeof(EvaluatorVersion))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluatorDefinition))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluatorGenerationArtifacts))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluatorGenerationInputs))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluatorGenerationJob))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluatorGenerationJobSource))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluatorGenerationTokenUsage))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluatorMetric))]
+    [ModelReaderWriterBuildableAttribute(typeof(EvaluatorVersion))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.FileDataGenerationJobOutput is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(FileDataGenerationJobOutput))]
+    [ModelReaderWriterBuildableAttribute(typeof(FileDataGenerationJobOutput))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.FileDataGenerationJobOutput is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(FileDataGenerationJobSource))]
-    [ModelReaderWriterBuildable(typeof(FileDataset))]
-    [ModelReaderWriterBuildable(typeof(FolderDataset))]
+    [ModelReaderWriterBuildableAttribute(typeof(FileDataGenerationJobSource))]
+    [ModelReaderWriterBuildableAttribute(typeof(FileDataset))]
+    [ModelReaderWriterBuildableAttribute(typeof(FolderDataset))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.FoundryModelWarning is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(FoundryModelWarning))]
+    [ModelReaderWriterBuildableAttribute(typeof(FoundryModelWarning))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.FoundryModelWarning is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(FoundryOpenAIError))]
+    [ModelReaderWriterBuildableAttribute(typeof(FoundryOpenAIError))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.GitHubIssueRoutineTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(GitHubIssueRoutineTrigger))]
+    [ModelReaderWriterBuildableAttribute(typeof(GitHubIssueRoutineTrigger))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.GitHubIssueRoutineTrigger is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.HourlyRecurrenceSchedule is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(HourlyRecurrenceSchedule))]
+    [ModelReaderWriterBuildableAttribute(typeof(HourlyRecurrenceSchedule))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.HourlyRecurrenceSchedule is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.HumanEvaluationPreviewRuleAction is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(HumanEvaluationPreviewRuleAction))]
+    [ModelReaderWriterBuildableAttribute(typeof(HumanEvaluationPreviewRuleAction))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.HumanEvaluationPreviewRuleAction is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.InsightCluster is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(InsightCluster))]
+    [ModelReaderWriterBuildableAttribute(typeof(InsightCluster))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.InsightCluster is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.InsightModelConfiguration is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(InsightModelConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(InsightModelConfiguration))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.InsightModelConfiguration is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.InsightRequest is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(InsightRequest))]
+    [ModelReaderWriterBuildableAttribute(typeof(InsightRequest))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.InsightRequest is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.InsightResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(InsightResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(InsightResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.InsightResult is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.InsightSample is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(InsightSample))]
+    [ModelReaderWriterBuildableAttribute(typeof(InsightSample))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.InsightSample is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.InsightScheduleTask is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(InsightScheduleTask))]
+    [ModelReaderWriterBuildableAttribute(typeof(InsightScheduleTask))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.InsightScheduleTask is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.InsightsMetadata is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(InsightsMetadata))]
+    [ModelReaderWriterBuildableAttribute(typeof(InsightsMetadata))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.InsightsMetadata is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.InsightSummary is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(InsightSummary))]
+    [ModelReaderWriterBuildableAttribute(typeof(InsightSummary))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.InsightSummary is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.InternalCreateMemoryStoreRequest is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(InternalCreateMemoryStoreRequest))]
+    [ModelReaderWriterBuildableAttribute(typeof(InternalCreateMemoryStoreRequest))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.InternalCreateMemoryStoreRequest is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.LoraConfig is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(LoraConfig))]
+    [ModelReaderWriterBuildableAttribute(typeof(LoraConfig))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.LoraConfig is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ManagedAzureAISearchIndex))]
+    [ModelReaderWriterBuildableAttribute(typeof(ManagedAzureAISearchIndex))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryDeletionResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryDeletionResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryDeletionResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryDeletionResult is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryItem))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryItem is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryOperation is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryOperation))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryOperation))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryOperation is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemorySearchItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemorySearchItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemorySearchItem))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemorySearchItem is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemorySearchOptions is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemorySearchOptions))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemorySearchOptions))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemorySearchOptions is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Extensions.OpenAI.MemorySearchResultOptions is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemorySearchResultOptions))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemorySearchResultOptions))]
 #pragma warning restore AAIP001 // global::Azure.AI.Extensions.OpenAI.MemorySearchResultOptions is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryStore is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryStore))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryStore))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryStore is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreDefaultDefinition is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryStoreDefaultDefinition))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryStoreDefaultDefinition))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreDefaultDefinition is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreDefaultOptions is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryStoreDefaultOptions))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryStoreDefaultOptions))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreDefaultOptions is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreDefinition is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryStoreDefinition))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryStoreDefinition))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreDefinition is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreDeleteScopeResponse is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryStoreDeleteScopeResponse))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryStoreDeleteScopeResponse))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreDeleteScopeResponse is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreOperationUsage is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryStoreOperationUsage))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryStoreOperationUsage))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreOperationUsage is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreSearchResponse is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryStoreSearchResponse))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryStoreSearchResponse))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryStoreSearchResponse is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryUpdateOptions))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryUpdateOptions))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryUpdateResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryUpdateResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryUpdateResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryUpdateResult is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryUpdateResultDetails is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MemoryUpdateResultDetails))]
+    [ModelReaderWriterBuildableAttribute(typeof(MemoryUpdateResultDetails))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryUpdateResultDetails is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ModelCredentialContent is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ModelCredentialContent))]
+    [ModelReaderWriterBuildableAttribute(typeof(ModelCredentialContent))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ModelCredentialContent is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ModelDeployment))]
-    [ModelReaderWriterBuildable(typeof(ModelDeploymentSku))]
+    [ModelReaderWriterBuildableAttribute(typeof(ModelDeployment))]
+    [ModelReaderWriterBuildableAttribute(typeof(ModelDeploymentSku))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ModelPendingUploadContent is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ModelPendingUploadContent))]
+    [ModelReaderWriterBuildableAttribute(typeof(ModelPendingUploadContent))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ModelPendingUploadContent is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ModelPendingUploadResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ModelPendingUploadResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(ModelPendingUploadResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ModelPendingUploadResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ModelSamplingParams))]
+    [ModelReaderWriterBuildableAttribute(typeof(ModelSamplingParams))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ModelSourceData is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ModelSourceData))]
+    [ModelReaderWriterBuildableAttribute(typeof(ModelSourceData))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ModelSourceData is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ModelVersion is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ModelVersion))]
+    [ModelReaderWriterBuildableAttribute(typeof(ModelVersion))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ModelVersion is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.MonthlyRecurrenceSchedule is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(MonthlyRecurrenceSchedule))]
+    [ModelReaderWriterBuildableAttribute(typeof(MonthlyRecurrenceSchedule))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.MonthlyRecurrenceSchedule is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(NoAuthenticationCredentials))]
+    [ModelReaderWriterBuildableAttribute(typeof(NoAuthenticationCredentials))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.OneTimeTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(OneTimeTrigger))]
+    [ModelReaderWriterBuildableAttribute(typeof(OneTimeTrigger))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.OneTimeTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(PagedConnection))]
-    [ModelReaderWriterBuildable(typeof(PagedDatasetVersion))]
-    [ModelReaderWriterBuildable(typeof(PagedDeployment))]
-    [ModelReaderWriterBuildable(typeof(PagedEvaluationRule))]
+    [ModelReaderWriterBuildableAttribute(typeof(PagedConnection))]
+    [ModelReaderWriterBuildableAttribute(typeof(PagedDatasetVersion))]
+    [ModelReaderWriterBuildableAttribute(typeof(PagedDeployment))]
+    [ModelReaderWriterBuildableAttribute(typeof(PagedEvaluationRule))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.PagedEvaluationTaxonomy is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(PagedEvaluationTaxonomy))]
+    [ModelReaderWriterBuildableAttribute(typeof(PagedEvaluationTaxonomy))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.PagedEvaluationTaxonomy is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(PagedEvaluatorVersion))]
-    [ModelReaderWriterBuildable(typeof(PagedIndex))]
+    [ModelReaderWriterBuildableAttribute(typeof(PagedEvaluatorVersion))]
+    [ModelReaderWriterBuildableAttribute(typeof(PagedIndex))]
 #pragma warning disable AAIP001 // global::Azure.Core.PagedInsight is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(PagedInsight))]
+    [ModelReaderWriterBuildableAttribute(typeof(PagedInsight))]
 #pragma warning restore AAIP001 // global::Azure.Core.PagedInsight is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.PagedRedTeam is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(PagedRedTeam))]
+    [ModelReaderWriterBuildableAttribute(typeof(PagedRedTeam))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.PagedRedTeam is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.PagedSchedule is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(PagedSchedule))]
+    [ModelReaderWriterBuildableAttribute(typeof(PagedSchedule))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.PagedSchedule is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.PagedScheduleRun is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(PagedScheduleRun))]
+    [ModelReaderWriterBuildableAttribute(typeof(PagedScheduleRun))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.PagedScheduleRun is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(PendingUploadConfiguration))]
-    [ModelReaderWriterBuildable(typeof(PendingUploadResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(PendingUploadConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(PendingUploadResult))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ProceduralMemoryItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ProceduralMemoryItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(ProceduralMemoryItem))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ProceduralMemoryItem is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.ProjectsInsight is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ProjectsInsight))]
+    [ModelReaderWriterBuildableAttribute(typeof(ProjectsInsight))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.ProjectsInsight is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ProjectsRoutine is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ProjectsRoutine))]
+    [ModelReaderWriterBuildableAttribute(typeof(ProjectsRoutine))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ProjectsRoutine is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.ProjectsSchedule is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ProjectsSchedule))]
+    [ModelReaderWriterBuildableAttribute(typeof(ProjectsSchedule))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.ProjectsSchedule is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ProjectsScheduleTask is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ProjectsScheduleTask))]
+    [ModelReaderWriterBuildableAttribute(typeof(ProjectsScheduleTask))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ProjectsScheduleTask is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.PromptBasedEvaluatorDefinition is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(PromptBasedEvaluatorDefinition))]
+    [ModelReaderWriterBuildableAttribute(typeof(PromptBasedEvaluatorDefinition))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.PromptBasedEvaluatorDefinition is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(PromptDataGenerationJobSource))]
-    [ModelReaderWriterBuildable(typeof(PromptEvaluatorGenerationJobSource))]
+    [ModelReaderWriterBuildableAttribute(typeof(PromptDataGenerationJobSource))]
+    [ModelReaderWriterBuildableAttribute(typeof(PromptEvaluatorGenerationJobSource))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.RecurrenceSchedule is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(RecurrenceSchedule))]
+    [ModelReaderWriterBuildableAttribute(typeof(RecurrenceSchedule))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.RecurrenceSchedule is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.RecurrenceTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(RecurrenceTrigger))]
+    [ModelReaderWriterBuildableAttribute(typeof(RecurrenceTrigger))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.RecurrenceTrigger is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.RedTeam is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(RedTeam))]
+    [ModelReaderWriterBuildableAttribute(typeof(RedTeam))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.RedTeam is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ReinforcementFineTuningDataGenerationJob is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ReinforcementFineTuningDataGenerationJob))]
+    [ModelReaderWriterBuildableAttribute(typeof(ReinforcementFineTuningDataGenerationJob))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ReinforcementFineTuningDataGenerationJob is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ReinforcementFineTuningDataGenerationJobInputs is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ReinforcementFineTuningDataGenerationJobInputs))]
+    [ModelReaderWriterBuildableAttribute(typeof(ReinforcementFineTuningDataGenerationJobInputs))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ReinforcementFineTuningDataGenerationJobInputs is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ReinforcementFineTuningDataGenerationJobOutputConfiguration is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ReinforcementFineTuningDataGenerationJobOutputConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(ReinforcementFineTuningDataGenerationJobOutputConfiguration))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ReinforcementFineTuningDataGenerationJobOutputConfiguration is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseInputTokenUsageDetails is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ResponseInputTokenUsageDetails))]
+    [ModelReaderWriterBuildableAttribute(typeof(ResponseInputTokenUsageDetails))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseInputTokenUsageDetails is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ResponseItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(ResponseItem))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseItem is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseOutputTokenUsageDetails is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ResponseOutputTokenUsageDetails))]
+    [ModelReaderWriterBuildableAttribute(typeof(ResponseOutputTokenUsageDetails))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseOutputTokenUsageDetails is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseTool is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ResponseTool))]
+    [ModelReaderWriterBuildableAttribute(typeof(ResponseTool))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseTool is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.RoutineAction is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(RoutineAction))]
+    [ModelReaderWriterBuildableAttribute(typeof(RoutineAction))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.RoutineAction is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.RoutineDispatchPayload is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(RoutineDispatchPayload))]
+    [ModelReaderWriterBuildableAttribute(typeof(RoutineDispatchPayload))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.RoutineDispatchPayload is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.RoutineRun is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(RoutineRun))]
+    [ModelReaderWriterBuildableAttribute(typeof(RoutineRun))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.RoutineRun is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.RoutineTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(RoutineTrigger))]
+    [ModelReaderWriterBuildableAttribute(typeof(RoutineTrigger))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.RoutineTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(RubricBasedEvaluatorDefinition))]
-    [ModelReaderWriterBuildable(typeof(RubricGenerationInputQualityWarning))]
+    [ModelReaderWriterBuildableAttribute(typeof(RubricBasedEvaluatorDefinition))]
+    [ModelReaderWriterBuildableAttribute(typeof(RubricGenerationInputQualityWarning))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ScheduleRoutineTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ScheduleRoutineTrigger))]
+    [ModelReaderWriterBuildableAttribute(typeof(ScheduleRoutineTrigger))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ScheduleRoutineTrigger is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.ScheduleRun is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ScheduleRun))]
+    [ModelReaderWriterBuildableAttribute(typeof(ScheduleRun))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.ScheduleRun is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.ScheduleTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ScheduleTrigger))]
+    [ModelReaderWriterBuildableAttribute(typeof(ScheduleTrigger))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.ScheduleTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(SimpleQnADataGenerationJobConfiguration))]
-    [ModelReaderWriterBuildable(typeof(SimulationSeedDataGenerationJobConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(SimpleQnADataGenerationJobConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(SimulationSeedDataGenerationJobConfiguration))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.SupervisedFineTuningDataGenerationJob is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(SupervisedFineTuningDataGenerationJob))]
+    [ModelReaderWriterBuildableAttribute(typeof(SupervisedFineTuningDataGenerationJob))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.SupervisedFineTuningDataGenerationJob is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.SupervisedFineTuningDataGenerationJobInputs is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(SupervisedFineTuningDataGenerationJobInputs))]
+    [ModelReaderWriterBuildableAttribute(typeof(SupervisedFineTuningDataGenerationJobInputs))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.SupervisedFineTuningDataGenerationJobInputs is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.SupervisedFineTuningDataGenerationJobOutputConfiguration is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(SupervisedFineTuningDataGenerationJobOutputConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(SupervisedFineTuningDataGenerationJobOutputConfiguration))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.SupervisedFineTuningDataGenerationJobOutputConfiguration is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.TargetConfig is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(TargetConfig))]
+    [ModelReaderWriterBuildableAttribute(typeof(TargetConfig))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.TargetConfig is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.TaxonomyCategory is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(TaxonomyCategory))]
+    [ModelReaderWriterBuildableAttribute(typeof(TaxonomyCategory))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.TaxonomyCategory is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.TaxonomySubCategory is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(TaxonomySubCategory))]
+    [ModelReaderWriterBuildableAttribute(typeof(TaxonomySubCategory))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.TaxonomySubCategory is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.TimerRoutineTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(TimerRoutineTrigger))]
+    [ModelReaderWriterBuildableAttribute(typeof(TimerRoutineTrigger))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.TimerRoutineTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ToolDescription))]
+    [ModelReaderWriterBuildableAttribute(typeof(ToolDescription))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.ToolUseFineTuningDataGenerationJobConfiguration is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ToolUseFineTuningDataGenerationJobConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(ToolUseFineTuningDataGenerationJobConfiguration))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.ToolUseFineTuningDataGenerationJobConfiguration is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(TracesDataGenerationJobConfiguration))]
-    [ModelReaderWriterBuildable(typeof(TracesDataGenerationJobSource))]
-    [ModelReaderWriterBuildable(typeof(TracesEvaluatorGenerationJobSource))]
-    [ModelReaderWriterBuildable(typeof(UnknownAIProjectConnectionBaseCredential))]
-    [ModelReaderWriterBuildable(typeof(UnknownAIProjectDataset))]
-    [ModelReaderWriterBuildable(typeof(UnknownAIProjectDeployment))]
-    [ModelReaderWriterBuildable(typeof(UnknownAIProjectIndex))]
-    [ModelReaderWriterBuildable(typeof(UnknownEvaluationRuleAction))]
-    [ModelReaderWriterBuildable(typeof(UnknownEvaluationTarget))]
+    [ModelReaderWriterBuildableAttribute(typeof(TracesDataGenerationJobConfiguration))]
+    [ModelReaderWriterBuildableAttribute(typeof(TracesDataGenerationJobSource))]
+    [ModelReaderWriterBuildableAttribute(typeof(TracesEvaluatorGenerationJobSource))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownAIProjectConnectionBaseCredential))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownAIProjectDataset))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownAIProjectDeployment))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownAIProjectIndex))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownEvaluationRuleAction))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownEvaluationTarget))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownEvaluationTaxonomyInput is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UnknownEvaluationTaxonomyInput))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownEvaluationTaxonomyInput))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownEvaluationTaxonomyInput is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UnknownEvaluatorDefinition))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownEvaluatorDefinition))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownInsightRequest is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UnknownInsightRequest))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownInsightRequest))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownInsightRequest is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownInsightResult is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UnknownInsightResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownInsightResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownInsightResult is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownInsightSample is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UnknownInsightSample))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownInsightSample))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownInsightSample is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.UnknownMemoryItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UnknownMemoryItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownMemoryItem))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.UnknownMemoryItem is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.UnknownMemoryStoreDefinition is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UnknownMemoryStoreDefinition))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownMemoryStoreDefinition))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.UnknownMemoryStoreDefinition is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownRecurrenceSchedule is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UnknownRecurrenceSchedule))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownRecurrenceSchedule))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownRecurrenceSchedule is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownScheduleTask is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UnknownScheduleTask))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownScheduleTask))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownScheduleTask is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownTargetConfig is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UnknownTargetConfig))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownTargetConfig))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownTargetConfig is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UnknownTrigger))]
+    [ModelReaderWriterBuildableAttribute(typeof(UnknownTrigger))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.UnknownTrigger is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UpdateMemoryStoreRequest))]
+    [ModelReaderWriterBuildableAttribute(typeof(UpdateMemoryStoreRequest))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.UpdateModelVersionOptions is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UpdateModelVersionOptions))]
+    [ModelReaderWriterBuildableAttribute(typeof(UpdateModelVersionOptions))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.UpdateModelVersionOptions is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.UserProfileMemoryItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(Memory.UserProfileMemoryItem))]
+    [ModelReaderWriterBuildableAttribute(typeof(Memory.UserProfileMemoryItem))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.UserProfileMemoryItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(VersionedDatasetReference))]
+    [ModelReaderWriterBuildableAttribute(typeof(VersionedDatasetReference))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.WeeklyRecurrenceSchedule is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(WeeklyRecurrenceSchedule))]
+    [ModelReaderWriterBuildableAttribute(typeof(WeeklyRecurrenceSchedule))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.WeeklyRecurrenceSchedule is experimental and may change in future versions.
     public partial class AzureAIProjectsContext : ModelReaderWriterContext
     {

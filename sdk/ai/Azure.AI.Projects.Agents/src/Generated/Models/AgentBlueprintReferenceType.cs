@@ -42,18 +42,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentBlueprintReferenceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentBlueprintReferenceType?(string value) => value == null ? (AgentBlueprintReferenceType?)null : new AgentBlueprintReferenceType(value);
+        public static implicit operator AgentBlueprintReferenceType?(string value) => (value == null) ? ((AgentBlueprintReferenceType?)null) : new AgentBlueprintReferenceType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AgentBlueprintReferenceType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AgentBlueprintReferenceType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AgentBlueprintReferenceType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Analytics.Purview.DataMap
 {
     /// <summary> Extension methods to add <see cref="DataMapClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class DataMapClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="DataMapClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

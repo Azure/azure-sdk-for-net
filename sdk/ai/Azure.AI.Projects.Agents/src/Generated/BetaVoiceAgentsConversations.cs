@@ -73,7 +73,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using PipelineMessage message = CreateGetAgentConversationRequest(agentName, conversationId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationRequest(agentName, conversationId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -108,7 +108,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using PipelineMessage message = CreateGetAgentConversationRequest(agentName, conversationId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationRequest(agentName, conversationId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -133,8 +133,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            ClientResult result = GetAgentConversation(agentName, conversationId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceConversation)result, result.GetRawResponse());
+            ClientResult result = this.GetAgentConversation(agentName, conversationId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((VoiceConversation)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -152,8 +152,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            ClientResult result = await GetAgentConversationAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceConversation)result, result.GetRawResponse());
+            ClientResult result = await this.GetAgentConversationAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((VoiceConversation)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -181,7 +181,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using PipelineMessage message = CreateDeleteAgentConversationRequest(agentName, conversationId, options);
+                using PipelineMessage message = this.CreateDeleteAgentConversationRequest(agentName, conversationId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -216,7 +216,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using PipelineMessage message = CreateDeleteAgentConversationRequest(agentName, conversationId, options);
+                using PipelineMessage message = this.CreateDeleteAgentConversationRequest(agentName, conversationId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -241,7 +241,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return DeleteAgentConversation(agentName, conversationId, cancellationToken.ToRequestOptions());
+            return this.DeleteAgentConversation(agentName, conversationId, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -259,7 +259,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return await DeleteAgentConversationAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteAgentConversationAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -289,7 +289,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(responseId, nameof(responseId));
 
-                using PipelineMessage message = CreateGetAgentConversationResponseRequest(agentName, conversationId, responseId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationResponseRequest(agentName, conversationId, responseId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -326,7 +326,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(responseId, nameof(responseId));
 
-                using PipelineMessage message = CreateGetAgentConversationResponseRequest(agentName, conversationId, responseId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationResponseRequest(agentName, conversationId, responseId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -353,8 +353,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(responseId, nameof(responseId));
 
-            ClientResult result = GetAgentConversationResponse(agentName, conversationId, responseId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceResult)result, result.GetRawResponse());
+            ClientResult result = this.GetAgentConversationResponse(agentName, conversationId, responseId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((VoiceResult)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -374,8 +374,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(responseId, nameof(responseId));
 
-            ClientResult result = await GetAgentConversationResponseAsync(agentName, conversationId, responseId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceResult)result, result.GetRawResponse());
+            ClientResult result = await this.GetAgentConversationResponseAsync(agentName, conversationId, responseId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((VoiceResult)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -408,7 +408,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using PipelineMessage message = CreateGetAgentConversationItemRequest(agentName, conversationId, itemId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationItemRequest(agentName, conversationId, itemId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -448,7 +448,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using PipelineMessage message = CreateGetAgentConversationItemRequest(agentName, conversationId, itemId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationItemRequest(agentName, conversationId, itemId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -489,7 +489,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using PipelineMessage message = CreateGetAgentConversationAudioItemRequest(agentName, conversationId, itemId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationAudioItemRequest(agentName, conversationId, itemId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -530,7 +530,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using PipelineMessage message = CreateGetAgentConversationAudioItemRequest(agentName, conversationId, itemId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationAudioItemRequest(agentName, conversationId, itemId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -561,8 +561,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            ClientResult result = GetAgentConversationAudioItem(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceAudioItem)result, result.GetRawResponse());
+            ClientResult result = this.GetAgentConversationAudioItem(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((VoiceAudioItem)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -586,8 +586,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            ClientResult result = await GetAgentConversationAudioItemAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceAudioItem)result, result.GetRawResponse());
+            ClientResult result = await this.GetAgentConversationAudioItemAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((VoiceAudioItem)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -620,7 +620,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using PipelineMessage message = CreateGetAgentConversationAudioItemContentRequest(agentName, conversationId, itemId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationAudioItemContentRequest(agentName, conversationId, itemId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -660,7 +660,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using PipelineMessage message = CreateGetAgentConversationAudioItemContentRequest(agentName, conversationId, itemId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationAudioItemContentRequest(agentName, conversationId, itemId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -690,7 +690,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            ClientResult result = GetAgentConversationAudioItemContent(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
+            ClientResult result = this.GetAgentConversationAudioItemContent(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -714,7 +714,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            ClientResult result = await GetAgentConversationAudioItemContentAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await this.GetAgentConversationAudioItemContentAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -747,7 +747,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using PipelineMessage message = CreateGetAgentConversationGeneratedAudioItemRequest(agentName, conversationId, itemId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationGeneratedAudioItemRequest(agentName, conversationId, itemId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -786,7 +786,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using PipelineMessage message = CreateGetAgentConversationGeneratedAudioItemRequest(agentName, conversationId, itemId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationGeneratedAudioItemRequest(agentName, conversationId, itemId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -815,8 +815,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            ClientResult result = GetAgentConversationGeneratedAudioItem(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceGeneratedAudioItem)result, result.GetRawResponse());
+            ClientResult result = this.GetAgentConversationGeneratedAudioItem(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((VoiceGeneratedAudioItem)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -838,8 +838,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            ClientResult result = await GetAgentConversationGeneratedAudioItemAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceGeneratedAudioItem)result, result.GetRawResponse());
+            ClientResult result = await this.GetAgentConversationGeneratedAudioItemAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((VoiceGeneratedAudioItem)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -873,7 +873,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using PipelineMessage message = CreateGetAgentConversationGeneratedAudioItemContentRequest(agentName, conversationId, itemId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationGeneratedAudioItemContentRequest(agentName, conversationId, itemId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -914,7 +914,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
                 Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-                using PipelineMessage message = CreateGetAgentConversationGeneratedAudioItemContentRequest(agentName, conversationId, itemId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationGeneratedAudioItemContentRequest(agentName, conversationId, itemId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -945,7 +945,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            ClientResult result = GetAgentConversationGeneratedAudioItemContent(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
+            ClientResult result = this.GetAgentConversationGeneratedAudioItemContent(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -970,7 +970,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
-            ClientResult result = await GetAgentConversationGeneratedAudioItemContentAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await this.GetAgentConversationGeneratedAudioItemContentAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -1007,7 +1007,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using PipelineMessage message = CreateGetAgentConversationAudioRequest(agentName, conversationId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationAudioRequest(agentName, conversationId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -1050,7 +1050,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using PipelineMessage message = CreateGetAgentConversationAudioRequest(agentName, conversationId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationAudioRequest(agentName, conversationId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -1083,8 +1083,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            ClientResult result = GetAgentConversationAudio(agentName, conversationId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceRecording)result, result.GetRawResponse());
+            ClientResult result = this.GetAgentConversationAudio(agentName, conversationId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((VoiceRecording)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1110,8 +1110,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            ClientResult result = await GetAgentConversationAudioAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceRecording)result, result.GetRawResponse());
+            ClientResult result = await this.GetAgentConversationAudioAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((VoiceRecording)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1146,7 +1146,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using PipelineMessage message = CreateGetAgentConversationAudioContentRequest(agentName, conversationId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationAudioContentRequest(agentName, conversationId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -1188,7 +1188,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                using PipelineMessage message = CreateGetAgentConversationAudioContentRequest(agentName, conversationId, options);
+                using PipelineMessage message = this.CreateGetAgentConversationAudioContentRequest(agentName, conversationId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -1220,7 +1220,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            ClientResult result = GetAgentConversationAudioContent(agentName, conversationId, cancellationToken.ToRequestOptions());
+            ClientResult result = this.GetAgentConversationAudioContent(agentName, conversationId, cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
 
@@ -1246,7 +1246,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            ClientResult result = await GetAgentConversationAudioContentAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await this.GetAgentConversationAudioContentAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
         }
     }

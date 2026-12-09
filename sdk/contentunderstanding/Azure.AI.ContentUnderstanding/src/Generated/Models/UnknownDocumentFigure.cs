@@ -23,7 +23,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="description"> Description of the figure. </param>
         /// <param name="role"> Semantic role of the figure. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownDocumentFigure(DocumentFigureKind kind, string id, string source, ContentSpan span, IList<string> elements, DocumentCaption caption, IList<DocumentFootnote> footnotes, string description, SemanticRole? role, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", id, source, span, elements, caption, footnotes, description, role, additionalBinaryDataProperties)
+        internal UnknownDocumentFigure(DocumentFigureKind kind, string id, string source, ContentSpan span, IList<string> elements, DocumentCaption caption, IList<DocumentFootnote> footnotes, string description, SemanticRole? role, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", id, source, span, elements, caption, footnotes, description, role, additionalBinaryDataProperties)
         {
         }
     }

@@ -21,13 +21,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VoiceAgentGreetingConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentTemplateGreetingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentTemplateGreetingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeVoiceAgentTemplateGreetingConfiguration(document.RootElement, options);
+                        return VoiceAgentTemplateGreetingConfiguration.DeserializeVoiceAgentTemplateGreetingConfiguration(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(VoiceAgentTemplateGreetingConfiguration)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentTemplateGreetingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentTemplateGreetingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<VoiceAgentTemplateGreetingConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<VoiceAgentTemplateGreetingConfiguration>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentTemplateGreetingConfiguration IPersistableModel<VoiceAgentTemplateGreetingConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => (VoiceAgentTemplateGreetingConfiguration)PersistableModelCreateCore(data, options);
+        VoiceAgentTemplateGreetingConfiguration IPersistableModel<VoiceAgentTemplateGreetingConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => ((VoiceAgentTemplateGreetingConfiguration)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<VoiceAgentTemplateGreetingConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,7 +62,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<VoiceAgentTemplateGreetingConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -70,8 +70,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentTemplateGreetingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentTemplateGreetingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentTemplateGreetingConfiguration)} does not support writing '{format}' format.");
             }
@@ -82,26 +82,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentTemplateGreetingConfiguration IJsonModel<VoiceAgentTemplateGreetingConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (VoiceAgentTemplateGreetingConfiguration)JsonModelCreateCore(ref reader, options);
+        VoiceAgentTemplateGreetingConfiguration IJsonModel<VoiceAgentTemplateGreetingConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((VoiceAgentTemplateGreetingConfiguration)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VoiceAgentGreetingConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentTemplateGreetingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentTemplateGreetingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentTemplateGreetingConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeVoiceAgentTemplateGreetingConfiguration(document.RootElement, options);
+            return VoiceAgentTemplateGreetingConfiguration.DeserializeVoiceAgentTemplateGreetingConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static VoiceAgentTemplateGreetingConfiguration DeserializeVoiceAgentTemplateGreetingConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -120,7 +120,7 @@ namespace Azure.AI.Projects.Agents
                     text = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

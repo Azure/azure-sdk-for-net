@@ -23,13 +23,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VoiceAgentTool PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentMcpTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentMcpTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeVoiceAgentMcpTool(document.RootElement, options);
+                        return VoiceAgentMcpTool.DeserializeVoiceAgentMcpTool(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(VoiceAgentMcpTool)} does not support reading '{options.Format}' format.");
@@ -39,7 +39,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentMcpTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentMcpTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -50,11 +50,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<VoiceAgentMcpTool>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<VoiceAgentMcpTool>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentMcpTool IPersistableModel<VoiceAgentMcpTool>.Create(BinaryData data, ModelReaderWriterOptions options) => (VoiceAgentMcpTool)PersistableModelCreateCore(data, options);
+        VoiceAgentMcpTool IPersistableModel<VoiceAgentMcpTool>.Create(BinaryData data, ModelReaderWriterOptions options) => ((VoiceAgentMcpTool)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<VoiceAgentMcpTool>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -64,7 +64,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<VoiceAgentMcpTool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -72,8 +72,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentMcpTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentMcpTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentMcpTool)} does not support writing '{format}' format.");
             }
@@ -97,14 +97,14 @@ namespace Azure.AI.Projects.Agents
             }
             if (Optional.IsCollectionDefined(Headers))
             {
-                if (Headers != null)
+                if ((Headers != null))
                 {
                     writer.WritePropertyName("headers"u8);
                     writer.WriteStartObject();
                     foreach (var item in Headers)
                     {
                         writer.WritePropertyName(item.Key);
-                        if (item.Value == null)
+                        if ((item.Value == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -120,10 +120,10 @@ namespace Azure.AI.Projects.Agents
             }
             if (Optional.IsDefined(AllowedTools, _allowedToolsIsDefined))
             {
-                if (AllowedTools != null)
+                if ((AllowedTools != null))
                 {
                     writer.WritePropertyName("allowed_tools"u8);
-                    writer.WriteObjectValue(AllowedTools, options);
+                    writer.WriteObjectValue<McpToolFilter>(AllowedTools, options);
                 }
                 else
                 {
@@ -132,7 +132,7 @@ namespace Azure.AI.Projects.Agents
             }
             if (Optional.IsCollectionDefined(AllowedCallers))
             {
-                if (AllowedCallers != null)
+                if ((AllowedCallers != null))
                 {
                     writer.WritePropertyName("allowed_callers"u8);
                     writer.WriteStartArray();
@@ -176,12 +176,12 @@ namespace Azure.AI.Projects.Agents
                 foreach (var item in ToolConfigs)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
                     }
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<ToolConfig>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
@@ -194,26 +194,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentMcpTool IJsonModel<VoiceAgentMcpTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (VoiceAgentMcpTool)JsonModelCreateCore(ref reader, options);
+        VoiceAgentMcpTool IJsonModel<VoiceAgentMcpTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((VoiceAgentMcpTool)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VoiceAgentTool JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentMcpTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentMcpTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentMcpTool)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeVoiceAgentMcpTool(document.RootElement, options);
+            return VoiceAgentMcpTool.DeserializeVoiceAgentMcpTool(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static VoiceAgentMcpTool DeserializeVoiceAgentMcpTool(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -246,7 +246,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("server_url"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -265,7 +265,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("headers"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         headers = null;
                         continue;
@@ -273,7 +273,7 @@ namespace Azure.AI.Projects.Agents
                     Dictionary<string, string> dictionary = new Dictionary<string, string>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -293,7 +293,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("allowed_callers"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         allowedCallers = null;
                         continue;
@@ -308,7 +308,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("require_approval"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         requireApprovalInternal = null;
                         continue;
@@ -318,7 +318,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("defer_loading"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -332,14 +332,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("tool_configs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, ToolConfig> dictionary = new Dictionary<string, ToolConfig>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -353,14 +353,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("response_scheduling"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     responseScheduling = new VoiceAgentToolResponseScheduling(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -378,7 +378,7 @@ namespace Azure.AI.Projects.Agents
                 requireApprovalInternal,
                 deferLoading,
                 projectConnectionId,
-                toolConfigs ?? new ChangeTrackingDictionary<string, ToolConfig>(),
+                (toolConfigs ?? new ChangeTrackingDictionary<string, ToolConfig>()),
                 responseScheduling)
             {
                 _allowedToolsIsDefined = allowedToolsIsDefined

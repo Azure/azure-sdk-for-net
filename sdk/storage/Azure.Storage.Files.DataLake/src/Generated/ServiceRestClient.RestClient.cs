@@ -21,19 +21,19 @@ namespace Azure.Storage.Files.DataLake
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("resource", resource, true);
-            if (prefix != null)
+            if ((prefix != null))
             {
                 uri.AppendQuery("prefix", prefix, true);
             }
-            if (continuation != null)
+            if ((continuation != null))
             {
                 uri.AppendQuery("continuation", continuation, true);
             }
-            if (maxResults != null)
+            if ((maxResults != null))
             {
                 uri.AppendQuery("maxResults", TypeFormatters.ConvertToString(maxResults), true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -41,7 +41,7 @@ namespace Azure.Storage.Files.DataLake
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }

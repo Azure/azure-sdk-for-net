@@ -29,7 +29,7 @@ namespace Azure.AI.Language.Text.Authoring
             uri.AppendPath(projectName, true);
             uri.AppendPath("/exported-models/", false);
             uri.AppendPath(exportedModelName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -50,7 +50,7 @@ namespace Azure.AI.Language.Text.Authoring
             uri.AppendPath(projectName, true);
             uri.AppendPath("/exported-models/", false);
             uri.AppendPath(exportedModelName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -72,7 +72,7 @@ namespace Azure.AI.Language.Text.Authoring
             uri.AppendPath(projectName, true);
             uri.AppendPath("/exported-models/", false);
             uri.AppendPath(exportedModelName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -94,7 +94,7 @@ namespace Azure.AI.Language.Text.Authoring
             uri.AppendPath(exportedModelName, true);
             uri.AppendPath("/jobs/", false);
             uri.AppendPath(jobId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -116,7 +116,7 @@ namespace Azure.AI.Language.Text.Authoring
             uri.AppendPath("/exported-models/", false);
             uri.AppendPath(exportedModelName, true);
             uri.AppendPath("/manifest", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> An Event Grid connection that receives post-call events. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentEventGridPostCallDestination : VoiceAgentPostCallDestination
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentEventGridPostCallDestination"/>. </summary>

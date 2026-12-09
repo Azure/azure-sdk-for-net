@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.Core.Page
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class PageClientHostExtensions
     {
         public static IClientBuilder AddPageClient(this IHostApplicationBuilder host, string sectionName) => throw null;

@@ -17,13 +17,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ToolboxTool PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxSearchPreviewToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxSearchPreviewToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeToolboxSearchPreviewToolboxTool(document.RootElement, options);
+                        return ToolboxSearchPreviewToolboxTool.DeserializeToolboxSearchPreviewToolboxTool(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ToolboxSearchPreviewToolboxTool)} does not support reading '{options.Format}' format.");
@@ -33,7 +33,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxSearchPreviewToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxSearchPreviewToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -44,11 +44,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ToolboxSearchPreviewToolboxTool>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ToolboxSearchPreviewToolboxTool>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ToolboxSearchPreviewToolboxTool IPersistableModel<ToolboxSearchPreviewToolboxTool>.Create(BinaryData data, ModelReaderWriterOptions options) => (ToolboxSearchPreviewToolboxTool)PersistableModelCreateCore(data, options);
+        ToolboxSearchPreviewToolboxTool IPersistableModel<ToolboxSearchPreviewToolboxTool>.Create(BinaryData data, ModelReaderWriterOptions options) => ((ToolboxSearchPreviewToolboxTool)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ToolboxSearchPreviewToolboxTool>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -58,7 +58,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<ToolboxSearchPreviewToolboxTool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -66,8 +66,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxSearchPreviewToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxSearchPreviewToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ToolboxSearchPreviewToolboxTool)} does not support writing '{format}' format.");
             }
@@ -76,26 +76,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ToolboxSearchPreviewToolboxTool IJsonModel<ToolboxSearchPreviewToolboxTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ToolboxSearchPreviewToolboxTool)JsonModelCreateCore(ref reader, options);
+        ToolboxSearchPreviewToolboxTool IJsonModel<ToolboxSearchPreviewToolboxTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((ToolboxSearchPreviewToolboxTool)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ToolboxTool JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxSearchPreviewToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxSearchPreviewToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ToolboxSearchPreviewToolboxTool)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeToolboxSearchPreviewToolboxTool(document.RootElement, options);
+            return ToolboxSearchPreviewToolboxTool.DeserializeToolboxSearchPreviewToolboxTool(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ToolboxSearchPreviewToolboxTool DeserializeToolboxSearchPreviewToolboxTool(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -123,14 +123,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("tool_configs"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, ToolConfig> dictionary = new Dictionary<string, ToolConfig>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -142,12 +142,12 @@ namespace Azure.AI.Projects.Agents
                     toolConfigs = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ToolboxSearchPreviewToolboxTool(@type, name, description, toolConfigs ?? new ChangeTrackingDictionary<string, ToolConfig>(), additionalBinaryDataProperties);
+            return new ToolboxSearchPreviewToolboxTool(@type, name, description, (toolConfigs ?? new ChangeTrackingDictionary<string, ToolConfig>()), additionalBinaryDataProperties);
         }
     }
 }

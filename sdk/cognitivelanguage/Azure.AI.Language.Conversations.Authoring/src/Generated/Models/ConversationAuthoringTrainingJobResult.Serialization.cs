@@ -25,13 +25,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ConversationAuthoringTrainingJobResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringTrainingJobResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringTrainingJobResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeConversationAuthoringTrainingJobResult(document.RootElement, options);
+                        return ConversationAuthoringTrainingJobResult.DeserializeConversationAuthoringTrainingJobResult(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ConversationAuthoringTrainingJobResult)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringTrainingJobResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringTrainingJobResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.AI.Language.Conversations.Authoring
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ConversationAuthoringTrainingJobResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ConversationAuthoringTrainingJobResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ConversationAuthoringTrainingJobResult IPersistableModel<ConversationAuthoringTrainingJobResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ConversationAuthoringTrainingJobResult IPersistableModel<ConversationAuthoringTrainingJobResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ConversationAuthoringTrainingJobResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         void IJsonModel<ConversationAuthoringTrainingJobResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,8 +74,8 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringTrainingJobResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringTrainingJobResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ConversationAuthoringTrainingJobResult)} does not support writing '{format}' format.");
             }
@@ -89,20 +89,20 @@ namespace Azure.AI.Language.Conversations.Authoring
                 writer.WriteStringValue(TrainingMode.Value.ToString());
             }
             writer.WritePropertyName("trainingStatus"u8);
-            writer.WriteObjectValue(TrainingStatus, options);
+            writer.WriteObjectValue<ConversationAuthoringSubTrainingState>(TrainingStatus, options);
             writer.WritePropertyName("dataGenerationStatus"u8);
-            writer.WriteObjectValue(DataGenerationStatus, options);
+            writer.WriteObjectValue<ConversationAuthoringSubTrainingState>(DataGenerationStatus, options);
             if (Optional.IsDefined(EvaluationStatus))
             {
                 writer.WritePropertyName("evaluationStatus"u8);
-                writer.WriteObjectValue(EvaluationStatus, options);
+                writer.WriteObjectValue<ConversationAuthoringSubTrainingState>(EvaluationStatus, options);
             }
             if (Optional.IsDefined(EstimatedEndsOn))
             {
                 writer.WritePropertyName("estimatedEndDateTime"u8);
                 writer.WriteStringValue(EstimatedEndsOn.Value, "O");
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -121,26 +121,26 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ConversationAuthoringTrainingJobResult IJsonModel<ConversationAuthoringTrainingJobResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ConversationAuthoringTrainingJobResult IJsonModel<ConversationAuthoringTrainingJobResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ConversationAuthoringTrainingJobResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConversationAuthoringTrainingJobResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ConversationAuthoringTrainingJobResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ConversationAuthoringTrainingJobResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeConversationAuthoringTrainingJobResult(document.RootElement, options);
+            return ConversationAuthoringTrainingJobResult.DeserializeConversationAuthoringTrainingJobResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ConversationAuthoringTrainingJobResult DeserializeConversationAuthoringTrainingJobResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -166,7 +166,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 }
                 if (prop.NameEquals("trainingMode"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -185,7 +185,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 }
                 if (prop.NameEquals("evaluationStatus"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -194,14 +194,14 @@ namespace Azure.AI.Language.Conversations.Authoring
                 }
                 if (prop.NameEquals("estimatedEndDateTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     estimatedEndsOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -222,7 +222,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal static ConversationAuthoringTrainingJobResult FromLroResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeConversationAuthoringTrainingJobResult(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            return ConversationAuthoringTrainingJobResult.DeserializeConversationAuthoringTrainingJobResult(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
         }
     }
 }

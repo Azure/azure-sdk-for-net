@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Messaging.EventGrid.Namespaces
 {
     /// <summary> Extension methods to add <see cref="EventGridSenderClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class EventGridSenderClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="EventGridSenderClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

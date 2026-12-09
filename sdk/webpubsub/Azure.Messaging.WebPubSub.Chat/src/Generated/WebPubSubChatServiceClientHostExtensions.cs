@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Messaging.WebPubSub.Chat
 {
     /// <summary> Extension methods to add <see cref="WebPubSubChatServiceClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class WebPubSubChatServiceClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="WebPubSubChatServiceClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

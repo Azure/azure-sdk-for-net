@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Azure.ClientGenerator.Core.ApiVersion.ClientApiVersions
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ClientApiVersionsClientHostExtensions
     {
         public static IClientBuilder AddClientApiVersionsClient(this IHostApplicationBuilder host, string sectionName) => throw null;

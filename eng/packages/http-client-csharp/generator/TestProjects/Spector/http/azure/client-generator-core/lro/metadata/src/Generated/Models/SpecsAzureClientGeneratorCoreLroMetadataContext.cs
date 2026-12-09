@@ -10,15 +10,15 @@ using Azure;
 
 namespace Specs.Azure.ClientGenerator.Core.Lro.Metadata
 {
-    [ModelReaderWriterBuildable(typeof(ContentAnalysisResult))]
-    [ModelReaderWriterBuildable(typeof(ContentAnalysisStatus))]
-    [ModelReaderWriterBuildable(typeof(JobItemError))]
-    [ModelReaderWriterBuildable(typeof(JobStatistics))]
-    [ModelReaderWriterBuildable(typeof(JobTimestamps))]
-    [ModelReaderWriterBuildable(typeof(LanguageJobResult))]
-    [ModelReaderWriterBuildable(typeof(LanguageJobStatus))]
-    [ModelReaderWriterBuildable(typeof(ResponseError))]
-    [ModelReaderWriterBuildable(typeof(UsageDetails))]
+    [ModelReaderWriterBuildableAttribute(typeof(ContentAnalysisResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(ContentAnalysisStatus))]
+    [ModelReaderWriterBuildableAttribute(typeof(JobItemError))]
+    [ModelReaderWriterBuildableAttribute(typeof(JobStatistics))]
+    [ModelReaderWriterBuildableAttribute(typeof(JobTimestamps))]
+    [ModelReaderWriterBuildableAttribute(typeof(LanguageJobResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(LanguageJobStatus))]
+    [ModelReaderWriterBuildableAttribute(typeof(ResponseError))]
+    [ModelReaderWriterBuildableAttribute(typeof(UsageDetails))]
     public partial class SpecsAzureClientGeneratorCoreLroMetadataContext : ModelReaderWriterContext
     {
     }

@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> The fabric data agent tool parameters. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class FabricDataAgentToolOptions
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

@@ -29,7 +29,7 @@ namespace Specs.Azure.Core.Authentication.Configurations
 
         public ConfigurationsClient(Uri endpoint, TokenCredential credential, ConfigurationsClientOptions options) : this(new BearerTokenAuthenticationPolicy(credential, AuthorizationScopes), endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public ConfigurationsClient(ConfigurationsClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;

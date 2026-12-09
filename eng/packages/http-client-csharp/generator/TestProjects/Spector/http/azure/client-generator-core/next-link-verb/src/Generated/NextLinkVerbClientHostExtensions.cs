@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.NextLinkVerb
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class NextLinkVerbClientHostExtensions
     {
         public static IClientBuilder AddNextLinkVerbClient(this IHostApplicationBuilder host, string sectionName) => throw null;

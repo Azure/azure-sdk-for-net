@@ -27,7 +27,7 @@ namespace Azure.Storage.Queues
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -35,11 +35,11 @@ namespace Azure.Storage.Queues
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (metadata != null && !(metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary && changeTrackingDictionary.IsUndefined))
+            if (((metadata != null) && !((metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary) && changeTrackingDictionary.IsUndefined)))
             {
                 request.Headers.Add("x-ms-meta-", metadata);
             }
@@ -51,7 +51,7 @@ namespace Azure.Storage.Queues
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "metadata", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -59,7 +59,7 @@ namespace Azure.Storage.Queues
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -70,7 +70,7 @@ namespace Azure.Storage.Queues
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -78,7 +78,7 @@ namespace Azure.Storage.Queues
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -90,7 +90,7 @@ namespace Azure.Storage.Queues
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "metadata", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -98,11 +98,11 @@ namespace Azure.Storage.Queues
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (metadata != null && !(metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary && changeTrackingDictionary.IsUndefined))
+            if (((metadata != null) && !((metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary) && changeTrackingDictionary.IsUndefined)))
             {
                 request.Headers.Add("x-ms-meta-", metadata);
             }
@@ -114,7 +114,7 @@ namespace Azure.Storage.Queues
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "acl", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -122,7 +122,7 @@ namespace Azure.Storage.Queues
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
@@ -135,7 +135,7 @@ namespace Azure.Storage.Queues
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "acl", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -143,11 +143,11 @@ namespace Azure.Storage.Queues
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/xml");
             }

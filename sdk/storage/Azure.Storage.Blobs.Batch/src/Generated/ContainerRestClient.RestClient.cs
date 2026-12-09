@@ -24,7 +24,7 @@ namespace Azure.Storage.Blobs.Batch
             uri.AppendPath(containerName, false);
             uri.AppendQuery("restype", "container", true);
             uri.AppendQuery("comp", "batch", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -33,7 +33,7 @@ namespace Azure.Storage.Blobs.Batch
             request.Uri = uri;
             request.Method = RequestMethod.Post;
             request.Headers.SetValue("Content-Type", contentType);
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }

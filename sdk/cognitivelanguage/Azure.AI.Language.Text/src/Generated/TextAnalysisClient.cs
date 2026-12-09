@@ -57,7 +57,7 @@ namespace Azure.AI.Language.Text
             options ??= new TextAnalysisClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -80,7 +80,7 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Initializes a new instance of TextAnalysisClient from a <see cref="TextAnalysisClientSettings"/>. </summary>
         /// <param name="settings"> The settings for TextAnalysisClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public TextAnalysisClient(TextAnalysisClientSettings settings) : this(settings?.Endpoint, string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredential(settings.Credential.Key) : null, settings?.Options)
         {
         }
@@ -113,7 +113,7 @@ namespace Azure.AI.Language.Text
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeTextRequest(content, showStatistics, context);
+                using HttpMessage message = this.CreateAnalyzeTextRequest(content, showStatistics, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -145,7 +145,7 @@ namespace Azure.AI.Language.Text
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeTextRequest(content, showStatistics, context);
+                using HttpMessage message = this.CreateAnalyzeTextRequest(content, showStatistics, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -165,8 +165,8 @@ namespace Azure.AI.Language.Text
         {
             Argument.AssertNotNull(analyzeTextInput, nameof(analyzeTextInput));
 
-            Response result = AnalyzeText(analyzeTextInput, showStatistics, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeTextResult)result, result);
+            Response result = this.AnalyzeText(analyzeTextInput, showStatistics, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AnalyzeTextResult)result), result);
         }
 
         /// <summary> Request text analysis over a collection of documents. </summary>
@@ -179,8 +179,8 @@ namespace Azure.AI.Language.Text
         {
             Argument.AssertNotNull(analyzeTextInput, nameof(analyzeTextInput));
 
-            Response result = await AnalyzeTextAsync(analyzeTextInput, showStatistics, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeTextResult)result, result);
+            Response result = await this.AnalyzeTextAsync(analyzeTextInput, showStatistics, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AnalyzeTextResult)result), result);
         }
 
         /// <summary>
@@ -204,7 +204,7 @@ namespace Azure.AI.Language.Text
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAnalyzeTextJobStatusRequest(jobId, showStats, top, skip, context);
+                using HttpMessage message = this.CreateAnalyzeTextJobStatusRequest(jobId, showStats, top, skip, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -235,7 +235,7 @@ namespace Azure.AI.Language.Text
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAnalyzeTextJobStatusRequest(jobId, showStats, top, skip, context);
+                using HttpMessage message = this.CreateAnalyzeTextJobStatusRequest(jobId, showStats, top, skip, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -254,8 +254,8 @@ namespace Azure.AI.Language.Text
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<AnalyzeTextJobState> AnalyzeTextJobStatus(Guid jobId, bool? showStats = default, int? top = default, int? skip = default, CancellationToken cancellationToken = default)
         {
-            Response result = AnalyzeTextJobStatus(jobId, showStats, top, skip, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeTextJobState)result, result);
+            Response result = this.AnalyzeTextJobStatus(jobId, showStats, top, skip, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AnalyzeTextJobState)result), result);
         }
 
         /// <summary> Get the status of an analysis job. A job can consist of one or more tasks. After all tasks succeed, the job transitions to the succeeded state and results are available for each task. </summary>
@@ -267,8 +267,8 @@ namespace Azure.AI.Language.Text
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<AnalyzeTextJobState>> AnalyzeTextJobStatusAsync(Guid jobId, bool? showStats = default, int? top = default, int? skip = default, CancellationToken cancellationToken = default)
         {
-            Response result = await AnalyzeTextJobStatusAsync(jobId, showStats, top, skip, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeTextJobState)result, result);
+            Response result = await this.AnalyzeTextJobStatusAsync(jobId, showStats, top, skip, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AnalyzeTextJobState)result), result);
         }
 
         /// <summary> Submit a collection of text documents for analysis. Specify one or more unique tasks to be executed as a long-running operation. </summary>
@@ -285,7 +285,7 @@ namespace Azure.AI.Language.Text
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeTextSubmitJobRequest(content, context);
+                using HttpMessage message = this.CreateAnalyzeTextSubmitJobRequest(content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "TextAnalysisClient.AnalyzeTextSubmitJob", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -309,7 +309,7 @@ namespace Azure.AI.Language.Text
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAnalyzeTextSubmitJobRequest(content, context);
+                using HttpMessage message = this.CreateAnalyzeTextSubmitJobRequest(content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "TextAnalysisClient.AnalyzeTextSubmitJob", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -336,11 +336,11 @@ namespace Azure.AI.Language.Text
             AnalyzeTextSubmitJobContent spreadModel = new AnalyzeTextSubmitJobContent(
                 displayName,
                 textInput,
-                actions?.ToList() as IList<AnalyzeTextOperationAction> ?? new ChangeTrackingList<AnalyzeTextOperationAction>(),
+                (actions?.ToList() as IList<AnalyzeTextOperationAction> ?? new ChangeTrackingList<AnalyzeTextOperationAction>()),
                 defaultLanguage,
                 cancelAfter,
                 default);
-            return AnalyzeTextSubmitJob(waitUntil, spreadModel, cancellationToken.ToRequestContext());
+            return this.AnalyzeTextSubmitJob(waitUntil, spreadModel, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Submit a collection of text documents for analysis. Specify one or more unique tasks to be executed as a long-running operation. </summary>
@@ -360,11 +360,11 @@ namespace Azure.AI.Language.Text
             AnalyzeTextSubmitJobContent spreadModel = new AnalyzeTextSubmitJobContent(
                 displayName,
                 textInput,
-                actions?.ToList() as IList<AnalyzeTextOperationAction> ?? new ChangeTrackingList<AnalyzeTextOperationAction>(),
+                (actions?.ToList() as IList<AnalyzeTextOperationAction> ?? new ChangeTrackingList<AnalyzeTextOperationAction>()),
                 defaultLanguage,
                 cancelAfter,
                 default);
-            return await AnalyzeTextSubmitJobAsync(waitUntil, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AnalyzeTextSubmitJobAsync(waitUntil, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Cancel a long-running Text Analysis job. </summary>
@@ -378,7 +378,7 @@ namespace Azure.AI.Language.Text
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAnalyzeTextCancelJobRequest(jobId, context);
+                using HttpMessage message = this.CreateAnalyzeTextCancelJobRequest(jobId, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "TextAnalysisClient.AnalyzeTextCancelJob", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -399,7 +399,7 @@ namespace Azure.AI.Language.Text
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAnalyzeTextCancelJobRequest(jobId, context);
+                using HttpMessage message = this.CreateAnalyzeTextCancelJobRequest(jobId, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "TextAnalysisClient.AnalyzeTextCancelJob", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -415,7 +415,7 @@ namespace Azure.AI.Language.Text
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         public virtual Operation AnalyzeTextCancelJob(WaitUntil waitUntil, Guid jobId, CancellationToken cancellationToken = default)
         {
-            return AnalyzeTextCancelJob(waitUntil, jobId, cancellationToken.ToRequestContext());
+            return this.AnalyzeTextCancelJob(waitUntil, jobId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Cancel a long-running Text Analysis job. </summary>
@@ -424,7 +424,7 @@ namespace Azure.AI.Language.Text
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         public virtual async Task<Operation> AnalyzeTextCancelJobAsync(WaitUntil waitUntil, Guid jobId, CancellationToken cancellationToken = default)
         {
-            return await AnalyzeTextCancelJobAsync(waitUntil, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AnalyzeTextCancelJobAsync(waitUntil, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

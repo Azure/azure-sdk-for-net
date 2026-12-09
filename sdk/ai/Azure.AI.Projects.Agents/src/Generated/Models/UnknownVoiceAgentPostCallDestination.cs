@@ -8,13 +8,13 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class UnknownVoiceAgentPostCallDestination : VoiceAgentPostCallDestination
     {
         /// <summary> Initializes a new instance of <see cref="UnknownVoiceAgentPostCallDestination"/>. </summary>
         /// <param name="type"> The destination type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownVoiceAgentPostCallDestination(VoiceAgentPostCallDestinationType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", additionalBinaryDataProperties)
+        internal UnknownVoiceAgentPostCallDestination(VoiceAgentPostCallDestinationType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type != default) ? @type : "unknown", additionalBinaryDataProperties)
         {
         }
     }

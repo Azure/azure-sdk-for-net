@@ -29,7 +29,7 @@ namespace Authentication.OAuth2
 
         public OAuth2Client(Uri endpoint, TokenCredential credential, OAuth2ClientOptions options) : this(new BearerTokenAuthenticationPolicy(credential, AuthorizationScopes), endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public OAuth2Client(OAuth2ClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;

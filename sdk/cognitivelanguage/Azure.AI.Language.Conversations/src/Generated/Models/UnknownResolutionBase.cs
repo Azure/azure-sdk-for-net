@@ -15,7 +15,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Initializes a new instance of <see cref="UnknownResolutionBase"/>. </summary>
         /// <param name="resolutionKind"> The entity resolution object kind. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownResolutionBase(ResolutionKind resolutionKind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(resolutionKind != default ? resolutionKind : "unknown", additionalBinaryDataProperties)
+        internal UnknownResolutionBase(ResolutionKind resolutionKind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((resolutionKind != default) ? resolutionKind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

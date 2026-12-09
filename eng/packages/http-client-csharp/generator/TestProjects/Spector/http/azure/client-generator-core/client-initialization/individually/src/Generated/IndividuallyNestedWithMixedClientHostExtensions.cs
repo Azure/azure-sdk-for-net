@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.ClientInitialization.IndividuallyClient
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class IndividuallyNestedWithMixedClientHostExtensions
     {
         public static IClientBuilder AddIndividuallyNestedWithMixedClient(this IHostApplicationBuilder host, string sectionName) => throw null;

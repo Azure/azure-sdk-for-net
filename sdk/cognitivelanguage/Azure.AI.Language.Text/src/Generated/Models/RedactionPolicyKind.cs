@@ -61,18 +61,18 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Converts a string to a <see cref="RedactionPolicyKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RedactionPolicyKind?(string value) => value == null ? (RedactionPolicyKind?)null : new RedactionPolicyKind(value);
+        public static implicit operator RedactionPolicyKind?(string value) => (value == null) ? ((RedactionPolicyKind?)null) : new RedactionPolicyKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is RedactionPolicyKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is RedactionPolicyKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(RedactionPolicyKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

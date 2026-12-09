@@ -51,18 +51,18 @@ namespace Azure.Communication.JobRouter
 
         /// <summary> Converts a string to a <see cref="RouterWorkerSelectorStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RouterWorkerSelectorStatus?(string value) => value == null ? (RouterWorkerSelectorStatus?)null : new RouterWorkerSelectorStatus(value);
+        public static implicit operator RouterWorkerSelectorStatus?(string value) => (value == null) ? ((RouterWorkerSelectorStatus?)null) : new RouterWorkerSelectorStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is RouterWorkerSelectorStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is RouterWorkerSelectorStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(RouterWorkerSelectorStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

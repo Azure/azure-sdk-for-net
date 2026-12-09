@@ -30,7 +30,7 @@ namespace Authentication.Http.Custom
 
         public CustomClient(Uri endpoint, AzureKeyCredential credential, CustomClientOptions options) : this(new AzureKeyCredentialPolicy(credential, AuthorizationHeader, AuthorizationApiKeyPrefix), endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public CustomClient(CustomClientSettings settings) : this(settings?.Endpoint, string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredential(settings.Credential.Key) : null, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;

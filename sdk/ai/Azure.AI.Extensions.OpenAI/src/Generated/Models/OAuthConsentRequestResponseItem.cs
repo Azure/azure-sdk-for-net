@@ -9,7 +9,7 @@ using OpenAI.Responses;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> Request from the service for the user to perform OAuth consent. </summary>
-    [Experimental("AAIP002")]
+    [ExperimentalAttribute("AAIP002")]
     public partial class OAuthConsentRequestResponseItem : ResponseItem
     {
         /// <summary> The link the user can use to perform OAuth consent. </summary>

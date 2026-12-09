@@ -26,8 +26,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization.DefaultClient
 
         public QueryParamClient(Uri endpoint, string blobName, SpecsAzureTcgcClientInitDefaultClientOptions options) : this(null, endpoint, blobName, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public QueryParamClient(QueryParamClientSettings settings) : this(null, settings?.Endpoint, settings?.BlobName, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public QueryParamClient(QueryParamClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.BlobName, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

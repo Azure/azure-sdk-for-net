@@ -78,7 +78,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
                 Argument.AssertNotNullOrEmpty(stepId, nameof(stepId));
 
-                using HttpMessage message = CreateGetRunStepRequest(threadId, runId, stepId, include, context);
+                using HttpMessage message = this.CreateGetRunStepRequest(threadId, runId, stepId, include, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -118,7 +118,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
                 Argument.AssertNotNullOrEmpty(stepId, nameof(stepId));
 
-                using HttpMessage message = CreateGetRunStepRequest(threadId, runId, stepId, include, context);
+                using HttpMessage message = this.CreateGetRunStepRequest(threadId, runId, stepId, include, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -146,8 +146,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
             Argument.AssertNotNullOrEmpty(stepId, nameof(stepId));
 
-            Response result = GetRunStep(threadId, runId, stepId, include, cancellationToken.ToRequestContext());
-            return Response.FromValue((RunStep)result, result);
+            Response result = this.GetRunStep(threadId, runId, stepId, include, cancellationToken.ToRequestContext());
+            return Response.FromValue(((RunStep)result), result);
         }
 
         /// <summary> Retrieves a single run step from a thread run. </summary>
@@ -168,8 +168,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
             Argument.AssertNotNullOrEmpty(stepId, nameof(stepId));
 
-            Response result = await GetRunStepAsync(threadId, runId, stepId, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RunStep)result, result);
+            Response result = await this.GetRunStepAsync(threadId, runId, stepId, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((RunStep)result), result);
         }
     }
 }

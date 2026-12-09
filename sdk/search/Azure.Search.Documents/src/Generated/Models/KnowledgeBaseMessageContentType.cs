@@ -52,18 +52,18 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
 
         /// <summary> Converts a string to a <see cref="KnowledgeBaseMessageContentType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator KnowledgeBaseMessageContentType?(string value) => value == null ? (KnowledgeBaseMessageContentType?)null : new KnowledgeBaseMessageContentType(value);
+        public static implicit operator KnowledgeBaseMessageContentType?(string value) => (value == null) ? ((KnowledgeBaseMessageContentType?)null) : new KnowledgeBaseMessageContentType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is KnowledgeBaseMessageContentType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is KnowledgeBaseMessageContentType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(KnowledgeBaseMessageContentType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -61,18 +61,18 @@ namespace Azure.Communication.Messages
 
         /// <summary> Converts a string to a <see cref="MessageTemplateStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MessageTemplateStatus?(string value) => value == null ? (MessageTemplateStatus?)null : new MessageTemplateStatus(value);
+        public static implicit operator MessageTemplateStatus?(string value) => (value == null) ? ((MessageTemplateStatus?)null) : new MessageTemplateStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is MessageTemplateStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is MessageTemplateStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(MessageTemplateStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

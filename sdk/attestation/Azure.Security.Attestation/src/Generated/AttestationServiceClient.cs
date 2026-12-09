@@ -47,7 +47,7 @@ namespace Azure.Security.Attestation
             options ??= new AttestationServiceClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -76,37 +76,37 @@ namespace Azure.Security.Attestation
         /// <summary> Initializes a new instance of PolicyRestClient. </summary>
         public virtual PolicyRestClient GetPolicyRestClient()
         {
-            return Volatile.Read(ref _cachedPolicyRestClient) ?? Interlocked.CompareExchange(ref _cachedPolicyRestClient, new PolicyRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedPolicyRestClient;
+            return (Volatile.Read(ref _cachedPolicyRestClient) ?? (Interlocked.CompareExchange(ref _cachedPolicyRestClient, new PolicyRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedPolicyRestClient));
         }
 
         /// <summary> Initializes a new instance of PolicyCertificatesRestClient. </summary>
         public virtual PolicyCertificatesRestClient GetPolicyCertificatesRestClient()
         {
-            return Volatile.Read(ref _cachedPolicyCertificatesRestClient) ?? Interlocked.CompareExchange(ref _cachedPolicyCertificatesRestClient, new PolicyCertificatesRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedPolicyCertificatesRestClient;
+            return (Volatile.Read(ref _cachedPolicyCertificatesRestClient) ?? (Interlocked.CompareExchange(ref _cachedPolicyCertificatesRestClient, new PolicyCertificatesRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedPolicyCertificatesRestClient));
         }
 
         /// <summary> Initializes a new instance of AttestationRestClient. </summary>
         public virtual AttestationRestClient GetAttestationRestClient()
         {
-            return Volatile.Read(ref _cachedAttestationRestClient) ?? Interlocked.CompareExchange(ref _cachedAttestationRestClient, new AttestationRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAttestationRestClient;
+            return (Volatile.Read(ref _cachedAttestationRestClient) ?? (Interlocked.CompareExchange(ref _cachedAttestationRestClient, new AttestationRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAttestationRestClient));
         }
 
         /// <summary> Initializes a new instance of TcbBaselinesRestClient. </summary>
         public virtual TcbBaselinesRestClient GetTcbBaselinesRestClient()
         {
-            return Volatile.Read(ref _cachedTcbBaselinesRestClient) ?? Interlocked.CompareExchange(ref _cachedTcbBaselinesRestClient, new TcbBaselinesRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedTcbBaselinesRestClient;
+            return (Volatile.Read(ref _cachedTcbBaselinesRestClient) ?? (Interlocked.CompareExchange(ref _cachedTcbBaselinesRestClient, new TcbBaselinesRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedTcbBaselinesRestClient));
         }
 
         /// <summary> Initializes a new instance of SigningCertificatesRestClient. </summary>
         public virtual SigningCertificatesRestClient GetSigningCertificatesRestClient()
         {
-            return Volatile.Read(ref _cachedSigningCertificatesRestClient) ?? Interlocked.CompareExchange(ref _cachedSigningCertificatesRestClient, new SigningCertificatesRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedSigningCertificatesRestClient;
+            return (Volatile.Read(ref _cachedSigningCertificatesRestClient) ?? (Interlocked.CompareExchange(ref _cachedSigningCertificatesRestClient, new SigningCertificatesRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedSigningCertificatesRestClient));
         }
 
         /// <summary> Initializes a new instance of MetadataConfigurationRestClient. </summary>
         public virtual MetadataConfigurationRestClient GetMetadataConfigurationRestClient()
         {
-            return Volatile.Read(ref _cachedMetadataConfigurationRestClient) ?? Interlocked.CompareExchange(ref _cachedMetadataConfigurationRestClient, new MetadataConfigurationRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedMetadataConfigurationRestClient;
+            return (Volatile.Read(ref _cachedMetadataConfigurationRestClient) ?? (Interlocked.CompareExchange(ref _cachedMetadataConfigurationRestClient, new MetadataConfigurationRestClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedMetadataConfigurationRestClient));
         }
     }
 }

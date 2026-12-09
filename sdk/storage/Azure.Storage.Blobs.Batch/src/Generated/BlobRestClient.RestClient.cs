@@ -28,19 +28,19 @@ namespace Azure.Storage.Blobs.Batch
             uri.AppendPath(containerName, false);
             uri.AppendPath("/", false);
             uri.AppendPath(blob, false);
-            if (snapshot != null)
+            if ((snapshot != null))
             {
                 uri.AppendQuery("snapshot", snapshot, true);
             }
-            if (versionId != null)
+            if ((versionId != null))
             {
                 uri.AppendQuery("versionid", versionId, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
-            if (blobDeleteType != null)
+            if ((blobDeleteType != null))
             {
                 uri.AppendQuery("deletetype", blobDeleteType, true);
             }
@@ -48,31 +48,31 @@ namespace Azure.Storage.Blobs.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (leaseId != null)
+            if ((leaseId != null))
             {
                 request.Headers.SetValue("x-ms-lease-id", leaseId);
             }
-            if (deleteSnapshots != null)
+            if ((deleteSnapshots != null))
             {
                 request.Headers.SetValue("x-ms-delete-snapshots", deleteSnapshots);
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
-            if (ifTags != null)
+            if ((ifTags != null))
             {
                 request.Headers.SetValue("x-ms-if-tags", ifTags);
             }
-            if (accessTierIfModifiedSince != null)
+            if ((accessTierIfModifiedSince != null))
             {
                 request.Headers.SetValue("x-ms-access-tier-if-modified-since", TypeFormatters.ConvertToString(accessTierIfModifiedSince, SerializationFormat.DateTime_RFC7231));
             }
-            if (accessTierIfUnmodifiedSince != null)
+            if ((accessTierIfUnmodifiedSince != null))
             {
                 request.Headers.SetValue("x-ms-access-tier-if-unmodified-since", TypeFormatters.ConvertToString(accessTierIfUnmodifiedSince, SerializationFormat.DateTime_RFC7231));
             }
@@ -88,15 +88,15 @@ namespace Azure.Storage.Blobs.Batch
             uri.AppendPath("/", false);
             uri.AppendPath(blob, false);
             uri.AppendQuery("comp", "tier", true);
-            if (snapshot != null)
+            if ((snapshot != null))
             {
                 uri.AppendQuery("snapshot", snapshot, true);
             }
-            if (versionId != null)
+            if ((versionId != null))
             {
                 uri.AppendQuery("versionid", versionId, true);
             }
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -104,20 +104,20 @@ namespace Azure.Storage.Blobs.Batch
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
             request.Headers.SetValue("x-ms-access-tier", tier);
-            if (rehydratePriority != null)
+            if ((rehydratePriority != null))
             {
                 request.Headers.SetValue("x-ms-rehydrate-priority", rehydratePriority);
             }
-            if (leaseId != null)
+            if ((leaseId != null))
             {
                 request.Headers.SetValue("x-ms-lease-id", leaseId);
             }
-            if (ifTags != null)
+            if ((ifTags != null))
             {
                 request.Headers.SetValue("x-ms-if-tags", ifTags);
             }

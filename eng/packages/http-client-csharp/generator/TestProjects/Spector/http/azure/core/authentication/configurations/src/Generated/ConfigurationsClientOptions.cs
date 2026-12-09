@@ -15,7 +15,7 @@ namespace Specs.Azure.Core.Authentication.Configurations
     {
         public ConfigurationsClientOptions() => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal ConfigurationsClientOptions(IConfigurationSection section) : base(section, null) => throw null;
     }
 }

@@ -10,7 +10,7 @@ using OpenAI.Responses;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> Usage statistics of a memory store operation. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MemoryStoreOperationUsage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

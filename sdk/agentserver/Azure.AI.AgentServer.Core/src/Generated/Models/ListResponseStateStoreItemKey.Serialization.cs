@@ -24,13 +24,13 @@ namespace Azure.AI.AgentServer.Core.Storage
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ListResponseStateStoreItemKey PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListResponseStateStoreItemKey>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ListResponseStateStoreItemKey>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeListResponseStateStoreItemKey(document.RootElement, options);
+                        return ListResponseStateStoreItemKey.DeserializeListResponseStateStoreItemKey(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ListResponseStateStoreItemKey)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListResponseStateStoreItemKey>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ListResponseStateStoreItemKey>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,11 +51,11 @@ namespace Azure.AI.AgentServer.Core.Storage
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ListResponseStateStoreItemKey>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ListResponseStateStoreItemKey>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ListResponseStateStoreItemKey IPersistableModel<ListResponseStateStoreItemKey>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ListResponseStateStoreItemKey IPersistableModel<ListResponseStateStoreItemKey>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ListResponseStateStoreItemKey>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         void IJsonModel<ListResponseStateStoreItemKey>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,18 +73,18 @@ namespace Azure.AI.AgentServer.Core.Storage
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListResponseStateStoreItemKey>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ListResponseStateStoreItemKey>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ListResponseStateStoreItemKey)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("object"u8);
-            writer.WriteStringValue(Object);
+            writer.WriteStringValue(this.Object);
             writer.WritePropertyName("data"u8);
             writer.WriteStartArray();
             foreach (StateStoreItemKey item in Data)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<StateStoreItemKey>(item, options);
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(FirstId))
@@ -107,7 +107,7 @@ namespace Azure.AI.AgentServer.Core.Storage
             }
             writer.WritePropertyName("has_more"u8);
             writer.WriteBooleanValue(HasMore);
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -126,26 +126,26 @@ namespace Azure.AI.AgentServer.Core.Storage
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ListResponseStateStoreItemKey IJsonModel<ListResponseStateStoreItemKey>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ListResponseStateStoreItemKey IJsonModel<ListResponseStateStoreItemKey>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ListResponseStateStoreItemKey JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ListResponseStateStoreItemKey>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ListResponseStateStoreItemKey>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ListResponseStateStoreItemKey)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeListResponseStateStoreItemKey(document.RootElement, options);
+            return ListResponseStateStoreItemKey.DeserializeListResponseStateStoreItemKey(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ListResponseStateStoreItemKey DeserializeListResponseStateStoreItemKey(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -174,7 +174,7 @@ namespace Azure.AI.AgentServer.Core.Storage
                 }
                 if (prop.NameEquals("first_id"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         firstId = null;
                         continue;
@@ -184,7 +184,7 @@ namespace Azure.AI.AgentServer.Core.Storage
                 }
                 if (prop.NameEquals("last_id"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         lastId = null;
                         continue;
@@ -197,14 +197,14 @@ namespace Azure.AI.AgentServer.Core.Storage
                     hasMore = prop.Value.GetBoolean();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new ListResponseStateStoreItemKey(
                 @object,
-                data ?? new ChangeTrackingList<StateStoreItemKey>(),
+                (data ?? new ChangeTrackingList<StateStoreItemKey>()),
                 firstId,
                 lastId,
                 hasMore,

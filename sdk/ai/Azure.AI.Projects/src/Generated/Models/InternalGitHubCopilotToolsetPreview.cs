@@ -9,7 +9,7 @@ using OpenAI.Responses;
 
 namespace Azure.AI.Projects
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class InternalGitHubCopilotToolsetPreview : ResponseTool
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

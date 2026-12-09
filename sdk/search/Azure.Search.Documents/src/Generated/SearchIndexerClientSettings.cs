@@ -14,7 +14,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Search.Documents.Indexes
 {
     /// <summary> Represents the settings used to configure a <see cref="SearchIndexerClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class SearchIndexerClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>
@@ -29,12 +29,12 @@ namespace Azure.Search.Documents.Indexes
         {
             if (Uri.TryCreate(section["Endpoint"], UriKind.Absolute, out Uri endpoint))
             {
-                Endpoint = endpoint;
+                this.Endpoint = endpoint;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new SearchClientOptions(optionsSection);
+                this.Options = new SearchClientOptions(optionsSection);
             }
         }
     }

@@ -15,7 +15,7 @@ namespace Streaming.Sse
     {
         public SseClientOptions() => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal SseClientOptions(IConfigurationSection section) : base(section, null) => throw null;
     }
 }

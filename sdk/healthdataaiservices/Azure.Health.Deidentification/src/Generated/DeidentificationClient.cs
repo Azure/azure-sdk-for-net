@@ -46,7 +46,7 @@ namespace Azure.Health.Deidentification
             options ??= new DeidentificationClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -69,7 +69,7 @@ namespace Azure.Health.Deidentification
 
         /// <summary> Initializes a new instance of DeidentificationClient from a <see cref="DeidentificationClientSettings"/>. </summary>
         /// <param name="settings"> The settings for DeidentificationClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public DeidentificationClient(DeidentificationClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -102,7 +102,7 @@ namespace Azure.Health.Deidentification
             {
                 Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-                using HttpMessage message = CreateGetJobRequest(jobName, context);
+                using HttpMessage message = this.CreateGetJobRequest(jobName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -134,7 +134,7 @@ namespace Azure.Health.Deidentification
             {
                 Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-                using HttpMessage message = CreateGetJobRequest(jobName, context);
+                using HttpMessage message = this.CreateGetJobRequest(jobName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -154,8 +154,8 @@ namespace Azure.Health.Deidentification
         {
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-            Response result = GetJob(jobName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeidentificationJob)result, result);
+            Response result = this.GetJob(jobName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DeidentificationJob)result), result);
         }
 
         /// <summary> Resource read operation template. </summary>
@@ -168,8 +168,8 @@ namespace Azure.Health.Deidentification
         {
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-            Response result = await GetJobAsync(jobName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeidentificationJob)result, result);
+            Response result = await this.GetJobAsync(jobName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DeidentificationJob)result), result);
         }
 
         /// <summary> Long-running resource create or replace operation template. </summary>
@@ -189,7 +189,7 @@ namespace Azure.Health.Deidentification
                 Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDeidentifyDocumentsRequest(jobName, content, context);
+                using HttpMessage message = this.CreateDeidentifyDocumentsRequest(jobName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "DeidentificationClient.DeidentifyDocuments", OperationFinalStateVia.OriginalUri, context, waitUntil);
             }
             catch (Exception e)
@@ -216,7 +216,7 @@ namespace Azure.Health.Deidentification
                 Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDeidentifyDocumentsRequest(jobName, content, context);
+                using HttpMessage message = this.CreateDeidentifyDocumentsRequest(jobName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "DeidentificationClient.DeidentifyDocuments", OperationFinalStateVia.OriginalUri, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -238,8 +238,8 @@ namespace Azure.Health.Deidentification
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            Operation<BinaryData> result = DeidentifyDocuments(waitUntil, jobName, resource, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (DeidentificationJob)response, ClientDiagnostics, "DeidentificationClient.DeidentifyDocuments");
+            Operation<BinaryData> result = this.DeidentifyDocuments(waitUntil, jobName, resource, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => ((DeidentificationJob)response), ClientDiagnostics, "DeidentificationClient.DeidentifyDocuments");
         }
 
         /// <summary> Long-running resource create or replace operation template. </summary>
@@ -254,8 +254,8 @@ namespace Azure.Health.Deidentification
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            Operation<BinaryData> result = await DeidentifyDocumentsAsync(waitUntil, jobName, resource, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (DeidentificationJob)response, ClientDiagnostics, "DeidentificationClient.DeidentifyDocuments");
+            Operation<BinaryData> result = await this.DeidentifyDocumentsAsync(waitUntil, jobName, resource, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => ((DeidentificationJob)response), ClientDiagnostics, "DeidentificationClient.DeidentifyDocuments");
         }
 
         /// <summary>
@@ -422,7 +422,7 @@ namespace Azure.Health.Deidentification
             {
                 Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-                using HttpMessage message = CreateCancelJobRequest(jobName, context);
+                using HttpMessage message = this.CreateCancelJobRequest(jobName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -456,7 +456,7 @@ namespace Azure.Health.Deidentification
             {
                 Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-                using HttpMessage message = CreateCancelJobRequest(jobName, context);
+                using HttpMessage message = this.CreateCancelJobRequest(jobName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -480,8 +480,8 @@ namespace Azure.Health.Deidentification
         {
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-            Response result = CancelJob(jobName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeidentificationJob)result, result);
+            Response result = this.CancelJob(jobName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DeidentificationJob)result), result);
         }
 
         /// <summary>
@@ -498,8 +498,8 @@ namespace Azure.Health.Deidentification
         {
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-            Response result = await CancelJobAsync(jobName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeidentificationJob)result, result);
+            Response result = await this.CancelJobAsync(jobName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DeidentificationJob)result), result);
         }
 
         /// <summary>
@@ -524,7 +524,7 @@ namespace Azure.Health.Deidentification
             {
                 Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-                using HttpMessage message = CreateDeleteJobRequest(jobName, context);
+                using HttpMessage message = this.CreateDeleteJobRequest(jobName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -556,7 +556,7 @@ namespace Azure.Health.Deidentification
             {
                 Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-                using HttpMessage message = CreateDeleteJobRequest(jobName, context);
+                using HttpMessage message = this.CreateDeleteJobRequest(jobName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -576,7 +576,7 @@ namespace Azure.Health.Deidentification
         {
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-            return DeleteJob(jobName, cancellationToken.ToRequestContext());
+            return this.DeleteJob(jobName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Removes the record of the job from the service. Does not delete any documents. </summary>
@@ -589,7 +589,7 @@ namespace Azure.Health.Deidentification
         {
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
-            return await DeleteJobAsync(jobName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteJobAsync(jobName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -613,7 +613,7 @@ namespace Azure.Health.Deidentification
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDeidentifyTextRequest(content, context);
+                using HttpMessage message = this.CreateDeidentifyTextRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -644,7 +644,7 @@ namespace Azure.Health.Deidentification
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDeidentifyTextRequest(content, context);
+                using HttpMessage message = this.CreateDeidentifyTextRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -663,8 +663,8 @@ namespace Azure.Health.Deidentification
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            Response result = DeidentifyText(content, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeidentificationResult)result, result);
+            Response result = this.DeidentifyText(content, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DeidentificationResult)result), result);
         }
 
         /// <summary> A remote procedure call (RPC) operation. </summary>
@@ -676,8 +676,8 @@ namespace Azure.Health.Deidentification
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            Response result = await DeidentifyTextAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeidentificationResult)result, result);
+            Response result = await this.DeidentifyTextAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DeidentificationResult)result), result);
         }
     }
 }

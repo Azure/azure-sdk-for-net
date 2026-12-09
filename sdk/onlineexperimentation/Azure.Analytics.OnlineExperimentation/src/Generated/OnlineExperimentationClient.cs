@@ -46,7 +46,7 @@ namespace Azure.Analytics.OnlineExperimentation
             options ??= new OnlineExperimentationClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -69,7 +69,7 @@ namespace Azure.Analytics.OnlineExperimentation
 
         /// <summary> Initializes a new instance of OnlineExperimentationClient from a <see cref="OnlineExperimentationClientSettings"/>. </summary>
         /// <param name="settings"> The settings for OnlineExperimentationClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public OnlineExperimentationClient(OnlineExperimentationClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -103,7 +103,7 @@ namespace Azure.Analytics.OnlineExperimentation
             {
                 Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
 
-                using HttpMessage message = CreateGetMetricRequest(experimentMetricId, requestConditions, context);
+                using HttpMessage message = this.CreateGetMetricRequest(experimentMetricId, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -136,7 +136,7 @@ namespace Azure.Analytics.OnlineExperimentation
             {
                 Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
 
-                using HttpMessage message = CreateGetMetricRequest(experimentMetricId, requestConditions, context);
+                using HttpMessage message = this.CreateGetMetricRequest(experimentMetricId, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -157,8 +157,8 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
 
-            Response result = GetMetric(experimentMetricId, requestConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((ExperimentMetric)result, result);
+            Response result = this.GetMetric(experimentMetricId, requestConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ExperimentMetric)result), result);
         }
 
         /// <summary> Fetches an experiment metric by ID. </summary>
@@ -172,8 +172,8 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
 
-            Response result = await GetMetricAsync(experimentMetricId, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ExperimentMetric)result, result);
+            Response result = await this.GetMetricAsync(experimentMetricId, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ExperimentMetric)result), result);
         }
 
         /// <summary>
@@ -201,7 +201,7 @@ namespace Azure.Analytics.OnlineExperimentation
                 Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateMetricRequest(experimentMetricId, content, requestConditions, context);
+                using HttpMessage message = this.CreateCreateOrUpdateMetricRequest(experimentMetricId, content, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -236,7 +236,7 @@ namespace Azure.Analytics.OnlineExperimentation
                 Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateMetricRequest(experimentMetricId, content, requestConditions, context);
+                using HttpMessage message = this.CreateCreateOrUpdateMetricRequest(experimentMetricId, content, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -267,7 +267,7 @@ namespace Azure.Analytics.OnlineExperimentation
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateValidateMetricRequest(content, context);
+                using HttpMessage message = this.CreateValidateMetricRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -298,7 +298,7 @@ namespace Azure.Analytics.OnlineExperimentation
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateValidateMetricRequest(content, context);
+                using HttpMessage message = this.CreateValidateMetricRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -317,8 +317,8 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ValidateMetric(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ExperimentMetricValidationResult)result, result);
+            Response result = this.ValidateMetric(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ExperimentMetricValidationResult)result), result);
         }
 
         /// <summary> Validates an experiment metric definition. </summary>
@@ -330,8 +330,8 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ValidateMetricAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ExperimentMetricValidationResult)result, result);
+            Response result = await this.ValidateMetricAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ExperimentMetricValidationResult)result), result);
         }
 
         /// <summary>
@@ -357,7 +357,7 @@ namespace Azure.Analytics.OnlineExperimentation
             {
                 Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
 
-                using HttpMessage message = CreateDeleteMetricRequest(experimentMetricId, requestConditions, context);
+                using HttpMessage message = this.CreateDeleteMetricRequest(experimentMetricId, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -390,7 +390,7 @@ namespace Azure.Analytics.OnlineExperimentation
             {
                 Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
 
-                using HttpMessage message = CreateDeleteMetricRequest(experimentMetricId, requestConditions, context);
+                using HttpMessage message = this.CreateDeleteMetricRequest(experimentMetricId, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -411,7 +411,7 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
 
-            return DeleteMetric(experimentMetricId, requestConditions, cancellationToken.ToRequestContext());
+            return this.DeleteMetric(experimentMetricId, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes an experiment metric. </summary>
@@ -425,7 +425,7 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
 
-            return await DeleteMetricAsync(experimentMetricId, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteMetricAsync(experimentMetricId, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>

@@ -26,8 +26,8 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization.IndividuallyClie
 
         public IndividuallyNestedWithMixedClient(Uri endpoint, string name, SpecsAzureTcgcClientInitIndividuallyClientOptions options) : this(null, endpoint, name, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public IndividuallyNestedWithMixedClient(IndividuallyNestedWithMixedClientSettings settings) : this(null, settings?.Endpoint, settings?.Name, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public IndividuallyNestedWithMixedClient(IndividuallyNestedWithMixedClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Name, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

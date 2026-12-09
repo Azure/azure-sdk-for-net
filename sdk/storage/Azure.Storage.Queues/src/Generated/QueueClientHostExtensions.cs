@@ -14,7 +14,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Azure.Storage.Queues
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     internal static partial class QueueClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="QueueClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

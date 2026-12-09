@@ -25,13 +25,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CustomEntity PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomEntity>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomEntity>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCustomEntity(document.RootElement, options);
+                        return CustomEntity.DeserializeCustomEntity(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(CustomEntity)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomEntity>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomEntity>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CustomEntity>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CustomEntity>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CustomEntity IPersistableModel<CustomEntity>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        CustomEntity IPersistableModel<CustomEntity>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CustomEntity>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<CustomEntity>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,8 +74,8 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomEntity>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomEntity>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CustomEntity)} does not support writing '{format}' format.");
             }
@@ -83,7 +83,7 @@ namespace Azure.Search.Documents.Indexes.Models
             writer.WriteStringValue(Name);
             if (Optional.IsDefined(Description, _descriptionIsDefined))
             {
-                if (Description != null)
+                if ((Description != null))
                 {
                     writer.WritePropertyName("description"u8);
                     writer.WriteStringValue(Description);
@@ -95,7 +95,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(Type, _typeIsDefined))
             {
-                if (Type != null)
+                if ((Type != null))
                 {
                     writer.WritePropertyName("type"u8);
                     writer.WriteStringValue(Type);
@@ -107,7 +107,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(Subtype, _subtypeIsDefined))
             {
-                if (Subtype != null)
+                if ((Subtype != null))
                 {
                     writer.WritePropertyName("subtype"u8);
                     writer.WriteStringValue(Subtype);
@@ -119,7 +119,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(Id, _idIsDefined))
             {
-                if (Id != null)
+                if ((Id != null))
                 {
                     writer.WritePropertyName("id"u8);
                     writer.WriteStringValue(Id);
@@ -131,7 +131,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(CaseSensitive, _caseSensitiveIsDefined))
             {
-                if (CaseSensitive != null)
+                if ((CaseSensitive != null))
                 {
                     writer.WritePropertyName("caseSensitive"u8);
                     writer.WriteBooleanValue(CaseSensitive.Value);
@@ -143,7 +143,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(AccentSensitive, _accentSensitiveIsDefined))
             {
-                if (AccentSensitive != null)
+                if ((AccentSensitive != null))
                 {
                     writer.WritePropertyName("accentSensitive"u8);
                     writer.WriteBooleanValue(AccentSensitive.Value);
@@ -155,7 +155,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(FuzzyEditDistance, _fuzzyEditDistanceIsDefined))
             {
-                if (FuzzyEditDistance != null)
+                if ((FuzzyEditDistance != null))
                 {
                     writer.WritePropertyName("fuzzyEditDistance"u8);
                     writer.WriteNumberValue(FuzzyEditDistance.Value);
@@ -167,7 +167,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(DefaultCaseSensitive, _defaultCaseSensitiveIsDefined))
             {
-                if (DefaultCaseSensitive != null)
+                if ((DefaultCaseSensitive != null))
                 {
                     writer.WritePropertyName("defaultCaseSensitive"u8);
                     writer.WriteBooleanValue(DefaultCaseSensitive.Value);
@@ -179,7 +179,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(DefaultAccentSensitive, _defaultAccentSensitiveIsDefined))
             {
-                if (DefaultAccentSensitive != null)
+                if ((DefaultAccentSensitive != null))
                 {
                     writer.WritePropertyName("defaultAccentSensitive"u8);
                     writer.WriteBooleanValue(DefaultAccentSensitive.Value);
@@ -191,7 +191,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(DefaultFuzzyEditDistance, _defaultFuzzyEditDistanceIsDefined))
             {
-                if (DefaultFuzzyEditDistance != null)
+                if ((DefaultFuzzyEditDistance != null))
                 {
                     writer.WritePropertyName("defaultFuzzyEditDistance"u8);
                     writer.WriteNumberValue(DefaultFuzzyEditDistance.Value);
@@ -203,13 +203,13 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsCollectionDefined(Aliases))
             {
-                if (Aliases != null)
+                if ((Aliases != null))
                 {
                     writer.WritePropertyName("aliases"u8);
                     writer.WriteStartArray();
                     foreach (CustomEntityAlias item in Aliases)
                     {
-                        writer.WriteObjectValue(item, options);
+                        writer.WriteObjectValue<CustomEntityAlias>(item, options);
                     }
                     writer.WriteEndArray();
                 }
@@ -218,7 +218,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     writer.WriteNull("aliases"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -237,26 +237,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CustomEntity IJsonModel<CustomEntity>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        CustomEntity IJsonModel<CustomEntity>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CustomEntity JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CustomEntity>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CustomEntity>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CustomEntity)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCustomEntity(document.RootElement, options);
+            return CustomEntity.DeserializeCustomEntity(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static CustomEntity DeserializeCustomEntity(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -293,7 +293,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("description"u8))
                 {
                     descriptionIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         description = null;
                         continue;
@@ -304,7 +304,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("type"u8))
                 {
                     typeIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         @type = null;
                         continue;
@@ -315,7 +315,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("subtype"u8))
                 {
                     subtypeIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         subtype = null;
                         continue;
@@ -326,7 +326,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("id"u8))
                 {
                     idIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         id = null;
                         continue;
@@ -337,7 +337,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("caseSensitive"u8))
                 {
                     caseSensitiveIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         caseSensitive = null;
                         continue;
@@ -348,7 +348,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("accentSensitive"u8))
                 {
                     accentSensitiveIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         accentSensitive = null;
                         continue;
@@ -359,7 +359,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("fuzzyEditDistance"u8))
                 {
                     fuzzyEditDistanceIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         fuzzyEditDistance = null;
                         continue;
@@ -370,7 +370,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("defaultCaseSensitive"u8))
                 {
                     defaultCaseSensitiveIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         defaultCaseSensitive = null;
                         continue;
@@ -381,7 +381,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("defaultAccentSensitive"u8))
                 {
                     defaultAccentSensitiveIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         defaultAccentSensitive = null;
                         continue;
@@ -392,7 +392,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("defaultFuzzyEditDistance"u8))
                 {
                     defaultFuzzyEditDistanceIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         defaultFuzzyEditDistance = null;
                         continue;
@@ -402,7 +402,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("aliases"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         aliases = null;
                         continue;
@@ -415,7 +415,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     aliases = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

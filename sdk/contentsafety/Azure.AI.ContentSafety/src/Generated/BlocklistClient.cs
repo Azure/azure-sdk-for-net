@@ -55,7 +55,7 @@ namespace Azure.AI.ContentSafety
             options ??= new ContentSafetyClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -87,8 +87,8 @@ namespace Azure.AI.ContentSafety
 
         /// <summary> Initializes a new instance of BlocklistClient from a <see cref="BlocklistClientSettings"/>. </summary>
         /// <param name="settings"> The settings for BlocklistClient. </param>
-        [Experimental("SCME0002")]
-        public BlocklistClient(BlocklistClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public BlocklistClient(BlocklistClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? ((HttpPipelinePolicy)new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader)) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -122,7 +122,7 @@ namespace Azure.AI.ContentSafety
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddOrUpdateBlocklistItemsRequest(name, content, context);
+                using HttpMessage message = this.CreateAddOrUpdateBlocklistItemsRequest(name, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -156,7 +156,7 @@ namespace Azure.AI.ContentSafety
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAddOrUpdateBlocklistItemsRequest(name, content, context);
+                using HttpMessage message = this.CreateAddOrUpdateBlocklistItemsRequest(name, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -178,8 +178,8 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = AddOrUpdateBlocklistItems(name, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((AddOrUpdateTextBlocklistItemsResult)result, result);
+            Response result = this.AddOrUpdateBlocklistItems(name, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AddOrUpdateTextBlocklistItemsResult)result), result);
         }
 
         /// <summary> Add or update blocklistItems to a text blocklist. You can add or update at most 100 blocklistItems in one request. </summary>
@@ -194,8 +194,8 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await AddOrUpdateBlocklistItemsAsync(name, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AddOrUpdateTextBlocklistItemsResult)result, result);
+            Response result = await this.AddOrUpdateBlocklistItemsAsync(name, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AddOrUpdateTextBlocklistItemsResult)result), result);
         }
 
         /// <summary>
@@ -222,7 +222,7 @@ namespace Azure.AI.ContentSafety
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateTextBlocklistRequest(name, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateTextBlocklistRequest(name, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -256,7 +256,7 @@ namespace Azure.AI.ContentSafety
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateTextBlocklistRequest(name, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateTextBlocklistRequest(name, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -288,7 +288,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateDeleteTextBlocklistRequest(name, context);
+                using HttpMessage message = this.CreateDeleteTextBlocklistRequest(name, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -320,7 +320,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateDeleteTextBlocklistRequest(name, context);
+                using HttpMessage message = this.CreateDeleteTextBlocklistRequest(name, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -340,7 +340,7 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return DeleteTextBlocklist(name, cancellationToken.ToRequestContext());
+            return this.DeleteTextBlocklist(name, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a text blocklist. </summary>
@@ -353,7 +353,7 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return await DeleteTextBlocklistAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteTextBlocklistAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -378,7 +378,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetTextBlocklistRequest(name, context);
+                using HttpMessage message = this.CreateGetTextBlocklistRequest(name, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -410,7 +410,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetTextBlocklistRequest(name, context);
+                using HttpMessage message = this.CreateGetTextBlocklistRequest(name, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -430,8 +430,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = GetTextBlocklist(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((TextBlocklist)result, result);
+            Response result = this.GetTextBlocklist(name, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TextBlocklist)result), result);
         }
 
         /// <summary> Returns text blocklist details. </summary>
@@ -444,8 +444,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = await GetTextBlocklistAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TextBlocklist)result, result);
+            Response result = await this.GetTextBlocklistAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TextBlocklist)result), result);
         }
 
         /// <summary>
@@ -472,7 +472,7 @@ namespace Azure.AI.ContentSafety
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(blocklistItemId, nameof(blocklistItemId));
 
-                using HttpMessage message = CreateGetTextBlocklistItemRequest(name, blocklistItemId, context);
+                using HttpMessage message = this.CreateGetTextBlocklistItemRequest(name, blocklistItemId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -506,7 +506,7 @@ namespace Azure.AI.ContentSafety
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNullOrEmpty(blocklistItemId, nameof(blocklistItemId));
 
-                using HttpMessage message = CreateGetTextBlocklistItemRequest(name, blocklistItemId, context);
+                using HttpMessage message = this.CreateGetTextBlocklistItemRequest(name, blocklistItemId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -528,8 +528,8 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(blocklistItemId, nameof(blocklistItemId));
 
-            Response result = GetTextBlocklistItem(name, blocklistItemId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TextBlocklistItem)result, result);
+            Response result = this.GetTextBlocklistItem(name, blocklistItemId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TextBlocklistItem)result), result);
         }
 
         /// <summary> Get blocklistItem by blocklistName and blocklistItemId from a text blocklist. </summary>
@@ -544,8 +544,8 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNullOrEmpty(blocklistItemId, nameof(blocklistItemId));
 
-            Response result = await GetTextBlocklistItemAsync(name, blocklistItemId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TextBlocklistItem)result, result);
+            Response result = await this.GetTextBlocklistItemAsync(name, blocklistItemId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TextBlocklistItem)result), result);
         }
 
         /// <summary>
@@ -728,7 +728,7 @@ namespace Azure.AI.ContentSafety
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRemoveBlocklistItemsRequest(name, content, context);
+                using HttpMessage message = this.CreateRemoveBlocklistItemsRequest(name, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -762,7 +762,7 @@ namespace Azure.AI.ContentSafety
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRemoveBlocklistItemsRequest(name, content, context);
+                using HttpMessage message = this.CreateRemoveBlocklistItemsRequest(name, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -784,7 +784,7 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(options, nameof(options));
 
-            return RemoveBlocklistItems(name, options, cancellationToken.ToRequestContext());
+            return this.RemoveBlocklistItems(name, options, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Remove blocklistItems from a text blocklist. You can remove at most 100 BlocklistItems in one request. </summary>
@@ -799,7 +799,7 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(options, nameof(options));
 
-            return await RemoveBlocklistItemsAsync(name, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RemoveBlocklistItemsAsync(name, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

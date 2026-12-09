@@ -23,15 +23,15 @@ namespace Azure.Analytics.PlanetaryComputer
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/sas/sign", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (href != null)
+            if ((href != null))
             {
                 uri.AppendQuery("href", TypeFormatters.ConvertToString(href), true);
             }
-            if (durationInMinutes != null)
+            if ((durationInMinutes != null))
             {
                 uri.AppendQuery("duration", TypeFormatters.ConvertToString(durationInMinutes), true);
             }
@@ -49,11 +49,11 @@ namespace Azure.Analytics.PlanetaryComputer
             uri.Reset(_endpoint);
             uri.AppendPath("/sas/token/", false);
             uri.AppendPath(collectionId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (durationInMinutes != null)
+            if ((durationInMinutes != null))
             {
                 uri.AppendQuery("duration", TypeFormatters.ConvertToString(durationInMinutes), true);
             }
@@ -70,11 +70,11 @@ namespace Azure.Analytics.PlanetaryComputer
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/sas/token/revoke", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (durationInMinutes != null)
+            if ((durationInMinutes != null))
             {
                 uri.AppendQuery("duration", TypeFormatters.ConvertToString(durationInMinutes), true);
             }

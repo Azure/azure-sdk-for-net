@@ -100,18 +100,18 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary> Converts a string to a <see cref="TileMatrixSetId"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TileMatrixSetId?(string value) => value == null ? (TileMatrixSetId?)null : new TileMatrixSetId(value);
+        public static implicit operator TileMatrixSetId?(string value) => (value == null) ? ((TileMatrixSetId?)null) : new TileMatrixSetId(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TileMatrixSetId other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TileMatrixSetId other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TileMatrixSetId other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

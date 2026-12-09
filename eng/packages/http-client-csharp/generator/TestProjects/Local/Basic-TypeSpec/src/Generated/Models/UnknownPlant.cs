@@ -17,7 +17,7 @@ namespace BasicTypeSpec
         /// <param name="id"> The unique identifier of the plant. </param>
         /// <param name="height"> The height of the plant in centimeters. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownPlant(string species, string id, int height, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(species ?? "unknown", id, height, additionalBinaryDataProperties)
+        internal UnknownPlant(string species, string id, int height, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((species ?? "unknown"), id, height, additionalBinaryDataProperties)
         {
         }
     }

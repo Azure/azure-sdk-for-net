@@ -58,18 +58,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationCandidateStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationCandidateStatus?(string value) => value == null ? (AgentOptimizationCandidateStatus?)null : new AgentOptimizationCandidateStatus(value);
+        public static implicit operator AgentOptimizationCandidateStatus?(string value) => (value == null) ? ((AgentOptimizationCandidateStatus?)null) : new AgentOptimizationCandidateStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AgentOptimizationCandidateStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AgentOptimizationCandidateStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AgentOptimizationCandidateStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -15,7 +15,7 @@ namespace Parameters.BodyRoot
     {
         public BodyRootClientOptions() => throw null;
 
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal BodyRootClientOptions(IConfigurationSection section) : base(section, null) => throw null;
     }
 }

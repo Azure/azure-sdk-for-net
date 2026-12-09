@@ -9,7 +9,7 @@ using OpenAI.Responses;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> A SharePoint grounding tool call. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class SharePointGroundingToolCall : ResponseItem
     {
         /// <summary> Initializes a new instance of <see cref="SharePointGroundingToolCall"/>. </summary>

@@ -19,13 +19,13 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TextAuthoringExportedProjectAsset PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedCustomHealthcareProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedCustomHealthcareProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeExportedCustomHealthcareProjectAsset(document.RootElement, options);
+                        return ExportedCustomHealthcareProjectAsset.DeserializeExportedCustomHealthcareProjectAsset(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ExportedCustomHealthcareProjectAsset)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedCustomHealthcareProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedCustomHealthcareProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.AI.Language.Text.Authoring
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ExportedCustomHealthcareProjectAsset>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ExportedCustomHealthcareProjectAsset>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExportedCustomHealthcareProjectAsset IPersistableModel<ExportedCustomHealthcareProjectAsset>.Create(BinaryData data, ModelReaderWriterOptions options) => (ExportedCustomHealthcareProjectAsset)PersistableModelCreateCore(data, options);
+        ExportedCustomHealthcareProjectAsset IPersistableModel<ExportedCustomHealthcareProjectAsset>.Create(BinaryData data, ModelReaderWriterOptions options) => ((ExportedCustomHealthcareProjectAsset)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ExportedCustomHealthcareProjectAsset>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.Language.Text.Authoring
         void IJsonModel<ExportedCustomHealthcareProjectAsset>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedCustomHealthcareProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedCustomHealthcareProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ExportedCustomHealthcareProjectAsset)} does not support writing '{format}' format.");
             }
@@ -80,7 +80,7 @@ namespace Azure.AI.Language.Text.Authoring
                 writer.WriteStartArray();
                 foreach (TextAuthoringExportedCompositeEntity item in Entities)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<TextAuthoringExportedCompositeEntity>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -90,7 +90,7 @@ namespace Azure.AI.Language.Text.Authoring
                 writer.WriteStartArray();
                 foreach (ExportedCustomHealthcareDocument item in Documents)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ExportedCustomHealthcareDocument>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -98,26 +98,26 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ExportedCustomHealthcareProjectAsset IJsonModel<ExportedCustomHealthcareProjectAsset>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ExportedCustomHealthcareProjectAsset)JsonModelCreateCore(ref reader, options);
+        ExportedCustomHealthcareProjectAsset IJsonModel<ExportedCustomHealthcareProjectAsset>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((ExportedCustomHealthcareProjectAsset)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TextAuthoringExportedProjectAsset JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ExportedCustomHealthcareProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ExportedCustomHealthcareProjectAsset>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ExportedCustomHealthcareProjectAsset)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeExportedCustomHealthcareProjectAsset(document.RootElement, options);
+            return ExportedCustomHealthcareProjectAsset.DeserializeExportedCustomHealthcareProjectAsset(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ExportedCustomHealthcareProjectAsset DeserializeExportedCustomHealthcareProjectAsset(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -134,7 +134,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("entities"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -148,7 +148,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("documents"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -160,12 +160,12 @@ namespace Azure.AI.Language.Text.Authoring
                     documents = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExportedCustomHealthcareProjectAsset(projectKind, additionalBinaryDataProperties, entities ?? new ChangeTrackingList<TextAuthoringExportedCompositeEntity>(), documents ?? new ChangeTrackingList<ExportedCustomHealthcareDocument>());
+            return new ExportedCustomHealthcareProjectAsset(projectKind, additionalBinaryDataProperties, (entities ?? new ChangeTrackingList<TextAuthoringExportedCompositeEntity>()), (documents ?? new ChangeTrackingList<ExportedCustomHealthcareDocument>()));
         }
     }
 }

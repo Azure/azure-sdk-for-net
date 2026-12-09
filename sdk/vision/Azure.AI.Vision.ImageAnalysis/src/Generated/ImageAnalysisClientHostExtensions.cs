@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.Vision.ImageAnalysis
 {
     /// <summary> Extension methods to add <see cref="ImageAnalysisClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ImageAnalysisClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="ImageAnalysisClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

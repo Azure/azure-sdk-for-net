@@ -8,7 +8,7 @@ using OpenAI.Responses;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> The AgentWorkflowPreviewActionResponseItem. </summary>
-    [Experimental("AAIP002")]
+    [ExperimentalAttribute("AAIP002")]
     public partial class AgentWorkflowPreviewActionResponseItem : ResponseItem
     {
         /// <summary> The kind of CSDL action (e.g., 'SetVariable', 'InvokeAzureAgent'). </summary>

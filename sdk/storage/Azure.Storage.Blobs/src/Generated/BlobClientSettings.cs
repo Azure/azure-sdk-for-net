@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Storage.Blobs
 {
     /// <summary> Represents the settings used to configure a <see cref="BlobClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class BlobClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Url. </summary>
@@ -28,27 +28,27 @@ namespace Azure.Storage.Blobs
         {
             if (Uri.TryCreate(section["Url"], UriKind.Absolute, out Uri url))
             {
-                Url = url;
+                this.Url = url;
             }
             string connectionString = section["ConnectionString"];
             if (!string.IsNullOrEmpty(connectionString))
             {
-                ConnectionString = connectionString;
+                this.ConnectionString = connectionString;
             }
             string blobContainerName = section["BlobContainerName"];
             if (!string.IsNullOrEmpty(blobContainerName))
             {
-                BlobContainerName = blobContainerName;
+                this.BlobContainerName = blobContainerName;
             }
             string blobName = section["BlobName"];
             if (!string.IsNullOrEmpty(blobName))
             {
-                BlobName = blobName;
+                this.BlobName = blobName;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new BlobClientOptions(optionsSection);
+                this.Options = new BlobClientOptions(optionsSection);
             }
         }
     }

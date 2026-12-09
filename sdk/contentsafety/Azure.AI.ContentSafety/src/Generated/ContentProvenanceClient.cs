@@ -55,7 +55,7 @@ namespace Azure.AI.ContentSafety
             options ??= new ContentSafetyClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -87,8 +87,8 @@ namespace Azure.AI.ContentSafety
 
         /// <summary> Initializes a new instance of ContentProvenanceClient from a <see cref="ContentProvenanceClientSettings"/>. </summary>
         /// <param name="settings"> The settings for ContentProvenanceClient. </param>
-        [Experimental("SCME0002")]
-        public ContentProvenanceClient(ContentProvenanceClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public ContentProvenanceClient(ContentProvenanceClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? ((HttpPipelinePolicy)new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader)) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -112,7 +112,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectRequest(content, context);
+                using HttpMessage message = this.CreateDetectRequest(content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ContentProvenanceClient.Detect", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -136,7 +136,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectRequest(content, context);
+                using HttpMessage message = this.CreateDetectRequest(content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ContentProvenanceClient.Detect", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -155,7 +155,7 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Operation<BinaryData> result = Detect(waitUntil, options, cancellationToken.ToRequestContext());
+            Operation<BinaryData> result = this.Detect(waitUntil, options, cancellationToken.ToRequestContext());
             return ProtocolOperationHelpers.Convert(result, response => DetectProvenanceResult.FromLroResponse(response), ClientDiagnostics, "ContentProvenanceClient.Detect");
         }
 
@@ -168,7 +168,7 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Operation<BinaryData> result = await DetectAsync(waitUntil, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Operation<BinaryData> result = await this.DetectAsync(waitUntil, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return ProtocolOperationHelpers.Convert(result, response => DetectProvenanceResult.FromLroResponse(response), ClientDiagnostics, "ContentProvenanceClient.Detect");
         }
 
@@ -194,7 +194,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationStatusRequest(operationId, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -226,7 +226,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationStatusRequest(operationId, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -246,8 +246,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = GetOperationStatus(operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ProvenanceDetectOperation)result, result);
+            Response result = this.GetOperationStatus(operationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ProvenanceDetectOperation)result), result);
         }
 
         /// <summary> Gets the status, result, or error of an asynchronous Content Provenance Detection operation. </summary>
@@ -260,8 +260,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = await GetOperationStatusAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ProvenanceDetectOperation)result, result);
+            Response result = await this.GetOperationStatusAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ProvenanceDetectOperation)result), result);
         }
     }
 }

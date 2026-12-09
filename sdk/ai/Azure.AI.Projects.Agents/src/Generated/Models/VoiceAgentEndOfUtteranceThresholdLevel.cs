@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The sensitivity threshold for semantic end-of-utterance detection. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct VoiceAgentEndOfUtteranceThresholdLevel : IEquatable<VoiceAgentEndOfUtteranceThresholdLevel>
     {
         private readonly string _value;
@@ -60,18 +60,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentEndOfUtteranceThresholdLevel"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentEndOfUtteranceThresholdLevel?(string value) => value == null ? (VoiceAgentEndOfUtteranceThresholdLevel?)null : new VoiceAgentEndOfUtteranceThresholdLevel(value);
+        public static implicit operator VoiceAgentEndOfUtteranceThresholdLevel?(string value) => (value == null) ? ((VoiceAgentEndOfUtteranceThresholdLevel?)null) : new VoiceAgentEndOfUtteranceThresholdLevel(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VoiceAgentEndOfUtteranceThresholdLevel other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VoiceAgentEndOfUtteranceThresholdLevel other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VoiceAgentEndOfUtteranceThresholdLevel other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

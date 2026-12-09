@@ -16,7 +16,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="interpolation"> A value indicating how boosting will be interpolated across document scores; defaults to "Linear". </param>
         /// <param name="type"> Type of ScoringFunction. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownScoringFunction(ScoringFunctionInterpolation? interpolation, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(interpolation, @type ?? "unknown", additionalBinaryDataProperties)
+        internal UnknownScoringFunction(ScoringFunctionInterpolation? interpolation, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(interpolation, (@type ?? "unknown"), additionalBinaryDataProperties)
         {
         }
     }

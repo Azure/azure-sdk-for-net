@@ -617,18 +617,18 @@ namespace Azure.Storage.Blobs.Models
 
         /// <summary> Converts a string to a <see cref="BlobErrorCode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BlobErrorCode?(string value) => value == null ? (BlobErrorCode?)null : new BlobErrorCode(value);
+        public static implicit operator BlobErrorCode?(string value) => (value == null) ? ((BlobErrorCode?)null) : new BlobErrorCode(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is BlobErrorCode other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is BlobErrorCode other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(BlobErrorCode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

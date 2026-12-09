@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Union.Discriminated.Extends._CustomDiscriminator
 {
-    [PersistableModelProxy(typeof(UnknownCustomPet))]
+    [PersistableModelProxyAttribute(typeof(UnknownCustomPet))]
     public abstract partial class CustomPet : IJsonModel<CustomPet>
     {
         internal CustomPet() => throw null;

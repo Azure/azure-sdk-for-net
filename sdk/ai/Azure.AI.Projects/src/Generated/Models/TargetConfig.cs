@@ -12,7 +12,7 @@ namespace Azure.AI.Projects.Evaluation
     /// Abstract class for target configuration.
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureOpenAIModelConfiguration"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class TargetConfig
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

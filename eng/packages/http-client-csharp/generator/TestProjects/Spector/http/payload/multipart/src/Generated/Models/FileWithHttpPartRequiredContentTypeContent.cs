@@ -14,16 +14,16 @@ namespace Payload.MultiPart
 {
     public partial class FileWithHttpPartRequiredContentTypeContent
     {
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileWithHttpPartRequiredContentTypeContent(string profileImageFilename, string profileImageContentType, string profileImagePath) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileWithHttpPartRequiredContentTypeContent(string profileImageFilename, string profileImageContentType, Stream profileImage) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileWithHttpPartRequiredContentTypeContent(string profileImageFilename, string profileImageContentType, BinaryData profileImage) => throw null;
 
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent ProfileImage => throw null;
     }
 }

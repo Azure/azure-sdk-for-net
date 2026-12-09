@@ -54,18 +54,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="MisalignmentErrorType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MisalignmentErrorType?(string value) => value == null ? (MisalignmentErrorType?)null : new MisalignmentErrorType(value);
+        public static implicit operator MisalignmentErrorType?(string value) => (value == null) ? ((MisalignmentErrorType?)null) : new MisalignmentErrorType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is MisalignmentErrorType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is MisalignmentErrorType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(MisalignmentErrorType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

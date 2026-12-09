@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> The default enablement setting for Microsoft Copilot built-in tools. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MicrosoftCopilotToolsetDefaultConfig
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

@@ -67,18 +67,18 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Converts a string to a <see cref="GraphQueryDiagnosticPhase"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator GraphQueryDiagnosticPhase?(string value) => value == null ? (GraphQueryDiagnosticPhase?)null : new GraphQueryDiagnosticPhase(value);
+        public static implicit operator GraphQueryDiagnosticPhase?(string value) => (value == null) ? ((GraphQueryDiagnosticPhase?)null) : new GraphQueryDiagnosticPhase(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is GraphQueryDiagnosticPhase other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is GraphQueryDiagnosticPhase other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(GraphQueryDiagnosticPhase other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

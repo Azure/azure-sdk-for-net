@@ -13,7 +13,7 @@ namespace Azure.AI.Projects
         /// <param name="type"> The type of the deployment. </param>
         /// <param name="name"> Name of the deployment. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownAIProjectDeployment(AIProjectDeploymentType @type, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", name, additionalBinaryDataProperties)
+        internal UnknownAIProjectDeployment(AIProjectDeploymentType @type, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type != default) ? @type : "unknown", name, additionalBinaryDataProperties)
         {
         }
     }

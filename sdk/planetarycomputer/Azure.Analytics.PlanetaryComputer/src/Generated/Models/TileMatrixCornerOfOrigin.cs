@@ -55,18 +55,18 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary> Converts a string to a <see cref="TileMatrixCornerOfOrigin"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TileMatrixCornerOfOrigin?(string value) => value == null ? (TileMatrixCornerOfOrigin?)null : new TileMatrixCornerOfOrigin(value);
+        public static implicit operator TileMatrixCornerOfOrigin?(string value) => (value == null) ? ((TileMatrixCornerOfOrigin?)null) : new TileMatrixCornerOfOrigin(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TileMatrixCornerOfOrigin other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is TileMatrixCornerOfOrigin other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(TileMatrixCornerOfOrigin other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Encode.Bytes
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class BytesClientHostExtensions
     {
         public static IClientBuilder AddBytesClient(this IHostApplicationBuilder host, string sectionName) => throw null;

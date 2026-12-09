@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.DocumentIntelligence
 {
     /// <summary> Extension methods to add <see cref="DocumentIntelligenceAdministrationClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class DocumentIntelligenceAdministrationClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="DocumentIntelligenceAdministrationClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

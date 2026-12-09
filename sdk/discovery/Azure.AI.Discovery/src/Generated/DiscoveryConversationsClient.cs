@@ -66,7 +66,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
 
-                using HttpMessage message = CreateGetRequest(conversationName, context);
+                using HttpMessage message = this.CreateGetRequest(conversationName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -98,7 +98,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
 
-                using HttpMessage message = CreateGetRequest(conversationName, context);
+                using HttpMessage message = this.CreateGetRequest(conversationName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -118,8 +118,8 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
 
-            Response result = Get(conversationName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryConversation)result, result);
+            Response result = this.Get(conversationName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DiscoveryConversation)result), result);
         }
 
         /// <summary> Fetch a Conversation by name. </summary>
@@ -132,8 +132,8 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
 
-            Response result = await GetAsync(conversationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryConversation)result, result);
+            Response result = await this.GetAsync(conversationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DiscoveryConversation)result), result);
         }
 
         /// <summary>
@@ -157,7 +157,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRequest(content, context);
+                using HttpMessage message = this.CreateCreateRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -188,7 +188,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateRequest(content, context);
+                using HttpMessage message = this.CreateCreateRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -211,8 +211,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             CreateContent spreadModel = new CreateContent(projectName, investigationName, displayName, default);
-            Response result = Create(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryConversation)result, result);
+            Response result = this.Create(spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DiscoveryConversation)result), result);
         }
 
         /// <summary> Creates a Conversation. </summary>
@@ -228,8 +228,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             CreateContent spreadModel = new CreateContent(projectName, investigationName, displayName, default);
-            Response result = await CreateAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryConversation)result, result);
+            Response result = await this.CreateAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DiscoveryConversation)result), result);
         }
 
         /// <summary>
@@ -256,7 +256,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStableUpdateRequest(conversationName, content, context);
+                using HttpMessage message = this.CreateStableUpdateRequest(conversationName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -290,7 +290,7 @@ namespace Azure.AI.Discovery
                 Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateStableUpdateRequest(conversationName, content, context);
+                using HttpMessage message = this.CreateStableUpdateRequest(conversationName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -322,7 +322,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
 
-                using HttpMessage message = CreateDeleteRequest(conversationName, context);
+                using HttpMessage message = this.CreateDeleteRequest(conversationName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -354,7 +354,7 @@ namespace Azure.AI.Discovery
             {
                 Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
 
-                using HttpMessage message = CreateDeleteRequest(conversationName, context);
+                using HttpMessage message = this.CreateDeleteRequest(conversationName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -374,7 +374,7 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
 
-            return Delete(conversationName, cancellationToken.ToRequestContext());
+            return this.Delete(conversationName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a Conversation. </summary>
@@ -387,7 +387,7 @@ namespace Azure.AI.Discovery
         {
             Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
 
-            return await DeleteAsync(conversationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(conversationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -413,7 +413,7 @@ namespace Azure.AI.Discovery
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAllRequest(investigationName, projectName, createdSince, top, skip, maxpagesize, context);
+                using HttpMessage message = this.CreateGetAllRequest(investigationName, projectName, createdSince, top, skip, maxpagesize, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -446,7 +446,7 @@ namespace Azure.AI.Discovery
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAllRequest(investigationName, projectName, createdSince, top, skip, maxpagesize, context);
+                using HttpMessage message = this.CreateGetAllRequest(investigationName, projectName, createdSince, top, skip, maxpagesize, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -467,8 +467,8 @@ namespace Azure.AI.Discovery
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<PagedConversation> GetAll(string investigationName = default, string projectName = default, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetAll(investigationName, projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext());
-            return Response.FromValue((PagedConversation)result, result);
+            Response result = this.GetAll(investigationName, projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PagedConversation)result), result);
         }
 
         /// <summary> List Conversation resources. </summary>
@@ -482,8 +482,8 @@ namespace Azure.AI.Discovery
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<PagedConversation>> GetAllAsync(string investigationName = default, string projectName = default, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetAllAsync(investigationName, projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PagedConversation)result, result);
+            Response result = await this.GetAllAsync(investigationName, projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PagedConversation)result), result);
         }
     }
 }

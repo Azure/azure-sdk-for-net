@@ -17,7 +17,7 @@ namespace Azure.Communication.Messages
         /// <param name="displayName"> Participant display name. </param>
         /// <param name="kind"> The type discriminator describing a participant type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownConversationParticipant(string id, string displayName, ParticipantKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, displayName, kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownConversationParticipant(string id, string displayName, ParticipantKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, displayName, (kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

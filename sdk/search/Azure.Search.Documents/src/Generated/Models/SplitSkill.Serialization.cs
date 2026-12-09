@@ -25,13 +25,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexerSkill PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SplitSkill>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SplitSkill>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSplitSkill(document.RootElement, options);
+                        return SplitSkill.DeserializeSplitSkill(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SplitSkill)} does not support reading '{options.Format}' format.");
@@ -41,7 +41,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SplitSkill>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SplitSkill>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -52,11 +52,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SplitSkill>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SplitSkill>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SplitSkill IPersistableModel<SplitSkill>.Create(BinaryData data, ModelReaderWriterOptions options) => (SplitSkill)PersistableModelCreateCore(data, options);
+        SplitSkill IPersistableModel<SplitSkill>.Create(BinaryData data, ModelReaderWriterOptions options) => ((SplitSkill)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SplitSkill>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,7 +66,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<SplitSkill>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -74,8 +74,8 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SplitSkill>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SplitSkill>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SplitSkill)} does not support writing '{format}' format.");
             }
@@ -92,7 +92,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaximumPageLength, _maximumPageLengthIsDefined))
             {
-                if (MaximumPageLength != null)
+                if ((MaximumPageLength != null))
                 {
                     writer.WritePropertyName("maximumPageLength"u8);
                     writer.WriteNumberValue(MaximumPageLength.Value);
@@ -104,7 +104,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(PageOverlapLength, _pageOverlapLengthIsDefined))
             {
-                if (PageOverlapLength != null)
+                if ((PageOverlapLength != null))
                 {
                     writer.WritePropertyName("pageOverlapLength"u8);
                     writer.WriteNumberValue(PageOverlapLength.Value);
@@ -116,7 +116,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(MaximumPagesToTake, _maximumPagesToTakeIsDefined))
             {
-                if (MaximumPagesToTake != null)
+                if ((MaximumPagesToTake != null))
                 {
                     writer.WritePropertyName("maximumPagesToTake"u8);
                     writer.WriteNumberValue(MaximumPagesToTake.Value);
@@ -128,7 +128,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(Unit, _unitIsDefined))
             {
-                if (Unit != null)
+                if ((Unit != null))
                 {
                     writer.WritePropertyName("unit"u8);
                     writer.WriteStringValue(Unit.Value.ToString());
@@ -140,10 +140,10 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(AzureOpenAITokenizerParameters, _azureOpenAITokenizerParametersIsDefined))
             {
-                if (AzureOpenAITokenizerParameters != null)
+                if ((AzureOpenAITokenizerParameters != null))
                 {
                     writer.WritePropertyName("azureOpenAITokenizerParameters"u8);
-                    writer.WriteObjectValue(AzureOpenAITokenizerParameters, options);
+                    writer.WriteObjectValue<AzureOpenAITokenizerParameters>(AzureOpenAITokenizerParameters, options);
                 }
                 else
                 {
@@ -154,26 +154,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SplitSkill IJsonModel<SplitSkill>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (SplitSkill)JsonModelCreateCore(ref reader, options);
+        SplitSkill IJsonModel<SplitSkill>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((SplitSkill)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override SearchIndexerSkill JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SplitSkill>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SplitSkill>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SplitSkill)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSplitSkill(document.RootElement, options);
+            return SplitSkill.DeserializeSplitSkill(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SplitSkill DeserializeSplitSkill(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -240,7 +240,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("defaultLanguageCode"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -249,7 +249,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("textSplitMode"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -259,7 +259,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maximumPageLength"u8))
                 {
                     maximumPageLengthIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maximumPageLength = null;
                         continue;
@@ -270,7 +270,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("pageOverlapLength"u8))
                 {
                     pageOverlapLengthIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         pageOverlapLength = null;
                         continue;
@@ -281,7 +281,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("maximumPagesToTake"u8))
                 {
                     maximumPagesToTakeIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         maximumPagesToTake = null;
                         continue;
@@ -292,7 +292,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("unit"u8))
                 {
                     unitIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         unit = null;
                         continue;
@@ -303,7 +303,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("azureOpenAITokenizerParameters"u8))
                 {
                     azureOpenAITokenizerParametersIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         azureOpenAITokenizerParameters = null;
                         continue;
@@ -311,7 +311,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     azureOpenAITokenizerParameters = AzureOpenAITokenizerParameters.DeserializeAzureOpenAITokenizerParameters(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -321,8 +321,8 @@ namespace Azure.Search.Documents.Indexes.Models
                 name,
                 description,
                 context,
-                inputs ?? new ChangeTrackingList<InputFieldMappingEntry>(),
-                outputs ?? new ChangeTrackingList<OutputFieldMappingEntry>(),
+                (inputs ?? new ChangeTrackingList<InputFieldMappingEntry>()),
+                (outputs ?? new ChangeTrackingList<OutputFieldMappingEntry>()),
                 additionalBinaryDataProperties,
                 defaultLanguageCode,
                 textSplitMode,

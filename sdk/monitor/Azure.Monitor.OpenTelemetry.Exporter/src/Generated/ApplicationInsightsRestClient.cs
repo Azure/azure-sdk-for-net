@@ -51,7 +51,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter
             options ??= new ApplicationInsightsRestClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -96,7 +96,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter
             scope.Start();
             try
             {
-                using HttpMessage message = CreateTrackRequest(content, context);
+                using HttpMessage message = this.CreateTrackRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -125,7 +125,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter
             scope.Start();
             try
             {
-                using HttpMessage message = CreateTrackRequest(content, context);
+                using HttpMessage message = this.CreateTrackRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -145,8 +145,8 @@ namespace Azure.Monitor.OpenTelemetry.Exporter
         internal virtual Response<TrackResult> Track(IEnumerable<TelemetryItem> body, CancellationToken cancellationToken = default)
         {
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            Response result = Track(content, cancellationToken.ToRequestContext());
-            return Response.FromValue((TrackResult)result, result);
+            Response result = this.Track(content, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TrackResult)result), result);
         }
 
         /// <summary>
@@ -159,8 +159,8 @@ namespace Azure.Monitor.OpenTelemetry.Exporter
         internal virtual async Task<Response<TrackResult>> TrackAsync(IEnumerable<TelemetryItem> body, CancellationToken cancellationToken = default)
         {
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            Response result = await TrackAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TrackResult)result, result);
+            Response result = await this.TrackAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TrackResult)result), result);
         }
     }
 }

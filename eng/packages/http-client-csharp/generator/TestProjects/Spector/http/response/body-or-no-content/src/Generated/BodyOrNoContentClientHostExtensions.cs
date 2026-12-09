@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Response.BodyOrNoContent
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class BodyOrNoContentClientHostExtensions
     {
         public static IClientBuilder AddBodyOrNoContentClient(this IHostApplicationBuilder host, string sectionName) => throw null;

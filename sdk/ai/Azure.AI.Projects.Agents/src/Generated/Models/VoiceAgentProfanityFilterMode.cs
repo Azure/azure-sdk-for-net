@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The supported input-transcript profanity filtering modes. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct VoiceAgentProfanityFilterMode : IEquatable<VoiceAgentProfanityFilterMode>
     {
         private readonly string _value;
@@ -55,18 +55,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentProfanityFilterMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentProfanityFilterMode?(string value) => value == null ? (VoiceAgentProfanityFilterMode?)null : new VoiceAgentProfanityFilterMode(value);
+        public static implicit operator VoiceAgentProfanityFilterMode?(string value) => (value == null) ? ((VoiceAgentProfanityFilterMode?)null) : new VoiceAgentProfanityFilterMode(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is VoiceAgentProfanityFilterMode other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is VoiceAgentProfanityFilterMode other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(VoiceAgentProfanityFilterMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

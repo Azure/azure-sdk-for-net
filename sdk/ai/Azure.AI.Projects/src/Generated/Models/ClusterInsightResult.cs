@@ -11,7 +11,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Insights from the cluster analysis. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class ClusterInsightResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

@@ -7,12 +7,13 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Communication.Messages.Models.Channels;
 
 namespace Azure.Communication.Messages
 {
     /// <summary>
     /// The message template as returned from the service.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.Channels.WhatsAppMessageTemplateItem"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="WhatsAppMessageTemplateItem"/>.
     /// </summary>
     public abstract partial class MessageTemplateItem
     {

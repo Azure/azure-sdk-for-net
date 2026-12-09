@@ -46,18 +46,18 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="SessionLogEventKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SessionLogEventKind?(string value) => value == null ? (SessionLogEventKind?)null : new SessionLogEventKind(value);
+        public static implicit operator SessionLogEventKind?(string value) => (value == null) ? ((SessionLogEventKind?)null) : new SessionLogEventKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SessionLogEventKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is SessionLogEventKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(SessionLogEventKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

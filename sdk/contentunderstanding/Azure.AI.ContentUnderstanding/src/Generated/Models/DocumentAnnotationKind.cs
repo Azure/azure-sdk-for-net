@@ -76,18 +76,18 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary> Converts a string to a <see cref="DocumentAnnotationKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DocumentAnnotationKind?(string value) => value == null ? (DocumentAnnotationKind?)null : new DocumentAnnotationKind(value);
+        public static implicit operator DocumentAnnotationKind?(string value) => (value == null) ? ((DocumentAnnotationKind?)null) : new DocumentAnnotationKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DocumentAnnotationKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is DocumentAnnotationKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(DocumentAnnotationKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

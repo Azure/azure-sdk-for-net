@@ -76,7 +76,7 @@ namespace Azure.Storage.Blobs.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(containerName, blob, snapshot, versionId, timeout, leaseId, deleteSnapshots, requestConditions, ifTags, blobDeleteType, accessTierIfModifiedSince, accessTierIfUnmodifiedSince, context);
+                using HttpMessage message = this.CreateDeleteRequest(containerName, blob, snapshot, versionId, timeout, leaseId, deleteSnapshots, requestConditions, ifTags, blobDeleteType, accessTierIfModifiedSince, accessTierIfUnmodifiedSince, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -115,7 +115,7 @@ namespace Azure.Storage.Blobs.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteRequest(containerName, blob, snapshot, versionId, timeout, leaseId, deleteSnapshots, requestConditions, ifTags, blobDeleteType, accessTierIfModifiedSince, accessTierIfUnmodifiedSince, context);
+                using HttpMessage message = this.CreateDeleteRequest(containerName, blob, snapshot, versionId, timeout, leaseId, deleteSnapshots, requestConditions, ifTags, blobDeleteType, accessTierIfModifiedSince, accessTierIfUnmodifiedSince, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -142,7 +142,7 @@ namespace Azure.Storage.Blobs.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Delete(string containerName, string blob, string snapshot = default, string versionId = default, int? timeout = default, string leaseId = default, DeleteSnapshotsOptionType? deleteSnapshots = default, RequestConditions requestConditions = default, string ifTags = default, BlobDeleteType? blobDeleteType = default, DateTimeOffset? accessTierIfModifiedSince = default, DateTimeOffset? accessTierIfUnmodifiedSince = default, CancellationToken cancellationToken = default)
         {
-            return Delete(containerName, blob, snapshot, versionId, timeout, leaseId, deleteSnapshots?.ToSerialString(), requestConditions, ifTags, blobDeleteType?.ToSerialString(), accessTierIfModifiedSince, accessTierIfUnmodifiedSince, cancellationToken.ToRequestContext());
+            return this.Delete(containerName, blob, snapshot, versionId, timeout, leaseId, deleteSnapshots?.ToSerialString(), requestConditions, ifTags, blobDeleteType?.ToSerialString(), accessTierIfModifiedSince, accessTierIfUnmodifiedSince, cancellationToken.ToRequestContext());
         }
 
         /// <summary> If the storage account's soft delete feature is disabled then, when a blob is deleted, it is permanently removed from the storage account. If the storage account's soft delete feature is enabled, then, when a blob is deleted, it is marked for deletion and becomes inaccessible immediately. However, the blob service retains the blob or snapshot for the number of days specified by the DeleteRetentionPolicy section of [Storage service properties] (Set-Blob-Service-Properties.md). After the specified number of days has passed, the blob's data is permanently removed from the storage account. Note that you continue to be charged for the soft-deleted blob's storage until it is permanently removed. Use the List Blobs API and specify the \"include=deleted\" query parameter to discover which blobs and snapshots have been soft deleted. You can then use the Undelete Blob API to restore a soft-deleted blob. All other operations on a soft-deleted blob or snapshot causes the service to return an HTTP status code of 404 (ResourceNotFound). </summary>
@@ -162,7 +162,7 @@ namespace Azure.Storage.Blobs.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> DeleteAsync(string containerName, string blob, string snapshot = default, string versionId = default, int? timeout = default, string leaseId = default, DeleteSnapshotsOptionType? deleteSnapshots = default, RequestConditions requestConditions = default, string ifTags = default, BlobDeleteType? blobDeleteType = default, DateTimeOffset? accessTierIfModifiedSince = default, DateTimeOffset? accessTierIfUnmodifiedSince = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteAsync(containerName, blob, snapshot, versionId, timeout, leaseId, deleteSnapshots?.ToSerialString(), requestConditions, ifTags, blobDeleteType?.ToSerialString(), accessTierIfModifiedSince, accessTierIfUnmodifiedSince, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(containerName, blob, snapshot, versionId, timeout, leaseId, deleteSnapshots?.ToSerialString(), requestConditions, ifTags, blobDeleteType?.ToSerialString(), accessTierIfModifiedSince, accessTierIfUnmodifiedSince, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -191,7 +191,7 @@ namespace Azure.Storage.Blobs.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetAccessTierRequest(containerName, blob, tier, snapshot, versionId, timeout, rehydratePriority, leaseId, ifTags, context);
+                using HttpMessage message = this.CreateSetAccessTierRequest(containerName, blob, tier, snapshot, versionId, timeout, rehydratePriority, leaseId, ifTags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -227,7 +227,7 @@ namespace Azure.Storage.Blobs.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetAccessTierRequest(containerName, blob, tier, snapshot, versionId, timeout, rehydratePriority, leaseId, ifTags, context);
+                using HttpMessage message = this.CreateSetAccessTierRequest(containerName, blob, tier, snapshot, versionId, timeout, rehydratePriority, leaseId, ifTags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -251,7 +251,7 @@ namespace Azure.Storage.Blobs.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetAccessTier(string containerName, string blob, BatchAccessTier tier, string snapshot = default, string versionId = default, int? timeout = default, BatchRehydratePriority? rehydratePriority = default, string leaseId = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return SetAccessTier(containerName, blob, tier.ToString(), snapshot, versionId, timeout, rehydratePriority?.ToString(), leaseId, ifTags, cancellationToken.ToRequestContext());
+            return this.SetAccessTier(containerName, blob, tier.ToString(), snapshot, versionId, timeout, rehydratePriority?.ToString(), leaseId, ifTags, cancellationToken.ToRequestContext());
         }
 
         /// <summary> The Set Tier operation sets the tier on a block blob. The operation is allowed on a page blob or block blob, but not on an append blob. A block blob's tier determines Hot/Cool/Archive storage type. This operation does not update the blob's ETag. </summary>
@@ -268,7 +268,7 @@ namespace Azure.Storage.Blobs.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetAccessTierAsync(string containerName, string blob, BatchAccessTier tier, string snapshot = default, string versionId = default, int? timeout = default, BatchRehydratePriority? rehydratePriority = default, string leaseId = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
-            return await SetAccessTierAsync(containerName, blob, tier.ToString(), snapshot, versionId, timeout, rehydratePriority?.ToString(), leaseId, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetAccessTierAsync(containerName, blob, tier.ToString(), snapshot, versionId, timeout, rehydratePriority?.ToString(), leaseId, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Multilingual Azure semantic voice activity detection. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentAzureSemanticVadMultilingualTurnDetection : VoiceAgentTurnDetectionConfiguration
     {
         private VoiceAgentEndOfUtteranceDetection _endOfUtteranceDetection;

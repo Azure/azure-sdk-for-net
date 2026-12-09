@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace _Type._Enum.Extensible
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ExtensibleClientSettings : ClientSettings
     {
         public Uri Endpoint

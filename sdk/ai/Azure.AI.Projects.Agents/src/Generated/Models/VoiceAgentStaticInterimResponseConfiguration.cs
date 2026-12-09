@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A static interim response selected from configured text. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentStaticInterimResponseConfiguration : VoiceAgentInterimResponseConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentStaticInterimResponseConfiguration"/>. </summary>

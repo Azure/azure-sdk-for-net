@@ -7,7 +7,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> A customer-configurable Microsoft Copilot built-in tool. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public enum MicrosoftCopilotBuiltInTool
     {
         /// <summary> Read and search files in the harness workspace. </summary>

@@ -16,7 +16,7 @@ namespace Azure.Communication.Messages
         /// <param name="id"> External platform identifier. </param>
         /// <param name="kind"> Type of message platform (e.g., WhatsApp). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownConversationContact(string id, MessagePlatformKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownConversationContact(string id, MessagePlatformKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, (kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

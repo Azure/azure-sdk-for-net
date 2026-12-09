@@ -10,7 +10,7 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The telephony transfer targets configured for one voice agent. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class TelephonyTransferTargets
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

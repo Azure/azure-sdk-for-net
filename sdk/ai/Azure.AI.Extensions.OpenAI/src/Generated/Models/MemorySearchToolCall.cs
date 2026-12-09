@@ -9,7 +9,7 @@ using OpenAI.Responses;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> A memory search tool call. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MemorySearchToolCall : ResponseItem
     {
         /// <summary> Initializes a new instance of <see cref="MemorySearchToolCall"/>. </summary>

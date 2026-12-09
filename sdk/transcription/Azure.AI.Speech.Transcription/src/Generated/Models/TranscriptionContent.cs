@@ -31,7 +31,7 @@ namespace Azure.AI.Speech.Transcription
         public TranscriptionOptions Options { get; }
 
         /// <summary> The content of the audio file to be transcribed. The audio file must be shorter than 2 hours in audio duration and smaller than 250 MB in size. Optional if audioUrl is provided in the definition. </summary>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public FileBinaryContent Audio { get; set; }
     }
 }

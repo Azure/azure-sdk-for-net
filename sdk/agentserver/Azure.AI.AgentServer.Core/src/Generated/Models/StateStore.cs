@@ -49,7 +49,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         internal StateStore(string id, string @object, string name, bool userIsolation, int itemTtlSeconds, string description, IDictionary<string, string> tags, long createdAt, long updatedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
-            Object = @object;
+            this.Object = @object;
             Name = name;
             UserIsolation = userIsolation;
             ItemTtlSeconds = itemTtlSeconds;

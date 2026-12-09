@@ -19,7 +19,7 @@ namespace Azure.AI.Projects
             content.JsonWriter.WriteStartArray();
             foreach (var item in enumerable)
             {
-                content.JsonWriter.WriteObjectValue(item, ModelSerializationExtensions.WireOptions);
+                content.JsonWriter.WriteObjectValue<T>(item, ModelSerializationExtensions.WireOptions);
             }
             content.JsonWriter.WriteEndArray();
 
@@ -33,7 +33,7 @@ namespace Azure.AI.Projects
             content.JsonWriter.WriteStartArray();
             foreach (var item in enumerable)
             {
-                if (item == null)
+                if ((item == null))
                 {
                     content.JsonWriter.WriteNullValue();
                 }
@@ -61,9 +61,9 @@ namespace Azure.AI.Projects
             Utf8JsonBinaryContent content = new Utf8JsonBinaryContent();
             content.JsonWriter.WriteStartArray();
             int i = 0;
-            for (; i < span.Length; i++)
+            for (; (i < span.Length); i++)
             {
-                content.JsonWriter.WriteObjectValue(span[i], ModelSerializationExtensions.WireOptions);
+                content.JsonWriter.WriteObjectValue<T>(span[i], ModelSerializationExtensions.WireOptions);
             }
             content.JsonWriter.WriteEndArray();
 
@@ -79,7 +79,7 @@ namespace Azure.AI.Projects
             foreach (var item in dictionary)
             {
                 content.JsonWriter.WritePropertyName(item.Key);
-                content.JsonWriter.WriteObjectValue(item.Value, ModelSerializationExtensions.WireOptions);
+                content.JsonWriter.WriteObjectValue<TValue>(item.Value, ModelSerializationExtensions.WireOptions);
             }
             content.JsonWriter.WriteEndObject();
 
@@ -94,7 +94,7 @@ namespace Azure.AI.Projects
             foreach (var item in dictionary)
             {
                 content.JsonWriter.WritePropertyName(item.Key);
-                if (item.Value == null)
+                if ((item.Value == null))
                 {
                     content.JsonWriter.WriteNullValue();
                 }

@@ -46,18 +46,18 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
         /// <summary> Converts a string to a <see cref="SourceContentStructureKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SourceContentStructureKind?(string value) => value == null ? (SourceContentStructureKind?)null : new SourceContentStructureKind(value);
+        public static implicit operator SourceContentStructureKind?(string value) => (value == null) ? ((SourceContentStructureKind?)null) : new SourceContentStructureKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SourceContentStructureKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is SourceContentStructureKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(SourceContentStructureKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> A recurring cron-based routine trigger. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class ScheduleRoutineTrigger : RoutineTrigger
     {
         /// <summary> Initializes a new instance of <see cref="ScheduleRoutineTrigger"/>. </summary>
