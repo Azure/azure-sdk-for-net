@@ -30,18 +30,18 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
         /// The endpoint for socket.io clients.
         /// </summary>
         [JsonProperty("endpoint")]
-        public Uri Endpoint { get;}
+        public Uri Endpoint { get; }
 
         /// <summary>
         /// The path for socket.io clients.
         /// </summary>
         [JsonProperty("path")]
-        public string Path { get;}
+        public string Path { get; }
 
         /// <summary>
         /// The access token for socket.io clients.
         /// </summary>
         [JsonProperty("token")]
-        public string Token { get;}
+        public string Token { get; }
     }
 }

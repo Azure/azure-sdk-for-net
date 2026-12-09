@@ -1,5 +1,11 @@
 # Release History
 
+## 1.1.1 (2026-12-08)
+
+### Other Changes
+
+- Updated `Microsoft.AspNetCore.WebUtilities` dependency to 2.3.14.
+
 ## 1.1.0 (2026-12-03)
 
 ### Breaking Changes
