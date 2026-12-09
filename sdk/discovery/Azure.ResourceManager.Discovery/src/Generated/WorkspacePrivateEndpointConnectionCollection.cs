@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Discovery
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WorkspacePrivateEndpointConnectionData, WorkspacePrivateEndpointConnectionResource>(new WorkspacePrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WorkspacePrivateEndpointConnectionData, WorkspacePrivateEndpointConnectionResource>(new WorkspacePrivateEndpointConnections.GetByWorkspaceAsyncCollectionResultOfT(
                 _workspacePrivateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Discovery
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkspacePrivateEndpointConnectionData, WorkspacePrivateEndpointConnectionResource>(new WorkspacePrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<WorkspacePrivateEndpointConnectionData, WorkspacePrivateEndpointConnectionResource>(new WorkspacePrivateEndpointConnections.GetByWorkspaceCollectionResultOfT(
                 _workspacePrivateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

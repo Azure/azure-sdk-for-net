@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.ResourceGraph
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<QueryEndpointData, QueryEndpointResource>(new QueryEndpointDataAsyncCollectionResultOfT(_queryEndpointsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "QueryEndpointCollection.GetAll"), data => new QueryEndpointResource(Client, data));
+            return new AsyncPageableWrapper<QueryEndpointData, QueryEndpointResource>(new QueryEndpoints.GetByOfferingAsyncCollectionResultOfT(_queryEndpointsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "QueryEndpointCollection.GetAll"), data => new QueryEndpointResource(Client, data));
         }
 
         /// <summary>
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.ResourceGraph
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<QueryEndpointData, QueryEndpointResource>(new QueryEndpointDataCollectionResultOfT(_queryEndpointsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "QueryEndpointCollection.GetAll"), data => new QueryEndpointResource(Client, data));
+            return new PageableWrapper<QueryEndpointData, QueryEndpointResource>(new QueryEndpoints.GetByOfferingCollectionResultOfT(_queryEndpointsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "QueryEndpointCollection.GetAll"), data => new QueryEndpointResource(Client, data));
         }
 
         /// <summary>

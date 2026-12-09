@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerServiceFleetGateData, ContainerServiceFleetGateResource>(new ContainerServiceFleetGateDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerServiceFleetGateData, ContainerServiceFleetGateResource>(new Gates.GetByFleetAsyncCollectionResultOfT(
                 _gatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerServiceFleetGateData, ContainerServiceFleetGateResource>(new ContainerServiceFleetGateDataCollectionResultOfT(
+            return new PageableWrapper<ContainerServiceFleetGateData, ContainerServiceFleetGateResource>(new Gates.GetByFleetCollectionResultOfT(
                 _gatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

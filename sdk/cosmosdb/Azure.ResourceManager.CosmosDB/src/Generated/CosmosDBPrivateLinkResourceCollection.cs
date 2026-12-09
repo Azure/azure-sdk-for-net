@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBPrivateLinkResourceData, CosmosDBPrivateLinkResource>(new CosmosDBPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CosmosDBPrivateLinkResourceData, CosmosDBPrivateLinkResource>(new PrivateLinkResources.GetByDatabaseAccountAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBPrivateLinkResourceData, CosmosDBPrivateLinkResource>(new CosmosDBPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<CosmosDBPrivateLinkResourceData, CosmosDBPrivateLinkResource>(new PrivateLinkResources.GetByDatabaseAccountCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

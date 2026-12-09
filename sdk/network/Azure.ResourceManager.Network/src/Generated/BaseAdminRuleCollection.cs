@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BaseAdminRuleData, BaseAdminRuleResource>(new BaseAdminRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BaseAdminRuleData, BaseAdminRuleResource>(new AdminRules.GetAllAsyncCollectionResultOfT(
                 _adminRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BaseAdminRuleData, BaseAdminRuleResource>(new BaseAdminRuleDataCollectionResultOfT(
+            return new PageableWrapper<BaseAdminRuleData, BaseAdminRuleResource>(new AdminRules.GetAllCollectionResultOfT(
                 _adminRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

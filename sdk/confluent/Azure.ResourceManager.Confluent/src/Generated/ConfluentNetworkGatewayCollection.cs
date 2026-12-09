@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Confluent
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConfluentNetworkGatewayData, ConfluentNetworkGatewayResource>(new ConfluentNetworkGatewayDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ConfluentNetworkGatewayData, ConfluentNetworkGatewayResource>(new NetworkGatewayResources.GetAllAsyncCollectionResultOfT(
                 _networkGatewayResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Confluent
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConfluentNetworkGatewayData, ConfluentNetworkGatewayResource>(new ConfluentNetworkGatewayDataCollectionResultOfT(
+            return new PageableWrapper<ConfluentNetworkGatewayData, ConfluentNetworkGatewayResource>(new NetworkGatewayResources.GetAllCollectionResultOfT(
                 _networkGatewayResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerServiceManagedClusterData, ContainerServiceManagedClusterResource>(new ContainerServiceManagedClusterDataAsync0CollectionResultOfT(ManagedClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetContainerServiceManagedClusters"), data => new ContainerServiceManagedClusterResource(Client, data));
+            return new AsyncPageableWrapper<ContainerServiceManagedClusterData, ContainerServiceManagedClusterResource>(new ManagedClusters.GetContainerServiceManagedClustersAsyncCollectionResultOfT(ManagedClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetContainerServiceManagedClusters"), data => new ContainerServiceManagedClusterResource(Client, data));
         }
 
         /// <summary>
@@ -339,7 +339,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerServiceManagedClusterData, ContainerServiceManagedClusterResource>(new ContainerServiceManagedClusterData0CollectionResultOfT(ManagedClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetContainerServiceManagedClusters"), data => new ContainerServiceManagedClusterResource(Client, data));
+            return new PageableWrapper<ContainerServiceManagedClusterData, ContainerServiceManagedClusterResource>(new ManagedClusters.GetContainerServiceManagedClustersCollectionResultOfT(ManagedClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetContainerServiceManagedClusters"), data => new ContainerServiceManagedClusterResource(Client, data));
         }
 
         /// <summary>
@@ -367,7 +367,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerServiceManagedMaintenanceWindowData, ContainerServiceManagedMaintenanceWindowResource>(new ContainerServiceManagedMaintenanceWindowDataAsync0CollectionResultOfT(MaintenanceWindowsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetContainerServiceManagedMaintenanceWindows"), data => new ContainerServiceManagedMaintenanceWindowResource(Client, data));
+            return new AsyncPageableWrapper<ContainerServiceManagedMaintenanceWindowData, ContainerServiceManagedMaintenanceWindowResource>(new MaintenanceWindows.GetBySubscriptionAsyncCollectionResultOfT(MaintenanceWindowsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetContainerServiceManagedMaintenanceWindows"), data => new ContainerServiceManagedMaintenanceWindowResource(Client, data));
         }
 
         /// <summary>
@@ -395,7 +395,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerServiceManagedMaintenanceWindowData, ContainerServiceManagedMaintenanceWindowResource>(new ContainerServiceManagedMaintenanceWindowData0CollectionResultOfT(MaintenanceWindowsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetContainerServiceManagedMaintenanceWindows"), data => new ContainerServiceManagedMaintenanceWindowResource(Client, data));
+            return new PageableWrapper<ContainerServiceManagedMaintenanceWindowData, ContainerServiceManagedMaintenanceWindowResource>(new MaintenanceWindows.GetBySubscriptionCollectionResultOfT(MaintenanceWindowsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetContainerServiceManagedMaintenanceWindows"), data => new ContainerServiceManagedMaintenanceWindowResource(Client, data));
         }
 
         /// <summary>
@@ -423,7 +423,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AgentPoolSnapshotData, AgentPoolSnapshotResource>(new AgentPoolSnapshotDataAsync0CollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetAgentPoolSnapshots"), data => new AgentPoolSnapshotResource(Client, data));
+            return new AsyncPageableWrapper<AgentPoolSnapshotData, AgentPoolSnapshotResource>(new Snapshots.GetAllAsyncCollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetAgentPoolSnapshots"), data => new AgentPoolSnapshotResource(Client, data));
         }
 
         /// <summary>
@@ -451,7 +451,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AgentPoolSnapshotData, AgentPoolSnapshotResource>(new AgentPoolSnapshotData0CollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetAgentPoolSnapshots"), data => new AgentPoolSnapshotResource(Client, data));
+            return new PageableWrapper<AgentPoolSnapshotData, AgentPoolSnapshotResource>(new Snapshots.GetAllCollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetAgentPoolSnapshots"), data => new AgentPoolSnapshotResource(Client, data));
         }
 
         /// <summary>
@@ -479,7 +479,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedClusterSnapshotData, ManagedClusterSnapshotResource>(new ManagedClusterSnapshotDataAsync0CollectionResultOfT(ManagedClusterSnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetManagedClusterSnapshots"), data => new ManagedClusterSnapshotResource(Client, data));
+            return new AsyncPageableWrapper<ManagedClusterSnapshotData, ManagedClusterSnapshotResource>(new ManagedClusterSnapshots.GetAllAsyncCollectionResultOfT(ManagedClusterSnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetManagedClusterSnapshots"), data => new ManagedClusterSnapshotResource(Client, data));
         }
 
         /// <summary>
@@ -507,7 +507,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedClusterSnapshotData, ManagedClusterSnapshotResource>(new ManagedClusterSnapshotData0CollectionResultOfT(ManagedClusterSnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetManagedClusterSnapshots"), data => new ManagedClusterSnapshotResource(Client, data));
+            return new PageableWrapper<ManagedClusterSnapshotData, ManagedClusterSnapshotResource>(new ManagedClusterSnapshots.GetAllCollectionResultOfT(ManagedClusterSnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceSubscriptionResource.GetManagedClusterSnapshots"), data => new ManagedClusterSnapshotResource(Client, data));
         }
 
         /// <summary>
@@ -626,7 +626,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServiceTrustedAccessRoleAsyncCollectionResultOfT(TrustedAccessRolesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetTrustedAccessRoles");
+            return new TrustedAccessRolesOperationGroup.GetTrustedAccessRolesAsyncCollectionResultOfT(TrustedAccessRolesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetTrustedAccessRoles");
         }
 
         /// <summary>
@@ -655,7 +655,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServiceTrustedAccessRoleCollectionResultOfT(TrustedAccessRolesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetTrustedAccessRoles");
+            return new TrustedAccessRolesOperationGroup.GetTrustedAccessRolesCollectionResultOfT(TrustedAccessRolesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetTrustedAccessRoles");
         }
 
         /// <summary>
@@ -684,7 +684,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServiceNodeImageVersionAsyncCollectionResultOfT(ContainerServiceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetNodeImageVersions");
+            return new ContainerServiceOperationGroup.GetNodeImageVersionsAsyncCollectionResultOfT(ContainerServiceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetNodeImageVersions");
         }
 
         /// <summary>
@@ -713,7 +713,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServiceNodeImageVersionCollectionResultOfT(ContainerServiceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetNodeImageVersions");
+            return new ContainerServiceOperationGroup.GetNodeImageVersionsCollectionResultOfT(ContainerServiceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerServiceSubscriptionResource.GetNodeImageVersions");
         }
 
         /// <summary>
@@ -743,7 +743,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServiceVmSkuAsyncCollectionResultOfT(
+            return new VmSkusOperationGroup.GetVmSkusAsyncCollectionResultOfT(
                 VmSkusOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 location,
@@ -779,7 +779,7 @@ namespace Azure.ResourceManager.ContainerService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServiceVmSkuCollectionResultOfT(
+            return new VmSkusOperationGroup.GetVmSkusCollectionResultOfT(
                 VmSkusOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 location,

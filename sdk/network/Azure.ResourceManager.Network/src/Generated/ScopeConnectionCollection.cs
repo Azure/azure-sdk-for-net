@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ScopeConnectionData, ScopeConnectionResource>(new ScopeConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ScopeConnectionData, ScopeConnectionResource>(new ScopeConnections.GetAllAsyncCollectionResultOfT(
                 _scopeConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ScopeConnectionData, ScopeConnectionResource>(new ScopeConnectionDataCollectionResultOfT(
+            return new PageableWrapper<ScopeConnectionData, ScopeConnectionResource>(new ScopeConnections.GetAllCollectionResultOfT(
                 _scopeConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

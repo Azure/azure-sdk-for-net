@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UserAssignedIdentityData, UserAssignedIdentityResource>(new UserAssignedIdentityDataAsync0CollectionResultOfT(UserAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedServiceIdentitiesSubscriptionResource.GetUserAssignedIdentities"), data => new UserAssignedIdentityResource(Client, data));
+            return new AsyncPageableWrapper<UserAssignedIdentityData, UserAssignedIdentityResource>(new UserAssignedIdentities.GetBySubscriptionAsyncCollectionResultOfT(UserAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedServiceIdentitiesSubscriptionResource.GetUserAssignedIdentities"), data => new UserAssignedIdentityResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UserAssignedIdentityData, UserAssignedIdentityResource>(new UserAssignedIdentityData0CollectionResultOfT(UserAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedServiceIdentitiesSubscriptionResource.GetUserAssignedIdentities"), data => new UserAssignedIdentityResource(Client, data));
+            return new PageableWrapper<UserAssignedIdentityData, UserAssignedIdentityResource>(new UserAssignedIdentities.GetBySubscriptionCollectionResultOfT(UserAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedServiceIdentitiesSubscriptionResource.GetUserAssignedIdentities"), data => new UserAssignedIdentityResource(Client, data));
         }
     }
 }
