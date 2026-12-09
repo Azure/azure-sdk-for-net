@@ -8,10 +8,6 @@ resources:
       type: git
       name: 1ESPipelineTemplates/1ESPipelineTemplates
       ref: refs/tags/canary
-    - repository: azure-sdk-build-tools
-      type: git
-      name: internal/azure-sdk-build-tools
-      ref: refs/tags/azure-sdk-build-tools_20260702.2
 
 parameters:
 - name: stages
@@ -47,9 +43,6 @@ extends:
         autobaseline:
           isMainPipeline: true
           enableForGitHub: true
-      sourceRepositoriesToScan:
-        exclude:
-          - repository: azure-sdk-build-tools
       sourceAnalysisPool:
         name: azsdk-pool
         image: windows-2022
