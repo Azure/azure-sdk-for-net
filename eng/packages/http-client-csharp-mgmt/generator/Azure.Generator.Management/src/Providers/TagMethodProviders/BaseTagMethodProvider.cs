@@ -106,7 +106,7 @@ namespace Azure.Generator.Management.Providers.TagMethodProviders
         {
             var canUseTagResourceMethod = isAsync ? "CanUseTagResourceAsync" : "CanUseTagResource";
 
-            return This.Invoke(canUseTagResourceMethod, [cancellationTokenParam], null, isAsync);
+            return Static().Invoke(canUseTagResourceMethod, [cancellationTokenParam], isAsync);
         }
 
         protected List<MethodBodyStatement> CreateRequestContextAndProcessMessage(
@@ -170,12 +170,14 @@ namespace Azure.Generator.Management.Providers.TagMethodProviders
             out VariableExpression currentVar)
         {
             var getMethod = isAsync ? "GetAsync" : "Get";
+            var getInvocation = new InvokeMethodExpression(null, getMethod, [KnownAzureParameters.CancellationTokenWithoutDefault.PositionalReference(cancellationTokenParam)]);
+            getInvocation.Update(callAsAsync: isAsync);
             // TupleExpression wrapper is a workaround to ensure correct async syntax: (await GetAsync(...).ConfigureAwait(false)).Value.Data
             // Without this workaround, async case would generate invalid syntax: await GetAsync(...).ConfigureAwait(false).Value.Data
             return Declare(
                 variableName,
                 resourceClientProvider.ResourceData.Type,
-                new TupleExpression(This.Invoke(getMethod, [KnownAzureParameters.CancellationTokenWithoutDefault.PositionalReference(cancellationTokenParam)], null, isAsync))
+                new TupleExpression(getInvocation)
                     .Property("Value").Property("Data"),
                 out currentVar);
         }
@@ -190,7 +192,7 @@ namespace Azure.Generator.Management.Providers.TagMethodProviders
             return Declare(
                 "originalTags",
                 new CSharpType(typeof(Response<>), typeof(ResourceManager.Resources.TagResource)),
-                This.Invoke("GetTagResource").Invoke(getMethod, [cancellationTokenParam], null, isAsync),
+                new InvokeMethodExpression(null, "GetTagResource", []).Invoke(getMethod, [cancellationTokenParam], null, isAsync),
                 out originalTagsVar);
         }
 
@@ -210,10 +212,12 @@ namespace Azure.Generator.Management.Providers.TagMethodProviders
             parameters.Add(dataVar);
             parameters.Add(KnownAzureParameters.CancellationTokenWithoutDefault.PositionalReference(cancellationTokenParam));
 
+            var updateInvocation = new InvokeMethodExpression(null, updateMethodName, parameters);
+            updateInvocation.Update(callAsAsync: _isAsync);
             return Declare(
                 "result",
                 updateMethod.Signature.ReturnType!,
-                This.Invoke(updateMethodName, parameters, null, _isAsync),
+                updateInvocation,
                 out resultVar);
         }
 
@@ -264,7 +268,9 @@ namespace Azure.Generator.Management.Providers.TagMethodProviders
 
                 if (_resource.TagPatchHookMethodName is not null)
                 {
-                    statements.Add(This.Invoke(_resource.TagPatchHookMethodName, [patchVar, resourceDataVar]).Terminate());
+                    // Only qualify with `this.` when the custom hook name collides with a generated local or parameter.
+                    ValueExpression? receiver = IsShadowedInTagPatchScope(_resource.TagPatchHookMethodName, copyExistingTags) ? This : null;
+                    statements.Add(new InvokeMethodExpression(receiver, _resource.TagPatchHookMethodName, [patchVar, resourceDataVar]).Terminate());
                 }
 
                 // Apply the specific tag operation to the patch
@@ -308,7 +314,7 @@ namespace Azure.Generator.Management.Providers.TagMethodProviders
 
             statements.Add(
                 // GetTagResource().CreateOrUpdate(WaitUntil.Completed, tagData, cancellationToken);
-                This.Invoke("GetTagResource").Invoke(createMethod, [
+                new InvokeMethodExpression(null, "GetTagResource", []).Invoke(createMethod, [
                     Static(typeof(WaitUntil)).Property("Completed"),
                     tagData,
                     cancellationTokenParam
@@ -334,6 +340,25 @@ namespace Azure.Generator.Management.Providers.TagMethodProviders
                 tagMethodProvider._signature,
                 tagMethodProvider._bodyStatements,
                 tagMethodProvider._enclosingType);
+        }
+
+        private bool IsShadowedInTagPatchScope(string methodName, bool copyExistingTags)
+        {
+            var identifier = methodName.Length > 0 && methodName[0] == '@' ? methodName.Substring(1) : methodName;
+            if (identifier is "scope" or "current" or "patch" or "result" || (copyExistingTags && identifier == "tag"))
+            {
+                return true;
+            }
+
+            foreach (var parameter in _signature.Parameters)
+            {
+                if (parameter.Name == identifier)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>

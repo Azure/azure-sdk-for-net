@@ -28,7 +28,7 @@ Describe 'Scoped publication guard' {
         $env:REVIEW_INPUT_MARKERS = Join-Path $TestDrive 'markers.json'
         $script:markers = @{ headSha = $env:PR_HEAD_SHA; scopeBaseline = 'a' * 40; scopeBaseTip = 'd' * 40; files = @(@{ path = 'README.md' }) }
         $env:TEST_SCOPE_FILES = '[{"filename":"README.md"}]'
-        Mock Get-PrReReviewTotals { @{ AnalyzedHeadSha = $env:PR_HEAD_SHA; HeadSha = $env:PR_HEAD_SHA; ChangedFiles = 3; ThreadsBefore = 1; ThreadsNow = 1 } }
+        Mock Get-PrReReviewTotals { @{ AnalyzedHeadSha = $env:PR_HEAD_SHA; HeadSha = $env:PR_HEAD_SHA; ChangedFiles = 3; ThreadsBefore = 1; ThreadsNow = 1; ThreadComments = @() } }
         Mock Assert-PrReReviewBaseTip { }
         Mock Get-PrReReviewScopedInput { @{ Files = @(ConvertFrom-Json -InputObject $env:TEST_SCOPE_FILES) } }
     }

@@ -398,7 +398,6 @@ Describe 'PR re-review manual-review notifications' {
             $job | Should -Match 'actions: read'
             $job | Should -Match 'pull-requests: write'
             $job | Should -Match 'Fail incomplete publication[\s\S]*always\(\)[\s\S]*exit 1'
-            $job | Should -Match 'Fail oversized re-review[\s\S]*always\(\)[\s\S]*exit 1'
             $job | Should -Match "Download terminal agent output[\s\S]*needs\.size_gate\.outputs\.within_cap != 'false'"
 
             $update = Get-NotificationJob 'update_manual_review' $text
@@ -408,15 +407,24 @@ Describe 'PR re-review manual-review notifications' {
             $update | Should -Match 'pull-requests: write'
             $update | Should -Match "github\.event_name != 'workflow_dispatch'"
             $update | Should -Match "needs\.validate_agent_output\.result == 'success'"
-            $update | Should -Match "!contains\(needs\.agent\.outputs\.output_types, 'unresolve_review_thread'\)"
-            $update | Should -Match "needs\.unresolve_review_thread\.result == 'skipped'"
-            $update | Should -Not -Match "needs\.unresolve_review_thread\.result == 'success'"
             $update | Should -Match "needs\.detection\.outputs\.detection_conclusion == 'success'"
             $update | Should -Match "needs\.safe_outputs\.result == 'success'"
             $update | Should -Match "needs\.assess_publication\.outputs\.published == 'true'"
         }
         (Get-NotificationScript 'notify_manual_review' $script:Lock) | Should -BeExactly (Get-NotificationScript 'notify_manual_review' $script:Source)
         (Get-NotificationScript 'update_manual_review' $script:Lock) | Should -BeExactly (Get-NotificationScript 'update_manual_review' $script:Source)
+    }
+
+    # A size skip is expected for large generated pull requests, and the comment already asks for manual review, so failing
+    # the run on every push only made the re-review look broken.
+    It 'warns instead of failing the run when the size gate skips an oversized pull request' {
+        foreach ($text in @($script:Source, $script:Lock)) {
+            $job = Get-NotificationJob 'notify_manual_review' $text
+            $step = [regex]::Match($job, '(?ms)- name: Warn about oversized re-review\s*$.*?(?=^\s*- name: |\z)').Value
+            $step | Should -Match "always\(\) && needs\.size_gate\.outputs\.within_cap == 'false'"
+            $step | Should -Match '::warning::'
+            $step | Should -Not -Match '\bexit\b'
+        }
     }
 
     It 'does not expose a template URL as a literal Markdown link to the link checker' {

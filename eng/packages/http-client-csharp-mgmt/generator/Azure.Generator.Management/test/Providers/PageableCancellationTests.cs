@@ -260,7 +260,7 @@ namespace Azure.Generator.Management.Tests.Providers
                 CancellationToken = method.Token,
                 ErrorOptions = behavior == "noThrow" ? ErrorOptions.NoThrow : ErrorOptions.Default
             };
-            var type = typeof(FooResource).Assembly.GetType("Azure.Generator.MgmtTypeSpec.Tests.FooResourceGetDependenciesAsyncCollectionResultOfT")!;
+            var type = typeof(FooResource).Assembly.GetType("Azure.Generator.MgmtTypeSpec.Tests.Foos+GetDependenciesAsyncCollectionResultOfT")!;
             var pageable = (AsyncPageable<FooDependency>)Activator.CreateInstance(
                 type, restClient, Guid.Parse(SubscriptionId), "group", "foo", context, "Test.GetDependencies")!;
             await using var iterator = Enumerate(pageable, pages).GetAsyncEnumerator(enumeration.Token);

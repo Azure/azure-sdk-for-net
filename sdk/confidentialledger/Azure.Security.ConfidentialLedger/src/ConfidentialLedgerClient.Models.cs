@@ -10,8 +10,8 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.Security.ConfidentialLedger
 {
-    [CodeGenSuppress("CreateLedgerEntry", typeof(LedgerEntry), typeof(string), typeof(string), typeof(bool?), typeof(CancellationToken))]
-    [CodeGenSuppress("CreateLedgerEntryAsync", typeof(LedgerEntry), typeof(string), typeof(string), typeof(bool?), typeof(CancellationToken))]
+    [CodeGenSuppress("CreateLedgerEntry", typeof(LedgerEntry), typeof(string), typeof(string), typeof(CancellationToken))]
+    [CodeGenSuppress("CreateLedgerEntryAsync", typeof(LedgerEntry), typeof(string), typeof(string), typeof(CancellationToken))]
     public partial class ConfidentialLedgerClient
     {
         /// <summary>
@@ -23,21 +23,14 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="entry"> Ledger entry. </param>
         /// <param name="collectionId"> The collection id. </param>
         /// <param name="tags"> Comma separated tags. </param>
-        /// <param name="waitForCommit">
-        /// Whether to wait for the transaction to be globally committed before
-        /// returning. When true, the response includes the transaction receipt, but
-        /// a disconnect before the response is received can prevent recovery of the
-        /// specific write. Use the default behavior and poll the transaction status
-        /// or receipt endpoints when unambiguous per-request recovery is required.
-        /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="entry"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<LedgerWriteResult> CreateLedgerEntry(LedgerEntry entry, string collectionId = default, string tags = default, bool? waitForCommit = default, CancellationToken cancellationToken = default)
+        public virtual Response<LedgerWriteResult> CreateLedgerEntry(LedgerEntry entry, string collectionId = default, string tags = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(entry, nameof(entry));
 
-            Response result = CreateLedgerEntry(entry, collectionId, tags, waitForCommit, cancellationToken.ToRequestContext());
+            Response result = CreateLedgerEntry(entry, collectionId, tags, cancellationToken.ToRequestContext());
             return Response.FromValue(LedgerWriteResult.FromResponse(result), result);
         }
 
@@ -50,21 +43,14 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="entry"> Ledger entry. </param>
         /// <param name="collectionId"> The collection id. </param>
         /// <param name="tags"> Comma separated tags. </param>
-        /// <param name="waitForCommit">
-        /// Whether to wait for the transaction to be globally committed before
-        /// returning. When true, the response includes the transaction receipt, but
-        /// a disconnect before the response is received can prevent recovery of the
-        /// specific write. Use the default behavior and poll the transaction status
-        /// or receipt endpoints when unambiguous per-request recovery is required.
-        /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="entry"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<LedgerWriteResult>> CreateLedgerEntryAsync(LedgerEntry entry, string collectionId = default, string tags = default, bool? waitForCommit = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<LedgerWriteResult>> CreateLedgerEntryAsync(LedgerEntry entry, string collectionId = default, string tags = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(entry, nameof(entry));
 
-            Response result = await CreateLedgerEntryAsync(entry, collectionId, tags, waitForCommit, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await CreateLedgerEntryAsync(entry, collectionId, tags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(LedgerWriteResult.FromResponse(result), result);
         }
 
@@ -77,7 +63,6 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="entry"> The ledger entry to post. </param>
         /// <param name="collectionId"> The collection id. </param>
         /// <param name="tags"> Comma separated tags. </param>
-        /// <param name="waitForCommit"> When <see langword="true"/>, the service holds the response until the transaction is globally committed and the returned operation is already completed (no status polling is performed). When <see langword="false"/>, the call returns after local commit and the transaction is tracked via status polling. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="entry"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code, or the operation failed. </exception>
@@ -86,12 +71,11 @@ namespace Azure.Security.ConfidentialLedger
             LedgerEntry entry,
             string collectionId = null,
             string tags = null,
-            bool waitForCommit = false,
             CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(entry, nameof(entry));
 
-            var operation = (PostLedgerEntryOperation)PostLedgerEntryImpl(waitUntil, entry, collectionId, tags, waitForCommit, cancellationToken.ToRequestContext());
+            var operation = (PostLedgerEntryOperation)PostLedgerEntryImpl(waitUntil, entry, collectionId, tags, cancellationToken.ToRequestContext());
             return new PostLedgerEntryResultOperation(operation, collectionId);
         }
 
@@ -104,7 +88,6 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="entry"> The ledger entry to post. </param>
         /// <param name="collectionId"> The collection id. </param>
         /// <param name="tags"> Comma separated tags. </param>
-        /// <param name="waitForCommit"> When <see langword="true"/>, the service holds the response until the transaction is globally committed and the returned operation is already completed (no status polling is performed). When <see langword="false"/>, the call returns after local commit and the transaction is tracked via status polling. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="entry"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code, or the operation failed. </exception>
@@ -113,12 +96,11 @@ namespace Azure.Security.ConfidentialLedger
             LedgerEntry entry,
             string collectionId = null,
             string tags = null,
-            bool waitForCommit = false,
             CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(entry, nameof(entry));
 
-            var operation = (PostLedgerEntryOperation)await PostLedgerEntryImplAsync(waitUntil, entry, collectionId, tags, waitForCommit, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            var operation = (PostLedgerEntryOperation)await PostLedgerEntryImplAsync(waitUntil, entry, collectionId, tags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return new PostLedgerEntryResultOperation(operation, collectionId);
         }
 

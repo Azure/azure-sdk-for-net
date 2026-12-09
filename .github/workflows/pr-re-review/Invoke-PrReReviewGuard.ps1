@@ -35,3 +35,6 @@ if ($markers.scopeBaseline) {
     $expected.ChangedFiles = $paths.Count
 }
 Write-Host (Assert-PrReReviewOutput -AgentOutput $output -Expected $expected)
+# With no owners file, for example from an exporter that predates it, a second re-raise needs no mentions.
+$sdkOwners = @(if ($env:REVIEW_SDK_OWNERS -and [IO.File]::Exists($env:REVIEW_SDK_OWNERS)) { ConvertFrom-Json ([IO.File]::ReadAllText($env:REVIEW_SDK_OWNERS)) })
+Write-Host (Assert-PrReReviewReRaises -AgentOutput $output -ThreadComments $expected.ThreadComments -Repository $env:GITHUB_REPOSITORY -Number $env:PR_NUMBER -SdkOwners $sdkOwners)

@@ -73,8 +73,8 @@ namespace Azure.Generator.Management.Providers.OperationMethodProviders
 
             var sendArguments = new ValueExpression[] { messageVariable, contextVariable.Property(nameof(RequestContext.CancellationToken)) };
             var send = _isAsync
-                ? This.Property("Pipeline").Invoke("SendAsync", sendArguments, null, true).Terminate()
-                : This.Property("Pipeline").Invoke("Send", sendArguments).Terminate();
+                ? new MemberExpression(null, "Pipeline").Invoke("SendAsync", sendArguments, null, true).Terminate()
+                : new MemberExpression(null, "Pipeline").Invoke("Send", sendArguments).Terminate();
             var declaration = Declare("response", typeof(Response), messageVariable.Property("Response"), out var response);
             responseVariable = response.As<Response>();
             var status = response.Property(nameof(Response.Status));

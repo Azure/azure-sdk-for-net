@@ -47,7 +47,7 @@ BeforeAll {
         param([string]$Id, [string]$Created, [string]$Published = $Created)
 
         return @{
-            author = @{ login = 'reviewer' }; body = "comment $Id"; createdAt = $Created; publishedAt = $Published
+            author = @{ login = 'reviewer' }; body = "comment $Id"; createdAt = $Created; publishedAt = $Published; databaseId = [long]$Id
             url = "https://github.com/Azure/azure-sdk-for-net/pull/1#discussion_r$Id"; path = 'src/Client.cs'; line = 2; originalLine = 2
             pullRequestReview = @{ submittedAt = $Published }
         }
@@ -82,9 +82,10 @@ BeforeAll {
         return [ordered]@{ type = 'tool.execution_start'; data = $data }
     }
 
-    function Write-AgentOutput([string]$Coverage) {
+    function Write-AgentOutput([string]$Coverage, [string[]]$Comments = @()) {
+        $inline = @(foreach ($body in $Comments) { @{ type = 'create_pull_request_review_comment'; path = 'src/Client.cs'; line = 1; body = $body } })
         $review = @{ type = 'submit_pull_request_review'; event = 'COMMENT'; body = "Re-review.`n`n$Coverage" }
-        [IO.File]::WriteAllText($env:AGENT_OUTPUT, (ConvertTo-Json -Depth 10 -InputObject @{ items = @($review); errors = @() }))
+        [IO.File]::WriteAllText($env:AGENT_OUTPUT, (ConvertTo-Json -Depth 10 -InputObject @{ items = @($inline + $review); errors = @() }))
     }
 }
 
@@ -127,7 +128,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
         foreach ($entry in $script:SavedEnvironment.GetEnumerator()) { [Environment]::SetEnvironmentVariable($entry.Key, $entry.Value) }
     }
 
-    It 'exports the replayed commits'' diff and only the history visible at the cutoff' {
+    It 'exports the replayed commits'' diff, the .NET SDK owners, and only the history visible at the cutoff' {
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains "repos/Azure/azure-sdk-for-net/compare/$('b' * 40)...$('a' * 40)?per_page=1" } {
             ConvertTo-Json -Depth 5 -Compress -InputObject @{
                 merge_base_commit = @{ sha = 'c' * 40 }
@@ -147,7 +148,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
             '[[{"id":1,"state":"COMMENTED","submitted_at":"2026-11-10T15:49:00Z","user":{"login":"glharper"},"body":"before"},{"id":2,"state":"COMMENTED","submitted_at":"2026-11-11T08:00:00Z","user":{"login":"m-nash"},"body":"after"},{"id":3,"state":"PENDING","user":{"login":"m-nash"},"body":"draft"}]]'
         }
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/issues/1/comments?per_page=100' } {
-            '[[{"id":10,"created_at":"2026-11-10T10:00:00Z","user":{"login":"author"},"body":"before"}],[{"id":11,"created_at":"2026-11-12T10:00:00Z","user":{"login":"author"},"body":"after"}]]'
+            '[[{"id":10,"created_at":"2026-11-10T10:00:00Z","user":{"login":"author"},"author_association":"MEMBER","body":"before"}],[{"id":11,"created_at":"2026-11-12T10:00:00Z","user":{"login":"author"},"author_association":"MEMBER","body":"after"}]]'
         }
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1' } {
             ConvertTo-Json -Compress -InputObject @{ title = 'Title'; body = 'Body'; state = 'closed'; merged = $true; user = @{ login = 'author' }; base = @{ ref = 'main'; sha = 'f' * 40 }; head = @{ ref = 'feature'; sha = 'e' * 40 } }
@@ -170,11 +171,16 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
         @($threads.review_threads.id) | Should -Be @('PRRT_before')
         @($threads.review_threads[0].comments.html_url) | Should -Be @('https://github.com/Azure/azure-sdk-for-net/pull/1#discussion_r100')
         @((Get-Content (Join-Path $history 'reviews.json') -Raw | ConvertFrom-Json).id) | Should -Be @(1)
-        @((Get-Content (Join-Path $history 'issue-comments.json') -Raw | ConvertFrom-Json).id) | Should -Be @(10)
+        Test-Path (Join-Path $history 'issue-comments.json') | Should -BeFalse
+        @((Get-Content (Join-Path $env:REVIEW_INPUT_DIR 'conversation-comments.json') -Raw | ConvertFrom-Json).comments.id) | Should -Be @(10)
         $replay = Get-Content (Join-Path (Split-Path $env:REVIEW_INPUT_MARKERS) 'replay.json') -Raw | ConvertFrom-Json
         $replay.threads | Should -Be 1
         $replay.changedFiles | Should -Be 1
         $replay.mergeBaseSha | Should -BeExactly $script:MergeBaseSha
+        $replay.repository | Should -BeExactly 'Azure/azure-sdk-for-net'
+        @($replay.threadComments.id) | Should -Be @(100)
+        @($replay.threadComments.body) | Should -Be @('comment 100')
+        @($replay.sdkOwners) | Should -Be @(Get-PrReReviewSdkOwners -Author 'author')
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly -ParameterFilter { $Arguments -like '*/pulls/1/files*' }
     }
 
@@ -270,9 +276,14 @@ Describe 'Invoke-PrReReviewReplayGuard.ps1' {
         $env:REVIEW_REPLAY = Join-Path $root 'replay.json'
         $env:REVIEW_REPLAY_RESULT = Join-Path $root 'result' 'replay-result.json'
         $env:GITHUB_STEP_SUMMARY = Join-Path $root 'summary.md'
-        [IO.File]::WriteAllText($env:REVIEW_REPLAY, (ConvertTo-Json -InputObject ([ordered]@{
-            pullRequest = 1; headSha = $script:HeadSha; baseSha = $script:BaseSha; mergeBaseSha = $script:MergeBaseSha
+        [IO.File]::WriteAllText($env:REVIEW_REPLAY, (ConvertTo-Json -Depth 5 -InputObject ([ordered]@{
+            repository = 'Azure/azure-sdk-for-net'; pullRequest = 1; headSha = $script:HeadSha; baseSha = $script:BaseSha; mergeBaseSha = $script:MergeBaseSha
             historyCutoff = '2026-11-10T19:43:40Z'; changedFiles = 1; threads = 2
+            threadComments = @(
+                @{ id = 101; body = '🟡 Check the response for null before reading Value.' }
+                @{ id = 201; body = "Re-raising https://github.com/Azure/azure-sdk-for-net/pull/1#discussion_r101`n🟡 The null check is still missing." }
+            )
+            sdkOwners = @('JonathanGiles', 'ArthurMa1978')
         })))
         $marker = 'feedfacecafebeef'
         $env:REVIEW_INPUT_MARKERS = Join-Path $root 'markers.json'
@@ -297,11 +308,23 @@ Describe 'Invoke-PrReReviewReplayGuard.ps1' {
         $result.outcome | Should -BeExactly $Outcome
         $result.coverage.passed | Should -Be ($Outcome -eq 'would-publish')
         $result.readCoverage.passed | Should -BeTrue
+        $result.reRaises.passed | Should -BeTrue
         $result.contaminated | Should -BeFalse
         $items = (Get-Content $env:REVIEW_REPLAY_RESULT -Raw | ConvertFrom-Json -AsHashtable).items
         $items -is [array] | Should -BeTrue
         @($items.type) | Should -Be @('submit_pull_request_review')
         Get-Content $env:GITHUB_STEP_SUMMARY -Raw | Should -Match "Outcome: \*\*$Outcome\*\*"
+    }
+
+    It 'records a review whose re-raise breaks the limits on the replayed threads as blocked' {
+        Write-AgentOutput 'Coverage: 2/2 threads fetched, 1/1 unresolved threads verified, 1/1 changed files reviewed' -Comments "Re-raising https://github.com/Azure/azure-sdk-for-net/pull/1#discussion_r201`n🟡 Still missing."
+        { & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewReplayGuard.ps1') } | Should -Not -Throw
+        $result = Get-Content $env:REVIEW_REPLAY_RESULT -Raw | ConvertFrom-Json
+        $result.outcome | Should -BeExactly 'blocked'
+        $result.coverage.passed | Should -BeTrue
+        $result.reRaises.passed | Should -BeFalse
+        $result.reRaises.message | Should -BeLike '*@JonathanGiles, @ArthurMa1978*'
+        Get-Content $env:GITHUB_STEP_SUMMARY -Raw | Should -Match '\| Re-raise limits \| False \|'
     }
 
     It 'records a run that read the current pull request as contaminated' {

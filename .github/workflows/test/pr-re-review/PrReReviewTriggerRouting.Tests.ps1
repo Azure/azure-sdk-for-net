@@ -288,18 +288,6 @@ Describe 'pr-re-review trigger routing' {
         }
     }
 
-    It 'reopens review threads for a pull request but never for a replay' {
-        $condition = Get-JobCondition 'unresolve_review_thread'
-        # Stand in for the two functions the evaluator does not support: the run is not cancelled, and the agent asked to reopen a thread.
-        foreach ($call in '!cancelled()', "contains(needs.agent.outputs.output_types, 'unresolve_review_thread')") {
-            $condition.Contains($call, [StringComparison]::Ordinal) | Should -BeTrue -Because 'a changed condition shape means this test needs revisiting'
-            $condition = $condition.Replace($call, 'true')
-        }
-        $needs = @{ agent = @{ result = 'success' }; safe_outputs = @{ result = 'success' } }
-        Test-WorkflowCondition $condition @{ github = @{ event_name = 'pull_request' }; needs = $needs } | Should -BeTrue
-        Test-WorkflowCondition $condition @{ github = @{ event_name = 'workflow_dispatch' }; needs = $needs } | Should -BeFalse
-    }
-
     It 'starts the agent only when the size gate measured a read set within the limit (within_cap ''<WithinCap>'')' -ForEach @(
         @{ WithinCap = 'true'; Runs = $true }
         @{ WithinCap = 'false'; Runs = $false }
@@ -333,10 +321,8 @@ Describe 'pr-re-review trigger routing' {
 
     It 'never creates a baseline receipt for a replay' {
         $condition = Get-JobCondition 'baseline-receipt'
-        foreach ($call in '!cancelled()', "!contains(needs.agent.outputs.output_types, 'unresolve_review_thread')") {
-            $condition.Contains($call, [StringComparison]::Ordinal) | Should -BeTrue
-            $condition = $condition.Replace($call, 'true')
-        }
+        $condition.Contains('!cancelled()', [StringComparison]::Ordinal) | Should -BeTrue
+        $condition = $condition.Replace('!cancelled()', 'true')
         $needs = @{
             agent = @{ result = 'success' }
             detection = @{ result = 'success'; outputs = @{ detection_conclusion = 'success' } }
@@ -374,7 +360,6 @@ Describe 'pr-re-review trigger routing' {
         $text | Should -Match "needs\.safe_outputs\.outputs\.process_safe_outputs_items_applied != '0'"
         $text | Should -Match "needs\.detection\.outputs\.detection_conclusion == 'success'"
         $text | Should -Match 'github\.run_attempt == 1'
-        $text | Should -Match "!contains\(needs\.agent\.outputs\.output_types, 'unresolve_review_thread'\)"
         $text | Should -Match "if: steps\.receipt\.outputs\.created == 'true'"
         $text | Should -Match "if: steps\.baseline-upload\.outcome == 'success'"
         $text | Should -Match 'continue-on-error: true'

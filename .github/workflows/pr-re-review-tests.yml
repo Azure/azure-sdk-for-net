@@ -22,7 +22,6 @@ jobs:
           persist-credentials: false
           sparse-checkout: .github
 
-      # The unresolve-thread Pester tests execute the workflow's JavaScript using Node on the runner.
       - name: Run PR re-review guard and routing tests
         shell: pwsh
         run: |
