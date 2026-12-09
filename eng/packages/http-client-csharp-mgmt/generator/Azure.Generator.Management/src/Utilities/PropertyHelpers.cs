@@ -82,7 +82,7 @@ namespace Azure.Generator.Management.Utilities
 
         public static MethodBodyStatement BuildGetter(bool? includeGetterNullCheck, PropertyProvider internalProperty, TypeProvider innerModel, PropertyProvider innerProperty, CSharpType publicPropertyType)
         {
-            var checkNullExpression = new MemberExpression(null, internalProperty.Name).Is(Null);
+            var checkNullExpression = This.Property(internalProperty.Name).Is(Null);
             ValueExpression value = new MemberExpression(internalProperty, innerProperty.Name);
             if (publicPropertyType is { IsValueType: true, IsNullable: false } && innerProperty.Type.IsNullable)
             {
@@ -175,7 +175,7 @@ namespace Azure.Generator.Management.Utilities
             }
 
             var setter = new List<MethodBodyStatement>();
-            var internalPropertyExpression = new MemberExpression(null, internalProperty.Name);
+            var internalPropertyExpression = This.Property(internalProperty.Name);
             var needsUnwrap = isPropertyLiftedToNullable && innerProperty.Type.IsValueType && !innerProperty.Type.IsNullable;
             if (needsUnwrap)
             {
@@ -218,7 +218,7 @@ namespace Azure.Generator.Management.Utilities
         // preserve and assigning default(T) would silently corrupt the inner leaf).
         private static MethodBodyStatement BuildLazyCreateAndAssignSetter(ModelProvider innerModel, PropertyProvider internalProperty, PropertyProvider innerProperty, bool isPropertyLiftedToNullable)
         {
-            var internalPropertyExpression = new MemberExpression(null, internalProperty.Name);
+            var internalPropertyExpression = This.Property(internalProperty.Name);
             var needsUnwrap = isPropertyLiftedToNullable && innerProperty.Type.IsValueType && !innerProperty.Type.IsNullable;
             var lazyCreateAndAssign = new List<MethodBodyStatement>
             {

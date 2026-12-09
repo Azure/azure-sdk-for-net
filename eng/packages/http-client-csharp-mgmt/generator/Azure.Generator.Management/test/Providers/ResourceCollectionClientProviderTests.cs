@@ -675,7 +675,7 @@ namespace Azure.Generator.Management.Tests.Providers
             var body = collection.Methods.Single(m => m.Signature.Name == methodName).BodyStatements!.ToDisplayString();
 
             Assert.That(body, Does.Contain("CreateCheckExistenceRequest"));
-            Assert.That(body, Does.Contain("Guid.Parse(Id.ResourceGroupName)"));
+            Assert.That(body, Does.Contain("Guid.Parse(this.Id.ResourceGroupName)"));
         }
 
         [TestCase("Exists")]
