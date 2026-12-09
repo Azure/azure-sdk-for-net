@@ -283,7 +283,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TenantAccessInfoData, TenantAccessInfoResource>(new TenantAccessInfoDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<TenantAccessInfoData, TenantAccessInfoResource>(new TenantAccess.GetByServiceAsyncCollectionResultOfT(
                 _tenantAccessRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TenantAccessInfoData, TenantAccessInfoResource>(new TenantAccessInfoDataCollectionResultOfT(
+            return new PageableWrapper<TenantAccessInfoData, TenantAccessInfoResource>(new TenantAccess.GetByServiceCollectionResultOfT(
                 _tenantAccessRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -471,7 +471,7 @@ namespace Azure.ResourceManager.Billing.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingOperationInfoAsyncCollectionResultOfT(OperationsRestClient, context, "MockableBillingTenantResource.GetAll");
+            return new Operations.GetAllAsyncCollectionResultOfT(OperationsRestClient, context, "MockableBillingTenantResource.GetAll");
         }
 
         /// <summary>
@@ -499,7 +499,7 @@ namespace Azure.ResourceManager.Billing.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingOperationInfoCollectionResultOfT(OperationsRestClient, context, "MockableBillingTenantResource.GetAll");
+            return new Operations.GetAllCollectionResultOfT(OperationsRestClient, context, "MockableBillingTenantResource.GetAll");
         }
 
         /// <summary>

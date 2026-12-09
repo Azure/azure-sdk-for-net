@@ -436,7 +436,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new CognitiveServicesResourceSkuAsyncCollectionResultOfT(
+            return new Deployments.GetSkusAsyncCollectionResultOfT(
                 _deploymentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -475,7 +475,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new CognitiveServicesResourceSkuCollectionResultOfT(
+            return new Deployments.GetSkusCollectionResultOfT(
                 _deploymentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

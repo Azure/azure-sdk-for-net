@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OSImageData, OsImageResource>(new OSImageDataAsyncCollectionResultOfT(_osImagesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OsImageCollection.GetAll"), data => new OsImageResource(Client, data));
+            return new AsyncPageableWrapper<OSImageData, OsImageResource>(new OSImages.GetBySubscriptionLocationResourceAsyncCollectionResultOfT(_osImagesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OsImageCollection.GetAll"), data => new OsImageResource(Client, data));
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OSImageData, OsImageResource>(new OSImageDataCollectionResultOfT(_osImagesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OsImageCollection.GetAll"), data => new OsImageResource(Client, data));
+            return new PageableWrapper<OSImageData, OsImageResource>(new OSImages.GetBySubscriptionLocationResourceCollectionResultOfT(_osImagesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OsImageCollection.GetAll"), data => new OsImageResource(Client, data));
         }
 
         /// <summary>

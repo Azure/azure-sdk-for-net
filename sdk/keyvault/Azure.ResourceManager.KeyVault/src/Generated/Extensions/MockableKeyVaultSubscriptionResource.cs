@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.KeyVault.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KeyVaultData, KeyVaultResource>(new KeyVaultDataAsync0CollectionResultOfT(VaultsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableKeyVaultSubscriptionResource.GetKeyVaults"), data => new KeyVaultResource(Client, data));
+            return new AsyncPageableWrapper<KeyVaultData, KeyVaultResource>(new Vaults.GetBySubscriptionAsyncCollectionResultOfT(VaultsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableKeyVaultSubscriptionResource.GetKeyVaults"), data => new KeyVaultResource(Client, data));
         }
 
         /// <summary>
@@ -247,7 +247,7 @@ namespace Azure.ResourceManager.KeyVault.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KeyVaultData, KeyVaultResource>(new KeyVaultData0CollectionResultOfT(VaultsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableKeyVaultSubscriptionResource.GetKeyVaults"), data => new KeyVaultResource(Client, data));
+            return new PageableWrapper<KeyVaultData, KeyVaultResource>(new Vaults.GetBySubscriptionCollectionResultOfT(VaultsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableKeyVaultSubscriptionResource.GetKeyVaults"), data => new KeyVaultResource(Client, data));
         }
 
         /// <summary>
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.KeyVault.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedHsmData, ManagedHsmResource>(new ManagedHsmDataAsync0CollectionResultOfT(ManagedHsmsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableKeyVaultSubscriptionResource.GetManagedHsms"), data => new ManagedHsmResource(Client, data));
+            return new AsyncPageableWrapper<ManagedHsmData, ManagedHsmResource>(new ManagedHsms.GetBySubscriptionAsyncCollectionResultOfT(ManagedHsmsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableKeyVaultSubscriptionResource.GetManagedHsms"), data => new ManagedHsmResource(Client, data));
         }
 
         /// <summary>
@@ -305,7 +305,7 @@ namespace Azure.ResourceManager.KeyVault.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedHsmData, ManagedHsmResource>(new ManagedHsmData0CollectionResultOfT(ManagedHsmsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableKeyVaultSubscriptionResource.GetManagedHsms"), data => new ManagedHsmResource(Client, data));
+            return new PageableWrapper<ManagedHsmData, ManagedHsmResource>(new ManagedHsms.GetBySubscriptionCollectionResultOfT(ManagedHsmsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableKeyVaultSubscriptionResource.GetManagedHsms"), data => new ManagedHsmResource(Client, data));
         }
 
         /// <summary>
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.KeyVault.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeletedKeyVaultData, DeletedKeyVaultResource>(new DeletedKeyVaultDataAsyncCollectionResultOfT(VaultsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKeyVaultSubscriptionResource.GetDeletedKeyVaults"), data => new DeletedKeyVaultResource(Client, data));
+            return new AsyncPageableWrapper<DeletedKeyVaultData, DeletedKeyVaultResource>(new VaultsOperationGroup.GetDeletedKeyVaultsAsyncCollectionResultOfT(VaultsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKeyVaultSubscriptionResource.GetDeletedKeyVaults"), data => new DeletedKeyVaultResource(Client, data));
         }
 
         /// <summary>
@@ -361,7 +361,7 @@ namespace Azure.ResourceManager.KeyVault.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeletedKeyVaultData, DeletedKeyVaultResource>(new DeletedKeyVaultDataCollectionResultOfT(VaultsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKeyVaultSubscriptionResource.GetDeletedKeyVaults"), data => new DeletedKeyVaultResource(Client, data));
+            return new PageableWrapper<DeletedKeyVaultData, DeletedKeyVaultResource>(new VaultsOperationGroup.GetDeletedKeyVaultsCollectionResultOfT(VaultsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKeyVaultSubscriptionResource.GetDeletedKeyVaults"), data => new DeletedKeyVaultResource(Client, data));
         }
 
         /// <summary>
@@ -485,7 +485,7 @@ namespace Azure.ResourceManager.KeyVault.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeletedManagedHsmData, DeletedManagedHsmResource>(new DeletedManagedHsmDataAsyncCollectionResultOfT(ManagedHsmsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKeyVaultSubscriptionResource.GetDeletedManagedHsms"), data => new DeletedManagedHsmResource(Client, data));
+            return new AsyncPageableWrapper<DeletedManagedHsmData, DeletedManagedHsmResource>(new ManagedHsmsOperationGroup.GetDeletedManagedHsmsAsyncCollectionResultOfT(ManagedHsmsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKeyVaultSubscriptionResource.GetDeletedManagedHsms"), data => new DeletedManagedHsmResource(Client, data));
         }
 
         /// <summary>
@@ -513,7 +513,7 @@ namespace Azure.ResourceManager.KeyVault.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeletedManagedHsmData, DeletedManagedHsmResource>(new DeletedManagedHsmDataCollectionResultOfT(ManagedHsmsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKeyVaultSubscriptionResource.GetDeletedManagedHsms"), data => new DeletedManagedHsmResource(Client, data));
+            return new PageableWrapper<DeletedManagedHsmData, DeletedManagedHsmResource>(new ManagedHsmsOperationGroup.GetDeletedManagedHsmsCollectionResultOfT(ManagedHsmsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKeyVaultSubscriptionResource.GetDeletedManagedHsms"), data => new DeletedManagedHsmResource(Client, data));
         }
 
         /// <summary>

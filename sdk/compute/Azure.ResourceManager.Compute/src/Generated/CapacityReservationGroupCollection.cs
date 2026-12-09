@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CapacityReservationGroupData, CapacityReservationGroupResource>(new CapacityReservationGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CapacityReservationGroupData, CapacityReservationGroupResource>(new CapacityReservationGroups.GetByResourceGroupAsyncCollectionResultOfT(
                 _capacityReservationGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -326,7 +326,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CapacityReservationGroupData, CapacityReservationGroupResource>(new CapacityReservationGroupDataCollectionResultOfT(
+            return new PageableWrapper<CapacityReservationGroupData, CapacityReservationGroupResource>(new CapacityReservationGroups.GetByResourceGroupCollectionResultOfT(
                 _capacityReservationGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

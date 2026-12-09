@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PureStorageReservationData, PureStorageReservationResource>(new PureStorageReservationDataAsync0CollectionResultOfT(ReservationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePureStorageBlockSubscriptionResource.GetPureStorageReservations"), data => new PureStorageReservationResource(Client, data));
+            return new AsyncPageableWrapper<PureStorageReservationData, PureStorageReservationResource>(new Reservations.GetBySubscriptionAsyncCollectionResultOfT(ReservationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePureStorageBlockSubscriptionResource.GetPureStorageReservations"), data => new PureStorageReservationResource(Client, data));
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PureStorageReservationData, PureStorageReservationResource>(new PureStorageReservationData0CollectionResultOfT(ReservationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePureStorageBlockSubscriptionResource.GetPureStorageReservations"), data => new PureStorageReservationResource(Client, data));
+            return new PageableWrapper<PureStorageReservationData, PureStorageReservationResource>(new Reservations.GetBySubscriptionCollectionResultOfT(ReservationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePureStorageBlockSubscriptionResource.GetPureStorageReservations"), data => new PureStorageReservationResource(Client, data));
         }
 
         /// <summary>
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PureStoragePoolData, PureStoragePoolResource>(new PureStoragePoolDataAsync0CollectionResultOfT(StoragePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePureStorageBlockSubscriptionResource.GetPureStoragePools"), data => new PureStoragePoolResource(Client, data));
+            return new AsyncPageableWrapper<PureStoragePoolData, PureStoragePoolResource>(new StoragePools.GetBySubscriptionAsyncCollectionResultOfT(StoragePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePureStorageBlockSubscriptionResource.GetPureStoragePools"), data => new PureStoragePoolResource(Client, data));
         }
 
         /// <summary>
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PureStoragePoolData, PureStoragePoolResource>(new PureStoragePoolData0CollectionResultOfT(StoragePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePureStorageBlockSubscriptionResource.GetPureStoragePools"), data => new PureStoragePoolResource(Client, data));
+            return new PageableWrapper<PureStoragePoolData, PureStoragePoolResource>(new StoragePools.GetBySubscriptionCollectionResultOfT(StoragePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePureStorageBlockSubscriptionResource.GetPureStoragePools"), data => new PureStoragePoolResource(Client, data));
         }
 
         /// <summary>

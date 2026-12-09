@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new DisconnectedOperationDataAsync0CollectionResultOfT(DisconnectedRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDisconnectedOperationsSubscriptionResource.GetDisconnectedOperations"), data => new DisconnectedOperationResource(Client, data));
+            return new AsyncPageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new Disconnected.GetBySubscriptionAsyncCollectionResultOfT(DisconnectedRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDisconnectedOperationsSubscriptionResource.GetDisconnectedOperations"), data => new DisconnectedOperationResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new DisconnectedOperationData0CollectionResultOfT(DisconnectedRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDisconnectedOperationsSubscriptionResource.GetDisconnectedOperations"), data => new DisconnectedOperationResource(Client, data));
+            return new PageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new Disconnected.GetBySubscriptionCollectionResultOfT(DisconnectedRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDisconnectedOperationsSubscriptionResource.GetDisconnectedOperations"), data => new DisconnectedOperationResource(Client, data));
         }
     }
 }

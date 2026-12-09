@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.Communication.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CommunicationServiceResourceData, CommunicationServiceResource>(new CommunicationServiceResourceDataAsync0CollectionResultOfT(CommunicationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetCommunicationServiceResources"), data => new CommunicationServiceResource(Client, data));
+            return new AsyncPageableWrapper<CommunicationServiceResourceData, CommunicationServiceResource>(new CommunicationServices.GetBySubscriptionAsyncCollectionResultOfT(CommunicationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetCommunicationServiceResources"), data => new CommunicationServiceResource(Client, data));
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.Communication.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CommunicationServiceResourceData, CommunicationServiceResource>(new CommunicationServiceResourceData0CollectionResultOfT(CommunicationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetCommunicationServiceResources"), data => new CommunicationServiceResource(Client, data));
+            return new PageableWrapper<CommunicationServiceResourceData, CommunicationServiceResource>(new CommunicationServices.GetBySubscriptionCollectionResultOfT(CommunicationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetCommunicationServiceResources"), data => new CommunicationServiceResource(Client, data));
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Communication.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EmailServiceResourceData, EmailServiceResource>(new EmailServiceResourceDataAsync0CollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetEmailServiceResources"), data => new EmailServiceResource(Client, data));
+            return new AsyncPageableWrapper<EmailServiceResourceData, EmailServiceResource>(new EmailServices.GetBySubscriptionAsyncCollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetEmailServiceResources"), data => new EmailServiceResource(Client, data));
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Communication.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EmailServiceResourceData, EmailServiceResource>(new EmailServiceResourceData0CollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetEmailServiceResources"), data => new EmailServiceResource(Client, data));
+            return new PageableWrapper<EmailServiceResourceData, EmailServiceResource>(new EmailServices.GetBySubscriptionCollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetEmailServiceResources"), data => new EmailServiceResource(Client, data));
         }
 
         /// <summary>
@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.Communication.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MockableCommunicationSubscriptionResourceGetVerifiedExchangeOnlineDomainsEmailServicesAsyncCollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetVerifiedExchangeOnlineDomainsEmailServices");
+            return new EmailServices.GetVerifiedExchangeOnlineDomainsEmailServicesAsyncCollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetVerifiedExchangeOnlineDomainsEmailServices");
         }
 
         /// <summary>
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.Communication.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MockableCommunicationSubscriptionResourceGetVerifiedExchangeOnlineDomainsEmailServicesCollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetVerifiedExchangeOnlineDomainsEmailServices");
+            return new EmailServices.GetVerifiedExchangeOnlineDomainsEmailServicesCollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetVerifiedExchangeOnlineDomainsEmailServices");
         }
     }
 }
