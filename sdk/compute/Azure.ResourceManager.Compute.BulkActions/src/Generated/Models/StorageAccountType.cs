@@ -12,28 +12,28 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies the storage account type for the managed disk. Managed OS disk storage account type can only be set when you create the scale set. NOTE: UltraSSD_LRS can only be used with data disks. It cannot be used with OS Disk. Standard_LRS uses Standard HDD. StandardSSD_LRS uses Standard SSD. Premium_LRS uses Premium SSD. UltraSSD_LRS uses Ultra disk. Premium_ZRS uses Premium SSD zone redundant storage. StandardSSD_ZRS uses Standard SSD zone redundant storage. For more information regarding disks supported for Windows Virtual Machines, refer to https://docs.microsoft.com/azure/virtual-machines/windows/disks-types and, for Linux Virtual Machines, refer to https://docs.microsoft.com/azure/virtual-machines/linux/disks-types. </summary>
-    public readonly partial struct StorageAccountTypes : IEquatable<StorageAccountTypes>
+    public readonly partial struct StorageAccountType : IEquatable<StorageAccountType>
     {
         private readonly string _value;
         /// <summary> Standard_LRS storage account type. </summary>
-        private const string StandardLRSValue = "Standard_LRS";
+        private const string StandardLrsValue = "Standard_LRS";
         /// <summary> Premium_LRS storage account type. </summary>
-        private const string PremiumLRSValue = "Premium_LRS";
+        private const string PremiumLrsValue = "Premium_LRS";
         /// <summary> StandardSSD_LRS storage account type. </summary>
-        private const string StandardSSDLRSValue = "StandardSSD_LRS";
+        private const string StandardSsdLrsValue = "StandardSSD_LRS";
         /// <summary> UltraSSD_LRS storage account type. </summary>
-        private const string UltraSSDLRSValue = "UltraSSD_LRS";
+        private const string UltraSsdLrsValue = "UltraSSD_LRS";
         /// <summary> Premium_ZRS storage account type. </summary>
-        private const string PremiumZRSValue = "Premium_ZRS";
+        private const string PremiumZrsValue = "Premium_ZRS";
         /// <summary> StandardSSD_ZRS storage account type. </summary>
-        private const string StandardSSDZRSValue = "StandardSSD_ZRS";
+        private const string StandardSsdZrsValue = "StandardSSD_ZRS";
         /// <summary> PremiumV2_LRS storage account type. </summary>
-        private const string PremiumV2LRSValue = "PremiumV2_LRS";
+        private const string PremiumV2LrsValue = "PremiumV2_LRS";
 
-        /// <summary> Initializes a new instance of <see cref="StorageAccountTypes"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="StorageAccountType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public StorageAccountTypes(string value)
+        public StorageAccountType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -41,50 +41,50 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> Standard_LRS storage account type. </summary>
-        public static StorageAccountTypes StandardLRS { get; } = new StorageAccountTypes(StandardLRSValue);
+        public static StorageAccountType StandardLrs { get; } = new StorageAccountType(StandardLrsValue);
 
         /// <summary> Premium_LRS storage account type. </summary>
-        public static StorageAccountTypes PremiumLRS { get; } = new StorageAccountTypes(PremiumLRSValue);
+        public static StorageAccountType PremiumLrs { get; } = new StorageAccountType(PremiumLrsValue);
 
         /// <summary> StandardSSD_LRS storage account type. </summary>
-        public static StorageAccountTypes StandardSSDLRS { get; } = new StorageAccountTypes(StandardSSDLRSValue);
+        public static StorageAccountType StandardSsdLrs { get; } = new StorageAccountType(StandardSsdLrsValue);
 
         /// <summary> UltraSSD_LRS storage account type. </summary>
-        public static StorageAccountTypes UltraSSDLRS { get; } = new StorageAccountTypes(UltraSSDLRSValue);
+        public static StorageAccountType UltraSsdLrs { get; } = new StorageAccountType(UltraSsdLrsValue);
 
         /// <summary> Premium_ZRS storage account type. </summary>
-        public static StorageAccountTypes PremiumZRS { get; } = new StorageAccountTypes(PremiumZRSValue);
+        public static StorageAccountType PremiumZrs { get; } = new StorageAccountType(PremiumZrsValue);
 
         /// <summary> StandardSSD_ZRS storage account type. </summary>
-        public static StorageAccountTypes StandardSSDZRS { get; } = new StorageAccountTypes(StandardSSDZRSValue);
+        public static StorageAccountType StandardSsdZrs { get; } = new StorageAccountType(StandardSsdZrsValue);
 
         /// <summary> PremiumV2_LRS storage account type. </summary>
-        public static StorageAccountTypes PremiumV2LRS { get; } = new StorageAccountTypes(PremiumV2LRSValue);
+        public static StorageAccountType PremiumV2Lrs { get; } = new StorageAccountType(PremiumV2LrsValue);
 
-        /// <summary> Determines if two <see cref="StorageAccountTypes"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="StorageAccountType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(StorageAccountTypes left, StorageAccountTypes right) => left.Equals(right);
+        public static bool operator ==(StorageAccountType left, StorageAccountType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="StorageAccountTypes"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="StorageAccountType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(StorageAccountTypes left, StorageAccountTypes right) => !left.Equals(right);
+        public static bool operator !=(StorageAccountType left, StorageAccountType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="StorageAccountTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="StorageAccountType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator StorageAccountTypes(string value) => new StorageAccountTypes(value);
+        public static implicit operator StorageAccountType(string value) => new StorageAccountType(value);
 
-        /// <summary> Converts a string to a <see cref="StorageAccountTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="StorageAccountType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator StorageAccountTypes?(string value) => value == null ? (StorageAccountTypes?)null : new StorageAccountTypes(value);
+        public static implicit operator StorageAccountType?(string value) => value == null ? (StorageAccountType?)null : new StorageAccountType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is StorageAccountTypes other && Equals(other);
+        public override bool Equals(object obj) => obj is StorageAccountType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(StorageAccountTypes other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(StorageAccountType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

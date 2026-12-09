@@ -12,7 +12,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies the EncryptionType of the managed disk. It is set to DiskWithVMGuestState for encryption of the managed disk along with VMGuestState blob, VMGuestStateOnly for encryption of just the VMGuestState blob, and NonPersistedTPM for not persisting firmware state in the VMGuestState blob.. <b>Note:</b> It can be set for only Confidential VMs. </summary>
-    public readonly partial struct SecurityEncryptionTypes : IEquatable<SecurityEncryptionTypes>
+    public readonly partial struct SecurityEncryptionType : IEquatable<SecurityEncryptionType>
     {
         private readonly string _value;
         /// <summary> VMGuestStateOnly encryption. </summary>
@@ -20,12 +20,12 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> DiskWithVMGuestState encryption. </summary>
         private const string DiskWithVMGuestStateValue = "DiskWithVMGuestState";
         /// <summary> NonPersistedTPM encryption. </summary>
-        private const string NonPersistedTPMValue = "NonPersistedTPM";
+        private const string NonPersistedTpmValue = "NonPersistedTPM";
 
-        /// <summary> Initializes a new instance of <see cref="SecurityEncryptionTypes"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SecurityEncryptionType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public SecurityEncryptionTypes(string value)
+        public SecurityEncryptionType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -33,38 +33,38 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> VMGuestStateOnly encryption. </summary>
-        public static SecurityEncryptionTypes VMGuestStateOnly { get; } = new SecurityEncryptionTypes(VMGuestStateOnlyValue);
+        public static SecurityEncryptionType VMGuestStateOnly { get; } = new SecurityEncryptionType(VMGuestStateOnlyValue);
 
         /// <summary> DiskWithVMGuestState encryption. </summary>
-        public static SecurityEncryptionTypes DiskWithVMGuestState { get; } = new SecurityEncryptionTypes(DiskWithVMGuestStateValue);
+        public static SecurityEncryptionType DiskWithVMGuestState { get; } = new SecurityEncryptionType(DiskWithVMGuestStateValue);
 
         /// <summary> NonPersistedTPM encryption. </summary>
-        public static SecurityEncryptionTypes NonPersistedTPM { get; } = new SecurityEncryptionTypes(NonPersistedTPMValue);
+        public static SecurityEncryptionType NonPersistedTpm { get; } = new SecurityEncryptionType(NonPersistedTpmValue);
 
-        /// <summary> Determines if two <see cref="SecurityEncryptionTypes"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SecurityEncryptionType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(SecurityEncryptionTypes left, SecurityEncryptionTypes right) => left.Equals(right);
+        public static bool operator ==(SecurityEncryptionType left, SecurityEncryptionType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="SecurityEncryptionTypes"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SecurityEncryptionType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(SecurityEncryptionTypes left, SecurityEncryptionTypes right) => !left.Equals(right);
+        public static bool operator !=(SecurityEncryptionType left, SecurityEncryptionType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="SecurityEncryptionTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SecurityEncryptionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SecurityEncryptionTypes(string value) => new SecurityEncryptionTypes(value);
+        public static implicit operator SecurityEncryptionType(string value) => new SecurityEncryptionType(value);
 
-        /// <summary> Converts a string to a <see cref="SecurityEncryptionTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SecurityEncryptionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SecurityEncryptionTypes?(string value) => value == null ? (SecurityEncryptionTypes?)null : new SecurityEncryptionTypes(value);
+        public static implicit operator SecurityEncryptionType?(string value) => value == null ? (SecurityEncryptionType?)null : new SecurityEncryptionType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SecurityEncryptionTypes other && Equals(other);
+        public override bool Equals(object obj) => obj is SecurityEncryptionType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(SecurityEncryptionTypes other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SecurityEncryptionType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

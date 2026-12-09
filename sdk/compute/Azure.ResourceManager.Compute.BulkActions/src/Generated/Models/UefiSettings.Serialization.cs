@@ -79,10 +79,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 writer.WritePropertyName("secureBootEnabled"u8);
                 writer.WriteBooleanValue(IsSecureBootEnabled.Value);
             }
-            if (Optional.IsDefined(IsVTpmEnabled))
+            if (Optional.IsDefined(IsVirtualTpmEnabled))
             {
                 writer.WritePropertyName("vTpmEnabled"u8);
-                writer.WriteBooleanValue(IsVTpmEnabled.Value);
+                writer.WriteBooleanValue(IsVirtualTpmEnabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             bool? isSecureBootEnabled = default;
-            bool? isVTpmEnabled = default;
+            bool? isVirtualTpmEnabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    isVTpmEnabled = prop.Value.GetBoolean();
+                    isVirtualTpmEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UefiSettings(isSecureBootEnabled, isVTpmEnabled, additionalBinaryDataProperties);
+            return new UefiSettings(isSecureBootEnabled, isVirtualTpmEnabled, additionalBinaryDataProperties);
         }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies the behavior of the managed disk when the VM gets deleted, for example whether the managed disk is deleted or detached. Supported values are: <b>Delete.</b> If this value is used, the managed disk is deleted when VM gets deleted. <b>Detach.</b> If this value is used, the managed disk is retained after VM gets deleted. Minimum api-version: 2021-03-01. </summary>
-    public readonly partial struct DiskDeleteOptionTypes : IEquatable<DiskDeleteOptionTypes>
+    public readonly partial struct DiskDeleteOptionType : IEquatable<DiskDeleteOptionType>
     {
         private readonly string _value;
         /// <summary> Delete the disk upon VM deletion. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Detach the disk upon VM deletion. </summary>
         private const string DetachValue = "Detach";
 
-        /// <summary> Initializes a new instance of <see cref="DiskDeleteOptionTypes"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DiskDeleteOptionType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public DiskDeleteOptionTypes(string value)
+        public DiskDeleteOptionType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> Delete the disk upon VM deletion. </summary>
-        public static DiskDeleteOptionTypes Delete { get; } = new DiskDeleteOptionTypes(DeleteValue);
+        public static DiskDeleteOptionType Delete { get; } = new DiskDeleteOptionType(DeleteValue);
 
         /// <summary> Detach the disk upon VM deletion. </summary>
-        public static DiskDeleteOptionTypes Detach { get; } = new DiskDeleteOptionTypes(DetachValue);
+        public static DiskDeleteOptionType Detach { get; } = new DiskDeleteOptionType(DetachValue);
 
-        /// <summary> Determines if two <see cref="DiskDeleteOptionTypes"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="DiskDeleteOptionType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(DiskDeleteOptionTypes left, DiskDeleteOptionTypes right) => left.Equals(right);
+        public static bool operator ==(DiskDeleteOptionType left, DiskDeleteOptionType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="DiskDeleteOptionTypes"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="DiskDeleteOptionType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(DiskDeleteOptionTypes left, DiskDeleteOptionTypes right) => !left.Equals(right);
+        public static bool operator !=(DiskDeleteOptionType left, DiskDeleteOptionType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="DiskDeleteOptionTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DiskDeleteOptionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DiskDeleteOptionTypes(string value) => new DiskDeleteOptionTypes(value);
+        public static implicit operator DiskDeleteOptionType(string value) => new DiskDeleteOptionType(value);
 
-        /// <summary> Converts a string to a <see cref="DiskDeleteOptionTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DiskDeleteOptionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DiskDeleteOptionTypes?(string value) => value == null ? (DiskDeleteOptionTypes?)null : new DiskDeleteOptionTypes(value);
+        public static implicit operator DiskDeleteOptionType?(string value) => value == null ? (DiskDeleteOptionType?)null : new DiskDeleteOptionType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DiskDeleteOptionTypes other && Equals(other);
+        public override bool Equals(object obj) => obj is DiskDeleteOptionType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(DiskDeleteOptionTypes other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(DiskDeleteOptionType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

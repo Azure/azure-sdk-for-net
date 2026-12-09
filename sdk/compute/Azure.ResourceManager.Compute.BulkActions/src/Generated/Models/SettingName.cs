@@ -12,7 +12,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies the name of the setting to which the content applies. Possible values are: FirstLogonCommands and AutoLogon. </summary>
-    public readonly partial struct SettingNames : IEquatable<SettingNames>
+    public readonly partial struct SettingName : IEquatable<SettingName>
     {
         private readonly string _value;
         /// <summary> AutoLogon mode. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> FirstLogonCommands mode. </summary>
         private const string FirstLogonCommandsValue = "FirstLogonCommands";
 
-        /// <summary> Initializes a new instance of <see cref="SettingNames"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SettingName"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public SettingNames(string value)
+        public SettingName(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> AutoLogon mode. </summary>
-        public static SettingNames AutoLogon { get; } = new SettingNames(AutoLogonValue);
+        public static SettingName AutoLogon { get; } = new SettingName(AutoLogonValue);
 
         /// <summary> FirstLogonCommands mode. </summary>
-        public static SettingNames FirstLogonCommands { get; } = new SettingNames(FirstLogonCommandsValue);
+        public static SettingName FirstLogonCommands { get; } = new SettingName(FirstLogonCommandsValue);
 
-        /// <summary> Determines if two <see cref="SettingNames"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SettingName"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(SettingNames left, SettingNames right) => left.Equals(right);
+        public static bool operator ==(SettingName left, SettingName right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="SettingNames"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SettingName"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(SettingNames left, SettingNames right) => !left.Equals(right);
+        public static bool operator !=(SettingName left, SettingName right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="SettingNames"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SettingName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SettingNames(string value) => new SettingNames(value);
+        public static implicit operator SettingName(string value) => new SettingName(value);
 
-        /// <summary> Converts a string to a <see cref="SettingNames"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SettingName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SettingNames?(string value) => value == null ? (SettingNames?)null : new SettingNames(value);
+        public static implicit operator SettingName?(string value) => value == null ? (SettingName?)null : new SettingName(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SettingNames other && Equals(other);
+        public override bool Equals(object obj) => obj is SettingName other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(SettingNames other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SettingName other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

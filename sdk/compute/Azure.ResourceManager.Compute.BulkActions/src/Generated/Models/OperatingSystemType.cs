@@ -12,7 +12,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> This property allows you to specify the supported type of the OS that application is built for. Possible values are: <b>Windows,</b> <b>Linux.</b>. </summary>
-    public readonly partial struct OperatingSystemTypes : IEquatable<OperatingSystemTypes>
+    public readonly partial struct OperatingSystemType : IEquatable<OperatingSystemType>
     {
         private readonly string _value;
         /// <summary> Windows OS. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Linux OS. </summary>
         private const string LinuxValue = "Linux";
 
-        /// <summary> Initializes a new instance of <see cref="OperatingSystemTypes"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="OperatingSystemType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public OperatingSystemTypes(string value)
+        public OperatingSystemType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> Windows OS. </summary>
-        public static OperatingSystemTypes Windows { get; } = new OperatingSystemTypes(WindowsValue);
+        public static OperatingSystemType Windows { get; } = new OperatingSystemType(WindowsValue);
 
         /// <summary> Linux OS. </summary>
-        public static OperatingSystemTypes Linux { get; } = new OperatingSystemTypes(LinuxValue);
+        public static OperatingSystemType Linux { get; } = new OperatingSystemType(LinuxValue);
 
-        /// <summary> Determines if two <see cref="OperatingSystemTypes"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="OperatingSystemType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(OperatingSystemTypes left, OperatingSystemTypes right) => left.Equals(right);
+        public static bool operator ==(OperatingSystemType left, OperatingSystemType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="OperatingSystemTypes"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="OperatingSystemType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(OperatingSystemTypes left, OperatingSystemTypes right) => !left.Equals(right);
+        public static bool operator !=(OperatingSystemType left, OperatingSystemType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="OperatingSystemTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="OperatingSystemType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OperatingSystemTypes(string value) => new OperatingSystemTypes(value);
+        public static implicit operator OperatingSystemType(string value) => new OperatingSystemType(value);
 
-        /// <summary> Converts a string to a <see cref="OperatingSystemTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="OperatingSystemType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OperatingSystemTypes?(string value) => value == null ? (OperatingSystemTypes?)null : new OperatingSystemTypes(value);
+        public static implicit operator OperatingSystemType?(string value) => value == null ? (OperatingSystemType?)null : new OperatingSystemType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is OperatingSystemTypes other && Equals(other);
+        public override bool Equals(object obj) => obj is OperatingSystemType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(OperatingSystemTypes other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(OperatingSystemType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

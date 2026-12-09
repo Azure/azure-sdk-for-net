@@ -23,12 +23,12 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Initializes a new instance of <see cref="UefiSettings"/>. </summary>
         /// <param name="isSecureBootEnabled"> Specifies whether secure boot should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
-        /// <param name="isVTpmEnabled"> Specifies whether vTPM should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
+        /// <param name="isVirtualTpmEnabled"> Specifies whether vTPM should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UefiSettings(bool? isSecureBootEnabled, bool? isVTpmEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal UefiSettings(bool? isSecureBootEnabled, bool? isVirtualTpmEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IsSecureBootEnabled = isSecureBootEnabled;
-            IsVTpmEnabled = isVTpmEnabled;
+            IsVirtualTpmEnabled = isVirtualTpmEnabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public bool? IsSecureBootEnabled { get; set; }
 
         /// <summary> Specifies whether vTPM should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </summary>
-        public bool? IsVTpmEnabled { get; set; }
+        public bool? IsVirtualTpmEnabled { get; set; }
     }
 }

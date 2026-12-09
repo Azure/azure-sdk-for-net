@@ -12,7 +12,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Available from compute Api-Version 2017-03-30 onwards, it represents whether the specific ipconfiguration is IPv4 or IPv6. Default is taken as IPv4. Possible values are: 'IPv4' and 'IPv6'. </summary>
-    public readonly partial struct IPVersions : IEquatable<IPVersions>
+    public readonly partial struct IPVersion : IEquatable<IPVersion>
     {
         private readonly string _value;
         /// <summary> IPv4 version. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> IPv6 version. </summary>
         private const string IPv6Value = "IPv6";
 
-        /// <summary> Initializes a new instance of <see cref="IPVersions"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="IPVersion"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public IPVersions(string value)
+        public IPVersion(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> IPv4 version. </summary>
-        public static IPVersions IPv4 { get; } = new IPVersions(IPv4Value);
+        public static IPVersion IPv4 { get; } = new IPVersion(IPv4Value);
 
         /// <summary> IPv6 version. </summary>
-        public static IPVersions IPv6 { get; } = new IPVersions(IPv6Value);
+        public static IPVersion IPv6 { get; } = new IPVersion(IPv6Value);
 
-        /// <summary> Determines if two <see cref="IPVersions"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="IPVersion"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(IPVersions left, IPVersions right) => left.Equals(right);
+        public static bool operator ==(IPVersion left, IPVersion right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="IPVersions"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="IPVersion"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(IPVersions left, IPVersions right) => !left.Equals(right);
+        public static bool operator !=(IPVersion left, IPVersion right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="IPVersions"/>. </summary>
+        /// <summary> Converts a string to a <see cref="IPVersion"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IPVersions(string value) => new IPVersions(value);
+        public static implicit operator IPVersion(string value) => new IPVersion(value);
 
-        /// <summary> Converts a string to a <see cref="IPVersions"/>. </summary>
+        /// <summary> Converts a string to a <see cref="IPVersion"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IPVersions?(string value) => value == null ? (IPVersions?)null : new IPVersions(value);
+        public static implicit operator IPVersion?(string value) => value == null ? (IPVersion?)null : new IPVersion(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is IPVersions other && Equals(other);
+        public override bool Equals(object obj) => obj is IPVersion other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(IPVersions other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(IPVersion other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

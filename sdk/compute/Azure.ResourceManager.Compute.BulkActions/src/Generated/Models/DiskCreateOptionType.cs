@@ -12,7 +12,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies how the virtual machine disk should be created. Possible values are <b>Attach:</b> This value is used when you are using a specialized disk to create the virtual machine. <b>FromImage:</b> This value is used when you are using an image to create the virtual machine. If you are using a platform image, you should also use the imageReference element described above. If you are using a marketplace image, you should also use the plan element previously described. <b>Empty:</b> This value is used when creating an empty data disk. <b>Copy:</b> This value is used to create a data disk from a snapshot or another disk. <b>Restore:</b> This value is used to create a data disk from a disk restore point. </summary>
-    public readonly partial struct DiskCreateOptionTypes : IEquatable<DiskCreateOptionTypes>
+    public readonly partial struct DiskCreateOptionType : IEquatable<DiskCreateOptionType>
     {
         private readonly string _value;
         /// <summary> Create disk FromImage. </summary>
@@ -26,10 +26,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Create disk by Restore. </summary>
         private const string RestoreValue = "Restore";
 
-        /// <summary> Initializes a new instance of <see cref="DiskCreateOptionTypes"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DiskCreateOptionType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public DiskCreateOptionTypes(string value)
+        public DiskCreateOptionType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -37,44 +37,44 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> Create disk FromImage. </summary>
-        public static DiskCreateOptionTypes FromImage { get; } = new DiskCreateOptionTypes(FromImageValue);
+        public static DiskCreateOptionType FromImage { get; } = new DiskCreateOptionType(FromImageValue);
 
         /// <summary> Empty value. </summary>
-        public static DiskCreateOptionTypes Empty { get; } = new DiskCreateOptionTypes(EmptyValue);
+        public static DiskCreateOptionType Empty { get; } = new DiskCreateOptionType(EmptyValue);
 
         /// <summary> Create disk by Attach. </summary>
-        public static DiskCreateOptionTypes Attach { get; } = new DiskCreateOptionTypes(AttachValue);
+        public static DiskCreateOptionType Attach { get; } = new DiskCreateOptionType(AttachValue);
 
         /// <summary> Create disk by Copy. </summary>
-        public static DiskCreateOptionTypes Copy { get; } = new DiskCreateOptionTypes(CopyValue);
+        public static DiskCreateOptionType Copy { get; } = new DiskCreateOptionType(CopyValue);
 
         /// <summary> Create disk by Restore. </summary>
-        public static DiskCreateOptionTypes Restore { get; } = new DiskCreateOptionTypes(RestoreValue);
+        public static DiskCreateOptionType Restore { get; } = new DiskCreateOptionType(RestoreValue);
 
-        /// <summary> Determines if two <see cref="DiskCreateOptionTypes"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="DiskCreateOptionType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(DiskCreateOptionTypes left, DiskCreateOptionTypes right) => left.Equals(right);
+        public static bool operator ==(DiskCreateOptionType left, DiskCreateOptionType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="DiskCreateOptionTypes"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="DiskCreateOptionType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(DiskCreateOptionTypes left, DiskCreateOptionTypes right) => !left.Equals(right);
+        public static bool operator !=(DiskCreateOptionType left, DiskCreateOptionType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="DiskCreateOptionTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DiskCreateOptionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DiskCreateOptionTypes(string value) => new DiskCreateOptionTypes(value);
+        public static implicit operator DiskCreateOptionType(string value) => new DiskCreateOptionType(value);
 
-        /// <summary> Converts a string to a <see cref="DiskCreateOptionTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DiskCreateOptionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DiskCreateOptionTypes?(string value) => value == null ? (DiskCreateOptionTypes?)null : new DiskCreateOptionTypes(value);
+        public static implicit operator DiskCreateOptionType?(string value) => value == null ? (DiskCreateOptionType?)null : new DiskCreateOptionType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DiskCreateOptionTypes other && Equals(other);
+        public override bool Equals(object obj) => obj is DiskCreateOptionType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(DiskCreateOptionTypes other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(DiskCreateOptionType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

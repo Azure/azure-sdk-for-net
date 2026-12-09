@@ -12,7 +12,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies the SecurityType of the virtual machine. It has to be set to any specified value to enable UefiSettings. The default behavior is: UefiSettings will not be enabled unless this property is set. </summary>
-    public readonly partial struct SecurityTypes : IEquatable<SecurityTypes>
+    public readonly partial struct SecurityType : IEquatable<SecurityType>
     {
         private readonly string _value;
         /// <summary> TrustedLaunch security type. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> ConfidentialVM security type. </summary>
         private const string ConfidentialVMValue = "ConfidentialVM";
 
-        /// <summary> Initializes a new instance of <see cref="SecurityTypes"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SecurityType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public SecurityTypes(string value)
+        public SecurityType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> TrustedLaunch security type. </summary>
-        public static SecurityTypes TrustedLaunch { get; } = new SecurityTypes(TrustedLaunchValue);
+        public static SecurityType TrustedLaunch { get; } = new SecurityType(TrustedLaunchValue);
 
         /// <summary> ConfidentialVM security type. </summary>
-        public static SecurityTypes ConfidentialVM { get; } = new SecurityTypes(ConfidentialVMValue);
+        public static SecurityType ConfidentialVM { get; } = new SecurityType(ConfidentialVMValue);
 
-        /// <summary> Determines if two <see cref="SecurityTypes"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SecurityType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(SecurityTypes left, SecurityTypes right) => left.Equals(right);
+        public static bool operator ==(SecurityType left, SecurityType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="SecurityTypes"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SecurityType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(SecurityTypes left, SecurityTypes right) => !left.Equals(right);
+        public static bool operator !=(SecurityType left, SecurityType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="SecurityTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SecurityType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SecurityTypes(string value) => new SecurityTypes(value);
+        public static implicit operator SecurityType(string value) => new SecurityType(value);
 
-        /// <summary> Converts a string to a <see cref="SecurityTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SecurityType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SecurityTypes?(string value) => value == null ? (SecurityTypes?)null : new SecurityTypes(value);
+        public static implicit operator SecurityType?(string value) => value == null ? (SecurityType?)null : new SecurityType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SecurityTypes other && Equals(other);
+        public override bool Equals(object obj) => obj is SecurityType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(SecurityTypes other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SecurityType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

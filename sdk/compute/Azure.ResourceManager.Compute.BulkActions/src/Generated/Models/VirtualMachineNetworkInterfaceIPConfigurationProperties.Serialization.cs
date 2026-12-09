@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             ComputeBulkActionsSubResourceInfo subnet = default;
             bool? isPrimary = default;
             VirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration = default;
-            IPVersions? privateIPAddressVersion = default;
+            IPVersion? privateIPAddressVersion = default;
             IList<ComputeBulkActionsSubResourceInfo> applicationSecurityGroups = default;
             IList<ComputeBulkActionsSubResourceInfo> applicationGatewayBackendAddressPools = default;
             IList<ComputeBulkActionsSubResourceInfo> loadBalancerBackendAddressPools = default;
@@ -209,7 +209,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    privateIPAddressVersion = new IPVersions(prop.Value.GetString());
+                    privateIPAddressVersion = new IPVersion(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("applicationSecurityGroups"u8))

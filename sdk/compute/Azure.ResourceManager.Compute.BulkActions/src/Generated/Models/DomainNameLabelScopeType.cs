@@ -12,7 +12,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> The Domain name label scope.The concatenation of the hashed domain name label that generated according to the policy from domain name label scope and vm index will be the domain name labels of the PublicIPAddress resources that will be created. </summary>
-    public readonly partial struct DomainNameLabelScopeTypes : IEquatable<DomainNameLabelScopeTypes>
+    public readonly partial struct DomainNameLabelScopeType : IEquatable<DomainNameLabelScopeType>
     {
         private readonly string _value;
         /// <summary> TenantReuse scope type. </summary>
@@ -24,10 +24,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> NoReuse scope type. </summary>
         private const string NoReuseValue = "NoReuse";
 
-        /// <summary> Initializes a new instance of <see cref="DomainNameLabelScopeTypes"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DomainNameLabelScopeType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public DomainNameLabelScopeTypes(string value)
+        public DomainNameLabelScopeType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -35,41 +35,41 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> TenantReuse scope type. </summary>
-        public static DomainNameLabelScopeTypes TenantReuse { get; } = new DomainNameLabelScopeTypes(TenantReuseValue);
+        public static DomainNameLabelScopeType TenantReuse { get; } = new DomainNameLabelScopeType(TenantReuseValue);
 
         /// <summary> SubscriptionReuse scope type. </summary>
-        public static DomainNameLabelScopeTypes SubscriptionReuse { get; } = new DomainNameLabelScopeTypes(SubscriptionReuseValue);
+        public static DomainNameLabelScopeType SubscriptionReuse { get; } = new DomainNameLabelScopeType(SubscriptionReuseValue);
 
         /// <summary> ResourceGroupReuse scope type. </summary>
-        public static DomainNameLabelScopeTypes ResourceGroupReuse { get; } = new DomainNameLabelScopeTypes(ResourceGroupReuseValue);
+        public static DomainNameLabelScopeType ResourceGroupReuse { get; } = new DomainNameLabelScopeType(ResourceGroupReuseValue);
 
         /// <summary> NoReuse scope type. </summary>
-        public static DomainNameLabelScopeTypes NoReuse { get; } = new DomainNameLabelScopeTypes(NoReuseValue);
+        public static DomainNameLabelScopeType NoReuse { get; } = new DomainNameLabelScopeType(NoReuseValue);
 
-        /// <summary> Determines if two <see cref="DomainNameLabelScopeTypes"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="DomainNameLabelScopeType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(DomainNameLabelScopeTypes left, DomainNameLabelScopeTypes right) => left.Equals(right);
+        public static bool operator ==(DomainNameLabelScopeType left, DomainNameLabelScopeType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="DomainNameLabelScopeTypes"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="DomainNameLabelScopeType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(DomainNameLabelScopeTypes left, DomainNameLabelScopeTypes right) => !left.Equals(right);
+        public static bool operator !=(DomainNameLabelScopeType left, DomainNameLabelScopeType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="DomainNameLabelScopeTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DomainNameLabelScopeType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DomainNameLabelScopeTypes(string value) => new DomainNameLabelScopeTypes(value);
+        public static implicit operator DomainNameLabelScopeType(string value) => new DomainNameLabelScopeType(value);
 
-        /// <summary> Converts a string to a <see cref="DomainNameLabelScopeTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DomainNameLabelScopeType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DomainNameLabelScopeTypes?(string value) => value == null ? (DomainNameLabelScopeTypes?)null : new DomainNameLabelScopeTypes(value);
+        public static implicit operator DomainNameLabelScopeType?(string value) => value == null ? (DomainNameLabelScopeType?)null : new DomainNameLabelScopeType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DomainNameLabelScopeTypes other && Equals(other);
+        public override bool Equals(object obj) => obj is DomainNameLabelScopeType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(DomainNameLabelScopeTypes other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(DomainNameLabelScopeType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

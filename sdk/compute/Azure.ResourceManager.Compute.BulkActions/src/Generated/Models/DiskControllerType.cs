@@ -12,18 +12,18 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies the disk controller type configured for the VM and VirtualMachineScaleSet. This property is only supported for virtual machines whose operating system disk and VM sku supports Generation 2 (https://docs.microsoft.com/en-us/azure/virtual-machines/generation-2), please check the HyperVGenerations capability returned as part of VM sku capabilities in the response of Microsoft.Compute SKUs api for the region contains V2 (https://docs.microsoft.com/rest/api/compute/resourceskus/list). For more information about Disk Controller Types supported please refer to https://aka.ms/azure-diskcontrollertypes. </summary>
-    public readonly partial struct DiskControllerTypes : IEquatable<DiskControllerTypes>
+    public readonly partial struct DiskControllerType : IEquatable<DiskControllerType>
     {
         private readonly string _value;
         /// <summary> SCSI disk controller type. </summary>
-        private const string SCSIValue = "SCSI";
+        private const string ScsiValue = "SCSI";
         /// <summary> NVMe disk controller type. </summary>
         private const string NVMeValue = "NVMe";
 
-        /// <summary> Initializes a new instance of <see cref="DiskControllerTypes"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DiskControllerType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public DiskControllerTypes(string value)
+        public DiskControllerType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> SCSI disk controller type. </summary>
-        public static DiskControllerTypes SCSI { get; } = new DiskControllerTypes(SCSIValue);
+        public static DiskControllerType Scsi { get; } = new DiskControllerType(ScsiValue);
 
         /// <summary> NVMe disk controller type. </summary>
-        public static DiskControllerTypes NVMe { get; } = new DiskControllerTypes(NVMeValue);
+        public static DiskControllerType NVMe { get; } = new DiskControllerType(NVMeValue);
 
-        /// <summary> Determines if two <see cref="DiskControllerTypes"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="DiskControllerType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(DiskControllerTypes left, DiskControllerTypes right) => left.Equals(right);
+        public static bool operator ==(DiskControllerType left, DiskControllerType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="DiskControllerTypes"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="DiskControllerType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(DiskControllerTypes left, DiskControllerTypes right) => !left.Equals(right);
+        public static bool operator !=(DiskControllerType left, DiskControllerType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="DiskControllerTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DiskControllerType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DiskControllerTypes(string value) => new DiskControllerTypes(value);
+        public static implicit operator DiskControllerType(string value) => new DiskControllerType(value);
 
-        /// <summary> Converts a string to a <see cref="DiskControllerTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DiskControllerType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DiskControllerTypes?(string value) => value == null ? (DiskControllerTypes?)null : new DiskControllerTypes(value);
+        public static implicit operator DiskControllerType?(string value) => value == null ? (DiskControllerType?)null : new DiskControllerType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DiskControllerTypes other && Equals(other);
+        public override bool Equals(object obj) => obj is DiskControllerType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(DiskControllerTypes other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(DiskControllerType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

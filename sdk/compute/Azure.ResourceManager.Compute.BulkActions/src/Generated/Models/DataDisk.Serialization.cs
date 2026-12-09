@@ -184,15 +184,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             string name = default;
             VirtualHardDisk vhd = default;
             VirtualHardDisk image = default;
-            CachingTypes? caching = default;
+            CachingType? caching = default;
             bool? isWriteAcceleratorEnabled = default;
-            DiskCreateOptionTypes createOption = default;
+            DiskCreateOptionType createOption = default;
             int? diskSizeGB = default;
             ManagedDiskParametersContent managedDisk = default;
             ApiEntityReference sourceResource = default;
             bool? isToBeDetached = default;
-            DiskDetachOptionTypes? detachOption = default;
-            DiskDeleteOptionTypes? deleteOption = default;
+            DiskDetachOptionType? detachOption = default;
+            DiskDeleteOptionType? deleteOption = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    caching = new CachingTypes(prop.Value.GetString());
+                    caching = new CachingType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("writeAcceleratorEnabled"u8))
@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
                 if (prop.NameEquals("createOption"u8))
                 {
-                    createOption = new DiskCreateOptionTypes(prop.Value.GetString());
+                    createOption = new DiskCreateOptionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("diskSizeGB"u8))
@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    detachOption = new DiskDetachOptionTypes(prop.Value.GetString());
+                    detachOption = new DiskDetachOptionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("deleteOption"u8))
@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    deleteOption = new DiskDeleteOptionTypes(prop.Value.GetString());
+                    deleteOption = new DiskDeleteOptionType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

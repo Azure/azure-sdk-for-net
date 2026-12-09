@@ -12,7 +12,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies the caching requirements. Possible values are: <b>None,</b> <b>ReadOnly,</b> <b>ReadWrite.</b> The default values are: <b>None for Standard storage. ReadOnly for Premium storage</b>. </summary>
-    public readonly partial struct CachingTypes : IEquatable<CachingTypes>
+    public readonly partial struct CachingType : IEquatable<CachingType>
     {
         private readonly string _value;
         /// <summary> Caching type:None. </summary>
@@ -22,10 +22,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Caching type:ReadWrite. </summary>
         private const string ReadWriteValue = "ReadWrite";
 
-        /// <summary> Initializes a new instance of <see cref="CachingTypes"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="CachingType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public CachingTypes(string value)
+        public CachingType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -33,38 +33,38 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> Caching type:None. </summary>
-        public static CachingTypes None { get; } = new CachingTypes(NoneValue);
+        public static CachingType None { get; } = new CachingType(NoneValue);
 
         /// <summary> Caching type:ReadOnly. </summary>
-        public static CachingTypes ReadOnly { get; } = new CachingTypes(ReadOnlyValue);
+        public static CachingType ReadOnly { get; } = new CachingType(ReadOnlyValue);
 
         /// <summary> Caching type:ReadWrite. </summary>
-        public static CachingTypes ReadWrite { get; } = new CachingTypes(ReadWriteValue);
+        public static CachingType ReadWrite { get; } = new CachingType(ReadWriteValue);
 
-        /// <summary> Determines if two <see cref="CachingTypes"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="CachingType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(CachingTypes left, CachingTypes right) => left.Equals(right);
+        public static bool operator ==(CachingType left, CachingType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="CachingTypes"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="CachingType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(CachingTypes left, CachingTypes right) => !left.Equals(right);
+        public static bool operator !=(CachingType left, CachingType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="CachingTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="CachingType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CachingTypes(string value) => new CachingTypes(value);
+        public static implicit operator CachingType(string value) => new CachingType(value);
 
-        /// <summary> Converts a string to a <see cref="CachingTypes"/>. </summary>
+        /// <summary> Converts a string to a <see cref="CachingType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CachingTypes?(string value) => value == null ? (CachingTypes?)null : new CachingTypes(value);
+        public static implicit operator CachingType?(string value) => value == null ? (CachingType?)null : new CachingType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is CachingTypes other && Equals(other);
+        public override bool Equals(object obj) => obj is CachingType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(CachingTypes other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(CachingType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
