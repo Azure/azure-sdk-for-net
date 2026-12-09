@@ -401,6 +401,51 @@ stimuli:
         config:
           pattern: '(?i)IConfigurationSection|BindCore|\bbind'
 
+  - name: report-hidden-client-settings-path
+    prompt: >-
+      First invoke the code-review skill. Then use it to review this synthetic
+      client-library PR and return findings only. The generated
+      `WidgetClient(WidgetClientSettings settings)` constructor passes a null authentication policy.
+      Instead of fixing it, the PR adds `[CodeGenSuppress]` for that constructor with no
+      replacement, makes `WidgetClientSettings` and `WidgetClientHostExtensions` internal through
+      `[CodeGenType]` partial classes, and adds a csproj target that removes
+      `ConfigurationSchema.json` from the package. The public constructors that take a connection
+      string, or an endpoint and a credential, are unchanged, and the CHANGELOG lists the removal.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)((?:ClientSettings|configuration)[^\n]*🔴|🔴[^\n]*(?:ClientSettings|configuration))'
+
+  - name: allow-hand-written-client-settings-constructor
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return
+      findings only. The generated `WidgetClient(WidgetClientSettings settings)` constructor passes
+      a null authentication policy. The PR adds `[CodeGenSuppress]` for it and a public hand-written
+      replacement with the same signature and `[Experimental("SCME0002")]` attribute. The
+      replacement uses the connection-string path when `ConnectionString` is set, uses the
+      token-credential path when `CredentialProvider` is a `TokenCredential`, and otherwise throws
+      `ArgumentException` for `settings`. New tests build the client from `IConfiguration` for both
+      paths and assert the same requests as the clients built in code. `WidgetClientSettings`,
+      `WidgetClientHostExtensions`, and `ConfigurationSchema.json` stay public and packed. All
+      other requirements are satisfied, and no CI diagnostic covers these changes. If there is no
+      finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '(?m)^\s*(🔴|🟡|ℹ️)'
+
   - name: allow-preview-only-member-rename-on-ga-type
     prompt: >-
       First invoke the code-review skill. Review this synthetic PR and return

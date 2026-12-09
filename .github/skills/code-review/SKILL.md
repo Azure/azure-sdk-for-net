@@ -67,7 +67,9 @@ Determine the changed files and the intended behavior. For a PR, read its descri
 issues, prior review submissions, and all review threads before forming findings.
 
 On a re-review, focus on commits and replies added since the previous review. Do not re-report old
-findings or narrate fixes.
+findings or narrate fixes. An earlier finding is fixed only when the outcome its rule requires holds
+at the new head: removing, hiding, or suppressing the capability a rule requires is not a fix, and an
+author's preference does not override a documented rule.
 
 Released baselines are comparison evidence; novelty since a release alone does not put an API in
 scope, except on a [GA flip](references/repository-rules.md#packaging-ga-api-surface). Recover
@@ -86,7 +88,7 @@ Use the changed paths and symbols to select sections from
 | `.github/CODEOWNERS*`, labels, ownership files | CODEOWNERS and Labels |
 | `api/*.cs`, new or changed `public`/`protected` API | Breaking Changes; Client Design; Naming; Semantic Value Types; Commonly Overlooked; Generated Code; Packaging, Versioning, Dependencies |
 | Client or model implementation under `src/**` | Client Design; Naming; Semantic Value Types; Analyzer Warnings and Suppressions; Implementation; Packaging, Versioning, Dependencies |
-| Client or credential construction: a new constructor, parameter, options property, or credential type, or new supported values, identity kinds, or hosts — also when only the changelog or PR description shows it | Client Design; Testing |
+| Client or credential construction: a new constructor, parameter, options property, or credential type, or new supported values, identity kinds, or hosts; or a constructor, `*ClientSettings` type, host extension, or `ConfigurationSchema.json` being removed, hidden, suppressed, or left out of the package — also when only the changelog or PR description shows it | Client Design; Testing |
 | Design doc or proposal that sketches API or implementation, such as `design/*.md` | The rows for the code it plans, applied to the planned shape as if it were in the diff |
 | Management library | Applicable sections above; management clauses in Naming and Packaging, Versioning, Dependencies |
 | Tests, test projects, test infrastructure | Analyzer Warnings and Suppressions; Testing |

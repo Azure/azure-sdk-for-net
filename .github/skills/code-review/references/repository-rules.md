@@ -263,6 +263,13 @@ entries that no longer match a real diff accumulate silently and nothing will fl
      tests it reruns
   3. **Schema** — every new setting appears in the package's `ConfigurationSchema.json` with its
      bound name, type, and allowed values
+- <a name="client-configuration-removal" href="#client-configuration-removal">§</a> **A broken configuration path gets fixed, not hidden** 🔴. Making the `*ClientSettings` type, its
+  settings constructor, or its host extensions non-public or suppressed, or keeping
+  `ConfigurationSchema.json` out of the package, removes the configuration and DI equivalent of the
+  code constructors that [client-configuration-parity](#client-configuration-parity) requires.
+  Replace a suppressed generated settings constructor with a public hand-written one, with the
+  configuration tests that rule asks for. `*ClientBuilderExtensions` don't substitute for it
+  ([client-settings](#client-settings))
 
 ## Naming — Review-Only
 
