@@ -30,7 +30,7 @@ namespace Samples
         {
             _operation = global::Azure.Core.OperationInternal<T>.Succeeded(response.GetRawResponse(), response.Value);
             _completeRehydrationToken = rehydrationToken;
-            _operationId = GetOperationId(rehydrationToken);
+            _operationId = this.GetOperationId(rehydrationToken);
         }
 
         internal SamplesArmOperation(global::Azure.Core.IOperationSource<T> source, global::Azure.Core.Pipeline.ClientDiagnostics clientDiagnostics, global::Azure.Core.Pipeline.HttpPipeline pipeline, global::Azure.Core.Request request, global::Azure.Response response, global::Azure.Core.OperationFinalStateVia finalStateVia, bool skipApiVersionOverride = false, string apiVersionOverrideValue = null)
@@ -44,7 +44,7 @@ namespace Samples
             else
             {
                 _completeRehydrationToken = global::Azure.Core.NextLinkOperationImplementation.GetRehydrationToken(request.Method, request.Uri.ToUri(), response, finalStateVia);
-                _operationId = GetOperationId(_completeRehydrationToken);
+                _operationId = this.GetOperationId(_completeRehydrationToken);
             }
             _operation = new global::Azure.Core.OperationInternal<T>(
                 global::Azure.Core.NextLinkOperationImplementation.Create(source, nextLinkOperation),
