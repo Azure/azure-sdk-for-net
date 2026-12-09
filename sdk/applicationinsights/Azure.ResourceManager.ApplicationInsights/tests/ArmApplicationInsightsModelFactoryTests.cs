@@ -11,7 +11,7 @@ namespace Azure.ResourceManager.ApplicationInsights.Tests
     public class ArmApplicationInsightsModelFactoryTests
     {
         [Test]
-        public void ApplicationInsightsComponentDataPreservesEtagNamedArgument()
+        public void ApplicationInsightsComponentDataPopulatesNewProperties()
         {
             var id = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Insights/components/comp");
             var etag = new ETag("\"test-etag\"");
@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.ApplicationInsights.Tests
 
             ApplicationInsightsComponentData data = ArmApplicationInsightsModelFactory.ApplicationInsightsComponentData(
                 id: id,
-                etag: etag,
+                eTag: etag,
                 azureMonitorWorkspaceResourceId: amwId,
                 azureMonitorWorkspaceIngestionMode: ComponentAzureMonitorWorkspaceIngestionMode.Enabled,
                 dataCollectionRuleResourceId: dcrId,
