@@ -74,9 +74,14 @@ namespace Azure.ResourceManager.DataProtectionBackup
         {
             var context = new RequestContext { CancellationToken = cancellationToken };
             return new AsyncPageableWrapper<DataProtectionBackupJobData, CrossTenantBackupJobResource>(
-                new DataProtectionBackupJobDataAsync0CollectionResultOfT(
-                    _backupJobsFromDppCrossTenantVaultRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName,
-                    Id.Parent.Name, Id.Name, context, "CrossTenantBackupJobCollection.GetAll"),
+                PageableHelpers.CreateAsyncPageable(
+                    _ => _backupJobsFromDppCrossTenantVaultRestClient.CreateGetAllRequest(
+                        Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),
+                    (_, nextLink) => _backupJobsFromDppCrossTenantVaultRestClient.CreateNextGetAllRequest(
+                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),
+                    element => DataProtectionBackupJobData.DeserializeDataProtectionBackupJobData(element, ModelSerializationExtensions.WireOptions),
+                    _backupJobsFromDppCrossTenantVaultRestClient.ClientDiagnostics, Pipeline,
+                    "CrossTenantBackupJobCollection.GetAll", "value", "nextLink", context),
                 data => new CrossTenantBackupJobResource(Client, Id.AppendChildResource("backupJobs", data.Name), data));
         }
 
@@ -86,9 +91,14 @@ namespace Azure.ResourceManager.DataProtectionBackup
         {
             var context = new RequestContext { CancellationToken = cancellationToken };
             return new PageableWrapper<DataProtectionBackupJobData, CrossTenantBackupJobResource>(
-                new DataProtectionBackupJobData0CollectionResultOfT(
-                    _backupJobsFromDppCrossTenantVaultRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName,
-                    Id.Parent.Name, Id.Name, context, "CrossTenantBackupJobCollection.GetAll"),
+                PageableHelpers.CreatePageable(
+                    _ => _backupJobsFromDppCrossTenantVaultRestClient.CreateGetAllRequest(
+                        Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),
+                    (_, nextLink) => _backupJobsFromDppCrossTenantVaultRestClient.CreateNextGetAllRequest(
+                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),
+                    element => DataProtectionBackupJobData.DeserializeDataProtectionBackupJobData(element, ModelSerializationExtensions.WireOptions),
+                    _backupJobsFromDppCrossTenantVaultRestClient.ClientDiagnostics, Pipeline,
+                    "CrossTenantBackupJobCollection.GetAll", "value", "nextLink", context),
                 data => new CrossTenantBackupJobResource(Client, Id.AppendChildResource("backupJobs", data.Name), data));
         }
 

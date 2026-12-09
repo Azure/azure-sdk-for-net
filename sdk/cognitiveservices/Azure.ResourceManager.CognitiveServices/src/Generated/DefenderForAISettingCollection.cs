@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DefenderForAISettingData, DefenderForAISettingResource>(new DefenderForAISettingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DefenderForAISettingData, DefenderForAISettingResource>(new DefenderForAISettings.GetAllAsyncCollectionResultOfT(
                 _defenderForAISettingsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DefenderForAISettingData, DefenderForAISettingResource>(new DefenderForAISettingDataCollectionResultOfT(
+            return new PageableWrapper<DefenderForAISettingData, DefenderForAISettingResource>(new DefenderForAISettings.GetAllCollectionResultOfT(
                 _defenderForAISettingsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

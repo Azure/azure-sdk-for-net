@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.RecoveryServices.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RecoveryServicesVaultData, RecoveryServicesVaultResource>(new RecoveryServicesVaultDataAsyncCollectionResultOfT(VaultsRestClient, Id.SubscriptionId, context, "MockableRecoveryServicesSubscriptionResource.GetRecoveryServicesVaults"), data => new RecoveryServicesVaultResource(Client, data));
+            return new AsyncPageableWrapper<RecoveryServicesVaultData, RecoveryServicesVaultResource>(new Vaults.GetBySubscriptionIdAsyncCollectionResultOfT(VaultsRestClient, Id.SubscriptionId, context, "MockableRecoveryServicesSubscriptionResource.GetRecoveryServicesVaults"), data => new RecoveryServicesVaultResource(Client, data));
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.RecoveryServices.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RecoveryServicesVaultData, RecoveryServicesVaultResource>(new RecoveryServicesVaultDataCollectionResultOfT(VaultsRestClient, Id.SubscriptionId, context, "MockableRecoveryServicesSubscriptionResource.GetRecoveryServicesVaults"), data => new RecoveryServicesVaultResource(Client, data));
+            return new PageableWrapper<RecoveryServicesVaultData, RecoveryServicesVaultResource>(new Vaults.GetBySubscriptionIdCollectionResultOfT(VaultsRestClient, Id.SubscriptionId, context, "MockableRecoveryServicesSubscriptionResource.GetRecoveryServicesVaults"), data => new RecoveryServicesVaultResource(Client, data));
         }
 
         /// <summary>

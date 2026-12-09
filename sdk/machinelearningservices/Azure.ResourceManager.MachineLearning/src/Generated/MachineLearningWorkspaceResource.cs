@@ -561,7 +561,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new MachineLearningUserFeatureAsyncCollectionResultOfT(
+            return new WorkspaceFeatures.GetWorkspaceFeaturesAsyncCollectionResultOfT(
                 _workspaceFeaturesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -599,7 +599,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new MachineLearningUserFeatureCollectionResultOfT(
+            return new WorkspaceFeatures.GetWorkspaceFeaturesCollectionResultOfT(
                 _workspaceFeaturesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1135,7 +1135,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new MachineLearningPrivateLinkResourceAsyncCollectionResultOfT(
+            return new PrivateLinkResources.GetPrivateLinkResourcesAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1177,7 +1177,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new MachineLearningPrivateLinkResourceCollectionResultOfT(
+            return new PrivateLinkResources.GetPrivateLinkResourcesCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

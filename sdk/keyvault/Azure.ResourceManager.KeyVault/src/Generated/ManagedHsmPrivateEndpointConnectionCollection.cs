@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedHsmPrivateEndpointConnectionData, ManagedHsmPrivateEndpointConnectionResource>(new ManagedHsmPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ManagedHsmPrivateEndpointConnectionData, ManagedHsmPrivateEndpointConnectionResource>(new MhsmPrivateEndpointConnections.GetByResourceAsyncCollectionResultOfT(
                 _mhsmPrivateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedHsmPrivateEndpointConnectionData, ManagedHsmPrivateEndpointConnectionResource>(new ManagedHsmPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<ManagedHsmPrivateEndpointConnectionData, ManagedHsmPrivateEndpointConnectionResource>(new MhsmPrivateEndpointConnections.GetByResourceCollectionResultOfT(
                 _mhsmPrivateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

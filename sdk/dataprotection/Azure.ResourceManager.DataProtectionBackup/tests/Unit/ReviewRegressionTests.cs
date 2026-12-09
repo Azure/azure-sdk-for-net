@@ -276,9 +276,10 @@ namespace Azure.ResourceManager.DataProtectionBackup.Tests.Unit
         public async Task SecondaryRecoveryPointsRetainResourceWrappers([Values] bool isAsync)
         {
             var pointId = new ResourceIdentifier($"{VaultId}/backupInstances/instance/recoveryPoints/point");
-            var response = new MockResponse(200).SetContent(
-                $"{{\"value\":[{{\"id\":\"{pointId}\",\"name\":\"point\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances/recoveryPoints\",\"properties\":{{\"objectType\":\"AzureBackupDiscreteRecoveryPoint\"}}}}]}}");
-            var transport = new MockTransport(response);
+            string pointJson = $"{{\"id\":\"{pointId}\",\"name\":\"point\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances/recoveryPoints\",\"properties\":{{\"objectType\":\"AzureBackupDiscreteRecoveryPoint\"}}}}";
+            var first = new MockResponse(200).SetContent($"{{\"value\":[{pointJson}],\"nextLink\":\"/secondary-next?$skipToken=next\"}}");
+            var second = new MockResponse(200).SetContent($"{{\"value\":[{pointJson}]}}");
+            var transport = new MockTransport(first, second);
             ResourceGroupResource group = CreateGroup(transport);
             var content = new FetchSecondaryRPsRequestContent
             {
@@ -297,10 +298,14 @@ namespace Azure.ResourceManager.DataProtectionBackup.Tests.Unit
             {
                 points.AddRange(group.GetSecondaryRecoveryPoints(AzureLocation.WestUS, content, skipToken: "token"));
             }
-            Assert.AreEqual(pointId, points.Single().Id);
-            Assert.IsTrue(points.Single().HasData);
-            StringAssert.Contains("$skipToken=token", Uri.UnescapeDataString(transport.SingleRequest.Uri.ToUri().Query));
-            StringAssert.EndsWith("/locations/westus/fetchSecondaryRecoveryPoints", transport.SingleRequest.Uri.ToUri().AbsolutePath);
+            CollectionAssert.AreEqual(new[] { pointId, pointId }, points.Select(point => point.Id));
+            Assert.IsTrue(points.All(point => point.HasData));
+            Assert.AreEqual(RequestMethod.Post, transport.Requests[0].Method);
+            StringAssert.Contains("$skipToken=token", Uri.UnescapeDataString(transport.Requests[0].Uri.ToUri().Query));
+            StringAssert.EndsWith("/locations/westus/fetchSecondaryRecoveryPoints", transport.Requests[0].Uri.ToUri().AbsolutePath);
+            Assert.AreEqual(RequestMethod.Get, transport.Requests[1].Method);
+            Assert.AreEqual("/secondary-next", transport.Requests[1].Uri.ToUri().AbsolutePath);
+            StringAssert.Contains("$skipToken=next", Uri.UnescapeDataString(transport.Requests[1].Uri.ToUri().Query));
         }
 
         private static ResourceGroupResource CreateGroup(MockTransport transport)

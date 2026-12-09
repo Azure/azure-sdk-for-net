@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataProtectionDeletedBackupVaultData, DataProtectionDeletedBackupVaultResource>(new DataProtectionDeletedBackupVaultDataAsyncCollectionResultOfT(_deletedBackupVaultsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "DataProtectionDeletedBackupVaultCollection.GetAll"), data => new DataProtectionDeletedBackupVaultResource(Client, data));
+            return new AsyncPageableWrapper<DataProtectionDeletedBackupVaultData, DataProtectionDeletedBackupVaultResource>(new DeletedBackupVaults.GetByLocationAsyncCollectionResultOfT(_deletedBackupVaultsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "DataProtectionDeletedBackupVaultCollection.GetAll"), data => new DataProtectionDeletedBackupVaultResource(Client, data));
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataProtectionDeletedBackupVaultData, DataProtectionDeletedBackupVaultResource>(new DataProtectionDeletedBackupVaultDataCollectionResultOfT(_deletedBackupVaultsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "DataProtectionDeletedBackupVaultCollection.GetAll"), data => new DataProtectionDeletedBackupVaultResource(Client, data));
+            return new PageableWrapper<DataProtectionDeletedBackupVaultData, DataProtectionDeletedBackupVaultResource>(new DeletedBackupVaults.GetByLocationCollectionResultOfT(_deletedBackupVaultsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "DataProtectionDeletedBackupVaultCollection.GetAll"), data => new DataProtectionDeletedBackupVaultResource(Client, data));
         }
 
         /// <summary>

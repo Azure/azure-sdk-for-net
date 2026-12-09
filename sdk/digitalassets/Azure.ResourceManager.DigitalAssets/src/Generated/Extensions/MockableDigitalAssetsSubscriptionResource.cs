@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.DigitalAssets.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ZkpRollupData, ZkpRollupResource>(new ZkpRollupDataAsync0CollectionResultOfT(ZkpRollupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDigitalAssetsSubscriptionResource.GetZkpRollups"), data => new ZkpRollupResource(Client, data));
+            return new AsyncPageableWrapper<ZkpRollupData, ZkpRollupResource>(new ZkpRollups.GetBySubscriptionAsyncCollectionResultOfT(ZkpRollupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDigitalAssetsSubscriptionResource.GetZkpRollups"), data => new ZkpRollupResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.DigitalAssets.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ZkpRollupData, ZkpRollupResource>(new ZkpRollupData0CollectionResultOfT(ZkpRollupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDigitalAssetsSubscriptionResource.GetZkpRollups"), data => new ZkpRollupResource(Client, data));
+            return new PageableWrapper<ZkpRollupData, ZkpRollupResource>(new ZkpRollups.GetBySubscriptionCollectionResultOfT(ZkpRollupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDigitalAssetsSubscriptionResource.GetZkpRollups"), data => new ZkpRollupResource(Client, data));
         }
     }
 }

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CrossTenantVaultMappingData, CrossTenantVaultMappingResource>(new CrossTenantVaultMappingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CrossTenantVaultMappingData, CrossTenantVaultMappingResource>(new DppCrossTenantVaultMappings.GetAllAsyncCollectionResultOfT(
                 _dppCrossTenantVaultMappingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CrossTenantVaultMappingData, CrossTenantVaultMappingResource>(new CrossTenantVaultMappingDataCollectionResultOfT(
+            return new PageableWrapper<CrossTenantVaultMappingData, CrossTenantVaultMappingResource>(new DppCrossTenantVaultMappings.GetAllCollectionResultOfT(
                 _dppCrossTenantVaultMappingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

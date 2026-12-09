@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeletedDataProtectionBackupInstanceData, DeletedDataProtectionBackupInstanceResource>(new DeletedDataProtectionBackupInstanceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DeletedDataProtectionBackupInstanceData, DeletedDataProtectionBackupInstanceResource>(new DeletedBackupInstanceResources.GetAllAsyncCollectionResultOfT(
                 _deletedBackupInstanceResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeletedDataProtectionBackupInstanceData, DeletedDataProtectionBackupInstanceResource>(new DeletedDataProtectionBackupInstanceDataCollectionResultOfT(
+            return new PageableWrapper<DeletedDataProtectionBackupInstanceData, DeletedDataProtectionBackupInstanceResource>(new DeletedBackupInstanceResources.GetAllCollectionResultOfT(
                 _deletedBackupInstanceResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

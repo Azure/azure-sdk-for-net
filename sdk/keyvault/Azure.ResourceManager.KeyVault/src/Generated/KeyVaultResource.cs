@@ -535,7 +535,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new KeyVaultNetworkSecurityPerimeterConfigurationAsyncCollectionResultOfT(
+            return new NetworkSecurityPerimeterConfigurations.GetNetworkSecurityPerimeterConfigurationsAsyncCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -573,7 +573,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new KeyVaultNetworkSecurityPerimeterConfigurationCollectionResultOfT(
+            return new NetworkSecurityPerimeterConfigurations.GetNetworkSecurityPerimeterConfigurationsCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -707,7 +707,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new KeyVaultPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new Vaults.GetPrivateLinkResourcesAsyncCollectionResultOfT(
                 _vaultsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -745,7 +745,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new KeyVaultPrivateLinkResourceDataCollectionResultOfT(
+            return new Vaults.GetPrivateLinkResourcesCollectionResultOfT(
                 _vaultsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

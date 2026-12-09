@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerServiceManagedMaintenanceWindowData, ContainerServiceManagedMaintenanceWindowResource>(new ContainerServiceManagedMaintenanceWindowDataAsyncCollectionResultOfT(_maintenanceWindowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ContainerServiceManagedMaintenanceWindowCollection.GetAll"), data => new ContainerServiceManagedMaintenanceWindowResource(Client, data));
+            return new AsyncPageableWrapper<ContainerServiceManagedMaintenanceWindowData, ContainerServiceManagedMaintenanceWindowResource>(new MaintenanceWindows.GetAllAsyncCollectionResultOfT(_maintenanceWindowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ContainerServiceManagedMaintenanceWindowCollection.GetAll"), data => new ContainerServiceManagedMaintenanceWindowResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerServiceManagedMaintenanceWindowData, ContainerServiceManagedMaintenanceWindowResource>(new ContainerServiceManagedMaintenanceWindowDataCollectionResultOfT(_maintenanceWindowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ContainerServiceManagedMaintenanceWindowCollection.GetAll"), data => new ContainerServiceManagedMaintenanceWindowResource(Client, data));
+            return new PageableWrapper<ContainerServiceManagedMaintenanceWindowData, ContainerServiceManagedMaintenanceWindowResource>(new MaintenanceWindows.GetAllCollectionResultOfT(_maintenanceWindowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ContainerServiceManagedMaintenanceWindowCollection.GetAll"), data => new ContainerServiceManagedMaintenanceWindowResource(Client, data));
         }
 
         /// <summary>

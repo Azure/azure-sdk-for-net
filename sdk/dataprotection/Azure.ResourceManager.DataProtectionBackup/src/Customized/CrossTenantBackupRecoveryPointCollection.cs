@@ -75,9 +75,14 @@ namespace Azure.ResourceManager.DataProtectionBackup
         {
             var context = new RequestContext { CancellationToken = cancellationToken };
             return new AsyncPageableWrapper<DataProtectionBackupRecoveryPointData, CrossTenantBackupRecoveryPointResource>(
-                new DataProtectionBackupRecoveryPointDataAsync0CollectionResultOfT(
-                    _recoveryPointsFromDppCrossTenantVaultRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName,
-                    Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, filter, context, "CrossTenantBackupRecoveryPointCollection.GetAll"),
+                PageableHelpers.CreateAsyncPageable(
+                    _ => _recoveryPointsFromDppCrossTenantVaultRestClient.CreateGetAllRequest(
+                        Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, filter, context),
+                    (_, nextLink) => _recoveryPointsFromDppCrossTenantVaultRestClient.CreateNextGetAllRequest(
+                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, filter, context),
+                    element => DataProtectionBackupRecoveryPointData.DeserializeDataProtectionBackupRecoveryPointData(element, ModelSerializationExtensions.WireOptions),
+                    _recoveryPointsFromDppCrossTenantVaultRestClient.ClientDiagnostics, Pipeline,
+                    "CrossTenantBackupRecoveryPointCollection.GetAll", "value", "nextLink", context),
                 data => new CrossTenantBackupRecoveryPointResource(Client, Id.AppendChildResource("recoveryPoints", data.Name), data));
         }
 
@@ -88,9 +93,14 @@ namespace Azure.ResourceManager.DataProtectionBackup
         {
             var context = new RequestContext { CancellationToken = cancellationToken };
             return new PageableWrapper<DataProtectionBackupRecoveryPointData, CrossTenantBackupRecoveryPointResource>(
-                new DataProtectionBackupRecoveryPointData0CollectionResultOfT(
-                    _recoveryPointsFromDppCrossTenantVaultRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName,
-                    Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, filter, context, "CrossTenantBackupRecoveryPointCollection.GetAll"),
+                PageableHelpers.CreatePageable(
+                    _ => _recoveryPointsFromDppCrossTenantVaultRestClient.CreateGetAllRequest(
+                        Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, filter, context),
+                    (_, nextLink) => _recoveryPointsFromDppCrossTenantVaultRestClient.CreateNextGetAllRequest(
+                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, filter, context),
+                    element => DataProtectionBackupRecoveryPointData.DeserializeDataProtectionBackupRecoveryPointData(element, ModelSerializationExtensions.WireOptions),
+                    _recoveryPointsFromDppCrossTenantVaultRestClient.ClientDiagnostics, Pipeline,
+                    "CrossTenantBackupRecoveryPointCollection.GetAll", "value", "nextLink", context),
                 data => new CrossTenantBackupRecoveryPointResource(Client, Id.AppendChildResource("recoveryPoints", data.Name), data));
         }
 

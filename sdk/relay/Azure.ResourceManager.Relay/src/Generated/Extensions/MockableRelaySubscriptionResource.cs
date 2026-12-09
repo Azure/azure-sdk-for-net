@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.Relay.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RelayClusterData, RelayClusterResource>(new RelayClusterDataAsync0CollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableRelaySubscriptionResource.GetRelayClusters"), data => new RelayClusterResource(Client, data));
+            return new AsyncPageableWrapper<RelayClusterData, RelayClusterResource>(new Clusters.GetBySubscriptionAsyncCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableRelaySubscriptionResource.GetRelayClusters"), data => new RelayClusterResource(Client, data));
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.Relay.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RelayClusterData, RelayClusterResource>(new RelayClusterData0CollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableRelaySubscriptionResource.GetRelayClusters"), data => new RelayClusterResource(Client, data));
+            return new PageableWrapper<RelayClusterData, RelayClusterResource>(new Clusters.GetBySubscriptionCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableRelaySubscriptionResource.GetRelayClusters"), data => new RelayClusterResource(Client, data));
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Relay.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RelayNamespaceData, RelayNamespaceResource>(new RelayNamespaceDataAsync0CollectionResultOfT(NamespacesRestClient, Id.SubscriptionId, context, "MockableRelaySubscriptionResource.GetRelayNamespaces"), data => new RelayNamespaceResource(Client, data));
+            return new AsyncPageableWrapper<RelayNamespaceData, RelayNamespaceResource>(new Namespaces.GetAllAsyncCollectionResultOfT(NamespacesRestClient, Id.SubscriptionId, context, "MockableRelaySubscriptionResource.GetRelayNamespaces"), data => new RelayNamespaceResource(Client, data));
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Relay.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RelayNamespaceData, RelayNamespaceResource>(new RelayNamespaceData0CollectionResultOfT(NamespacesRestClient, Id.SubscriptionId, context, "MockableRelaySubscriptionResource.GetRelayNamespaces"), data => new RelayNamespaceResource(Client, data));
+            return new PageableWrapper<RelayNamespaceData, RelayNamespaceResource>(new Namespaces.GetAllCollectionResultOfT(NamespacesRestClient, Id.SubscriptionId, context, "MockableRelaySubscriptionResource.GetRelayNamespaces"), data => new RelayNamespaceResource(Client, data));
         }
 
         /// <summary>

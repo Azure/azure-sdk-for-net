@@ -55,41 +55,13 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="WorkloadSpaceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<WorkloadSpaceResource> GetWorkloadSpacesAsync(CancellationToken cancellationToken = default)
-        {
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new AsyncPageableWrapper<WorkloadSpaceData, WorkloadSpaceResource>(new WorkloadSpaceDataAsync0CollectionResultOfT(WorkloadSpacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableComputeWorkloadManagerSubscriptionResource.GetWorkloadSpaces"), data => new WorkloadSpaceResource(Client, data));
-        }
-
-        /// <summary>
-        /// Lists workload spaces in a subscription.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Compute/workloadSpaces. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> WorkloadSpaces_ListBySubscription. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-11-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="WorkloadSpaceResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual Pageable<WorkloadSpaceResource> GetWorkloadSpaces(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkloadSpaceData, WorkloadSpaceResource>(new WorkloadSpaceData0CollectionResultOfT(WorkloadSpacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableComputeWorkloadManagerSubscriptionResource.GetWorkloadSpaces"), data => new WorkloadSpaceResource(Client, data));
+            return new PageableWrapper<WorkloadSpaceData, WorkloadSpaceResource>(new WorkloadSpaces.GetBySubscriptionCollectionResultOfT(WorkloadSpacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableComputeWorkloadManagerSubscriptionResource.GetWorkloadSpaces"), data => new WorkloadSpaceResource(Client, data));
         }
     }
 }

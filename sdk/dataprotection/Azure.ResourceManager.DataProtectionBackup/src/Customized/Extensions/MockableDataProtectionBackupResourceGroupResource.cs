@@ -25,11 +25,16 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
         {
             Argument.AssertNotNull(content, nameof(content));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
+            RequestContent requestContent = FetchSecondaryRPsRequestContent.ToRequestContent(content);
             return new AsyncPageableWrapper<DataProtectionBackupRecoveryPointData, DataProtectionBackupRecoveryPointResource>(
-                new DataProtectionBackupRecoveryPointDataAsync1CollectionResultOfT(
-                    FetchSecondaryRecoveryPointsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName,
-                    location, FetchSecondaryRPsRequestContent.ToRequestContent(content), filter, skipToken, context,
-                    "MockableDataProtectionBackupResourceGroupResource.GetSecondaryRecoveryPoints"),
+                PageableHelpers.CreateAsyncPageable(
+                    _ => FetchSecondaryRecoveryPointsOperationGroupRestClient.CreateGetSecondaryRecoveryPointsRequest(
+                        Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, location, requestContent, filter, skipToken, context),
+                    (_, nextLink) => FetchSecondaryRecoveryPointsOperationGroupRestClient.CreateNextGetSecondaryRecoveryPointsRequest(
+                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, location, requestContent, filter, skipToken, context),
+                    element => DataProtectionBackupRecoveryPointData.DeserializeDataProtectionBackupRecoveryPointData(element, ModelSerializationExtensions.WireOptions),
+                    FetchSecondaryRecoveryPointsOperationGroupRestClient.ClientDiagnostics, Pipeline,
+                    "MockableDataProtectionBackupResourceGroupResource.GetSecondaryRecoveryPoints", "value", "nextLink", context),
                 data => new DataProtectionBackupRecoveryPointResource(Client, data));
         }
 
@@ -43,11 +48,16 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
         {
             Argument.AssertNotNull(content, nameof(content));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
+            RequestContent requestContent = FetchSecondaryRPsRequestContent.ToRequestContent(content);
             return new PageableWrapper<DataProtectionBackupRecoveryPointData, DataProtectionBackupRecoveryPointResource>(
-                new DataProtectionBackupRecoveryPointData1CollectionResultOfT(
-                    FetchSecondaryRecoveryPointsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName,
-                    location, FetchSecondaryRPsRequestContent.ToRequestContent(content), filter, skipToken, context,
-                    "MockableDataProtectionBackupResourceGroupResource.GetSecondaryRecoveryPoints"),
+                PageableHelpers.CreatePageable(
+                    _ => FetchSecondaryRecoveryPointsOperationGroupRestClient.CreateGetSecondaryRecoveryPointsRequest(
+                        Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, location, requestContent, filter, skipToken, context),
+                    (_, nextLink) => FetchSecondaryRecoveryPointsOperationGroupRestClient.CreateNextGetSecondaryRecoveryPointsRequest(
+                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, location, requestContent, filter, skipToken, context),
+                    element => DataProtectionBackupRecoveryPointData.DeserializeDataProtectionBackupRecoveryPointData(element, ModelSerializationExtensions.WireOptions),
+                    FetchSecondaryRecoveryPointsOperationGroupRestClient.ClientDiagnostics, Pipeline,
+                    "MockableDataProtectionBackupResourceGroupResource.GetSecondaryRecoveryPoints", "value", "nextLink", context),
                 data => new DataProtectionBackupRecoveryPointResource(Client, data));
         }
 
@@ -118,11 +128,16 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
         {
             Argument.AssertNotNull(content, nameof(content));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
+            RequestContent requestContent = CrossRegionRestoreJobsContent.ToRequestContent(content);
             return new AsyncPageableWrapper<DataProtectionBackupJobData, DataProtectionBackupJobResource>(
-                new DataProtectionBackupJobDataAsync1CollectionResultOfT(
-                    FetchCrossRegionRestoreJobsOperationGroupRestClient, Id.ResourceGroupName, Guid.Parse(Id.SubscriptionId),
-                    location, CrossRegionRestoreJobsContent.ToRequestContent(content), filter, context,
-                    "MockableDataProtectionBackupResourceGroupResource.GetCrossRegionRestoreJobs"),
+                PageableHelpers.CreateAsyncPageable(
+                    _ => FetchCrossRegionRestoreJobsOperationGroupRestClient.CreateGetCrossRegionRestoreJobsRequest(
+                        Id.ResourceGroupName, Guid.Parse(Id.SubscriptionId), location, requestContent, filter, context),
+                    (_, nextLink) => FetchCrossRegionRestoreJobsOperationGroupRestClient.CreateNextGetCrossRegionRestoreJobsRequest(
+                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Id.ResourceGroupName, Guid.Parse(Id.SubscriptionId), location, requestContent, filter, context),
+                    element => DataProtectionBackupJobData.DeserializeDataProtectionBackupJobData(element, ModelSerializationExtensions.WireOptions),
+                    FetchCrossRegionRestoreJobsOperationGroupRestClient.ClientDiagnostics, Pipeline,
+                    "MockableDataProtectionBackupResourceGroupResource.GetCrossRegionRestoreJobs", "value", "nextLink", context),
                 data => new DataProtectionBackupJobResource(Client, data));
         }
 
@@ -135,11 +150,16 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
         {
             Argument.AssertNotNull(content, nameof(content));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
+            RequestContent requestContent = CrossRegionRestoreJobsContent.ToRequestContent(content);
             return new PageableWrapper<DataProtectionBackupJobData, DataProtectionBackupJobResource>(
-                new DataProtectionBackupJobData1CollectionResultOfT(
-                    FetchCrossRegionRestoreJobsOperationGroupRestClient, Id.ResourceGroupName, Guid.Parse(Id.SubscriptionId),
-                    location, CrossRegionRestoreJobsContent.ToRequestContent(content), filter, context,
-                    "MockableDataProtectionBackupResourceGroupResource.GetCrossRegionRestoreJobs"),
+                PageableHelpers.CreatePageable(
+                    _ => FetchCrossRegionRestoreJobsOperationGroupRestClient.CreateGetCrossRegionRestoreJobsRequest(
+                        Id.ResourceGroupName, Guid.Parse(Id.SubscriptionId), location, requestContent, filter, context),
+                    (_, nextLink) => FetchCrossRegionRestoreJobsOperationGroupRestClient.CreateNextGetCrossRegionRestoreJobsRequest(
+                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Id.ResourceGroupName, Guid.Parse(Id.SubscriptionId), location, requestContent, filter, context),
+                    element => DataProtectionBackupJobData.DeserializeDataProtectionBackupJobData(element, ModelSerializationExtensions.WireOptions),
+                    FetchCrossRegionRestoreJobsOperationGroupRestClient.ClientDiagnostics, Pipeline,
+                    "MockableDataProtectionBackupResourceGroupResource.GetCrossRegionRestoreJobs", "value", "nextLink", context),
                 data => new DataProtectionBackupJobResource(Client, data));
         }
     }
