@@ -3,6 +3,7 @@
 
 using System;
 using Azure.Identity;
+using Azure.Security.KeyVault.Keys.Cryptography;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -17,6 +18,23 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
             {
                 services.AddDataProtection()
                         .ProtectKeysWithAzureKeyVault(new Uri("<Key-ID>"), new DefaultAzureCredential());
+            }
+            #endregion
+        }
+
+        private class StartupAuthenticatedFormat
+        {
+            #region Snippet:ProtectKeysWithAzureKeyVaultAuthenticatedFormat
+            public void ConfigureServices(IServiceCollection services)
+            {
+                services.AddDataProtection()
+                        .ProtectKeysWithAzureKeyVault(new Uri("<Key-ID>"), new DefaultAzureCredential());
+
+                services.Configure<AzureKeyVaultKeyProtectionOptions>(options =>
+                {
+                    options.UseAuthenticatedEncryption = true;
+                    options.KeyWrapAlgorithm = KeyWrapAlgorithm.RsaOaep256.ToString();
+                });
             }
             #endregion
         }

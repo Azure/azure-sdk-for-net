@@ -63,10 +63,11 @@ namespace Microsoft.AspNetCore.DataProtection
 
             builder.Services.AddSingleton<IKeyEncryptionKeyResolver>(keyResolver);
             builder.Services.AddSingleton<IActivator, DecryptorTypeForwardingActivator>();
-            builder.Services.Configure<KeyManagementOptions>(options =>
-            {
-                options.XmlEncryptor = new AzureKeyVaultXmlEncryptor(keyResolver, keyIdentifier);
-            });
+            builder.Services.AddOptions<KeyManagementOptions>()
+                .Configure<IOptions<AzureKeyVaultKeyProtectionOptions>>((options, protectionOptions) =>
+                {
+                    options.XmlEncryptor = new AzureKeyVaultXmlEncryptor(keyResolver, keyIdentifier, protectionOptions.Value);
+                });
 
             return builder;
         }
@@ -103,7 +104,7 @@ namespace Microsoft.AspNetCore.DataProtection
             builder.Services.AddSingleton(sp =>
             {
                 var keyResolver = sp.GetRequiredService<IKeyEncryptionKeyResolver>();
-                return new AzureKeyVaultXmlEncryptor(keyResolver, keyIdentifier);
+                return new AzureKeyVaultXmlEncryptor(keyResolver, keyIdentifier, sp.GetRequiredService<IOptions<AzureKeyVaultKeyProtectionOptions>>().Value);
             });
 
             builder.Services.AddSingleton<IConfigureOptions<KeyManagementOptions>, ConfigureKeyManagementKeyVaultEncryptorClientOptions>();
@@ -176,7 +177,7 @@ namespace Microsoft.AspNetCore.DataProtection
             builder.Services.AddSingleton(sp =>
             {
                 var keyResolver = sp.GetRequiredService<IKeyEncryptionKeyResolver>();
-                return new AzureKeyVaultXmlEncryptor(keyResolver, keyIdentifierFactory(sp));
+                return new AzureKeyVaultXmlEncryptor(keyResolver, keyIdentifierFactory(sp), sp.GetRequiredService<IOptions<AzureKeyVaultKeyProtectionOptions>>().Value);
             });
 
             builder.Services.AddSingleton<IConfigureOptions<KeyManagementOptions>, ConfigureKeyManagementKeyVaultEncryptorClientOptions>();
