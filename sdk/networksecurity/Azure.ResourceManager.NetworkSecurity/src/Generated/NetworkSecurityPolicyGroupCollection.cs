@@ -347,7 +347,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkSecurityPolicyGroupData, NetworkSecurityPolicyGroupResource>(new NetworkSecurityPolicyGroupDataAsyncCollectionResultOfT(_policyGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkSecurityPolicyGroupCollection.GetAll"), data => new NetworkSecurityPolicyGroupResource(Client, data));
+            return new AsyncPageableWrapper<NetworkSecurityPolicyGroupData, NetworkSecurityPolicyGroupResource>(new PolicyGroups.GetByResourceGroupAsyncCollectionResultOfT(_policyGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkSecurityPolicyGroupCollection.GetAll"), data => new NetworkSecurityPolicyGroupResource(Client, data));
         }
 
         /// <summary>
@@ -375,7 +375,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkSecurityPolicyGroupData, NetworkSecurityPolicyGroupResource>(new NetworkSecurityPolicyGroupDataCollectionResultOfT(_policyGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkSecurityPolicyGroupCollection.GetAll"), data => new NetworkSecurityPolicyGroupResource(Client, data));
+            return new PageableWrapper<NetworkSecurityPolicyGroupData, NetworkSecurityPolicyGroupResource>(new PolicyGroups.GetByResourceGroupCollectionResultOfT(_policyGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkSecurityPolicyGroupCollection.GetAll"), data => new NetworkSecurityPolicyGroupResource(Client, data));
         }
 
         /// <summary>

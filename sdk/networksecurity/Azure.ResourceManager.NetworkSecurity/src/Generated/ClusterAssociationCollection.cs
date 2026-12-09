@@ -303,7 +303,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ClusterAssociationData, ClusterAssociationResource>(new ClusterAssociationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ClusterAssociationData, ClusterAssociationResource>(new ClusterAssociations.GetByParentAsyncCollectionResultOfT(
                 _clusterAssociationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ClusterAssociationData, ClusterAssociationResource>(new ClusterAssociationDataCollectionResultOfT(
+            return new PageableWrapper<ClusterAssociationData, ClusterAssociationResource>(new ClusterAssociations.GetByParentCollectionResultOfT(
                 _clusterAssociationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

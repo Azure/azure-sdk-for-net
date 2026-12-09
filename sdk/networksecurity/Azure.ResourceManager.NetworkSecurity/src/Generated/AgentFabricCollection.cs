@@ -427,7 +427,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AgentFabricData, AgentFabricResource>(new AgentFabricDataAsyncCollectionResultOfT(_agentFabricsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AgentFabricCollection.GetAll"), data => new AgentFabricResource(Client, data));
+            return new AsyncPageableWrapper<AgentFabricData, AgentFabricResource>(new AgentFabrics.GetByResourceGroupAsyncCollectionResultOfT(_agentFabricsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AgentFabricCollection.GetAll"), data => new AgentFabricResource(Client, data));
         }
 
         /// <summary>
@@ -455,7 +455,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AgentFabricData, AgentFabricResource>(new AgentFabricDataCollectionResultOfT(_agentFabricsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AgentFabricCollection.GetAll"), data => new AgentFabricResource(Client, data));
+            return new PageableWrapper<AgentFabricData, AgentFabricResource>(new AgentFabrics.GetByResourceGroupCollectionResultOfT(_agentFabricsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AgentFabricCollection.GetAll"), data => new AgentFabricResource(Client, data));
         }
 
         /// <summary>
