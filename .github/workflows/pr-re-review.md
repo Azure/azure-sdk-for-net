@@ -15,6 +15,61 @@ on:
   # default [admin, maintainer, write] role check even though they're trusted automation —
   # e.g. azure-sdk-automation[bot] pushing a synchronize commit to a PR branch.
   bots: ["azure-sdk", "azure-sdk-automation[bot]"]
+  # The gate scopes review only with a verified receipt and complete README-only history;
+  # missing evidence, unsupported retries, and base-branch changes fall back to full review.
+  permissions:
+    actions: read
+    contents: read
+    pull-requests: read
+  steps:
+    - name: Checkout trusted README gate
+      if: steps.check_membership.outputs.is_team_member == 'true' && github.event.pull_request.base.ref == github.event.repository.default_branch
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      continue-on-error: true
+      with:
+        ref: ${{ github.event.repository.default_branch }}
+        path: .pr-re-review-gate-helpers
+        persist-credentials: false
+        sparse-checkout: .github/workflows/pr-re-review
+    - name: Fetch PR history without executing it
+      if: steps.check_membership.outputs.is_team_member == 'true' && github.event.pull_request.base.ref == github.event.repository.default_branch
+      continue-on-error: true
+      shell: pwsh
+      env:
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        if ($env:PR_NUMBER -cnotmatch '^[1-9][0-9]*$' -or $env:PR_HEAD_SHA -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid PR identity.' }
+        $repo = '.pr-re-review-gate-head'
+        git init --bare $repo
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot initialize PR object store.' }
+        git -C $repo fetch --no-tags --depth=100 --filter=blob:none "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git" "refs/pull/$env:PR_NUMBER/head"
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot fetch PR history.' }
+        $fetched = git -C $repo rev-parse FETCH_HEAD
+        if ($LASTEXITCODE -ne 0 -or $fetched -cne $env:PR_HEAD_SHA) { throw 'Fetched PR head is stale.' }
+        git -C $repo update-ref HEAD $env:PR_HEAD_SHA
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot set PR object-store head.' }
+    - name: Check for README-only changes
+      if: steps.check_membership.outputs.is_team_member == 'true' && github.event.pull_request.base.ref == github.event.repository.default_branch
+      id: readme-gate
+      shell: pwsh
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
+        REVIEW_HEAD_REPOSITORY: .pr-re-review-gate-head
+        REVIEW_HELPERS_REPOSITORY: .pr-re-review-gate-helpers
+      run: |
+        try {
+          $gate = './.pr-re-review-gate-helpers/.github/workflows/pr-re-review/Invoke-PrReReviewReadmeGate.ps1'
+          if (!(Test-Path -PathType Leaf $gate)) { throw 'Trusted README gate is unavailable.' }
+          & $gate
+        } catch {
+          Write-Warning "README gate failed; running the review: $_"
+        }
+        $global:LASTEXITCODE = 0
   # Replays an earlier re-review against the commits and review history it saw, to measure a change
   # to this workflow before it ships. A replay never publishes; see pr-re-review/README.md.
   workflow_dispatch:
@@ -37,65 +92,98 @@ on:
         type: string
 if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft == false && (github.event_name == 'pull_request' || github.event.pull_request.head.repo.id != github.repository_id))
 description: "Verify prior review threads and catch missed issues after each new commit, using the shared code-review rules"
-imports:
-  - shared/copilot-cli-version-probe-guard.md
-  - shared/agent-output-validation.md
-  - /.github/skills/code-review/SKILL.md
-  - /.github/skills/code-review/references/review-quality.md
-  - /.github/skills/code-review/references/repository-rules.md
-  - /.github/skills/code-review/references/naming-rules.md
-checkout:
-  sparse-checkout: |
-    .github
-# A pull request must not be able to change these helpers. pull_request_target always runs the default branch's
-# workflow, so a fork PR takes the helpers from that commit, github.sha, rather than from its base branch, which may
-# predate them. Under pull_request, github.sha is the merge commit, which includes the PR's changes, so a same-repo
-# PR takes its base branch's tip, not the base.sha that gh-aw restores .github from, which GitHub does not move on
-# later pushes. A replay has no pull request, so the empty ref checks out the dispatched commit.
-pre-agent-steps:
-  - name: Checkout trusted re-review helpers
-    uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    with:
-      ref: ${{ github.event_name == 'pull_request_target' && github.sha || github.event.pull_request.base.ref }}
-      path: .pr-re-review-helpers
-      persist-credentials: false
-      sparse-checkout: .github/workflows/pr-re-review
-  - name: Export changed-file patches for the re-review
-    shell: pwsh
-    env:
-      GH_TOKEN: ${{ github.token }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
-      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-      PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-      REVIEW_INPUT_DIR: /tmp/gh-aw/pr-review-input
-      REVIEW_INPUT_MARKERS: ${{ runner.temp }}/pr-re-review-input/markers.json
-      REPLAY_PULL_REQUEST: ${{ inputs.pull_request }}
-      REPLAY_HEAD_SHA: ${{ inputs.head_sha }}
-      REPLAY_BASE_SHA: ${{ inputs.base_sha }}
-      REPLAY_HISTORY_CUTOFF: ${{ inputs.history_cutoff }}
-    run: |
-      $exporter = './.pr-re-review-helpers/.github/workflows/pr-re-review/Invoke-PrReReviewInputExport.ps1'
-      if (!(Test-Path -PathType Leaf $exporter)) {
-        throw 'The base branch does not contain the re-review exporter. Deploy the helpers to the base branch before enabling this workflow; do not run the PR version.'
-      }
-      & $exporter
-      $tree = git -C .pr-re-review-helpers rev-parse HEAD:.github/workflows/pr-re-review
-      if ($LASTEXITCODE -ne 0) {
-        throw 'Could not resolve the re-review helpers tree.'
-      }
-      [IO.File]::WriteAllText("$env:RUNNER_TEMP/pr-re-review-input/helpers-tree", $tree)
-  - name: Upload exported-patch markers
-    uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-    with:
-      name: pr-re-review-input
-      path: ${{ runner.temp }}/pr-re-review-input
-      if-no-files-found: error
-  # Each marker should reach the agent only by reading its patch, never all at once from this file.
-  - name: Remove exported-patch markers from the runner
-    run: rm -rf "${RUNNER_TEMP}/pr-re-review-input"
+jobs:
+  pre-activation:
+    outputs:
+      baseline: ${{ steps.readme-gate.outputs.baseline }}
+      baseline_tip: ${{ steps.readme-gate.outputs.baseline_tip }}
+  agent:
+    needs: [activation, pre_activation, size_gate]
+    if: needs.size_gate.outputs.within_cap == 'true'
+  # Only first attempts are unambiguous.
+  baseline-receipt:
+    needs: [agent, detection, safe_outputs, validate_agent_output]
+    if: >
+      !cancelled() && github.run_attempt == 1 && github.event.pull_request.base.ref == github.event.repository.default_branch && needs.agent.result == 'success' &&
+      needs.detection.result == 'success' && needs.detection.outputs.detection_conclusion == 'success' &&
+      needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status == 'success' &&
+      needs.safe_outputs.outputs.process_safe_outputs_items_applied != '' && needs.safe_outputs.outputs.process_safe_outputs_items_applied != '0' &&
+      needs.validate_agent_output.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Download processed review evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: safe-outputs-items
+          path: ${{ runner.temp }}/pr-re-review-receipt/items
+      - name: Download exported helper identity
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: pr-re-review-input
+          path: ${{ runner.temp }}/pr-re-review-receipt/input
+      - name: Checkout trusted receipt helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        continue-on-error: true
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: .github/workflows/pr-re-review
+      - name: Verify published review and prepare baseline
+        id: receipt
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          REVIEW_ITEMS: ${{ runner.temp }}/pr-re-review-receipt/items/safe-output-items.jsonl
+          RECEIPT_PATH: ${{ runner.temp }}/pr-re-review-receipt/receipt.json
+        run: |
+          try {
+            $markers = ConvertFrom-Json -AsHashtable ([IO.File]::ReadAllText("$env:RUNNER_TEMP/pr-re-review-receipt/input/markers.json"))
+            if (!$markers.ContainsKey('scopeBaseline') -or $markers.headSha -cne $env:PR_HEAD_SHA -or $markers.scopeBaseline) {
+              throw 'Only an identified full review can create a baseline.'
+            }
+            $exported = [IO.File]::ReadAllText("$env:RUNNER_TEMP/pr-re-review-receipt/input/helpers-tree").Trim()
+            $current = git rev-parse HEAD:.github/workflows/pr-re-review
+            if ($LASTEXITCODE -ne 0 -or $exported -cnotmatch '^[0-9a-f]{40}$' -or $current -cne $exported) {
+              throw 'The trusted helpers changed after review.'
+            }
+            $exportedCommit = [IO.File]::ReadAllText("$env:RUNNER_TEMP/pr-re-review-receipt/input/helpers-commit").Trim()
+            $currentCommit = git rev-parse HEAD
+            if ($LASTEXITCODE -ne 0 -or $exportedCommit -cnotmatch '^[0-9a-f]{40}$' -or $currentCommit -cne $exportedCommit) {
+              throw 'The base branch moved after review.'
+            }
+            ./.github/workflows/pr-re-review/Invoke-PrReReviewReceipt.ps1
+            [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "created=true`n")
+          } catch {
+            Write-Warning "No baseline can be issued: $_"
+            [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "created=false`n")
+          }
+          $global:LASTEXITCODE = 0
+      - name: Upload verified baseline
+        id: baseline-upload
+        if: steps.receipt.outputs.created == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        continue-on-error: true
+        with:
+          name: pr-re-review-baseline-v1-attempt-1
+          path: ${{ runner.temp }}/pr-re-review-receipt/receipt.json
+          if-no-files-found: error
+      # REST job steps expose conclusion, not outcome. This success-only step lets a
+      # future gate distinguish a genuine upload from continue-on-error's success conclusion.
+      - name: Confirm baseline upload
+        if: steps.baseline-upload.outcome == 'success'
+        run: echo 'Verified baseline uploaded.'
 # Skips the agent, before it spends any AI credits, when another review covers a pull request marked ready for review,
 # or when the read set is too large for one run; see pr-re-review/README.md.
-jobs:
   size_gate:
     needs: pre_activation
     if: needs.pre_activation.outputs.activated == 'true'
@@ -107,7 +195,8 @@ jobs:
     outputs:
       within_cap: ${{ steps.measure.outputs.within_cap }}
       characters: ${{ steps.measure.outputs.characters }}
-      max_characters: ${{ steps.measure.outputs.max_characters }}
+      # Older helpers report the measured size but not the limit; conservatively use that size.
+      max_characters: ${{ steps.measure.outputs.max_characters || steps.measure.outputs.characters }}
     steps:
       - name: Checkout trusted re-review helpers
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -142,6 +231,9 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          REVIEW_BASELINE: ${{ needs.pre_activation.outputs.baseline }}
+          REVIEW_BASELINE_TIP: ${{ needs.pre_activation.outputs.baseline_tip }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
           REPLAY_PULL_REQUEST: ${{ inputs.pull_request }}
           REPLAY_HEAD_SHA: ${{ inputs.head_sha }}
           REPLAY_BASE_SHA: ${{ inputs.base_sha }}
@@ -154,11 +246,8 @@ jobs:
             Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "max_characters=$env:MAX_CHARACTERS"
           } else {
             Write-Host '::notice::The base branch predates the re-review size gate, so the re-review runs without a size limit.'
-            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'within_cap=true'
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'within_cap=true', 'max_characters=unlimited'
           }
-  agent:
-    needs: [size_gate]
-    if: needs.size_gate.outputs.within_cap == 'true'
   assess_publication:
     needs: [agent, safe_outputs]
     if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.agent.result != 'skipped' && needs.safe_outputs.result == 'success' }}
@@ -399,6 +488,77 @@ jobs:
               const body = `${marker}\nThe automated re-review of commit \`${eventPr.head.sha}\` completed in a later run or attempt. ${runLink}.\n\n&#45; by copilot`;
               await github.rest.issues.updateComment({ owner, repo, comment_id: comment.id, body });
             }
+imports:
+  - shared/copilot-cli-version-probe-guard.md
+  - shared/agent-output-validation.md
+  - /.github/skills/code-review/SKILL.md
+  - /.github/skills/code-review/references/review-quality.md
+  - /.github/skills/code-review/references/repository-rules.md
+  - /.github/skills/code-review/references/naming-rules.md
+checkout:
+  sparse-checkout: |
+    .github
+# A pull request must not be able to change these helpers. pull_request_target always runs the default branch's
+# workflow, so a fork PR takes the helpers from that commit, github.sha, rather than from its base branch, which may
+# predate them. Under pull_request, github.sha is the merge commit, which includes the PR's changes, so a same-repo
+# PR takes its base branch's tip, not the base.sha that gh-aw restores .github from, which GitHub does not move on
+# later pushes. A replay has no pull request, so the empty ref checks out the dispatched commit.
+pre-agent-steps:
+  - name: Checkout trusted re-review helpers
+    uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    with:
+      ref: ${{ github.event_name == 'pull_request_target' && github.sha || github.event.pull_request.base.ref }}
+      path: .pr-re-review-helpers
+      persist-credentials: false
+      sparse-checkout: .github/workflows/pr-re-review
+  - name: Export changed-file patches for the re-review
+    shell: pwsh
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      REVIEW_BASELINE: ${{ needs.pre_activation.outputs.baseline }}
+      REVIEW_BASELINE_TIP: ${{ needs.pre_activation.outputs.baseline_tip }}
+      PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
+      REVIEW_INPUT_DIR: /tmp/gh-aw/pr-review-input
+      REVIEW_INPUT_MARKERS: ${{ runner.temp }}/pr-re-review-input/markers.json
+      REVIEW_MAX_CHARACTERS: ${{ needs.size_gate.outputs.max_characters }}
+      REPLAY_PULL_REQUEST: ${{ inputs.pull_request }}
+      REPLAY_HEAD_SHA: ${{ inputs.head_sha }}
+      REPLAY_BASE_SHA: ${{ inputs.base_sha }}
+      REPLAY_HISTORY_CUTOFF: ${{ inputs.history_cutoff }}
+    run: |
+      $exporter = './.pr-re-review-helpers/.github/workflows/pr-re-review/Invoke-PrReReviewInputExport.ps1'
+      if (!(Test-Path -PathType Leaf $exporter)) {
+        throw 'The base branch does not contain the re-review exporter. Deploy the helpers to the base branch before enabling this workflow; do not run the PR version.'
+      }
+      & $exporter
+      $readSet = (ConvertFrom-Json ([IO.File]::ReadAllText("$env:REVIEW_INPUT_DIR/files.json"))).readSet
+      if ($env:REVIEW_MAX_CHARACTERS -cne 'unlimited') {
+        $maxCharacters = 0L
+        if (![long]::TryParse($env:REVIEW_MAX_CHARACTERS, [ref]$maxCharacters) -or $maxCharacters -lt 0) {
+          throw 'The size gate did not provide a valid limit.'
+        }
+        if ([long]$readSet.characters -gt $maxCharacters) { throw 'The exported read set exceeds the size gate.' }
+      }
+      $tree = git -C .pr-re-review-helpers rev-parse HEAD:.github/workflows/pr-re-review
+      if ($LASTEXITCODE -ne 0) {
+        throw 'Could not resolve the re-review helpers tree.'
+      }
+      [IO.File]::WriteAllText("$env:RUNNER_TEMP/pr-re-review-input/helpers-tree", $tree)
+      $commit = git -C .pr-re-review-helpers rev-parse HEAD
+      if ($LASTEXITCODE -ne 0 -or $commit -cnotmatch '^[0-9a-f]{40}$') { throw 'Could not resolve the trusted base tip.' }
+      [IO.File]::WriteAllText("$env:RUNNER_TEMP/pr-re-review-input/helpers-commit", $commit)
+  - name: Upload exported-patch markers
+    uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+    with:
+      name: pr-re-review-input
+      path: ${{ runner.temp }}/pr-re-review-input
+      if-no-files-found: error
+  # Each marker should reach the agent only by reading its patch, never all at once from this file.
+  - name: Remove exported-patch markers from the runner
+    run: rm -rf "${RUNNER_TEMP}/pr-re-review-input"
 inlined-imports: true
 permissions:
   copilot-requests: write
@@ -491,6 +651,7 @@ safe-outputs:
         PR_NUMBER: ${{ github.event.pull_request.number }}
         PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
         PR_UPDATED_AT: ${{ github.event.pull_request.updated_at }}
       run: |
         ./.github/workflows/pr-re-review/Invoke-PrReReviewGuard.ps1
@@ -518,6 +679,8 @@ concurrency:
 # Pull Request Re-Review
 
 <!-- After editing this file, run 'gh aw compile pr-re-review' to regenerate the lock file. -->
+
+When `files.json` has a nonempty `scopeBaseline`, its patches cover only the README changes since that verified fully reviewed commit, not the whole PR. Verify all threads as usual and review every exported file. Report findings in the review body when the changed line is no longer in the current PR diff and cannot accept an inline comment.
 
 You are the automated re-review follow-up for `${{ github.repository }}`, running after every new commit pushed to a pull request. GitHub's native Copilot code review (configured via `.github/skills/code-review/SKILL.md`) already performs the first-pass review on this PR. Your job is different: verify what happened since the last review and catch anything that was missed. Do not treat this as a generic from-scratch review — it is a follow-up pass layered on top of the existing review history.
 
@@ -610,9 +773,9 @@ For each concern raised only outside threads, in a conversation comment or a rev
 - If it holds, or a later reply explains with sound reasoning why no change is needed, take no action.
 - Otherwise, report it as a finding, inline on the relevant changed line or in the review body if none fits. Link the original comment, without starting the finding with `Re-raising`, and state what is still missing or could not be confirmed. This reports the state at the target head, which the original comment could not, so it is not a duplicate under the shared rules, and another reviewer having raised it is not a reason to skip it. If an earlier review from this workflow already reported it, count it as still open in the summary instead of posting it again.
 
-## Step 3 - Fresh full review pass
+## Step 3 - Fresh review pass
 
-Independently review every changed file listed in `files.json`, one file at a time, using the shared rules, exactly as a first-pass review would, to catch anything missed by earlier passes (including commits pushed after the native reviewer's last pass). This overrides the shared skill's guidance to focus a re-review on commits since the previous review: every changed file is in scope, whether or not it changed since then.
+Independently review every file listed in `files.json`, one file at a time, using the shared rules. When `scopeBaseline` is empty, the list covers the whole PR; otherwise it covers the README changes since the verified full-review baseline. Do not claim a fresh full-PR pass in scoped mode.
 
 A file counts as reviewed only when you have read every file in its `readFiles` array in full, in order, as plain text with no line numbers or filtering. Read them with plain `cat`, at most four parts per command, and never pipe them through `grep`, `cut`, `tail`, or any other filter, including for generated files such as compiled `*.lock.yml` workflows. Never truncate a read (no character or line limits, slicing, or `head`) and never skip a file by name, path, or type. Large patches are split into bounded parts. If a tool saves a response to a file, reread each affected part individually so its complete text appears in a single successful tool result. If you cannot obtain the complete part in a single successful tool result, call `report_incomplete` rather than submitting a review.
 
@@ -634,7 +797,7 @@ When the re-review is complete, submit exactly one `submit_pull_request_review` 
 Coverage: <fetched>/<total> threads fetched, <verified>/<unresolved> unresolved threads verified, <reviewed>/<changed> changed files reviewed
 ```
 
-`<total>` is the `get_review_comments` `totalCount`, `<unresolved>` is the number of threads that were unresolved when you fetched them, and `<changed>` is the pull request's `changed_files`. `<reviewed>` counts only files whose `readFiles` you read in full in Step 3. Publication is blocked unless each count equals its total. The publishing job checks `<total>` and `<changed>` against GitHub, and blocks the review unless this run's tool log shows the full text of every exported read part, whatever the coverage line says.
+`<total>` is the `get_review_comments` `totalCount`, `<unresolved>` is the number of threads that were unresolved when you fetched them, and `<changed>` is `files.json`'s `readSet.changedFiles` (which can be zero). `<reviewed>` counts only files whose `readFiles` you read in full in Step 3. Publication is blocked unless each count equals its total. The publishing job verifies the scope and counts against GitHub and blocks the review unless this run's tool log shows the full text of every exported read part, whatever the coverage line says.
 
 The rest of the review body should summarize:
 

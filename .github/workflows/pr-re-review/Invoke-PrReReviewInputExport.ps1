@@ -24,6 +24,7 @@ if ($missing.Count -gt 0) {
     throw "Missing $($missing -join ', ')."
 }
 
+$scopeBaseline = ''
 if ($replay) {
     $invalid = [System.Collections.Generic.List[string]]::new()
     if ($env:REPLAY_PULL_REQUEST -cnotmatch '^[1-9][0-9]{0,9}$') {
@@ -44,9 +45,21 @@ if ($replay) {
     }
     $pullRequest = Get-PrReReviewReplayInput -Repository $env:GITHUB_REPOSITORY -HeadSha $env:REPLAY_HEAD_SHA -BaseSha $env:REPLAY_BASE_SHA
 } else {
-    $pullRequest = Get-PrReReviewPullRequestInput -Repository $env:GITHUB_REPOSITORY -Number ([int]$env:PR_NUMBER) -ExpectedHeadSha $env:PR_HEAD_SHA -ExpectedBaseSha $env:PR_BASE_SHA
+    if ($env:REVIEW_BASELINE) {
+        try {
+            Assert-PrReReviewBaseTip -Repository $env:GITHUB_REPOSITORY -BaseRef $env:PR_BASE_REF -ExpectedTip $env:REVIEW_BASELINE_TIP
+            $pullRequest = Get-PrReReviewScopedInput -Repository $env:GITHUB_REPOSITORY -Number ([int]$env:PR_NUMBER) -HeadSha $env:PR_HEAD_SHA -BaseSha $env:PR_BASE_SHA -Baseline $env:REVIEW_BASELINE
+            Assert-PrReReviewBaseTip -Repository $env:GITHUB_REPOSITORY -BaseRef $env:PR_BASE_REF -ExpectedTip $env:REVIEW_BASELINE_TIP
+            $scopeBaseline = $env:REVIEW_BASELINE
+        } catch {
+            Write-Warning "Could not export the verified README scope; exporting the full PR instead: $_"
+        }
+    }
+    if (!$scopeBaseline) {
+        $pullRequest = Get-PrReReviewPullRequestInput -Repository $env:GITHUB_REPOSITORY -Number ([int]$env:PR_NUMBER) -ExpectedHeadSha $env:PR_HEAD_SHA -ExpectedBaseSha $env:PR_BASE_SHA
+    }
 }
-$recoveredPatches = Export-PrReReviewInput -Files $pullRequest.Files -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -MergeBaseSha "$($pullRequest.MergeBaseSha)" -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS
+$recoveredPatches = Export-PrReReviewInput -Files $pullRequest.Files -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -MergeBaseSha "$($pullRequest.MergeBaseSha)" -ScopeBaseline $scopeBaseline -ScopeBaseTip $(if ($scopeBaseline) { $env:REVIEW_BASELINE_TIP } else { '' }) -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS
 Write-Host "Exported $($pullRequest.Files.Count) changed files at $($pullRequest.HeadSha) to $env:REVIEW_INPUT_DIR."
 
 $owners = @()

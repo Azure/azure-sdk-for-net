@@ -139,6 +139,8 @@ function Export-PrReReviewInput {
         [Parameter(Mandatory)][string]$Repository,
         [Parameter(Mandatory)][string]$HeadSha,
         [AllowEmptyString()][string]$MergeBaseSha = '',
+        [AllowEmptyString()][string]$ScopeBaseline = '',
+        [AllowEmptyString()][string]$ScopeBaseTip = '',
         [Parameter(Mandatory)][string]$InputDirectory,
         [Parameter(Mandatory)][string]$MarkersPath
     )
@@ -276,8 +278,8 @@ function Export-PrReReviewInput {
 
     # The read set's size comes before the file list so that a partial read of files.json shows it.
     $readSet = [ordered]@{ changedFiles = $total; readFiles = $readCount; characters = $characters }
-    [IO.File]::WriteAllText((Join-Path $InputDirectory 'files.json'), (ConvertTo-Json -InputObject ([ordered]@{ headSha = $HeadSha; readSet = $readSet; files = $list.ToArray() }) -Depth 5))
-    [IO.File]::WriteAllText($markersFullPath, (ConvertTo-Json -InputObject ([ordered]@{ headSha = $HeadSha; files = $markers.ToArray() }) -Depth 10))
+    [IO.File]::WriteAllText((Join-Path $InputDirectory 'files.json'), (ConvertTo-Json -InputObject ([ordered]@{ headSha = $HeadSha; scopeBaseline = $ScopeBaseline; scopeBaseTip = $ScopeBaseTip; readSet = $readSet; files = $list.ToArray() }) -Depth 5))
+    [IO.File]::WriteAllText($markersFullPath, (ConvertTo-Json -InputObject ([ordered]@{ headSha = $HeadSha; scopeBaseline = $ScopeBaseline; scopeBaseTip = $ScopeBaseTip; files = $markers.ToArray() }) -Depth 10))
     return $recovered
 }
 
@@ -323,6 +325,35 @@ function ConvertTo-PrReReviewReplayCutoff {
         throw "The history cutoff '$Value' must be an ISO 8601 time with a UTC offset, such as 2026-11-10T19:43:40Z."
     }
     return $cutoff
+}
+
+function Assert-PrReReviewBaseTip {
+    param([string]$Repository, [string]$BaseRef, [string]$ExpectedTip)
+    if (!$BaseRef -or $ExpectedTip -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid trusted base tip.' }
+    $branch = ConvertFrom-Json (Invoke-PrReReviewGhApi @("repos/$Repository/commits/$([uri]::EscapeDataString($BaseRef))"))
+    if ($branch.sha -cne $ExpectedTip) { throw 'The base branch moved since the baseline was verified.' }
+}
+
+function Get-PrReReviewScopedInput {
+    param([string]$Repository, [int]$Number, [string]$HeadSha, [string]$BaseSha, [string]$Baseline)
+
+    if ($Baseline -cnotmatch '^[0-9a-f]{40}$' -or $Baseline -ceq $HeadSha) { throw 'Invalid review baseline.' }
+    $null = Assert-PrReReviewCurrentState -Repository $Repository -Number $Number -ExpectedHeadSha $HeadSha -ExpectedBaseSha $BaseSha
+    $comparison = ConvertFrom-Json -AsHashtable (Invoke-PrReReviewGhApi @("repos/$Repository/compare/$Baseline...${HeadSha}?per_page=1"))
+    if (!$comparison.ContainsKey('files') -or $comparison.files -isnot [array] -or
+        $comparison.merge_base_commit.sha -cne $Baseline -or $comparison.status -cne 'ahead') {
+        throw 'The baseline comparison is incomplete or does not match the verified commits.'
+    }
+    $files = @($comparison.files | Where-Object { $_ })
+    if ($files.Count -ge 300) { throw 'The baseline comparison may be truncated.' }
+    foreach ($file in $files) {
+        if ([IO.Path]::GetFileName([string]$file.filename) -ine 'README.md' -or
+            ($file.previous_filename -and [IO.Path]::GetFileName([string]$file.previous_filename) -ine 'README.md')) {
+            throw 'The baseline comparison includes a non-README path.'
+        }
+    }
+    $null = Assert-PrReReviewCurrentState -Repository $Repository -Number $Number -ExpectedHeadSha $HeadSha -ExpectedBaseSha $BaseSha
+    return [pscustomobject]@{ HeadSha = $HeadSha; MergeBaseSha = $Baseline; Files = $files }
 }
 
 function Get-PrReReviewReplayInput {
@@ -928,4 +959,4 @@ function Export-PrReReviewDependencyReport {
     return $pins.Count
 }
 
-Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Export-PrReReviewConversation, Get-PrReReviewSdkOwners, Export-PrReReviewSdkOwners, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport
+Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Get-PrReReviewScopedInput, Assert-PrReReviewBaseTip, Export-PrReReviewHistory, Export-PrReReviewConversation, Get-PrReReviewSdkOwners, Export-PrReReviewSdkOwners, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport

@@ -23,7 +23,7 @@ BeforeDiscovery {
 }
 
 BeforeAll {
-    $script:LockLines = [IO.File]::ReadAllLines((Join-Path $PSScriptRoot '..' 'pr-re-review.lock.yml'))
+    $script:LockLines = [IO.File]::ReadAllLines((Join-Path $PSScriptRoot '..' '..' 'pr-re-review.lock.yml'))
 
     function Get-YamlSection {
         param([string[]]$Lines, [string]$Key, [int]$Indent)
@@ -235,6 +235,11 @@ BeforeAll {
 }
 
 Describe 'pr-re-review trigger routing' {
+    It 'runs Pester from the test parent so sibling and nested tests are discovered' {
+        $testWorkflow = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '..' '..' 'pr-re-review-tests.yml'))
+        $testWorkflow | Should -Match '(?m)^\s*\$result = Invoke-Pester -Path \.github/workflows/test -Output Detailed -PassThru\s*$'
+    }
+
     It 'triggers only on synchronize and ready_for_review under <EventName>' -ForEach @(
         @{ EventName = 'pull_request' }
         @{ EventName = 'pull_request_target' }
@@ -291,6 +296,74 @@ Describe 'pr-re-review trigger routing' {
     ) {
         $needs = @{ activation = @{ outputs = @{ daily_ai_credits_exceeded = 'false' } }; size_gate = @{ outputs = @{ within_cap = $WithinCap } } }
         Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -Be $Runs
+    }
+
+    It 'runs activation and the agent with or without a verified README baseline' -ForEach @(
+        @{ Baseline = '' }
+        @{ Baseline = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' }
+    ) {
+        $context = New-PushContext -EventName 'pull_request' -FromFork $false -Draft $false
+        $context.needs.pre_activation.outputs.baseline = $Baseline
+        $context.needs.activation = @{ outputs = @{ daily_ai_credits_exceeded = 'false' } }
+        $context.needs.size_gate = @{ outputs = @{ within_cap = 'true' } }
+        Test-WorkflowCondition (Get-JobCondition 'activation') $context | Should -BeTrue
+        Test-WorkflowCondition (Get-JobCondition 'agent') $context | Should -BeTrue
+    }
+
+    It 'runs the size gate only for activated reviews (activated <Activated>)' -ForEach @(
+        @{ Activated = 'true'; Runs = $true }
+        @{ Activated = 'false'; Runs = $false }
+        @{ Activated = ''; Runs = $false }
+    ) {
+        $needs = @{ pre_activation = @{ outputs = @{ activated = $Activated } } }
+        Test-WorkflowCondition (Get-JobCondition 'size_gate') @{ needs = $needs } | Should -Be $Runs
+    }
+
+    It 'never creates a baseline receipt for a replay' {
+        $condition = Get-JobCondition 'baseline-receipt'
+        $condition.Contains('!cancelled()', [StringComparison]::Ordinal) | Should -BeTrue
+        $condition = $condition.Replace('!cancelled()', 'true')
+        $needs = @{
+            agent = @{ result = 'success' }
+            detection = @{ result = 'success'; outputs = @{ detection_conclusion = 'success' } }
+            safe_outputs = @{ result = 'success'; outputs = @{ process_safe_outputs_status = 'success'; process_safe_outputs_items_applied = '1' } }
+            validate_agent_output = @{ result = 'success' }
+        }
+        $github = @{ run_attempt = 1; event = @{ repository = @{ default_branch = 'main' }; pull_request = @{ base = @{ ref = 'main' } } } }
+        Test-WorkflowCondition $condition @{ github = $github; needs = $needs } | Should -BeTrue
+        $github.event.Remove('pull_request')
+        Test-WorkflowCondition $condition @{ github = $github; needs = $needs } | Should -BeFalse
+    }
+
+    It 'only runs the pre-activation gate for authorized default-branch PRs using default-branch helpers' {
+        $job = Get-YamlSection (Get-YamlSection $LockLines 'jobs' 0) 'pre_activation' 2
+        $text = $job -join "`n"
+        @($job | Where-Object { $_ -match "if: steps\.check_membership\.outputs\.is_team_member == 'true' && github\.event\.pull_request\.base\.ref == github\.event\.repository\.default_branch" }).Count | Should -Be 3
+        $text | Should -Match 'ref: \$\{\{ github\.event\.repository\.default_branch \}\}'
+    }
+
+    It 'fetches PR objects without checking out untrusted code under pull_request_target' {
+        $job = Get-YamlSection (Get-YamlSection $LockLines 'jobs' 0) 'pre_activation' 2
+        $text = $job -join "`n"
+        $text | Should -Match 'git init --bare'
+        $text | Should -Match 'fetch --no-tags --depth=100 --filter=blob:none'
+        $text | Should -Not -Match 'ref: refs/pull/'
+        $text | Should -Match '\$global:LASTEXITCODE = 0'
+    }
+
+    It 'requires successful publication and validation before creating a baseline' {
+        $job = Get-YamlSection (Get-YamlSection $LockLines 'jobs' 0) 'baseline-receipt' 2
+        $text = $job -join "`n"
+        $text | Should -Match '(?m)^      - validate_agent_output$'
+        $text | Should -Match "Only an identified full review can create a baseline"
+        $text | Should -Match "needs\.safe_outputs\.outputs\.process_safe_outputs_status == 'success'"
+        $text | Should -Match "needs\.safe_outputs\.outputs\.process_safe_outputs_items_applied != '0'"
+        $text | Should -Match "needs\.detection\.outputs\.detection_conclusion == 'success'"
+        $text | Should -Match 'github\.run_attempt == 1'
+        $text | Should -Match "if: steps\.receipt\.outputs\.created == 'true'"
+        $text | Should -Match "if: steps\.baseline-upload\.outcome == 'success'"
+        $text | Should -Match 'continue-on-error: true'
+        $text | Should -Match '\$global:LASTEXITCODE = 0'
     }
 
     It 'keys workflow concurrency by event so the skipped twin run never cancels the real run' {
