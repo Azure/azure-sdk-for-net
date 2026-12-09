@@ -311,7 +311,7 @@ namespace Azure.Security.ConfidentialLedger
             }
         }
 
-        private PostLedgerEntryOperation CreatePostLedgerEntryOperation(Response response)
+        private LedgerEntryPollingOperation CreatePostLedgerEntryOperation(Response response)
         {
             // 202 indicates the Ledger Gateway has queued the write and returned an operation
             // id for asynchronous polling. The operation id is published in the
@@ -332,13 +332,13 @@ namespace Azure.Security.ConfidentialLedger
                         $"The Confidential Ledger Gateway returned HTTP 202 without a '{ConfidentialLedgerConstants.OperationIdHeaderName}' header or a body-level 'operationId' field, so the write cannot be tracked.");
                 }
 
-                return new PostLedgerEntryOperation(this, operationId, PostLedgerEntryOperation.PollingMode.LedgerGateway, response);
+                return new LedgerEntryPollingOperation(this, operationId, LedgerEntryPollingOperation.PollingMode.LedgerGateway, response);
             }
 
             // Standard synchronous-commit path. Works for both legacy CCF and the Ledger Gateway
             // when the latter chooses to commit synchronously (returning 200).
             response.Headers.TryGetValue(ConfidentialLedgerConstants.TransactionIdHeaderName, out string transactionId);
-            return new PostLedgerEntryOperation(this, transactionId, PostLedgerEntryOperation.PollingMode.Direct, response);
+            return new LedgerEntryPollingOperation(this, transactionId, LedgerEntryPollingOperation.PollingMode.Direct, response);
         }
 
         private static string TryReadOperationIdFromBody(Response response)

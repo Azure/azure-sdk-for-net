@@ -344,18 +344,20 @@ namespace Azure.Security.ConfidentialLedger.Tests
             });
 
             var client = CreateClient(transport);
-            var operation = client.RehydratePostLedgerEntryOperation(OperationId);
+            PostLedgerEntryOperation operation = client.RehydratePostLedgerEntryOperation(OperationId);
 
             // Construction is local — no requests yet.
             Assert.AreEqual(0, transport.Requests.Count);
             Assert.AreEqual(OperationId, operation.Id);
             Assert.IsFalse(operation.HasCompleted);
+            Assert.IsFalse(operation.HasValue);
 
-            await operation.WaitForCompletionResponseAsync();
+            Response<LedgerWriteResult> result = await operation.WaitForCompletionAsync();
 
             Assert.AreEqual(1, transport.Requests.Count);
             Assert.AreEqual(TransactionId, operation.Id);
             Assert.IsTrue(operation.HasCompleted);
+            Assert.AreEqual(TransactionId, result.Value.TransactionId);
         }
 
         // W11 (bonus): GetOperationStatus protocol method round-trips a queued response.

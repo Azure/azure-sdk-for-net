@@ -147,11 +147,11 @@ namespace Azure.Security.ConfidentialLedger
         public virtual Azure.AsyncPageable<Azure.Security.ConfidentialLedger.Models.LedgerUser> GetUsersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Operation PostLedgerEntry(Azure.WaitUntil waitUntil, Azure.Core.RequestContent content, string collectionId, Azure.RequestContext context) { throw null; }
         public virtual Azure.Operation PostLedgerEntry(Azure.WaitUntil waitUntil, Azure.Core.RequestContent content, string collectionId = null, string tags = null, Azure.RequestContext context = null) { throw null; }
-        public virtual Azure.Operation<Azure.Security.ConfidentialLedger.Models.LedgerWriteResult> PostLedgerEntry(Azure.WaitUntil waitUntil, Azure.Security.ConfidentialLedger.Models.LedgerEntry entry, string collectionId = null, string tags = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Security.ConfidentialLedger.PostLedgerEntryOperation PostLedgerEntry(Azure.WaitUntil waitUntil, Azure.Security.ConfidentialLedger.Models.LedgerEntry entry, string collectionId = null, string tags = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Operation> PostLedgerEntryAsync(Azure.WaitUntil waitUntil, Azure.Core.RequestContent content, string collectionId, Azure.RequestContext context) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Operation> PostLedgerEntryAsync(Azure.WaitUntil waitUntil, Azure.Core.RequestContent content, string collectionId = null, string tags = null, Azure.RequestContext context = null) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Operation<Azure.Security.ConfidentialLedger.Models.LedgerWriteResult>> PostLedgerEntryAsync(Azure.WaitUntil waitUntil, Azure.Security.ConfidentialLedger.Models.LedgerEntry entry, string collectionId = null, string tags = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Operation RehydratePostLedgerEntryOperation(string operationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Security.ConfidentialLedger.PostLedgerEntryOperation> PostLedgerEntryAsync(Azure.WaitUntil waitUntil, Azure.Security.ConfidentialLedger.Models.LedgerEntry entry, string collectionId = null, string tags = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Security.ConfidentialLedger.PostLedgerEntryOperation RehydratePostLedgerEntryOperation(string operationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response UpdateRuntimeOptionsStable(Azure.Core.RequestContent content, Azure.RequestContext context = null) { throw null; }
         public virtual Azure.Response<Azure.Security.ConfidentialLedger.Models.JsRuntimeOptions> UpdateRuntimeOptionsStable(Azure.Security.ConfidentialLedger.Models.JsRuntimeOptions options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response> UpdateRuntimeOptionsStableAsync(Azure.Core.RequestContent content, Azure.RequestContext context = null) { throw null; }
@@ -197,6 +197,19 @@ namespace Azure.Security.ConfidentialLedger
         public System.Uri LedgerEndpoint { get { throw null; } set { } }
         public Azure.Security.ConfidentialLedger.ConfidentialLedgerClientOptions Options { get { throw null; } set { } }
         protected override void BindCore(Microsoft.Extensions.Configuration.IConfigurationSection section) { }
+    }
+    public partial class PostLedgerEntryOperation : Azure.Operation<Azure.Security.ConfidentialLedger.Models.LedgerWriteResult>
+    {
+        protected PostLedgerEntryOperation() { }
+        public override bool HasCompleted { get { throw null; } }
+        public override bool HasValue { get { throw null; } }
+        public override string Id { get { throw null; } }
+        public override Azure.Security.ConfidentialLedger.Models.LedgerWriteResult Value { get { throw null; } }
+        public override Azure.Response GetRawResponse() { throw null; }
+        public override Azure.Response UpdateStatus(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override System.Threading.Tasks.ValueTask<Azure.Response> UpdateStatusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override Azure.Response<Azure.Security.ConfidentialLedger.Models.LedgerWriteResult> WaitForCompletion(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override System.Threading.Tasks.ValueTask<Azure.Response<Azure.Security.ConfidentialLedger.Models.LedgerWriteResult>> WaitForCompletionAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
 }
 namespace Azure.Security.ConfidentialLedger.Certificate
@@ -569,8 +582,8 @@ namespace Azure.Security.ConfidentialLedger.Models
         private readonly int _dummyPrimitive;
         public LedgerEndpointMode(string value) { throw null; }
         public static Azure.Security.ConfidentialLedger.Models.LedgerEndpointMode Historical { get { throw null; } }
-        public static Azure.Security.ConfidentialLedger.Models.LedgerEndpointMode Readonly { get { throw null; } }
-        public static Azure.Security.ConfidentialLedger.Models.LedgerEndpointMode Readwrite { get { throw null; } }
+        public static Azure.Security.ConfidentialLedger.Models.LedgerEndpointMode ReadOnly { get { throw null; } }
+        public static Azure.Security.ConfidentialLedger.Models.LedgerEndpointMode ReadWrite { get { throw null; } }
         public bool Equals(Azure.Security.ConfidentialLedger.Models.LedgerEndpointMode other) { throw null; }
         public override bool Equals(object obj) { throw null; }
         public override int GetHashCode() { throw null; }
