@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeOperationValueAsyncCollectionResultOfT(OperationsRestClient, context, "MockableHybridComputeTenantResource.GetAll");
+            return new Operations.GetAllAsyncCollectionResultOfT(OperationsRestClient, context, "MockableHybridComputeTenantResource.GetAll");
         }
 
         /// <summary>
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeOperationValueCollectionResultOfT(OperationsRestClient, context, "MockableHybridComputeTenantResource.GetAll");
+            return new Operations.GetAllCollectionResultOfT(OperationsRestClient, context, "MockableHybridComputeTenantResource.GetAll");
         }
 
         /// <summary>
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeExtensionTypeAsyncCollectionResultOfT(ExtensionTypeRestClient, location, publisher, context, "MockableHybridComputeTenantResource.GetAll");
+            return new ExtensionType.GetAllAsyncCollectionResultOfT(ExtensionTypeRestClient, location, publisher, context, "MockableHybridComputeTenantResource.GetAll");
         }
 
         /// <summary>
@@ -249,7 +249,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeExtensionTypeCollectionResultOfT(ExtensionTypeRestClient, location, publisher, context, "MockableHybridComputeTenantResource.GetAll");
+            return new ExtensionType.GetAllCollectionResultOfT(ExtensionTypeRestClient, location, publisher, context, "MockableHybridComputeTenantResource.GetAll");
         }
 
         /// <summary>
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeExtensionPublisherAsyncCollectionResultOfT(ExtensionPublisherRestClient, location, context, "MockableHybridComputeTenantResource.GetAll");
+            return new ExtensionPublisher.GetAllAsyncCollectionResultOfT(ExtensionPublisherRestClient, location, context, "MockableHybridComputeTenantResource.GetAll");
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeExtensionPublisherCollectionResultOfT(ExtensionPublisherRestClient, location, context, "MockableHybridComputeTenantResource.GetAll");
+            return new ExtensionPublisher.GetAllCollectionResultOfT(ExtensionPublisherRestClient, location, context, "MockableHybridComputeTenantResource.GetAll");
         }
     }
 }

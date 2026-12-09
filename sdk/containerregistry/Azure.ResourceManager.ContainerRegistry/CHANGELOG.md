@@ -1,14 +1,17 @@
 # Release History
 
-## 1.5.0-beta.5 (Unreleased)
+## 1.5.0-beta.5 (2026-12-08)
 
 ### Features Added
 
+- Updated API version to `2026-10-15-preview`.
+- Added cache-rule authentication support for AWS Elastic Container Registry and Microsoft Entra federated identity credentials.
+- Added dedicated authentication update models that support partial updates to cache-rule authentication settings.
+
 ### Breaking Changes
 
-### Bugs Fixed
-
-### Other Changes
+- Changed `ContainerRegistryCacheRulePatch.AdditionalAuthenticationProperties` from `ContainerRegistryCacheAuthentication` to `ContainerRegistryCacheAuthenticationUpdateProperties`. For Google Artifact Registry authentication updates, replace `GoogleArtifactRegistryCacheAuthentication` with `GoogleArtifactRegistryCacheAuthenticationUpdateProperties`. Continue using the full authentication model for create/read operations.
+- Updated the corresponding cache-rule patch model-factory signature to use `ContainerRegistryCacheAuthenticationUpdateProperties`. Update affected factory calls to pass an authentication update model.
 
 ## 1.5.0-beta.4 (2026-09-17)
 

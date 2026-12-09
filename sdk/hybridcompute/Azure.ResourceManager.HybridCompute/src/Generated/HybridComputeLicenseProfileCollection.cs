@@ -277,7 +277,7 @@ namespace Azure.ResourceManager.HybridCompute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HybridComputeLicenseProfileData, HybridComputeLicenseProfileResource>(new HybridComputeLicenseProfileDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HybridComputeLicenseProfileData, HybridComputeLicenseProfileResource>(new LicenseProfiles.GetAllAsyncCollectionResultOfT(
                 _licenseProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.HybridCompute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HybridComputeLicenseProfileData, HybridComputeLicenseProfileResource>(new HybridComputeLicenseProfileDataCollectionResultOfT(
+            return new PageableWrapper<HybridComputeLicenseProfileData, HybridComputeLicenseProfileResource>(new LicenseProfiles.GetAllCollectionResultOfT(
                 _licenseProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

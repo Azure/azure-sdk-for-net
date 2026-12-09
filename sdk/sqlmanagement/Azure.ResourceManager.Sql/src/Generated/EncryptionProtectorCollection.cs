@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EncryptionProtectorData, EncryptionProtectorResource>(new EncryptionProtectorDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EncryptionProtectorData, EncryptionProtectorResource>(new EncryptionProtectors.GetByServerAsyncCollectionResultOfT(
                 _encryptionProtectorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EncryptionProtectorData, EncryptionProtectorResource>(new EncryptionProtectorDataCollectionResultOfT(
+            return new PageableWrapper<EncryptionProtectorData, EncryptionProtectorResource>(new EncryptionProtectors.GetByServerCollectionResultOfT(
                 _encryptionProtectorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -426,7 +426,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new DesktopVirtualizationStartMenuItemAsyncCollectionResultOfT(
+            return new StartMenuItems.GetStartMenuItemsAsyncCollectionResultOfT(
                 _startMenuItemsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -470,7 +470,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new DesktopVirtualizationStartMenuItemCollectionResultOfT(
+            return new StartMenuItems.GetStartMenuItemsCollectionResultOfT(
                 _startMenuItemsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

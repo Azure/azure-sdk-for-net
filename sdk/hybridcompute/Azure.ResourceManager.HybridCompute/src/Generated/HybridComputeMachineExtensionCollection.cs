@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.HybridCompute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HybridComputeMachineExtensionData, HybridComputeMachineExtensionResource>(new HybridComputeMachineExtensionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HybridComputeMachineExtensionData, HybridComputeMachineExtensionResource>(new MachineExtensions.GetAllAsyncCollectionResultOfT(
                 _machineExtensionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.HybridCompute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HybridComputeMachineExtensionData, HybridComputeMachineExtensionResource>(new HybridComputeMachineExtensionDataCollectionResultOfT(
+            return new PageableWrapper<HybridComputeMachineExtensionData, HybridComputeMachineExtensionResource>(new MachineExtensions.GetAllCollectionResultOfT(
                 _machineExtensionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

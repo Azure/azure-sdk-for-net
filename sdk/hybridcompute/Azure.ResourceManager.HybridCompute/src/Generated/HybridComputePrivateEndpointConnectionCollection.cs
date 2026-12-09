@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HybridCompute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HybridComputePrivateEndpointConnectionData, HybridComputePrivateEndpointConnectionResource>(new HybridComputePrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HybridComputePrivateEndpointConnectionData, HybridComputePrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByPrivateLinkScopeAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.HybridCompute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HybridComputePrivateEndpointConnectionData, HybridComputePrivateEndpointConnectionResource>(new HybridComputePrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<HybridComputePrivateEndpointConnectionData, HybridComputePrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByPrivateLinkScopeCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

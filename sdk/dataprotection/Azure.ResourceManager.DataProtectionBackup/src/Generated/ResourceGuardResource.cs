@@ -433,7 +433,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectDataAsync3CollectionResultOfT(
+            return new DppBaseResourceOperationGroup.GetBackupSecurityPinObjectsAsyncCollectionResultOfT(
                 _dppBaseResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -471,7 +471,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectData3CollectionResultOfT(
+            return new DppBaseResourceOperationGroup.GetBackupSecurityPinObjectsCollectionResultOfT(
                 _dppBaseResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1039,7 +1039,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectDataAsync2CollectionResultOfT(
+            return new DppBaseResourceOperationGroup.GetDeleteProtectedItemObjectsAsyncCollectionResultOfT(
                 _dppBaseResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1077,7 +1077,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectData2CollectionResultOfT(
+            return new DppBaseResourceOperationGroup.GetDeleteProtectedItemObjectsCollectionResultOfT(
                 _dppBaseResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1115,7 +1115,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectDataAsyncCollectionResultOfT(
+            return new DppBaseResourceOperationGroup.GetDisableSoftDeleteObjectsAsyncCollectionResultOfT(
                 _dppBaseResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1153,7 +1153,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectDataCollectionResultOfT(
+            return new DppBaseResourceOperationGroup.GetDisableSoftDeleteObjectsCollectionResultOfT(
                 _dppBaseResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1191,7 +1191,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectDataAsync0CollectionResultOfT(
+            return new DppBaseResourceOperationGroup.GetUpdateProtectedItemObjectsAsyncCollectionResultOfT(
                 _dppBaseResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1229,7 +1229,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectData0CollectionResultOfT(
+            return new DppBaseResourceOperationGroup.GetUpdateProtectedItemObjectsCollectionResultOfT(
                 _dppBaseResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1267,7 +1267,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectDataAsync1CollectionResultOfT(
+            return new DppBaseResourceOperationGroup.GetUpdateProtectionPolicyObjectsAsyncCollectionResultOfT(
                 _dppBaseResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1305,7 +1305,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectData1CollectionResultOfT(
+            return new DppBaseResourceOperationGroup.GetUpdateProtectionPolicyObjectsCollectionResultOfT(
                 _dppBaseResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1449,7 +1449,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectDataAsync4CollectionResultOfT(
+            return new ResourceGuards.GetDeleteResourceGuardProxyObjectsAsyncCollectionResultOfT(
                 _resourceGuardsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1487,7 +1487,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceGuardProtectedObjectData4CollectionResultOfT(
+            return new ResourceGuards.GetDeleteResourceGuardProxyObjectsCollectionResultOfT(
                 _resourceGuardsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

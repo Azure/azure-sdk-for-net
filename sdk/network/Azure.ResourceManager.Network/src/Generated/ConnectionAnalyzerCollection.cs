@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConnectionAnalyzerData, ConnectionAnalyzerResource>(new ConnectionAnalyzerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ConnectionAnalyzerData, ConnectionAnalyzerResource>(new NetworkWatchers.ConnectionAnalyzersListAsyncCollectionResultOfT(
                 _networkWatchersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -326,7 +326,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConnectionAnalyzerData, ConnectionAnalyzerResource>(new ConnectionAnalyzerDataCollectionResultOfT(
+            return new PageableWrapper<ConnectionAnalyzerData, ConnectionAnalyzerResource>(new NetworkWatchers.ConnectionAnalyzersListCollectionResultOfT(
                 _networkWatchersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

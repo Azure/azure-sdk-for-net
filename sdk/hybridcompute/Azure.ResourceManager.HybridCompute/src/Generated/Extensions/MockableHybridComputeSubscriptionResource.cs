@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HybridComputeLicenseData, HybridComputeLicenseResource>(new HybridComputeLicenseDataAsync0CollectionResultOfT(LicensesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputeLicenses"), data => new HybridComputeLicenseResource(Client, data));
+            return new AsyncPageableWrapper<HybridComputeLicenseData, HybridComputeLicenseResource>(new Licenses.GetBySubscriptionAsyncCollectionResultOfT(LicensesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputeLicenses"), data => new HybridComputeLicenseResource(Client, data));
         }
 
         /// <summary>
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HybridComputeLicenseData, HybridComputeLicenseResource>(new HybridComputeLicenseData0CollectionResultOfT(LicensesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputeLicenses"), data => new HybridComputeLicenseResource(Client, data));
+            return new PageableWrapper<HybridComputeLicenseData, HybridComputeLicenseResource>(new Licenses.GetBySubscriptionCollectionResultOfT(LicensesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputeLicenses"), data => new HybridComputeLicenseResource(Client, data));
         }
 
         /// <summary>
@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HybridComputeMachineData, HybridComputeMachineResource>(new HybridComputeMachineDataAsync0CollectionResultOfT(MachinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputeMachines"), data => new HybridComputeMachineResource(Client, data));
+            return new AsyncPageableWrapper<HybridComputeMachineData, HybridComputeMachineResource>(new Machines.GetBySubscriptionAsyncCollectionResultOfT(MachinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputeMachines"), data => new HybridComputeMachineResource(Client, data));
         }
 
         /// <summary>
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HybridComputeMachineData, HybridComputeMachineResource>(new HybridComputeMachineData0CollectionResultOfT(MachinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputeMachines"), data => new HybridComputeMachineResource(Client, data));
+            return new PageableWrapper<HybridComputeMachineData, HybridComputeMachineResource>(new Machines.GetBySubscriptionCollectionResultOfT(MachinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputeMachines"), data => new HybridComputeMachineResource(Client, data));
         }
 
         /// <summary>
@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ArcGatewayData, ArcGatewayResource>(new ArcGatewayDataAsync0CollectionResultOfT(GatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetArcGateways"), data => new ArcGatewayResource(Client, data));
+            return new AsyncPageableWrapper<ArcGatewayData, ArcGatewayResource>(new Gateways.GetBySubscriptionAsyncCollectionResultOfT(GatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetArcGateways"), data => new ArcGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ArcGatewayData, ArcGatewayResource>(new ArcGatewayData0CollectionResultOfT(GatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetArcGateways"), data => new ArcGatewayResource(Client, data));
+            return new PageableWrapper<ArcGatewayData, ArcGatewayResource>(new Gateways.GetBySubscriptionCollectionResultOfT(GatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetArcGateways"), data => new ArcGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HybridComputePrivateLinkScopeData, HybridComputePrivateLinkScopeResource>(new HybridComputePrivateLinkScopeDataAsync0CollectionResultOfT(PrivateLinkScopesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputePrivateLinkScopes"), data => new HybridComputePrivateLinkScopeResource(Client, data));
+            return new AsyncPageableWrapper<HybridComputePrivateLinkScopeData, HybridComputePrivateLinkScopeResource>(new PrivateLinkScopes.GetAllAsyncCollectionResultOfT(PrivateLinkScopesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputePrivateLinkScopes"), data => new HybridComputePrivateLinkScopeResource(Client, data));
         }
 
         /// <summary>
@@ -365,7 +365,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HybridComputePrivateLinkScopeData, HybridComputePrivateLinkScopeResource>(new HybridComputePrivateLinkScopeData0CollectionResultOfT(PrivateLinkScopesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputePrivateLinkScopes"), data => new HybridComputePrivateLinkScopeResource(Client, data));
+            return new PageableWrapper<HybridComputePrivateLinkScopeData, HybridComputePrivateLinkScopeResource>(new PrivateLinkScopes.GetAllCollectionResultOfT(PrivateLinkScopesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridComputeSubscriptionResource.GetHybridComputePrivateLinkScopes"), data => new HybridComputePrivateLinkScopeResource(Client, data));
         }
 
         /// <summary>

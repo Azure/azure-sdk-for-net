@@ -1580,7 +1580,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new NetAppVolumeReplicationAsyncCollectionResultOfT(
+            return new Volumes.GetReplicationsAsyncCollectionResultOfT(
                 _volumesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1622,7 +1622,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new NetAppVolumeReplicationCollectionResultOfT(
+            return new Volumes.GetReplicationsCollectionResultOfT(
                 _volumesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

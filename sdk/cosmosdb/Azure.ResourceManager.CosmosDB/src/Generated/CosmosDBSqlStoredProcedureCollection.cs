@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBSqlStoredProcedureData, CosmosDBSqlStoredProcedureResource>(new CosmosDBSqlStoredProcedureDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CosmosDBSqlStoredProcedureData, CosmosDBSqlStoredProcedureResource>(new SqlResources.GetSqlStoredProceduresAsyncCollectionResultOfT(
                 _sqlResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBSqlStoredProcedureData, CosmosDBSqlStoredProcedureResource>(new CosmosDBSqlStoredProcedureDataCollectionResultOfT(
+            return new PageableWrapper<CosmosDBSqlStoredProcedureData, CosmosDBSqlStoredProcedureResource>(new SqlResources.GetSqlStoredProceduresCollectionResultOfT(
                 _sqlResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
