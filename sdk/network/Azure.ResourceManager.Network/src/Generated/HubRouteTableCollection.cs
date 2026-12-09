@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HubRouteTableData, HubRouteTableResource>(new HubRouteTableDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HubRouteTableData, HubRouteTableResource>(new HubRouteTables.GetAllAsyncCollectionResultOfT(
                 _hubRouteTablesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HubRouteTableData, HubRouteTableResource>(new HubRouteTableDataCollectionResultOfT(
+            return new PageableWrapper<HubRouteTableData, HubRouteTableResource>(new HubRouteTables.GetAllCollectionResultOfT(
                 _hubRouteTablesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

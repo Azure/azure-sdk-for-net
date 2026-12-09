@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerServiceMachineData, ContainerServiceMachineResource>(new ContainerServiceMachineDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerServiceMachineData, ContainerServiceMachineResource>(new Machines.GetAllAsyncCollectionResultOfT(
                 _machinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerServiceMachineData, ContainerServiceMachineResource>(new ContainerServiceMachineDataCollectionResultOfT(
+            return new PageableWrapper<ContainerServiceMachineData, ContainerServiceMachineResource>(new Machines.GetAllCollectionResultOfT(
                 _machinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

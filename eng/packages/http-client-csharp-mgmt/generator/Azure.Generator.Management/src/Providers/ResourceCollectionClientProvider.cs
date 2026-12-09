@@ -512,12 +512,6 @@ namespace Azure.Generator.Management.Providers
             return BackCompatHelper.DecorateBackwardCompatibilityMethods(backCompatMethods, originalMethodList);
         }
 
-        internal IEnumerable<ArrayResponseCollectionResultPlan> ArrayCollectionResultPlans =>
-            _getAlls.Where(method => ArrayResponseCollectionResultPlan.IsArrayResponse(method.InputMethod))
-                .Select(method => new ArrayResponseCollectionResultPlan(this, method.InputClient, method.InputMethod, "GetAll", "GetAllAsync"))
-                .Concat(_actions.Where(method => ArrayResponseCollectionResultPlan.IsArrayResponse(method.InputMethod))
-                    .Select(method => new ArrayResponseCollectionResultPlan(this, method.InputClient, method.InputMethod)));
-
         protected override MethodProvider[] BuildMethods()
         {
             var methods = new List<MethodProvider>();
@@ -599,7 +593,7 @@ namespace Azure.Generator.Management.Providers
             }
 
             const string getEnumeratormethodName = "GetEnumerator";
-            var body = Return(new InvokeMethodExpression(null, "GetAll", []).Invoke("GetEnumerator"));
+            var body = Return(This.Invoke("GetAll").Invoke("GetEnumerator"));
             var getEnumeratorMethod = new MethodProvider(
                 new MethodSignature(getEnumeratormethodName, null, MethodSignatureModifiers.None, typeof(IEnumerator), null, [], ExplicitInterface: typeof(IEnumerable)),
                 body,
@@ -610,7 +604,7 @@ namespace Azure.Generator.Management.Providers
                 this);
             var getEnumeratorAsyncMethod = new MethodProvider(
                 new MethodSignature("GetAsyncEnumerator", null, MethodSignatureModifiers.None, new CSharpType(typeof(IAsyncEnumerator<>), _resource.Type), null, [KnownAzureParameters.CancellationTokenWithoutDefault], ExplicitInterface: new CSharpType(typeof(IAsyncEnumerable<>), _resource.Type)),
-                Return(new InvokeMethodExpression(null, "GetAllAsync", [KnownAzureParameters.CancellationTokenWithoutDefault.PositionalReference(KnownAzureParameters.CancellationTokenWithoutDefault)]).Invoke("GetAsyncEnumerator", [KnownAzureParameters.CancellationTokenWithoutDefault])),
+                Return(This.Invoke("GetAllAsync", [KnownAzureParameters.CancellationTokenWithoutDefault.PositionalReference(KnownAzureParameters.CancellationTokenWithoutDefault)]).Invoke("GetAsyncEnumerator", [KnownAzureParameters.CancellationTokenWithoutDefault])),
                 this);
             return [getEnumeratorOfTMethod, getEnumeratorMethod, getEnumeratorAsyncMethod];
         }

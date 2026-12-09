@@ -1,18 +1,16 @@
 # Release History
 
-## 1.11.0-beta.1 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
-
-### Bugs Fixed
-
-- Fix trigger routing for hub and event names containing periods.
+## 1.10.4 (Unreleased)
 
 ### Other Changes
 
 - Updated `Microsoft.AspNetCore.WebUtilities` dependency to 2.3.14.
+
+## 1.10.3 (2026-12-08)
+
+### Bugs Fixed
+
+- Fix trigger routing for hub and event names containing periods.
 
 ## 1.10.2 (2026-06-01)
 

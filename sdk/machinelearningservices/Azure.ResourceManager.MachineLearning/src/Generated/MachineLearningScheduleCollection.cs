@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MachineLearningScheduleData, MachineLearningScheduleResource>(new MachineLearningScheduleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MachineLearningScheduleData, MachineLearningScheduleResource>(new Schedules.GetAllAsyncCollectionResultOfT(
                 _schedulesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -334,7 +334,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MachineLearningScheduleData, MachineLearningScheduleResource>(new MachineLearningScheduleDataCollectionResultOfT(
+            return new PageableWrapper<MachineLearningScheduleData, MachineLearningScheduleResource>(new Schedules.GetAllCollectionResultOfT(
                 _schedulesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

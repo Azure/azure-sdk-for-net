@@ -174,17 +174,15 @@ namespace Azure.Generator.Management.Tests.Providers
             var setTagsMethod = GetTagMethodByName("SetTags", false, customizationSources);
             var bodyStatements = setTagsMethod.BodyStatements?.ToDisplayString();
             Assert.That(bodyStatements, Is.Not.Null);
-            Assert.That(bodyStatements, Does.Contain("PrepareTagPatch(patch, current);"));
-            Assert.That(bodyStatements, Does.Not.Contain("this.PrepareTagPatch("));
-            Assert.That(bodyStatements!.IndexOf("PrepareTagPatch(patch, current);"), Is.LessThan(bodyStatements.IndexOf("patch.Tags.ReplaceWith(tags);")));
+            Assert.That(bodyStatements, Does.Contain("this.PrepareTagPatch(patch, current);"));
+            Assert.That(bodyStatements!.IndexOf("this.PrepareTagPatch(patch, current);"), Is.LessThan(bodyStatements.IndexOf("patch.Tags.ReplaceWith(tags);")));
 
             var addTagMethod = GetTagMethodByName("AddTag", false, customizationSources);
             bodyStatements = addTagMethod.BodyStatements?.ToDisplayString();
             Assert.That(bodyStatements, Is.Not.Null);
-            Assert.That(bodyStatements, Does.Contain("PrepareTagPatch(patch, current);"));
-            Assert.That(bodyStatements, Does.Not.Contain("this.PrepareTagPatch("));
-            Assert.That(bodyStatements!.IndexOf("patch.Tags.Add(tag);"), Is.LessThan(bodyStatements.IndexOf("PrepareTagPatch(patch, current);")));
-            Assert.That(bodyStatements.IndexOf("PrepareTagPatch(patch, current);"), Is.LessThan(bodyStatements.IndexOf("patch.Tags[key] = value;")));
+            Assert.That(bodyStatements, Does.Contain("this.PrepareTagPatch(patch, current);"));
+            Assert.That(bodyStatements!.IndexOf("patch.Tags.Add(tag);"), Is.LessThan(bodyStatements.IndexOf("this.PrepareTagPatch(patch, current);")));
+            Assert.That(bodyStatements.IndexOf("this.PrepareTagPatch(patch, current);"), Is.LessThan(bodyStatements.IndexOf("patch.Tags[key] = value;")));
         }
 
         [TestCase("SetTags", false)]
@@ -230,7 +228,7 @@ namespace Azure.Generator.Management.Tests.Providers
         [TestCase("AddTagAsync", true, false)]
         [TestCase("RemoveTag", false, false)]
         [TestCase("RemoveTagAsync", true, false)]
-        public void Verify_TagPatchHookWithParameterNameIsQualifiedOnlyWhenShadowed(string methodName, bool isAsync, bool expectQualified)
+        public void Verify_TagPatchHookWithParameterNameIsQualifiedWhenShadowed(string methodName, bool isAsync, bool expectQualified)
         {
             string[] customizationSources =
             [
@@ -259,10 +257,6 @@ namespace Azure.Generator.Management.Tests.Providers
             var method = GetTagMethodByName(methodName, isAsync, customizationSources);
             var body = method.BodyStatements?.ToDisplayString();
             Assert.That(body, Does.Contain(expectQualified ? "this.tags(patch, current);" : "tags(patch, current);"));
-            if (!expectQualified)
-            {
-                Assert.That(body, Does.Not.Contain("this.tags("));
-            }
         }
 
         [TestCase("SetTags", false, false)]
@@ -271,7 +265,7 @@ namespace Azure.Generator.Management.Tests.Providers
         [TestCase("AddTagAsync", true, true)]
         [TestCase("RemoveTag", false, true)]
         [TestCase("RemoveTagAsync", true, true)]
-        public void Verify_TagPatchHookWithForEachLocalNameIsQualifiedOnlyWhenLoopPresent(string methodName, bool isAsync, bool expectQualified)
+        public void Verify_TagPatchHookWithForEachLocalNameIsQualifiedWhenLoopPresent(string methodName, bool isAsync, bool expectQualified)
         {
             string[] customizationSources =
             [
@@ -300,10 +294,6 @@ namespace Azure.Generator.Management.Tests.Providers
             var method = GetTagMethodByName(methodName, isAsync, customizationSources);
             var body = method.BodyStatements?.ToDisplayString();
             Assert.That(body, Does.Contain(expectQualified ? "this.tag(patch, current);" : "tag(patch, current);"));
-            if (!expectQualified)
-            {
-                Assert.That(body, Does.Not.Contain("this.tag("));
-            }
         }
 
         [TestCase]

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ChaosFaultData, ChaosFaultResource>(new ChaosFaultDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ChaosFaultData, ChaosFaultResource>(new ChaosFault.GetAllAsyncCollectionResultOfT(
                 _chaosFaultRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ChaosFaultData, ChaosFaultResource>(new ChaosFaultDataCollectionResultOfT(
+            return new PageableWrapper<ChaosFaultData, ChaosFaultResource>(new ChaosFault.GetAllCollectionResultOfT(
                 _chaosFaultRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

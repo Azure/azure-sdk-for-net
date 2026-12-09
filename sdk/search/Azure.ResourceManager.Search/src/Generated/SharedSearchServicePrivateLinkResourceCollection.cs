@@ -299,7 +299,7 @@ namespace Azure.ResourceManager.Search
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SharedSearchServicePrivateLinkResourceData, SharedSearchServicePrivateLinkResource>(new SharedSearchServicePrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SharedSearchServicePrivateLinkResourceData, SharedSearchServicePrivateLinkResource>(new SharedPrivateLinkResources.GetByServiceAsyncCollectionResultOfT(
                 _sharedPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.Search
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SharedSearchServicePrivateLinkResourceData, SharedSearchServicePrivateLinkResource>(new SharedSearchServicePrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<SharedSearchServicePrivateLinkResourceData, SharedSearchServicePrivateLinkResource>(new SharedPrivateLinkResources.GetByServiceCollectionResultOfT(
                 _sharedPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

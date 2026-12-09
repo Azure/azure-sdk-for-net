@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CloudExadataInfrastructureData, CloudExadataInfrastructureResource>(new CloudExadataInfrastructureDataAsync0CollectionResultOfT(_cloudExadataInfrastructuresRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CloudExadataInfrastructureCollection.GetAll"), data => new CloudExadataInfrastructureResource(Client, data));
+            return new AsyncPageableWrapper<CloudExadataInfrastructureData, CloudExadataInfrastructureResource>(new CloudExadataInfrastructures.GetByResourceGroupAsyncCollectionResultOfT(_cloudExadataInfrastructuresRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CloudExadataInfrastructureCollection.GetAll"), data => new CloudExadataInfrastructureResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CloudExadataInfrastructureData, CloudExadataInfrastructureResource>(new CloudExadataInfrastructureData0CollectionResultOfT(_cloudExadataInfrastructuresRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CloudExadataInfrastructureCollection.GetAll"), data => new CloudExadataInfrastructureResource(Client, data));
+            return new PageableWrapper<CloudExadataInfrastructureData, CloudExadataInfrastructureResource>(new CloudExadataInfrastructures.GetByResourceGroupCollectionResultOfT(_cloudExadataInfrastructuresRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CloudExadataInfrastructureCollection.GetAll"), data => new CloudExadataInfrastructureResource(Client, data));
         }
 
         /// <summary>

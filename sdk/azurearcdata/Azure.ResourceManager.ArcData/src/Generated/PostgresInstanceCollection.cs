@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PostgresInstanceData, PostgresInstanceResource>(new PostgresInstanceDataAsyncCollectionResultOfT(_postgresInstancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "PostgresInstanceCollection.GetAll"), data => new PostgresInstanceResource(Client, data));
+            return new AsyncPageableWrapper<PostgresInstanceData, PostgresInstanceResource>(new PostgresInstances.GetByResourceGroupAsyncCollectionResultOfT(_postgresInstancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "PostgresInstanceCollection.GetAll"), data => new PostgresInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PostgresInstanceData, PostgresInstanceResource>(new PostgresInstanceDataCollectionResultOfT(_postgresInstancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "PostgresInstanceCollection.GetAll"), data => new PostgresInstanceResource(Client, data));
+            return new PageableWrapper<PostgresInstanceData, PostgresInstanceResource>(new PostgresInstances.GetByResourceGroupCollectionResultOfT(_postgresInstancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "PostgresInstanceCollection.GetAll"), data => new PostgresInstanceResource(Client, data));
         }
 
         /// <summary>

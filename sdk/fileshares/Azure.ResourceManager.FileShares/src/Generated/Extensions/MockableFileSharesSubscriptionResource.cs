@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.FileShares.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FileShareData, FileShareResource>(new FileShareDataAsyncCollectionResultOfT(FileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFileSharesSubscriptionResource.GetFileShares"), data => new FileShareResource(Client, data));
+            return new AsyncPageableWrapper<FileShareData, FileShareResource>(new FileSharesInterface.GetBySubscriptionAsyncCollectionResultOfT(FileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFileSharesSubscriptionResource.GetFileShares"), data => new FileShareResource(Client, data));
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.FileShares.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FileShareData, FileShareResource>(new FileShareDataCollectionResultOfT(FileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFileSharesSubscriptionResource.GetFileShares"), data => new FileShareResource(Client, data));
+            return new PageableWrapper<FileShareData, FileShareResource>(new FileSharesInterface.GetBySubscriptionCollectionResultOfT(FileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFileSharesSubscriptionResource.GetFileShares"), data => new FileShareResource(Client, data));
         }
 
         /// <summary>

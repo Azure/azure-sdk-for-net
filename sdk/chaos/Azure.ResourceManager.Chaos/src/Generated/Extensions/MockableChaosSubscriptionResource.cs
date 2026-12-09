@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.Chaos.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ChaosWorkspaceData, ChaosWorkspaceResource>(new ChaosWorkspaceDataAsync0CollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), continuationToken, context, "MockableChaosSubscriptionResource.GetWorkspaces"), data => new ChaosWorkspaceResource(Client, data));
+            return new AsyncPageableWrapper<ChaosWorkspaceData, ChaosWorkspaceResource>(new Workspaces.GetWorkspacesAsyncCollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), continuationToken, context, "MockableChaosSubscriptionResource.GetWorkspaces"), data => new ChaosWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.Chaos.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ChaosWorkspaceData, ChaosWorkspaceResource>(new ChaosWorkspaceData0CollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), continuationToken, context, "MockableChaosSubscriptionResource.GetWorkspaces"), data => new ChaosWorkspaceResource(Client, data));
+            return new PageableWrapper<ChaosWorkspaceData, ChaosWorkspaceResource>(new Workspaces.GetWorkspacesCollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), continuationToken, context, "MockableChaosSubscriptionResource.GetWorkspaces"), data => new ChaosWorkspaceResource(Client, data));
         }
 
         /// <summary>
