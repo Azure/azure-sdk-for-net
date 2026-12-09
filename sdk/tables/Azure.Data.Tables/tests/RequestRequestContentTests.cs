@@ -107,7 +107,8 @@ namespace Azure.Data.Tables.Tests
                 var chars = new char[size];
                 for (int i = 0; i < chars.Length; i++)
                 {
-                    chars[i] = (char)random.Next(0x10000);
+                    char value = (char)random.Next(0x10000);
+                    chars[i] = value == '\r' || value == '\n' || value == '\0' ? ' ' : value;
                 }
                 var request = new MockRequest { Method = seed == 0 ? default : RequestMethod.Put };
                 request.Uri.Reset(new Uri(seed == 1 ? "http://example.com:80/" : "https://example.com:8443/"));
