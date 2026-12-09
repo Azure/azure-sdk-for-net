@@ -148,7 +148,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
             '[[{"id":1,"state":"COMMENTED","submitted_at":"2026-11-10T15:49:00Z","user":{"login":"glharper"},"body":"before"},{"id":2,"state":"COMMENTED","submitted_at":"2026-11-11T08:00:00Z","user":{"login":"m-nash"},"body":"after"},{"id":3,"state":"PENDING","user":{"login":"m-nash"},"body":"draft"}]]'
         }
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/issues/1/comments?per_page=100' } {
-            '[[{"id":10,"created_at":"2026-11-10T10:00:00Z","user":{"login":"author"},"body":"before"}],[{"id":11,"created_at":"2026-11-12T10:00:00Z","user":{"login":"author"},"body":"after"}]]'
+            '[[{"id":10,"created_at":"2026-11-10T10:00:00Z","user":{"login":"author"},"author_association":"MEMBER","body":"before"}],[{"id":11,"created_at":"2026-11-12T10:00:00Z","user":{"login":"author"},"author_association":"MEMBER","body":"after"}]]'
         }
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1' } {
             ConvertTo-Json -Compress -InputObject @{ title = 'Title'; body = 'Body'; state = 'closed'; merged = $true; user = @{ login = 'author' }; base = @{ ref = 'main'; sha = 'f' * 40 }; head = @{ ref = 'feature'; sha = 'e' * 40 } }
@@ -171,7 +171,8 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
         @($threads.review_threads.id) | Should -Be @('PRRT_before')
         @($threads.review_threads[0].comments.html_url) | Should -Be @('https://github.com/Azure/azure-sdk-for-net/pull/1#discussion_r100')
         @((Get-Content (Join-Path $history 'reviews.json') -Raw | ConvertFrom-Json).id) | Should -Be @(1)
-        @((Get-Content (Join-Path $history 'issue-comments.json') -Raw | ConvertFrom-Json).id) | Should -Be @(10)
+        Test-Path (Join-Path $history 'issue-comments.json') | Should -BeFalse
+        @((Get-Content (Join-Path $env:REVIEW_INPUT_DIR 'conversation-comments.json') -Raw | ConvertFrom-Json).comments.id) | Should -Be @(10)
         $replay = Get-Content (Join-Path (Split-Path $env:REVIEW_INPUT_MARKERS) 'replay.json') -Raw | ConvertFrom-Json
         $replay.threads | Should -Be 1
         $replay.changedFiles | Should -Be 1

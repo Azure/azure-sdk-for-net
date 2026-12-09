@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.SecurityInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityInsightsThreatIntelligenceIndicatorBaseData, SecurityInsightsThreatIntelligenceIndicatorResource>(new SecurityInsightsThreatIntelligenceIndicatorBaseDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SecurityInsightsThreatIntelligenceIndicatorBaseData, SecurityInsightsThreatIntelligenceIndicatorResource>(new ThreatIntelligenceIndicator.QueryThreatIntelligenceIndicatorsAsyncCollectionResultOfT(
                 ThreatIntelligenceIndicatorRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.SecurityInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityInsightsThreatIntelligenceIndicatorBaseData, SecurityInsightsThreatIntelligenceIndicatorResource>(new SecurityInsightsThreatIntelligenceIndicatorBaseDataCollectionResultOfT(
+            return new PageableWrapper<SecurityInsightsThreatIntelligenceIndicatorBaseData, SecurityInsightsThreatIntelligenceIndicatorResource>(new ThreatIntelligenceIndicator.QueryThreatIntelligenceIndicatorsCollectionResultOfT(
                 ThreatIntelligenceIndicatorRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,

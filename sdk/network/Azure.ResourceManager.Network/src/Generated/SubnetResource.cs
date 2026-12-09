@@ -423,7 +423,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceNavigationLinkAsyncCollectionResultOfT(
+            return new Subnets.GetResourceNavigationLinksAsyncCollectionResultOfT(
                 _subnetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -462,7 +462,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceNavigationLinkCollectionResultOfT(
+            return new Subnets.GetResourceNavigationLinksCollectionResultOfT(
                 _subnetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -501,7 +501,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ServiceAssociationLinkAsyncCollectionResultOfT(
+            return new Subnets.GetServiceAssociationLinksAsyncCollectionResultOfT(
                 _subnetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -540,7 +540,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ServiceAssociationLinkCollectionResultOfT(
+            return new Subnets.GetServiceAssociationLinksCollectionResultOfT(
                 _subnetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

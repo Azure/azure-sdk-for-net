@@ -983,7 +983,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CassandraClusterBackupResourceInfoAsyncCollectionResultOfT(
+            return new CassandraClusters.GetBackupsAsyncCollectionResultOfT(
                 _cassandraClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1021,7 +1021,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CassandraClusterBackupResourceInfoCollectionResultOfT(
+            return new CassandraClusters.GetBackupsCollectionResultOfT(
                 _cassandraClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1059,7 +1059,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CassandraClusterCommandAsyncCollectionResultOfT(
+            return new CassandraClusters.ListCommandAsyncCollectionResultOfT(
                 _cassandraClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1097,7 +1097,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CassandraClusterCommandCollectionResultOfT(
+            return new CassandraClusters.ListCommandCollectionResultOfT(
                 _cassandraClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -304,7 +304,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BulkActionData, BulkActionResource>(new BulkActionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BulkActionData, BulkActionResource>(new BulkActions.GetByResourceGroupAsyncCollectionResultOfT(
                 _bulkActionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -338,7 +338,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BulkActionData, BulkActionResource>(new BulkActionDataCollectionResultOfT(
+            return new PageableWrapper<BulkActionData, BulkActionResource>(new BulkActions.GetByResourceGroupCollectionResultOfT(
                 _bulkActionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

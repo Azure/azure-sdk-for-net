@@ -302,7 +302,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PolicyFragmentContractData, ServiceWorkspacePolicyFragmentResource>(new PolicyFragmentContractDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PolicyFragmentContractData, ServiceWorkspacePolicyFragmentResource>(new WorkspacePolicyFragment.GetByServiceAsyncCollectionResultOfT(
                 _workspacePolicyFragmentRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -345,7 +345,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PolicyFragmentContractData, ServiceWorkspacePolicyFragmentResource>(new PolicyFragmentContractDataCollectionResultOfT(
+            return new PageableWrapper<PolicyFragmentContractData, ServiceWorkspacePolicyFragmentResource>(new WorkspacePolicyFragment.GetByServiceCollectionResultOfT(
                 _workspacePolicyFragmentRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

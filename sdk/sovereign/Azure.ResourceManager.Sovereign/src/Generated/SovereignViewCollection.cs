@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sovereign
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SovereignViewData, SovereignViewResource>(new SovereignViewDataAsyncCollectionResultOfT(_sovereignViewOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SovereignViewCollection.GetAll"), data => new SovereignViewResource(Client, data));
+            return new AsyncPageableWrapper<SovereignViewData, SovereignViewResource>(new SovereignViewOperations.GetByResourceGroupAsyncCollectionResultOfT(_sovereignViewOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SovereignViewCollection.GetAll"), data => new SovereignViewResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Sovereign
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SovereignViewData, SovereignViewResource>(new SovereignViewDataCollectionResultOfT(_sovereignViewOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SovereignViewCollection.GetAll"), data => new SovereignViewResource(Client, data));
+            return new PageableWrapper<SovereignViewData, SovereignViewResource>(new SovereignViewOperations.GetByResourceGroupCollectionResultOfT(_sovereignViewOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SovereignViewCollection.GetAll"), data => new SovereignViewResource(Client, data));
         }
 
         /// <summary>

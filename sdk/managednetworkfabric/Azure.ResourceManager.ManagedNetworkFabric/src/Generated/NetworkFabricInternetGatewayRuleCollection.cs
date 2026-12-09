@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricInternetGatewayRuleData, NetworkFabricInternetGatewayRuleResource>(new NetworkFabricInternetGatewayRuleDataAsyncCollectionResultOfT(_internetGatewayRulesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkFabricInternetGatewayRuleCollection.GetAll"), data => new NetworkFabricInternetGatewayRuleResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricInternetGatewayRuleData, NetworkFabricInternetGatewayRuleResource>(new InternetGatewayRules.GetByResourceGroupAsyncCollectionResultOfT(_internetGatewayRulesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkFabricInternetGatewayRuleCollection.GetAll"), data => new NetworkFabricInternetGatewayRuleResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricInternetGatewayRuleData, NetworkFabricInternetGatewayRuleResource>(new NetworkFabricInternetGatewayRuleDataCollectionResultOfT(_internetGatewayRulesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkFabricInternetGatewayRuleCollection.GetAll"), data => new NetworkFabricInternetGatewayRuleResource(Client, data));
+            return new PageableWrapper<NetworkFabricInternetGatewayRuleData, NetworkFabricInternetGatewayRuleResource>(new InternetGatewayRules.GetByResourceGroupCollectionResultOfT(_internetGatewayRulesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkFabricInternetGatewayRuleCollection.GetAll"), data => new NetworkFabricInternetGatewayRuleResource(Client, data));
         }
 
         /// <summary>

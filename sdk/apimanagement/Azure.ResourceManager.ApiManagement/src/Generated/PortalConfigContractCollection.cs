@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PortalConfigContractData, PortalConfigContractResource>(new PortalConfigContractDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PortalConfigContractData, PortalConfigContractResource>(new PortalConfig.GetByServiceAsyncCollectionResultOfT(
                 _portalConfigRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PortalConfigContractData, PortalConfigContractResource>(new PortalConfigContractDataCollectionResultOfT(
+            return new PageableWrapper<PortalConfigContractData, PortalConfigContractResource>(new PortalConfig.GetByServiceCollectionResultOfT(
                 _portalConfigRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

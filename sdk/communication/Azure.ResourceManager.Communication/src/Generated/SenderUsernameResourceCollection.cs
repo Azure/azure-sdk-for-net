@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Communication
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SenderUsernameResourceData, SenderUsernameResource>(new SenderUsernameResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SenderUsernameResourceData, SenderUsernameResource>(new SenderUsernames.GetByDomainsAsyncCollectionResultOfT(
                 _senderUsernamesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.Communication
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SenderUsernameResourceData, SenderUsernameResource>(new SenderUsernameResourceDataCollectionResultOfT(
+            return new PageableWrapper<SenderUsernameResourceData, SenderUsernameResource>(new SenderUsernames.GetByDomainsCollectionResultOfT(
                 _senderUsernamesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

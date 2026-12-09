@@ -341,7 +341,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new GatewayResourceSkuResultAsyncCollectionResultOfT(
+            return new ApiManagementGatewaySkus.GetAvailableSkusApiManagementGatewaySkusAsyncCollectionResultOfT(
                 _apiManagementGatewaySkusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -379,7 +379,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new GatewayResourceSkuResultCollectionResultOfT(
+            return new ApiManagementGatewaySkus.GetAvailableSkusApiManagementGatewaySkusCollectionResultOfT(
                 _apiManagementGatewaySkusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
