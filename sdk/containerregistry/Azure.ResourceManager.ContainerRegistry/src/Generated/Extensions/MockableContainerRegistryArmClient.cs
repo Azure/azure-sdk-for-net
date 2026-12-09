@@ -42,22 +42,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Mocking
             return new ContainerRegistryPrivateLinkResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ContainerRegistryArchiveResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ContainerRegistryArchiveResource"/> object. </returns>
-        public virtual ContainerRegistryArchiveResource GetContainerRegistryArchiveResource(ResourceIdentifier id)
-        {
-            return new ContainerRegistryArchiveResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ContainerRegistryArchiveVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ContainerRegistryArchiveVersionResource"/> object. </returns>
-        public virtual ContainerRegistryArchiveVersionResource GetContainerRegistryArchiveVersionResource(ResourceIdentifier id)
-        {
-            return new ContainerRegistryArchiveVersionResource(Client, id);
-        }
-
         /// <summary> Gets an object representing a <see cref="ContainerRegistryCacheRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="ContainerRegistryCacheRuleResource"/> object. </returns>
@@ -112,30 +96,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Mocking
         public virtual ContainerRegistryTokenResource GetContainerRegistryTokenResource(ResourceIdentifier id)
         {
             return new ContainerRegistryTokenResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ContainerRegistryExportPipelineResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ContainerRegistryExportPipelineResource"/> object. </returns>
-        public virtual ContainerRegistryExportPipelineResource GetContainerRegistryExportPipelineResource(ResourceIdentifier id)
-        {
-            return new ContainerRegistryExportPipelineResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ContainerRegistryImportPipelineResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ContainerRegistryImportPipelineResource"/> object. </returns>
-        public virtual ContainerRegistryImportPipelineResource GetContainerRegistryImportPipelineResource(ResourceIdentifier id)
-        {
-            return new ContainerRegistryImportPipelineResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ContainerRegistryPipelineRunResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ContainerRegistryPipelineRunResource"/> object. </returns>
-        public virtual ContainerRegistryPipelineRunResource GetContainerRegistryPipelineRunResource(ResourceIdentifier id)
-        {
-            return new ContainerRegistryPipelineRunResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ContainerRegistryWebhookResource"/> along with the instance operations that can be performed on it but with no data. </summary>
