@@ -201,6 +201,7 @@ namespace Azure.Security.ConfidentialLedger
     public partial class PostLedgerEntryOperation : Azure.Operation<Azure.Security.ConfidentialLedger.Models.LedgerWriteResult>
     {
         protected PostLedgerEntryOperation() { }
+        public PostLedgerEntryOperation(Azure.Security.ConfidentialLedger.ConfidentialLedgerClient client, string id) { }
         public override bool HasCompleted { get { throw null; } }
         public override bool HasValue { get { throw null; } }
         public override string Id { get { throw null; } }

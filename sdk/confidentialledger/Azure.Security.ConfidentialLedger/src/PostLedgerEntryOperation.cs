@@ -25,9 +25,54 @@ namespace Azure.Security.ConfidentialLedger
             _requestedCollectionId = requestedCollectionId;
         }
 
+        /// <summary>
+        /// Resumes tracking a previously started ledger write from its saved <see cref="Operation.Id"/>.
+        /// </summary>
+        /// <remarks>
+        /// A Confidential Ledger transaction id (<c>{view}.{seqno}</c>, for example <c>2.15</c>) is polled through
+        /// <c>GET /app/transactions/{transactionId}/status</c>. Any other value is treated as a Ledger Gateway
+        /// operation id returned on a <c>202 Accepted</c> response, and is polled through
+        /// <c>GET /app/operations/{operationId}</c>. This constructor performs no network I/O.
+        /// </remarks>
+        /// <param name="client"> The client used to poll the operation. </param>
+        /// <param name="id"> The transaction id or Ledger Gateway operation id of the write to resume. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> or <paramref name="id"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="id"/> is an empty string. </exception>
+        public PostLedgerEntryOperation(ConfidentialLedgerClient client, string id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+            Argument.AssertNotNullOrEmpty(id, nameof(id));
+
+            LedgerEntryPollingOperation.PollingMode mode = IsTransactionId(id)
+                ? LedgerEntryPollingOperation.PollingMode.Direct
+                : LedgerEntryPollingOperation.PollingMode.LedgerGateway;
+            _operation = new LedgerEntryPollingOperation(client, id, mode);
+        }
+
         /// <summary> A constructor for mocking. </summary>
         protected PostLedgerEntryOperation()
         { }
+
+        private static bool IsTransactionId(string id)
+        {
+            int separator = id.IndexOf('.');
+            return separator > 0
+                && separator < id.Length - 1
+                && IsDigits(id, 0, separator)
+                && IsDigits(id, separator + 1, id.Length);
+        }
+
+        private static bool IsDigits(string value, int start, int end)
+        {
+            for (int i = start; i < end; i++)
+            {
+                if (value[i] < '0' || value[i] > '9')
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
 
         /// <inheritdoc />
         public override string Id => _operation.Id;
@@ -66,15 +111,20 @@ namespace Azure.Security.ConfidentialLedger
 
         /// <inheritdoc />
         public override Response UpdateStatus(CancellationToken cancellationToken = default) =>
-            _operation.UpdateStatus(cancellationToken);
+            _operation is null ? GetRawResponse() : _operation.UpdateStatus(cancellationToken);
 
         /// <inheritdoc />
         public override ValueTask<Response> UpdateStatusAsync(CancellationToken cancellationToken = default) =>
-            _operation.UpdateStatusAsync(cancellationToken);
+            _operation is null ? new ValueTask<Response>(GetRawResponse()) : _operation.UpdateStatusAsync(cancellationToken);
 
         /// <inheritdoc />
         public override Response<LedgerWriteResult> WaitForCompletion(CancellationToken cancellationToken = default)
         {
+            if (_operation is null)
+            {
+                return base.WaitForCompletion(cancellationToken);
+            }
+
             Response response = _operation.WaitForCompletionResponse(cancellationToken);
             return Response.FromValue(Value, response);
         }
@@ -82,6 +132,11 @@ namespace Azure.Security.ConfidentialLedger
         /// <inheritdoc />
         public override async ValueTask<Response<LedgerWriteResult>> WaitForCompletionAsync(CancellationToken cancellationToken = default)
         {
+            if (_operation is null)
+            {
+                return await base.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
+            }
+
             Response response = await _operation.WaitForCompletionResponseAsync(cancellationToken).ConfigureAwait(false);
             return Response.FromValue(Value, response);
         }
