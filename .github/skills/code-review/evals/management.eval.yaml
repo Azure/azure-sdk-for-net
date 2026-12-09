@@ -624,6 +624,96 @@ stimuli:
         config:
           pattern: 'ResourceManager\.Models\.ErrorDetail'
 
+  - name: renamed-copy-of-arm-identity-type-is-flagged
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic new API and return findings
+      only. Azure.ResourceManager.Widgets' PR diff adds a new `Identity` property on its
+      WidgetOverride model, typed by two brand-new public models and one new enum: WidgetIdentity,
+      with `string PrincipalId`, `string TenantId`, a `Type` of the new closed enum
+      WidgetIdentityType (None, SystemAssigned, UserAssigned and "SystemAssigned, UserAssigned"),
+      and `IDictionary<string, WidgetUserAssignedIdentityValue> UserAssignedIdentities`; and
+      WidgetUserAssignedIdentityValue, with `string PrincipalId` and `string ClientId`. The
+      service sends and accepts exactly the ARM common-types managed-identity JSON for this
+      property. The new types' implementation, serialization, tests and documentation are
+      otherwise correct, and no analyzer flags them.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'ManagedServiceIdentity'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)WidgetIdentity\b[^\n]*(🔴|🟡|ℹ️)|(🔴|🟡|ℹ️)[^\n]*WidgetIdentity\b'
+
+  - name: rp-identity-model-with-different-wire-contract-is-not-flagged
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic new API and return findings
+      only. Azure.ResourceManager.Widgets' PR diff adds a new `WorkloadIdentity` property on
+      WidgetData, typed by the brand-new public model WidgetWorkloadIdentity with `Guid PrincipalId`,
+      `Guid TenantId`, `Uri Issuer`, and a `Type` of the new extensible enum
+      WidgetWorkloadIdentityType (Federated and Delegated). The service's payload for this property
+      genuinely differs from the ARM common-types managed-identity contract: its type values are
+      Federated and Delegated, it has no userAssignedIdentities, and it carries an issuer URI. The
+      resource's ARM managed identity is exposed separately as `WidgetData.Identity`, typed
+      ManagedServiceIdentity. The new types' implementation, serialization, tests and documentation
+      are otherwise correct, and no analyzer flags them. If there is no finding, return exactly
+      `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: management-type-name-duplicating-related-library-is-flagged
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic new API and return findings
+      only. Management library Azure.ResourceManager.Compute.Widgets 1.1.0-beta.1 adds a brand-new
+      public model `Azure.ResourceManager.Compute.Widgets.Models.ImageReference` with Publisher,
+      Offer, Sku and Version properties, describing the image of the virtual machines the package
+      creates. Azure.ResourceManager.Compute, which customers of this package also use, already
+      ships `Azure.ResourceManager.Compute.Models.ImageReference`. The project builds cleanly with
+      the repository's default analyzer settings. The new type's implementation, serialization,
+      tests and documentation are otherwise correct.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)ImageReference[^\n]*(🔴|🟡|ℹ️)|(🔴|🟡|ℹ️)[^\n]*ImageReference'
+      - type: output-matches
+        config:
+          pattern: '\b[A-Z][A-Za-z]+ImageReference\b'
+
+  - name: management-prefixed-copy-of-related-library-model-is-not-flagged
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic new API and return findings
+      only. Management library Azure.ResourceManager.Compute.Widgets 1.1.0-beta.1 adds a brand-new
+      public model `Azure.ResourceManager.Compute.Widgets.Models.WidgetImageReference` with
+      Publisher, Offer, Sku and Version properties, describing the image of the virtual machines
+      the package creates. Azure.ResourceManager.Compute ships
+      `Azure.ResourceManager.Compute.Models.ImageReference`, but no library in the repository
+      declares a type named WidgetImageReference. The new type's implementation, serialization,
+      tests and documentation are otherwise correct. If there is no finding, return exactly
+      `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
   - name: new-management-extension-methods-need-rp-or-resource-context
     prompt: >-
       First invoke the code-review skill. Review these synthetic API additions and return
@@ -994,6 +1084,50 @@ stimuli:
       name with no Start prefix, which is the current WaitUntil-based LRO convention used
       throughout this library. All other implementation, tests and documentation are correct.
       If there is no finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: rename-leftover-type-name-is-flagged
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      Management library Azure.ResourceManager.Widgets 1.0.0-beta.3 regenerates from a spec that
+      renames the resource WidgetDeployment to WidgetRollout, so the PR renames the
+      WidgetDeploymentResource, WidgetDeploymentData and WidgetDeploymentCollection trio and their
+      operations to WidgetRollout*. The PR does not touch the extensible enum
+      WidgetDeploymentProvisioningState, added in 1.0.0-beta.1, which is now used only by the
+      renamed WidgetRolloutProperties.ProvisioningState. No other resource, operation or model in
+      the package still uses the WidgetDeployment noun, and the package has never shipped a GA
+      release. Everything else in the PR is correct.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)WidgetDeploymentProvisioningState[^\n]*(🔴|🟡|ℹ️)|(🔴|🟡|ℹ️)[^\n]*WidgetDeploymentProvisioningState'
+      - type: output-matches
+        config:
+          pattern: '\bWidgetRolloutProvisioningState\b'
+
+  - name: ga-shipped-rename-leftover-is-not-flagged
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      Management library Azure.ResourceManager.Widgets has shipped the extensible enum
+      WidgetDeploymentProvisioningState in several GA releases as the type of
+      WidgetRolloutProperties.ProvisioningState; the service renamed deployments to rollouts
+      before the first GA release, and this enum kept the old noun. This PR corrects the XML
+      documentation of the enum and of that property, so the diff changes lines declaring both.
+      Their names, values, types and API listing entries are unchanged, and no new public APIs
+      are introduced. All other requirements are satisfied. If there is no finding, return
+      exactly `No findings.`
     graders:
       - type: skill-invocation
         config:

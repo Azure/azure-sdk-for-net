@@ -70,8 +70,9 @@ On a re-review, focus on commits and replies added since the previous review. Do
 findings or narrate fixes.
 
 Released baselines are comparison evidence; novelty since a release alone does not put an API in
-scope. Recover existing or prior baseline metadata when an in-scope comparison needs it. If that
-evidence is unavailable, state the limitation rather than inventing a baseline or a finding.
+scope, except on a [GA flip](references/repository-rules.md#packaging-ga-api-surface). Recover
+existing or prior baseline metadata when an in-scope comparison needs it. If that evidence is
+unavailable, state the limitation rather than inventing a baseline or a finding.
 
 ### 2. Load only the relevant repository-rule sections
 
@@ -89,7 +90,7 @@ Use the changed paths and symbols to select sections from
 | Design doc or proposal that sketches API or implementation, such as `design/*.md` | The rows for the code it plans, applied to the planned shape as if it were in the diff |
 | Management library | Applicable sections above; management clauses in Naming and Packaging, Versioning, Dependencies |
 | Tests, test projects, test infrastructure | Analyzer Warnings and Suppressions; Testing |
-| `.csproj`, package versions, references, feeds, CPM files | Shared Configuration; Packaging, Versioning, Dependencies |
+| `.csproj`, package versions, references, feeds, CPM files | Shared Configuration; Packaging, Versioning, Dependencies. On a [GA flip](references/repository-rules.md#packaging-ga-api-surface), also the `api/*.cs` sections and Implementation |
 | `CHANGELOG.md` | Packaging, Versioning, Dependencies |
 | README, samples, snippets, doc settings, links | Docs & Samples; Broken-Link Ignores |
 | Generated output, TypeSpec/AutoRest configuration | Generated Code; Breaking Changes; Naming; Semantic Value Types |
