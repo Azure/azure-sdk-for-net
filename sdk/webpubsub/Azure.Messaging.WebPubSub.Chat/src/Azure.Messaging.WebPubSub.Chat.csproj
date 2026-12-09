@@ -8,6 +8,14 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
+  <!-- Suppress packing ConfigurationSchema.json and its buildTransitive targets while WebPubSubChatServiceClientSettings is internal. -->
+  <Target Name="_RemoveConfigurationSchemaFromPackage" BeforeTargets="_GetPackageFiles" AfterTargets="_PackConfigurationSchemaTargets">
+    <ItemGroup>
+      <None Remove="$(ConfigurationSchemaPath)" />
+      <TfmSpecificPackageFile Remove="$(RepoEngPath)/ConfigurationSchema.targets" />
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
     <Compile Include="$(AzureCoreSharedSources)AzureResourceProviderNamespaceAttribute.cs" LinkBase="Shared/Core" />
     <Compile Include="$(AzureCoreSharedSources)ExperimentalAttribute.cs" LinkBase="Shared/Core" />

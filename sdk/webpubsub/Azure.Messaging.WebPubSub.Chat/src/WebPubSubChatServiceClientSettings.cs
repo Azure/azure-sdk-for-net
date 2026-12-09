@@ -6,7 +6,7 @@ using Microsoft.TypeSpec.Generator.Customizations;
 namespace Azure.Messaging.WebPubSub.Chat
 {
     // WebPubSubChatServiceClientSettings is marked internal because the generated settings-based
-    // constructor does not yet bind the required Hub property.
+    // constructor does not wire up the authentication policy.
     [CodeGenType("WebPubSubChatServiceClientSettings")]
     internal partial class WebPubSubChatServiceClientSettings
     {

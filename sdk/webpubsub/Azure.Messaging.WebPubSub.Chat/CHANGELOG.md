@@ -14,6 +14,7 @@
 - Renamed `WebPubSubChatRoom.DefaultConversation` to `DefaultConversationId`.
 - Renamed `Etag` to `ETag` across all models.
 - Made `WebPubSubChatMessage` output-only by removing its public constructor and property setters; use `UpdateMessageOptions` to update messages.
+- Removed the experimental `WebPubSubChatServiceClientSettings`, the settings-based `WebPubSubChatServiceClient` constructor, and `WebPubSubChatServiceClientHostExtensions`.
 
 ## 1.0.0-beta.2 (2026-11-25)
 
