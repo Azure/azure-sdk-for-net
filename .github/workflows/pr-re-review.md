@@ -505,8 +505,9 @@ tools:
     toolsets: [context, repos, pull_requests, issues]
   bash: true
 timeout-minutes: 60
-# Re-reviews read every changed file, so the gh-aw default of 5,000 credits a day ran out on busy days.
-max-daily-ai-credits: 10000
+# Re-reviews read every changed file, including generated pull requests of up to 5,000,000 characters, so the budget covers
+# busy days with several of them.
+max-daily-ai-credits: 15000
 # A read set near the size gate's limit costs more than the gh-aw default of 1,000 credits a run.
 max-ai-credits: 3000
 concurrency:
