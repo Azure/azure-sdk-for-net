@@ -1,5 +1,5 @@
 directory: specification/applink/AppLink.Management
-commit: d20381826647b698a4d35af0609bb2126128d58d
+commit: 239f743f5911193b49627e8c4011995bae9ae70c
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

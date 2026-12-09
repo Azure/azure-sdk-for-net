@@ -8,10 +8,6 @@
 - Updated the default `Microsoft.AppLink` API version from `2026-08-01-preview` to `2026-11-01`.
 - Added the `ControlPlaneFqdn` property to `AppLinkConnectivityProfile` and the corresponding optional `controlPlaneFqdn` parameter to `ArmAppNetworkModelFactory.AppLinkConnectivityProfile`.
 
-### Breaking Changes
-
-- Changed `AppLinkMemberProperties.ObservabilityMetricsEndpoint` (and the corresponding `observabilityMetricsEndpoint` parameter on `ArmAppNetworkModelFactory.AppLinkMemberProperties`) from `string` to `Uri`.
-
 ## 1.0.0-beta.2 (2026-10-05)
 
 ### Features Added
