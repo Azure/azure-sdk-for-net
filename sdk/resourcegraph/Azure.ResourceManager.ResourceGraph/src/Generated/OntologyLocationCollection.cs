@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ResourceGraph
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OntologyLocationData, OntologyLocationResource>(new OntologyLocationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OntologyLocationData, OntologyLocationResource>(new OntologyLocations.GetByOntologyAsyncCollectionResultOfT(
                 _ontologyLocationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.ResourceGraph
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OntologyLocationData, OntologyLocationResource>(new OntologyLocationDataCollectionResultOfT(
+            return new PageableWrapper<OntologyLocationData, OntologyLocationResource>(new OntologyLocations.GetByOntologyCollectionResultOfT(
                 _ontologyLocationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,
