@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RelayPrivateEndpointConnectionData, RelayPrivateEndpointConnectionResource>(new RelayPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RelayPrivateEndpointConnectionData, RelayPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RelayPrivateEndpointConnectionData, RelayPrivateEndpointConnectionResource>(new RelayPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<RelayPrivateEndpointConnectionData, RelayPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

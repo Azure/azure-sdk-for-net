@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkManagerConfigurationCommitData, NetworkManagerConfigurationCommitResource>(new NetworkManagerConfigurationCommitDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkManagerConfigurationCommitData, NetworkManagerConfigurationCommitResource>(new Commits.GetAllAsyncCollectionResultOfT(
                 _commitsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkManagerConfigurationCommitData, NetworkManagerConfigurationCommitResource>(new NetworkManagerConfigurationCommitDataCollectionResultOfT(
+            return new PageableWrapper<NetworkManagerConfigurationCommitData, NetworkManagerConfigurationCommitResource>(new Commits.GetAllCollectionResultOfT(
                 _commitsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SessionPoolData, SessionPoolResource>(new SessionPoolDataAsyncCollectionResultOfT(_containerAppsSessionPoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SessionPoolCollection.GetAll"), data => new SessionPoolResource(Client, data));
+            return new AsyncPageableWrapper<SessionPoolData, SessionPoolResource>(new ContainerAppsSessionPools.GetByResourceGroupAsyncCollectionResultOfT(_containerAppsSessionPoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SessionPoolCollection.GetAll"), data => new SessionPoolResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SessionPoolData, SessionPoolResource>(new SessionPoolDataCollectionResultOfT(_containerAppsSessionPoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SessionPoolCollection.GetAll"), data => new SessionPoolResource(Client, data));
+            return new PageableWrapper<SessionPoolData, SessionPoolResource>(new ContainerAppsSessionPools.GetByResourceGroupCollectionResultOfT(_containerAppsSessionPoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SessionPoolCollection.GetAll"), data => new SessionPoolResource(Client, data));
         }
 
         /// <summary>

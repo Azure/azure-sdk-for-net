@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.PrivateLinkScopes
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KubernetesConfigurationPrivateLinkResourceData, KubernetesConfigurationPrivateLinkResource>(new KubernetesConfigurationPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<KubernetesConfigurationPrivateLinkResourceData, KubernetesConfigurationPrivateLinkResource>(new PrivateLinkResources.GetByPrivateLinkScopeAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.PrivateLinkScopes
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KubernetesConfigurationPrivateLinkResourceData, KubernetesConfigurationPrivateLinkResource>(new KubernetesConfigurationPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<KubernetesConfigurationPrivateLinkResourceData, KubernetesConfigurationPrivateLinkResource>(new PrivateLinkResources.GetByPrivateLinkScopeCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -1058,6 +1058,15 @@ Describe 'Re-review prompt' {
         $script:PromptBody | Should -Not -Match '\bget_files\b'
     }
 
+    # issue_read get_comments is blocked whenever the integrity filter rejects one comment's author, so the export step reads them.
+    It 'reads the conversation comments the export step writes, with issue_read only as a fallback without them' {
+        $step1 = [regex]::Match($script:PromptBody, '(?ms)^## Step 1\b.*?(?=^## |\z)').Value
+        $step1 | Should -Match '`conversation-comments\.json`'
+        $step1 | Should -Match '(?i)\bif (?:it|the file|`conversation-comments\.json`) is missing\b[^\n]*\bissue_read\b'
+        $script:PromptBody | Should -Not -Match 'issue-comments\.json'
+        $script:Step4 | Should -Not -Match '(?i)page of conversation comments'
+    }
+
     It 'instructs the agent to recover spilled parts in a single successful tool result' {
         $script:PromptBody | Should -Match '(?i)reread each affected part individually'
         $script:PromptBody | Should -Match '(?i)single successful tool result'

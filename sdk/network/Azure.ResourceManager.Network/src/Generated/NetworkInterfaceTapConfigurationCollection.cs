@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkInterfaceTapConfigurationData, NetworkInterfaceTapConfigurationResource>(new NetworkInterfaceTapConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkInterfaceTapConfigurationData, NetworkInterfaceTapConfigurationResource>(new NetworkInterfaceTapConfigurations.GetAllAsyncCollectionResultOfT(
                 _networkInterfaceTapConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkInterfaceTapConfigurationData, NetworkInterfaceTapConfigurationResource>(new NetworkInterfaceTapConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<NetworkInterfaceTapConfigurationData, NetworkInterfaceTapConfigurationResource>(new NetworkInterfaceTapConfigurations.GetAllCollectionResultOfT(
                 _networkInterfaceTapConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

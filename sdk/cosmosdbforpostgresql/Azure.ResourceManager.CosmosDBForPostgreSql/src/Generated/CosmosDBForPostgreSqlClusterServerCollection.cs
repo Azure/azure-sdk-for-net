@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBForPostgreSqlClusterServerData, CosmosDBForPostgreSqlClusterServerResource>(new CosmosDBForPostgreSqlClusterServerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CosmosDBForPostgreSqlClusterServerData, CosmosDBForPostgreSqlClusterServerResource>(new Servers.GetByClusterAsyncCollectionResultOfT(
                 _serversRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBForPostgreSqlClusterServerData, CosmosDBForPostgreSqlClusterServerResource>(new CosmosDBForPostgreSqlClusterServerDataCollectionResultOfT(
+            return new PageableWrapper<CosmosDBForPostgreSqlClusterServerData, CosmosDBForPostgreSqlClusterServerResource>(new Servers.GetByClusterCollectionResultOfT(
                 _serversRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

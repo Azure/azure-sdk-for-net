@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevTestLabData, DevTestLabResource>(new DevTestLabDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<DevTestLabData, DevTestLabResource>(new Labs.GetBySubscriptionAsyncCollectionResultOfT(
                 LabsRestClient,
                 Id.SubscriptionId,
                 expand,
@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevTestLabData, DevTestLabResource>(new DevTestLabData0CollectionResultOfT(
+            return new PageableWrapper<DevTestLabData, DevTestLabResource>(new Labs.GetBySubscriptionCollectionResultOfT(
                 LabsRestClient,
                 Id.SubscriptionId,
                 expand,
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevTestLabScheduleData, DevTestLabGlobalScheduleResource>(new DevTestLabScheduleDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<DevTestLabScheduleData, DevTestLabGlobalScheduleResource>(new DevTestLabGlobalSchedules.GetBySubscriptionAsyncCollectionResultOfT(
                 DevTestLabGlobalSchedulesRestClient,
                 Id.SubscriptionId,
                 expand,
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevTestLabScheduleData, DevTestLabGlobalScheduleResource>(new DevTestLabScheduleData1CollectionResultOfT(
+            return new PageableWrapper<DevTestLabScheduleData, DevTestLabGlobalScheduleResource>(new DevTestLabGlobalSchedules.GetBySubscriptionCollectionResultOfT(
                 DevTestLabGlobalSchedulesRestClient,
                 Id.SubscriptionId,
                 expand,

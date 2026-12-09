@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ArcDataActiveDirectoryConnectorData, ArcDataActiveDirectoryConnectorResource>(new ArcDataActiveDirectoryConnectorDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ArcDataActiveDirectoryConnectorData, ArcDataActiveDirectoryConnectorResource>(new ActiveDirectoryConnectors.GetAllAsyncCollectionResultOfT(
                 _activeDirectoryConnectorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ArcDataActiveDirectoryConnectorData, ArcDataActiveDirectoryConnectorResource>(new ArcDataActiveDirectoryConnectorDataCollectionResultOfT(
+            return new PageableWrapper<ArcDataActiveDirectoryConnectorData, ArcDataActiveDirectoryConnectorResource>(new ActiveDirectoryConnectors.GetAllCollectionResultOfT(
                 _activeDirectoryConnectorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

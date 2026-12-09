@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudBareMetalMachineKeySetData, NetworkCloudBareMetalMachineKeySetResource>(new NetworkCloudBareMetalMachineKeySetDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudBareMetalMachineKeySetData, NetworkCloudBareMetalMachineKeySetResource>(new BareMetalMachineKeySets.GetByClusterAsyncCollectionResultOfT(
                 _bareMetalMachineKeySetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudBareMetalMachineKeySetData, NetworkCloudBareMetalMachineKeySetResource>(new NetworkCloudBareMetalMachineKeySetDataCollectionResultOfT(
+            return new PageableWrapper<NetworkCloudBareMetalMachineKeySetData, NetworkCloudBareMetalMachineKeySetResource>(new BareMetalMachineKeySets.GetByClusterCollectionResultOfT(
                 _bareMetalMachineKeySetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
