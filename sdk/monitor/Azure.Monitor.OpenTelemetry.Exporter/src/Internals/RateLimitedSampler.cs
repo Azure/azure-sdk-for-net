@@ -50,7 +50,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
             }
 
             // the sampling score is between 0 and 1, for correct comparison with samplingPercentage, we multiply by 100
-            double sampleScore = 100 * SamplerUtils.DJB2SampleScore(samplingParameters.TraceId.ToHexString().ToUpperInvariant());
+            double sampleScore = 100 * SamplerUtils.DJB2SampleScore(samplingParameters.TraceId.ToHexString());
             if (sampleScore < samplingPercentage)
             {
                 return new SamplingResult(SamplingDecision.RecordAndSample, [new(SemanticConventions.AttributeMicrosoftSampleRate, samplingPercentage)]);
