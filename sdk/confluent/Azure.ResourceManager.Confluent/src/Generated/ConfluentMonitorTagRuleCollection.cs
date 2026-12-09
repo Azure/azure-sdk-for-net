@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Confluent
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConfluentMonitorTagRuleData, ConfluentMonitorTagRuleResource>(new ConfluentMonitorTagRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ConfluentMonitorTagRuleData, ConfluentMonitorTagRuleResource>(new MonitorTagRules.GetByMonitorAsyncCollectionResultOfT(
                 _monitorTagRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.Confluent
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConfluentMonitorTagRuleData, ConfluentMonitorTagRuleResource>(new ConfluentMonitorTagRuleDataCollectionResultOfT(
+            return new PageableWrapper<ConfluentMonitorTagRuleData, ConfluentMonitorTagRuleResource>(new MonitorTagRules.GetByMonitorCollectionResultOfT(
                 _monitorTagRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
