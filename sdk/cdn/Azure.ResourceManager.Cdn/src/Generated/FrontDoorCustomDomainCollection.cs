@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FrontDoorCustomDomainData, FrontDoorCustomDomainResource>(new FrontDoorCustomDomainDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FrontDoorCustomDomainData, FrontDoorCustomDomainResource>(new AFDCustomDomains.GetByProfileAsyncCollectionResultOfT(
                 _afdCustomDomainsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FrontDoorCustomDomainData, FrontDoorCustomDomainResource>(new FrontDoorCustomDomainDataCollectionResultOfT(
+            return new PageableWrapper<FrontDoorCustomDomainData, FrontDoorCustomDomainResource>(new AFDCustomDomains.GetByProfileCollectionResultOfT(
                 _afdCustomDomainsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

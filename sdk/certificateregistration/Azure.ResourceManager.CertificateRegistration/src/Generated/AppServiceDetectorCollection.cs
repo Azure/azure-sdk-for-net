@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.CertificateRegistration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServiceDetectorData, AppServiceDetectorResource>(new AppServiceDetectorDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AppServiceDetectorData, AppServiceDetectorResource>(new CertificateOrdersDiagnostics.ListAppServiceCertificateOrderDetectorResponseAsyncCollectionResultOfT(
                 _certificateOrdersDiagnosticsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.CertificateRegistration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServiceDetectorData, AppServiceDetectorResource>(new AppServiceDetectorDataCollectionResultOfT(
+            return new PageableWrapper<AppServiceDetectorData, AppServiceDetectorResource>(new CertificateOrdersDiagnostics.ListAppServiceCertificateOrderDetectorResponseCollectionResultOfT(
                 _certificateOrdersDiagnosticsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

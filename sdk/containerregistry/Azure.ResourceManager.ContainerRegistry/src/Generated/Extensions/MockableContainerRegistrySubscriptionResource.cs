@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerRegistryData, ContainerRegistryResource>(new ContainerRegistryDataAsync0CollectionResultOfT(RegistriesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerRegistrySubscriptionResource.GetContainerRegistries"), data => new ContainerRegistryResource(Client, data));
+            return new AsyncPageableWrapper<ContainerRegistryData, ContainerRegistryResource>(new Registries.GetAllAsyncCollectionResultOfT(RegistriesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerRegistrySubscriptionResource.GetContainerRegistries"), data => new ContainerRegistryResource(Client, data));
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerRegistryData, ContainerRegistryResource>(new ContainerRegistryData0CollectionResultOfT(RegistriesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerRegistrySubscriptionResource.GetContainerRegistries"), data => new ContainerRegistryResource(Client, data));
+            return new PageableWrapper<ContainerRegistryData, ContainerRegistryResource>(new Registries.GetAllCollectionResultOfT(RegistriesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerRegistrySubscriptionResource.GetContainerRegistries"), data => new ContainerRegistryResource(Client, data));
         }
 
         /// <summary>

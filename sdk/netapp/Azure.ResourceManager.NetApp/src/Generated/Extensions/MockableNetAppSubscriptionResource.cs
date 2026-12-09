@@ -196,7 +196,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new NetAppExternalClusterDataAsync0CollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalClusters"), data => new NetAppExternalClusterResource(Client, data));
+            return new AsyncPageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new ExternalClusters.GetBySubscriptionAsyncCollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalClusters"), data => new NetAppExternalClusterResource(Client, data));
         }
 
         /// <summary>
@@ -224,7 +224,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new NetAppExternalClusterData0CollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalClusters"), data => new NetAppExternalClusterResource(Client, data));
+            return new PageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new ExternalClusters.GetBySubscriptionCollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalClusters"), data => new NetAppExternalClusterResource(Client, data));
         }
 
         /// <summary>
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new NetAppExternalCacheConnectionDataAsync0CollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalCacheConnections"), data => new NetAppExternalCacheConnectionResource(Client, data));
+            return new AsyncPageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new ExternalCacheConnections.GetBySubscriptionAsyncCollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalCacheConnections"), data => new NetAppExternalCacheConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -280,7 +280,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new NetAppExternalCacheConnectionData0CollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalCacheConnections"), data => new NetAppExternalCacheConnectionResource(Client, data));
+            return new PageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new ExternalCacheConnections.GetBySubscriptionCollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalCacheConnections"), data => new NetAppExternalCacheConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -308,7 +308,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppAccountData, NetAppAccountResource>(new NetAppAccountDataAsync0CollectionResultOfT(AccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppAccounts"), data => new NetAppAccountResource(Client, data));
+            return new AsyncPageableWrapper<NetAppAccountData, NetAppAccountResource>(new Accounts.GetBySubscriptionAsyncCollectionResultOfT(AccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppAccounts"), data => new NetAppAccountResource(Client, data));
         }
 
         /// <summary>
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppAccountData, NetAppAccountResource>(new NetAppAccountData0CollectionResultOfT(AccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppAccounts"), data => new NetAppAccountResource(Client, data));
+            return new PageableWrapper<NetAppAccountData, NetAppAccountResource>(new Accounts.GetBySubscriptionCollectionResultOfT(AccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppAccounts"), data => new NetAppAccountResource(Client, data));
         }
 
         /// <summary>
@@ -959,7 +959,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetAppUsageResultAsyncCollectionResultOfT(NetAppResourceUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetAppSubscriptionResource.GetNetAppResourceUsages");
+            return new NetAppResourceUsages.GetNetAppResourceUsagesAsyncCollectionResultOfT(NetAppResourceUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetAppSubscriptionResource.GetNetAppResourceUsages");
         }
 
         /// <summary>
@@ -988,7 +988,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetAppUsageResultCollectionResultOfT(NetAppResourceUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetAppSubscriptionResource.GetNetAppResourceUsages");
+            return new NetAppResourceUsages.GetNetAppResourceUsagesCollectionResultOfT(NetAppResourceUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetAppSubscriptionResource.GetNetAppResourceUsages");
         }
 
         /// <summary>

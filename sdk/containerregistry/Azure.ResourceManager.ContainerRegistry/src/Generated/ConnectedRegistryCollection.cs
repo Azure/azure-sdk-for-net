@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.ContainerRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConnectedRegistryData, ConnectedRegistryResource>(new ConnectedRegistryDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ConnectedRegistryData, ConnectedRegistryResource>(new ConnectedRegistries.GetAllAsyncCollectionResultOfT(
                 _connectedRegistriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.ContainerRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConnectedRegistryData, ConnectedRegistryResource>(new ConnectedRegistryDataCollectionResultOfT(
+            return new PageableWrapper<ConnectedRegistryData, ConnectedRegistryResource>(new ConnectedRegistries.GetAllCollectionResultOfT(
                 _connectedRegistriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ContainerRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerRegistryExportPipelineData, ContainerRegistryExportPipelineResource>(new ContainerRegistryExportPipelineDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerRegistryExportPipelineData, ContainerRegistryExportPipelineResource>(new ExportPipelines.GetAllAsyncCollectionResultOfT(
                 _exportPipelinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ContainerRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerRegistryExportPipelineData, ContainerRegistryExportPipelineResource>(new ContainerRegistryExportPipelineDataCollectionResultOfT(
+            return new PageableWrapper<ContainerRegistryExportPipelineData, ContainerRegistryExportPipelineResource>(new ExportPipelines.GetAllCollectionResultOfT(
                 _exportPipelinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

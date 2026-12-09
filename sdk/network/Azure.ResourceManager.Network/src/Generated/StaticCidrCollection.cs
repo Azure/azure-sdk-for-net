@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StaticCidrData, StaticCidrResource>(new StaticCidrDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StaticCidrData, StaticCidrResource>(new StaticCidrs.GetAllAsyncCollectionResultOfT(
                 _staticCidrsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StaticCidrData, StaticCidrResource>(new StaticCidrDataCollectionResultOfT(
+            return new PageableWrapper<StaticCidrData, StaticCidrResource>(new StaticCidrs.GetAllCollectionResultOfT(
                 _staticCidrsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

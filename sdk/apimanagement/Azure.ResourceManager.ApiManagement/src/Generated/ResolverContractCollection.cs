@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ResolverContractData, ResolverContractResource>(new ResolverContractDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ResolverContractData, ResolverContractResource>(new GraphQLApiResolver.GetByApiAsyncCollectionResultOfT(
                 _graphQLApiResolverRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ResolverContractData, ResolverContractResource>(new ResolverContractDataCollectionResultOfT(
+            return new PageableWrapper<ResolverContractData, ResolverContractResource>(new GraphQLApiResolver.GetByApiCollectionResultOfT(
                 _graphQLApiResolverRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
