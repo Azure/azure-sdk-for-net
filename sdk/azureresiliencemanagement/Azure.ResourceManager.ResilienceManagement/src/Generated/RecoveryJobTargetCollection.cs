@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RecoveryJobTargetData, RecoveryJobTargetResource>(new RecoveryJobTargetDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RecoveryJobTargetData, RecoveryJobTargetResource>(new RecoveryJobResources.GetAllAsyncCollectionResultOfT(
                 _recoveryJobResourcesRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RecoveryJobTargetData, RecoveryJobTargetResource>(new RecoveryJobTargetDataCollectionResultOfT(
+            return new PageableWrapper<RecoveryJobTargetData, RecoveryJobTargetResource>(new RecoveryJobResources.GetAllCollectionResultOfT(
                 _recoveryJobResourcesRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
