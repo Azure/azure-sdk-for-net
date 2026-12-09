@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
         /// <summary> Initializes a new instance of <see cref="MicrosoftEntraAdministratorContent"/>. </summary>
         /// <param name="properties"> The PostgreSQL role and Microsoft Entra principal mapping properties. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
-        public MicrosoftEntraAdministratorContent(MicrosoftEntraAdministratorPropertiesForAdd properties)
+        public MicrosoftEntraAdministratorContent(MicrosoftEntraAdministratorContentProperties properties)
         {
             Argument.AssertNotNull(properties, nameof(properties));
 
@@ -30,13 +30,13 @@ namespace Azure.ResourceManager.HorizonDB.Models
         /// <summary> Initializes a new instance of <see cref="MicrosoftEntraAdministratorContent"/>. </summary>
         /// <param name="properties"> The PostgreSQL role and Microsoft Entra principal mapping properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MicrosoftEntraAdministratorContent(MicrosoftEntraAdministratorPropertiesForAdd properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MicrosoftEntraAdministratorContent(MicrosoftEntraAdministratorContentProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The PostgreSQL role and Microsoft Entra principal mapping properties. </summary>
-        public MicrosoftEntraAdministratorPropertiesForAdd Properties { get; }
+        public MicrosoftEntraAdministratorContentProperties Properties { get; }
     }
 }

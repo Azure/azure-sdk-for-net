@@ -853,7 +853,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorNetworkSecurityPerimeterConfigurationDataAsync1CollectionResultOfT(
+            return new NspActionGroup.GetNetworkSecurityPerimeterConfigurationsAsyncCollectionResultOfT(
                 _nspActionGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -891,7 +891,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorNetworkSecurityPerimeterConfigurationData1CollectionResultOfT(
+            return new NspActionGroup.GetNetworkSecurityPerimeterConfigurationsCollectionResultOfT(
                 _nspActionGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new HorizonDBParameterGroupConnectionPropertiesAsyncCollectionResultOfT(
+            return new HorizonDBParameterGroups.GetConnectionsAsyncCollectionResultOfT(
                 _horizonDBParameterGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new HorizonDBParameterGroupConnectionPropertiesCollectionResultOfT(
+            return new HorizonDBParameterGroups.GetConnectionsCollectionResultOfT(
                 _horizonDBParameterGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

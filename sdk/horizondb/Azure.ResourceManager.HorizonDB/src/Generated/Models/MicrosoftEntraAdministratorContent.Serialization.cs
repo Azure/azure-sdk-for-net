@@ -134,13 +134,13 @@ namespace Azure.ResourceManager.HorizonDB.Models
             {
                 return null;
             }
-            MicrosoftEntraAdministratorPropertiesForAdd properties = default;
+            MicrosoftEntraAdministratorContentProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = MicrosoftEntraAdministratorPropertiesForAdd.DeserializeMicrosoftEntraAdministratorPropertiesForAdd(prop.Value, options);
+                    properties = MicrosoftEntraAdministratorContentProperties.DeserializeMicrosoftEntraAdministratorContentProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

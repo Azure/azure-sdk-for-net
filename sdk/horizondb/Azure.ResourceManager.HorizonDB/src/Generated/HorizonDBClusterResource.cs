@@ -433,19 +433,19 @@ namespace Azure.ResourceManager.HorizonDB
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="HorizonDBAuthentication"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<HorizonDBAuthentication> GetAllAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<HorizonDBAuthentication> GetHorizonDBAuthenticationsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new HorizonDBAuthenticationAsyncCollectionResultOfT(
+            return new Authentications.GetHorizonDBAuthenticationsAsyncCollectionResultOfT(
                 _authenticationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "HorizonDBClusterResource.GetAll");
+                "HorizonDBClusterResource.GetHorizonDBAuthentications");
         }
 
         /// <summary>
@@ -471,19 +471,19 @@ namespace Azure.ResourceManager.HorizonDB
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="HorizonDBAuthentication"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<HorizonDBAuthentication> GetAll(CancellationToken cancellationToken = default)
+        public virtual Pageable<HorizonDBAuthentication> GetHorizonDBAuthentications(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new HorizonDBAuthenticationCollectionResultOfT(
+            return new Authentications.GetHorizonDBAuthenticationsCollectionResultOfT(
                 _authenticationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "HorizonDBClusterResource.GetAll");
+                "HorizonDBClusterResource.GetHorizonDBAuthentications");
         }
 
         /// <summary>

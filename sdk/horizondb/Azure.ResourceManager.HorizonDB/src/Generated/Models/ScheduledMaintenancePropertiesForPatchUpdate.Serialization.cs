@@ -13,7 +13,6 @@ using Azure.ResourceManager.HorizonDB;
 
 namespace Azure.ResourceManager.HorizonDB.Models
 {
-    /// <summary> The scheduled maintenance configuration for a pool update operation. </summary>
     internal partial class ScheduledMaintenancePropertiesForPatchUpdate : IJsonModel<ScheduledMaintenancePropertiesForPatchUpdate>
     {
         /// <param name="data"> The data to parse. </param>

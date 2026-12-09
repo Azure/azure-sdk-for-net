@@ -10,7 +10,6 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.HorizonDB.Models
 {
-    /// <summary> The scheduled maintenance configuration for a pool update operation. </summary>
     internal partial class ScheduledMaintenancePropertiesForPatchUpdate
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.HorizonDB
             return message;
         }
 
-        internal HttpMessage CreateGetDownloadUrlsRequest(Guid subscriptionId, string resourceGroupName, string clusterName, string logFileName, RequestContext context)
+        internal HttpMessage CreateGetDownloadUriRequest(Guid subscriptionId, string resourceGroupName, string clusterName, string logFileName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

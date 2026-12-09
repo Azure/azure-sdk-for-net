@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HorizonDBDefaultParameterGroupData, HorizonDBDefaultParameterGroupResource>(new HorizonDBDefaultParameterGroupDataAsyncCollectionResultOfT(_defaultParameterGroupsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "HorizonDBDefaultParameterGroupCollection.GetAll"), data => new HorizonDBDefaultParameterGroupResource(Client, data));
+            return new AsyncPageableWrapper<HorizonDBDefaultParameterGroupData, HorizonDBDefaultParameterGroupResource>(new DefaultParameterGroups.GetBySubscriptionAndRegionAsyncCollectionResultOfT(_defaultParameterGroupsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "HorizonDBDefaultParameterGroupCollection.GetAll"), data => new HorizonDBDefaultParameterGroupResource(Client, data));
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HorizonDBDefaultParameterGroupData, HorizonDBDefaultParameterGroupResource>(new HorizonDBDefaultParameterGroupDataCollectionResultOfT(_defaultParameterGroupsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "HorizonDBDefaultParameterGroupCollection.GetAll"), data => new HorizonDBDefaultParameterGroupResource(Client, data));
+            return new PageableWrapper<HorizonDBDefaultParameterGroupData, HorizonDBDefaultParameterGroupResource>(new DefaultParameterGroups.GetBySubscriptionAndRegionCollectionResultOfT(_defaultParameterGroupsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "HorizonDBDefaultParameterGroupCollection.GetAll"), data => new HorizonDBDefaultParameterGroupResource(Client, data));
         }
 
         /// <summary>

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CapacityPoolData, CapacityPoolResource>(new CapacityPoolDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CapacityPoolData, CapacityPoolResource>(new Pools.GetAllAsyncCollectionResultOfT(
                 _poolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CapacityPoolData, CapacityPoolResource>(new CapacityPoolDataCollectionResultOfT(
+            return new PageableWrapper<CapacityPoolData, CapacityPoolResource>(new Pools.GetAllCollectionResultOfT(
                 _poolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

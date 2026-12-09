@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ChangeDataCaptureConfigurationData, ChangeDataCaptureConfigurationResource>(new ChangeDataCaptureConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ChangeDataCaptureConfigurationData, ChangeDataCaptureConfigurationResource>(new ChangeDataCaptureConfigurations.GetAllAsyncCollectionResultOfT(
                 _changeDataCaptureConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ChangeDataCaptureConfigurationData, ChangeDataCaptureConfigurationResource>(new ChangeDataCaptureConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<ChangeDataCaptureConfigurationData, ChangeDataCaptureConfigurationResource>(new ChangeDataCaptureConfigurations.GetAllCollectionResultOfT(
                 _changeDataCaptureConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

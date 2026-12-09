@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HorizonDBEndpointData, HorizonDBEndpointResource>(new HorizonDBEndpointDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HorizonDBEndpointData, HorizonDBEndpointResource>(new Endpoints.GetAllAsyncCollectionResultOfT(
                 _endpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HorizonDBEndpointData, HorizonDBEndpointResource>(new HorizonDBEndpointDataCollectionResultOfT(
+            return new PageableWrapper<HorizonDBEndpointData, HorizonDBEndpointResource>(new Endpoints.GetAllCollectionResultOfT(
                 _endpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

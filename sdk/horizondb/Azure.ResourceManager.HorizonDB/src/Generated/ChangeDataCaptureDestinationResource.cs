@@ -429,11 +429,9 @@ namespace Azure.ResourceManager.HorizonDB
         /// <param name="ifMatch"> The destination entity tag. The action proceeds only when this value matches the destination's current entity tag. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="ifMatch"/> or <paramref name="content"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="ifMatch"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<ActivateChangeDataCaptureIdentityResult>> ActivateIdentityAsync(WaitUntil waitUntil, string ifMatch, HorizonDBActivateChangeDataCaptureIdentityContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        public virtual async Task<ArmOperation<ActivateChangeDataCaptureIdentityResult>> ActivateIdentityAsync(WaitUntil waitUntil, ETag ifMatch, HorizonDBActivateChangeDataCaptureIdentityContent content, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(ifMatch, nameof(ifMatch));
             Argument.AssertNotNull(content, nameof(content));
 
             using DiagnosticScope scope = _changeDataCaptureDestinationsClientDiagnostics.CreateScope("ChangeDataCaptureDestinationResource.ActivateIdentity");
@@ -491,11 +489,9 @@ namespace Azure.ResourceManager.HorizonDB
         /// <param name="ifMatch"> The destination entity tag. The action proceeds only when this value matches the destination's current entity tag. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="ifMatch"/> or <paramref name="content"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="ifMatch"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<ActivateChangeDataCaptureIdentityResult> ActivateIdentity(WaitUntil waitUntil, string ifMatch, HorizonDBActivateChangeDataCaptureIdentityContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        public virtual ArmOperation<ActivateChangeDataCaptureIdentityResult> ActivateIdentity(WaitUntil waitUntil, ETag ifMatch, HorizonDBActivateChangeDataCaptureIdentityContent content, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(ifMatch, nameof(ifMatch));
             Argument.AssertNotNull(content, nameof(content));
 
             using DiagnosticScope scope = _changeDataCaptureDestinationsClientDiagnostics.CreateScope("ChangeDataCaptureDestinationResource.ActivateIdentity");

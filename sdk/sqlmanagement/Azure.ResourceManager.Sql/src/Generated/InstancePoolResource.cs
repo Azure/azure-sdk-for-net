@@ -444,7 +444,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedInstanceData, ManagedInstanceResource>(new ManagedInstanceDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<ManagedInstanceData, ManagedInstanceResource>(new ManagedInstances.GetManagedInstancesAsyncCollectionResultOfT(
                 _managedInstancesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -484,7 +484,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedInstanceData, ManagedInstanceResource>(new ManagedInstanceData1CollectionResultOfT(
+            return new PageableWrapper<ManagedInstanceData, ManagedInstanceResource>(new ManagedInstances.GetManagedInstancesCollectionResultOfT(
                 _managedInstancesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -524,7 +524,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new InstancePoolUsageAsyncCollectionResultOfT(
+            return new Usages.GetUsagesAsyncCollectionResultOfT(
                 _usagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -564,7 +564,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new InstancePoolUsageCollectionResultOfT(
+            return new Usages.GetUsagesCollectionResultOfT(
                 _usagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

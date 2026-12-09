@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StorageClassificationData, StorageClassificationResource>(new StorageClassificationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StorageClassificationData, StorageClassificationResource>(new ReplicationStorageClassifications.GetByReplicationFabricsAsyncCollectionResultOfT(
                 _replicationStorageClassificationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StorageClassificationData, StorageClassificationResource>(new StorageClassificationDataCollectionResultOfT(
+            return new PageableWrapper<StorageClassificationData, StorageClassificationResource>(new ReplicationStorageClassifications.GetByReplicationFabricsCollectionResultOfT(
                 _replicationStorageClassificationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

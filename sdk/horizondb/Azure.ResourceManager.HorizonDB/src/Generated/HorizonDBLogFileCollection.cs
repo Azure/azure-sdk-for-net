@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HorizonDBLogFileData, HorizonDBLogFileResource>(new HorizonDBLogFileDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HorizonDBLogFileData, HorizonDBLogFileResource>(new LogFiles.GetAllAsyncCollectionResultOfT(
                 _logFilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HorizonDBLogFileData, HorizonDBLogFileResource>(new HorizonDBLogFileDataCollectionResultOfT(
+            return new PageableWrapper<HorizonDBLogFileData, HorizonDBLogFileResource>(new LogFiles.GetAllCollectionResultOfT(
                 _logFilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

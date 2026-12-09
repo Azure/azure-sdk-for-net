@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HorizonDBMaintenanceEventData, HorizonDBMaintenanceEventResource>(new HorizonDBMaintenanceEventDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HorizonDBMaintenanceEventData, HorizonDBMaintenanceEventResource>(new MaintenanceEvents.GetAllAsyncCollectionResultOfT(
                 _maintenanceEventsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HorizonDBMaintenanceEventData, HorizonDBMaintenanceEventResource>(new HorizonDBMaintenanceEventDataCollectionResultOfT(
+            return new PageableWrapper<HorizonDBMaintenanceEventData, HorizonDBMaintenanceEventResource>(new MaintenanceEvents.GetAllCollectionResultOfT(
                 _maintenanceEventsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

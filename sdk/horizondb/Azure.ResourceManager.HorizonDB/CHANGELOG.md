@@ -5,6 +5,9 @@
 ### Features Added
 
 - Upgraded Microsoft.HorizonDb from 2026-05-01-preview to 2026-10-01-preview
+- Renamed log download operations to `GetDownloadUri` and authentication paging methods to `GetHorizonDBAuthentications`.
+- Use `AzureLocation?` for `CreationSourceClusterLocation` and `ETag` for the `ActivateIdentity` operation's `ifMatch` parameter.
+- Renamed `MicrosoftEntraAdministratorPropertiesForAdd` to `MicrosoftEntraAdministratorContentProperties`.
 
 ### Breaking Changes
 
@@ -23,11 +26,15 @@ Firewall-rule access is unchanged: continue using `HorizonDBPoolResource.GetHori
 
 ### Bugs Fixed
 
+- Require an explicit `AzureLocation` in the subscription's `GetHorizonDBCapability` accessor so regional capability requests use the correct resource identifier.
+- Return null from `DesignatedPoolResourceId` when no read-write pool is designated.
+- Omit empty scheduled-maintenance PATCH wrappers after null assignments while preserving unknown wrapper properties.
+- Expose the change data capture configuration and destination patch properties as `DesiredState` and the Microsoft Entra authentication patch property as `State`, with matching model-factory parameters.
 - Exposed the compute-capability discriminator as a publicly readable property, including unknown service values.
 
 ### Other Changes
 
-- Upgraded Azure.Core from 1.62.0 to 1.64.0
+- Upgraded Azure.Core from 1.62.0 to 1.65.0
 - Kept `ChangeDataCaptureConfigurationProperties.LogicalStreamId` as `string` to preserve its existing property and model-factory signatures. The service-generated identifier is returned unchanged; applications that require a GUID can use `Guid.TryParse`.
 
 ## 1.0.0-beta.2 (2026-08-27)

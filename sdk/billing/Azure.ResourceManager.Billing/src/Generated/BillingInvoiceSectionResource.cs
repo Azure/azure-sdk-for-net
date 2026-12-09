@@ -343,7 +343,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequestDataAsync3CollectionResultOfT(
+            return new AsyncPageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequests.GetByInvoiceSectionAsyncCollectionResultOfT(
                 _billingRequestsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -393,7 +393,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequestData3CollectionResultOfT(
+            return new PageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequests.GetByInvoiceSectionCollectionResultOfT(
                 _billingRequestsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -445,7 +445,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingSubscriptionDataAsync4CollectionResultOfT(
+            return new BillingSubscriptions.GetByInvoiceSectionAsyncCollectionResultOfT(
                 _billingSubscriptionsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -499,7 +499,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingSubscriptionData4CollectionResultOfT(
+            return new BillingSubscriptions.GetByInvoiceSectionCollectionResultOfT(
                 _billingSubscriptionsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -549,7 +549,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingInvoiceSectionResourceCheckAccessBillingPermissionsAsyncCollectionResultOfT(
+            return new InvoiceSections.CheckAccessBillingPermissionsAsyncCollectionResultOfT(
                 _invoiceSectionsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -592,7 +592,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingInvoiceSectionResourceCheckAccessBillingPermissionsCollectionResultOfT(
+            return new InvoiceSections.CheckAccessBillingPermissionsCollectionResultOfT(
                 _invoiceSectionsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -749,7 +749,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingPermissionAsync3CollectionResultOfT(
+            return new InvoiceSections.GetBillingPermissionsAsyncCollectionResultOfT(
                 _invoiceSectionsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -787,7 +787,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingPermission3CollectionResultOfT(
+            return new InvoiceSections.GetBillingPermissionsCollectionResultOfT(
                 _invoiceSectionsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -831,7 +831,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingProductData, BillingProductResource>(new BillingProductDataAsync2CollectionResultOfT(
+            return new AsyncPageableWrapper<BillingProductData, BillingProductResource>(new Products.GetProductsAsyncCollectionResultOfT2(
                 _productsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -881,7 +881,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingProductData, BillingProductResource>(new BillingProductData2CollectionResultOfT(
+            return new PageableWrapper<BillingProductData, BillingProductResource>(new Products.GetProductsCollectionResultOfT2(
                 _productsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -1048,7 +1048,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingTransactionDataAsync2CollectionResultOfT(
+            return new Transactions.GetByInvoiceSectionAsyncCollectionResultOfT(
                 _transactionsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -1104,7 +1104,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingTransactionData2CollectionResultOfT(
+            return new Transactions.GetByInvoiceSectionCollectionResultOfT(
                 _transactionsRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,

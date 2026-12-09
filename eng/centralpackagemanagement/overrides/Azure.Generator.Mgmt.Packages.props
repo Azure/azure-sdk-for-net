@@ -1,4 +1,0 @@
-<Project>
-  <!-- The unit test project uses Mgmt rather than Management in its name. -->
-  <Import Project="$(MSBuildThisFileDirectory)Azure.Generator.Management.Packages.props" />
-</Project>

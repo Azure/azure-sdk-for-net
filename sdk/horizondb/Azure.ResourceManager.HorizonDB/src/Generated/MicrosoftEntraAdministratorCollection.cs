@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MicrosoftEntraAdministratorData, MicrosoftEntraAdministratorResource>(new MicrosoftEntraAdministratorDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MicrosoftEntraAdministratorData, MicrosoftEntraAdministratorResource>(new MicrosoftEntraAdministrators.GetAllAsyncCollectionResultOfT(
                 _microsoftEntraAdministratorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MicrosoftEntraAdministratorData, MicrosoftEntraAdministratorResource>(new MicrosoftEntraAdministratorDataCollectionResultOfT(
+            return new PageableWrapper<MicrosoftEntraAdministratorData, MicrosoftEntraAdministratorResource>(new MicrosoftEntraAdministrators.GetAllCollectionResultOfT(
                 _microsoftEntraAdministratorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

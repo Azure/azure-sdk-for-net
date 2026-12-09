@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HorizonDBFirewallRuleData, HorizonDBFirewallRuleResource>(new HorizonDBFirewallRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HorizonDBFirewallRuleData, HorizonDBFirewallRuleResource>(new FirewallRules.GetAllAsyncCollectionResultOfT(
                 _firewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HorizonDBFirewallRuleData, HorizonDBFirewallRuleResource>(new HorizonDBFirewallRuleDataCollectionResultOfT(
+            return new PageableWrapper<HorizonDBFirewallRuleData, HorizonDBFirewallRuleResource>(new FirewallRules.GetAllCollectionResultOfT(
                 _firewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

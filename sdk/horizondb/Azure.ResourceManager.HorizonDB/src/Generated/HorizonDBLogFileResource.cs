@@ -210,9 +210,9 @@ namespace Azure.ResourceManager.HorizonDB
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<LogFileDownloadUri>> GetDownloadUrlsAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<LogFileDownloadUri>> GetDownloadUriAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _logFilesClientDiagnostics.CreateScope("HorizonDBLogFileResource.GetDownloadUrls");
+            using DiagnosticScope scope = _logFilesClientDiagnostics.CreateScope("HorizonDBLogFileResource.GetDownloadUri");
             scope.Start();
             try
             {
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.HorizonDB
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _logFilesRestClient.CreateGetDownloadUrlsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _logFilesRestClient.CreateGetDownloadUriRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<LogFileDownloadUri> response = Response.FromValue(LogFileDownloadUri.FromResponse(result), result);
                 if (response.Value == null)
@@ -258,9 +258,9 @@ namespace Azure.ResourceManager.HorizonDB
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<LogFileDownloadUri> GetDownloadUrls(CancellationToken cancellationToken = default)
+        public virtual Response<LogFileDownloadUri> GetDownloadUri(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _logFilesClientDiagnostics.CreateScope("HorizonDBLogFileResource.GetDownloadUrls");
+            using DiagnosticScope scope = _logFilesClientDiagnostics.CreateScope("HorizonDBLogFileResource.GetDownloadUri");
             scope.Start();
             try
             {
@@ -268,7 +268,7 @@ namespace Azure.ResourceManager.HorizonDB
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _logFilesRestClient.CreateGetDownloadUrlsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _logFilesRestClient.CreateGetDownloadUriRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<LogFileDownloadUri> response = Response.FromValue(LogFileDownloadUri.FromResponse(result), result);
                 if (response.Value == null)

@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EncryptionScopeData, EncryptionScopeResource>(new EncryptionScopeDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EncryptionScopeData, EncryptionScopeResource>(new EncryptionScopes.GetAllAsyncCollectionResultOfT(
                 _encryptionScopesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EncryptionScopeData, EncryptionScopeResource>(new EncryptionScopeDataCollectionResultOfT(
+            return new PageableWrapper<EncryptionScopeData, EncryptionScopeResource>(new EncryptionScopes.GetAllCollectionResultOfT(
                 _encryptionScopesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

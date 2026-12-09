@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
         /// <param name="provisioningState"> The provisioning state of the cluster. </param>
         /// <param name="designatedPoolResourceId"> The Azure resource ID of the pool designated to host the cluster's read-write node. The pool is a child resource of this cluster. When a pool is created while the cluster currently has no pools, the service automatically sets this property to the new pool's resource ID, including when all pools that existed earlier in the cluster's lifetime were deleted. This property is absent when no pool is designated, such as after clearReadWritePool succeeds. </param>
         /// <returns> A new <see cref="Models.HorizonDBClusterProperties"/> instance for mocking. </returns>
-        public static HorizonDBClusterProperties HorizonDBClusterProperties(PostgreSqlVersion? postgreSqlVersion = default, HorizonDBClusterCreateMode? creationMode = default, DateTimeOffset? pointInTimeOn = default, ResourceIdentifier creationSourceClusterResourceId = default, string creationSourceClusterLocation = default, HorizonDBPublicNetworkAccessState? networkPublicAccess = default, HorizonDBClusterBackupProperties backup = default, HorizonDBClusterDataEncryption dataEncryption = default, AiModelManagementStatus? aiModelManagement = default, HorizonDBClusterState state = default, HorizonDBProvisioningState provisioningState = default, ResourceIdentifier designatedPoolResourceId = default)
+        public static HorizonDBClusterProperties HorizonDBClusterProperties(PostgreSqlVersion? postgreSqlVersion = default, HorizonDBClusterCreateMode? creationMode = default, DateTimeOffset? pointInTimeOn = default, ResourceIdentifier creationSourceClusterResourceId = default, AzureLocation? creationSourceClusterLocation = default, HorizonDBPublicNetworkAccessState? networkPublicAccess = default, HorizonDBClusterBackupProperties backup = default, HorizonDBClusterDataEncryption dataEncryption = default, AiModelManagementStatus? aiModelManagement = default, HorizonDBClusterState state = default, HorizonDBProvisioningState provisioningState = default, ResourceIdentifier designatedPoolResourceId = default)
         {
             return new HorizonDBClusterProperties(
                 postgreSqlVersion,
@@ -355,23 +355,6 @@ namespace Azure.ResourceManager.HorizonDB.Models
         public static HorizonDBPoolPatch HorizonDBPoolPatch(HorizonDBPoolPatchProperties properties = default)
         {
             return new HorizonDBPoolPatch(properties, default);
-        }
-
-        /// <param name="computeModel"> The compute model properties to update. Omitted properties preserve their current values. To change the compute model type, supply the complete target compute model, including type, computeProcessor, computeGeneration, and all properties required by the target type. </param>
-        /// <param name="nodeCount"> The number of nodes to allocate and assign to the pool. Allowed values are 1 through 16. Omission preserves the current configured value. To deallocate runtime compute without changing the configured node count, stop the pool. </param>
-        /// <param name="highAvailabilityMode"> The high-availability mode. Omission preserves the current mode before the service validates it with the effective nodeCount. </param>
-        /// <param name="parameterGroup"> The corresponding default or a customer-created parameter group to associate with the existing pool. Customers can switch in either direction between these group types. Omission preserves the current association. </param>
-        /// <param name="maintenanceManagementType"> Specifies whether scheduled maintenance is managed by the system or by the user. When scheduledMaintenance is supplied, this property is required by the service. </param>
-        /// <returns> A new <see cref="Models.HorizonDBPoolPatchProperties"/> instance for mocking. </returns>
-        public static HorizonDBPoolPatchProperties HorizonDBPoolPatchProperties(HorizonDBPoolComputeModelPatch computeModel = default, int? nodeCount = default, PoolHighAvailabilityMode? highAvailabilityMode = default, PoolParameterGroupReferencePatch parameterGroup = default, HorizonDBScheduledMaintenanceManagementType? maintenanceManagementType = default)
-        {
-            return new HorizonDBPoolPatchProperties(
-                computeModel,
-                nodeCount,
-                highAvailabilityMode is null ? default : new PoolHighAvailabilityPatch(highAvailabilityMode, default),
-                parameterGroup,
-                maintenanceManagementType is null ? default : new ScheduledMaintenancePropertiesForPatchUpdate(maintenanceManagementType, default),
-                default);
         }
 
         /// <summary> The compute model properties of a HorizonDB pool that can be updated. The object is recursively mergeable: omitted properties preserve their current values. Properties that do not apply to the current or target compute model type are rejected. When type changes, the request must include the complete target compute model. Subtype-specific constraints are validated against the effective merged configuration; invalid requests are rejected without changing the resource. </summary>
@@ -661,7 +644,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
         /// <summary> The request body for creating or updating a PostgreSQL role that is a member of azure_pg_admin and mapped to a Microsoft Entra principal. </summary>
         /// <param name="properties"> The PostgreSQL role and Microsoft Entra principal mapping properties. </param>
         /// <returns> A new <see cref="Models.MicrosoftEntraAdministratorContent"/> instance for mocking. </returns>
-        public static MicrosoftEntraAdministratorContent MicrosoftEntraAdministratorContent(MicrosoftEntraAdministratorPropertiesForAdd properties = default)
+        public static MicrosoftEntraAdministratorContent MicrosoftEntraAdministratorContent(MicrosoftEntraAdministratorContentProperties properties = default)
         {
             return new MicrosoftEntraAdministratorContent(properties, default);
         }
@@ -670,10 +653,10 @@ namespace Azure.ResourceManager.HorizonDB.Models
         /// <param name="principalName"> The display name or user principal name of the Microsoft Entra principal to map to the PostgreSQL role. For users, this is typically the user principal name, such as admin@contoso.com. For groups, this is the group display name. For service principals, this is the application display name. </param>
         /// <param name="principalType"> The type of Microsoft Entra principal to map to the PostgreSQL role. </param>
         /// <param name="tenantId"> The identifier of the Microsoft Entra tenant containing the principal to map, represented as an RFC 4122 GUID. If omitted, this value defaults to the tenant of the subscription. </param>
-        /// <returns> A new <see cref="Models.MicrosoftEntraAdministratorPropertiesForAdd"/> instance for mocking. </returns>
-        public static MicrosoftEntraAdministratorPropertiesForAdd MicrosoftEntraAdministratorPropertiesForAdd(string principalName = default, HorizonDBPrincipalType principalType = default, Guid? tenantId = default)
+        /// <returns> A new <see cref="Models.MicrosoftEntraAdministratorContentProperties"/> instance for mocking. </returns>
+        public static MicrosoftEntraAdministratorContentProperties MicrosoftEntraAdministratorContentProperties(string principalName = default, HorizonDBPrincipalType principalType = default, Guid? tenantId = default)
         {
-            return new MicrosoftEntraAdministratorPropertiesForAdd(principalName, principalType, tenantId, default);
+            return new MicrosoftEntraAdministratorContentProperties(principalName, principalType, tenantId, default);
         }
 
         /// <summary> A service-created authentication configuration returned by the authentications collection. The resource name is passwordMethod or microsoftEntra. </summary>
@@ -774,13 +757,6 @@ namespace Azure.ResourceManager.HorizonDB.Models
         public static MicrosoftEntraAuthenticationProperties MicrosoftEntraAuthenticationProperties(HorizonDBAuthenticationState state = default, HorizonDBProvisioningState? provisioningState = default)
         {
             return new MicrosoftEntraAuthenticationProperties(state, provisioningState, default);
-        }
-
-        /// <param name="microsoftEntraAuthenticationPropertiesForPatchUpdateState"> The target Microsoft Entra authentication state. Omission preserves the current state. </param>
-        /// <returns> A new <see cref="Models.MicrosoftEntraAuthenticationPatch"/> instance for mocking. </returns>
-        public static MicrosoftEntraAuthenticationPatch MicrosoftEntraAuthenticationPatch(HorizonDBAuthenticationState? microsoftEntraAuthenticationPropertiesForPatchUpdateState = default)
-        {
-            return new MicrosoftEntraAuthenticationPatch(microsoftEntraAuthenticationPropertiesForPatchUpdateState is null ? default : new MicrosoftEntraAuthenticationPropertiesForPatchUpdate(microsoftEntraAuthenticationPropertiesForPatchUpdateState, default), default);
         }
 
         /// <summary> The singleton change data capture capability for a HorizonDB cluster. </summary>
@@ -939,13 +915,6 @@ namespace Azure.ResourceManager.HorizonDB.Models
             return new FabricDestinationDetails(ChangeDataCaptureDestinationType.Fabric, protocol, default, workspaceId);
         }
 
-        /// <param name="changeDataCaptureDestinationPropertiesForPatchUpdateDesiredState"> The requested destination state. </param>
-        /// <returns> A new <see cref="Models.ChangeDataCaptureDestinationPatch"/> instance for mocking. </returns>
-        public static ChangeDataCaptureDestinationPatch ChangeDataCaptureDestinationPatch(ChangeDataCaptureDesiredState? changeDataCaptureDestinationPropertiesForPatchUpdateDesiredState = default)
-        {
-            return new ChangeDataCaptureDestinationPatch(changeDataCaptureDestinationPropertiesForPatchUpdateDesiredState is null ? default : new ChangeDataCaptureDestinationPropertiesForPatchUpdate(changeDataCaptureDestinationPropertiesForPatchUpdateDesiredState, default), default);
-        }
-
         /// <summary> The request to activate an identity assignment for a change data capture destination. </summary>
         /// <param name="identityAssignmentResourceId"> The resource ID of an inactive, successfully validated identity assignment under the destination receiving the action. </param>
         /// <param name="shouldDrainExistingSessions"> Whether existing destination sessions should drain before the identity cutover. The default is false. </param>
@@ -1087,13 +1056,6 @@ namespace Azure.ResourceManager.HorizonDB.Models
         public static ChangeDataCaptureTopologyBindingStatus ChangeDataCaptureTopologyBindingStatus(ChangeDataCaptureTopologyBindingState state = default, long generation = default, ResourceIdentifier activeClusterResourceId = default, ResourceIdentifier replacementConfigurationResourceId = default)
         {
             return new ChangeDataCaptureTopologyBindingStatus(state, generation, activeClusterResourceId, replacementConfigurationResourceId, default);
-        }
-
-        /// <param name="changeDataCaptureConfigurationPropertiesForPatchUpdateDesiredState"> The requested configuration state. </param>
-        /// <returns> A new <see cref="Models.ChangeDataCaptureConfigurationPatch"/> instance for mocking. </returns>
-        public static ChangeDataCaptureConfigurationPatch ChangeDataCaptureConfigurationPatch(ChangeDataCaptureDesiredState? changeDataCaptureConfigurationPropertiesForPatchUpdateDesiredState = default)
-        {
-            return new ChangeDataCaptureConfigurationPatch(changeDataCaptureConfigurationPropertiesForPatchUpdateDesiredState is null ? default : new ChangeDataCaptureConfigurationPropertiesForPatchUpdate(changeDataCaptureConfigurationPropertiesForPatchUpdateDesiredState, default), default);
         }
 
         /// <summary> Represents a service-generated, service-managed HorizonDB endpoint. The Cluster-scoped Endpoint is created and deleted with its parent Cluster. A Pool-scoped Endpoint is created and deleted with the Pool identified by associatedResourceId. Endpoints cannot be created or deleted independently from their lifecycle owner. </summary>

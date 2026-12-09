@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
         /// <param name="provisioningState"> The provisioning state of the cluster. </param>
         /// <param name="readWritePool"> The pool currently designated to host the cluster's read-write node. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HorizonDBClusterProperties(PostgreSqlVersion? postgreSqlVersion, HorizonDBClusterCreateMode? creationMode, DateTimeOffset? pointInTimeOn, ResourceIdentifier creationSourceClusterResourceId, string creationSourceClusterLocation, Network network, HorizonDBClusterBackupProperties backup, HorizonDBClusterDataEncryption dataEncryption, AiModelManagementStatus? aiModelManagement, HorizonDBClusterState state, HorizonDBProvisioningState provisioningState, ReadWritePoolProperties readWritePool, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HorizonDBClusterProperties(PostgreSqlVersion? postgreSqlVersion, HorizonDBClusterCreateMode? creationMode, DateTimeOffset? pointInTimeOn, ResourceIdentifier creationSourceClusterResourceId, AzureLocation? creationSourceClusterLocation, Network network, HorizonDBClusterBackupProperties backup, HorizonDBClusterDataEncryption dataEncryption, AiModelManagementStatus? aiModelManagement, HorizonDBClusterState state, HorizonDBProvisioningState provisioningState, ReadWritePoolProperties readWritePool, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PostgreSqlVersion = postgreSqlVersion;
             CreationMode = creationMode;
@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
         public ResourceIdentifier CreationSourceClusterResourceId { get; set; }
 
         /// <summary> The Azure location of the source HorizonDB cluster used for point-in-time restore. This property is optional when the source and target cluster locations are the same. It is required when the source cluster location differs from the target cluster location and must identify the source cluster's location. This property must be absent for creation modes other than PointInTimeRestore or when creationMode is omitted. This immutable creation-provenance value does not change after creation. </summary>
-        public string CreationSourceClusterLocation { get; set; }
+        public AzureLocation? CreationSourceClusterLocation { get; set; }
 
         /// <summary> The network configuration for the cluster. When this object is omitted, the service defaults it to publicAccess Disabled. </summary>
         internal Network Network { get; set; }
@@ -103,15 +103,6 @@ namespace Azure.ResourceManager.HorizonDB.Models
                     Network = new Network();
                 }
                 Network.PublicAccess = value;
-            }
-        }
-
-        /// <summary> The Azure resource ID of the pool designated to host the cluster's read-write node. The pool is a child resource of this cluster. When a pool is created while the cluster currently has no pools, the service automatically sets this property to the new pool's resource ID, including when all pools that existed earlier in the cluster's lifetime were deleted. This property is absent when no pool is designated, such as after clearReadWritePool succeeds. </summary>
-        public ResourceIdentifier DesignatedPoolResourceId
-        {
-            get
-            {
-                return ReadWritePool.DesignatedPoolResourceId;
             }
         }
     }

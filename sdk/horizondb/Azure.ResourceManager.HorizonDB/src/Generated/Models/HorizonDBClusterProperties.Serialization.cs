@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
             if (Optional.IsDefined(CreationSourceClusterLocation))
             {
                 writer.WritePropertyName("creationSourceClusterLocation"u8);
-                writer.WriteStringValue(CreationSourceClusterLocation);
+                writer.WriteStringValue(CreationSourceClusterLocation.Value);
             }
             if (Optional.IsDefined(Network))
             {
@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
             HorizonDBClusterCreateMode? creationMode = default;
             DateTimeOffset? pointInTimeOn = default;
             ResourceIdentifier creationSourceClusterResourceId = default;
-            string creationSourceClusterLocation = default;
+            AzureLocation? creationSourceClusterLocation = default;
             Network network = default;
             HorizonDBClusterBackupProperties backup = default;
             HorizonDBClusterDataEncryption dataEncryption = default;
@@ -230,7 +230,11 @@ namespace Azure.ResourceManager.HorizonDB.Models
                 }
                 if (prop.NameEquals("creationSourceClusterLocation"u8))
                 {
-                    creationSourceClusterLocation = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    creationSourceClusterLocation = new AzureLocation(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("network"u8))

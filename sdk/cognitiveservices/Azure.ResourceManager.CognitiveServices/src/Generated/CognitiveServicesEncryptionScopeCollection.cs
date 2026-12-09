@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CognitiveServicesEncryptionScopeData, CognitiveServicesEncryptionScopeResource>(new CognitiveServicesEncryptionScopeDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CognitiveServicesEncryptionScopeData, CognitiveServicesEncryptionScopeResource>(new EncryptionScopes.GetAllAsyncCollectionResultOfT(
                 _encryptionScopesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CognitiveServicesEncryptionScopeData, CognitiveServicesEncryptionScopeResource>(new CognitiveServicesEncryptionScopeDataCollectionResultOfT(
+            return new PageableWrapper<CognitiveServicesEncryptionScopeData, CognitiveServicesEncryptionScopeResource>(new EncryptionScopes.GetAllCollectionResultOfT(
                 _encryptionScopesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.HorizonDB
             return message;
         }
 
-        internal HttpMessage CreateActivateIdentityRequest(Guid subscriptionId, string resourceGroupName, string clusterName, string destinationName, string ifMatch, RequestContent content, RequestContext context)
+        internal HttpMessage CreateActivateIdentityRequest(Guid subscriptionId, string resourceGroupName, string clusterName, string destinationName, ETag ifMatch, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.HorizonDB
             request.Uri = uri;
             request.Method = RequestMethod.Post;
             _userAgent.Apply(message);
-            request.Headers.SetValue("If-Match", ifMatch);
+            request.Headers.SetValue("If-Match", TypeFormatters.ConvertToString(ifMatch));
             request.Headers.SetValue("Content-Type", "application/json");
             request.Headers.SetValue("Accept", "application/json");
             request.Content = content;
