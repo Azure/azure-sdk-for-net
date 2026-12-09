@@ -6,6 +6,7 @@
 
 - Upgraded api-version from `2026-07-15` to `2026-09-01`.
 - Added `VmApplicationResource`, `VmApplicationCollection`, and `VmApplicationData` to manage VM applications on hybrid machines, accessible via `HybridComputeMachineResource.GetVmApplications()`.
+- Added `ShouldTreatFailureAsDeploymentFailure` to `VmApplicationProperties` and `VmApplicationUpdateProperties` to control whether an application operation failure causes the deployment to fail.
 - Added `ClientPublicKey` property to `HybridComputeMachinePatch`.
 - Added `TpmTransition` value to `HybridComputeIdentityKeyStore`.
 

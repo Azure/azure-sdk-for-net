@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.HybridCompute.Tests
             Assert.That(response.Value.Id.ToString(), Is.EqualTo(ApplicationId));
             Assert.That(response.Value.Data.Properties.InstanceView.Version, Is.EqualTo("1.0.0"));
             Assert.That(response.Value.Data.Properties.InstanceView.ActionsPerformed[0].Operation, Is.EqualTo("Install"));
-            Assert.That(response.Value.Data.Properties.TreatFailureAsDeploymentFailure, Is.False);
+            Assert.That(response.Value.Data.Properties.ShouldTreatFailureAsDeploymentFailure, Is.False);
             Assert.That(transport.SingleRequest.Method, Is.EqualTo(RequestMethod.Get));
             Assert.That(transport.SingleRequest.Uri.ToUri().AbsolutePath, Is.EqualTo(ApplicationId + "/instanceView"));
             Assert.That(transport.SingleRequest.Uri.ToUri().Query, Is.EqualTo("?api-version=2026-09-01"));
@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.HybridCompute.Tests
 
             var patch = new VmApplicationPatch
             {
-                Properties = new VmApplicationUpdateProperties { Order = 2, TreatFailureAsDeploymentFailure = false }
+                Properties = new VmApplicationUpdateProperties { Order = 2, ShouldTreatFailureAsDeploymentFailure = false }
             };
             patch.Tags.Add("key", "value");
             using JsonDocument patchJson = JsonDocument.Parse(ModelReaderWriter.Write(patch, new ModelReaderWriterOptions("W")));

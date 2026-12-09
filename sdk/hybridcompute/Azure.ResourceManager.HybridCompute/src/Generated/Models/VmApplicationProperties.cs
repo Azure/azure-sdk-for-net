@@ -29,18 +29,18 @@ namespace Azure.ResourceManager.HybridCompute.Models
         /// <param name="sharedGalleryApplicationId"> The identifier of a direct shared gallery application version. Use `/sharedGalleries/{sharedGalleryUniqueName}/applications/{applicationName}/versions/{versionName}`, where the version name can be `latest` or a specific version. This property is mutually exclusive with packageReferenceId and communityGalleryApplicationId. </param>
         /// <param name="communityGalleryApplicationId"> The identifier of a community gallery application version. Use `/communityGalleries/{communityGalleryPublicName}/applications/{applicationName}/versions/{versionName}`, where the version name can be `latest` or a specific version. This property is mutually exclusive with packageReferenceId and sharedGalleryApplicationId. </param>
         /// <param name="configurationReference"> The URI of configuration data that replaces the package's default configuration. </param>
-        /// <param name="treatFailureAsDeploymentFailure"> Indicates whether an application operation failure causes the deployment to fail. </param>
+        /// <param name="shouldTreatFailureAsDeploymentFailure"> Indicates whether an application operation failure causes the deployment to fail. </param>
         /// <param name="provisioningState"> The provisioning state of the VM application. </param>
         /// <param name="instanceView"> The instance view of the VM application. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VmApplicationProperties(int? order, ResourceIdentifier packageReferenceId, string sharedGalleryApplicationId, string communityGalleryApplicationId, Uri configurationReference, bool? treatFailureAsDeploymentFailure, HybridComputeProvisioningState? provisioningState, VmApplicationInstanceView instanceView, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VmApplicationProperties(int? order, ResourceIdentifier packageReferenceId, string sharedGalleryApplicationId, string communityGalleryApplicationId, Uri configurationReference, bool? shouldTreatFailureAsDeploymentFailure, HybridComputeProvisioningState? provisioningState, VmApplicationInstanceView instanceView, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Order = order;
             PackageReferenceId = packageReferenceId;
             SharedGalleryApplicationId = sharedGalleryApplicationId;
             CommunityGalleryApplicationId = communityGalleryApplicationId;
             ConfigurationReference = configurationReference;
-            TreatFailureAsDeploymentFailure = treatFailureAsDeploymentFailure;
+            ShouldTreatFailureAsDeploymentFailure = shouldTreatFailureAsDeploymentFailure;
             ProvisioningState = provisioningState;
             InstanceView = instanceView;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
 
         /// <summary> Indicates whether an application operation failure causes the deployment to fail. </summary>
         [WirePath("treatFailureAsDeploymentFailure")]
-        public bool? TreatFailureAsDeploymentFailure { get; set; }
+        public bool? ShouldTreatFailureAsDeploymentFailure { get; set; }
 
         /// <summary> The provisioning state of the VM application. </summary>
         [WirePath("provisioningState")]

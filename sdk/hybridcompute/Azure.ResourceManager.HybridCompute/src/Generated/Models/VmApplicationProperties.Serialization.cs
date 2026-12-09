@@ -100,10 +100,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
                 writer.WritePropertyName("configurationReference"u8);
                 writer.WriteStringValue(ConfigurationReference.AbsoluteUri);
             }
-            if (Optional.IsDefined(TreatFailureAsDeploymentFailure))
+            if (Optional.IsDefined(ShouldTreatFailureAsDeploymentFailure))
             {
                 writer.WritePropertyName("treatFailureAsDeploymentFailure"u8);
-                writer.WriteBooleanValue(TreatFailureAsDeploymentFailure.Value);
+                writer.WriteBooleanValue(ShouldTreatFailureAsDeploymentFailure.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
             string sharedGalleryApplicationId = default;
             string communityGalleryApplicationId = default;
             Uri configurationReference = default;
-            bool? treatFailureAsDeploymentFailure = default;
+            bool? shouldTreatFailureAsDeploymentFailure = default;
             HybridComputeProvisioningState? provisioningState = default;
             VmApplicationInstanceView instanceView = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
                     {
                         continue;
                     }
-                    treatFailureAsDeploymentFailure = prop.Value.GetBoolean();
+                    shouldTreatFailureAsDeploymentFailure = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -243,7 +243,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
                 sharedGalleryApplicationId,
                 communityGalleryApplicationId,
                 configurationReference,
-                treatFailureAsDeploymentFailure,
+                shouldTreatFailureAsDeploymentFailure,
                 provisioningState,
                 instanceView,
                 additionalBinaryDataProperties);

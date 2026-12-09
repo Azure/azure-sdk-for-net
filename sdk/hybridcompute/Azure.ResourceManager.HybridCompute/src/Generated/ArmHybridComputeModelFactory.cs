@@ -1088,11 +1088,11 @@ namespace Azure.ResourceManager.HybridCompute.Models
         /// <param name="sharedGalleryApplicationId"> The identifier of a direct shared gallery application version. Use `/sharedGalleries/{sharedGalleryUniqueName}/applications/{applicationName}/versions/{versionName}`, where the version name can be `latest` or a specific version. This property is mutually exclusive with packageReferenceId and communityGalleryApplicationId. </param>
         /// <param name="communityGalleryApplicationId"> The identifier of a community gallery application version. Use `/communityGalleries/{communityGalleryPublicName}/applications/{applicationName}/versions/{versionName}`, where the version name can be `latest` or a specific version. This property is mutually exclusive with packageReferenceId and sharedGalleryApplicationId. </param>
         /// <param name="configurationReference"> The URI of configuration data that replaces the package's default configuration. </param>
-        /// <param name="treatFailureAsDeploymentFailure"> Indicates whether an application operation failure causes the deployment to fail. </param>
+        /// <param name="shouldTreatFailureAsDeploymentFailure"> Indicates whether an application operation failure causes the deployment to fail. </param>
         /// <param name="provisioningState"> The provisioning state of the VM application. </param>
         /// <param name="instanceView"> The instance view of the VM application. </param>
         /// <returns> A new <see cref="Models.VmApplicationProperties"/> instance for mocking. </returns>
-        public static VmApplicationProperties VmApplicationProperties(int? order = default, ResourceIdentifier packageReferenceId = default, string sharedGalleryApplicationId = default, string communityGalleryApplicationId = default, Uri configurationReference = default, bool? treatFailureAsDeploymentFailure = default, HybridComputeProvisioningState? provisioningState = default, VmApplicationInstanceView instanceView = default)
+        public static VmApplicationProperties VmApplicationProperties(int? order = default, ResourceIdentifier packageReferenceId = default, string sharedGalleryApplicationId = default, string communityGalleryApplicationId = default, Uri configurationReference = default, bool? shouldTreatFailureAsDeploymentFailure = default, HybridComputeProvisioningState? provisioningState = default, VmApplicationInstanceView instanceView = default)
         {
             return new VmApplicationProperties(
                 order,
@@ -1100,7 +1100,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
                 sharedGalleryApplicationId,
                 communityGalleryApplicationId,
                 configurationReference,
-                treatFailureAsDeploymentFailure,
+                shouldTreatFailureAsDeploymentFailure,
                 provisioningState,
                 instanceView,
                 default);
@@ -1145,9 +1145,9 @@ namespace Azure.ResourceManager.HybridCompute.Models
         /// <param name="sharedGalleryApplicationId"> The identifier of a direct shared gallery application version. Use `/sharedGalleries/{sharedGalleryUniqueName}/applications/{applicationName}/versions/{versionName}`, where the version name can be `latest` or a specific version. This property is mutually exclusive with packageReferenceId and communityGalleryApplicationId. </param>
         /// <param name="communityGalleryApplicationId"> The identifier of a community gallery application version. Use `/communityGalleries/{communityGalleryPublicName}/applications/{applicationName}/versions/{versionName}`, where the version name can be `latest` or a specific version. This property is mutually exclusive with packageReferenceId and sharedGalleryApplicationId. </param>
         /// <param name="configurationReference"> The URI of configuration data that replaces the package's default configuration. </param>
-        /// <param name="treatFailureAsDeploymentFailure"> Indicates whether an application operation failure causes the deployment to fail. </param>
+        /// <param name="shouldTreatFailureAsDeploymentFailure"> Indicates whether an application operation failure causes the deployment to fail. </param>
         /// <returns> A new <see cref="Models.VmApplicationUpdateProperties"/> instance for mocking. </returns>
-        public static VmApplicationUpdateProperties VmApplicationUpdateProperties(int? order = default, ResourceIdentifier packageReferenceId = default, string sharedGalleryApplicationId = default, string communityGalleryApplicationId = default, Uri configurationReference = default, bool? treatFailureAsDeploymentFailure = default)
+        public static VmApplicationUpdateProperties VmApplicationUpdateProperties(int? order = default, ResourceIdentifier packageReferenceId = default, string sharedGalleryApplicationId = default, string communityGalleryApplicationId = default, Uri configurationReference = default, bool? shouldTreatFailureAsDeploymentFailure = default)
         {
             return new VmApplicationUpdateProperties(
                 order,
@@ -1155,7 +1155,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
                 sharedGalleryApplicationId,
                 communityGalleryApplicationId,
                 configurationReference,
-                treatFailureAsDeploymentFailure,
+                shouldTreatFailureAsDeploymentFailure,
                 default);
         }
 

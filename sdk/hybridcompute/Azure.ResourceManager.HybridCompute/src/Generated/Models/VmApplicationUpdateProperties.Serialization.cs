@@ -100,10 +100,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
                 writer.WritePropertyName("configurationReference"u8);
                 writer.WriteStringValue(ConfigurationReference.AbsoluteUri);
             }
-            if (Optional.IsDefined(TreatFailureAsDeploymentFailure))
+            if (Optional.IsDefined(ShouldTreatFailureAsDeploymentFailure))
             {
                 writer.WritePropertyName("treatFailureAsDeploymentFailure"u8);
-                writer.WriteBooleanValue(TreatFailureAsDeploymentFailure.Value);
+                writer.WriteBooleanValue(ShouldTreatFailureAsDeploymentFailure.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
             string sharedGalleryApplicationId = default;
             string communityGalleryApplicationId = default;
             Uri configurationReference = default;
-            bool? treatFailureAsDeploymentFailure = default;
+            bool? shouldTreatFailureAsDeploymentFailure = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
                     {
                         continue;
                     }
-                    treatFailureAsDeploymentFailure = prop.Value.GetBoolean();
+                    shouldTreatFailureAsDeploymentFailure = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
                 sharedGalleryApplicationId,
                 communityGalleryApplicationId,
                 configurationReference,
-                treatFailureAsDeploymentFailure,
+                shouldTreatFailureAsDeploymentFailure,
                 additionalBinaryDataProperties);
         }
     }
