@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
             {
                 CancellationToken = cancellationToken
             };
-            return new DeviceProvisioningServicesSharedAccessKeyAsyncCollectionResultOfT(
+            return new ProvisioningServiceDescriptions.GetKeysAsyncCollectionResultOfT(
                 _provisioningServiceDescriptionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
             {
                 CancellationToken = cancellationToken
             };
-            return new DeviceProvisioningServicesSharedAccessKeyCollectionResultOfT(
+            return new ProvisioningServiceDescriptions.GetKeysCollectionResultOfT(
                 _provisioningServiceDescriptionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -616,7 +616,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
             {
                 CancellationToken = cancellationToken
             };
-            return new DeviceProvisioningServicesSkuDefinitionAsyncCollectionResultOfT(
+            return new ProvisioningServiceDescriptions.GetValidSkusAsyncCollectionResultOfT(
                 _provisioningServiceDescriptionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -654,7 +654,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
             {
                 CancellationToken = cancellationToken
             };
-            return new DeviceProvisioningServicesSkuDefinitionCollectionResultOfT(
+            return new ProvisioningServiceDescriptions.GetValidSkusCollectionResultOfT(
                 _provisioningServiceDescriptionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

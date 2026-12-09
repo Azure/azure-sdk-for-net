@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.Chaos
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ChaosActionVersionData, ChaosActionVersionResource>(new ChaosActionVersionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ChaosActionVersionData, ChaosActionVersionResource>(new ActionVersions.GetAllAsyncCollectionResultOfT(
                 _actionVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.Chaos
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ChaosActionVersionData, ChaosActionVersionResource>(new ChaosActionVersionDataCollectionResultOfT(
+            return new PageableWrapper<ChaosActionVersionData, ChaosActionVersionResource>(new ActionVersions.GetAllCollectionResultOfT(
                 _actionVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,

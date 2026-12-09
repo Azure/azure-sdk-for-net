@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SphereImageData, SphereImageResource>(new ImagesGetByCatalogAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SphereImageData, SphereImageResource>(new Images.GetByCatalogAsyncCollectionResultOfT(
                 _imagesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SphereImageData, SphereImageResource>(new ImagesGetByCatalogCollectionResultOfT(
+            return new PageableWrapper<SphereImageData, SphereImageResource>(new Images.GetByCatalogCollectionResultOfT(
                 _imagesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.Maintenance
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MaintenanceConfigurationAssignmentData, MaintenanceGroupConfigurationAssignmentResource>(new ConfigurationAssignmentsGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MaintenanceConfigurationAssignmentData, MaintenanceGroupConfigurationAssignmentResource>(new ConfigurationAssignments.GetAllAsyncCollectionResultOfT(
                 _configurationAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.Maintenance
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MaintenanceConfigurationAssignmentData, MaintenanceGroupConfigurationAssignmentResource>(new ConfigurationAssignmentsGetAllCollectionResultOfT(
+            return new PageableWrapper<MaintenanceConfigurationAssignmentData, MaintenanceGroupConfigurationAssignmentResource>(new ConfigurationAssignments.GetAllCollectionResultOfT(
                 _configurationAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

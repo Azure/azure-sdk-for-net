@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DiagnosticContractData, ServiceWorkspaceDiagnosticResource>(new DiagnosticContractDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<DiagnosticContractData, ServiceWorkspaceDiagnosticResource>(new WorkspaceDiagnostic.GetByWorkspaceAsyncCollectionResultOfT(
                 _workspaceDiagnosticRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DiagnosticContractData, ServiceWorkspaceDiagnosticResource>(new DiagnosticContractData1CollectionResultOfT(
+            return new PageableWrapper<DiagnosticContractData, ServiceWorkspaceDiagnosticResource>(new WorkspaceDiagnostic.GetByWorkspaceCollectionResultOfT(
                 _workspaceDiagnosticRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

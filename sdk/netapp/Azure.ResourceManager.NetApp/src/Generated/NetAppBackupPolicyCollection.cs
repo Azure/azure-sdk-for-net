@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppBackupPolicyData, NetAppBackupPolicyResource>(new NetAppBackupPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetAppBackupPolicyData, NetAppBackupPolicyResource>(new BackupPolicies.GetAllAsyncCollectionResultOfT(
                 _backupPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppBackupPolicyData, NetAppBackupPolicyResource>(new NetAppBackupPolicyDataCollectionResultOfT(
+            return new PageableWrapper<NetAppBackupPolicyData, NetAppBackupPolicyResource>(new BackupPolicies.GetAllCollectionResultOfT(
                 _backupPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

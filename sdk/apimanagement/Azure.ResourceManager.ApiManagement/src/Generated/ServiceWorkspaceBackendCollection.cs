@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiManagementBackendData, ServiceWorkspaceBackendResource>(new ApiManagementBackendDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementBackendData, ServiceWorkspaceBackendResource>(new WorkspaceBackend.GetByWorkspaceAsyncCollectionResultOfT(
                 _workspaceBackendRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiManagementBackendData, ServiceWorkspaceBackendResource>(new ApiManagementBackendDataCollectionResultOfT(
+            return new PageableWrapper<ApiManagementBackendData, ServiceWorkspaceBackendResource>(new WorkspaceBackend.GetByWorkspaceCollectionResultOfT(
                 _workspaceBackendRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

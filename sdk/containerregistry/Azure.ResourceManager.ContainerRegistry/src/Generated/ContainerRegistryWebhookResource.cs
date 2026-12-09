@@ -532,7 +532,7 @@ namespace Azure.ResourceManager.ContainerRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerRegistryWebhookEventAsyncCollectionResultOfT(
+            return new Webhooks.GetEventsAsyncCollectionResultOfT(
                 _webhooksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -571,7 +571,7 @@ namespace Azure.ResourceManager.ContainerRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerRegistryWebhookEventCollectionResultOfT(
+            return new Webhooks.GetEventsCollectionResultOfT(
                 _webhooksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

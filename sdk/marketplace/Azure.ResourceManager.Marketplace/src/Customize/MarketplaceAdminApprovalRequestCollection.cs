@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MarketplaceAdminRequestApprovalData, MarketplaceAdminApprovalRequestResource>(new MarketplaceAdminRequestApprovalDataAsyncCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceAdminApprovalRequestCollection.GetAll"), data => new MarketplaceAdminApprovalRequestResource(Client, new MarketplaceAdminApprovalRequestData(data.Id, data.Name, data.ResourceType, data.SystemData, default, data.Properties)));
+            return new AsyncPageableWrapper<MarketplaceAdminRequestApprovalData, MarketplaceAdminApprovalRequestResource>(new PrivateStore.AdminRequestApprovalsListAsyncCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceAdminApprovalRequestCollection.GetAll"), data => new MarketplaceAdminApprovalRequestResource(Client, new MarketplaceAdminApprovalRequestData(data.Id, data.Name, data.ResourceType, data.SystemData, default, data.Properties)));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MarketplaceAdminRequestApprovalData, MarketplaceAdminApprovalRequestResource>(new MarketplaceAdminRequestApprovalDataCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceAdminApprovalRequestCollection.GetAll"), data => new MarketplaceAdminApprovalRequestResource(Client, new MarketplaceAdminApprovalRequestData(data.Id, data.Name, data.ResourceType, data.SystemData, default, data.Properties)));
+            return new PageableWrapper<MarketplaceAdminRequestApprovalData, MarketplaceAdminApprovalRequestResource>(new PrivateStore.AdminRequestApprovalsListCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceAdminApprovalRequestCollection.GetAll"), data => new MarketplaceAdminApprovalRequestResource(Client, new MarketplaceAdminApprovalRequestData(data.Id, data.Name, data.ResourceType, data.SystemData, default, data.Properties)));
         }
 
         /// <summary>

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WorkloadNetworkPublicIPData, WorkloadNetworkPublicIPResource>(new WorkloadNetworkPublicIPDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WorkloadNetworkPublicIPData, WorkloadNetworkPublicIPResource>(new WorkloadNetworks.GetPublicIPsAsyncCollectionResultOfT(
                 _workloadNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkloadNetworkPublicIPData, WorkloadNetworkPublicIPResource>(new WorkloadNetworkPublicIPDataCollectionResultOfT(
+            return new PageableWrapper<WorkloadNetworkPublicIPData, WorkloadNetworkPublicIPResource>(new WorkloadNetworks.GetPublicIPsCollectionResultOfT(
                 _workloadNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

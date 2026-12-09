@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<InterconnectGroupSubgroupData, InterconnectGroupSubgroupResource>(new InterconnectGroupSubgroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<InterconnectGroupSubgroupData, InterconnectGroupSubgroupResource>(new Subgroups.GetAllAsyncCollectionResultOfT(
                 _subgroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<InterconnectGroupSubgroupData, InterconnectGroupSubgroupResource>(new InterconnectGroupSubgroupDataCollectionResultOfT(
+            return new PageableWrapper<InterconnectGroupSubgroupData, InterconnectGroupSubgroupResource>(new Subgroups.GetAllCollectionResultOfT(
                 _subgroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
