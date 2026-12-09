@@ -302,7 +302,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PrivateLinkServiceData, PrivateLinkServiceResource>(new PrivateLinkServiceDataAsyncCollectionResultOfT(_privateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PrivateLinkServiceCollection.GetAll"), data => new PrivateLinkServiceResource(Client, data));
+            return new AsyncPageableWrapper<PrivateLinkServiceData, PrivateLinkServiceResource>(new PrivateLinkServices.GetAllAsyncCollectionResultOfT(_privateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PrivateLinkServiceCollection.GetAll"), data => new PrivateLinkServiceResource(Client, data));
         }
 
         /// <summary>
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PrivateLinkServiceData, PrivateLinkServiceResource>(new PrivateLinkServiceDataCollectionResultOfT(_privateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PrivateLinkServiceCollection.GetAll"), data => new PrivateLinkServiceResource(Client, data));
+            return new PageableWrapper<PrivateLinkServiceData, PrivateLinkServiceResource>(new PrivateLinkServices.GetAllCollectionResultOfT(_privateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PrivateLinkServiceCollection.GetAll"), data => new PrivateLinkServiceResource(Client, data));
         }
 
         /// <summary>

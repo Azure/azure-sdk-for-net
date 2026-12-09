@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BlobContainerData, BlobContainerResource>(new BlobContainerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BlobContainerData, BlobContainerResource>(new BlobServices.GetAllAsyncCollectionResultOfT2(
                 _blobServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BlobContainerData, BlobContainerResource>(new BlobContainerDataCollectionResultOfT(
+            return new PageableWrapper<BlobContainerData, BlobContainerResource>(new BlobServices.GetAllCollectionResultOfT2(
                 _blobServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

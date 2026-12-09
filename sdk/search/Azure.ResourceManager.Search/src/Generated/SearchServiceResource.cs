@@ -658,7 +658,7 @@ namespace Azure.ResourceManager.Search
             {
                 CancellationToken = cancellationToken
             };
-            return new SearchServiceQueryKeyAsyncCollectionResultOfT(
+            return new QueryKeys.GetQueryKeysBySearchServiceAsyncCollectionResultOfT(
                 _queryKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -698,7 +698,7 @@ namespace Azure.ResourceManager.Search
             {
                 CancellationToken = cancellationToken
             };
-            return new SearchServiceQueryKeyCollectionResultOfT(
+            return new QueryKeys.GetQueryKeysBySearchServiceCollectionResultOfT(
                 _queryKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -738,7 +738,7 @@ namespace Azure.ResourceManager.Search
             {
                 CancellationToken = cancellationToken
             };
-            return new SearchPrivateLinkResourceAsyncCollectionResultOfT(
+            return new PrivateLinkResources.GetSupportedPrivateLinkResourcesAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -778,7 +778,7 @@ namespace Azure.ResourceManager.Search
             {
                 CancellationToken = cancellationToken
             };
-            return new SearchPrivateLinkResourceCollectionResultOfT(
+            return new PrivateLinkResources.GetSupportedPrivateLinkResourcesCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

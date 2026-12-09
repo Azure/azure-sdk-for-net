@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SiteExtensionInfoData, WebSiteSlotExtensionResource>(new SiteExtensionInfoDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SiteExtensionInfoData, WebSiteSlotExtensionResource>(new SiteExtensionInfoOperationGroup.GetSiteExtensionsSlotAsyncCollectionResultOfT(
                 _siteExtensionInfoOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SiteExtensionInfoData, WebSiteSlotExtensionResource>(new SiteExtensionInfoDataCollectionResultOfT(
+            return new PageableWrapper<SiteExtensionInfoData, WebSiteSlotExtensionResource>(new SiteExtensionInfoOperationGroup.GetSiteExtensionsSlotCollectionResultOfT(
                 _siteExtensionInfoOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.Batch
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BatchPrivateLinkResourceData, BatchPrivateLinkResource>(new BatchPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BatchPrivateLinkResourceData, BatchPrivateLinkResource>(new PrivateLinkResource.GetByBatchAccountAsyncCollectionResultOfT(
                 _privateLinkResourceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.Batch
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BatchPrivateLinkResourceData, BatchPrivateLinkResource>(new BatchPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<BatchPrivateLinkResourceData, BatchPrivateLinkResource>(new PrivateLinkResource.GetByBatchAccountCollectionResultOfT(
                 _privateLinkResourceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

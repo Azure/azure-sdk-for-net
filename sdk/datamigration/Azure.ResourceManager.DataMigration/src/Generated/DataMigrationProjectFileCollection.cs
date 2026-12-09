@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.DataMigration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataMigrationProjectFileData, DataMigrationProjectFileResource>(new DataMigrationProjectFileDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DataMigrationProjectFileData, DataMigrationProjectFileResource>(new Files.GetAllAsyncCollectionResultOfT(
                 _filesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.DataMigration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataMigrationProjectFileData, DataMigrationProjectFileResource>(new DataMigrationProjectFileDataCollectionResultOfT(
+            return new PageableWrapper<DataMigrationProjectFileData, DataMigrationProjectFileResource>(new Files.GetAllCollectionResultOfT(
                 _filesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

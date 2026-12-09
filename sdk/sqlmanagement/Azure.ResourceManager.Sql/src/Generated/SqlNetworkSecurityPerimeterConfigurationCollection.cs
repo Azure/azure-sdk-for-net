@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlNetworkSecurityPerimeterConfigurationData, SqlNetworkSecurityPerimeterConfigurationResource>(new SqlNetworkSecurityPerimeterConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlNetworkSecurityPerimeterConfigurationData, SqlNetworkSecurityPerimeterConfigurationResource>(new NetworkSecurityPerimeterConfigurations.GetByServerAsyncCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlNetworkSecurityPerimeterConfigurationData, SqlNetworkSecurityPerimeterConfigurationResource>(new SqlNetworkSecurityPerimeterConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<SqlNetworkSecurityPerimeterConfigurationData, SqlNetworkSecurityPerimeterConfigurationResource>(new NetworkSecurityPerimeterConfigurations.GetByServerCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OutboundRuleData, OutboundRuleResource>(new OutboundRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OutboundRuleData, OutboundRuleResource>(new LoadBalancerOutboundRules.GetAllAsyncCollectionResultOfT(
                 _loadBalancerOutboundRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OutboundRuleData, OutboundRuleResource>(new OutboundRuleDataCollectionResultOfT(
+            return new PageableWrapper<OutboundRuleData, OutboundRuleResource>(new LoadBalancerOutboundRules.GetAllCollectionResultOfT(
                 _loadBalancerOutboundRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
