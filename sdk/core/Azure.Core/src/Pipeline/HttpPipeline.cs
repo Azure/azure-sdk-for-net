@@ -61,7 +61,7 @@ namespace Azure.Core.Pipeline
 
             for (int i = 0; i < policies.Length; i++)
             {
-                // Subscribe to transport option changes when the policy implements ISupportsTransportUpdate.
+                // If the policy implements ISupportsTransportCertificateUpdate, we need to subscribe to its TransportUpdated event
                 if (policies[i] is ISupportsTransportUpdate transportUpdated)
                 {
                     AzureCoreEventSource.Singleton.TokenBinding("HttpPipeline subscribed to transport option updates.");
