@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             WorkloadCapabilityVersionPolicy? versionPolicy = default;
             IList<WorkloadCapabilitySetting> settings = default;
             WorkloadManagerProvisioningState? provisioningState = default;
-            CapabilityState? state = default;
+            WorkloadCapabilityState? state = default;
             string message = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                     {
                         continue;
                     }
-                    state = new CapabilityState(prop.Value.GetString());
+                    state = new WorkloadCapabilityState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("message"u8))

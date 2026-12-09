@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
     public partial class WorkloadSpaceData : Azure.ResourceManager.Models.TrackedResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.WorkloadSpaceData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.WorkloadSpaceData>
     {
         public WorkloadSpaceData(Azure.Core.AzureLocation location) { }
-        public Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity Identity { get { throw null; } set { } }
+        public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceProperties Properties { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -265,7 +265,6 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 {
     public static partial class ArmComputeWorkloadManagerModelFactory
     {
-        public static Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties CapabilityUpdateProperties(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy? versionPolicy = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting> settings = null) { throw null; }
         public static Azure.ResourceManager.Compute.WorkloadManager.Models.ExecutionIdentity ExecutionIdentity(string provisioningMode = null, Azure.ResourceManager.Compute.WorkloadManager.Models.ExecutionIdentityScope scope = default(Azure.ResourceManager.Compute.WorkloadManager.Models.ExecutionIdentityScope)) { throw null; }
         public static Azure.ResourceManager.Compute.WorkloadManager.Models.ManagedRuntimeBindingProperties ManagedRuntimeBindingProperties(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadManagerProvisioningState? provisioningState = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadManagerProvisioningState?), Azure.Core.ResourceIdentifier providerResourceId = null, Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeState? state = default(Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeState?), Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeOwnership? ownership = default(Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeOwnership?), string message = null, Azure.ResourceManager.Compute.WorkloadManager.Models.ExecutionIdentity executionIdentity = null, Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeNetworkProfile networkProfile = null, Azure.ResourceManager.Compute.WorkloadManager.Models.ManagedRuntimeProfile managedProfile = null) { throw null; }
         public static Azure.ResourceManager.Compute.WorkloadManager.Models.ManagedRuntimeProfile ManagedRuntimeProfile(string offering = null, string provider = null) { throw null; }
@@ -282,50 +281,17 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         public static Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeLinkProperties RuntimeLinkProperties(Azure.Core.ResourceIdentifier orchestratorBindingResourceId = null, Azure.Core.ResourceIdentifier executionBindingResourceId = null, Azure.Core.ResourceIdentifier subnetResourceId = null, Azure.Core.ResourceIdentifier integrationManagedIdentityResourceId = null, Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeLinkCapacityProfile capacityProfile = null, Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadManagerProvisioningState? provisioningState = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadManagerProvisioningState?), Azure.Core.ResourceIdentifier providerResourceId = null, Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeState? state = default(Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeState?), string message = null) { throw null; }
         public static Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeNetworkProfile RuntimeNetworkProfile(Azure.Core.ResourceIdentifier subnetResourceId = null, Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeEgressMode? egressMode = default(Azure.ResourceManager.Compute.WorkloadManager.Models.RuntimeEgressMode?)) { throw null; }
         public static Azure.ResourceManager.Compute.WorkloadManager.Models.ServiceManagedExecutionIdentity ServiceManagedExecutionIdentity(Azure.ResourceManager.Compute.WorkloadManager.Models.ExecutionIdentityScope scope = default(Azure.ResourceManager.Compute.WorkloadManager.Models.ExecutionIdentityScope), Azure.Core.ResourceIdentifier userAssignedIdentityResourceId = null) { throw null; }
-        public static Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity SystemAssignedServiceIdentity(System.Guid? principalId = default(System.Guid?), System.Guid? tenantId = default(System.Guid?), Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType type = default(Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType)) { throw null; }
         public static Azure.ResourceManager.Compute.WorkloadManager.WorkloadCapabilityData WorkloadCapabilityData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityProperties properties = null, Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityKind kind = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityKind)) { throw null; }
-        public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityPatch WorkloadCapabilityPatch(Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityProperties WorkloadCapabilityProperties(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy? versionPolicy = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting> settings = null, Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadManagerProvisioningState? provisioningState = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadManagerProvisioningState?), Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState? state = default(Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState?), string message = null) { throw null; }
+        public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityPatch WorkloadCapabilityPatch(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityProperties WorkloadCapabilityProperties(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy? versionPolicy = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting> settings = null, Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadManagerProvisioningState? provisioningState = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadManagerProvisioningState?), Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState? state = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState?), string message = null) { throw null; }
         public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting WorkloadCapabilitySetting(string name = null, string value = null) { throw null; }
+        public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties WorkloadCapabilityUpdateProperties(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy? versionPolicy = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting> settings = null) { throw null; }
         public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceAggregateOperationStatus WorkloadSpaceAggregateOperationStatus(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceDependencyStatus kubernetesBinding = null, Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceDependencyStatus serverlessBinding = null, Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceDependencyStatus runtimeLink = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceCapabilityDependencyStatus> capabilities = null) { throw null; }
         public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceCapabilityDependencyStatus WorkloadSpaceCapabilityDependencyStatus(string name = null, Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceDependencyState state = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceDependencyState), string message = null) { throw null; }
-        public static Azure.ResourceManager.Compute.WorkloadManager.WorkloadSpaceData WorkloadSpaceData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceProperties properties = null, Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity identity = null) { throw null; }
+        public static Azure.ResourceManager.Compute.WorkloadManager.WorkloadSpaceData WorkloadSpaceData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceProperties properties = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null) { throw null; }
         public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceDependencyStatus WorkloadSpaceDependencyStatus(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceDependencyState state = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceDependencyState), Azure.Core.ResourceIdentifier providerResourceId = null, string message = null) { throw null; }
-        public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpacePatch WorkloadSpacePatch(Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity identity = null, System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
+        public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpacePatch WorkloadSpacePatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
         public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceProperties WorkloadSpaceProperties(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadManagerProvisioningState? provisioningState = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadManagerProvisioningState?), Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceState? state = default(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceState?), Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpaceAggregateOperationStatus operationStatus = null) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct CapabilityState : System.IEquatable<Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public CapabilityState(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState Failed { get { throw null; } }
-        public static Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState Pending { get { throw null; } }
-        public static Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState Ready { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState left, Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState left, Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class CapabilityUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties>
-    {
-        public CapabilityUpdateProperties() { }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting> Settings { get { throw null; } }
-        public Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy? VersionPolicy { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public abstract partial class ExecutionIdentity : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.ExecutionIdentity>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.ExecutionIdentity>
     {
@@ -628,39 +594,6 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.ServiceManagedExecutionIdentity>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.ServiceManagedExecutionIdentity>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class SystemAssignedServiceIdentity : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity>
-    {
-        public SystemAssignedServiceIdentity(Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType type) { }
-        public System.Guid? PrincipalId { get { throw null; } }
-        public System.Guid? TenantId { get { throw null; } }
-        public Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType Type { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct SystemAssignedServiceIdentityType : System.IEquatable<Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public SystemAssignedServiceIdentityType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType None { get { throw null; } }
-        public static Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType SystemAssigned { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType left, Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType left, Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentityType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct WorkloadCapabilityKind : System.IEquatable<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityKind>
     {
@@ -681,7 +614,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
     public partial class WorkloadCapabilityPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityPatch>
     {
         public WorkloadCapabilityPatch() { }
-        public Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityUpdateProperties Properties { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties Properties { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -698,7 +631,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         public string Message { get { throw null; } }
         public Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadManagerProvisioningState? ProvisioningState { get { throw null; } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting> Settings { get { throw null; } }
-        public Azure.ResourceManager.Compute.WorkloadManager.Models.CapabilityState? State { get { throw null; } }
+        public Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState? State { get { throw null; } }
         public Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy? VersionPolicy { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -724,6 +657,39 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct WorkloadCapabilityState : System.IEquatable<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public WorkloadCapabilityState(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState Failed { get { throw null; } }
+        public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState Pending { get { throw null; } }
+        public static Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState Ready { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState left, Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState left, Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityState right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class WorkloadCapabilityUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties>
+    {
+        public WorkloadCapabilityUpdateProperties() { }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilitySetting> Settings { get { throw null; } }
+        public Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy? VersionPolicy { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityUpdateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct WorkloadCapabilityVersionPolicy : System.IEquatable<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadCapabilityVersionPolicy>
@@ -835,7 +801,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
     public partial class WorkloadSpacePatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpacePatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpacePatch>
     {
         public WorkloadSpacePatch() { }
-        public Azure.ResourceManager.Compute.WorkloadManager.Models.SystemAssignedServiceIdentity Identity { get { throw null; } set { } }
+        public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         protected virtual Azure.ResourceManager.Compute.WorkloadManager.Models.WorkloadSpacePatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }

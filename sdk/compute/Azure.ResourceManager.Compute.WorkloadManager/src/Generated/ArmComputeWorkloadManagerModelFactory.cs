@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="WorkloadManager.WorkloadSpaceData"/> instance for mocking. </returns>
-        public static WorkloadSpaceData WorkloadSpaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, WorkloadSpaceProperties properties = default, SystemAssignedServiceIdentity identity = default)
+        public static WorkloadSpaceData WorkloadSpaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, WorkloadSpaceProperties properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -86,21 +86,11 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             return new WorkloadSpaceCapabilityDependencyStatus(name, state, message, default);
         }
 
-        /// <summary> Managed service identity (either system assigned, or none). </summary>
-        /// <param name="principalId"> The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity. </param>
-        /// <param name="tenantId"> The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity. </param>
-        /// <param name="type"> The type of managed identity assigned to this resource. </param>
-        /// <returns> A new <see cref="Models.SystemAssignedServiceIdentity"/> instance for mocking. </returns>
-        public static SystemAssignedServiceIdentity SystemAssignedServiceIdentity(Guid? principalId = default, Guid? tenantId = default, SystemAssignedServiceIdentityType @type = default)
-        {
-            return new SystemAssignedServiceIdentity(principalId, tenantId, @type, default);
-        }
-
         /// <summary> Mutable properties of a workload space. </summary>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.WorkloadSpacePatch"/> instance for mocking. </returns>
-        public static WorkloadSpacePatch WorkloadSpacePatch(SystemAssignedServiceIdentity identity = default, IDictionary<string, string> tags = default)
+        public static WorkloadSpacePatch WorkloadSpacePatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -357,7 +347,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <param name="state"> Capability readiness, independent of the most recent write operation. </param>
         /// <param name="message"> Actionable detail when the capability is not ready. </param>
         /// <returns> A new <see cref="Models.WorkloadCapabilityProperties"/> instance for mocking. </returns>
-        public static WorkloadCapabilityProperties WorkloadCapabilityProperties(WorkloadCapabilityVersionPolicy? versionPolicy = default, IEnumerable<WorkloadCapabilitySetting> settings = default, WorkloadManagerProvisioningState? provisioningState = default, CapabilityState? state = default, string message = default)
+        public static WorkloadCapabilityProperties WorkloadCapabilityProperties(WorkloadCapabilityVersionPolicy? versionPolicy = default, IEnumerable<WorkloadCapabilitySetting> settings = default, WorkloadManagerProvisioningState? provisioningState = default, WorkloadCapabilityState? state = default, string message = default)
         {
             settings ??= new ChangeTrackingList<WorkloadCapabilitySetting>();
 
@@ -382,7 +372,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <summary> Mutable properties of a capability. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.WorkloadCapabilityPatch"/> instance for mocking. </returns>
-        public static WorkloadCapabilityPatch WorkloadCapabilityPatch(CapabilityUpdateProperties properties = default)
+        public static WorkloadCapabilityPatch WorkloadCapabilityPatch(WorkloadCapabilityUpdateProperties properties = default)
         {
             return new WorkloadCapabilityPatch(properties, default);
         }
@@ -390,12 +380,12 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <summary> The updatable properties of the Capability. </summary>
         /// <param name="versionPolicy"> The version selection policy for the capability. </param>
         /// <param name="settings"> Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted. </param>
-        /// <returns> A new <see cref="Models.CapabilityUpdateProperties"/> instance for mocking. </returns>
-        public static CapabilityUpdateProperties CapabilityUpdateProperties(WorkloadCapabilityVersionPolicy? versionPolicy = default, IEnumerable<WorkloadCapabilitySetting> settings = default)
+        /// <returns> A new <see cref="Models.WorkloadCapabilityUpdateProperties"/> instance for mocking. </returns>
+        public static WorkloadCapabilityUpdateProperties WorkloadCapabilityUpdateProperties(WorkloadCapabilityVersionPolicy? versionPolicy = default, IEnumerable<WorkloadCapabilitySetting> settings = default)
         {
             settings ??= new ChangeTrackingList<WorkloadCapabilitySetting>();
 
-            return new CapabilityUpdateProperties(versionPolicy, (settings ?? new ChangeTrackingList<WorkloadCapabilitySetting>()).ToList(), default);
+            return new WorkloadCapabilityUpdateProperties(versionPolicy, (settings ?? new ChangeTrackingList<WorkloadCapabilitySetting>()).ToList(), default);
         }
     }
 }

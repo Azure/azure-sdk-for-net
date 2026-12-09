@@ -73,18 +73,5 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 
         /// <summary> The runtime network configuration for a managed runtime. </summary>
         public RuntimeNetworkProfile NetworkProfile { get; set; }
-
-        /// <summary> The identity made available to the execution runtime. </summary>
-        public ExecutionIdentity ExecutionIdentity
-        {
-            get
-            {
-                return IdentityProfile is null ? default : IdentityProfile.ExecutionIdentity;
-            }
-            set
-            {
-                IdentityProfile = new RuntimeIdentityProfile(value);
-            }
-        }
     }
 }

@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <param name="state"> Capability readiness, independent of the most recent write operation. </param>
         /// <param name="message"> Actionable detail when the capability is not ready. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WorkloadCapabilityProperties(WorkloadCapabilityVersionPolicy? versionPolicy, IList<WorkloadCapabilitySetting> settings, WorkloadManagerProvisioningState? provisioningState, CapabilityState? state, string message, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WorkloadCapabilityProperties(WorkloadCapabilityVersionPolicy? versionPolicy, IList<WorkloadCapabilitySetting> settings, WorkloadManagerProvisioningState? provisioningState, WorkloadCapabilityState? state, string message, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VersionPolicy = versionPolicy;
             Settings = settings;
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         public WorkloadManagerProvisioningState? ProvisioningState { get; }
 
         /// <summary> Capability readiness, independent of the most recent write operation. </summary>
-        public CapabilityState? State { get; }
+        public WorkloadCapabilityState? State { get; }
 
         /// <summary> Actionable detail when the capability is not ready. </summary>
         public string Message { get; }
