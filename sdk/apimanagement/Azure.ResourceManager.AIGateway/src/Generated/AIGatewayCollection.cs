@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AIGateway
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AIGatewayData, AIGatewayResource>(new AIGatewayDataAsyncCollectionResultOfT(_aiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AIGatewayCollection.GetAll"), data => new AIGatewayResource(Client, data));
+            return new AsyncPageableWrapper<AIGatewayData, AIGatewayResource>(new AiGatewayResources.GetByResourceGroupAsyncCollectionResultOfT(_aiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AIGatewayCollection.GetAll"), data => new AIGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AIGateway
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AIGatewayData, AIGatewayResource>(new AIGatewayDataCollectionResultOfT(_aiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AIGatewayCollection.GetAll"), data => new AIGatewayResource(Client, data));
+            return new PageableWrapper<AIGatewayData, AIGatewayResource>(new AiGatewayResources.GetByResourceGroupCollectionResultOfT(_aiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AIGatewayCollection.GetAll"), data => new AIGatewayResource(Client, data));
         }
 
         /// <summary>

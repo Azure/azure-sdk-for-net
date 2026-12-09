@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.AIGateway.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AIGatewayData, AIGatewayResource>(new AIGatewayDataAsync0CollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
+            return new AsyncPageableWrapper<AIGatewayData, AIGatewayResource>(new AiGatewayResources.GetBySubscriptionAsyncCollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.AIGateway.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AIGatewayData, AIGatewayResource>(new AIGatewayData0CollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
+            return new PageableWrapper<AIGatewayData, AIGatewayResource>(new AiGatewayResources.GetBySubscriptionCollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
         }
     }
 }
