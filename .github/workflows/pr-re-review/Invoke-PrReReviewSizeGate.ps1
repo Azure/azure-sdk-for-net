@@ -5,9 +5,9 @@
 
 [CmdletBinding()]
 param(
-    # About the largest read set a replay has finished (#63806, 668,320 characters). Raise it only after replays of
-    # larger pull requests finish; the largest ones don't fit in one run's context.
-    [long]$MaxCharacters = 700000
+    # The largest replay, #65028 at 2.12 million characters, read every patch after compacting its context once, and
+    # nothing larger has been replayed. pr-re-review.md sizes the agent's timeout and credit budget for this limit.
+    [long]$MaxCharacters = 5000000
 )
 
 $ErrorActionPreference = 'Stop'
