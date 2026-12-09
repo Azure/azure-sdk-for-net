@@ -2,13 +2,19 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Diagnostics;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
+using Azure.AI.AgentServer.Core.Internal;
+using Azure.AI.AgentServer.Core.Tasks;
+using Azure.AI.AgentServer.Core.Tasks.Engine;
 using Azure.AI.AgentServer.Core.Tasks.Providers;
 using Azure.AI.AgentServer.Core.Tasks.Providers.Hosted;
 using Azure.AI.AgentServer.Core.Tasks.Serialization;
 using Azure.Core.Pipeline;
 using NUnit.Framework;
+using OpenTelemetry;
+using OpenTelemetry.Trace;
 
 namespace Azure.AI.AgentServer.Core.Tests.Tasks.Conformance;
 
@@ -188,5 +194,85 @@ public sealed class CrossLanguageRecoveryTests
 
         var recoveredRef = (JsonObject)recovered.Payload["large_field"]!;
         Assert.That((bool?)recoveredRef[TaskWireKeys.AttachmentRefMagic], Is.True);
+    }
+
+    [Test]
+    public async Task PythonRecordWithTelemetrySessionIdRecoversWithPublicSession()
+    {
+        const string publicSession = "cust-public-py-01";
+        var obj = (JsonObject)JsonNode.Parse(PythonWrittenRecordJson)!;
+        ((JsonObject)obj[TaskWireKeys.Payload]!)[TaskWireKeys.PayloadTelemetrySessionId] = publicSession;
+
+        TaskRecord source = TaskRecord.FromJson(obj);
+        Assert.That(PlatformSessionTelemetry.ReadSlot(source.Payload), Is.EqualTo(publicSession));
+        Assert.That(
+            (string?)((JsonObject)source.ToJson()[TaskWireKeys.Payload]!)[TaskWireKeys.PayloadTelemetrySessionId],
+            Is.EqualTo(publicSession));
+
+        var sourceName = $"Test.CrossLang.{Guid.NewGuid():N}";
+        using var activitySource = new ActivitySource(sourceName);
+        using var tracerProvider = Sdk.CreateTracerProviderBuilder()
+            .AddSource(sourceName)
+            .AddProcessor(new FoundryEnrichmentProcessor())
+            .Build()!;
+
+        using var host = TaskTestHost.Create(agentName: source.AgentName, sessionId: source.SessionId);
+        var recoveryPayload = (JsonObject)source.Payload.DeepClone();
+        // Refresh the 2024 fixture timestamp so the per-turn timeout watchdog does not immediately expire it.
+        recoveryPayload[TaskWireKeys.PayloadTurnStartedAt] = DateTimeOffset.UtcNow.ToString("O");
+        await host.Store.CreateAsync(new TaskCreateRequest
+        {
+            Id = source.Id,
+            AgentName = source.AgentName,
+            SessionId = source.SessionId,
+            Title = source.Title,
+            Status = TaskWireKeys.StatusInProgress,
+            LeaseOwner = $"{source.AgentName}|session:{source.SessionId}",
+            LeaseInstanceId = "py-worker-7",
+            LeaseDurationSeconds = 60,
+            Payload = recoveryPayload,
+            Tags = source.Tags,
+            Attachments = source.Attachments is null ? null : (JsonObject)source.Attachments.DeepClone(),
+            Source = source.Source is null ? null : (JsonObject)source.Source.ToJson(),
+        });
+        await host.Store.PatchAsync(
+            source.Id,
+            new TaskPatchRequest
+            {
+                LeaseOwner = $"{source.AgentName}|session:{source.SessionId}",
+                LeaseInstanceId = "py-worker-7",
+                LeaseDurationSeconds = 0,
+            },
+            ifMatch: null);
+
+        var done = new TaskCompletionSource<(string? Tag, string? Baggage)>(TaskCreationOptions.RunContinuationsAsynchronously);
+        host.Builder.AddTask<string, string>(
+            "research",
+            (ctx, _) =>
+            {
+                using var child = activitySource.StartActivity("py-recovered-child")!;
+                done.TrySetResult((
+                    child.GetTagItem(PlatformSessionTelemetry.TagName)?.ToString(),
+                    child.GetBaggageItem(PlatformSessionTelemetry.BaggageKey)));
+                return Task.FromResult("done");
+            },
+            // Fixture carries retry_attempt = 2; allow recovery to execute attempt 2.
+            options => options.Retry = new TaskRetryPolicy { MaxAttempts = 5 });
+
+        var saved = Activity.Current;
+        Activity.Current = null;
+        try
+        {
+            var scanner = new RecoveryScanner(host.Engine);
+            int dispatched = await scanner.ScanAsync();
+            Assert.That(dispatched, Is.EqualTo(1));
+            var (tag, baggage) = await done.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.That(tag, Is.EqualTo(publicSession));
+            Assert.That(baggage, Is.EqualTo(publicSession));
+        }
+        finally
+        {
+            Activity.Current = saved;
+        }
     }
 }

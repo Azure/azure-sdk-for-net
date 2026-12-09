@@ -34,7 +34,8 @@ public static class AgentHostMiddlewareExtensions
 
     /// <summary>
     /// Registers all Core middleware services: request ID, server version,
-    /// request ID baggage propagation, and inbound request logging.
+    /// request ID baggage propagation, session ID baggage propagation, and
+    /// inbound request logging.
     /// </summary>
     /// <param name="services">The service collection.</param>
     /// <returns>The service collection for chaining.</returns>
@@ -45,6 +46,7 @@ public static class AgentHostMiddlewareExtensions
         services.TryAddSingleton<RequestIdMiddleware>();
         services.TryAddSingleton<ServerVersionMiddleware>();
         services.TryAddSingleton<RequestIdBaggagePropagator>();
+        services.TryAddSingleton<SessionIdBaggagePropagator>();
         services.TryAddSingleton<W3CBaggagePropagator>();
         services.TryAddSingleton<InboundRequestLoggingMiddleware>();
 #pragma warning disable AAAS002 // Register the SDK's default implementation of the experimental lifecycle contract.
@@ -61,8 +63,8 @@ public static class AgentHostMiddlewareExtensions
     /// <summary>
     /// Adds all Core middleware to the pipeline in the correct order and maps
     /// the platform snapshot lifecycle endpoints:
-    /// request ID → server version → request ID baggage → inbound request logging
-    /// → WebSocket upgrade handling.
+    /// request ID → server version → request ID baggage → session ID baggage
+    /// → inbound request logging → WebSocket upgrade handling.
     /// </summary>
     /// <param name="app">The application builder.</param>
     /// <returns>The application builder for chaining.</returns>
@@ -83,6 +85,7 @@ public static class AgentHostMiddlewareExtensions
         app.UseMiddleware<RequestContextMiddleware>();
         app.UseMiddleware<W3CBaggagePropagator>();
         app.UseMiddleware<RequestIdBaggagePropagator>();
+        app.UseMiddleware<SessionIdBaggagePropagator>();
         app.UseMiddleware<InboundRequestLoggingMiddleware>();
         app.UseMiddleware<SnapshotLifecycleMiddleware>();
 

@@ -57,6 +57,9 @@ internal static class TaskWireKeys
     public const string PayloadSteering = "steering";
     public const string PayloadSchemaVersion = "schema_version";
     public const string PayloadProtocolScope = "protocol_scope";
+    // Telemetry-only public session ID (cross-language wire contract with Python).
+    // Never used for storage ownership, task identity, or handler-visible context.
+    public const string PayloadTelemetrySessionId = "telemetry_session_id";
     public const string ProtocolCore = "core";
     public const string ProtocolInvocations = "invocations";
     public const string ProtocolResponses = "responses";

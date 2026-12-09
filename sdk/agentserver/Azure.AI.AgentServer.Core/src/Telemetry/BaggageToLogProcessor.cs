@@ -38,6 +38,12 @@ internal sealed class BaggageToLogProcessor : BaseProcessor<LogRecord>
         }
 
         // Preserve call-site attributes, except for the authoritative Foundry marker.
+        var sessionOverride = PlatformSessionTelemetry.Override;
+        if (sessionOverride is not null && existingKeys.Add(PlatformSessionTelemetry.BaggageKey))
+        {
+            merged.Add(new KeyValuePair<string, object?>(PlatformSessionTelemetry.BaggageKey, sessionOverride));
+        }
+
         var activity = Activity.Current;
         if (activity is not null)
         {
