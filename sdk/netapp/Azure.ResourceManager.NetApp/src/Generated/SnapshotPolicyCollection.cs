@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SnapshotPolicyData, SnapshotPolicyResource>(new SnapshotPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SnapshotPolicyData, SnapshotPolicyResource>(new SnapshotPolicies.GetAllAsyncCollectionResultOfT(
                 _snapshotPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SnapshotPolicyData, SnapshotPolicyResource>(new SnapshotPolicyDataCollectionResultOfT(
+            return new PageableWrapper<SnapshotPolicyData, SnapshotPolicyResource>(new SnapshotPolicies.GetAllCollectionResultOfT(
                 _snapshotPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
