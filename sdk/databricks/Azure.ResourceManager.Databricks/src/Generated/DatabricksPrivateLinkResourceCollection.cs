@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Databricks
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DatabricksPrivateLinkResourceData, DatabricksPrivateLinkResource>(new DatabricksPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DatabricksPrivateLinkResourceData, DatabricksPrivateLinkResource>(new PrivateLinkResources.GetAllAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Databricks
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DatabricksPrivateLinkResourceData, DatabricksPrivateLinkResource>(new DatabricksPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<DatabricksPrivateLinkResourceData, DatabricksPrivateLinkResource>(new PrivateLinkResources.GetAllCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
