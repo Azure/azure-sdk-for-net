@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MongoDBDatabaseData, MongoDBDatabaseResource>(new MongoDBDatabaseDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MongoDBDatabaseData, MongoDBDatabaseResource>(new MongoDBResources.GetMongoDBDatabasesAsyncCollectionResultOfT(
                 _mongoDBResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MongoDBDatabaseData, MongoDBDatabaseResource>(new MongoDBDatabaseDataCollectionResultOfT(
+            return new PageableWrapper<MongoDBDatabaseData, MongoDBDatabaseResource>(new MongoDBResources.GetMongoDBDatabasesCollectionResultOfT(
                 _mongoDBResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

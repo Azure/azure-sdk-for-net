@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBTableRoleAssignmentData, CosmosDBTableRoleAssignmentResource>(new CosmosDBTableRoleAssignmentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CosmosDBTableRoleAssignmentData, CosmosDBTableRoleAssignmentResource>(new TableResources.GetTableRoleAssignmentsAsyncCollectionResultOfT(
                 _tableResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBTableRoleAssignmentData, CosmosDBTableRoleAssignmentResource>(new CosmosDBTableRoleAssignmentDataCollectionResultOfT(
+            return new PageableWrapper<CosmosDBTableRoleAssignmentData, CosmosDBTableRoleAssignmentResource>(new TableResources.GetTableRoleAssignmentsCollectionResultOfT(
                 _tableResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

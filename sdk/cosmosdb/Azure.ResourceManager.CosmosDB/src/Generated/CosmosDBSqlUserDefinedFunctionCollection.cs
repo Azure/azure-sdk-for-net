@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBSqlUserDefinedFunctionData, CosmosDBSqlUserDefinedFunctionResource>(new CosmosDBSqlUserDefinedFunctionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CosmosDBSqlUserDefinedFunctionData, CosmosDBSqlUserDefinedFunctionResource>(new SqlResources.GetSqlUserDefinedFunctionsAsyncCollectionResultOfT(
                 _sqlResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBSqlUserDefinedFunctionData, CosmosDBSqlUserDefinedFunctionResource>(new CosmosDBSqlUserDefinedFunctionDataCollectionResultOfT(
+            return new PageableWrapper<CosmosDBSqlUserDefinedFunctionData, CosmosDBSqlUserDefinedFunctionResource>(new SqlResources.GetSqlUserDefinedFunctionsCollectionResultOfT(
                 _sqlResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

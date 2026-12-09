@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerTrustGroupData, SqlServerTrustGroupResource>(new SqlServerTrustGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlServerTrustGroupData, SqlServerTrustGroupResource>(new ServerTrustGroups.GetByLocationAsyncCollectionResultOfT(
                 _serverTrustGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerTrustGroupData, SqlServerTrustGroupResource>(new SqlServerTrustGroupDataCollectionResultOfT(
+            return new PageableWrapper<SqlServerTrustGroupData, SqlServerTrustGroupResource>(new ServerTrustGroups.GetByLocationCollectionResultOfT(
                 _serverTrustGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

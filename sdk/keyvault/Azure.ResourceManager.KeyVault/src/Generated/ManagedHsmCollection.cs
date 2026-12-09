@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedHsmData, ManagedHsmResource>(new ManagedHsmDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ManagedHsmData, ManagedHsmResource>(new ManagedHsms.GetByResourceGroupAsyncCollectionResultOfT(
                 _managedHsmsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedHsmData, ManagedHsmResource>(new ManagedHsmDataCollectionResultOfT(
+            return new PageableWrapper<ManagedHsmData, ManagedHsmResource>(new ManagedHsms.GetByResourceGroupCollectionResultOfT(
                 _managedHsmsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

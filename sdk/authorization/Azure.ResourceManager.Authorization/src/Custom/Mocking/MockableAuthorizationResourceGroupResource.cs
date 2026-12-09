@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PermissionsGetAzurePermissionsForResourceAsyncCollectionResultOfT(
+            return new Permissions.GetAzurePermissionsForResourceAsyncCollectionResultOfT(
                 PermissionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PermissionsGetAzurePermissionsForResourceCollectionResultOfT(
+            return new Permissions.GetAzurePermissionsForResourceCollectionResultOfT(
                 PermissionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

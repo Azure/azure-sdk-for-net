@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CloudVmClusterDBNodeData, CloudVmClusterDBNodeResource>(new CloudVmClusterDBNodeDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CloudVmClusterDBNodeData, CloudVmClusterDBNodeResource>(new DBNodes.GetByParentAsyncCollectionResultOfT(
                 _dbNodesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CloudVmClusterDBNodeData, CloudVmClusterDBNodeResource>(new CloudVmClusterDBNodeDataCollectionResultOfT(
+            return new PageableWrapper<CloudVmClusterDBNodeData, CloudVmClusterDBNodeResource>(new DBNodes.GetByParentCollectionResultOfT(
                 _dbNodesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

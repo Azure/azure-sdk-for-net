@@ -289,10 +289,10 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 writer.WritePropertyName("enforceHierarchicalPartitionKeyIdLastLevel"u8);
                 writer.WriteBooleanValue(IsHierarchicalPartitionKeyIdLastLevelEnforced.Value);
             }
-            if (Optional.IsDefined(PerPartitionAutomaticFailoverEnabled))
+            if (Optional.IsDefined(IsPerPartitionAutomaticFailoverEnabled))
             {
                 writer.WritePropertyName("perPartitionAutomaticFailoverEnabled"u8);
-                writer.WriteBooleanValue(PerPartitionAutomaticFailoverEnabled.Value);
+                writer.WriteBooleanValue(IsPerPartitionAutomaticFailoverEnabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -372,7 +372,7 @@ namespace Azure.ResourceManager.CosmosDB.Models
             DefaultPriorityLevel? defaultPriorityLevel = default;
             bool? enablePerRegionPerPartitionAutoscale = default;
             bool? isHierarchicalPartitionKeyIdLastLevelEnforced = default;
-            bool? perPartitionAutomaticFailoverEnabled = default;
+            bool? isPerPartitionAutomaticFailoverEnabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -727,7 +727,7 @@ namespace Azure.ResourceManager.CosmosDB.Models
                     {
                         continue;
                     }
-                    perPartitionAutomaticFailoverEnabled = prop.Value.GetBoolean();
+                    isPerPartitionAutomaticFailoverEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -772,7 +772,7 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 defaultPriorityLevel,
                 enablePerRegionPerPartitionAutoscale,
                 isHierarchicalPartitionKeyIdLastLevelEnforced,
-                perPartitionAutomaticFailoverEnabled,
+                isPerPartitionAutomaticFailoverEnabled,
                 additionalBinaryDataProperties);
         }
     }

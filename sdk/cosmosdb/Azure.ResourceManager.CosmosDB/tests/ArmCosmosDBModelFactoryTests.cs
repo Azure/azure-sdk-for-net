@@ -4,6 +4,7 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.CosmosDB.Models;
 using NUnit.Framework;
 
@@ -40,6 +41,27 @@ namespace Azure.ResourceManager.CosmosDB.Tests
             using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(policy));
             Assert.That(document.RootElement.GetProperty("type").GetString(), Is.EqualTo("FuturePolicy"));
             Assert.That(document.RootElement.GetProperty("backupRetentionLockExpirationTimestamp").GetDateTimeOffset(), Is.EqualTo(expiresOn));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void PerPartitionAutomaticFailoverPreservesWireName(bool enabled)
+        {
+            CosmosDBAccountData account = ArmCosmosDBModelFactory.CosmosDBAccountData(location: AzureLocation.WestUS2, isPerPartitionAutomaticFailoverEnabled: enabled);
+            CosmosDBAccountCreateOrUpdateContent content = ArmCosmosDBModelFactory.CosmosDBAccountCreateOrUpdateContent(location: AzureLocation.WestUS2, databaseAccountOfferType: CosmosDBAccountOfferType.Standard, isPerPartitionAutomaticFailoverEnabled: enabled);
+            CosmosDBAccountPatch patch = ArmCosmosDBModelFactory.CosmosDBAccountPatch(isPerPartitionAutomaticFailoverEnabled: enabled);
+
+            Assert.That(RoundTripFailoverFlag(account, enabled).IsPerPartitionAutomaticFailoverEnabled, Is.EqualTo(enabled));
+            Assert.That(RoundTripFailoverFlag(content, enabled).IsPerPartitionAutomaticFailoverEnabled, Is.EqualTo(enabled));
+            Assert.That(RoundTripFailoverFlag(patch, enabled).IsPerPartitionAutomaticFailoverEnabled, Is.EqualTo(enabled));
+        }
+
+        private static T RoundTripFailoverFlag<T>(T model, bool enabled)
+        {
+            BinaryData json = ModelReaderWriter.Write(model);
+            using JsonDocument document = JsonDocument.Parse(json);
+            Assert.That(document.RootElement.GetProperty("properties").GetProperty("perPartitionAutomaticFailoverEnabled").GetBoolean(), Is.EqualTo(enabled));
+            return ModelReaderWriter.Read<T>(json);
         }
     }
 }

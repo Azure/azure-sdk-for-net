@@ -6,7 +6,7 @@
 
 - Upgraded the default API version to `2026-07-15`.
 - Added `BackupRetentionLockExpiresOn` to account backup policies.
-- Added `PerPartitionAutomaticFailoverEnabled` to account data, create/update content, and patches.
+- Added `IsPerPartitionAutomaticFailoverEnabled` to account data, create/update content, and patches.
 
 ### Breaking Changes
 

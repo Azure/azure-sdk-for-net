@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GremlinGraphData, GremlinGraphResource>(new GremlinGraphDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GremlinGraphData, GremlinGraphResource>(new GremlinResources.GetGremlinGraphsAsyncCollectionResultOfT(
                 _gremlinResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GremlinGraphData, GremlinGraphResource>(new GremlinGraphDataCollectionResultOfT(
+            return new PageableWrapper<GremlinGraphData, GremlinGraphResource>(new GremlinResources.GetGremlinGraphsCollectionResultOfT(
                 _gremlinResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

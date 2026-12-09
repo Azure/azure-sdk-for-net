@@ -492,7 +492,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBMetricDefinitionAsync0CollectionResultOfT(
+            return new Collection.GetMetricDefinitionsCollectionsAsyncCollectionResultOfT(
                 _collectionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -539,7 +539,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBMetricDefinition0CollectionResultOfT(
+            return new Collection.GetMetricDefinitionsCollectionsCollectionResultOfT(
                 _collectionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -588,7 +588,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseMetricAsync0CollectionResultOfT(
+            return new Collection.GetMetricsCollectionsAsyncCollectionResultOfT(
                 _collectionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -638,7 +638,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseMetric0CollectionResultOfT(
+            return new Collection.GetMetricsCollectionsCollectionResultOfT(
                 _collectionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -687,7 +687,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseUsageAsync0CollectionResultOfT(
+            return new Collection.GetUsagesCollectionsAsyncCollectionResultOfT(
                 _collectionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -736,7 +736,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseUsage0CollectionResultOfT(
+            return new Collection.GetUsagesCollectionsCollectionResultOfT(
                 _collectionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -786,7 +786,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PartitionMetricAsyncCollectionResultOfT(
+            return new CollectionPartition.GetMetricsCollectionPartitionsAsyncCollectionResultOfT(
                 _collectionPartitionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -836,7 +836,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PartitionMetricCollectionResultOfT(
+            return new CollectionPartition.GetMetricsCollectionPartitionsCollectionResultOfT(
                 _collectionPartitionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -885,7 +885,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PartitionUsageAsyncCollectionResultOfT(
+            return new CollectionPartition.GetUsagesCollectionPartitionsAsyncCollectionResultOfT(
                 _collectionPartitionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -934,7 +934,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PartitionUsageCollectionResultOfT(
+            return new CollectionPartition.GetUsagesCollectionPartitionsCollectionResultOfT(
                 _collectionPartitionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -986,7 +986,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PartitionMetricAsync0CollectionResultOfT(
+            return new CollectionPartitionRegion.GetMetricsCollectionPartitionRegionsAsyncCollectionResultOfT(
                 _collectionPartitionRegionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1039,7 +1039,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PartitionMetric0CollectionResultOfT(
+            return new CollectionPartitionRegion.GetMetricsCollectionPartitionRegionsCollectionResultOfT(
                 _collectionPartitionRegionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1092,7 +1092,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseMetricAsync1CollectionResultOfT(
+            return new CollectionRegion.GetMetricsCollectionRegionsAsyncCollectionResultOfT(
                 _collectionRegionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1145,7 +1145,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseMetric1CollectionResultOfT(
+            return new CollectionRegion.GetMetricsCollectionRegionsCollectionResultOfT(
                 _collectionRegionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1194,7 +1194,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseMetricAsync2CollectionResultOfT(
+            return new DatabaseAccountRegion.GetMetricsDatabaseAccountRegionsAsyncCollectionResultOfT(
                 _databaseAccountRegionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1241,7 +1241,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseMetric2CollectionResultOfT(
+            return new DatabaseAccountRegion.GetMetricsDatabaseAccountRegionsCollectionResultOfT(
                 _databaseAccountRegionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1286,7 +1286,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBMetricDefinitionAsync1CollectionResultOfT(
+            return new Database.GetMetricDefinitionsDatabasesAsyncCollectionResultOfT(
                 _databaseRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1330,7 +1330,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBMetricDefinition1CollectionResultOfT(
+            return new Database.GetMetricDefinitionsDatabasesCollectionResultOfT(
                 _databaseRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1376,7 +1376,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseMetricAsync3CollectionResultOfT(
+            return new Database.GetMetricsDatabasesAsyncCollectionResultOfT(
                 _databaseRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1423,7 +1423,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseMetric3CollectionResultOfT(
+            return new Database.GetMetricsDatabasesCollectionResultOfT(
                 _databaseRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1469,7 +1469,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseUsageAsync1CollectionResultOfT(
+            return new Database.GetUsagesDatabasesAsyncCollectionResultOfT(
                 _databaseRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1515,7 +1515,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseUsage1CollectionResultOfT(
+            return new Database.GetUsagesDatabasesCollectionResultOfT(
                 _databaseRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1757,7 +1757,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBMetricDefinitionAsyncCollectionResultOfT(
+            return new DatabaseAccounts.GetMetricDefinitionsAsyncCollectionResultOfT(
                 _databaseAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1795,7 +1795,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBMetricDefinitionCollectionResultOfT(
+            return new DatabaseAccounts.GetMetricDefinitionsCollectionResultOfT(
                 _databaseAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1838,7 +1838,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseMetricAsyncCollectionResultOfT(
+            return new DatabaseAccounts.GetMetricsAsyncCollectionResultOfT(
                 _databaseAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1882,7 +1882,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseMetricCollectionResultOfT(
+            return new DatabaseAccounts.GetMetricsCollectionResultOfT(
                 _databaseAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2018,7 +2018,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseUsageAsyncCollectionResultOfT(
+            return new DatabaseAccounts.GetUsagesAsyncCollectionResultOfT(
                 _databaseAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2058,7 +2058,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBBaseUsageCollectionResultOfT(
+            return new DatabaseAccounts.GetUsagesCollectionResultOfT(
                 _databaseAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2320,7 +2320,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PartitionMetricAsync1CollectionResultOfT(
+            return new PartitionKeyRangeId.GetMetricsPartitionKeyRangeIdsAsyncCollectionResultOfT(
                 _partitionKeyRangeIdRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2373,7 +2373,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PartitionMetric1CollectionResultOfT(
+            return new PartitionKeyRangeId.GetMetricsPartitionKeyRangeIdsCollectionResultOfT(
                 _partitionKeyRangeIdRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2428,7 +2428,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PartitionMetricAsync2CollectionResultOfT(
+            return new PartitionKeyRangeIdRegion.GetMetricsPartitionKeyRangeIdRegionsAsyncCollectionResultOfT(
                 _partitionKeyRangeIdRegionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2484,7 +2484,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PartitionMetric2CollectionResultOfT(
+            return new PartitionKeyRangeIdRegion.GetMetricsPartitionKeyRangeIdRegionsCollectionResultOfT(
                 _partitionKeyRangeIdRegionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2532,7 +2532,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBPercentileMetricAsyncCollectionResultOfT(
+            return new Percentile.GetMetricsPercentilesAsyncCollectionResultOfT(
                 _percentileRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2576,7 +2576,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBPercentileMetricCollectionResultOfT(
+            return new Percentile.GetMetricsPercentilesCollectionResultOfT(
                 _percentileRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2624,7 +2624,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBPercentileMetricAsync0CollectionResultOfT(
+            return new PercentileSourceTarget.GetMetricsPercentileSourceTargetsAsyncCollectionResultOfT(
                 _percentileSourceTargetRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2674,7 +2674,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBPercentileMetric0CollectionResultOfT(
+            return new PercentileSourceTarget.GetMetricsPercentileSourceTargetsCollectionResultOfT(
                 _percentileSourceTargetRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2722,7 +2722,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBPercentileMetricAsync1CollectionResultOfT(
+            return new PercentileTarget.GetMetricsPercentileTargetsAsyncCollectionResultOfT(
                 _percentileTargetRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2769,7 +2769,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBPercentileMetric1CollectionResultOfT(
+            return new PercentileTarget.GetMetricsPercentileTargetsCollectionResultOfT(
                 _percentileTargetRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBFleetspaceData, CosmosDBFleetspaceResource>(new CosmosDBFleetspaceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CosmosDBFleetspaceData, CosmosDBFleetspaceResource>(new Fleetspace.GetAllAsyncCollectionResultOfT(
                 _fleetspaceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBFleetspaceData, CosmosDBFleetspaceResource>(new CosmosDBFleetspaceDataCollectionResultOfT(
+            return new PageableWrapper<CosmosDBFleetspaceData, CosmosDBFleetspaceResource>(new Fleetspace.GetAllCollectionResultOfT(
                 _fleetspaceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

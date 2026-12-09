@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataFactoryTriggerData, DataFactoryTriggerResource>(new DataFactoryTriggerDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<DataFactoryTriggerData, DataFactoryTriggerResource>(new Triggers.GetByFactoryAsyncCollectionResultOfT(
                 _triggersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataFactoryTriggerData, DataFactoryTriggerResource>(new DataFactoryTriggerData0CollectionResultOfT(
+            return new PageableWrapper<DataFactoryTriggerData, DataFactoryTriggerResource>(new Triggers.GetByFactoryCollectionResultOfT(
                 _triggersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

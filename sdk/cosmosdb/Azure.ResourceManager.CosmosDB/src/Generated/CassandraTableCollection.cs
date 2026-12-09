@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CassandraTableData, CassandraTableResource>(new CassandraTableDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CassandraTableData, CassandraTableResource>(new CassandraResources.GetCassandraTablesAsyncCollectionResultOfT(
                 _cassandraResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CassandraTableData, CassandraTableResource>(new CassandraTableDataCollectionResultOfT(
+            return new PageableWrapper<CassandraTableData, CassandraTableResource>(new CassandraResources.GetCassandraTablesCollectionResultOfT(
                 _cassandraResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GremlinRoleDefinitionData, GremlinRoleDefinitionResource>(new GremlinRoleDefinitionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GremlinRoleDefinitionData, GremlinRoleDefinitionResource>(new GremlinResources.GetGremlinRoleDefinitionsAsyncCollectionResultOfT(
                 _gremlinResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GremlinRoleDefinitionData, GremlinRoleDefinitionResource>(new GremlinRoleDefinitionDataCollectionResultOfT(
+            return new PageableWrapper<GremlinRoleDefinitionData, GremlinRoleDefinitionResource>(new GremlinResources.GetGremlinRoleDefinitionsCollectionResultOfT(
                 _gremlinResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

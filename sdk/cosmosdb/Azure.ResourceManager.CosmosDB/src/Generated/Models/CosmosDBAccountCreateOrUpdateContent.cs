@@ -626,11 +626,11 @@ namespace Azure.ResourceManager.CosmosDB.Models
 
         /// <summary> Flag to indicate enabling/disabling of per-partition automatic failover on the account, which automatically fails over individual partitions to available regions during a regional outage. Opt-in; defaults to false. </summary>
         [WirePath("properties.perPartitionAutomaticFailoverEnabled")]
-        public bool? PerPartitionAutomaticFailoverEnabled
+        public bool? IsPerPartitionAutomaticFailoverEnabled
         {
             get
             {
-                return Properties is null ? default : Properties.PerPartitionAutomaticFailoverEnabled;
+                return Properties is null ? default : Properties.IsPerPartitionAutomaticFailoverEnabled;
             }
             set
             {
@@ -638,7 +638,7 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 {
                     Properties = new DatabaseAccountCreateUpdateProperties();
                 }
-                Properties.PerPartitionAutomaticFailoverEnabled = value;
+                Properties.IsPerPartitionAutomaticFailoverEnabled = value;
             }
         }
 

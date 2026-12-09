@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RestorableCosmosDBAccountData, RestorableCosmosDBAccountResource>(new RestorableCosmosDBAccountDataAsyncCollectionResultOfT(_restorableDatabaseAccountsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "RestorableCosmosDBAccountCollection.GetAll"), data => new RestorableCosmosDBAccountResource(Client, data));
+            return new AsyncPageableWrapper<RestorableCosmosDBAccountData, RestorableCosmosDBAccountResource>(new RestorableDatabaseAccounts.ListByLocationAsyncCollectionResultOfT(_restorableDatabaseAccountsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "RestorableCosmosDBAccountCollection.GetAll"), data => new RestorableCosmosDBAccountResource(Client, data));
         }
 
         /// <summary>
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RestorableCosmosDBAccountData, RestorableCosmosDBAccountResource>(new RestorableCosmosDBAccountDataCollectionResultOfT(_restorableDatabaseAccountsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "RestorableCosmosDBAccountCollection.GetAll"), data => new RestorableCosmosDBAccountResource(Client, data));
+            return new PageableWrapper<RestorableCosmosDBAccountData, RestorableCosmosDBAccountResource>(new RestorableDatabaseAccounts.ListByLocationCollectionResultOfT(_restorableDatabaseAccountsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "RestorableCosmosDBAccountCollection.GetAll"), data => new RestorableCosmosDBAccountResource(Client, data));
         }
 
         /// <summary>
