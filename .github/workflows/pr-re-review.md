@@ -159,6 +159,8 @@ jobs:
   agent:
     needs: [size_gate]
     if: needs.size_gate.outputs.within_cap == 'true'
+    # The agentic step's 60-minute timeout-minutes, plus time to set up before it and upload results after it.
+    timeout-minutes: 70
   assess_publication:
     needs: [agent, safe_outputs]
     if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.agent.result != 'skipped' && needs.safe_outputs.result == 'success' }}
