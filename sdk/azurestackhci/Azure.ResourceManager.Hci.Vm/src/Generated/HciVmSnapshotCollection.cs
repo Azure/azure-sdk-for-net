@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci.Vm
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new HciVmSnapshotDataAsyncCollectionResultOfT(_snapshotsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmSnapshotCollection.GetAll"), data => new HciVmSnapshotResource(Client, data));
+            return new AsyncPageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new Snapshots.GetByResourceGroupAsyncCollectionResultOfT(_snapshotsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmSnapshotCollection.GetAll"), data => new HciVmSnapshotResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Hci.Vm
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new HciVmSnapshotDataCollectionResultOfT(_snapshotsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmSnapshotCollection.GetAll"), data => new HciVmSnapshotResource(Client, data));
+            return new PageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new Snapshots.GetByResourceGroupCollectionResultOfT(_snapshotsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmSnapshotCollection.GetAll"), data => new HciVmSnapshotResource(Client, data));
         }
 
         /// <summary>

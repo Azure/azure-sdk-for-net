@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci.Vm
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmInboundRuleData, HciVmInboundRuleResource>(new HciVmInboundRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HciVmInboundRuleData, HciVmInboundRuleResource>(new InboundRules.GetByNatGatewayAsyncCollectionResultOfT(
                 _inboundRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Hci.Vm
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmInboundRuleData, HciVmInboundRuleResource>(new HciVmInboundRuleDataCollectionResultOfT(
+            return new PageableWrapper<HciVmInboundRuleData, HciVmInboundRuleResource>(new InboundRules.GetByNatGatewayCollectionResultOfT(
                 _inboundRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -409,7 +409,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new HciVmSnapshotDataAsync0CollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmSnapshots"), data => new HciVmSnapshotResource(Client, data));
+            return new AsyncPageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new Snapshots.GetAllAsyncCollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmSnapshots"), data => new HciVmSnapshotResource(Client, data));
         }
 
         /// <summary>
@@ -437,7 +437,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new HciVmSnapshotData0CollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmSnapshots"), data => new HciVmSnapshotResource(Client, data));
+            return new PageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new Snapshots.GetAllCollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmSnapshots"), data => new HciVmSnapshotResource(Client, data));
         }
 
         /// <summary>
