@@ -4,9 +4,17 @@
 
 ### Features Added
 
+- Upgraded the default service API version from `2026-09-15-preview` to `2026-10-01`.
+
 ### Breaking Changes
 
+- Removed preview-only external cluster, external SVM, cluster peering, SVM peering, external cache, and external cache connection resources and their associated models.
+- Removed preview-only `AsyncDirectoryDelete`, `AsyncDirectoryDeleteStatus`, `GeoNamespaceOriginVolume`, and `WorkloadApplicationType` properties, `NetAppApplicationType.Custom`, and bucket Key Vault `UserAssignedIdentity` settings that are not exposed by the stable service API.
+- `Language` and `LargeVolumeType` on `NetAppVolumeData` and `NetAppVolumeGroupVolume` remain available for GA source compatibility but are no longer serialized or populated from service responses, matching the stable service API.
+
 ### Bugs Fixed
+
+- Restored compatibility constructors and model factory overloads for the stable service API while preserving the `1.20.0` public API.
 
 ### Other Changes
 
