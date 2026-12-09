@@ -168,15 +168,18 @@ function Export-PrReReviewInput {
     # Returned so the dependency report reads the same changes as the agent for files GitHub listed without a patch.
     $recovered = [hashtable]::new([StringComparer]::Ordinal)
     # Each target framework's API listing repeats the package's public API, and generated packages carry several, so only
-    # the listing for the newest framework is exported.
+    # the listing for the newest framework is exported. One that still exists wins over a removed one, so removing the
+    # newest framework's listing can't hide changes to the others.
     $newestListings = @{}
     foreach ($file in $Files) {
         $listing = [regex]::Match([string]$file.filename, $script:ApiListingPattern)
         if (!$listing.Success) { continue }
         $rank = Get-PrReReviewFrameworkRank $listing.Groups['framework'].Value
+        $remains = [string]$file.status -cne 'removed'
         $package = $listing.Groups['package'].Value
-        if (!$newestListings.ContainsKey($package) -or $rank -gt $newestListings[$package].Rank) {
-            $newestListings[$package] = @{ Path = [string]$file.filename; Rank = $rank }
+        $current = $newestListings[$package]
+        if (!$current -or ($remains -and !$current.Remains) -or ($remains -eq $current.Remains -and $rank -gt $current.Rank)) {
+            $newestListings[$package] = @{ Path = [string]$file.filename; Rank = $rank; Remains = $remains }
         }
     }
     $total = $Files.Count
@@ -206,7 +209,7 @@ function Export-PrReReviewInput {
         }
 
         $body = if ($olderListing) {
-            "Not exported: this is the API listing for an older target framework. The same package's listing for its newest target framework, $newest, is exported instead."
+            "Not exported: the same package's API listing $newest is exported instead, and its listings for other target frameworks repeat the same public API."
         } elseif ($null -ne $file.patch) {
             [string]$file.patch
         } elseif ($file.status -ceq 'removed') {

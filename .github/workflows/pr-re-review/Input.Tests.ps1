@@ -324,6 +324,23 @@ Describe 'Export-PrReReviewInput' {
         }
     }
 
+    It 'exports a package''s remaining API listing when its newest framework''s listing is removed' {
+        $widgets = 'sdk/widgets/Azure.Widgets/api/Azure.Widgets'
+        $gadgets = 'sdk/gadgets/Azure.Gadgets/api/Azure.Gadgets'
+        $export = Invoke-Export @(
+            (New-ChangedFile "$widgets.net10.0.cs" -Status 'removed' -Patch "@@ -1 +0,0 @@`n-widgets net10.0 surface")
+            (New-ChangedFile "$widgets.netstandard2.0.cs" -Patch "@@ -1 +1 @@`n-old`n+widgets netstandard2.0 surface")
+            (New-ChangedFile "$gadgets.net10.0.cs" -Status 'removed' -Patch "@@ -1 +0,0 @@`n-gadgets net10.0 surface")
+            (New-ChangedFile "$gadgets.net8.0.cs" -Status 'removed' -Patch "@@ -1 +0,0 @@`n-gadgets net8.0 surface")
+        )
+        $text = @{}
+        foreach ($entry in $export.Files) { $text[$entry.path] = & $export.Read $entry }
+        $text["$widgets.netstandard2.0.cs"] | Should -Match 'widgets netstandard2\.0 surface'
+        $text["$widgets.net10.0.cs"] | Should -Match ([regex]::Escape("$widgets.netstandard2.0.cs"))
+        $text["$gadgets.net10.0.cs"] | Should -Match 'gadgets net10\.0 surface'
+        $text["$gadgets.net8.0.cs"] | Should -Not -Match 'surface'
+    }
+
     It 'does not fetch an older framework''s API listing that GitHub listed without a patch' {
         Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { throw "Unexpected fetch of $Path" }
         $export = Invoke-Export @(
