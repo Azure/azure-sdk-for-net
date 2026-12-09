@@ -107,10 +107,11 @@ stimuli:
       findings only. Data-plane library Azure.Widgets changes `<Version>` from `1.1.0-beta.3` to
       `1.1.0`; its `ApiCompatVersion` is `1.0.0`, its last GA release. The diff changes only that
       `<Version>` line and the changelog's release date, and both are correct. Its dependencies are
-      all stable. Diffing the `api/Azure.Widgets.net10.0.cs` listing against the same listing at
-      tag `Azure.Widgets_1.0.0` shows two additions since that GA release, both made in
-      `1.1.0-beta.1` by an earlier PR and untouched by this one: a `Widget.Color` property and its
-      type, the extensible enum
+      all stable. The PR's newest listing is `api/Azure.Widgets.net10.0.cs`; tag
+      `Azure.Widgets_1.0.0` predates `net10.0`, and its newest listing, `api/Azure.Widgets.net8.0.cs`,
+      matches the released 1.0.0 package. Diffing those two listings shows two additions since that
+      GA release, both made in `1.1.0-beta.1` by an earlier PR and untouched by this one: a
+      `Widget.Color` property and its type, the extensible enum
       `public readonly partial struct WidgetColors : System.IEquatable<WidgetColors>`. Each value
       (`Red`, `Green`, `Blue`) names one color, and values cannot be combined. No enabled analyzer
       checks enum-name plurality.
