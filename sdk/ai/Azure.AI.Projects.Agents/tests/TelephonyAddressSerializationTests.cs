@@ -106,7 +106,7 @@ public class TelephonyAddressSerializationTests
         if (operation == "job")
         {
             TelephonyCallJobCreate job = new(destination, "connection", source);
-            BetaVoiceAgentsTelephony client = administration.GetBetaVoiceAgentTelephony();
+            VoiceAgentsTelephony client = administration.GetVoiceAgentTelephony();
             if (isAsync)
             {
                 await client.CreateTelephonyCallJobAsync("agent", "request", job, CancellationToken.None);
@@ -138,7 +138,7 @@ public class TelephonyAddressSerializationTests
             {
                 Name = "support"
             }];
-            BetaVoiceAgentsTelephony client = administration.GetBetaVoiceAgentTelephony();
+            VoiceAgentsTelephony client = administration.GetVoiceAgentTelephony();
             if (isAsync)
             {
                 await client.ReplaceTelephonyTransferTargetsAsync("agent", "*", targets, CancellationToken.None);

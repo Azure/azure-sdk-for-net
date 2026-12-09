@@ -78,7 +78,7 @@ using (ProjectsRealtimeSessionClient session = (ProjectsRealtimeSessionClient)
 
 ```C# Snippet:Sample_VoiceAgent_ReadConversation_Read
 // Read the saved messages and responses over REST.
-BetaVoiceAgentsConversations conversationsClient = projectClient.AgentAdministrationClient.GetBetaVoiceAgentEndpointConversations();
+VoiceAgentsConversations conversationsClient = projectClient.AgentAdministrationClient.GetVoiceAgentEndpointConversations();
 
 ClientResult<VoiceConversation> conversation = await conversationsClient.GetAgentConversationAsync(
     agentName, conversationId, cancellationToken: timeout.Token);

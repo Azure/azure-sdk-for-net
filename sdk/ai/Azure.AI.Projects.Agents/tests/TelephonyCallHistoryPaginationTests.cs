@@ -39,7 +39,7 @@ public class TelephonyCallHistoryPaginationTests
         AgentAdministrationClient administration = new(
             new Uri("https://example.services.ai.azure.com/api/projects/project"),
             new FakeTokenProvider(), new() { Transport = transport });
-        InternalVoiceAgentsTelephonyClient client = (InternalVoiceAgentsTelephonyClient)administration.GetBetaVoiceAgentTelephony();
+        InternalVoiceAgentsTelephonyClient client = (InternalVoiceAgentsTelephonyClient)administration.GetVoiceAgentTelephony();
         using CancellationTokenSource cancellation = new();
         RequestOptions options = new() { CancellationToken = cancellation.Token };
         options.SetHeader("x-pagination-test", "retained");

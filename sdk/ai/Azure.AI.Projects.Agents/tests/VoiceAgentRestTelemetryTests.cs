@@ -202,7 +202,7 @@ public class VoiceAgentRestTelemetryTests
         await Mutate(client, "create_call_job", true, false);
 
         Assert.That(_activities.Where(a => a.Source.Name == SourceName), Is.Empty);
-        Assert.That(_activities.Any(a => a.OperationName == "BetaVoiceAgentsTelephony.CreateTelephonyCallJob"), Is.EqualTo(distributedTracing));
+        Assert.That(_activities.Any(a => a.OperationName == "VoiceAgentsTelephony.CreateTelephonyCallJob"), Is.EqualTo(distributedTracing));
         Assert.That(_activities, Has.Count.EqualTo(distributedTracing ? 1 : 0));
     }
 
@@ -653,7 +653,7 @@ public class VoiceAgentRestTelemetryTests
             Assert.That(error.Message, Does.Contain("private-rest-error"));
         }
 
-        Activity span = GetOnlySdkSpan("BetaVoiceAgentsTelephony.CreateTelephonyCallJob");
+        Activity span = GetOnlySdkSpan("VoiceAgentsTelephony.CreateTelephonyCallJob");
         Assert.That(span.Status, Is.EqualTo(noThrow ? ActivityStatusCode.Unset : ActivityStatusCode.Error));
         Assert.That(span.GetTagItem("error.type"), Is.EqualTo(noThrow ? null : "503"));
         Assert.That(span.GetTagItem("az.ai.voice_agents.operation"), Is.Null);
@@ -731,8 +731,8 @@ public class VoiceAgentRestTelemetryTests
     public async Task ReadsAndListsDoNotAddGenAiScopes(bool isAsync)
     {
         AgentAdministrationClient client = CreateClient(isAsync, _ => new MockPipelineResponse(200).WithContent("""{"data":[],"has_more":false}"""));
-        BetaVoiceAgentsTelephony telephony = client.GetBetaVoiceAgentTelephony();
-        BetaVoiceAgentsConversations conversations = client.GetBetaVoiceAgentEndpointConversations();
+        VoiceAgentsTelephony telephony = client.GetVoiceAgentTelephony();
+        VoiceAgentsConversations conversations = client.GetVoiceAgentEndpointConversations();
 
         if (isAsync)
         {
@@ -752,8 +752,8 @@ public class VoiceAgentRestTelemetryTests
         }
 
         Assert.That(_activities.Where(a => a.Source.Name == SourceName), Is.Empty);
-        Assert.That(_activities.Select(a => a.OperationName), Does.Contain("BetaVoiceAgentsTelephony.GetTelephonyCallJob"));
-        Assert.That(_activities.Select(a => a.OperationName), Does.Contain("BetaVoiceAgentsConversations.GetAgentConversation"));
+        Assert.That(_activities.Select(a => a.OperationName), Does.Contain("VoiceAgentsTelephony.GetTelephonyCallJob"));
+        Assert.That(_activities.Select(a => a.OperationName), Does.Contain("VoiceAgentsConversations.GetAgentConversation"));
     }
 
     [TestCase(false)]
@@ -763,7 +763,7 @@ public class VoiceAgentRestTelemetryTests
         AgentAdministrationClient client = CreateClient(isAsync, _ => new MockPipelineResponse(202).WithContent(ResponseBody));
         ClientResult result = await Mutate(client, "create_call_job", isAsync, false, new RequestOptions { BufferResponse = false });
 
-        Activity span = GetOnlySdkSpan("BetaVoiceAgentsTelephony.CreateTelephonyCallJob");
+        Activity span = GetOnlySdkSpan("VoiceAgentsTelephony.CreateTelephonyCallJob");
         Assert.That(span.GetTagItem("az.ai.voice_agents.telephony.call_job.id"), Is.Null);
         Assert.That(span.GetTagItem("az.ai.voice_agents.call_job.status"), Is.Null);
         BinaryData responseContent = isAsync
@@ -781,7 +781,7 @@ public class VoiceAgentRestTelemetryTests
         ClientResult result = await Mutate(client, "create_call_job", isAsync, false);
 
         Assert.That(result.GetRawResponse().Content.ToString(), Is.EqualTo("not-json-private-rest-content"));
-        Activity span = GetOnlySdkSpan("BetaVoiceAgentsTelephony.CreateTelephonyCallJob");
+        Activity span = GetOnlySdkSpan("VoiceAgentsTelephony.CreateTelephonyCallJob");
         Assert.That(span.Status, Is.EqualTo(ActivityStatusCode.Unset));
         Assert.That(span.GetTagItem("error.type"), Is.Null);
         Assert.That(span.GetTagItem("az.ai.voice_agents.telemetry.error.type"), Is.Null);
@@ -839,7 +839,7 @@ public class VoiceAgentRestTelemetryTests
         using Activity parent = new Activity("caller").SetIdFormat(ActivityIdFormat.W3C).Start();
         await Mutate(client, "create_call_job", isAsync, false);
 
-        Activity span = GetOnlySdkSpan("BetaVoiceAgentsTelephony.CreateTelephonyCallJob");
+        Activity span = GetOnlySdkSpan("VoiceAgentsTelephony.CreateTelephonyCallJob");
         Assert.That(span.IsAllDataRequested, Is.False);
         Assert.That(span.ParentSpanId, Is.EqualTo(parent.SpanId));
         Assert.That(Activity.Current, Is.SameAs(parent));
@@ -876,17 +876,17 @@ public class VoiceAgentRestTelemetryTests
         _listener.Dispose();
         using ActivityListener generic = new()
         {
-            ShouldListenTo = source => source.Name == "Azure.AI.Projects.Agents.BetaVoiceAgentsConversations",
+            ShouldListenTo = source => source.Name == "Azure.AI.Projects.Agents.VoiceAgentsConversations",
             Sample = (ref ActivityCreationOptions<ActivityContext> _) => ActivitySamplingResult.AllDataAndRecorded,
             ActivityStopped = activity => _activities.Enqueue(activity)
         };
         ActivitySource.AddActivityListener(generic);
         AgentAdministrationClient client = CreateClient(true, _ => new MockPipelineResponse(204));
 
-        await client.GetBetaVoiceAgentEndpointConversations().DeleteAgentConversationAsync(AgentName, "conversation");
+        await client.GetVoiceAgentEndpointConversations().DeleteAgentConversationAsync(AgentName, "conversation");
 
         Assert.That(_activities, Has.Count.EqualTo(1));
-        Assert.That(_activities.Single().OperationName, Is.EqualTo("BetaVoiceAgentsConversations.DeleteAgentConversation"));
+        Assert.That(_activities.Single().OperationName, Is.EqualTo("VoiceAgentsConversations.DeleteAgentConversation"));
     }
 
     private Activity GetOnlyGenAiSpan()
@@ -1042,15 +1042,15 @@ public class VoiceAgentRestTelemetryTests
 
     private static string MutationScopeName(string operation) => operation switch
     {
-        "create_call_job" => "BetaVoiceAgentsTelephony.CreateTelephonyCallJob",
-        "cancel_call_job" => "BetaVoiceAgentsTelephony.CancelTelephonyCallJob",
-        "replace_transfer_targets" => "BetaVoiceAgentsTelephony.ReplaceTelephonyTransferTargets",
-        "end_call" => "BetaVoiceAgentsTelephony.EndTelephonyCall",
-        "transfer_call" => "BetaVoiceAgentsTelephony.TransferTelephonyCall",
-        "create_binding" => "BetaVoiceAgentsTelephony.CreateTelephonyBinding",
-        "update_binding" => "BetaVoiceAgentsTelephony.UpdateTelephonyBinding",
-        "delete_binding" => "BetaVoiceAgentsTelephony.DeleteTelephonyBinding",
-        "delete" => "BetaVoiceAgentsConversations.DeleteAgentConversation",
+        "create_call_job" => "VoiceAgentsTelephony.CreateTelephonyCallJob",
+        "cancel_call_job" => "VoiceAgentsTelephony.CancelTelephonyCallJob",
+        "replace_transfer_targets" => "VoiceAgentsTelephony.ReplaceTelephonyTransferTargets",
+        "end_call" => "VoiceAgentsTelephony.EndTelephonyCall",
+        "transfer_call" => "VoiceAgentsTelephony.TransferTelephonyCall",
+        "create_binding" => "VoiceAgentsTelephony.CreateTelephonyBinding",
+        "update_binding" => "VoiceAgentsTelephony.UpdateTelephonyBinding",
+        "delete_binding" => "VoiceAgentsTelephony.DeleteTelephonyBinding",
+        "delete" => "VoiceAgentsConversations.DeleteAgentConversation",
         _ => throw new ArgumentOutOfRangeException(nameof(operation))
     };
 
@@ -1081,8 +1081,8 @@ public class VoiceAgentRestTelemetryTests
 
     private static async Task<ClientResult> Mutate(AgentAdministrationClient client, string operation, bool isAsync, bool typed, RequestOptions options = null)
     {
-        BetaVoiceAgentsConversations conversations = client.GetBetaVoiceAgentEndpointConversations();
-        BetaVoiceAgentsTelephony telephony = client.GetBetaVoiceAgentTelephony();
+        VoiceAgentsConversations conversations = client.GetVoiceAgentEndpointConversations();
+        VoiceAgentsTelephony telephony = client.GetVoiceAgentTelephony();
         if (typed)
         {
             return operation switch

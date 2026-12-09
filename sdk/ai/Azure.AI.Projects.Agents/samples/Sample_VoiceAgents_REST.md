@@ -119,7 +119,7 @@ string callJobId = Environment.GetEnvironmentVariable("VOICE_TELEPHONY_CALL_JOB_
 AgentAdministrationClient administration = new(
     new Uri(projectEndpoint),
     new DefaultAzureCredential());
-BetaVoiceAgentsTelephony telephony = administration.GetBetaVoiceAgentTelephony();
+VoiceAgentsTelephony telephony = administration.GetVoiceAgentTelephony();
 using CancellationTokenSource timeout = new(TimeSpan.FromMinutes(1));
 
 await foreach (TelephonyBindingListItem binding in telephony.GetTelephonyBindingsAsync(

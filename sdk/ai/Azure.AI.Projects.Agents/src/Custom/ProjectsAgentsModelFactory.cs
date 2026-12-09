@@ -8,7 +8,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Azure.AI.Extensions.OpenAI;
 using OpenAI.Responses;
-using static Azure.Core.Pipeline.TaskExtensions;
 
 namespace Azure.AI.Projects.Agents;
 
@@ -416,24 +415,12 @@ public static partial class ProjectsAgentsModelFactory
 
     /// <summary> A greeting authored by the session model from a scoped opening-turn prompt. </summary>
     /// <param name="prompt"> The Handlebars prompt that guides the opening turn. </param>
-    /// <param name="internalToolChoice"> The tool-selection policy for the opening response. Defaults to `none`. </param>
-    /// <returns> A new <see cref="Agents.VoiceAgentLlmGeneratedGreetingConfiguration"/> instance for mocking. </returns>
-    [Experimental("AAIP001")]
-    internal static VoiceAgentLlmGeneratedGreetingConfiguration VoiceAgentLlmGeneratedGreetingConfig(string prompt = default, BinaryData internalToolChoice = default)
-    {
-        return new VoiceAgentLlmGeneratedGreetingConfiguration("llm_generated", additionalBinaryDataProperties: null, prompt, internalToolChoice);
-    }
-
-    /// <summary> A greeting authored by the session model from a scoped opening-turn prompt. </summary>
-    /// <param name="prompt"> The Handlebars prompt that guides the opening turn. </param>
     /// <param name="toolChoice"> The tool-selection policy for the opening response. Defaults to `none`. </param>
     /// <returns> A new <see cref="Agents.VoiceAgentLlmGeneratedGreetingConfiguration"/> instance for mocking. </returns>
     [Experimental("AAIP001")]
     public static VoiceAgentLlmGeneratedGreetingConfiguration VoiceAgentLlmGeneratedGreetingConfiguration(string prompt = default, ToolChoiceOption toolChoice = null)
     {
-        return new VoiceAgentLlmGeneratedGreetingConfiguration(
-            type: "llm_generated",
-            additionalBinaryDataProperties: null,
+        return VoiceAgentLlmGeneratedGreetingConfiguration(
             prompt: prompt,
             internalToolChoice: ModelReaderWriter.Write(toolChoice, ModelReaderWriterOptions.Json, AzureAIProjectsAgentsContext.Default));
     }

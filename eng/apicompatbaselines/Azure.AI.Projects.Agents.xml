@@ -3,6 +3,14 @@
 <Suppressions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:Azure.AI.Projects.Agents.BetaVoiceAgentsConversations</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
     <Target>T:Azure.AI.Projects.Agents.CreateTeamsPhoneExtensibilityTelephonyBindingContent</Target>
   </Suppression>
   <Suppression>
@@ -51,31 +59,15 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.AgentAdministrationClient.GetBetaVoiceAgentEndpointConversations</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.AgentAdministrationClient.GetBetaVoiceAgentTelephony</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:Azure.AI.Projects.Agents.AgentsSkill.get_CreatedOn</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.CreateTelephonyBinding(System.String,Azure.AI.Projects.Agents.CreateTelephonyBindingContent,System.Threading.CancellationToken)</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.CreateTelephonyBindingAsync(System.String,Azure.AI.Projects.Agents.CreateTelephonyBindingContent,System.Threading.CancellationToken)</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.CreateTelephonyCallJob(System.String,System.String,Azure.AI.Projects.Agents.CreateTelephonyCallJobContent,System.Threading.CancellationToken)</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.CreateTelephonyCallJobAsync(System.String,System.String,Azure.AI.Projects.Agents.CreateTelephonyCallJobContent,System.Threading.CancellationToken)</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.GetTelephonyBindings(System.String,System.Nullable{Azure.AI.Projects.Agents.TelephonyProvider},System.Nullable{Azure.AI.Projects.Agents.TelephonyBindingStatus},System.Nullable{System.Int32},System.Nullable{Azure.AI.Projects.Agents.AgentListOrder},System.String,System.String,System.Threading.CancellationToken)</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.GetTelephonyBindingsAsync(System.String,System.Nullable{Azure.AI.Projects.Agents.TelephonyProvider},System.Nullable{Azure.AI.Projects.Agents.TelephonyBindingStatus},System.Nullable{System.Int32},System.Nullable{Azure.AI.Projects.Agents.AgentListOrder},System.String,System.String,System.Threading.CancellationToken)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>

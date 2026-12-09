@@ -28,7 +28,7 @@ namespace Azure.AI.Projects.Agents;
 [CodeGenSuppress("GetAgentConversationResponses", typeof(string), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]
 [CodeGenSuppress("GetAgentConversationResponsesAsync", typeof(string), typeof(string), typeof(int?), typeof(AgentListOrder?), typeof(string), typeof(string), typeof(CancellationToken))]
 [CodeGenSuppress("GetAgentConversationResponsesAsync", typeof(string), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]
-public partial class BetaVoiceAgentsConversations
+public partial class VoiceAgentsConversations
 {
     /// <summary>
     /// Returns the conversations persisted for the specified voice agent endpoint.

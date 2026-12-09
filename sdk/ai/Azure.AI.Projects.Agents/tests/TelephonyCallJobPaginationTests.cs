@@ -31,7 +31,7 @@ public class TelephonyCallJobPaginationTests
     [TestCase("DeleteTelephonyCallJobAsync")]
     public void CallJobListAndDeleteRemainInternal(string name)
     {
-        MethodInfo[] methods = typeof(BetaVoiceAgentsTelephony)
+        MethodInfo[] methods = typeof(VoiceAgentsTelephony)
             .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
             .Where(method => method.Name == name).ToArray();
 
@@ -50,7 +50,7 @@ public class TelephonyCallJobPaginationTests
         [Values(false, true)] bool hasMore)
     {
         string[] responses = hasMore ? [Page(1, true), Page(2, false)] : [Page(1, false)];
-        (BetaVoiceAgentsTelephony client, MockPipelineTransport transport) = CreateClient(isAsync, responses);
+        (VoiceAgentsTelephony client, MockPipelineTransport transport) = CreateClient(isAsync, responses);
         using CancellationTokenSource cancellation = new();
         RequestOptions options = new() { CancellationToken = cancellation.Token };
         options.SetHeader("x-pagination-test", "retained");
@@ -123,7 +123,7 @@ public class TelephonyCallJobPaginationTests
         [Values(false, true)] bool backward,
         [Values(null, "")] string missingCursor)
     {
-        (BetaVoiceAgentsTelephony client, MockPipelineTransport transport) = CreateClient(isAsync,
+        (VoiceAgentsTelephony client, MockPipelineTransport transport) = CreateClient(isAsync,
             Page(1, true, backward ? missingCursor : FirstCursor, backward ? LastCursor : missingCursor));
         RequestOptions options = new();
         JsonException tokenException;
@@ -157,7 +157,7 @@ public class TelephonyCallJobPaginationTests
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool backward)
     {
-        (BetaVoiceAgentsTelephony client, MockPipelineTransport transport) = CreateClient(isAsync, Page(1, true), Page(2, false));
+        (VoiceAgentsTelephony client, MockPipelineTransport transport) = CreateClient(isAsync, Page(1, true), Page(2, false));
         string after = backward ? null : InitialCursor;
         string before = backward ? InitialCursor : null;
         List<string> ids = [];
@@ -186,7 +186,7 @@ public class TelephonyCallJobPaginationTests
         [Values(false, true)] bool backward,
         [Values(null, "")] string missingCursor)
     {
-        (BetaVoiceAgentsTelephony client, MockPipelineTransport transport) = CreateClient(isAsync,
+        (VoiceAgentsTelephony client, MockPipelineTransport transport) = CreateClient(isAsync,
             Page(1, false, backward ? missingCursor : FirstCursor, backward ? LastCursor : missingCursor));
         if (isAsync)
         {
@@ -212,7 +212,7 @@ public class TelephonyCallJobPaginationTests
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool protocol)
     {
-        (BetaVoiceAgentsTelephony client, MockPipelineTransport transport) = CreateClient(isAsync, Page(1, true), Page(2, false));
+        (VoiceAgentsTelephony client, MockPipelineTransport transport) = CreateClient(isAsync, Page(1, true), Page(2, false));
         using CancellationTokenSource cancellation = new();
         RequestOptions options = new() { CancellationToken = cancellation.Token };
         int requests = 0;
@@ -243,7 +243,7 @@ public class TelephonyCallJobPaginationTests
         Assert.That(cancellationObserved, Is.True, "The continuation request's linked token must observe caller cancellation.");
     }
 
-    private static CollectionResult CreateCollection(BetaVoiceAgentsTelephony client, bool protocol, bool backward, RequestOptions options)
+    private static CollectionResult CreateCollection(VoiceAgentsTelephony client, bool protocol, bool backward, RequestOptions options)
     {
         string after = backward ? null : InitialCursor;
         string before = backward ? InitialCursor : null;
@@ -252,7 +252,7 @@ public class TelephonyCallJobPaginationTests
             : client.GetTelephonyCallJobs("agent", 7, AgentListOrder.Ascending, after, before, TelephonyCallJobStatus.Queued, "campaign", options.CancellationToken);
     }
 
-    private static AsyncCollectionResult CreateAsyncCollection(BetaVoiceAgentsTelephony client, bool protocol, bool backward, RequestOptions options)
+    private static AsyncCollectionResult CreateAsyncCollection(VoiceAgentsTelephony client, bool protocol, bool backward, RequestOptions options)
     {
         string after = backward ? null : InitialCursor;
         string before = backward ? InitialCursor : null;
@@ -284,7 +284,7 @@ public class TelephonyCallJobPaginationTests
         return $$"""{"data":[{{data}}],{{first}}{{last}}"has_more":{{hasMore.ToString().ToLowerInvariant()}}}""";
     }
 
-    private static (BetaVoiceAgentsTelephony Client, MockPipelineTransport Transport) CreateClient(bool isAsync, params string[] responses)
+    private static (VoiceAgentsTelephony Client, MockPipelineTransport Transport) CreateClient(bool isAsync, params string[] responses)
     {
         int index = 0;
         MockPipelineTransport transport = new(_ =>
@@ -300,7 +300,7 @@ public class TelephonyCallJobPaginationTests
         };
         AgentAdministrationClient administration = new(Endpoint, new FakeTokenProvider(),
             new AgentAdministrationClientOptions(AgentAdministrationClientOptions.ServiceVersion.V1) { Transport = transport });
-        return (administration.GetBetaVoiceAgentTelephony(), transport);
+        return (administration.GetVoiceAgentTelephony(), transport);
     }
 
     private sealed class FakeTokenProvider : AuthenticationTokenProvider

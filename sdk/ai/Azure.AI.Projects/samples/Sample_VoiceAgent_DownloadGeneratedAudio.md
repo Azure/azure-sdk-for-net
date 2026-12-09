@@ -26,7 +26,7 @@ BetaVoiceAgentsConversations conversations =
 
 ```C# Snippet:Sample_VoiceAgent_DownloadGeneratedAudio
 public static async Task DownloadAsync(
-    BetaVoiceAgentsConversations conversations,
+    VoiceAgentsConversations conversations,
     string agentName, string conversationId, string itemId,
     string outputPath, CancellationToken cancellationToken)
 {

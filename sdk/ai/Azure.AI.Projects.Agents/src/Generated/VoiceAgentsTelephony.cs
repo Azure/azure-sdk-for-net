@@ -12,23 +12,23 @@ using System.Threading.Tasks;
 
 namespace Azure.AI.Projects.Agents
 {
-    /// <summary> The BetaVoiceAgentsTelephony sub-client. </summary>
-    public partial class BetaVoiceAgentsTelephony
+    /// <summary> The VoiceAgentsTelephony sub-client. </summary>
+    public partial class VoiceAgentsTelephony
     {
         private readonly Uri _endpoint;
         private readonly string _apiVersion;
 
-        /// <summary> Initializes a new instance of BetaVoiceAgentsTelephony for mocking. </summary>
-        protected BetaVoiceAgentsTelephony()
+        /// <summary> Initializes a new instance of VoiceAgentsTelephony for mocking. </summary>
+        protected VoiceAgentsTelephony()
         {
         }
 
-        /// <summary> Initializes a new instance of BetaVoiceAgentsTelephony. </summary>
+        /// <summary> Initializes a new instance of VoiceAgentsTelephony. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal BetaVoiceAgentsTelephony(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal VoiceAgentsTelephony(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
@@ -58,7 +58,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult CreateTelephonyBinding(string agentName, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.CreateTelephonyBinding");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.CreateTelephonyBinding");
             scope.Start();
             try
             {
@@ -88,7 +88,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> CreateTelephonyBindingAsync(string agentName, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.CreateTelephonyBinding");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.CreateTelephonyBinding");
             scope.Start();
             try
             {
@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult GetTelephonyBinding(string agentName, string bindingId, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyBinding");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyBinding");
             scope.Start();
             try
             {
@@ -172,7 +172,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> GetTelephonyBindingAsync(string agentName, string bindingId, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyBinding");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyBinding");
             scope.Start();
             try
             {
@@ -228,7 +228,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult UpdateTelephonyBinding(string agentName, string bindingId, string ifMatch, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.UpdateTelephonyBinding");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.UpdateTelephonyBinding");
             scope.Start();
             try
             {
@@ -260,7 +260,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> UpdateTelephonyBindingAsync(string agentName, string bindingId, string ifMatch, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.UpdateTelephonyBinding");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.UpdateTelephonyBinding");
             scope.Start();
             try
             {
@@ -291,7 +291,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult DeleteTelephonyBinding(string agentName, string bindingId, string ifMatch, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.DeleteTelephonyBinding");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.DeleteTelephonyBinding");
             scope.Start();
             try
             {
@@ -322,7 +322,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> DeleteTelephonyBindingAsync(string agentName, string bindingId, string ifMatch, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.DeleteTelephonyBinding");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.DeleteTelephonyBinding");
             scope.Start();
             try
             {
@@ -376,7 +376,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult GetTelephonyCall(string agentName, string callId, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCall");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyCall");
             scope.Start();
             try
             {
@@ -406,7 +406,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> GetTelephonyCallAsync(string agentName, string callId, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCall");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyCall");
             scope.Start();
             try
             {
@@ -461,7 +461,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult TransferTelephonyCall(string agentName, string callId, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.TransferTelephonyCall");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.TransferTelephonyCall");
             scope.Start();
             try
             {
@@ -492,7 +492,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> TransferTelephonyCallAsync(string agentName, string callId, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.TransferTelephonyCall");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.TransferTelephonyCall");
             scope.Start();
             try
             {
@@ -550,7 +550,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult EndTelephonyCall(string agentName, string callId, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.EndTelephonyCall");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.EndTelephonyCall");
             scope.Start();
             try
             {
@@ -580,7 +580,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> EndTelephonyCallAsync(string agentName, string callId, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.EndTelephonyCall");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.EndTelephonyCall");
             scope.Start();
             try
             {
@@ -633,7 +633,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult GetTelephonyTransferTargets(string agentName, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyTransferTargets");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyTransferTargets");
             scope.Start();
             try
             {
@@ -662,7 +662,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> GetTelephonyTransferTargetsAsync(string agentName, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyTransferTargets");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyTransferTargets");
             scope.Start();
             try
             {
@@ -715,7 +715,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult ReplaceTelephonyTransferTargets(string agentName, string ifMatch, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.ReplaceTelephonyTransferTargets");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.ReplaceTelephonyTransferTargets");
             scope.Start();
             try
             {
@@ -746,7 +746,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> ReplaceTelephonyTransferTargetsAsync(string agentName, string ifMatch, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.ReplaceTelephonyTransferTargets");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.ReplaceTelephonyTransferTargets");
             scope.Start();
             try
             {
@@ -805,7 +805,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult CreateTelephonyCallJob(string agentName, string idempotencyKey, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.CreateTelephonyCallJob");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.CreateTelephonyCallJob");
             scope.Start();
             try
             {
@@ -836,7 +836,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> CreateTelephonyCallJobAsync(string agentName, string idempotencyKey, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.CreateTelephonyCallJob");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.CreateTelephonyCallJob");
             scope.Start();
             try
             {
@@ -910,7 +910,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual CollectionResult GetTelephonyCallJobs(string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJobs");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyCallJobs");
             scope.Start();
             try
             {
@@ -966,7 +966,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncCollectionResult GetTelephonyCallJobsAsync(string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJobs");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyCallJobs");
             scope.Start();
             try
             {
@@ -1080,7 +1080,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult DeleteTelephonyCallJob(string agentName, string callJobId, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.DeleteTelephonyCallJob");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.DeleteTelephonyCallJob");
             scope.Start();
             try
             {
@@ -1110,7 +1110,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> DeleteTelephonyCallJobAsync(string agentName, string callJobId, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.DeleteTelephonyCallJob");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.DeleteTelephonyCallJob");
             scope.Start();
             try
             {
@@ -1162,7 +1162,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult GetTelephonyCallJob(string agentName, string callJobId, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJob");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyCallJob");
             scope.Start();
             try
             {
@@ -1192,7 +1192,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> GetTelephonyCallJobAsync(string agentName, string callJobId, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJob");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyCallJob");
             scope.Start();
             try
             {
@@ -1247,7 +1247,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual ClientResult CancelTelephonyCallJob(string agentName, string callJobId, string ifMatch, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.CancelTelephonyCallJob");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.CancelTelephonyCallJob");
             scope.Start();
             try
             {
@@ -1278,7 +1278,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         internal virtual async Task<ClientResult> CancelTelephonyCallJobAsync(string agentName, string callJobId, string ifMatch, string foundryFeatures, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.CancelTelephonyCallJob");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsTelephony.CancelTelephonyCallJob");
             scope.Start();
             try
             {

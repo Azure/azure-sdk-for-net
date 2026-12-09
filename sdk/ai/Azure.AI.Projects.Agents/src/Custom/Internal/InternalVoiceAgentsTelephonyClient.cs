@@ -9,7 +9,7 @@ using System.Threading;
 namespace Azure.AI.Projects.Agents;
 
 // Override the existing virtual methods so generated paging stays untouched.
-internal sealed class InternalVoiceAgentsTelephonyClient : BetaVoiceAgentsTelephony
+internal sealed class InternalVoiceAgentsTelephonyClient : VoiceAgentsTelephony
 {
     internal InternalVoiceAgentsTelephonyClient(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
         : base(clientDiagnostics, pipeline, endpoint, apiVersion)

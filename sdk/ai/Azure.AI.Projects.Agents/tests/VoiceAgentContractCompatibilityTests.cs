@@ -13,7 +13,6 @@ using Microsoft.ClientModel.TestFramework;
 using Microsoft.ClientModel.TestFramework.TestProxy.Admin;
 using NUnit.Framework;
 using OpenAI.Realtime;
-using static Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony;
 
 #pragma warning disable AAIP001, AAIP002, OPENAI001, OPENAI002
 
@@ -179,8 +178,8 @@ public class VoiceAgentContractCompatibilityTests
     [TestCase(typeof(TelephonyBinding))]
     [TestCase(typeof(TwilioTelephonyBinding))]
     [TestCase(typeof(TeamsPhoneExtensibilityTelephonyBinding))]
-    [TestCase(typeof(BetaVoiceAgentsConversations))]
-    [TestCase(typeof(BetaVoiceAgentsTelephony))]
+    [TestCase(typeof(VoiceAgentsConversations))]
+    [TestCase(typeof(VoiceAgentsTelephony))]
     [TestCase(typeof(GenerateVoiceAgentContent))]
     public void CoreVoiceTypesAreNotBlanketPreview(Type type)
     {
@@ -246,10 +245,10 @@ public class VoiceAgentContractCompatibilityTests
     public void CoreConversationClientFactoryIsNotPreview()
     {
         Assert.That(typeof(AgentAdministrationClient)
-            .GetMethod(nameof(AgentAdministrationClient.GetBetaVoiceAgentEndpointConversations))
+            .GetMethod(nameof(AgentAdministrationClient.GetVoiceAgentEndpointConversations))
             .GetCustomAttribute<ExperimentalAttribute>(), Is.Null);
         Assert.That(typeof(AgentAdministrationClient)
-            .GetMethod(nameof(AgentAdministrationClient.GetBetaVoiceAgentTelephony))
+            .GetMethod(nameof(AgentAdministrationClient.GetVoiceAgentTelephony))
             .GetCustomAttribute<ExperimentalAttribute>(), Is.Null);
     }
 

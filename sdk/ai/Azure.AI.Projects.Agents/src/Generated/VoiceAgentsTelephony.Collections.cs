@@ -11,11 +11,11 @@ using System.Threading.Tasks;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
-    public partial class BetaVoiceAgentsTelephony
+    public partial class VoiceAgentsTelephony
     {
         internal partial class GetTelephonyCallJobsCollectionResult : CollectionResult
         {
-            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly VoiceAgentsTelephony _client;
             private readonly string _agentName;
             private readonly int? _limit;
             private readonly string _order;
@@ -26,7 +26,7 @@ namespace Azure.AI.Projects.Agents
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetTelephonyCallJobsCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The BetaVoiceAgentsTelephony client used to send requests. </param>
+            /// <param name="client"> The VoiceAgentsTelephony client used to send requests. </param>
             /// <param name="agentName"> The owning voice agent. Authorization is applied before pagination. </param>
             /// <param name="limit">
             /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
@@ -49,7 +49,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="status"> Optional lifecycle filter. </param>
             /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetTelephonyCallJobsCollectionResult(BetaVoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
+            public GetTelephonyCallJobsCollectionResult(VoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
             {
                 _client = client;
                 _agentName = agentName;
@@ -102,7 +102,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="message"> The pipeline message containing the request to send. </param>
             private ClientResult GetNextResponse(PipelineMessage message)
             {
-                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJobs");
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyCallJobs");
                 scope.Start();
                 try
                 {
@@ -118,7 +118,7 @@ namespace Azure.AI.Projects.Agents
 
         internal partial class GetTelephonyCallJobsAsyncCollectionResult : AsyncCollectionResult
         {
-            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly VoiceAgentsTelephony _client;
             private readonly string _agentName;
             private readonly int? _limit;
             private readonly string _order;
@@ -129,7 +129,7 @@ namespace Azure.AI.Projects.Agents
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetTelephonyCallJobsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The BetaVoiceAgentsTelephony client used to send requests. </param>
+            /// <param name="client"> The VoiceAgentsTelephony client used to send requests. </param>
             /// <param name="agentName"> The owning voice agent. Authorization is applied before pagination. </param>
             /// <param name="limit">
             /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
@@ -152,7 +152,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="status"> Optional lifecycle filter. </param>
             /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetTelephonyCallJobsAsyncCollectionResult(BetaVoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
+            public GetTelephonyCallJobsAsyncCollectionResult(VoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
             {
                 _client = client;
                 _agentName = agentName;
@@ -205,7 +205,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="message"> The pipeline message containing the request to send. </param>
             private async ValueTask<ClientResult> GetNextResponseAsync(PipelineMessage message)
             {
-                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJobs");
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyCallJobs");
                 scope.Start();
                 try
                 {
@@ -221,7 +221,7 @@ namespace Azure.AI.Projects.Agents
 
         internal partial class GetTelephonyCallJobsCollectionResultOfT : CollectionResult<TelephonyCallJob>
         {
-            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly VoiceAgentsTelephony _client;
             private readonly string _agentName;
             private readonly int? _limit;
             private readonly string _order;
@@ -232,7 +232,7 @@ namespace Azure.AI.Projects.Agents
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetTelephonyCallJobsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The BetaVoiceAgentsTelephony client used to send requests. </param>
+            /// <param name="client"> The VoiceAgentsTelephony client used to send requests. </param>
             /// <param name="agentName"> The owning voice agent. Authorization is applied before pagination. </param>
             /// <param name="limit">
             /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
@@ -255,7 +255,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="status"> Optional lifecycle filter. </param>
             /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetTelephonyCallJobsCollectionResultOfT(BetaVoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
+            public GetTelephonyCallJobsCollectionResultOfT(VoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
             {
                 _client = client;
                 _agentName = agentName;
@@ -316,7 +316,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="message"> The pipeline message containing the request to send. </param>
             private ClientResult GetNextResponse(PipelineMessage message)
             {
-                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJobs");
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyCallJobs");
                 scope.Start();
                 try
                 {
@@ -332,7 +332,7 @@ namespace Azure.AI.Projects.Agents
 
         internal partial class GetTelephonyCallJobsAsyncCollectionResultOfT : AsyncCollectionResult<TelephonyCallJob>
         {
-            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly VoiceAgentsTelephony _client;
             private readonly string _agentName;
             private readonly int? _limit;
             private readonly string _order;
@@ -343,7 +343,7 @@ namespace Azure.AI.Projects.Agents
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetTelephonyCallJobsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The BetaVoiceAgentsTelephony client used to send requests. </param>
+            /// <param name="client"> The VoiceAgentsTelephony client used to send requests. </param>
             /// <param name="agentName"> The owning voice agent. Authorization is applied before pagination. </param>
             /// <param name="limit">
             /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
@@ -366,7 +366,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="status"> Optional lifecycle filter. </param>
             /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetTelephonyCallJobsAsyncCollectionResultOfT(BetaVoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
+            public GetTelephonyCallJobsAsyncCollectionResultOfT(VoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
             {
                 _client = client;
                 _agentName = agentName;
@@ -431,7 +431,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="message"> The pipeline message containing the request to send. </param>
             private async ValueTask<ClientResult> GetNextResponseAsync(PipelineMessage message)
             {
-                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJobs");
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("VoiceAgentsTelephony.GetTelephonyCallJobs");
                 scope.Start();
                 try
                 {

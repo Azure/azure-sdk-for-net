@@ -19,22 +19,22 @@ namespace Azure.AI.Projects.Agents
     /// default) nothing is persisted, so these routes return `404`. The merged-recording routes additionally
     /// require the session to have ended and return `409` while it is still in progress.
     /// </summary>
-    public partial class BetaVoiceAgentsConversations
+    public partial class VoiceAgentsConversations
     {
         private readonly Uri _endpoint;
         private readonly string _apiVersion;
 
-        /// <summary> Initializes a new instance of BetaVoiceAgentsConversations for mocking. </summary>
-        protected BetaVoiceAgentsConversations()
+        /// <summary> Initializes a new instance of VoiceAgentsConversations for mocking. </summary>
+        protected VoiceAgentsConversations()
         {
         }
 
-        /// <summary> Initializes a new instance of BetaVoiceAgentsConversations. </summary>
+        /// <summary> Initializes a new instance of VoiceAgentsConversations. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal BetaVoiceAgentsConversations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal VoiceAgentsConversations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
@@ -66,7 +66,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual ClientResult GetAgentConversation(string agentName, string conversationId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversation");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversation");
             scope.Start();
             try
             {
@@ -101,7 +101,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<ClientResult> GetAgentConversationAsync(string agentName, string conversationId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversation");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversation");
             scope.Start();
             try
             {
@@ -174,7 +174,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual ClientResult DeleteAgentConversation(string agentName, string conversationId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.DeleteAgentConversation");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.DeleteAgentConversation");
             scope.Start();
             try
             {
@@ -209,7 +209,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<ClientResult> DeleteAgentConversationAsync(string agentName, string conversationId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.DeleteAgentConversation");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.DeleteAgentConversation");
             scope.Start();
             try
             {
@@ -281,7 +281,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual ClientResult GetAgentConversationResponse(string agentName, string conversationId, string responseId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationResponse");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationResponse");
             scope.Start();
             try
             {
@@ -318,7 +318,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<ClientResult> GetAgentConversationResponseAsync(string agentName, string conversationId, string responseId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationResponse");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationResponse");
             scope.Start();
             try
             {
@@ -400,7 +400,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual ClientResult GetAgentConversationItem(string agentName, string conversationId, string itemId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationItem");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationItem");
             scope.Start();
             try
             {
@@ -440,7 +440,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<ClientResult> GetAgentConversationItemAsync(string agentName, string conversationId, string itemId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationItem");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationItem");
             scope.Start();
             try
             {
@@ -481,7 +481,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual ClientResult GetAgentConversationAudioItem(string agentName, string conversationId, string itemId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationAudioItem");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationAudioItem");
             scope.Start();
             try
             {
@@ -522,7 +522,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<ClientResult> GetAgentConversationAudioItemAsync(string agentName, string conversationId, string itemId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationAudioItem");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationAudioItem");
             scope.Start();
             try
             {
@@ -612,7 +612,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual ClientResult GetAgentConversationAudioItemContent(string agentName, string conversationId, string itemId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationAudioItemContent");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationAudioItemContent");
             scope.Start();
             try
             {
@@ -652,7 +652,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<ClientResult> GetAgentConversationAudioItemContentAsync(string agentName, string conversationId, string itemId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationAudioItemContent");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationAudioItemContent");
             scope.Start();
             try
             {
@@ -739,7 +739,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual ClientResult GetAgentConversationGeneratedAudioItem(string agentName, string conversationId, string itemId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationGeneratedAudioItem");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationGeneratedAudioItem");
             scope.Start();
             try
             {
@@ -778,7 +778,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<ClientResult> GetAgentConversationGeneratedAudioItemAsync(string agentName, string conversationId, string itemId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationGeneratedAudioItem");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationGeneratedAudioItem");
             scope.Start();
             try
             {
@@ -865,7 +865,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual ClientResult GetAgentConversationGeneratedAudioItemContent(string agentName, string conversationId, string itemId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationGeneratedAudioItemContent");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationGeneratedAudioItemContent");
             scope.Start();
             try
             {
@@ -906,7 +906,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<ClientResult> GetAgentConversationGeneratedAudioItemContentAsync(string agentName, string conversationId, string itemId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationGeneratedAudioItemContent");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationGeneratedAudioItemContent");
             scope.Start();
             try
             {
@@ -1000,7 +1000,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual ClientResult GetAgentConversationAudio(string agentName, string conversationId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationAudio");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationAudio");
             scope.Start();
             try
             {
@@ -1043,7 +1043,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<ClientResult> GetAgentConversationAudioAsync(string agentName, string conversationId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationAudio");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationAudio");
             scope.Start();
             try
             {
@@ -1139,7 +1139,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual ClientResult GetAgentConversationAudioContent(string agentName, string conversationId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationAudioContent");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationAudioContent");
             scope.Start();
             try
             {
@@ -1181,7 +1181,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<ClientResult> GetAgentConversationAudioContentAsync(string agentName, string conversationId, RequestOptions options)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsConversations.GetAgentConversationAudioContent");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("VoiceAgentsConversations.GetAgentConversationAudioContent");
             scope.Start();
             try
             {

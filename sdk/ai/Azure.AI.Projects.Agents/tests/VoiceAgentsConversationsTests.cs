@@ -12,9 +12,9 @@ using NUnit.Framework;
 #pragma warning disable AAIP002
 namespace Azure.AI.Projects.Agents.Tests;
 
-public class BetaVoiceAgentsConversationsTests : AgentsTestBase
+public class VoiceAgentsConversationsTests : AgentsTestBase
 {
-    public BetaVoiceAgentsConversationsTests(bool isAsync) : base(isAsync)
+    public VoiceAgentsConversationsTests(bool isAsync) : base(isAsync)
     {
         ProjectsTestSanitizers.ApplyLegacyRealtimeVoiceRecordingDefaults(this);
         ProjectsTestSanitizers.ApplyLegacyVoiceHistoryRecordingHeaders(this);
@@ -50,7 +50,7 @@ public class BetaVoiceAgentsConversationsTests : AgentsTestBase
     public async Task TestGetAgentConversationsReturnsEmptyForNewAgent()
     {
         AgentAdministrationClient agentsClient = GetTestClient();
-        BetaVoiceAgentsConversations conversationsClient = agentsClient.GetBetaVoiceAgentEndpointConversations();
+        VoiceAgentsConversations conversationsClient = agentsClient.GetVoiceAgentEndpointConversations();
         string agentName = await EnsureConversationsAgentAsync(agentsClient);
 
         List<VoiceConversation> conversations = await conversationsClient
@@ -65,7 +65,7 @@ public class BetaVoiceAgentsConversationsTests : AgentsTestBase
     public async Task TestGetAgentConversationThrowsForUnknownConversation()
     {
         AgentAdministrationClient agentsClient = GetTestClient();
-        BetaVoiceAgentsConversations conversationsClient = agentsClient.GetBetaVoiceAgentEndpointConversations();
+        VoiceAgentsConversations conversationsClient = agentsClient.GetVoiceAgentEndpointConversations();
         string agentName = await EnsureConversationsAgentAsync(agentsClient);
 
         // The service's conversation-id format validator rejects an arbitrary fake id -- including
@@ -91,7 +91,7 @@ public class BetaVoiceAgentsConversationsTests : AgentsTestBase
     public async Task TestConversationSubResourcesThrowForUnknownIds()
     {
         AgentAdministrationClient agentsClient = GetTestClient();
-        BetaVoiceAgentsConversations conversationsClient = agentsClient.GetBetaVoiceAgentEndpointConversations();
+        VoiceAgentsConversations conversationsClient = agentsClient.GetVoiceAgentEndpointConversations();
         string agentName = await EnsureConversationsAgentAsync(agentsClient);
         // See comment on TestGetAgentConversationThrowsForUnknownConversation: the service's id
         // format validator rejects these before a not-found check is reached, so only a generic

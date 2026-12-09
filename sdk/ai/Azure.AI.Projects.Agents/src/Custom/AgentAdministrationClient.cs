@@ -61,8 +61,8 @@ public partial class AgentAdministrationClient
     [Experimental("AAIP001")]
     private ProjectAgentSkills _cachedAgentSkills;
     private AgentOptimizationJobs _cachedAgentOptimizationJobs;
-    private BetaVoiceAgentsConversations _cachedAgentEndpointConversations;
-    private BetaVoiceAgentsTelephony _cachedAgentTelephony;
+    private VoiceAgentsConversations _cachedAgentEndpointConversations;
+    private VoiceAgentsTelephony _cachedAgentTelephony;
     [Experimental("AAIP001")]
     private TelephonyCampaigns _cachedAgentTelephonyCampaigns;
     private AgentOptimizationJobCandidates _cachedAgentOptimizationJobCandidates;
@@ -1142,15 +1142,15 @@ public partial class AgentAdministrationClient
     }
 
     /// <summary> Gets the client for the voice Agent. </summary>
-    public virtual BetaVoiceAgentsConversations GetBetaVoiceAgentEndpointConversations()
+    public virtual VoiceAgentsConversations GetVoiceAgentEndpointConversations()
     {
-        return Volatile.Read(ref _cachedAgentEndpointConversations) ?? Interlocked.CompareExchange(ref _cachedAgentEndpointConversations, new BetaVoiceAgentsConversations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentEndpointConversations;
+        return Volatile.Read(ref _cachedAgentEndpointConversations) ?? Interlocked.CompareExchange(ref _cachedAgentEndpointConversations, new VoiceAgentsConversations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentEndpointConversations;
     }
 
     /// <summary>
     /// Gets the AgentTelephony sub-client.
     /// </summary>
-    public virtual BetaVoiceAgentsTelephony GetBetaVoiceAgentTelephony()
+    public virtual VoiceAgentsTelephony GetVoiceAgentTelephony()
     {
         return Volatile.Read(ref _cachedAgentTelephony) ?? Interlocked.CompareExchange(ref _cachedAgentTelephony, new InternalVoiceAgentsTelephonyClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentTelephony;
     }

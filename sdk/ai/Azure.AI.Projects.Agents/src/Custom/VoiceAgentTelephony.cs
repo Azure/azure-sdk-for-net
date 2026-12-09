@@ -19,7 +19,7 @@ namespace Azure.AI.Projects.Agents;
 [CodeGenSuppress("GetTelephonyCallsAsync", typeof(string), typeof(AgentDefinitionOptInKeys?), typeof(TelephonyProvider?), typeof(TelephonyCallStatus?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(int?), typeof(AgentListOrder?), typeof(string), typeof(string), typeof(CancellationToken))]
 [CodeGenSuppress("GetTelephonyCalls", typeof(string), typeof(string), typeof(string), typeof(string), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]
 [CodeGenSuppress("GetTelephonyCallsAsync", typeof(string), typeof(string), typeof(string), typeof(string), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]
-public partial class BetaVoiceAgentsTelephony
+public partial class VoiceAgentsTelephony
 {
     /// <summary> Creates a telephony binding for the voice agent named in the path. </summary>
     /// <param name="agentName"> The name of the voice agent that owns the binding. </param>

@@ -5,7 +5,7 @@
 namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
-    public partial class BetaVoiceAgentsConversations
+    public partial class VoiceAgentsConversations
     {
     }
 }

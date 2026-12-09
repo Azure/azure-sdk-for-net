@@ -60,11 +60,11 @@ public class AgentTelephonyProtocolTests
          "revision":1,"created_at":1700000000,"updated_at":1700000000}
         """;
 
-    private static (BetaVoiceAgentsTelephony Client, MockPipelineTransport Transport, AgentAdministrationClient Administration) CreateClient(
+    private static (VoiceAgentsTelephony Client, MockPipelineTransport Transport, AgentAdministrationClient Administration) CreateClient(
         bool isAsync = true, int status = 200, string response = "{}")
         => CreateClient(isAsync, new MockPipelineResponse(status).WithContent(response));
 
-    private static (BetaVoiceAgentsTelephony Client, MockPipelineTransport Transport, AgentAdministrationClient Administration) CreateClient(
+    private static (VoiceAgentsTelephony Client, MockPipelineTransport Transport, AgentAdministrationClient Administration) CreateClient(
         bool isAsync, params MockPipelineResponse[] responses)
     {
         int index = 0;
@@ -76,7 +76,7 @@ public class AgentTelephonyProtocolTests
         { ExpectSyncPipeline = !isAsync };
         AgentAdministrationClientOptions options = new() { Transport = transport };
         AgentAdministrationClient agentsClient = new(new Uri(FakeEndpoint), new FakeTokenProvider(), options);
-        return (agentsClient.GetBetaVoiceAgentTelephony(), transport, agentsClient);
+        return (agentsClient.GetVoiceAgentTelephony(), transport, agentsClient);
     }
 
     private static readonly (string Name, string Method, string Path, string IfMatch, string ContentType, int Status, string Response)[] s_cases =
@@ -438,7 +438,7 @@ public class AgentTelephonyProtocolTests
         Assert.That(transport.Requests, Is.Empty);
     }
 
-    private static async Task<ClientResult> InvokeProtocolAsync(BetaVoiceAgentsTelephony client, string operation, bool isAsync, RequestOptions options)
+    private static async Task<ClientResult> InvokeProtocolAsync(VoiceAgentsTelephony client, string operation, bool isAsync, RequestOptions options)
     {
         string json = operation switch
         {
@@ -485,7 +485,7 @@ public class AgentTelephonyProtocolTests
             };
     }
 
-    private static async Task<ClientResult> InvokeTypedAsync(BetaVoiceAgentsTelephony client, string operation, bool isAsync, CancellationToken cancellationToken)
+    private static async Task<ClientResult> InvokeTypedAsync(VoiceAgentsTelephony client, string operation, bool isAsync, CancellationToken cancellationToken)
     {
         TwilioTelephonyBinding binding = new("connection", "+15555550100") { Label = "support" };
         TelephonyCallJobCreate callJob = new(new PhoneNumber("+15555550101"), "connection", new PhoneNumber("+15555550100"));

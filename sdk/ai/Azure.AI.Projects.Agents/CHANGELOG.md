@@ -16,6 +16,7 @@
 - Added the public `FoundryOpenAIError` data model for typed campaign failure details while keeping exception-formatting helpers internal.
 - Restored skill and trace optimization models, including skill references, validation and execution results, trace windows, Application Insights connections, and skill candidate outputs.
 - Restored the experimental legacy Skills API, including skill-version operations on the `/skills` routes with the preview `api-version` query, plus MCP toolbox request-header bindings.
+- Added `VoiceAgentLlmGeneratedGreetingConfiguration` factory method accepting `ToolChoiceOption` object.
 
 ### Breaking Changes
 - Renamed the following `DateTimeOffset` properties from the `On` suffix to the `At` suffix, along with their corresponding `ProjectsAgentsModelFactory` parameters where present (for example, `createdOn` is now `createdAt`):
@@ -67,8 +68,17 @@
  - Telephony transfer and outbound addresses now use the `TelephonyAddress` hierarchy with the `type` discriminator. Use `PhoneNumber`, `TeamsAddress`, or `SipAddress` instead of the removed destination models.
  - Outbound call-job creation now accepts `TelephonyCallJobCreate`, including a typed source address, and uses the `telephony_call_jobs` route.
  - `VoiceRecordingChannelLayout.Left` and `Right` now use the extensible `VoiceAudioRole` type instead of `string`. Their wire values remain `user` and `agent`.
-
-
+ - `BetaVoiceAgentsTelephony` and its accessor method `AgentAdministrationClient.GetBetaVoiceAgentTelephony` were renamed to `VoiceAgentsTelephony` and `AgentAdministrationClient.GetBetaVoiceAgentTelephony`.
+ - `BetaVoiceAgentsConversations` and its accessor method `AgentAdministrationClient.GetBetaVoiceAgentEndpointConversations` were renamed to `VoiceAgentsConversations` and `AgentAdministrationClient.GetVoiceAgentEndpointConversations`.
+ - `VoiceAgentVoiceConfig` was renamed to `VoiceAgentVoiceConfiguration`.
+ - The names of several protperties were corrected to follow Azure .NET conventions:
+ 
+  | Type | Previous | Replacement |
+  | --- | --- | --- |
+  | `VoiceAgentSystemTool` | `TimeoutSeconds` | `Timeout` |
+  | `VoiceAgentTransferRouting` | `RingTimeoutSeconds` | `RingTimeout` |
+  | `VoiceAgentVoiceConfiguration` | `CustomLexiconUri` | `CustomLexiconUri` |
+  | `VoiceAgentVoiceConfiguration` | `CustomTextNormalizationUrl` | `CustomTextNormalizationUri` |
 
 ### Bugs Fixed
 - Removed blanket Voice Agents preview headers from GA generation, conversation/audio reads, and non-SIP telephony. Conditional operations now preserve explicit caller opt-ins; native GPT Live history and telephony campaigns retain their required preview header.

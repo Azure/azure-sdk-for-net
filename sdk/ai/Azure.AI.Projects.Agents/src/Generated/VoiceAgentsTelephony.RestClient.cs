@@ -9,7 +9,7 @@ using System.ClientModel.Primitives;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
-    public partial class BetaVoiceAgentsTelephony
+    public partial class VoiceAgentsTelephony
     {
         private static PipelineMessageClassifier _pipelineMessageClassifier200;
         private static PipelineMessageClassifier _pipelineMessageClassifier200202;
