@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ElasticSan
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ElasticSanPrivateEndpointConnectionData, ElasticSanPrivateEndpointConnectionResource>(new ElasticSanPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ElasticSanPrivateEndpointConnectionData, ElasticSanPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ElasticSan
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ElasticSanPrivateEndpointConnectionData, ElasticSanPrivateEndpointConnectionResource>(new ElasticSanPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<ElasticSanPrivateEndpointConnectionData, ElasticSanPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
