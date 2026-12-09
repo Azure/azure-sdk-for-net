@@ -287,7 +287,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PolicyAssignmentData, PolicyArcAssignmentResource>(new PolicyAssignmentDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<PolicyAssignmentData, PolicyArcAssignmentResource>(new PolicyArcAssignments.GetAllAsyncCollectionResultOfT(
                 _policyArcAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PolicyAssignmentData, PolicyArcAssignmentResource>(new PolicyAssignmentData0CollectionResultOfT(
+            return new PageableWrapper<PolicyAssignmentData, PolicyArcAssignmentResource>(new PolicyArcAssignments.GetAllCollectionResultOfT(
                 _policyArcAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -210,17 +210,12 @@ namespace Azure.Generator.Management.Providers.OperationMethodProviders
                 .Where(p => p.Name != "context" && p.Name != "cancellationToken")  // Exclude context-related params
                 .ToArray();
 
-            var collectionResult = new ArrayResponseCollectionResultDefinition(
+            return ManagementClientGenerator.Instance.OutputLibrary.GetOrCreateArrayResponseCollectionResultDefinition(
                 _restClient,
                 _serviceMethod,
                 _itemType,
                 _isAsync,
-                constructorParams,
-                _enclosingType,
-                _methodName,  // Pass the actual method name for proper class naming
-                _enclosingType.Name);  // Pass the enclosing type name (e.g., "FooResource")
-
-            return collectionResult;
+                constructorParams);
         }
 
         private MethodBodyStatement BuildResourceDataConversionStatement(CSharpType sourcePageable, CSharpType typeOfResource, List<ValueExpression> arguments)
@@ -247,7 +242,7 @@ namespace Azure.Generator.Management.Providers.OperationMethodProviders
         {
             // Create a lambda expression: data => new ResourceType(Client, data)
             var parameterDeclaration = new CodeWriterDeclaration("data");
-            var resourceConstructor = New.Instance(toType, This.Property("Client"), new VariableExpression(fromType, parameterDeclaration));
+            var resourceConstructor = New.Instance(toType, new MemberExpression(null, "Client"), new VariableExpression(fromType, parameterDeclaration));
 
             return new FuncExpression([parameterDeclaration], resourceConstructor);
         }

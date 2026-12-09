@@ -63,6 +63,7 @@ namespace Azure.ResourceManager.CommvaultContentStore
     [ModelReaderWriterBuildable(typeof(ProtectionGroupRule))]
     [ModelReaderWriterBuildable(typeof(RestoreProtectionItemContent))]
     [ModelReaderWriterBuildable(typeof(RestoreProtectionItemResult))]
+    [ModelReaderWriterBuildable(typeof(Retention))]
     [ModelReaderWriterBuildable(typeof(RoleMappingData))]
     [ModelReaderWriterBuildable(typeof(RoleMappingProperties))]
     [ModelReaderWriterBuildable(typeof(RoleMappingResource))]
@@ -71,6 +72,7 @@ namespace Azure.ResourceManager.CommvaultContentStore
     [ModelReaderWriterBuildable(typeof(StopBackupProtectionGroupContent))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
+    [ModelReaderWriterBuildable(typeof(VmDestinationInfo))]
     public partial class AzureResourceManagerCommvaultContentStoreContext : ModelReaderWriterContext
     {
     }

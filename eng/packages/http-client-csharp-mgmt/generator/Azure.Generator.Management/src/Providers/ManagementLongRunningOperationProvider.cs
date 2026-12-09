@@ -5,6 +5,7 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.Generator.Management.Utilities;
 using Azure.ResourceManager;
+using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.Statements;
@@ -178,7 +179,7 @@ namespace Azure.Generator.Management.Providers
                     ]),
                     new MethodBodyStatements([
                         _rehydrationTokenField.Assign(Static(typeof(NextLinkOperationImplementation)).Invoke("GetRehydrationToken", [requestParameter.Property("Method"), requestParameter.Property("Uri").Invoke("ToUri"), responseParameter, finalStateViaParameter])).Terminate(),
-                        _operationIdField.Assign(This.Invoke(GetOperationIdName, _rehydrationTokenField)).Terminate(),
+                        _operationIdField.Assign(new InvokeMethodExpression(null, GetOperationIdName, [_rehydrationTokenField])).Terminate(),
                     ])),
                 _operationField.Assign(_isGeneric
                     ? New.Instance(new CSharpType(typeof(OperationInternal<>), _t), [Static<NextLinkOperationImplementation>().Invoke("Create", sourceParameter, nextLinkOperationVariable), clientDiagnosticsParameter, responseParameter, Literal(Name), Null, New.Instance(typeof(SequentialDelayStrategy))])
@@ -199,7 +200,7 @@ namespace Azure.Generator.Management.Providers
                     : Static(typeof(OperationInternal)).Invoke(nameof(OperationInternal.Succeeded), [responseParameter])
                 ).Terminate(),
                 _rehydrationTokenField.Assign(rehydrationTokenParameter).Terminate(),
-                _operationIdField.Assign(This.Invoke(GetOperationIdName, rehydrationTokenParameter)).Terminate(),
+                _operationIdField.Assign(new InvokeMethodExpression(null, GetOperationIdName, [rehydrationTokenParameter])).Terminate(),
             };
             return new ConstructorProvider(signature, body, this);
         }

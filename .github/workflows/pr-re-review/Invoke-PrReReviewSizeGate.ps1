@@ -20,7 +20,7 @@ $root = Join-Path ([IO.Path]::GetTempPath()) "pr-re-review-size-$([guid]::NewGui
 $env:REVIEW_INPUT_DIR = Join-Path $root 'input'
 $env:REVIEW_INPUT_MARKERS = Join-Path $root 'markers' 'markers.json'
 try {
-    & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1')
+    & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1') -ReadSetOnly
     $readSet = (ConvertFrom-Json ([IO.File]::ReadAllText((Join-Path $env:REVIEW_INPUT_DIR 'files.json')))).readSet
 } finally {
     Remove-Item -LiteralPath $root -Recurse -Force -ErrorAction SilentlyContinue

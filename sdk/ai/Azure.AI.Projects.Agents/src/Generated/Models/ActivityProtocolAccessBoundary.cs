@@ -128,7 +128,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="ActivityProtocolAccessBoundary"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ActivityProtocolAccessBoundary?(string value) => value == null ? null : new ActivityProtocolAccessBoundary(value);
+        public static implicit operator ActivityProtocolAccessBoundary?(string value) => value == null ? (ActivityProtocolAccessBoundary?)null : new ActivityProtocolAccessBoundary(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

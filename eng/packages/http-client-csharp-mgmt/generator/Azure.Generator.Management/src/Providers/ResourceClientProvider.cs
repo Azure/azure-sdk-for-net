@@ -409,7 +409,7 @@ namespace Azure.Generator.Management.Providers
 
             var bodyStatements = new MethodBodyStatement[]
             {
-                This.Property("HasData").Assign(Literal(true)).Terminate(),
+                new MemberExpression(null, "HasData").Assign(Literal(true)).Terminate(),
                 _dataField.Assign(dataParameter).Terminate(),
             };
 
@@ -539,14 +539,6 @@ namespace Azure.Generator.Management.Providers
 
             return BackCompatHelper.DecorateBackwardCompatibilityMethods(backCompatMethods, originalMethodList);
         }
-
-        internal IEnumerable<ArrayResponseCollectionResultPlan> ArrayCollectionResultPlans =>
-            _resourceServiceMethods
-                .Where(method => ArrayResponseCollectionResultPlan.IsArrayResponse(method.InputMethod) &&
-                    (IsSingleton || method.Kind is not (ResourceOperationKind.Create or ResourceOperationKind.Update)))
-                .Select(method => new ArrayResponseCollectionResultPlan(this, method.InputClient, method.InputMethod,
-                    ResourceHelpers.GetOperationMethodName(method.Kind, false, false),
-                    ResourceHelpers.GetOperationMethodName(method.Kind, true, false)));
 
         protected override MethodProvider[] BuildMethods()
         {
@@ -791,7 +783,7 @@ namespace Azure.Generator.Management.Providers
                                 collectionSignature.GenericArguments);
 
                             var getBodyStatement = Return(
-                                thisResource.Invoke(signature.Name, signature.Parameters.Select(p => p.AsArgument()).ToArray())
+                                new InvokeMethodExpression(null, signature.Name, signature.Parameters.Select(p => p.AsArgument()).ToArray())
                                     .Invoke(collectionSignature.Name, collectionSignature.Parameters.Select(p => p.AsArgument()).ToArray(), null, isAsync));
 
                             methods.Add(new MethodProvider(getSignature, getBodyStatement, this));
