@@ -2,53 +2,52 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Threading;
 using System.Threading.Tasks;
-using Azure.Core;
 
 namespace Azure.Storage.Blobs.Models
 {
     /// <summary>
-    /// Provides and caches session tokens used to authenticate eligible blob requests.
+    /// Acquires and stores session tokens used to authenticate eligible blob requests.
     /// <para>
-    /// A <see cref="SessionProvider"/> owns the session cache and the machinery used to
-    /// mint sessions. It can be shared across multiple clients (via
-    /// <see cref="SessionOptions.SessionProvider"/>) so that independently created clients
+    /// A <see cref="SessionCache"/> stores sessions and acquires new ones as needed.
+    /// It can be shared across multiple clients (via
+    /// <see cref="SessionOptions.SessionCache"/>) so that independently created clients
     /// reuse a single cache instead of each creating their own, avoiding redundant
     /// create-session requests.
     /// </para>
     /// <para>
-    /// This type has a closed hierarchy: it can be referenced but not derived from outside
-    /// of the SDK. Use <see cref="ContainerSessionProvider"/> for token-credential based sessions.
+    /// Use <see cref="TokenCredentialSessionCache"/> for token-credential based sessions.
     /// </para>
     /// </summary>
-    public abstract class SessionProvider
+    public abstract class SessionCache
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="SessionProvider"/> class.
+        /// Initializes a new instance of the <see cref="SessionCache"/> class.
         /// </summary>
-        private protected SessionProvider()
+        private protected SessionCache()
         {
         }
 
         /// <summary>
-        /// Returns a cached session token scoped to the given request, acquiring one on
-        /// first access. The returned value may be a fallback-to-bearer sentinel
-        /// (<see cref="SessionTokenInfo.IsFallbackToBearer"/>).
+        /// Returns a cached session token scoped to the given resource, acquiring one on
+        /// first access. Callers must only pass resources that are eligible for session
+        /// authentication; eligibility is not checked here.
         /// </summary>
-        internal abstract ValueTask<SessionTokenInfo> GetSessionAsync(HttpMessage message, bool async);
+        /// <returns>
+        /// The session token. When <see cref="SessionTokenInfo.IsFallbackToBearer"/> is true,
+        /// session acquisition is in a fallback cooldown and the caller should use bearer
+        /// authentication.
+        /// </returns>
+        internal abstract ValueTask<SessionTokenInfo> GetSessionAsync(
+            SessionContext context, bool async, CancellationToken cancellationToken);
 
         /// <summary>
-        /// Invalidates the cached session scoped to the given request, but only if the cache
+        /// Invalidates the cached session scoped to the given resource, but only if the cache
         /// still holds <paramref name="current"/> (avoids clobbering a newer, concurrently
         /// refreshed value). The next request re-acquires a fresh session.
         /// </summary>
-        internal abstract void InvalidateSession(HttpMessage message, SessionTokenInfo current);
-
-        /// <summary>
-        /// Determines whether the given request is eligible for session-token authentication.
-        /// Eligibility rules are specific to the authentication scheme of the provider.
-        /// </summary>
-        internal abstract bool IsRequestEligible(HttpMessage message);
+        internal abstract void InvalidateSession(SessionContext context, SessionTokenInfo current);
 
         /// <summary>
         /// Cached session token information returned by the Create Session API, or a

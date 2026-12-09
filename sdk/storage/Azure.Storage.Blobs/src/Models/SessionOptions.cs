@@ -30,17 +30,17 @@ namespace Azure.Storage.Blobs.Models
         public string AccountName { get; set; }
 
         /// <summary>
-        /// An optional session provider that owns the session cache and mints sessions.
-        /// Construct one with <see cref="ContainerSessionProvider(Uri, Core.TokenCredential, BlobClientOptions)"/>,
+        /// An optional session cache that acquires and stores sessions.
+        /// Construct one with <see cref="TokenCredentialSessionCache(Uri, Core.TokenCredential, BlobClientOptions)"/>,
         /// which is for <see cref="Core.TokenCredential"/> authentication only.
-        /// The provider must target the same blob service endpoint as the client that this is attached to.
-        /// Sessions are cached per container, so clients configured with the same provider share its
+        /// The cache must target the same blob service endpoint as the client that this is attached to.
+        /// Sessions are cached per container, so clients configured with the same cache share its
         /// cached sessions and a session is created once per container no matter how many clients use it.
-        /// When not set, the client creates a provider of its own, shared only with the clients derived from
+        /// When not set, the client creates a cache of its own, shared only with the clients derived from
         /// it (for example the container and blob clients created from a service client). Separately
         /// constructed clients do not share a cache, so each creates its own sessions.
         /// </summary>
-        public SessionProvider SessionProvider { get; set; }
+        public SessionCache SessionCache { get; set; }
 
         /// <summary>
         /// Creates a shallow copy.
@@ -49,7 +49,7 @@ namespace Azure.Storage.Blobs.Models
         {
             SessionMode = this.SessionMode,
             AccountName = this.AccountName,
-            SessionProvider = this.SessionProvider,
+            SessionCache = this.SessionCache,
         };
     }
 
