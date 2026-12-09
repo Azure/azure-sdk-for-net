@@ -98,10 +98,10 @@ namespace Azure.ResourceManager.ContainerInstance.Models
                 writer.WritePropertyName("storageAccountKeyReference"u8);
                 writer.WriteStringValue(StorageAccountKeyReference);
             }
-            if (Optional.IsDefined(UserAssignedIdentityClientId))
+            if (Optional.IsDefined(UserManagedIdentityClientId))
             {
-                writer.WritePropertyName("userAssignedIdentityClientId"u8);
-                writer.WriteStringValue(UserAssignedIdentityClientId);
+                writer.WritePropertyName("userManagedIdentityClientId"u8);
+                writer.WriteStringValue(UserManagedIdentityClientId);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.ContainerInstance.Models
             string storageAccountName = default;
             string storageAccountKey = default;
             string storageAccountKeyReference = default;
-            string userAssignedIdentityClientId = default;
+            string userManagedIdentityClientId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -183,9 +183,9 @@ namespace Azure.ResourceManager.ContainerInstance.Models
                     storageAccountKeyReference = prop.Value.GetString();
                     continue;
                 }
-                if (prop.NameEquals("userAssignedIdentityClientId"u8))
+                if (prop.NameEquals("userManagedIdentityClientId"u8))
                 {
-                    userAssignedIdentityClientId = prop.Value.GetString();
+                    userManagedIdentityClientId = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.ContainerInstance.Models
                 storageAccountName,
                 storageAccountKey,
                 storageAccountKeyReference,
-                userAssignedIdentityClientId,
+                userManagedIdentityClientId,
                 additionalBinaryDataProperties);
         }
     }

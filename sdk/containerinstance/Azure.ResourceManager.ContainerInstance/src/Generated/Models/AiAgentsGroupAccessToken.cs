@@ -10,33 +10,33 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.ContainerInstance.Models
 {
-    /// <summary> The result of getting an access token for a SandboxGroup. </summary>
-    public partial class ContainerSandboxGroupAccessToken
+    /// <summary> The result of getting an access token for an AiAgentsGroup. </summary>
+    public partial class AiAgentsGroupAccessToken
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ContainerSandboxGroupAccessToken"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AiAgentsGroupAccessToken"/>. </summary>
         /// <param name="endpoint"> The endpoint URL to use with the access token. </param>
         /// <param name="accessToken"> The access token used to authenticate against the endpoint. </param>
-        /// <param name="notAfterOn"> The UTC date and time at which the access token expires. </param>
-        internal ContainerSandboxGroupAccessToken(Uri endpoint, string accessToken, DateTimeOffset notAfterOn)
+        /// <param name="notAfter"> The UTC date and time at which the access token expires. </param>
+        internal AiAgentsGroupAccessToken(Uri endpoint, string accessToken, DateTimeOffset notAfter)
         {
             Endpoint = endpoint;
             AccessToken = accessToken;
-            NotAfterOn = notAfterOn;
+            NotAfter = notAfter;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ContainerSandboxGroupAccessToken"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AiAgentsGroupAccessToken"/>. </summary>
         /// <param name="endpoint"> The endpoint URL to use with the access token. </param>
         /// <param name="accessToken"> The access token used to authenticate against the endpoint. </param>
-        /// <param name="notAfterOn"> The UTC date and time at which the access token expires. </param>
+        /// <param name="notAfter"> The UTC date and time at which the access token expires. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerSandboxGroupAccessToken(Uri endpoint, string accessToken, DateTimeOffset notAfterOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AiAgentsGroupAccessToken(Uri endpoint, string accessToken, DateTimeOffset notAfter, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Endpoint = endpoint;
             AccessToken = accessToken;
-            NotAfterOn = notAfterOn;
+            NotAfter = notAfter;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -47,6 +47,6 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         public string AccessToken { get; }
 
         /// <summary> The UTC date and time at which the access token expires. </summary>
-        public DateTimeOffset NotAfterOn { get; }
+        public DateTimeOffset NotAfter { get; }
     }
 }
