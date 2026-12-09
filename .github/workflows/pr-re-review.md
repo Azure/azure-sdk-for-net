@@ -586,15 +586,15 @@ When a response is too large to return inline, the tool saves it to a file and g
 
 For each thread that is **not resolved**:
 
-- Determine whether the concern was addressed by a code change since the thread's comments were posted (compare the thread's `path`/`line` against the current diff; use `is_outdated` only as a signal, not proof — verify directly against current file content).
+- Determine whether the concern was addressed by a code change since the thread's comments were posted (compare the thread's `path`/`line` against the current diff; use `is_outdated` only as a signal, not proof — verify directly against current file content). It is addressed only when the outcome the comment asked for, or the outcome its rule in the shared rules files requires, now holds. Removing, hiding, or suppressing the capability a rule requires does not address it, and neither does a reply that only states a preference.
 - If addressed: reply briefly confirming it, referencing the commit/line that fixed it, then call `resolve_pull_request_review_thread`.
-- If the underlying code was removed entirely: reply noting this, then resolve.
+- If the underlying code was removed entirely and no rule requires what it provided: reply noting this, then resolve.
 - If not addressed and still applicable: leave it open. Only add a reply if something materially new needs to be said — do not nag on every single run.
 
 For each thread that **is resolved**:
 
-- If it was resolved alongside a commit that visibly addresses it, leave it as-is — no action needed.
-- If it was resolved without a code change that addresses it, weigh the reasoning given in the thread. Assume the concern is valid unless that reasoning shows otherwise, but stay open to a reasonable argument: if it shows the concern doesn't apply here, or that the trade-off is deliberate and sound, leave the thread resolved. Re-raise it as described below only if you disagree with the reasoning, or none was given. Never reopen the resolved thread or reply on it.
+- If it was resolved alongside a commit that addresses it as defined above, leave it as-is — no action needed.
+- If it was resolved without a code change that addresses it, weigh the reasoning given in the thread. Assume the concern is valid unless that reasoning shows otherwise, but stay open to a reasonable argument: if it shows the concern doesn't apply here, or that the trade-off is deliberate and sound, leave the thread resolved. A trade-off does not set aside a rule in the shared rules files unless the rule itself allows that exception. Re-raise it as described below only if you disagree with the reasoning, or none was given. Never reopen the resolved thread or reply on it.
 
 To re-raise a resolved thread, post a new inline comment with `create_pull_request_review_comment`, never a note in the review body. Anchor it on the line in the current diff that the concern is about, using `side: LEFT` if that code was deleted; if that code is no longer in the diff, anchor it on the changed line most closely related to the concern. The comment's first line must be exactly `Re-raising <url>`, where `<url>` is the `html_url` of the thread's first comment, with nothing else on that line. Only a re-raise of a resolved review thread starts with `Re-raising`. The rest of the comment answers the reasoning given for resolving the thread, with concrete evidence that the concern still applies: quote the test or code that contradicts it, or cite the rule from the shared rules files.
 
@@ -607,7 +607,7 @@ The publishing job blocks a review that breaks these limits on re-raising:
 For each concern raised only outside threads, in a conversation comment or a review body, that asks for a change or questions correctness:
 
 - Check at the target head that the outcome it asked for holds. A version bump, a rename, or an edit near the code is not proof on its own.
-- If it holds, or a later reply explains with sound reasoning why no change is needed, take no action.
+- If it holds, or a later reply explains with sound reasoning why no change is needed and no rule in the shared rules files requires one, take no action.
 - Otherwise, report it as a finding, inline on the relevant changed line or in the review body if none fits. Link the original comment, without starting the finding with `Re-raising`, and state what is still missing or could not be confirmed. This reports the state at the target head, which the original comment could not, so it is not a duplicate under the shared rules, and another reviewer having raised it is not a reason to skip it. If an earlier review from this workflow already reported it, count it as still open in the summary instead of posting it again.
 
 ## Step 3 - Fresh full review pass
