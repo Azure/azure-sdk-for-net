@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Playwright.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PlaywrightWorkspaceData, PlaywrightWorkspaceResource>(new PlaywrightWorkspaceDataAsync0CollectionResultOfT(PlaywrightWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePlaywrightSubscriptionResource.GetPlaywrightWorkspaces"), data => new PlaywrightWorkspaceResource(Client, data));
+            return new AsyncPageableWrapper<PlaywrightWorkspaceData, PlaywrightWorkspaceResource>(new PlaywrightWorkspaces.GetBySubscriptionAsyncCollectionResultOfT(PlaywrightWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePlaywrightSubscriptionResource.GetPlaywrightWorkspaces"), data => new PlaywrightWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.Playwright.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PlaywrightWorkspaceData, PlaywrightWorkspaceResource>(new PlaywrightWorkspaceData0CollectionResultOfT(PlaywrightWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePlaywrightSubscriptionResource.GetPlaywrightWorkspaces"), data => new PlaywrightWorkspaceResource(Client, data));
+            return new PageableWrapper<PlaywrightWorkspaceData, PlaywrightWorkspaceResource>(new PlaywrightWorkspaces.GetBySubscriptionCollectionResultOfT(PlaywrightWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePlaywrightSubscriptionResource.GetPlaywrightWorkspaces"), data => new PlaywrightWorkspaceResource(Client, data));
         }
 
         /// <summary>
