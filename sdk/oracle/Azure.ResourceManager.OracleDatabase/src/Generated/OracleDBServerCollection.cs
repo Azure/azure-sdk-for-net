@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OracleDBServerData, OracleDBServerResource>(new OracleDBServerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OracleDBServerData, OracleDBServerResource>(new DBServers.GetByParentAsyncCollectionResultOfT(
                 _dbServersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OracleDBServerData, OracleDBServerResource>(new OracleDBServerDataCollectionResultOfT(
+            return new PageableWrapper<OracleDBServerData, OracleDBServerResource>(new DBServers.GetByParentCollectionResultOfT(
                 _dbServersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

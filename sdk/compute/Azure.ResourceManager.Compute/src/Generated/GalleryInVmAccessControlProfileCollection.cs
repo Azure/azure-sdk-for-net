@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GalleryInVmAccessControlProfileData, GalleryInVmAccessControlProfileResource>(new GalleryInVmAccessControlProfileDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GalleryInVmAccessControlProfileData, GalleryInVmAccessControlProfileResource>(new GalleryInVMAccessControlProfiles.GetByGalleryAsyncCollectionResultOfT(
                 _galleryInVMAccessControlProfilesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GalleryInVmAccessControlProfileData, GalleryInVmAccessControlProfileResource>(new GalleryInVmAccessControlProfileDataCollectionResultOfT(
+            return new PageableWrapper<GalleryInVmAccessControlProfileData, GalleryInVmAccessControlProfileResource>(new GalleryInVMAccessControlProfiles.GetByGalleryCollectionResultOfT(
                 _galleryInVMAccessControlProfilesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

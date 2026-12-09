@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.HardwareSecurityModules
             {
                 CancellationToken = cancellationToken
             };
-            return new DedicatedHsmEgressEndpointAsyncCollectionResultOfT(
+            return new DedicatedHsms.GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
                 _dedicatedHsmsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.HardwareSecurityModules
             {
                 CancellationToken = cancellationToken
             };
-            return new DedicatedHsmEgressEndpointCollectionResultOfT(
+            return new DedicatedHsms.GetOutboundNetworkDependenciesEndpointsCollectionResultOfT(
                 _dedicatedHsmsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

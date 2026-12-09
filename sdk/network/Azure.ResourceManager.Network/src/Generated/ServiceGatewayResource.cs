@@ -420,7 +420,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ServiceGatewayAddressLocationResponseAsyncCollectionResultOfT(
+            return new ServiceGateways.GetAddressLocationsAsyncCollectionResultOfT(
                 _serviceGatewaysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -458,7 +458,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ServiceGatewayAddressLocationResponseCollectionResultOfT(
+            return new ServiceGateways.GetAddressLocationsCollectionResultOfT(
                 _serviceGatewaysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -496,7 +496,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ServiceGatewayServiceAsyncCollectionResultOfT(
+            return new ServiceGateways.GetServicesAsyncCollectionResultOfT(
                 _serviceGatewaysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -534,7 +534,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ServiceGatewayServiceCollectionResultOfT(
+            return new ServiceGateways.GetServicesCollectionResultOfT(
                 _serviceGatewaysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

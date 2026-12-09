@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ServiceNetworking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TrafficControllerFrontendData, TrafficControllerFrontendResource>(new FrontendsInterfaceGetByTrafficControllerAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<TrafficControllerFrontendData, TrafficControllerFrontendResource>(new FrontendsInterface.GetByTrafficControllerAsyncCollectionResultOfT(
                 _frontendsInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ServiceNetworking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TrafficControllerFrontendData, TrafficControllerFrontendResource>(new FrontendsInterfaceGetByTrafficControllerCollectionResultOfT(
+            return new PageableWrapper<TrafficControllerFrontendData, TrafficControllerFrontendResource>(new FrontendsInterface.GetByTrafficControllerCollectionResultOfT(
                 _frontendsInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

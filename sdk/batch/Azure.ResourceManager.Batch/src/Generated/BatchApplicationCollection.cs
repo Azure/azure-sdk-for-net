@@ -286,7 +286,7 @@ namespace Azure.ResourceManager.Batch
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BatchApplicationData, BatchApplicationResource>(new BatchApplicationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BatchApplicationData, BatchApplicationResource>(new Application.GetAllAsyncCollectionResultOfT(
                 _applicationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.Batch
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BatchApplicationData, BatchApplicationResource>(new BatchApplicationDataCollectionResultOfT(
+            return new PageableWrapper<BatchApplicationData, BatchApplicationResource>(new Application.GetAllCollectionResultOfT(
                 _applicationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

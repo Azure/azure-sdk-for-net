@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GarnetClusterData, GarnetClusterResource>(new GarnetClusterDataAsyncCollectionResultOfT(_garnetClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "GarnetClusterCollection.GetAll"), data => new GarnetClusterResource(Client, data));
+            return new AsyncPageableWrapper<GarnetClusterData, GarnetClusterResource>(new GarnetClusters.GetByResourceGroupAsyncCollectionResultOfT(_garnetClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "GarnetClusterCollection.GetAll"), data => new GarnetClusterResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GarnetClusterData, GarnetClusterResource>(new GarnetClusterDataCollectionResultOfT(_garnetClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "GarnetClusterCollection.GetAll"), data => new GarnetClusterResource(Client, data));
+            return new PageableWrapper<GarnetClusterData, GarnetClusterResource>(new GarnetClusters.GetByResourceGroupCollectionResultOfT(_garnetClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "GarnetClusterCollection.GetAll"), data => new GarnetClusterResource(Client, data));
         }
 
         /// <summary>

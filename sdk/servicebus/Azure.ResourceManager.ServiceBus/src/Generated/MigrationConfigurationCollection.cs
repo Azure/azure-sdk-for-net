@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.ServiceBus
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MigrationConfigurationData, MigrationConfigurationResource>(new MigrationConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MigrationConfigurationData, MigrationConfigurationResource>(new MigrationConfigs.GetAllAsyncCollectionResultOfT(
                 _migrationConfigsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.ServiceBus
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MigrationConfigurationData, MigrationConfigurationResource>(new MigrationConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<MigrationConfigurationData, MigrationConfigurationResource>(new MigrationConfigs.GetAllCollectionResultOfT(
                 _migrationConfigsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FlowLogData, FlowLogResource>(new FlowLogDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FlowLogData, FlowLogResource>(new FlowLogs.GetAllAsyncCollectionResultOfT(
                 _flowLogsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FlowLogData, FlowLogResource>(new FlowLogDataCollectionResultOfT(
+            return new PageableWrapper<FlowLogData, FlowLogResource>(new FlowLogs.GetAllCollectionResultOfT(
                 _flowLogsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

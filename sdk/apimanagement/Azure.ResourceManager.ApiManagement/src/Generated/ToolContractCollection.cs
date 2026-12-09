@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ToolContractData, ToolContractResource>(new ToolContractDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ToolContractData, ToolContractResource>(new ApiTool.GetByApiAsyncCollectionResultOfT(
                 _apiToolRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ToolContractData, ToolContractResource>(new ToolContractDataCollectionResultOfT(
+            return new PageableWrapper<ToolContractData, ToolContractResource>(new ApiTool.GetByApiCollectionResultOfT(
                 _apiToolRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

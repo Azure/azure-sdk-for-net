@@ -8,34 +8,30 @@ using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Snippets;
 using System;
-using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Management.Snippets
 {
     internal static class ArmCollectionSnippets
     {
-        private static ValueExpression? InstanceOrNull(ScopedApi<ArmCollection> collection)
-            => ReferenceEquals(collection.Original, This) ? null : collection;
-
         public static ScopedApi<ResourceIdentifier> Id(this ScopedApi<ArmCollection> collection)
-            => new MemberExpression(InstanceOrNull(collection), nameof(ArmCollection.Id)).As<ResourceIdentifier>();
+            => collection.Property(nameof(ArmCollection.Id)).As<ResourceIdentifier>();
 
         public static ScopedApi<ArmClient> Client(this ScopedApi<ArmCollection> collection)
-            => new MemberExpression(InstanceOrNull(collection), "Client").As<ArmClient>();
+            => collection.Property("Client").As<ArmClient>();
 
         public static ScopedApi<DiagnosticsOptions> Diagnostics(this ScopedApi<ArmCollection> collection)
-            => new MemberExpression(InstanceOrNull(collection), "Diagnostics").As<DiagnosticsOptions>();
+            => collection.Property("Diagnostics").As<DiagnosticsOptions>();
 
         public static ScopedApi<HttpPipeline> Pipeline(this ScopedApi<ArmCollection> collection)
-            => new MemberExpression(InstanceOrNull(collection), "Pipeline").As<HttpPipeline>();
+            => collection.Property("Pipeline").As<HttpPipeline>();
 
         public static ScopedApi<Uri> Endpoint(this ScopedApi<ArmCollection> collection)
-            => new MemberExpression(InstanceOrNull(collection), "Endpoint").As<Uri>();
+            => collection.Property("Endpoint").As<Uri>();
 
         public static ScopedApi<bool> TryGetApiVersion(this ScopedApi<ArmCollection> collection, ValueExpression resourceType, string variableName, out ScopedApi<string> apiVersion)
         {
             var apiVersionVariable = new VariableExpression(typeof(string), variableName);
-            var invocation = new InvokeMethodExpression(InstanceOrNull(collection), "TryGetApiVersion", [resourceType, new DeclarationExpression(apiVersionVariable, IsOut: true)]);
+            var invocation = collection.Invoke("TryGetApiVersion", resourceType, new DeclarationExpression(apiVersionVariable, IsOut: true));
             apiVersion = apiVersionVariable.As<string>();
             return invocation.As<bool>();
         }
@@ -43,7 +39,7 @@ namespace Azure.Generator.Management.Snippets
         public static ValueExpression GetCachedClient(this ScopedApi<ArmCollection> collection, CodeWriterDeclaration client, Func<ScopedApi<ArmClient>, ValueExpression> factory)
         {
             var f = new FuncExpression([client], factory(new VariableExpression(typeof(ArmClient), client).As<ArmClient>()));
-            return new InvokeMethodExpression(InstanceOrNull(collection), nameof(ArmCollection.GetCachedClient), [f]);
+            return collection.Invoke(nameof(ArmCollection.GetCachedClient), f);
         }
 
         /// <summary>
