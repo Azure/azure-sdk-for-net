@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RaiToolLabelData, RaiToolLabelResource>(new RaiToolLabelDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RaiToolLabelData, RaiToolLabelResource>(new RaiToolLabels.GetAllAsyncCollectionResultOfT(
                 _raiToolLabelsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RaiToolLabelData, RaiToolLabelResource>(new RaiToolLabelDataCollectionResultOfT(
+            return new PageableWrapper<RaiToolLabelData, RaiToolLabelResource>(new RaiToolLabels.GetAllCollectionResultOfT(
                 _raiToolLabelsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

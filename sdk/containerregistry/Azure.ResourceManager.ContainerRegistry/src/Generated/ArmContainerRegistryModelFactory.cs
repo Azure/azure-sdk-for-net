@@ -19,73 +19,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
     public static partial class ArmContainerRegistryModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="loginServer"> The URL that can be used to log into the container registry. </param>
-        /// <param name="createdOn"> The creation date of the container registry in ISO8601 format. </param>
-        /// <param name="provisioningState"> The provisioning state of the container registry at the time the operation was called. </param>
-        /// <param name="status"> The status of the container registry at the time the operation was called. </param>
-        /// <param name="isAdminUserEnabled"> The value that indicates whether the admin user is enabled. </param>
-        /// <param name="networkRuleSet"> The network rule set for a container registry. </param>
-        /// <param name="policies"> The policies for a container registry. </param>
-        /// <param name="encryption"> The encryption settings of container registry. </param>
-        /// <param name="isDataEndpointEnabled"> Enable a single data endpoint per region for serving data. </param>
-        /// <param name="dataEndpointHostNames"> List of host names that will serve data when dataEndpointEnabled is true. </param>
-        /// <param name="regionalEndpoints"> Enable per-region endpoints for accessing registry. </param>
-        /// <param name="regionalEndpointHostNames"> List of host names that will serve registry when RegionalEndpoints is enabled. </param>
-        /// <param name="endpointProtocol"> The connectivity protocol for the registry, such as IPv4 or dual stack (IPv4 and IPv6). </param>
-        /// <param name="privateEndpointConnections"> List of private endpoint connections for a container registry. </param>
-        /// <param name="publicNetworkAccess"> Whether or not public network access is allowed for the container registry. </param>
-        /// <param name="networkRuleBypassOptions"> Whether to allow trusted Azure services to access a network restricted registry. </param>
-        /// <param name="isNetworkRuleBypassAllowedForTasks"> Whether or not Tasks allowed to bypass the network rules for this container registry. </param>
-        /// <param name="zoneRedundancy"> Whether or not zone redundancy is enabled for this container registry. </param>
-        /// <param name="isAnonymousPullEnabled"> Enables registry-wide pull from unauthenticated clients. </param>
-        /// <param name="roleAssignmentMode"> Determines registry role assignment mode. </param>
-        /// <param name="sku"> The SKU of the container registry. </param>
-        /// <param name="identity"> The identity of the container registry. </param>
-        /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryData"/> instance for mocking. </returns>
-        public static ContainerRegistryData ContainerRegistryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string loginServer = default, DateTimeOffset? createdOn = default, ContainerRegistryProvisioningState? provisioningState = default, ContainerRegistryResourceStatus status = default, bool? isAdminUserEnabled = default, ContainerRegistryNetworkRuleSet networkRuleSet = default, ContainerRegistryPolicies policies = default, ContainerRegistryEncryption encryption = default, bool? isDataEndpointEnabled = default, IEnumerable<string> dataEndpointHostNames = default, ContainerRegistryRegionalEndpointStatus? regionalEndpoints = default, IEnumerable<string> regionalEndpointHostNames = default, ContainerRegistryEndpointProtocol? endpointProtocol = default, IEnumerable<ContainerRegistryPrivateEndpointConnectionData> privateEndpointConnections = default, ContainerRegistryPublicNetworkAccess? publicNetworkAccess = default, ContainerRegistryNetworkRuleBypassOption? networkRuleBypassOptions = default, bool? isNetworkRuleBypassAllowedForTasks = default, ContainerRegistryZoneRedundancy? zoneRedundancy = default, bool? isAnonymousPullEnabled = default, ContainerRegistryRoleAssignmentMode? roleAssignmentMode = default, ContainerRegistrySku sku = default, ManagedServiceIdentity identity = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new ContainerRegistryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                loginServer is null && createdOn is null && provisioningState is null && status is null && isAdminUserEnabled is null && networkRuleSet is null && policies is null && encryption is null && isDataEndpointEnabled is null && dataEndpointHostNames is null && regionalEndpoints is null && regionalEndpointHostNames is null && endpointProtocol is null && privateEndpointConnections is null && publicNetworkAccess is null && networkRuleBypassOptions is null && isNetworkRuleBypassAllowedForTasks is null && zoneRedundancy is null && isAnonymousPullEnabled is null && roleAssignmentMode is null ? default : new RegistryProperties(
-                    loginServer,
-                    createdOn,
-                    provisioningState,
-                    status,
-                    isAdminUserEnabled,
-                    networkRuleSet,
-                    policies,
-                    encryption,
-                    isDataEndpointEnabled,
-                    (dataEndpointHostNames ?? new ChangeTrackingList<string>()).ToList(),
-                    regionalEndpoints,
-                    (regionalEndpointHostNames ?? new ChangeTrackingList<string>()).ToList(),
-                    endpointProtocol,
-                    (privateEndpointConnections ?? new ChangeTrackingList<ContainerRegistryPrivateEndpointConnectionData>()).ToList(),
-                    publicNetworkAccess,
-                    networkRuleBypassOptions,
-                    isNetworkRuleBypassAllowedForTasks,
-                    zoneRedundancy,
-                    isAnonymousPullEnabled,
-                    roleAssignmentMode,
-                    default),
-                sku,
-                identity,
-                default);
-        }
-
         /// <summary> The status of an Azure resource at the time the operation was called. </summary>
         /// <param name="displayStatus"> The short label for the status. </param>
         /// <param name="message"> The detailed message for the status, including alerts and error messages. </param>
@@ -372,25 +305,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         public static ContainerRegistryTokenPassword ContainerRegistryTokenPassword(DateTimeOffset? createdOn = default, DateTimeOffset? expireOn = default, ContainerRegistryTokenPasswordName? name = default, string value = default)
         {
             return new ContainerRegistryTokenPassword(createdOn, expireOn, name, value, default);
-        }
-
-        /// <summary> A request to check whether a container registry name is available. </summary>
-        /// <param name="name"> The name of the container registry. </param>
-        /// <param name="resourceType"> The resource type of the container registry. This field must be set to 'Microsoft.ContainerRegistry/registries'. </param>
-        /// <returns> A new <see cref="Models.ContainerRegistryNameAvailabilityContent"/> instance for mocking. </returns>
-        public static ContainerRegistryNameAvailabilityContent ContainerRegistryNameAvailabilityContent(string name = default, ContainerRegistryResourceType resourceType = default)
-        {
-            return new ContainerRegistryNameAvailabilityContent(name, resourceType, default);
-        }
-
-        /// <summary> The result of a request to check the availability of a container registry name. </summary>
-        /// <param name="isNameAvailable"> The value that indicates whether the name is available. </param>
-        /// <param name="reason"> If any, the reason that the name is not available. </param>
-        /// <param name="message"> If any, the error message that provides more detail for the reason that the name is not available. </param>
-        /// <returns> A new <see cref="Models.ContainerRegistryNameAvailableResult"/> instance for mocking. </returns>
-        public static ContainerRegistryNameAvailableResult ContainerRegistryNameAvailableResult(bool? isNameAvailable = default, string reason = default, string message = default)
-        {
-            return new ContainerRegistryNameAvailableResult(isNameAvailable, reason, message, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1024,7 +938,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         /// <param name="roleAssignmentMode"> Determines registry role assignment mode. </param>
         /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ContainerRegistryData ContainerRegistryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ContainerRegistrySku sku, ManagedServiceIdentity identity, string loginServer, DateTimeOffset? createdOn, ContainerRegistryProvisioningState? provisioningState, ContainerRegistryResourceStatus status, bool? isAdminUserEnabled, ContainerRegistryNetworkRuleSet networkRuleSet, ContainerRegistryPolicies policies, ContainerRegistryEncryption encryption, bool? isDataEndpointEnabled, IEnumerable<string> dataEndpointHostNames, IEnumerable<ContainerRegistryPrivateEndpointConnectionData> privateEndpointConnections, ContainerRegistryPublicNetworkAccess? publicNetworkAccess, ContainerRegistryNetworkRuleBypassOption? networkRuleBypassOptions, bool? isNetworkRuleBypassAllowedForTasks, ContainerRegistryZoneRedundancy? zoneRedundancy, bool? isAnonymousPullEnabled, Models.AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope, ContainerRegistryRoleAssignmentMode? roleAssignmentMode)
+        public static ContainerRegistryData ContainerRegistryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ContainerRegistrySku sku, ManagedServiceIdentity identity, string loginServer, DateTimeOffset? createdOn, ContainerRegistryProvisioningState? provisioningState, ContainerRegistryResourceStatus status, bool? isAdminUserEnabled, ContainerRegistryNetworkRuleSet networkRuleSet, ContainerRegistryPolicies policies, ContainerRegistryEncryption encryption, bool? isDataEndpointEnabled, IEnumerable<string> dataEndpointHostNames, IEnumerable<ContainerRegistryPrivateEndpointConnectionData> privateEndpointConnections, ContainerRegistryPublicNetworkAccess? publicNetworkAccess, ContainerRegistryNetworkRuleBypassOption? networkRuleBypassOptions, bool? isNetworkRuleBypassAllowedForTasks, ContainerRegistryZoneRedundancy? zoneRedundancy, bool? isAnonymousPullEnabled, AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope, ContainerRegistryRoleAssignmentMode? roleAssignmentMode)
         {
             return new ContainerRegistryData(
                 id,
@@ -1033,7 +947,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                loginServer is null && createdOn is null && provisioningState is null && status is null && isAdminUserEnabled is null && networkRuleSet is null && policies is null && encryption is null && isDataEndpointEnabled is null && dataEndpointHostNames is null && privateEndpointConnections is null && publicNetworkAccess is null && networkRuleBypassOptions is null && isNetworkRuleBypassAllowedForTasks is null && zoneRedundancy is null && isAnonymousPullEnabled is null && roleAssignmentMode is null ? default : new RegistryProperties(
+                loginServer is null && createdOn is null && provisioningState is null && status is null && isAdminUserEnabled is null && networkRuleSet is null && policies is null && encryption is null && isDataEndpointEnabled is null && dataEndpointHostNames is null && privateEndpointConnections is null && publicNetworkAccess is null && networkRuleBypassOptions is null && isNetworkRuleBypassAllowedForTasks is null && zoneRedundancy is null && isAnonymousPullEnabled is null && roleAssignmentMode is null && autoGeneratedDomainNameLabelScope is null ? default : new RegistryProperties(
                     loginServer,
                     createdOn,
                     provisioningState,
@@ -1054,6 +968,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                     zoneRedundancy,
                     isAnonymousPullEnabled,
                     roleAssignmentMode,
+                    autoGeneratedDomainNameLabelScope,
                     default),
                 sku,
                 identity,
@@ -1174,6 +1089,27 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                 default), default);
         }
 
+        /// <summary> A request to check whether a container registry name is available. </summary>
+        /// <param name="name"> The name of the container registry. </param>
+        /// <param name="resourceType"> The resource type of the container registry. This field must be set to 'Microsoft.ContainerRegistry/registries'. </param>
+        /// <returns> A new <see cref="Models.ContainerRegistryNameAvailabilityContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerRegistryNameAvailabilityContent ContainerRegistryNameAvailabilityContent(string name, ContainerRegistryResourceType resourceType)
+        {
+            return new ContainerRegistryNameAvailabilityContent(name, resourceType, default, default, default);
+        }
+
+        /// <summary> The result of a request to check the availability of a container registry name. </summary>
+        /// <param name="isNameAvailable"> The value that indicates whether the name is available. </param>
+        /// <param name="reason"> If any, the reason that the name is not available. </param>
+        /// <param name="message"> If any, the error message that provides more detail for the reason that the name is not available. </param>
+        /// <returns> A new <see cref="Models.ContainerRegistryNameAvailableResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerRegistryNameAvailableResult ContainerRegistryNameAvailableResult(bool? isNameAvailable, string reason, string message)
+        {
+            return new ContainerRegistryNameAvailableResult(isNameAvailable, reason, message, default, default);
+        }
+
         /// <summary> An object that represents a container registry. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the private link resource. </param>
@@ -1229,6 +1165,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                     default,
                     zoneRedundancy,
                     isAnonymousPullEnabled,
+                    default,
                     default,
                     default),
                 sku,
@@ -1289,6 +1226,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                     networkRuleBypassOptions,
                     default,
                     zoneRedundancy,
+                    default,
                     default,
                     default,
                     default),

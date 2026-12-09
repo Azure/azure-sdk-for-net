@@ -58,5 +58,55 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
                     yield break;
             }
         }
+
+        internal static AsyncPageable<TResource> CreateAsyncPageable<TData, TResource>(
+            HttpPipeline pipeline,
+            ClientDiagnostics diagnostics,
+            string diagnosticScope,
+            RequestContext context,
+            Func<Uri, HttpMessage> createRequest,
+            Func<Response, (IReadOnlyList<TData> Values, Uri NextLink)> readResponse,
+            Func<TData, TResource> converter)
+            => new AsyncPageableWrapper<TData, TResource>(
+                new CancellationAwareAsyncPageable<TData>(pipeline, diagnostics, diagnosticScope, context, createRequest, readResponse),
+                converter);
+
+        private sealed class CancellationAwareAsyncPageable<T> : AsyncPageable<T>
+        {
+            private readonly HttpPipeline _pipeline;
+            private readonly ClientDiagnostics _diagnostics;
+            private readonly string _diagnosticScope;
+            private readonly RequestContext _context;
+            private readonly Func<Uri, HttpMessage> _createRequest;
+            private readonly Func<Response, (IReadOnlyList<T> Values, Uri NextLink)> _readResponse;
+
+            public CancellationAwareAsyncPageable(
+                HttpPipeline pipeline,
+                ClientDiagnostics diagnostics,
+                string diagnosticScope,
+                RequestContext context,
+                Func<Uri, HttpMessage> createRequest,
+                Func<Response, (IReadOnlyList<T> Values, Uri NextLink)> readResponse)
+                : base(context?.CancellationToken ?? default)
+            {
+                _pipeline = pipeline;
+                _diagnostics = diagnostics;
+                _diagnosticScope = diagnosticScope;
+                _context = context;
+                _createRequest = createRequest;
+                _readResponse = readResponse;
+            }
+
+            public override IAsyncEnumerable<Page<T>> AsPages(string continuationToken, int? pageSizeHint)
+                => GetPagesAsync(
+                    _pipeline,
+                    _diagnostics,
+                    _diagnosticScope,
+                    _context,
+                    _createRequest,
+                    _readResponse,
+                    continuationToken,
+                    _context?.CancellationToken ?? default);
+        }
     }
 }

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ContainerRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerRegistryCacheRuleData, ContainerRegistryCacheRuleResource>(new ContainerRegistryCacheRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerRegistryCacheRuleData, ContainerRegistryCacheRuleResource>(new CacheRules.GetAllAsyncCollectionResultOfT(
                 _cacheRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ContainerRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerRegistryCacheRuleData, ContainerRegistryCacheRuleResource>(new ContainerRegistryCacheRuleDataCollectionResultOfT(
+            return new PageableWrapper<ContainerRegistryCacheRuleData, ContainerRegistryCacheRuleResource>(new CacheRules.GetAllCollectionResultOfT(
                 _cacheRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

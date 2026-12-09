@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DigitalAssets
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ZkpRollupData, ZkpRollupResource>(new ZkpRollupDataAsyncCollectionResultOfT(_zkpRollupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ZkpRollupCollection.GetAll"), data => new ZkpRollupResource(Client, data));
+            return new AsyncPageableWrapper<ZkpRollupData, ZkpRollupResource>(new ZkpRollups.GetByResourceGroupAsyncCollectionResultOfT(_zkpRollupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ZkpRollupCollection.GetAll"), data => new ZkpRollupResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.DigitalAssets
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ZkpRollupData, ZkpRollupResource>(new ZkpRollupDataCollectionResultOfT(_zkpRollupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ZkpRollupCollection.GetAll"), data => new ZkpRollupResource(Client, data));
+            return new PageableWrapper<ZkpRollupData, ZkpRollupResource>(new ZkpRollups.GetByResourceGroupCollectionResultOfT(_zkpRollupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ZkpRollupCollection.GetAll"), data => new ZkpRollupResource(Client, data));
         }
 
         /// <summary>

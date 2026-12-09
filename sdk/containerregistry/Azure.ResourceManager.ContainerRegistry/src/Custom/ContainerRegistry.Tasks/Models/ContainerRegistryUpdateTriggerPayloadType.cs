@@ -13,9 +13,6 @@ using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ContainerRegistry.Models
 {
-    // ContainerRegistryTriggerStatus is now fully generated from the spec (via @@clientName on TriggerStatus).
-    // No additional partial declaration is needed.
-
     /// <summary> Type of Payload body for Base image update triggers. </summary>
     [Obsolete("This type has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]
     [EditorBrowsable(EditorBrowsableState.Never)]

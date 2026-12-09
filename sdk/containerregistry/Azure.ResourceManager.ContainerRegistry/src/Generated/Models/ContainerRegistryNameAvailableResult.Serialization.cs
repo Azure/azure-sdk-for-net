@@ -97,6 +97,11 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                 writer.WritePropertyName("message"u8);
                 writer.WriteStringValue(Message);
             }
+            if (Optional.IsDefined(AvailableLoginServerName))
+            {
+                writer.WritePropertyName("availableLoginServerName"u8);
+                writer.WriteStringValue(AvailableLoginServerName);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -142,6 +147,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             bool? isNameAvailable = default;
             string reason = default;
             string message = default;
+            string availableLoginServerName = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -164,12 +170,17 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                     message = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("availableLoginServerName"u8))
+                {
+                    availableLoginServerName = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ContainerRegistryNameAvailableResult(isNameAvailable, reason, message, additionalBinaryDataProperties);
+            return new ContainerRegistryNameAvailableResult(isNameAvailable, reason, message, availableLoginServerName, additionalBinaryDataProperties);
         }
     }
 }

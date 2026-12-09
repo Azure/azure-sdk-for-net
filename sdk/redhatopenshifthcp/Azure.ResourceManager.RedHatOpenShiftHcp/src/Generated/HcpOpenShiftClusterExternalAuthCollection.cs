@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HcpOpenShiftClusterExternalAuthData, HcpOpenShiftClusterExternalAuthResource>(new HcpOpenShiftClusterExternalAuthDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HcpOpenShiftClusterExternalAuthData, HcpOpenShiftClusterExternalAuthResource>(new HcpOpenShiftClusterExternalAuths.GetByParentAsyncCollectionResultOfT(
                 _hcpOpenShiftClusterExternalAuthsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HcpOpenShiftClusterExternalAuthData, HcpOpenShiftClusterExternalAuthResource>(new HcpOpenShiftClusterExternalAuthDataCollectionResultOfT(
+            return new PageableWrapper<HcpOpenShiftClusterExternalAuthData, HcpOpenShiftClusterExternalAuthResource>(new HcpOpenShiftClusterExternalAuths.GetByParentCollectionResultOfT(
                 _hcpOpenShiftClusterExternalAuthsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

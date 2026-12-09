@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AdvancedThreatProtectionData, AdvancedThreatProtectionResource>(new AdvancedThreatProtectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AdvancedThreatProtectionData, AdvancedThreatProtectionResource>(new AdvancedThreatProtectionSettings.GetAllAsyncCollectionResultOfT(
                 _advancedThreatProtectionSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AdvancedThreatProtectionData, AdvancedThreatProtectionResource>(new AdvancedThreatProtectionDataCollectionResultOfT(
+            return new PageableWrapper<AdvancedThreatProtectionData, AdvancedThreatProtectionResource>(new AdvancedThreatProtectionSettings.GetAllCollectionResultOfT(
                 _advancedThreatProtectionSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

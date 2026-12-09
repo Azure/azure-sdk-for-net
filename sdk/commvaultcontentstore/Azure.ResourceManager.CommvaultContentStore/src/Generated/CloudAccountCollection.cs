@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CommvaultContentStore
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CloudAccountData, CloudAccountResource>(new CloudAccountDataAsyncCollectionResultOfT(_cloudAccountsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CloudAccountCollection.GetAll"), data => new CloudAccountResource(Client, data));
+            return new AsyncPageableWrapper<CloudAccountData, CloudAccountResource>(new CloudAccounts.GetByResourceGroupAsyncCollectionResultOfT(_cloudAccountsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CloudAccountCollection.GetAll"), data => new CloudAccountResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.CommvaultContentStore
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CloudAccountData, CloudAccountResource>(new CloudAccountDataCollectionResultOfT(_cloudAccountsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CloudAccountCollection.GetAll"), data => new CloudAccountResource(Client, data));
+            return new PageableWrapper<CloudAccountData, CloudAccountResource>(new CloudAccounts.GetByResourceGroupCollectionResultOfT(_cloudAccountsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CloudAccountCollection.GetAll"), data => new CloudAccountResource(Client, data));
         }
 
         /// <summary>

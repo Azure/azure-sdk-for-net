@@ -516,7 +516,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new IpamPoolAssociationAsyncCollectionResultOfT(
+            return new IpamPools.GetAssociatedResourcesAsyncCollectionResultOfT(
                 _ipamPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -555,7 +555,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new IpamPoolAssociationCollectionResultOfT(
+            return new IpamPools.GetAssociatedResourcesCollectionResultOfT(
                 _ipamPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

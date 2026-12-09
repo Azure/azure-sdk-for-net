@@ -546,7 +546,7 @@ namespace Azure.ResourceManager.RecoveryServices
             {
                 CancellationToken = cancellationToken
             };
-            return new ReplicationUsageAsyncCollectionResultOfT(
+            return new Vaults.GetReplicationUsagesAsyncCollectionResultOfT(
                 _vaultsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -584,7 +584,7 @@ namespace Azure.ResourceManager.RecoveryServices
             {
                 CancellationToken = cancellationToken
             };
-            return new ReplicationUsageCollectionResultOfT(
+            return new Vaults.GetReplicationUsagesCollectionResultOfT(
                 _vaultsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -622,7 +622,7 @@ namespace Azure.ResourceManager.RecoveryServices
             {
                 CancellationToken = cancellationToken
             };
-            return new VaultUsageAsyncCollectionResultOfT(
+            return new Vaults.GetUsagesByVaultsAsyncCollectionResultOfT(
                 _vaultsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -660,7 +660,7 @@ namespace Azure.ResourceManager.RecoveryServices
             {
                 CancellationToken = cancellationToken
             };
-            return new VaultUsageCollectionResultOfT(
+            return new Vaults.GetUsagesByVaultsCollectionResultOfT(
                 _vaultsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

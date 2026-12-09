@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBGraphData, CosmosDBGraphResource>(new CosmosDBGraphDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CosmosDBGraphData, CosmosDBGraphResource>(new GraphResources.GetGraphsAsyncCollectionResultOfT(
                 _graphResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBGraphData, CosmosDBGraphResource>(new CosmosDBGraphDataCollectionResultOfT(
+            return new PageableWrapper<CosmosDBGraphData, CosmosDBGraphResource>(new GraphResources.GetGraphsCollectionResultOfT(
                 _graphResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

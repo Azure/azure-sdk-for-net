@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServiceIdentifierData, SiteSlotDomainOwnershipIdentifierResource>(new AppServiceIdentifierDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AppServiceIdentifierData, SiteSlotDomainOwnershipIdentifierResource>(new IdentifierOperationGroup.GetDomainOwnershipIdentifiersSlotAsyncCollectionResultOfT(
                 _identifierOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServiceIdentifierData, SiteSlotDomainOwnershipIdentifierResource>(new AppServiceIdentifierDataCollectionResultOfT(
+            return new PageableWrapper<AppServiceIdentifierData, SiteSlotDomainOwnershipIdentifierResource>(new IdentifierOperationGroup.GetDomainOwnershipIdentifiersSlotCollectionResultOfT(
                 _identifierOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
