@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.HybridCompute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VmApplicationData, VmApplicationResource>(new VmApplicationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VmApplicationData, VmApplicationResource>(new VmApplications.GetAllAsyncCollectionResultOfT(
                 _vmApplicationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.HybridCompute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VmApplicationData, VmApplicationResource>(new VmApplicationDataCollectionResultOfT(
+            return new PageableWrapper<VmApplicationData, VmApplicationResource>(new VmApplications.GetAllCollectionResultOfT(
                 _vmApplicationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
