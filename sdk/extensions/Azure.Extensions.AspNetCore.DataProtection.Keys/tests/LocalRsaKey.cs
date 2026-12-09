@@ -15,7 +15,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
     /// Created from public parameters only, it can wrap but not unwrap, like a client that
     /// holds only a Key Vault key's public half.
     /// </summary>
-    internal sealed class LocalRsaKey : IKeyEncryptionKey, IKeyEncryptionKeyResolver
+    internal sealed class LocalRsaKey : IKeyEncryptionKey, IKeyEncryptionKeyResolver, IDisposable
     {
         private readonly RSA _rsa;
         private readonly bool _hasPrivateKey;
@@ -70,6 +70,8 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
 
         public Task<byte[]> UnwrapKeyAsync(string algorithm, ReadOnlyMemory<byte> encryptedKey, CancellationToken cancellationToken = default)
             => Task.FromResult(UnwrapKey(algorithm, encryptedKey, cancellationToken));
+
+        public void Dispose() => _rsa.Dispose();
 
         public IKeyEncryptionKey Resolve(string keyId, CancellationToken cancellationToken = default)
             => keyId == KeyId ? this : throw new InvalidOperationException($"Unknown key '{keyId}'.");

@@ -50,7 +50,8 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [TestCase(PlantedKeyFormat.PublicKeyOnlyAuthenticated)]
         public void RepositoryWriterCanPlantTrustedKey(PlantedKeyFormat format)
         {
-            var vaultKey = LocalRsaKey.Generate(KeyId);
+            using var vaultKey = LocalRsaKey.Generate(KeyId);
+            using var publicKey = vaultKey.PublicOnly();
             var repository = new InMemoryXmlRepository();
 
             // The repository writer chooses a master key and writes an entry for it. They never use the
@@ -61,7 +62,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
                 rng.GetBytes(masterKey);
             }
             var plantedKeyId = Guid.NewGuid();
-            repository.StoreElement(BuildKeyElement(plantedKeyId, masterKey, format, vaultKey.PublicOnly()), "planted");
+            repository.StoreElement(BuildKeyElement(plantedKeyId, masterKey, format, publicKey), "planted");
 
             using var app = CreateProvider(repository, vaultKey);
 

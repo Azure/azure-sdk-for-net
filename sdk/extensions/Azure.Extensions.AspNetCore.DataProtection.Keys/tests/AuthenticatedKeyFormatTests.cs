@@ -32,7 +32,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [Test]
         public void DefaultOptionsWriteOriginalFormat()
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
 
             var element = new AzureKeyVaultXmlEncryptor(key, KeyId, new AzureKeyVaultKeyProtectionOptions()).Encrypt(s_plaintext).EncryptedElement;
 
@@ -47,7 +47,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [TestCase("RSA-OAEP-256")]
         public void AuthenticatedFormatRoundTrips(string algorithm)
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var options = new AzureKeyVaultKeyProtectionOptions { UseAuthenticatedEncryption = true, KeyWrapAlgorithm = algorithm };
 
             var element = new AzureKeyVaultXmlEncryptor(key, KeyId, options).Encrypt(s_plaintext).EncryptedElement;
@@ -64,7 +64,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [Test]
         public void AuthenticatedFormatWrapsA64ByteDataKey()
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var element = new AzureKeyVaultXmlEncryptor(key, KeyId, s_authenticated).Encrypt(s_plaintext).EncryptedElement;
 
             var dataKey = key.UnwrapKey("RSA-OAEP-256", Convert.FromBase64String((string)element.Element("key")));
@@ -80,7 +80,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [TestCase("mac")]
         public void AuthenticatedFormatRejectsMissingElement(string name)
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var element = new AzureKeyVaultXmlEncryptor(key, KeyId, s_authenticated).Encrypt(s_plaintext).EncryptedElement;
             element.Element(name).Remove();
 
@@ -128,7 +128,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [Test]
         public void AuthenticatedFormatRejectsUnsupportedWrapAlgorithmWithoutCallingKeyVault()
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var element = new AzureKeyVaultXmlEncryptor(key, KeyId, s_authenticated).Encrypt(s_plaintext).EncryptedElement;
             element.Element("alg").Value = "RSA1_5";
 
@@ -141,7 +141,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         {
             // Also how a package version before 1.7.0 sees an authenticated entry: it fails rather than
             // returning wrong data.
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var element = new AzureKeyVaultXmlEncryptor(key, KeyId, new AzureKeyVaultKeyProtectionOptions { UseAuthenticatedEncryption = true })
                 .Encrypt(s_plaintext).EncryptedElement;
             element.Attribute("version").Remove();
@@ -153,7 +153,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [Test]
         public void UnknownFormatVersionIsRejected()
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var element = new AzureKeyVaultXmlEncryptor(key, KeyId, s_authenticated).Encrypt(s_plaintext).EncryptedElement;
             element.Attribute("version").Value = "3";
 
@@ -164,7 +164,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [Test]
         public void NonDefaultWrapAlgorithmRequiresAuthenticatedFormat()
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var options = new AzureKeyVaultKeyProtectionOptions { KeyWrapAlgorithm = KeyWrapAlgorithm.RsaOaep256.ToString() };
 
             Assert.That(() => new AzureKeyVaultXmlEncryptor(key, KeyId, options), Throws.InvalidOperationException);
@@ -173,7 +173,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [Test]
         public void NullWrapAlgorithmUsesDefault()
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
 
             var authenticated = new AzureKeyVaultXmlEncryptor(key, KeyId, new AzureKeyVaultKeyProtectionOptions { UseAuthenticatedEncryption = true, KeyWrapAlgorithm = null })
                 .Encrypt(s_plaintext).EncryptedElement;
@@ -189,7 +189,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [TestCase("", false)]
         public void BlankWrapAlgorithmIsRejected(string algorithm, bool authenticated)
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var options = new AzureKeyVaultKeyProtectionOptions { UseAuthenticatedEncryption = authenticated, KeyWrapAlgorithm = algorithm };
 
             Assert.That(() => new AzureKeyVaultXmlEncryptor(key, KeyId, options),
@@ -199,7 +199,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [Test]
         public void BlankConfigurationOverrideIsRejectedRatherThanIgnored()
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var configuration = new ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string>
                 {
@@ -238,7 +238,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [Test]
         public void DefaultWrapAlgorithmInOtherCaseIsAllowedInOriginalFormat()
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var options = new AzureKeyVaultKeyProtectionOptions { KeyWrapAlgorithm = "rsa-oaep" };
 
             var element = new AzureKeyVaultXmlEncryptor(key, KeyId, options).Encrypt(s_plaintext).EncryptedElement;
@@ -269,6 +269,27 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         }
 
         [Test]
+        public void NullWrapResultIsReported()
+        {
+            var key = new PermissiveKey(returnNullOnWrap: true);
+
+            Assert.That(() => new AzureKeyVaultXmlEncryptor(key, KeyId, s_authenticated).Encrypt(s_plaintext),
+                Throws.InvalidOperationException.With.Message.Contains("no wrapped key material"));
+        }
+
+        [Test]
+        public void UnsupportedWrapAlgorithmIsRejectedBeforeDecodingFields()
+        {
+            var key = new PermissiveKey();
+            var element = new AzureKeyVaultXmlEncryptor(key, KeyId, s_authenticated).Encrypt(s_plaintext).EncryptedElement;
+            element.Element("alg").Value = "RSA1_5";
+            element.Element("value").Value = "not base64";
+
+            Assert.That(() => Decrypt(element, key), Throws.InstanceOf<CryptographicException>().With.Message.Contains("unsupported key wrap algorithm"));
+            Assert.That(key.UnwrapCount, Is.EqualTo(0));
+        }
+
+        [Test]
         public void NullUnwrapResultIsReportedAsCryptographicError()
         {
             var element = new AzureKeyVaultXmlEncryptor(new PermissiveKey(), KeyId, s_authenticated).Encrypt(s_plaintext).EncryptedElement;
@@ -282,7 +303,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [TestCase("RSA-OAEP 256")]
         public void UnsupportedWrapAlgorithmIsRejected(string algorithm)
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var options = new AzureKeyVaultKeyProtectionOptions { UseAuthenticatedEncryption = true, KeyWrapAlgorithm = algorithm };
 
             Assert.That(() => new AzureKeyVaultXmlEncryptor(key, KeyId, options), Throws.InvalidOperationException);
@@ -291,7 +312,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [Test]
         public void ConfiguredOptionsApplyWithKeyResolver()
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var services = new ServiceCollection();
             services.AddDataProtection().ProtectKeysWithAzureKeyVault(KeyId, (IKeyEncryptionKeyResolver)key);
             services.Configure<AzureKeyVaultKeyProtectionOptions>(ConfigureAuthenticated);
@@ -302,7 +323,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [Test]
         public void ConfiguredOptionsApplyWithKeyResolverFactory()
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var services = new ServiceCollection();
             services.AddDataProtection().ProtectKeysWithAzureKeyVault(KeyId, _ => (IKeyEncryptionKeyResolver)key);
             services.Configure<AzureKeyVaultKeyProtectionOptions>(ConfigureAuthenticated);
@@ -313,7 +334,7 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
         [Test]
         public void ConfiguredOptionsApplyFromConfiguration()
         {
-            var key = LocalRsaKey.Generate(KeyId);
+            using var key = LocalRsaKey.Generate(KeyId);
             var configuration = new ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string>
                 {
@@ -363,11 +384,14 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
             private readonly bool _returnNullOnUnwrap;
             private readonly string _keyIdAfterWrap;
 
-            public PermissiveKey(string keyId = AuthenticatedKeyFormatTests.KeyId, bool returnNullOnUnwrap = false, string keyIdAfterWrap = null)
+            private readonly bool _returnNullOnWrap;
+
+            public PermissiveKey(string keyId = AuthenticatedKeyFormatTests.KeyId, bool returnNullOnUnwrap = false, string keyIdAfterWrap = null, bool returnNullOnWrap = false)
             {
                 KeyId = keyId;
                 _returnNullOnUnwrap = returnNullOnUnwrap;
                 _keyIdAfterWrap = keyIdAfterWrap;
+                _returnNullOnWrap = returnNullOnWrap;
             }
 
             // Like a custom key that learns its exact version from the wrap result.
@@ -383,6 +407,10 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys.Tests
                 if (_keyIdAfterWrap != null)
                 {
                     KeyId = _keyIdAfterWrap;
+                }
+                if (_returnNullOnWrap)
+                {
+                    return null;
                 }
                 var wrapped = new byte[key.Length + 1];
                 key.CopyTo(wrapped);

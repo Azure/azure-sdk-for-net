@@ -86,6 +86,10 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys
                 }
 
                 var wrappedKey = key.WrapKey(wrapAlgorithm, dataKey);
+                if (wrappedKey == null || wrappedKey.Length == 0)
+                {
+                    throw new InvalidOperationException("The key encryption key returned no wrapped key material.");
+                }
 
                 // Read the key id after wrapping, as the original format does: a key may only know its exact
                 // version once it has been used. The id is stored in the entry, used to resolve the key on read
@@ -119,15 +123,17 @@ namespace Azure.Extensions.AspNetCore.DataProtection.Keys
         {
             var kid = GetRequired(encryptedElement, "kid");
             var wrapAlgorithm = GetRequired(encryptedElement, "alg");
-            var wrappedKey = GetRequiredBytes(encryptedElement, "key");
-            var iv = GetRequiredBytes(encryptedElement, "iv");
-            var ciphertext = GetRequiredBytes(encryptedElement, "value");
-            var mac = GetRequiredBytes(encryptedElement, "mac");
 
+            // Reject unsupported algorithms before decoding any binary fields.
             if (!IsSupportedWrapAlgorithm(wrapAlgorithm))
             {
                 throw new CryptographicException($"The encrypted key uses unsupported key wrap algorithm '{wrapAlgorithm}'.");
             }
+
+            var wrappedKey = GetRequiredBytes(encryptedElement, "key");
+            var iv = GetRequiredBytes(encryptedElement, "iv");
+            var ciphertext = GetRequiredBytes(encryptedElement, "value");
+            var mac = GetRequiredBytes(encryptedElement, "mac");
 
             if (iv.Length != IVSize || mac.Length != MacSize)
             {
