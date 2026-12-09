@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AutonomousDatabaseBackupData, AutonomousDatabaseBackupResource>(new AutonomousDatabaseBackupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AutonomousDatabaseBackupData, AutonomousDatabaseBackupResource>(new AutonomousDatabaseBackups.GetByParentAsyncCollectionResultOfT(
                 _autonomousDatabaseBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AutonomousDatabaseBackupData, AutonomousDatabaseBackupResource>(new AutonomousDatabaseBackupDataCollectionResultOfT(
+            return new PageableWrapper<AutonomousDatabaseBackupData, AutonomousDatabaseBackupResource>(new AutonomousDatabaseBackups.GetByParentCollectionResultOfT(
                 _autonomousDatabaseBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

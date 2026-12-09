@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PrivateDnsZoneGroupData, PrivateDnsZoneGroupResource>(new PrivateDnsZoneGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PrivateDnsZoneGroupData, PrivateDnsZoneGroupResource>(new PrivateDnsZoneGroups.GetPrivateDnsZoneGroupsAsyncCollectionResultOfT(
                 _privateDnsZoneGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PrivateDnsZoneGroupData, PrivateDnsZoneGroupResource>(new PrivateDnsZoneGroupDataCollectionResultOfT(
+            return new PageableWrapper<PrivateDnsZoneGroupData, PrivateDnsZoneGroupResource>(new PrivateDnsZoneGroups.GetPrivateDnsZoneGroupsCollectionResultOfT(
                 _privateDnsZoneGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

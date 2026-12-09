@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KeyVaultData, KeyVaultResource>(new KeyVaultDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<KeyVaultData, KeyVaultResource>(new Vaults.GetByResourceGroupAsyncCollectionResultOfT(
                 _vaultsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KeyVaultData, KeyVaultResource>(new KeyVaultDataCollectionResultOfT(
+            return new PageableWrapper<KeyVaultData, KeyVaultResource>(new Vaults.GetByResourceGroupCollectionResultOfT(
                 _vaultsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

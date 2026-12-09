@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.WebPubSub
             {
                 CancellationToken = cancellationToken
             };
-            return new WebPubSubPrivateLinkAsyncCollectionResultOfT(
+            return new WebPubSubResources.GetWebPubSubPrivateLinkResourcesAsyncCollectionResultOfT(
                 _webPubSubResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.WebPubSub
             {
                 CancellationToken = cancellationToken
             };
-            return new WebPubSubPrivateLinkCollectionResultOfT(
+            return new WebPubSubResources.GetWebPubSubPrivateLinkResourcesCollectionResultOfT(
                 _webPubSubResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -606,7 +606,7 @@ namespace Azure.ResourceManager.WebPubSub
             {
                 CancellationToken = cancellationToken
             };
-            return new WebPubSubSkuAsyncCollectionResultOfT(
+            return new WebPubSubResources.GetSkusAsyncCollectionResultOfT(
                 _webPubSubResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -644,7 +644,7 @@ namespace Azure.ResourceManager.WebPubSub
             {
                 CancellationToken = cancellationToken
             };
-            return new WebPubSubSkuCollectionResultOfT(
+            return new WebPubSubResources.GetSkusCollectionResultOfT(
                 _webPubSubResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

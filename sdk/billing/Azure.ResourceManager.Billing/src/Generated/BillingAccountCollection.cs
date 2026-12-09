@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingAccountData, BillingAccountResource>(new BillingAccountDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BillingAccountData, BillingAccountResource>(new BillingAccounts.GetAllAsyncCollectionResultOfT(
                 _billingAccountsRestClient,
                 includeAll,
                 includeAllWithoutBillingProfiles,
@@ -245,7 +245,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingAccountData, BillingAccountResource>(new BillingAccountDataCollectionResultOfT(
+            return new PageableWrapper<BillingAccountData, BillingAccountResource>(new BillingAccounts.GetAllCollectionResultOfT(
                 _billingAccountsRestClient,
                 includeAll,
                 includeAllWithoutBillingProfiles,

@@ -299,7 +299,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TenantActionGroupData, TenantActionGroupResource>(new TenantActionGroupDataAsyncCollectionResultOfT(_tenantActionGroupsRestClient, Id.Name, xMsClientTenantId, context, "TenantActionGroupCollection.GetAll"), data => new TenantActionGroupResource(Client, data));
+            return new AsyncPageableWrapper<TenantActionGroupData, TenantActionGroupResource>(new TenantActionGroups.GetByManagementGroupIdAsyncCollectionResultOfT(_tenantActionGroupsRestClient, Id.Name, xMsClientTenantId, context, "TenantActionGroupCollection.GetAll"), data => new TenantActionGroupResource(Client, data));
         }
 
         /// <summary>
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TenantActionGroupData, TenantActionGroupResource>(new TenantActionGroupDataCollectionResultOfT(_tenantActionGroupsRestClient, Id.Name, xMsClientTenantId, context, "TenantActionGroupCollection.GetAll"), data => new TenantActionGroupResource(Client, data));
+            return new PageableWrapper<TenantActionGroupData, TenantActionGroupResource>(new TenantActionGroups.GetByManagementGroupIdCollectionResultOfT(_tenantActionGroupsRestClient, Id.Name, xMsClientTenantId, context, "TenantActionGroupCollection.GetAll"), data => new TenantActionGroupResource(Client, data));
         }
 
         /// <summary>

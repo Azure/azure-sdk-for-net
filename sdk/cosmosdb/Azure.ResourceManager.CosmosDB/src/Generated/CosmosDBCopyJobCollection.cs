@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBCopyJobData, CosmosDBCopyJobResource>(new CosmosDBCopyJobDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CosmosDBCopyJobData, CosmosDBCopyJobResource>(new CopyJobs.GetByDatabaseAccountAsyncCollectionResultOfT(
                 _copyJobsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBCopyJobData, CosmosDBCopyJobResource>(new CosmosDBCopyJobDataCollectionResultOfT(
+            return new PageableWrapper<CosmosDBCopyJobData, CosmosDBCopyJobResource>(new CopyJobs.GetByDatabaseAccountCollectionResultOfT(
                 _copyJobsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
