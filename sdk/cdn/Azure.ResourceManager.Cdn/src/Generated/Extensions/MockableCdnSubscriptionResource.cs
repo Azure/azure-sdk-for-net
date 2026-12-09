@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Cdn.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ProfileData, ProfileResource>(new ProfileDataAsync0CollectionResultOfT(ProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetProfiles"), data => new ProfileResource(Client, data));
+            return new AsyncPageableWrapper<ProfileData, ProfileResource>(new Profiles.GetAllAsyncCollectionResultOfT(ProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetProfiles"), data => new ProfileResource(Client, data));
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.Cdn.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ProfileData, ProfileResource>(new ProfileData0CollectionResultOfT(ProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetProfiles"), data => new ProfileResource(Client, data));
+            return new PageableWrapper<ProfileData, ProfileResource>(new Profiles.GetAllCollectionResultOfT(ProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetProfiles"), data => new ProfileResource(Client, data));
         }
 
         /// <summary>
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.Cdn.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CdnUsageAsync1CollectionResultOfT(ResourceUsageRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetResourceUsages");
+            return new ResourceUsage.GetResourceUsagesAsyncCollectionResultOfT(ResourceUsageRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetResourceUsages");
         }
 
         /// <summary>
@@ -365,7 +365,7 @@ namespace Azure.ResourceManager.Cdn.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CdnUsage1CollectionResultOfT(ResourceUsageRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetResourceUsages");
+            return new ResourceUsage.GetResourceUsagesCollectionResultOfT(ResourceUsageRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetResourceUsages");
         }
 
         /// <summary>
@@ -393,7 +393,7 @@ namespace Azure.ResourceManager.Cdn.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedRuleSetDefinitionAsyncCollectionResultOfT(ManagedRuleSetsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetManagedRuleSets");
+            return new ManagedRuleSets.GetManagedRuleSetsAsyncCollectionResultOfT(ManagedRuleSetsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetManagedRuleSets");
         }
 
         /// <summary>
@@ -421,7 +421,7 @@ namespace Azure.ResourceManager.Cdn.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedRuleSetDefinitionCollectionResultOfT(ManagedRuleSetsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetManagedRuleSets");
+            return new ManagedRuleSets.GetManagedRuleSetsCollectionResultOfT(ManagedRuleSetsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCdnSubscriptionResource.GetManagedRuleSets");
         }
     }
 }
