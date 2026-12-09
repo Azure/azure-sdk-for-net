@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new ManagedDatabaseSensitivityLabelsGetCurrentManagedDatabaseSensitivityLabelsAsyncCollectionResultOfT(
+            var source = new ManagedDatabaseSensitivityLabels.GetCurrentManagedDatabaseSensitivityLabelsAsyncCollectionResultOfT(
                 _managedDatabaseSensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new ManagedDatabaseSensitivityLabelsGetCurrentManagedDatabaseSensitivityLabelsCollectionResultOfT(
+            var source = new ManagedDatabaseSensitivityLabels.GetCurrentManagedDatabaseSensitivityLabelsCollectionResultOfT(
                 _managedDatabaseSensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new ManagedDatabaseColumnsGetManagedDatabaseColumnsByDatabaseAsyncCollectionResultOfT(
+            var source = new ManagedDatabaseColumns.GetManagedDatabaseColumnsByDatabaseAsyncCollectionResultOfT(
                 _managedDatabaseColumnsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -227,7 +227,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new ManagedDatabaseColumnsGetManagedDatabaseColumnsByDatabaseCollectionResultOfT(
+            var source = new ManagedDatabaseColumns.GetManagedDatabaseColumnsByDatabaseCollectionResultOfT(
                 _managedDatabaseColumnsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -273,7 +273,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new ManagedDatabaseSensitivityLabelsGetManagedDatabaseSensitivityLabelsByDatabaseAsyncCollectionResultOfT(
+            var source = new ManagedDatabaseSensitivityLabels.GetManagedDatabaseSensitivityLabelsByDatabaseAsyncCollectionResultOfT(
                 _managedDatabaseSensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new ManagedDatabaseSensitivityLabelsGetManagedDatabaseSensitivityLabelsByDatabaseCollectionResultOfT(
+            var source = new ManagedDatabaseSensitivityLabels.GetManagedDatabaseSensitivityLabelsByDatabaseCollectionResultOfT(
                 _managedDatabaseSensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -359,7 +359,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new ManagedDatabaseSensitivityLabelsGetRecommendedManagedDatabaseSensitivityLabelsAsyncCollectionResultOfT(
+            var source = new ManagedDatabaseSensitivityLabels.GetRecommendedManagedDatabaseSensitivityLabelsAsyncCollectionResultOfT(
                 _managedDatabaseSensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -405,7 +405,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new ManagedDatabaseSensitivityLabelsGetRecommendedManagedDatabaseSensitivityLabelsCollectionResultOfT(
+            var source = new ManagedDatabaseSensitivityLabels.GetRecommendedManagedDatabaseSensitivityLabelsCollectionResultOfT(
                 _managedDatabaseSensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

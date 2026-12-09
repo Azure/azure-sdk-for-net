@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new EventGridNamespaceDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new Namespaces.GetBySubscriptionAsyncCollectionResultOfT(
                 NamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new EventGridNamespaceData0CollectionResultOfT(
+            return new PageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new Namespaces.GetBySubscriptionCollectionResultOfT(
                 NamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PartnerNamespaceData, PartnerNamespaceResource>(new PartnerNamespaceDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<PartnerNamespaceData, PartnerNamespaceResource>(new PartnerNamespaces.GetBySubscriptionAsyncCollectionResultOfT(
                 PartnerNamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PartnerNamespaceData, PartnerNamespaceResource>(new PartnerNamespaceData0CollectionResultOfT(
+            return new PageableWrapper<PartnerNamespaceData, PartnerNamespaceResource>(new PartnerNamespaces.GetBySubscriptionCollectionResultOfT(
                 PartnerNamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventGridDomainData, EventGridDomainResource>(new EventGridDomainDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<EventGridDomainData, EventGridDomainResource>(new Domains.GetBySubscriptionAsyncCollectionResultOfT(
                 DomainsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventGridDomainData, EventGridDomainResource>(new EventGridDomainData0CollectionResultOfT(
+            return new PageableWrapper<EventGridDomainData, EventGridDomainResource>(new Domains.GetBySubscriptionCollectionResultOfT(
                 DomainsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -347,7 +347,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PartnerConfigurationData, PartnerConfigurationResource>(new PartnerConfigurationDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<PartnerConfigurationData, PartnerConfigurationResource>(new PartnerConfigurations.GetBySubscriptionAsyncCollectionResultOfT(
                 PartnerConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -383,7 +383,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PartnerConfigurationData, PartnerConfigurationResource>(new PartnerConfigurationData0CollectionResultOfT(
+            return new PageableWrapper<PartnerConfigurationData, PartnerConfigurationResource>(new PartnerConfigurations.GetBySubscriptionCollectionResultOfT(
                 PartnerConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -419,7 +419,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PartnerDestinationData, PartnerDestinationResource>(new PartnerDestinationDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<PartnerDestinationData, PartnerDestinationResource>(new PartnerDestinations.GetBySubscriptionAsyncCollectionResultOfT(
                 PartnerDestinationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -455,7 +455,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PartnerDestinationData, PartnerDestinationResource>(new PartnerDestinationData0CollectionResultOfT(
+            return new PageableWrapper<PartnerDestinationData, PartnerDestinationResource>(new PartnerDestinations.GetBySubscriptionCollectionResultOfT(
                 PartnerDestinationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -491,7 +491,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PartnerRegistrationData, PartnerRegistrationResource>(new PartnerRegistrationDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<PartnerRegistrationData, PartnerRegistrationResource>(new PartnerRegistrations.GetBySubscriptionAsyncCollectionResultOfT(
                 PartnerRegistrationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -527,7 +527,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PartnerRegistrationData, PartnerRegistrationResource>(new PartnerRegistrationData0CollectionResultOfT(
+            return new PageableWrapper<PartnerRegistrationData, PartnerRegistrationResource>(new PartnerRegistrations.GetBySubscriptionCollectionResultOfT(
                 PartnerRegistrationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -563,7 +563,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PartnerTopicData, PartnerTopicResource>(new PartnerTopicDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<PartnerTopicData, PartnerTopicResource>(new PartnerTopics.GetBySubscriptionAsyncCollectionResultOfT(
                 PartnerTopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -599,7 +599,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PartnerTopicData, PartnerTopicResource>(new PartnerTopicData0CollectionResultOfT(
+            return new PageableWrapper<PartnerTopicData, PartnerTopicResource>(new PartnerTopics.GetBySubscriptionCollectionResultOfT(
                 PartnerTopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -635,7 +635,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SystemTopicData, SystemTopicResource>(new SystemTopicDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<SystemTopicData, SystemTopicResource>(new SystemTopics.GetBySubscriptionAsyncCollectionResultOfT(
                 SystemTopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -671,7 +671,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SystemTopicData, SystemTopicResource>(new SystemTopicData0CollectionResultOfT(
+            return new PageableWrapper<SystemTopicData, SystemTopicResource>(new SystemTopics.GetBySubscriptionCollectionResultOfT(
                 SystemTopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -707,7 +707,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventGridTopicData, EventGridTopicResource>(new EventGridTopicDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<EventGridTopicData, EventGridTopicResource>(new Topics.GetBySubscriptionAsyncCollectionResultOfT(
                 TopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -743,7 +743,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventGridTopicData, EventGridTopicResource>(new EventGridTopicData0CollectionResultOfT(
+            return new PageableWrapper<EventGridTopicData, EventGridTopicResource>(new Topics.GetBySubscriptionCollectionResultOfT(
                 TopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,

@@ -961,7 +961,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CloudExadataInfrastructureData, CloudExadataInfrastructureResource>(new CloudExadataInfrastructureDataAsyncCollectionResultOfT(CloudExadataInfrastructuresRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetCloudExadataInfrastructures"), data => new CloudExadataInfrastructureResource(Client, data));
+            return new AsyncPageableWrapper<CloudExadataInfrastructureData, CloudExadataInfrastructureResource>(new CloudExadataInfrastructures.GetBySubscriptionAsyncCollectionResultOfT(CloudExadataInfrastructuresRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetCloudExadataInfrastructures"), data => new CloudExadataInfrastructureResource(Client, data));
         }
 
         /// <summary>
@@ -989,7 +989,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CloudExadataInfrastructureData, CloudExadataInfrastructureResource>(new CloudExadataInfrastructureDataCollectionResultOfT(CloudExadataInfrastructuresRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetCloudExadataInfrastructures"), data => new CloudExadataInfrastructureResource(Client, data));
+            return new PageableWrapper<CloudExadataInfrastructureData, CloudExadataInfrastructureResource>(new CloudExadataInfrastructures.GetBySubscriptionCollectionResultOfT(CloudExadataInfrastructuresRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetCloudExadataInfrastructures"), data => new CloudExadataInfrastructureResource(Client, data));
         }
 
         /// <summary>
@@ -1017,7 +1017,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CloudVmClusterData, CloudVmClusterResource>(new CloudVmClusterDataAsyncCollectionResultOfT(CloudVmClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetCloudVmClusters"), data => new CloudVmClusterResource(Client, data));
+            return new AsyncPageableWrapper<CloudVmClusterData, CloudVmClusterResource>(new CloudVmClusters.GetBySubscriptionAsyncCollectionResultOfT(CloudVmClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetCloudVmClusters"), data => new CloudVmClusterResource(Client, data));
         }
 
         /// <summary>
@@ -1045,7 +1045,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CloudVmClusterData, CloudVmClusterResource>(new CloudVmClusterDataCollectionResultOfT(CloudVmClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetCloudVmClusters"), data => new CloudVmClusterResource(Client, data));
+            return new PageableWrapper<CloudVmClusterData, CloudVmClusterResource>(new CloudVmClusters.GetBySubscriptionCollectionResultOfT(CloudVmClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetCloudVmClusters"), data => new CloudVmClusterResource(Client, data));
         }
 
         /// <summary>
@@ -1073,7 +1073,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AutonomousDatabaseData, AutonomousDatabaseResource>(new AutonomousDatabaseDataAsyncCollectionResultOfT(AutonomousDatabasesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetAutonomousDatabases"), data => new AutonomousDatabaseResource(Client, data));
+            return new AsyncPageableWrapper<AutonomousDatabaseData, AutonomousDatabaseResource>(new AutonomousDatabases.GetBySubscriptionAsyncCollectionResultOfT(AutonomousDatabasesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetAutonomousDatabases"), data => new AutonomousDatabaseResource(Client, data));
         }
 
         /// <summary>
@@ -1101,7 +1101,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AutonomousDatabaseData, AutonomousDatabaseResource>(new AutonomousDatabaseDataCollectionResultOfT(AutonomousDatabasesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetAutonomousDatabases"), data => new AutonomousDatabaseResource(Client, data));
+            return new PageableWrapper<AutonomousDatabaseData, AutonomousDatabaseResource>(new AutonomousDatabases.GetBySubscriptionCollectionResultOfT(AutonomousDatabasesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetAutonomousDatabases"), data => new AutonomousDatabaseResource(Client, data));
         }
 
         /// <summary>
@@ -1129,7 +1129,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExadbVmClusterData, ExadbVmClusterResource>(new ExadbVmClusterDataAsyncCollectionResultOfT(ExadbVmClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetExadbVmClusters"), data => new ExadbVmClusterResource(Client, data));
+            return new AsyncPageableWrapper<ExadbVmClusterData, ExadbVmClusterResource>(new ExadbVmClusters.GetBySubscriptionAsyncCollectionResultOfT(ExadbVmClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetExadbVmClusters"), data => new ExadbVmClusterResource(Client, data));
         }
 
         /// <summary>
@@ -1157,7 +1157,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExadbVmClusterData, ExadbVmClusterResource>(new ExadbVmClusterDataCollectionResultOfT(ExadbVmClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetExadbVmClusters"), data => new ExadbVmClusterResource(Client, data));
+            return new PageableWrapper<ExadbVmClusterData, ExadbVmClusterResource>(new ExadbVmClusters.GetBySubscriptionCollectionResultOfT(ExadbVmClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetExadbVmClusters"), data => new ExadbVmClusterResource(Client, data));
         }
 
         /// <summary>
@@ -1185,7 +1185,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExascaleDBStorageVaultData, ExascaleDBStorageVaultResource>(new ExascaleDBStorageVaultDataAsync0CollectionResultOfT(ExascaleDBStorageVaultsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetExascaleDBStorageVaults"), data => new ExascaleDBStorageVaultResource(Client, data));
+            return new AsyncPageableWrapper<ExascaleDBStorageVaultData, ExascaleDBStorageVaultResource>(new ExascaleDBStorageVaults.GetBySubscriptionAsyncCollectionResultOfT(ExascaleDBStorageVaultsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetExascaleDBStorageVaults"), data => new ExascaleDBStorageVaultResource(Client, data));
         }
 
         /// <summary>
@@ -1213,7 +1213,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExascaleDBStorageVaultData, ExascaleDBStorageVaultResource>(new ExascaleDBStorageVaultData0CollectionResultOfT(ExascaleDBStorageVaultsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetExascaleDBStorageVaults"), data => new ExascaleDBStorageVaultResource(Client, data));
+            return new PageableWrapper<ExascaleDBStorageVaultData, ExascaleDBStorageVaultResource>(new ExascaleDBStorageVaults.GetBySubscriptionCollectionResultOfT(ExascaleDBStorageVaultsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetExascaleDBStorageVaults"), data => new ExascaleDBStorageVaultResource(Client, data));
         }
 
         /// <summary>
@@ -1241,7 +1241,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OracleNetworkAnchorData, OracleNetworkAnchorResource>(new OracleNetworkAnchorDataAsyncCollectionResultOfT(NetworkAnchorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleNetworkAnchors"), data => new OracleNetworkAnchorResource(Client, data));
+            return new AsyncPageableWrapper<OracleNetworkAnchorData, OracleNetworkAnchorResource>(new NetworkAnchors.GetBySubscriptionAsyncCollectionResultOfT(NetworkAnchorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleNetworkAnchors"), data => new OracleNetworkAnchorResource(Client, data));
         }
 
         /// <summary>
@@ -1269,7 +1269,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OracleNetworkAnchorData, OracleNetworkAnchorResource>(new OracleNetworkAnchorDataCollectionResultOfT(NetworkAnchorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleNetworkAnchors"), data => new OracleNetworkAnchorResource(Client, data));
+            return new PageableWrapper<OracleNetworkAnchorData, OracleNetworkAnchorResource>(new NetworkAnchors.GetBySubscriptionCollectionResultOfT(NetworkAnchorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleNetworkAnchors"), data => new OracleNetworkAnchorResource(Client, data));
         }
 
         /// <summary>
@@ -1297,7 +1297,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OracleResourceAnchorData, OracleResourceAnchorResource>(new OracleResourceAnchorDataAsyncCollectionResultOfT(ResourceAnchorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleResourceAnchors"), data => new OracleResourceAnchorResource(Client, data));
+            return new AsyncPageableWrapper<OracleResourceAnchorData, OracleResourceAnchorResource>(new ResourceAnchors.GetBySubscriptionAsyncCollectionResultOfT(ResourceAnchorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleResourceAnchors"), data => new OracleResourceAnchorResource(Client, data));
         }
 
         /// <summary>
@@ -1325,7 +1325,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OracleResourceAnchorData, OracleResourceAnchorResource>(new OracleResourceAnchorDataCollectionResultOfT(ResourceAnchorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleResourceAnchors"), data => new OracleResourceAnchorResource(Client, data));
+            return new PageableWrapper<OracleResourceAnchorData, OracleResourceAnchorResource>(new ResourceAnchors.GetBySubscriptionCollectionResultOfT(ResourceAnchorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleResourceAnchors"), data => new OracleResourceAnchorResource(Client, data));
         }
 
         /// <summary>
@@ -1353,7 +1353,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OracleDBSystemData, OracleDBSystemResource>(new OracleDBSystemDataAsyncCollectionResultOfT(DBSystemsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleDBSystems"), data => new OracleDBSystemResource(Client, data));
+            return new AsyncPageableWrapper<OracleDBSystemData, OracleDBSystemResource>(new DBSystems.GetBySubscriptionAsyncCollectionResultOfT(DBSystemsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleDBSystems"), data => new OracleDBSystemResource(Client, data));
         }
 
         /// <summary>
@@ -1381,7 +1381,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OracleDBSystemData, OracleDBSystemResource>(new OracleDBSystemDataCollectionResultOfT(DBSystemsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleDBSystems"), data => new OracleDBSystemResource(Client, data));
+            return new PageableWrapper<OracleDBSystemData, OracleDBSystemResource>(new DBSystems.GetBySubscriptionCollectionResultOfT(DBSystemsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleDBSystems"), data => new OracleDBSystemResource(Client, data));
         }
 
         /// <summary>
@@ -1409,7 +1409,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GoldenGateConnectionData, GoldenGateConnectionResource>(new GoldenGateConnectionDataAsyncCollectionResultOfT(GoldenGateConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetGoldenGateConnections"), data => new GoldenGateConnectionResource(Client, data));
+            return new AsyncPageableWrapper<GoldenGateConnectionData, GoldenGateConnectionResource>(new GoldenGateConnections.GetBySubscriptionAsyncCollectionResultOfT(GoldenGateConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetGoldenGateConnections"), data => new GoldenGateConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -1437,7 +1437,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GoldenGateConnectionData, GoldenGateConnectionResource>(new GoldenGateConnectionDataCollectionResultOfT(GoldenGateConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetGoldenGateConnections"), data => new GoldenGateConnectionResource(Client, data));
+            return new PageableWrapper<GoldenGateConnectionData, GoldenGateConnectionResource>(new GoldenGateConnections.GetBySubscriptionCollectionResultOfT(GoldenGateConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetGoldenGateConnections"), data => new GoldenGateConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -1465,7 +1465,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GoldenGateDeploymentData, GoldenGateDeploymentResource>(new GoldenGateDeploymentDataAsyncCollectionResultOfT(GoldenGateDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetGoldenGateDeployments"), data => new GoldenGateDeploymentResource(Client, data));
+            return new AsyncPageableWrapper<GoldenGateDeploymentData, GoldenGateDeploymentResource>(new GoldenGateDeployments.GetBySubscriptionAsyncCollectionResultOfT(GoldenGateDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetGoldenGateDeployments"), data => new GoldenGateDeploymentResource(Client, data));
         }
 
         /// <summary>
@@ -1493,7 +1493,7 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GoldenGateDeploymentData, GoldenGateDeploymentResource>(new GoldenGateDeploymentDataCollectionResultOfT(GoldenGateDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetGoldenGateDeployments"), data => new GoldenGateDeploymentResource(Client, data));
+            return new PageableWrapper<GoldenGateDeploymentData, GoldenGateDeploymentResource>(new GoldenGateDeployments.GetBySubscriptionCollectionResultOfT(GoldenGateDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetGoldenGateDeployments"), data => new GoldenGateDeploymentResource(Client, data));
         }
     }
 }

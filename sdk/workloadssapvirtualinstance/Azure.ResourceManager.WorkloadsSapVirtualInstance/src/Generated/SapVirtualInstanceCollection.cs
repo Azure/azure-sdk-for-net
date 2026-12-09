@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SapVirtualInstanceData, SapVirtualInstanceResource>(new SapVirtualInstanceDataAsyncCollectionResultOfT(_sapVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SapVirtualInstanceCollection.GetAll"), data => new SapVirtualInstanceResource(Client, data));
+            return new AsyncPageableWrapper<SapVirtualInstanceData, SapVirtualInstanceResource>(new SapVirtualInstances.GetByResourceGroupAsyncCollectionResultOfT(_sapVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SapVirtualInstanceCollection.GetAll"), data => new SapVirtualInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SapVirtualInstanceData, SapVirtualInstanceResource>(new SapVirtualInstanceDataCollectionResultOfT(_sapVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SapVirtualInstanceCollection.GetAll"), data => new SapVirtualInstanceResource(Client, data));
+            return new PageableWrapper<SapVirtualInstanceData, SapVirtualInstanceResource>(new SapVirtualInstances.GetByResourceGroupCollectionResultOfT(_sapVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SapVirtualInstanceCollection.GetAll"), data => new SapVirtualInstanceResource(Client, data));
         }
 
         /// <summary>

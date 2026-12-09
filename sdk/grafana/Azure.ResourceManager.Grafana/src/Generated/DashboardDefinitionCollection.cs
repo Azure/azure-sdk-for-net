@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Grafana
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DashboardDefinitionData, DashboardDefinitionResource>(new DashboardDefinitionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DashboardDefinitionData, DashboardDefinitionResource>(new DashboardDefinitions.GetAllAsyncCollectionResultOfT(
                 _dashboardDefinitionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Grafana
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DashboardDefinitionData, DashboardDefinitionResource>(new DashboardDefinitionDataCollectionResultOfT(
+            return new PageableWrapper<DashboardDefinitionData, DashboardDefinitionResource>(new DashboardDefinitions.GetAllCollectionResultOfT(
                 _dashboardDefinitionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
