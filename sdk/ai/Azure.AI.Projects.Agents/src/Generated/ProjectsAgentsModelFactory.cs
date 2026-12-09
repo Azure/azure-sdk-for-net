@@ -2500,7 +2500,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> An automatically provisioned container environment for a shell tool stored in a toolbox. </summary>
         /// <param name="fileIds"> An optional list of uploaded files to make available to your code. </param>
         /// <param name="memoryLimit"></param>
-        /// <param name="skills"> An optional list of skills referenced by id or inline data. </param>
+        /// <param name="skills"> An optional list of skills referenced by id or inline data. Across all inline skills in this list, decoded ZIP data must total at most 50 MiB and Base64 text must total at most 70,254,592 characters, including line breaks. Skill references do not count toward these limits. </param>
         /// <param name="networkPolicy"> The network access policy for the container. When omitted, the service defaults to disabled outbound network access. </param>
         /// <returns> A new <see cref="Agents.ToolboxShellContainerAutoEnvironment"/> instance for mocking. </returns>
         [Experimental("AAIP002")]

@@ -11,8 +11,10 @@
 # they cannot be narrowed via scoped (point) suppression. Hand-written custom extension
 # code also relies on these until it is individually audited and attributed.
 nowarn:OPENAI001 SourceGenerated
+nowarn:OPENAI001 N:Azure.AI.Extensions.OpenAI.Internal
 nowarn:OPENAICUA001 SourceGenerated
 
 # Point suppressions for AAIP001 warnings
 nowarn:AAIP001 M:Azure.AI.Extensions.OpenAI.AgentResponseItem.DeserializeAgentResponseItem(System.Text.Json.JsonElement,System.ClientModel.Primitives.ModelReaderWriterOptions)
 nowarn:AAIP001 M:Azure.AI.Extensions.OpenAI.ResponsesTool.DeserializeResponsesTool(System.Text.Json.JsonElement,System.ClientModel.Primitives.ModelReaderWriterOptions)
+nowarn:AAIP002 N:Azure.AI.Extensions.OpenAI.Internal
