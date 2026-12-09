@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GeoBackupPolicyData, GeoBackupPolicyResource>(new GeoBackupPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GeoBackupPolicyData, GeoBackupPolicyResource>(new GeoBackupPolicies.GetAllAsyncCollectionResultOfT(
                 _geoBackupPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GeoBackupPolicyData, GeoBackupPolicyResource>(new GeoBackupPolicyDataCollectionResultOfT(
+            return new PageableWrapper<GeoBackupPolicyData, GeoBackupPolicyResource>(new GeoBackupPolicies.GetAllCollectionResultOfT(
                 _geoBackupPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

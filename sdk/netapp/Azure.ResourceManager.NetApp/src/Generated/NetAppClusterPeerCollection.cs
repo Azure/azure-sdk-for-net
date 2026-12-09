@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppClusterPeerData, NetAppClusterPeerResource>(new NetAppClusterPeerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetAppClusterPeerData, NetAppClusterPeerResource>(new ClusterPeers.GetByParentAsyncCollectionResultOfT(
                 _clusterPeersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppClusterPeerData, NetAppClusterPeerResource>(new NetAppClusterPeerDataCollectionResultOfT(
+            return new PageableWrapper<NetAppClusterPeerData, NetAppClusterPeerResource>(new ClusterPeers.GetByParentCollectionResultOfT(
                 _clusterPeersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

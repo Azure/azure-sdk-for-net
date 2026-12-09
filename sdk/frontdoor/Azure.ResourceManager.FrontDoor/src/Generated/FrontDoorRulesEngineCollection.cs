@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FrontDoorRulesEngineData, FrontDoorRulesEngineResource>(new FrontDoorRulesEngineDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FrontDoorRulesEngineData, FrontDoorRulesEngineResource>(new RulesEngines.GetByFrontDoorAsyncCollectionResultOfT(
                 _rulesEnginesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FrontDoorRulesEngineData, FrontDoorRulesEngineResource>(new FrontDoorRulesEngineDataCollectionResultOfT(
+            return new PageableWrapper<FrontDoorRulesEngineData, FrontDoorRulesEngineResource>(new RulesEngines.GetByFrontDoorCollectionResultOfT(
                 _rulesEnginesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new NetAppExternalClusterDataAsyncCollectionResultOfT(_externalClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalClusterCollection.GetAll"), data => new NetAppExternalClusterResource(Client, data));
+            return new AsyncPageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new ExternalClusters.GetByResourceGroupAsyncCollectionResultOfT(_externalClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalClusterCollection.GetAll"), data => new NetAppExternalClusterResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new NetAppExternalClusterDataCollectionResultOfT(_externalClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalClusterCollection.GetAll"), data => new NetAppExternalClusterResource(Client, data));
+            return new PageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new ExternalClusters.GetByResourceGroupCollectionResultOfT(_externalClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalClusterCollection.GetAll"), data => new NetAppExternalClusterResource(Client, data));
         }
 
         /// <summary>

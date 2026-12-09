@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PricingBatchData, PricingBatchResource>(new PricingBatchDataAsyncCollectionResultOfT(_batchPricingsRestClient, Id.ToString(), context, "PricingBatchCollection.GetAll"), data => new PricingBatchResource(Client, data));
+            return new AsyncPageableWrapper<PricingBatchData, PricingBatchResource>(new BatchPricings.GetAllAsyncCollectionResultOfT(_batchPricingsRestClient, Id.ToString(), context, "PricingBatchCollection.GetAll"), data => new PricingBatchResource(Client, data));
         }
 
         /// <summary>
@@ -303,7 +303,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PricingBatchData, PricingBatchResource>(new PricingBatchDataCollectionResultOfT(_batchPricingsRestClient, Id.ToString(), context, "PricingBatchCollection.GetAll"), data => new PricingBatchResource(Client, data));
+            return new PageableWrapper<PricingBatchData, PricingBatchResource>(new BatchPricings.GetAllCollectionResultOfT(_batchPricingsRestClient, Id.ToString(), context, "PricingBatchCollection.GetAll"), data => new PricingBatchResource(Client, data));
         }
 
         /// <summary>

@@ -60,6 +60,10 @@ if (!$ReadSetOnly) {
         Write-Host "::warning::Could not write the dependency report: $($_.Exception.Message)"
     }
     $number = if ($replay) { [int]$env:REPLAY_PULL_REQUEST } else { [int]$env:PR_NUMBER }
+    # Unlike the report and owners, the review is incomplete without the conversation, so a failure stops it before the agent starts.
+    $conversationCutoff = if ($replay) { @{ Cutoff = $cutoff } } else { @{} }
+    $conversation = Export-PrReReviewConversation -Repository $env:GITHUB_REPOSITORY -Number $number -InputDirectory $env:REVIEW_INPUT_DIR @conversationCutoff
+    Write-Host "Exported $($conversation.Comments) conversation comments, and withheld the text of $($conversation.Withheld) whose authors the integrity policy doesn't trust."
     try {
         $owners = @(Export-PrReReviewSdkOwners -Repository $env:GITHUB_REPOSITORY -Number $number -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS)
         Write-Host ".NET SDK owners to ask about a concern dismissed twice: $(if ($owners.Count) { $owners -join ', ' } else { 'none' })."

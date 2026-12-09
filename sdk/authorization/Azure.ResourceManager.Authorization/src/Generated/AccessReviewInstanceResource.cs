@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AccessReviewContactedReviewerAsyncCollectionResultOfT(
+            return new AccessReviewInstanceContactedReviewers.GetAllAsyncCollectionResultOfT(
                 _accessReviewInstanceContactedReviewersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AccessReviewContactedReviewerCollectionResultOfT(
+            return new AccessReviewInstanceContactedReviewers.GetAllCollectionResultOfT(
                 _accessReviewInstanceContactedReviewersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,
@@ -305,7 +305,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AccessReviewDecisionData, AccessReviewDecisionResource>(new AccessReviewDecisionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AccessReviewDecisionData, AccessReviewDecisionResource>(new AccessReviewInstanceDecisions.GetAllAsyncCollectionResultOfT(
                 _accessReviewInstanceDecisionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,
@@ -345,7 +345,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AccessReviewDecisionData, AccessReviewDecisionResource>(new AccessReviewDecisionDataCollectionResultOfT(
+            return new PageableWrapper<AccessReviewDecisionData, AccessReviewDecisionResource>(new AccessReviewInstanceDecisions.GetAllCollectionResultOfT(
                 _accessReviewInstanceDecisionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityCenterPrivateLinkResourceData, SecurityCenterPrivateLinkResource>(new SecurityCenterPrivateLinkResourceDataAsyncCollectionResultOfT(_privateLinksRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityCenterPrivateLinkResourceCollection.GetAll"), data => new SecurityCenterPrivateLinkResource(Client, data));
+            return new AsyncPageableWrapper<SecurityCenterPrivateLinkResourceData, SecurityCenterPrivateLinkResource>(new PrivateLinks.GetAllAsyncCollectionResultOfT(_privateLinksRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityCenterPrivateLinkResourceCollection.GetAll"), data => new SecurityCenterPrivateLinkResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityCenterPrivateLinkResourceData, SecurityCenterPrivateLinkResource>(new SecurityCenterPrivateLinkResourceDataCollectionResultOfT(_privateLinksRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityCenterPrivateLinkResourceCollection.GetAll"), data => new SecurityCenterPrivateLinkResource(Client, data));
+            return new PageableWrapper<SecurityCenterPrivateLinkResourceData, SecurityCenterPrivateLinkResource>(new PrivateLinks.GetAllCollectionResultOfT(_privateLinksRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityCenterPrivateLinkResourceCollection.GetAll"), data => new SecurityCenterPrivateLinkResource(Client, data));
         }
 
         /// <summary>

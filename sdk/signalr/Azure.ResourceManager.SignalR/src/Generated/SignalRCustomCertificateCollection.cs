@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.SignalR
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SignalRCustomCertificateData, SignalRCustomCertificateResource>(new SignalRCustomCertificateDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SignalRCustomCertificateData, SignalRCustomCertificateResource>(new CustomCertificates.GetAllAsyncCollectionResultOfT(
                 _customCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.SignalR
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SignalRCustomCertificateData, SignalRCustomCertificateResource>(new SignalRCustomCertificateDataCollectionResultOfT(
+            return new PageableWrapper<SignalRCustomCertificateData, SignalRCustomCertificateResource>(new CustomCertificates.GetAllCollectionResultOfT(
                 _customCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.RedisEnterprise.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RedisEnterpriseClusterData, RedisEnterpriseClusterResource>(new RedisEnterpriseClusterDataAsync0CollectionResultOfT(RedisEnterpriseClusterRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRedisEnterpriseSubscriptionResource.GetRedisEnterpriseClusters"), data => new RedisEnterpriseClusterResource(Client, data));
+            return new AsyncPageableWrapper<RedisEnterpriseClusterData, RedisEnterpriseClusterResource>(new RedisEnterpriseCluster.GetAllAsyncCollectionResultOfT(RedisEnterpriseClusterRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRedisEnterpriseSubscriptionResource.GetRedisEnterpriseClusters"), data => new RedisEnterpriseClusterResource(Client, data));
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.RedisEnterprise.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RedisEnterpriseClusterData, RedisEnterpriseClusterResource>(new RedisEnterpriseClusterData0CollectionResultOfT(RedisEnterpriseClusterRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRedisEnterpriseSubscriptionResource.GetRedisEnterpriseClusters"), data => new RedisEnterpriseClusterResource(Client, data));
+            return new PageableWrapper<RedisEnterpriseClusterData, RedisEnterpriseClusterResource>(new RedisEnterpriseCluster.GetAllCollectionResultOfT(RedisEnterpriseClusterRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRedisEnterpriseSubscriptionResource.GetRedisEnterpriseClusters"), data => new RedisEnterpriseClusterResource(Client, data));
         }
 
         /// <summary>
